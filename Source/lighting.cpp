@@ -762,7 +762,7 @@ void DoVision(int nXPos, int nYPos, int nRadius, BOOL doautomap, BOOL visible)
 					}
 					break;
 				}
-				if (nCrawlX >= 0 && nCrawlX <= MAXDUNX && nCrawlY >= 0 && nCrawlY <= MAXDUNY) {
+				if (nCrawlX >= 0 && nCrawlX <= MAXDUNX && nCrawlY >= 0 && nCrawlY <= MAXDUNY) { // BUGFIX: should be `nCrawlX < MAXDUNX && nCrawlY < MAXDUNY`.
 					nBlockerFlag = nBlockTable[dPiece[nCrawlX][nCrawlY]];
 					if (!nBlockTable[dPiece[x1adj + nCrawlX][y1adj + nCrawlY]]
 					    || !nBlockTable[dPiece[x2adj + nCrawlX][y2adj + nCrawlY]]) {
