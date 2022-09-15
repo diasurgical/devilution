@@ -2173,6 +2173,9 @@ static void ConnectHall(int nX1, int nY1, int nX2, int nY2, int nHd)
 	predungeon[nX2][nY2] = 44;
 	fInroom = FALSE;
 
+	// BUGFIX: can loop forever. When the hall runs along a room wall in line with its target (nDx or nDy
+	// is 0) and the target lies past a corner, the corner checks below turn it back and the random
+	// redirection only ever points it at the corner again (level seed 606 with no quests, dlvl 5-8).
 	while (!fDoneflag) {
 		if (nX1 >= 38 && nCurrd == 2) {
 			nCurrd = 4;
