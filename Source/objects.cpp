@@ -5120,6 +5120,9 @@ void SyncCrux(int i)
 
 void SyncLever(int i)
 {
+	// BUGFIX: on dlvl 16, reloading the level (revisiting it or loading a saved game) opens the area when
+	// only one Skull Lever of a group has been pulled. Like OperateLever, it should only call ObjChangeMap
+	// once every OBJ_SWITCHSKL with the same _oVar8 has _oSelFlag == 0.
 	if (object[i]._oSelFlag == 0)
 		ObjChangeMap(object[i]._oVar1, object[i]._oVar2, object[i]._oVar3, object[i]._oVar4);
 }
