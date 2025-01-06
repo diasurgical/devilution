@@ -137,6 +137,9 @@ BOOL TFit_Obj5(int t)
 			continue;
 		}
 
+		// BUGFIX: xp and yp only advance while nothing fits, so the first fit is counted r times and
+		// always chosen, and the wrap to yp = 0 above is never reached. r was meant to pick the r-th
+		// fit. Fix: after `r--`, `if (r == 0) break;`, then advance to the next tile as above.
 		r--;
 	}
 
