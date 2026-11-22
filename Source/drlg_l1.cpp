@@ -5,38 +5,36 @@
  */
 #include "all.h"
 
-/**
- * A lookup table for the 16 possible patterns of a 2x2 area,
- * where each cell either contains a SW wall or it doesn't.
- */
-BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13 };
 /** Represents a tile ID map of twice the size, repeating each tile of the original map in blocks of 4. */
-BYTE L5dungeon[80][80] = { 0 };
-BYTE L5dflags[DMAXX][DMAXY] = { 0 };
+BYTE L5dungeon[80][80];
+BYTE L5dflags[DMAXX][DMAXY];
 /** Specifies whether a single player quest DUN has been loaded. */
-BOOL L5setloadflag = 0;
+BOOL L5setloadflag;
 /** Specifies whether to generate a horizontal room at position 1 in the Cathedral. */
-int HR1 = 0;
+int HR1;
 /** Specifies whether to generate a horizontal room at position 2 in the Cathedral. */
-int HR2 = 0;
-#ifdef HELLFIRE
-int UberRow = 0;
-int UberCol = 0;
-int dword_577368 = 0;
-int IsUberRoomOpened = 0;
-int UberLeverRow = 0;
-int UberLeverCol = 0;
-int IsUberLeverActivated = 0;
-int UberDiabloMonsterIndex = 0;
-#endif
+int HR2;
 /** Specifies whether to generate a horizontal room at position 3 in the Cathedral. */
-int HR3 = 0;
+int HR3;
+#ifdef HELLFIRE
+int UberRow;
+int UberCol;
+int dword_577368;
+int IsUberRoomOpened;
+int UberLeverRow;
+int UberLeverCol;
+int IsUberLeverActivated;
+int UberDiabloMonsterIndex;
+#endif
 /** Specifies whether to generate a vertical room at position 1 in the Cathedral. */
-BOOL VR1 = 0;
+BOOL VR1;
 /** Specifies whether to generate a vertical room at position 2 in the Cathedral. */
-BOOL VR2 = 0;
+BOOL VR2;
 /** Specifies whether to generate a vertical room at position 3 in the Cathedral. */
-BOOL VR3 = 0;
+BOOL VR3;
+/** Contains the contents of the single player quest DUN file. */
+BYTE *L5pSetPiece;
+
 /** Contains shadows for 2x2 blocks of base tile IDs in the Cathedral. */
 const ShadowStruct SPATS[37] = {
 	// clang-format off
@@ -80,6 +78,7 @@ const ShadowStruct SPATS[37] = {
 	{      3, 13, 11, 12, 150,   0,   0 }
 	// clang-format on
 };
+
 // BUGFIX: This array should contain an additional 0 (207 elements).
 /** Maps tile IDs to their corresponding base tile ID. */
 const BYTE BSTYPES[206] = {
@@ -105,6 +104,7 @@ const BYTE BSTYPES[206] = {
 	28, 1, 2, 25, 26, 22, 22, 25, 26, 0,
 	0, 0, 0, 0, 0, 0
 };
+
 // BUGFIX: This array should contain an additional 0 (207 elements).
 /** Maps tile IDs to their corresponding undecorated tile ID. */
 const BYTE L5BTYPES[206] = {
@@ -146,6 +146,42 @@ const BYTE STAIRSUP[] = {
 	 0,  0,  0,  0,
 	// clang-format on
 };
+#ifdef HELLFIRE
+const BYTE L5STAIRSUP[] = {
+	// clang-format off
+	4, 5, // width, height
+
+	22, 22, 22, 22, // search
+	22, 22, 22, 22,
+	 2,  2,  2,  2,
+	13, 13, 13, 13,
+	13, 13, 13, 13,
+
+	 0, 54, 23,  0, // replace
+	 0, 53, 18,  0,
+	55, 56, 57,  0,
+	58, 59, 60,  0,
+	 0,  0,  0,  0
+	// clang-format on
+};
+#else
+/** Miniset: stairs up. */
+const BYTE L5STAIRSUP[] = {
+	// clang-format off
+	4, 4, // width, height
+
+	22, 22, 22, 22, // search
+	 2,  2,  2,  2,
+	13, 13, 13, 13,
+	13, 13, 13, 13,
+
+	 0, 66, 23,  0, // replace
+	63, 64, 65,  0,
+	 0, 67, 68,  0,
+	 0,  0,  0,  0,
+	// clang-format on
+};
+#endif
 /** Miniset: stairs down. */
 const BYTE STAIRSDOWN[] = {
 	// clang-format off
@@ -433,6 +469,9 @@ const BYTE byte_48A3CC[4] = { 1, 1, 1, 201 };
 const BYTE byte_48A3D0[4] = { 1, 1, 2, 200 };
 const BYTE byte_48A3D4[4] = { 1, 1, 2, 202 };
 #endif
+
+/* data */
+
 #ifdef HELLFIRE
 BYTE UberRoomPattern[26] = {
 	// clang-format off
@@ -458,47 +497,11 @@ BYTE CornerstoneRoomPattern[27] = {
 	// clang-format on
 };
 #endif
-/** Contains the contents of the single player quest DUN file. */
-BYTE *L5pSetPiece = NULL;
-
-#ifdef HELLFIRE
-const BYTE L5STAIRSUP[] = {
-	// clang-format off
-	4, 5, // width, height
-
-	22, 22, 22, 22, // search
-	22, 22, 22, 22,
-	 2,  2,  2,  2,
-	13, 13, 13, 13,
-	13, 13, 13, 13,
-
-	 0, 54, 23,  0, // replace
-	 0, 53, 18,  0,
-	55, 56, 57,  0,
-	58, 59, 60,  0,
-	 0,  0,  0,  0
-	// clang-format on
-};
-#else
-/** Miniset: stairs up. */
-const BYTE L5STAIRSUP[] = {
-	// clang-format off
-	4, 4, // width, height
-
-	22, 22, 22, 22, // search
-	 2,  2,  2,  2,
-	13, 13, 13, 13,
-	13, 13, 13, 13,
-
-	 0, 66, 23,  0, // replace
-	63, 64, 65,  0,
-	 0, 67, 68,  0,
-	 0,  0,  0,  0,
-	// clang-format on
-};
-#endif
-
-/* data */
+/**
+ * A lookup table for the 16 possible patterns of a 2x2 area,
+ * where each cell either contains a SW wall or it doesn't.
+ */
+BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13 };
 
 #ifdef HELLFIRE
 void DRLG_InitL5Vals()

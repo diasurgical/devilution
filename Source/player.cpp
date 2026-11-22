@@ -6,6 +6,54 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+int plr_lframe_size;
+int plr_wframe_size;
+BYTE plr_gfx_flag = 0;
+int plr_aframe_size;
+int myplr;
+#ifdef HELLFIRE
+PlayerStruct *plr;
+#else
+PlayerStruct plr[MAX_PLRS];
+#endif
+int plr_fframe_size;
+int plr_qframe_size;
+BOOL deathflag;
+int plr_hframe_size;
+int plr_bframe_size;
+BYTE plr_gfx_bflag = 0;
+int plr_sframe_size;
+int deathdelay;
+int plr_dframe_size;
+
+/** Maps from armor animation to letter used in graphic files. */
+const char ArmourChar[4] = { 'L', 'M', 'H', 0 };
+/** Maps from weapon animation to letter used in graphic files. */
+const char WepChar[10] = { 'N', 'U', 'S', 'D', 'B', 'A', 'M', 'H', 'T', 0 };
+/** Maps from player class to letter used in graphic files. */
+const char CharChar[] = {
+	'W',
+	'R',
+	'S',
+#ifdef HELLFIRE
+	'M',
+	'R',
+	'W',
+	0
+};
+const char CharCharHF[] = {
+	'W',
+	'R',
+	'S',
+	'M',
+	'B',
+	'C',
+#endif
+	0
+};
+
+/* data */
+
 /** Specifies the X-coordinate delta from the player start location in Tristram. */
 int plrxoff[9] = { 0, 2, 0, 2, 1, 0, 1, 2, 1 };
 /** Specifies the Y-coordinate delta from the player start location in Tristram. */
@@ -104,7 +152,7 @@ int ToBlkTbl[NUM_CLASSES] = {
 	30,
 #endif
 };
-const char *ClassStrTblOld[] = {
+const char *const ClassStrTblOld[] = {
 	"Warrior",
 	"Rogue",
 	"Sorceror",
@@ -181,11 +229,7 @@ int ExpLvlsTbl[MAXCHARLEVEL] = {
 	1310707109,
 	1583495809
 };
-/** Maps from armor animation to letter used in graphic files. */
-const char ArmourChar[4] = { 'L', 'M', 'H', 0 };
-/** Maps from weapon animation to letter used in graphic files. */
-const char WepChar[10] = { 'N', 'U', 'S', 'D', 'B', 'A', 'M', 'H', 'T', 0 };
-const char *ClassStrTbl[NUM_CLASSES] = {
+const char *const ClassStrTbl[NUM_CLASSES] = {
 	"Warrior",
 	"Rogue",
 	"Sorceror",
@@ -195,51 +239,8 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 	"Warrior",
 #endif
 };
-int sgnLFrame;
-int sgnWFrame;
-BYTE sgnGfxFlag = 0;
-int plr_aframe_size = 0;
-int myplr = 0;
-int plr_fframe_size = 0;
-int plr_qframe_size = 0;
-BOOL deathflag = 0;
-int plr_hframe_size = 0;
-int plr_bframe_size = 0;
-BYTE plr_gfx_bflag = 0;
-int plr_sframe_size = 0;
-int deathdelay = 0;
-int plr_dframe_size = 0;
 /** Unused local of PM_ChangeLightOff, originally for computing light radius. */
 BYTE fix[9] = { 0, 0, 3, 3, 3, 6, 6, 6, 8 };
-#ifdef HELLFIRE
-PlayerStruct *plr;
-#else
-PlayerStruct plr[MAX_PLRS];
-#endif
-
-/** Maps from player class to letter used in graphic files. */
-const char CharChar[] = {
-	'W',
-	'R',
-	'S',
-#ifdef HELLFIRE
-	'M',
-	'R',
-	'W',
-	0
-};
-const char CharCharHF[] = {
-	'W',
-	'R',
-	'S',
-	'M',
-	'B',
-	'C',
-#endif
-	0
-};
-
-/* data */
 
 void SetPlayerGPtrs(BYTE *pData, BYTE **pAnim)
 {
@@ -440,8 +441,8 @@ void InitPlrGFXMem(int pnum)
 		app_fatal("InitPlrGFXMem: illegal player %d", pnum);
 	}
 
-	if (!(sgnGfxFlag & 0x1)) { //STAND
-		sgnGfxFlag |= 0x1;
+	if (!(plr_gfx_flag & 0x1)) { //STAND
+		plr_gfx_flag |= 0x1;
 		if (GetPlrGFXSize("AS") > GetPlrGFXSize("ST")) {
 			plr_sframe_size = GetPlrGFXSize("AS"); //DUNGEON
 		} else {
@@ -450,48 +451,48 @@ void InitPlrGFXMem(int pnum)
 	}
 	plr[pnum]._pNData = DiabloAllocPtr(plr_sframe_size);
 
-	if (!(sgnGfxFlag & 0x2)) { //WALK
-		sgnGfxFlag |= 0x2;
+	if (!(plr_gfx_flag & 0x2)) { //WALK
+		plr_gfx_flag |= 0x2;
 		if (GetPlrGFXSize("AW") > GetPlrGFXSize("WL")) {
-			sgnWFrame = GetPlrGFXSize("AW"); //DUNGEON
+			plr_wframe_size = GetPlrGFXSize("AW"); //DUNGEON
 		} else {
-			sgnWFrame = GetPlrGFXSize("WL"); //TOWN
+			plr_wframe_size = GetPlrGFXSize("WL"); //TOWN
 		}
 	}
-	plr[pnum]._pWData = DiabloAllocPtr(sgnWFrame);
+	plr[pnum]._pWData = DiabloAllocPtr(plr_wframe_size);
 
-	if (!(sgnGfxFlag & 0x4)) { //ATTACK
-		sgnGfxFlag |= 0x4;
+	if (!(plr_gfx_flag & 0x4)) { //ATTACK
+		plr_gfx_flag |= 0x4;
 		plr_aframe_size = GetPlrGFXSize("AT");
 	}
 	plr[pnum]._pAData = DiabloAllocPtr(plr_aframe_size);
 
-	if (!(sgnGfxFlag & 0x8)) { //HIT
-		sgnGfxFlag |= 0x8;
+	if (!(plr_gfx_flag & 0x8)) { //HIT
+		plr_gfx_flag |= 0x8;
 		plr_hframe_size = GetPlrGFXSize("HT");
 	}
 	plr[pnum]._pHData = DiabloAllocPtr(plr_hframe_size);
 
-	if (!(sgnGfxFlag & 0x10)) { //LIGHTNING
-		sgnGfxFlag |= 0x10;
-		sgnLFrame = GetPlrGFXSize("LM");
+	if (!(plr_gfx_flag & 0x10)) { //LIGHTNING
+		plr_gfx_flag |= 0x10;
+		plr_lframe_size = GetPlrGFXSize("LM");
 	}
-	plr[pnum]._pLData = DiabloAllocPtr(sgnLFrame);
+	plr[pnum]._pLData = DiabloAllocPtr(plr_lframe_size);
 
-	if (!(sgnGfxFlag & 0x20)) { //FIRE
-		sgnGfxFlag |= 0x20;
+	if (!(plr_gfx_flag & 0x20)) { //FIRE
+		plr_gfx_flag |= 0x20;
 		plr_fframe_size = GetPlrGFXSize("FM");
 	}
 	plr[pnum]._pFData = DiabloAllocPtr(plr_fframe_size);
 
-	if (!(sgnGfxFlag & 0x40)) { //MAGIC
-		sgnGfxFlag |= 0x40;
+	if (!(plr_gfx_flag & 0x40)) { //MAGIC
+		plr_gfx_flag |= 0x40;
 		plr_qframe_size = GetPlrGFXSize("QM");
 	}
 	plr[pnum]._pTData = DiabloAllocPtr(plr_qframe_size);
 
-	if (!(sgnGfxFlag & 0x80)) { //DEATH
-		sgnGfxFlag |= 0x80;
+	if (!(plr_gfx_flag & 0x80)) { //DEATH
+		plr_gfx_flag |= 0x80;
 		plr_dframe_size = GetPlrGFXSize("DT");
 	}
 	plr[pnum]._pDData = DiabloAllocPtr(plr_dframe_size);
@@ -1572,7 +1573,7 @@ void StartWalk(int pnum, int xvel, int yvel, int xadd, int yadd, int EndDir, int
 		return;
 	}
 
-	if (svgamode) {
+	if (zoomflag) {
 		if (abs(ScrollInfo._sdx) >= 3 || abs(ScrollInfo._sdy) >= 3) {
 			ScrollInfo._sdir = SDIR_NONE;
 		} else {
@@ -1655,7 +1656,7 @@ void StartWalk2(int pnum, int xvel, int yvel, int xoff, int yoff, int xadd, int 
 		return;
 	}
 
-	if (svgamode) {
+	if (zoomflag) {
 		if (abs(ScrollInfo._sdx) >= 3 || abs(ScrollInfo._sdy) >= 3) {
 			ScrollInfo._sdir = SDIR_NONE;
 		} else {
@@ -1738,7 +1739,7 @@ void StartWalk3(int pnum, int xvel, int yvel, int xoff, int yoff, int xadd, int 
 		return;
 	}
 
-	if (svgamode) {
+	if (zoomflag) {
 		if (abs(ScrollInfo._sdx) >= 3 || abs(ScrollInfo._sdy) >= 3) {
 			ScrollInfo._sdir = SDIR_NONE;
 		} else {
@@ -2344,12 +2345,6 @@ void SyncPlrKill(int pnum, int earflag)
 	}
 
 	SetPlayerHitPoints(pnum, 0);
-	StartPlayerKill(pnum, earflag);
-}
-
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
-void j_StartPlayerKill(int pnum, int earflag)
-{
 	StartPlayerKill(pnum, earflag);
 }
 

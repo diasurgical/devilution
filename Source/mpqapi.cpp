@@ -6,14 +6,14 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-DWORD sgdwMpqOffset = 0;
-BYTE mpq_buf[4096] = { 0 };
-_HASHENTRY *sgpHashTbl = NULL;
+DWORD sgdwMpqOffset;
+BYTE mpq_buf[4096];
+_HASHENTRY *sgpHashTbl;
 /** Has the savegame-file been modified in memory. */
-BOOL save_archive_modified = 0;
-_BLOCKENTRY *sgpBlockTbl = NULL;
+BOOL save_archive_modified;
+_BLOCKENTRY *sgpBlockTbl;
 /** Is the savegame-file currently open. */
-BOOLEAN save_archive_open = 0;
+BOOLEAN save_archive_open;
 
 #define INDEX_ENTRIES 2048
 #define BLOCK_TABLE_SIZE (INDEX_ENTRIES * sizeof(_BLOCKENTRY))
@@ -379,12 +379,6 @@ static BOOL ParseMPQHeader(_FILEHEADER *pHdr, DWORD *pdwNextFileStart)
 static int FetchHandle(const char *pszName)
 {
 	return mpqapi_get_hash_index(Hash(pszName, 0), Hash(pszName, 1), Hash(pszName, 2), 0);
-}
-
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
-void j_mpqapi_remove_hash_entry(const char *pszName)
-{
-	mpqapi_remove_hash_entry(pszName);
 }
 
 void mpqapi_remove_hash_entry(const char *pszName)

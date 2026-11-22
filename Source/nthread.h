@@ -6,12 +6,12 @@
 #ifndef __NTHREAD_H__
 #define __NTHREAD_H__
 
-extern BYTE gbGameLoopsPerPacket;
+extern BYTE sgbNetUpdateRate;
 extern DWORD gdwMsgLenTbl[MAX_PLRS];
 extern DWORD gdwDeltaBytesSec;
 extern DWORD gdwTurnsInTransit;
 extern int glpMsgTbl[MAX_PLRS];
-extern int sgdwRequestDeltaFlag;
+extern int turn_upper_bit;
 extern DWORD gdwLargestMsgSize;
 extern DWORD gdwNormalMsgSize;
 

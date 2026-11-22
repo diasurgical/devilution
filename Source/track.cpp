@@ -6,9 +6,9 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-static BYTE sgbTrackMode;
-static DWORD sgdwLastWalk = 0;
-static BOOL sgbIsWalking = 0;
+static BYTE sgbIsScrolling;
+static DWORD sgdwLastWalk;
+static BOOL sgbIsWalking;
 
 void track_process()
 {
@@ -26,8 +26,8 @@ void track_process()
 		if ((int)(tick - sgdwLastWalk) >= 300) {
 			sgdwLastWalk = tick;
 			NetSendCmdLoc(TRUE, CMD_WALKXY, cursmx, cursmy);
-			if (!sgbTrackMode)
-				sgbTrackMode = TRUE;
+			if (!sgbIsScrolling)
+				sgbIsScrolling = TRUE;
 		}
 	}
 }
@@ -39,15 +39,15 @@ void track_repeat_walk(BOOL rep)
 
 	sgbIsWalking = rep;
 	if (rep) {
-		sgbTrackMode = FALSE;
+		sgbIsScrolling = FALSE;
 		sgdwLastWalk = GetTickCount() - 50;
 		NetSendCmdLoc(TRUE, CMD_WALKXY, cursmx, cursmy);
-	} else if (sgbTrackMode) {
-		sgbTrackMode = FALSE;
+	} else if (sgbIsScrolling) {
+		sgbIsScrolling = FALSE;
 	}
 }
 
 BOOL track_isscrolling()
 {
-	return sgbTrackMode;
+	return sgbIsScrolling;
 }

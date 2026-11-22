@@ -7,13 +7,13 @@
 #include "../3rdParty/Storm/Source/storm.h"
 
 static CCritSect sgMemCrit;
-unsigned int glpDThreadId = 0;
+unsigned int glpDThreadId;
 TMegaPkt *sgpInfoHead; /* may not be right struct */
 BOOLEAN dthread_running;
-HANDLE sghWorkToDoEvent = 0;
-static HANDLE sghThread = INVALID_HANDLE_VALUE;
+HANDLE sghWorkToDoEvent;
 
 /* rdata */
+static HANDLE sghThread = INVALID_HANDLE_VALUE;
 
 static unsigned int __stdcall dthread_handler(void *data)
 {

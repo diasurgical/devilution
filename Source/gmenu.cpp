@@ -5,21 +5,23 @@
  */
 #include "all.h"
 
-BYTE sgbGameSpin;
-BYTE *sgpLogo;
-BYTE *sgpSpinCels;
-BYTE *sgpMenuCels;
-BYTE *sgpSliderCels;
+BYTE *optbar_cel;
+BOOLEAN mouseNavigation;
+BYTE *PentSpin_cel;
+TMenuItem *sgpCurrItem;
+BYTE *BigTGold_cel;
 #ifdef HELLFIRE
 int LogoAnim_tick;
 BYTE LogoAnim_frame;
 #endif
-BYTE *sgpBarCels;
-TMenuItem *sgpMenu;
-TMenuItem *sgpCurrItem;
-int sgdwMenuItems;
-int sglSpinnerTime;
-BOOLEAN sgbTracking;
+int PentSpin_tick;
+BYTE PentSpin_frame;
+void (*gmenu_current_option)(TMenuItem *);
+TMenuItem *sgpCurrentMenu;
+BYTE *option_cel;
+BYTE *sgpLogo;
+int sgCurrentMenuIdx;
+
 /** Maps from font index to bigtgold.cel frame number. */
 const BYTE lfontframe[] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -36,6 +38,7 @@ const BYTE lfontframe[] = {
 	14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
 	24, 25, 26, 20, 0, 21, 0, 0
 };
+
 /** Maps from bigtgold.cel frame number to character width. */
 const BYTE lfontkern[] = {
 	18, 33, 21, 26, 28, 19, 19, 26, 25, 11,
@@ -45,7 +48,6 @@ const BYTE lfontkern[] = {
 	31, 17, 13, 12, 13, 18, 16, 11, 20, 21,
 	11, 10, 12, 11, 21, 23
 };
-void (*sgfnMenuUpdateFcn)(TMenuItem *);
 
 static void gmenu_print_text(int x, int y, const char *pszStr)
 {
@@ -55,7 +57,7 @@ static void gmenu_print_text(int x, int y, const char *pszStr)
 		c = gbFontTransTbl[(BYTE)*pszStr++];
 		c = lfontframe[c];
 		if (c != 0)
-			CelDrawLight(x, y, sgpMenuCels, c, 46);
+			CelDrawLight(x, y, BigTGold_cel, c, 46);
 		x += lfontkern[c] + 2;
 	}
 }
@@ -64,8 +66,8 @@ void gmenu_draw_pause()
 {
 	if (currlevel != 0)
 		RedBack();
-	if (!sgpMenu) {
-		nLVal = 0;
+	if (!sgpCurrentMenu) {
+		light_table_index = 0;
 		gmenu_print_text(316 + PANEL_LEFT, 336, "Pause");
 	}
 }
@@ -73,37 +75,37 @@ void gmenu_draw_pause()
 void FreeGMenu()
 {
 	MemFreeDbg(sgpLogo);
-	MemFreeDbg(sgpMenuCels);
-	MemFreeDbg(sgpSpinCels);
-	MemFreeDbg(sgpSliderCels);
-	MemFreeDbg(sgpBarCels);
+	MemFreeDbg(BigTGold_cel);
+	MemFreeDbg(PentSpin_cel);
+	MemFreeDbg(option_cel);
+	MemFreeDbg(optbar_cel);
 }
 
 void gmenu_init_menu()
 {
-	sgbGameSpin = 1;
+	PentSpin_frame = 1;
 #ifdef HELLFIRE
 	LogoAnim_frame = 1;
 #endif
-	sgpMenu = NULL;
+	sgpCurrentMenu = NULL;
 	sgpCurrItem = NULL;
-	sgfnMenuUpdateFcn = NULL;
-	sgdwMenuItems = 0;
-	sgbTracking = FALSE;
+	gmenu_current_option = NULL;
+	sgCurrentMenuIdx = 0;
+	mouseNavigation = FALSE;
 #ifdef HELLFIRE
 	sgpLogo = LoadFileInMem("Data\\hf_logo3.CEL", NULL);
 #else
 	sgpLogo = LoadFileInMem("Data\\Diabsmal.CEL", NULL);
 #endif
-	sgpMenuCels = LoadFileInMem("Data\\BigTGold.CEL", NULL);
-	sgpSpinCels = LoadFileInMem("Data\\PentSpin.CEL", NULL);
-	sgpSliderCels = LoadFileInMem("Data\\option.CEL", NULL);
-	sgpBarCels = LoadFileInMem("Data\\optbar.CEL", NULL);
+	BigTGold_cel = LoadFileInMem("Data\\BigTGold.CEL", NULL);
+	PentSpin_cel = LoadFileInMem("Data\\PentSpin.CEL", NULL);
+	option_cel = LoadFileInMem("Data\\option.CEL", NULL);
+	optbar_cel = LoadFileInMem("Data\\optbar.CEL", NULL);
 }
 
 BOOL gmenu_is_active()
 {
-	return sgpMenu != NULL;
+	return sgpCurrentMenu != NULL;
 }
 
 static void gmenu_up_down(BOOL isDown)
@@ -113,18 +115,18 @@ static void gmenu_up_down(BOOL isDown)
 	if (!sgpCurrItem) {
 		return;
 	}
-	sgbTracking = FALSE;
-	i = sgdwMenuItems;
-	if (sgdwMenuItems) {
+	mouseNavigation = FALSE;
+	i = sgCurrentMenuIdx;
+	if (sgCurrentMenuIdx) {
 		while (i) {
 			i--;
 			if (isDown) {
 				sgpCurrItem++;
 				if (!sgpCurrItem->fnMenu)
-					sgpCurrItem = &sgpMenu[0];
+					sgpCurrItem = &sgpCurrentMenu[0];
 			} else {
-				if (sgpCurrItem == sgpMenu)
-					sgpCurrItem = &sgpMenu[sgdwMenuItems];
+				if (sgpCurrItem == sgpCurrentMenu)
+					sgpCurrItem = &sgpCurrentMenu[sgCurrentMenuIdx];
 				sgpCurrItem--;
 			}
 			if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
@@ -141,21 +143,21 @@ void gmenu_set_items(TMenuItem *pItem, void (*gmFunc)(TMenuItem *))
 	int i;
 
 	PauseMode = 0;
-	sgbTracking = FALSE;
-	sgpMenu = pItem;
-	sgfnMenuUpdateFcn = gmFunc;
+	mouseNavigation = FALSE;
+	sgpCurrentMenu = pItem;
+	gmenu_current_option = gmFunc;
 	if (gmFunc) {
-		sgfnMenuUpdateFcn(sgpMenu);
-		pItem = sgpMenu;
+		gmenu_current_option(sgpCurrentMenu);
+		pItem = sgpCurrentMenu;
 	}
-	sgdwMenuItems = 0;
-	if (sgpMenu) {
-		for (i = 0; sgpMenu[i].fnMenu; i++) {
-			sgdwMenuItems++;
+	sgCurrentMenuIdx = 0;
+	if (sgpCurrentMenu) {
+		for (i = 0; sgpCurrentMenu[i].fnMenu; i++) {
+			sgCurrentMenuIdx++;
 		}
 	}
-	// BUGFIX: OOB access when sgdwMenuItems is 0; should be set to NULL instead.
-	sgpCurrItem = &sgpMenu[sgdwMenuItems - 1];
+	// BUGFIX: OOB access when sgCurrentMenuIdx is 0; should be set to NULL instead.
+	sgpCurrItem = &sgpCurrentMenu[sgCurrentMenuIdx - 1];
 	gmenu_up_down(TRUE);
 }
 
@@ -163,7 +165,7 @@ static void gmenu_clear_buffer(int x, int y, int width, int height)
 {
 	BYTE *i;
 
-	i = gpBuffer + nBuffWTbl[y] + x;
+	i = gpBuffer + PitchTbl[y] + x;
 	while (height--) {
 		memset(i, 205, width);
 		i -= BUFFER_WIDTH;
@@ -197,9 +199,9 @@ static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 	if (pItem->dwFlags & GMENU_SLIDER) {
 		x = 16 + w / 2 + SCREEN_X;
 #ifdef HELLFIRE
-		CelDraw(x + PANEL_LEFT, y - 10, sgpBarCels, 1, 287);
+		CelDraw(x + PANEL_LEFT, y - 10, optbar_cel, 1, 287);
 #else
-		CelDraw(x + PANEL_LEFT, t - 8, sgpBarCels, 1, 287);
+		CelDraw(x + PANEL_LEFT, t - 8, optbar_cel, 1, 287);
 #endif
 		step = pItem->dwFlags & 0xFFF;
 		nSteps = (pItem->dwFlags & 0xFFF000) >> 12;
@@ -211,14 +213,14 @@ static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 #else
 		gmenu_clear_buffer(x + 2 + PANEL_LEFT, t - 10, pos + 13, 28);
 #endif
-		CelDraw(x + 2 + pos + PANEL_LEFT, y - 12, sgpSliderCels, 1, 27);
+		CelDraw(x + 2 + pos + PANEL_LEFT, y - 12, option_cel, 1, 27);
 	}
 	x = SCREEN_WIDTH / 2 - w / 2 + SCREEN_X;
-	nLVal = (pItem->dwFlags & GMENU_ENABLED) ? 0 : 15;
+	light_table_index = (pItem->dwFlags & GMENU_ENABLED) ? 0 : 15;
 	gmenu_print_text(x, y, pItem->pszStr);
 	if (pItem == sgpCurrItem) {
-		CelDraw(x - 54, y + 1, sgpSpinCels, sgbGameSpin, 48);
-		CelDraw(x + 4 + w, y + 1, sgpSpinCels, sgbGameSpin, 48);
+		CelDraw(x - 54, y + 1, PentSpin_cel, PentSpin_frame, 48);
+		CelDraw(x + 4 + w, y + 1, PentSpin_cel, PentSpin_frame, 48);
 	}
 }
 
@@ -228,9 +230,9 @@ void gmenu_draw()
 	TMenuItem *i;
 	DWORD ticks;
 
-	if (sgpMenu) {
-		if (sgfnMenuUpdateFcn)
-			sgfnMenuUpdateFcn(sgpMenu);
+	if (sgpCurrentMenu) {
+		if (gmenu_current_option)
+			gmenu_current_option(sgpCurrentMenu);
 #ifdef HELLFIRE
 		ticks = GetTickCount();
 		if ((int)(ticks - LogoAnim_tick) > 25) {
@@ -244,8 +246,8 @@ void gmenu_draw()
 		CelDraw((SCREEN_WIDTH - 296) / 2 + SCREEN_X, 102 + SCREEN_Y, sgpLogo, 1, 296);
 #endif
 		y = 160 + SCREEN_Y;
-		i = sgpMenu;
-		if (sgpMenu->fnMenu) {
+		i = sgpCurrentMenu;
+		if (sgpCurrentMenu->fnMenu) {
 			while (i->fnMenu) {
 				gmenu_draw_menu_item(i, y);
 				i++;
@@ -256,11 +258,11 @@ void gmenu_draw()
 #ifndef HELLFIRE
 		ticks = GetTickCount();
 #endif
-		if ((int)(ticks - sglSpinnerTime) > 25) { // BUGFIX: thould be 50ms
-			sgbGameSpin++;
-			if (sgbGameSpin == 9)
-				sgbGameSpin = 1;
-			sglSpinnerTime = ticks;
+		if ((int)(ticks - PentSpin_tick) > 25) { // BUGFIX: thould be 50ms
+			PentSpin_frame++;
+			if (PentSpin_frame == 9)
+				PentSpin_frame = 1;
+			PentSpin_tick = ticks;
 		}
 	}
 }
@@ -290,7 +292,7 @@ static void gmenu_left_right(BOOL isRight)
 
 BOOL gmenu_presskeys(int vkey)
 {
-	if (!sgpMenu)
+	if (!sgpCurrentMenu)
 		return FALSE;
 	switch (vkey) {
 	case VK_RETURN:
@@ -340,7 +342,7 @@ BOOL gmenu_on_mouse_move()
 {
 	int step, nSteps;
 
-	if (!sgbTracking)
+	if (!mouseNavigation)
 		return FALSE;
 	gmenu_get_mouse_slider(&step);
 	nSteps = (int)(sgpCurrItem->dwFlags & 0xFFF000) >> 12;
@@ -360,15 +362,15 @@ BOOL gmenu_left_mouse(BOOL isDown)
 	int dummy;
 
 	if (!isDown) {
-		if (sgbTracking) {
-			sgbTracking = FALSE;
+		if (mouseNavigation) {
+			mouseNavigation = FALSE;
 			return TRUE;
 		} else {
 			return FALSE;
 		}
 	}
 
-	if (!sgpMenu) {
+	if (!sgpCurrentMenu) {
 		return FALSE;
 	}
 	if (MouseY >= PANEL_TOP) {
@@ -378,11 +380,11 @@ BOOL gmenu_left_mouse(BOOL isDown)
 		return TRUE;
 	}
 	i = (MouseY - 117) / 45;
-	if (i >= sgdwMenuItems) {
+	if (i >= sgCurrentMenuIdx) {
 		return TRUE;
 	}
-	pItem = &sgpMenu[i];
-	if (!(sgpMenu[i].dwFlags & GMENU_ENABLED)) {
+	pItem = &sgpCurrentMenu[i];
+	if (!(sgpCurrentMenu[i].dwFlags & GMENU_ENABLED)) {
 		return TRUE;
 	}
 	w = gmenu_get_lfont(pItem);
@@ -395,7 +397,7 @@ BOOL gmenu_left_mouse(BOOL isDown)
 	sgpCurrItem = pItem;
 	PlaySFX(IS_TITLEMOV);
 	if (pItem->dwFlags & GMENU_SLIDER) {
-		sgbTracking = gmenu_get_mouse_slider(&dummy);
+		mouseNavigation = gmenu_get_mouse_slider(&dummy);
 		gmenu_on_mouse_move();
 	} else {
 		sgpCurrItem->fnMenu(TRUE);

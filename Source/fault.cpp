@@ -10,8 +10,9 @@ typedef struct STACK_FRAME {
 	void *pCallRet;
 } STACK_FRAME;
 
-int fault_unused = 0;
-LPTOP_LEVEL_EXCEPTION_FILTER lpTopLevelExceptionFilter = { 0 };
+LPTOP_LEVEL_EXCEPTION_FILTER lpTopLevelExceptionFilter;
+
+int fault_unused;
 
 static void *fault_set_filter(void *unused)
 {

@@ -9,23 +9,23 @@
  * Maps from tile_id to automap type.
  * BUGFIX: only the first 256 elements are ever read
  */
-WORD automaptype[512] = { 0 };
-static int AutoMapX = 0;
-static int AutoMapY = 0;
+WORD automaptype[512];
+static int AutoMapX;
+static int AutoMapY;
 /** Specifies whether the automap is enabled. */
-BOOL automapflag = 0;
-char AmShiftTab[32] = { 0 };
+BOOL automapflag;
+char AmShiftTab[32];
 /** Tracks the explored areas of the map. */
-BOOLEAN automapview[DMAXX][DMAXY] = { 0 };
+BOOLEAN automapview[DMAXX][DMAXY];
 /** Specifies the scale of the automap. */
-int AutoMapScale = 0;
-int AutoMapXOfs = 0;
-int AutoMapYOfs = 0;
-int AmLine64 = 0;
-int AmLine32 = 0;
-int AmLine16 = 0;
-int AmLine8 = 0;
-int AmLine4 = 0;
+int AutoMapScale;
+int AutoMapXOfs;
+int AutoMapYOfs;
+int AmLine64;
+int AmLine32;
+int AmLine16;
+int AmLine8;
+int AmLine4;
 
 /** color used to draw the player's arrow */
 #define COLOR_PLAYER (PAL8_ORANGE + 1)
@@ -657,7 +657,7 @@ void DrawAutomap()
 		return;
 	}
 
-	glClipY = &gpBuffer[BUFFER_WIDTH * (SCREEN_Y + VIEWPORT_HEIGHT)];
+	gpBufEnd = &gpBuffer[BUFFER_WIDTH * (SCREEN_Y + VIEWPORT_HEIGHT)];
 
 	AutoMapX = (ViewX - 16) >> 1;
 	while (AutoMapX + AutoMapXOfs < 0)

@@ -6,25 +6,25 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-BYTE gbGameLoopsPerPacket;
-DWORD gdwTurnsInTransit;
-DWORD gdwNormalMsgSize;
-DWORD gdwLargestMsgSize;
-DWORD gdwDeltaBytesSec;
+BYTE sgbNetUpdateRate;
 DWORD gdwMsgLenTbl[MAX_PLRS];
-int glpMsgTbl[MAX_PLRS];
-unsigned int sgThreadID;
-int sgdwRequestDeltaFlag;
-BOOLEAN sgbRunThread;
-BOOLEAN sgbThreadIsRunning;
-BOOLEAN sgbGotPacketOK;
-char sgbPacketCountdown;
-char sgbSyncCountdown;
-int sglGameClock = 0;
-static HANDLE sghThread = INVALID_HANDLE_VALUE;
 static CCritSect sgMemCrit;
+DWORD gdwDeltaBytesSec;
+BOOLEAN nthread_should_run;
+DWORD gdwTurnsInTransit;
+int glpMsgTbl[MAX_PLRS];
+unsigned int glpNThreadId;
+char sgbSyncCountdown;
+int turn_upper_bit;
+BOOLEAN sgbTicsOutOfSync;
+char sgbPacketCountdown;
+BOOLEAN sgbThreadIsRunning;
+DWORD gdwLargestMsgSize;
+DWORD gdwNormalMsgSize;
+int last_tick;
 
 /* data */
+static HANDLE sghThread = INVALID_HANDLE_VALUE;
 
 void nthread_terminate_game(const char *pszFcn)
 {
@@ -55,8 +55,8 @@ DWORD nthread_send_and_recv_turn(DWORD cur_turn, int turn_delta)
 	}
 	while (curTurnsInTransit++ < gdwTurnsInTransit) {
 
-		turn_tmp = sgdwRequestDeltaFlag | new_cur_turn & 0x7FFFFFFF;
-		sgdwRequestDeltaFlag = 0;
+		turn_tmp = turn_upper_bit | new_cur_turn & 0x7FFFFFFF;
+		turn_upper_bit = 0;
 		turn = turn_tmp;
 
 		if (!SNetSendTurn((char *)&turn, sizeof(turn))) {
@@ -76,33 +76,33 @@ BOOL nthread_recv_turns(BOOL *pfSendAsync)
 	*pfSendAsync = FALSE;
 	sgbPacketCountdown--;
 	if (sgbPacketCountdown) {
-		sglGameClock += 50;
+		last_tick += 50;
 		return TRUE;
 	}
 	sgbSyncCountdown--;
-	sgbPacketCountdown = gbGameLoopsPerPacket;
+	sgbPacketCountdown = sgbNetUpdateRate;
 	if (sgbSyncCountdown != 0) {
 
 		*pfSendAsync = TRUE;
-		sglGameClock += 50;
+		last_tick += 50;
 		return TRUE;
 	}
 	if (!SNetReceiveTurns(0, MAX_PLRS, (char **)glpMsgTbl, gdwMsgLenTbl, (LPDWORD)player_state)) {
 		if (DERROR() != STORM_ERROR_NO_MESSAGES_WAITING)
 			nthread_terminate_game("SNetReceiveTurns");
-		sgbGotPacketOK = FALSE;
+		sgbTicsOutOfSync = FALSE;
 		sgbSyncCountdown = 1;
 		sgbPacketCountdown = 1;
 		return FALSE;
 	} else {
-		if (!sgbGotPacketOK) {
-			sgbGotPacketOK = TRUE;
-			sglGameClock = GetTickCount();
+		if (!sgbTicsOutOfSync) {
+			sgbTicsOutOfSync = TRUE;
+			last_tick = GetTickCount();
 		}
 		sgbSyncCountdown = 4;
 		multi_msg_countdown();
 		*pfSendAsync = TRUE;
-		sglGameClock += 50;
+		last_tick += 50;
 		return TRUE;
 	}
 }
@@ -112,20 +112,20 @@ static unsigned int __stdcall nthread_handler(void *data)
 	int delta;
 	BOOL received;
 
-	if (sgbRunThread) {
+	if (nthread_should_run) {
 		while (1) {
 			sgMemCrit.Enter();
-			if (!sgbRunThread)
+			if (!nthread_should_run)
 				break;
 			nthread_send_and_recv_turn(0, 0);
 			if (nthread_recv_turns(&received))
-				delta = sglGameClock - GetTickCount();
+				delta = last_tick - GetTickCount();
 			else
 				delta = 50;
 			sgMemCrit.Leave();
 			if (delta > 0)
 				Sleep(delta);
-			if (!sgbRunThread)
+			if (!nthread_should_run)
 				return 0;
 		}
 		sgMemCrit.Leave();
@@ -135,7 +135,7 @@ static unsigned int __stdcall nthread_handler(void *data)
 
 void nthread_set_turn_upper_bit()
 {
-	sgdwRequestDeltaFlag = 0x80000000;
+	turn_upper_bit = 0x80000000;
 }
 
 void nthread_start(BOOL set_turn_upper_bit)
@@ -144,14 +144,14 @@ void nthread_start(BOOL set_turn_upper_bit)
 	DWORD largestMsgSize;
 	_SNETCAPS caps;
 
-	sglGameClock = GetTickCount();
+	last_tick = GetTickCount();
 	sgbPacketCountdown = 1;
 	sgbSyncCountdown = 1;
-	sgbGotPacketOK = TRUE;
+	sgbTicsOutOfSync = TRUE;
 	if (set_turn_upper_bit)
 		nthread_set_turn_upper_bit();
 	else
-		sgdwRequestDeltaFlag = 0;
+		turn_upper_bit = 0;
 	caps.size = 36;
 	if (!SNetGetProviderCaps(&caps)) {
 		err = TraceLastError();
@@ -161,15 +161,15 @@ void nthread_start(BOOL set_turn_upper_bit)
 	if (!caps.defaultturnsintransit)
 		gdwTurnsInTransit = 1;
 	if (caps.defaultturnssec <= 20 && caps.defaultturnssec)
-		gbGameLoopsPerPacket = 20 / caps.defaultturnssec;
+		sgbNetUpdateRate = 20 / caps.defaultturnssec;
 	else
-		gbGameLoopsPerPacket = 1;
+		sgbNetUpdateRate = 1;
 	largestMsgSize = 512;
 	if (caps.maxmessagesize < 0x200)
 		largestMsgSize = caps.maxmessagesize;
 	gdwDeltaBytesSec = caps.bytessec >> 2;
 	gdwLargestMsgSize = largestMsgSize;
-	gdwNormalMsgSize = caps.bytessec * gbGameLoopsPerPacket / 20;
+	gdwNormalMsgSize = caps.bytessec * sgbNetUpdateRate / 20;
 	gdwNormalMsgSize *= 3;
 	gdwNormalMsgSize >>= 2;
 	if (caps.maxplayers > MAX_PLRS)
@@ -177,15 +177,15 @@ void nthread_start(BOOL set_turn_upper_bit)
 	gdwNormalMsgSize /= caps.maxplayers;
 	while (gdwNormalMsgSize < 0x80) {
 		gdwNormalMsgSize *= 2;
-		gbGameLoopsPerPacket *= 2;
+		sgbNetUpdateRate *= 2;
 	}
 	if (gdwNormalMsgSize > largestMsgSize)
 		gdwNormalMsgSize = largestMsgSize;
 	if (gbMaxPlayers > 1) {
 		sgbThreadIsRunning = FALSE;
 		sgMemCrit.Enter();
-		sgbRunThread = TRUE;
-		sghThread = (HANDLE)_beginthreadex(NULL, 0, nthread_handler, NULL, 0, &sgThreadID);
+		nthread_should_run = TRUE;
+		sghThread = (HANDLE)_beginthreadex(NULL, 0, nthread_handler, NULL, 0, &glpNThreadId);
 		if (sghThread == INVALID_HANDLE_VALUE) {
 			err2 = TraceLastError();
 			app_fatal("nthread2:\n%s", err2);
@@ -196,11 +196,11 @@ void nthread_start(BOOL set_turn_upper_bit)
 
 void nthread_cleanup()
 {
-	sgbRunThread = FALSE;
+	nthread_should_run = FALSE;
 	gdwTurnsInTransit = 0;
 	gdwNormalMsgSize = 0;
 	gdwLargestMsgSize = 0;
-	if (sghThread != INVALID_HANDLE_VALUE && sgThreadID != GetCurrentThreadId()) {
+	if (sghThread != INVALID_HANDLE_VALUE && glpNThreadId != GetCurrentThreadId()) {
 		if (!sgbThreadIsRunning)
 			sgMemCrit.Leave();
 		if (WaitForSingleObject(sghThread, INFINITE) == -1) {
@@ -234,9 +234,9 @@ BOOL nthread_has_500ms_passed(BOOL unused)
 	int ticksElapsed;
 
 	currentTickCount = GetTickCount();
-	ticksElapsed = currentTickCount - sglGameClock;
+	ticksElapsed = currentTickCount - last_tick;
 	if (gbMaxPlayers == 1 && ticksElapsed > 500) {
-		sglGameClock = currentTickCount;
+		last_tick = currentTickCount;
 		ticksElapsed = 0;
 	}
 	return ticksElapsed >= 0;

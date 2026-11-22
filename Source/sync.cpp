@@ -5,11 +5,11 @@
  */
 #include "all.h"
 
-WORD sgwDelta[MAXMONSTERS];
+WORD sync_word_6AA708[MAXMONSTERS];
+int sgnMonsters;
 WORD sgwLRU[MAXMONSTERS];
-int sgnLRUScan;
-int sgnSyncItem = 0;
-int sgnSyncPInv = 0;
+int sgnSyncItem;
+int sgnSyncPInv;
 
 static void sync_one_monster()
 {
@@ -17,9 +17,9 @@ static void sync_one_monster()
 
 	for (i = 0; i < nummonsters; i++) {
 		m = monstactive[i];
-		sgwDelta[m] = abs(plr[myplr]._px - monster[m]._mx) + abs(plr[myplr]._py - monster[m]._my);
+		sync_word_6AA708[m] = abs(plr[myplr]._px - monster[m]._mx) + abs(plr[myplr]._py - monster[m]._my);
 		if (monster[m]._msquelch == 0) {
-			sgwDelta[m] += 0x1000;
+			sync_word_6AA708[m] += 0x1000;
 		} else if (sgwLRU[m] != 0) {
 			sgwLRU[m]--;
 		}
@@ -32,9 +32,9 @@ static void sync_monster_pos(TSyncMonster *p, int ndx)
 	p->_mx = monster[ndx]._mx;
 	p->_my = monster[ndx]._my;
 	p->_menemy = encode_enemy(ndx);
-	p->_mdelta = sgwDelta[ndx] > 255 ? 255 : sgwDelta[ndx];
+	p->_mdelta = sync_word_6AA708[ndx] > 255 ? 255 : sync_word_6AA708[ndx];
 
-	sgwDelta[ndx] = 0xFFFF;
+	sync_word_6AA708[ndx] = 0xFFFF;
 	sgwLRU[ndx] = monster[ndx]._msquelch == 0 ? 0xFFFF : 0xFFFE;
 }
 
@@ -48,8 +48,8 @@ static BOOL sync_monster_active(TSyncMonster *p)
 
 	for (i = 0; i < nummonsters; i++) {
 		m = monstactive[i];
-		if (sgwDelta[m] < lru && sgwLRU[m] < 0xFFFE) {
-			lru = sgwDelta[m];
+		if (sync_word_6AA708[m] < lru && sgwLRU[m] < 0xFFFE) {
+			lru = sync_word_6AA708[m];
 			ndx = monstactive[i];
 		}
 	}
@@ -71,15 +71,15 @@ static BOOL sync_monster_active2(TSyncMonster *p)
 	lru = 0xFFFE;
 
 	for (i = 0; i < nummonsters; i++) {
-		if (sgnLRUScan >= nummonsters) {
-			sgnLRUScan = 0;
+		if (sgnMonsters >= nummonsters) {
+			sgnMonsters = 0;
 		}
-		m = monstactive[sgnLRUScan];
+		m = monstactive[sgnMonsters];
 		if (sgwLRU[m] < lru) {
 			lru = sgwLRU[m];
-			ndx = monstactive[sgnLRUScan];
+			ndx = monstactive[sgnMonsters];
 		}
-		sgnLRUScan++;
+		sgnMonsters++;
 	}
 
 	if (ndx == -1) {
@@ -289,6 +289,6 @@ DWORD sync_update(int pnum, const BYTE *pbBuf)
 
 void sync_init()
 {
-	sgnLRUScan = 16 * myplr;
+	sgnMonsters = 16 * myplr;
 	memset(sgwLRU, 255, sizeof(sgwLRU));
 }

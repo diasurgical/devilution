@@ -21,7 +21,7 @@ static char hero_names[MAX_CHARACTERS + 1][PLR_NAME_LEN];
 #else
 static char hero_names[MAX_CHARACTERS][PLR_NAME_LEN];
 #endif
-BOOL gbValidSaveFile = 0;
+BOOL gbValidSaveFile;
 
 static void pfile_check_available_space(char *pszDir)
 {
@@ -765,7 +765,7 @@ void pfile_rename_temp_to_perm()
 		dwIndex++;
 		if (mpqapi_has_file(szTemp)) {
 			if (mpqapi_has_file(szPerm))
-				j_mpqapi_remove_hash_entry(szPerm);
+				mpqapi_remove_hash_entry(szPerm);
 			mpqapi_rename(szTemp, szPerm);
 		}
 	}

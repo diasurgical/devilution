@@ -9,6 +9,7 @@
 BYTE *sgpBackCel;
 int sgdwProgress;
 int progress_id;
+
 /** The colour used for the progress bar as an index into the palette. */
 const BYTE BarColor[3] = { 138, 43, 254 };
 /** The screen position of the top left corner of the progress bar. */
@@ -255,7 +256,7 @@ static void DrawProgress(int screen_x, int screen_y, int progress_id)
 	BYTE *dst;
 	int i;
 
-	dst = &gpBuffer[screen_x + nBuffWTbl[screen_y]];
+	dst = &gpBuffer[screen_x + PitchTbl[screen_y]];
 	for (i = 0; i < 22; i++) {
 		*dst = BarColor[progress_id];
 		dst += BUFFER_WIDTH;

@@ -121,6 +121,7 @@ int ObjTypeConv[] = {
 	OBJ_TORCHL2,
 	OBJ_MUSHPATCH,
 };
+
 /** Contains the data related to each object ID. */
 ObjDataStruct AllObjects[] = {
 	// clang-format off
@@ -230,8 +231,9 @@ ObjDataStruct AllObjects[] = {
 	{     -1, 0,               0,       0, -1,              THEME_NONE,              -1,                 0,          0,        0,          0, FALSE,      FALSE,     FALSE,           0,        0, FALSE     }
 	// clang-format on
 };
+
 /** Maps from object_graphic_id to object CEL name. */
-const char *ObjMasterLoadList[] = {
+const char *const ObjMasterLoadList[] = {
 	"L1Braz",
 	"L1Doors",
 	"Lever",

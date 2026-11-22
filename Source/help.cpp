@@ -5,11 +5,12 @@
  */
 #include "all.h"
 
-int help_select_line = 0;
-int unused_help = 0;
-BOOL helpflag = 0;
+int help_select_line;
+int unused_help;
+BOOL helpflag;
 int displayinghelp[22]; /* check, does nothing? */
 int HelpTop;
+
 const char gszHelpText[] = {
 #ifdef SPAWN
 	"Shareware Diablo Help|"
@@ -452,7 +453,7 @@ static void DrawHelpLine(int x, int y, char *text, char color)
 	BYTE c;
 
 	width = 0;
-	off = nBuffWTbl[SStringY[y] + 44 + SCREEN_Y] + x + 32 + PANEL_X;
+	off = PitchTbl[SStringY[y] + 44 + SCREEN_Y] + x + 32 + PANEL_X;
 	while (*text) {
 		c = gbFontTransTbl[(BYTE)*text];
 		text++;

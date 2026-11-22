@@ -5,6 +5,22 @@
  */
 #include "all.h"
 
+int qtopline;
+BOOL questlog;
+BYTE *pQLogCel;
+/** Contains the quests of the current game. */
+QuestStruct quests[MAXQUESTS];
+int qline;
+int qlist[MAXQUESTS];
+int numqlines;
+int WaterDone;
+int ReturnLvlX;
+int ReturnLvlY;
+int ReturnLvlT;
+/** current frame # for the quest pentagram selector */
+int questpentframe;
+int ReturnLvl;
+
 /** Contains the data related to each quest_id. */
 QuestData questlist[MAXQUESTS] = {
 	// clang-format off
@@ -47,7 +63,7 @@ char questxoff[7] = { 0, -1, 0, -1, -2, -1, -2 };
  * which the hover text of the cursor will be visible.
  */
 char questyoff[7] = { 0, 0, -1, -1, -1, -2, -2 };
-const char *questtrigstr[5] = {
+const char *const questtrigstr[5] = {
 	"King Leoric's Tomb",
 	"The Chamber of Bone",
 	"Maze",
@@ -72,27 +88,12 @@ int QuestGroup2[3] = { Q_BLIND, Q_ROCK, Q_BLOOD };
  * two of these three quests appear in any single player game.
  */
 int QuestGroup3[3] = { Q_MUSHROOM, Q_ZHAR, Q_ANVIL };
-/** Contains the quests of the current game. */
-QuestStruct quests[MAXQUESTS];
-int ReturnLvlX;
-int ReturnLvlY;
-int ReturnLvl;
-int ReturnLvlT;
-BOOL questlog;
-/** current frame # for the quest pentagram selector */
-int qspin;
-int qline;
-int numqlines;
 /**
  * A quest group containing the two quests Lachdanan and Warlord
  * of Blood, which ensures that exactly one of these two quests
  * appears in any single player game.
  */
 int QuestGroup4[2] = { Q_VEIL, Q_WARLORD };
-int qtopline;
-int qlist[MAXQUESTS];
-int qfade;
-BYTE *pQLogCel;
 
 void InitQuests()
 {
@@ -112,8 +113,8 @@ void InitQuests()
 	}
 
 	questlog = FALSE;
-	qspin = 1;
-	qfade = 0;
+	questpentframe = 1;
+	WaterDone = 0;
 	initiatedQuests = 0;
 
 	for (z = 0; z < MAXQUESTS; z++) {
@@ -226,11 +227,11 @@ void CheckQuests()
 			quests[Q_PWATER]._qactive = QUEST_DONE;
 			PlaySfxLoc(IS_QUESTDN, plr[myplr]._px, plr[myplr]._py);
 			LoadPalette("Levels\\L3Data\\L3pwater.pal");
-			qfade = 32;
+			WaterDone = 32;
 		}
-		if (qfade > 0) {
-			palette_update_quest_palette(qfade);
-			qfade--;
+		if (WaterDone > 0) {
+			palette_update_quest_palette(WaterDone);
+			WaterDone--;
 		}
 	} else if (plr[myplr]._pmode == PM_STAND) {
 		for (i = 0; i < MAXQUESTS; i++) {
@@ -828,7 +829,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 	BYTE c;
 
 	s = SStringY[y];
-	off = x + nBuffWTbl[SStringY[y] + 44 + SCREEN_Y] + 32 + SCREEN_X;
+	off = x + PitchTbl[SStringY[y] + 44 + SCREEN_Y] + 32 + SCREEN_X;
 	len = strlen(str);
 	k = 0;
 	if (cjustflag) {
@@ -840,7 +841,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 		off += k;
 	}
 	if (qline == y) {
-		CelDraw(cjustflag ? x + k + 12 + SCREEN_X : x + 12 + SCREEN_X, s + 205, pSPentSpn2Cels, qspin, 12);
+		CelDraw(cjustflag ? x + k + 12 + SCREEN_X : x + 12 + SCREEN_X, s + 205, pSPentSpn2Cels, questpentframe, 12);
 	}
 	for (i = 0; i < len; i++) {
 		c = fontframe[gbFontTransTbl[(BYTE)str[i]]];
@@ -851,7 +852,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 		off += fontkern[c] + 1;
 	}
 	if (qline == y) {
-		CelDraw(cjustflag ? x + k + 36 + SCREEN_X : 276 + SCREEN_X - x, s + 205, pSPentSpn2Cels, qspin, 12);
+		CelDraw(cjustflag ? x + k + 36 + SCREEN_X : 276 + SCREEN_X - x, s + 205, pSPentSpn2Cels, questpentframe, 12);
 	}
 }
 
@@ -867,7 +868,7 @@ void DrawQuestLog()
 		y += 2;
 	}
 	PrintQLString(0, 22, TRUE, "Close Quest Log", 0);
-	qspin = (qspin & 7) + 1;
+	questpentframe = (questpentframe & 7) + 1;
 }
 
 void StartQuestlog()
@@ -890,7 +891,7 @@ void StartQuestlog()
 	if (numqlines != 0)
 		qline = qtopline;
 	questlog = TRUE;
-	qspin = 1;
+	questpentframe = 1;
 }
 
 void QuestlogUp()

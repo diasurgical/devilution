@@ -5,12 +5,28 @@
  */
 #include "all.h"
 
+int trapid;
+int trapdir;
+BYTE *pObjCels[40];
+char ObjFileList[40];
+int objectactive[MAXOBJECTS];
+/** Specifies the number of active objects. */
+int nobjects;
+int leverid;
+int objectavail[MAXOBJECTS];
+ObjectStruct object[MAXOBJECTS];
+BOOL InitObjFlag;
+int numobjfiles;
+#ifdef HELLFIRE
+int dword_6DE0E0;
+#endif
+
 /** Specifies the X-coordinate delta between barrels. */
 int bxadd[8] = { -1, 0, 1, -1, 1, -1, 0, 1 };
 /** Specifies the Y-coordinate delta between barrels. */
 int byadd[8] = { -1, -1, -1, 0, 0, 1, 1, 1 };
 /** Maps from shrine_id to shrine name. */
-const char *shrinestrs[NUM_SHRINETYPE] = {
+const char *const shrinestrs[NUM_SHRINETYPE] = {
 	"Mysterious",
 	"Hidden",
 	"Gloomy",
@@ -126,6 +142,13 @@ char shrinemax[NUM_SHRINETYPE] = {
 	MAX_LVLS, // Murphy's
 #endif
 };
+/**
+ * Specifies the game type for which each shrine may appear.
+ * SHRINETYPE_ANY - 0 - sp & mp
+ * SHRINETYPE_SINGLE - 1 - sp only
+ * SHRINETYPE_MULTI - 2 - mp only
+ */
+
 BYTE shrineavail[NUM_SHRINETYPE] = {
 	SHRINETYPE_ANY,    // SHRINE_MYSTERIOUS
 	SHRINETYPE_ANY,    // SHRINE_HIDDEN
@@ -164,19 +187,8 @@ BYTE shrineavail[NUM_SHRINETYPE] = {
 	SHRINETYPE_ANY,    // SHRINE_MURPHYS
 #endif
 };
-int trapid = 0;
-int trapdir = 0;
-BYTE *pObjCels[40] = { 0 };
-char ObjFileList[40] = { 0 };
-int objectactive[MAXOBJECTS] = { 0 };
-#ifdef HELLFIRE
-int dword_6DE0E0 = 0;
-#endif
-/** Specifies the number of active objects. */
-int nobjects = 0;
-int leverid = 0;
 /** Maps from book_id to book name. */
-const char *StoryBookName[] = {
+const char *const StoryBookName[] = {
 	"The Great Conflict",
 	"The Wages of Sin are War",
 	"The Tale of the Horadrim",
@@ -196,23 +208,12 @@ const char *StoryBookName[] = {
 	"A Spellbook",
 #endif
 };
-int objectavail[MAXOBJECTS] = { 0 };
-ObjectStruct object[MAXOBJECTS] = { 0 };
-BOOL InitObjFlag = 0;
 /** Specifies the speech IDs of each dungeon type narrator book, for each player class. */
 int StoryText[3][3] = {
 	{ TEXT_BOOK11, TEXT_BOOK12, TEXT_BOOK13 },
 	{ TEXT_BOOK21, TEXT_BOOK22, TEXT_BOOK23 },
 	{ TEXT_BOOK31, TEXT_BOOK32, TEXT_BOOK33 }
 };
-int numobjfiles = 0;
-
-/**
- * Specifies the game type for which each shrine may appear.
- * SHRINETYPE_ANY - 0 - sp & mp
- * SHRINETYPE_SINGLE - 1 - sp only
- * SHRINETYPE_MULTI - 2 - mp only
- */
 
 void InitObjectGFX()
 {
@@ -294,6 +295,17 @@ DIABOOL RndLocOk(int xp, int yp)
 	if (leveltype != DTYPE_CATHEDRAL || dPiece[xp][yp] <= 126 || dPiece[xp][yp] >= 144)
 		return TRUE;
 	return FALSE;
+}
+
+static DIABOOL WallTrapLocOk(int xp, int yp)
+{
+	if (dFlags[xp][yp] & BFLAG_POPULATED)
+		return FALSE;
+
+	if (nTrapTable[dPiece[xp][yp]] != FALSE)
+		return TRUE;
+	else
+		return FALSE;
 }
 
 void InitRndLocObj(int min, int max, int objtype)
@@ -632,17 +644,6 @@ void AddL2Torches()
 				AddObject(OBJ_TORCHR, i, j - 1);
 		}
 	}
-}
-
-DIABOOL WallTrapLocOk(int xp, int yp)
-{
-	if (dFlags[xp][yp] & BFLAG_POPULATED)
-		return FALSE;
-
-	if (nTrapTable[dPiece[xp][yp]] != FALSE)
-		return TRUE;
-	else
-		return FALSE;
 }
 
 void AddObjTraps()
@@ -3471,7 +3472,7 @@ void TryDisarm(int pnum, int i)
 	DIABOOL checkflag;
 
 	if (pnum == myplr)
-		NewCursor(CURSOR_HAND);
+		SetCursor_(CURSOR_HAND);
 	if (object[i]._oTrapFlag) {
 		trapdisper = 2 * plr[pnum]._pDexterity - 5 * currlevel;
 		if (random_(154, 100) <= trapdisper) {

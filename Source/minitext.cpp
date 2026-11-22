@@ -6,21 +6,22 @@
 #include "all.h"
 
 /** Current y position of text in px */
-int qtexty = 0;
+int qtexty;
 /** Pointer to the current text being displayed */
-const char *qtextptr = NULL;
+const char *qtextptr;
 /** Time of last rendering of the text */
-int sgLastScroll = 0;
+int sgLastScroll;
 /** Specify if the quest dialog window is being shown */
-BOOLEAN qtextflag = 0;
+BOOLEAN qtextflag;
 /** Duplicate of qtextSpd */
-int qtextDelay = 0;
-/** Vertical speed of the scrolling text, see qtextDelaySpd */
-int qtextSpd = 0;
+int qtextDelay;
+/** Vertical speed of the scrolling text, see qscroll_spd_tbl */
+int qtextSpd;
 /** Graphics for the medium size font */
-BYTE *pMedTextCels = NULL;
+BYTE *pMedTextCels;
 /** Graphics for the window border */
-BYTE *pTextBoxCels = NULL;
+BYTE *pTextBoxCels;
+
 /** Maps from font index to medtexts.cel frame number. */
 const BYTE mfontframe[128] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -50,13 +51,14 @@ const BYTE mfontkern[56] = {
 	15, 8, 6, 6, 7, 10, 9, 6, 10, 10,
 	5, 5, 5, 5, 11, 12
 };
+
+/* data */
+
 /**
  * Text scroll speeds. Positive numbers will delay scrolling 1 out of n frames,
  * negative numbers will scroll 1+(-n) pixels.
  */
-int qtextDelaySpd[9] = { 2, 4, 6, 8, 0, -1, -2, -3, -4 };
-
-/* data */
+int qscroll_spd_tbl[9] = { 2, 4, 6, 8, 0, -1, -2, -3, -4 };
 
 /**
  * @brief Free the resouces used by the quest dialog window
@@ -88,7 +90,7 @@ void InitQTextMsg(int m)
 		qtextptr = alltext[m].txtstr;
 		qtextflag = TRUE;
 		qtexty = 340 + SCREEN_Y;
-		qtextSpd = qtextDelaySpd[alltext[m].txtspd - 1];
+		qtextSpd = qscroll_spd_tbl[alltext[m].txtspd - 1];
 		qtextDelay = qtextSpd;
 		sgLastScroll = GetTickCount();
 	}
@@ -122,9 +124,9 @@ void PrintQTextChr(int sx, int sy, BYTE *pCelBuff, int nCel)
 
 	/// ASSERT: assert(gpBuffer);
 
-	dst = &gpBuffer[sx + nBuffWTbl[sy]];
-	pStart = &gpBuffer[nBuffWTbl[209]];
-	pEnd = &gpBuffer[nBuffWTbl[469]];
+	dst = &gpBuffer[sx + PitchTbl[sy]];
+	pStart = &gpBuffer[PitchTbl[209]];
+	pEnd = &gpBuffer[PitchTbl[469]];
 
 #ifdef USE_ASM
 	__asm {

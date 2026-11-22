@@ -14,7 +14,7 @@ static void WGetFileArchive(HANDLE hsFile, DWORD *retries, const char *FileName)
 	if (*retries >= 5)
 		FileErrDlg(FileName);
 
-	if (hsFile && SFileGetFileArchive(hsFile, &archive) && archive != ghsMainArchive) {
+	if (hsFile && SFileGetFileArchive(hsFile, &archive) && archive != diabdat_mpq) {
 		Sleep(20);
 		(*retries)++;
 	} else if (!InsertCDDlg())
@@ -214,10 +214,4 @@ BYTE *LoadWaveFile(HANDLE hsFile, WAVEFORMATEX *pwfx, CKINFO *chunk)
 		return NULL;
 	}
 	return wave_file.buf;
-}
-
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
-void j_mem_free_dbg(void *p)
-{
-	mem_free_dbg(p);
 }

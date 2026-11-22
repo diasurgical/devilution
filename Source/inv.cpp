@@ -5,11 +5,11 @@
  */
 #include "all.h"
 
-/** Specifies the starting inventory slots for placement of 2x2 items. */
-int AP2x2Tbl[10] = { 8, 28, 6, 26, 4, 24, 2, 22, 0, 20 };
-BOOL invflag = 0;
-BYTE *pInvCels = NULL;
-BOOL drawsbarflag = 0;
+BOOL invflag;
+BYTE *pInvCels;
+BOOL drawsbarflag;
+int sgdwLastTime; // check name
+
 /**
  * Maps from inventory slot to screen position. The inventory slots are
  * arranged as follows:
@@ -104,9 +104,10 @@ const InvXY InvRect[] = {
 	{ PANEL_LEFT + 408, PANEL_TOP + 33 }  // belt
 	// clang-format on
 };
-int sgdwLastTime; // check name
 
 /* data */
+/** Specifies the starting inventory slots for placement of 2x2 items. */
+int AP2x2Tbl[10] = { 8, 28, 6, 26, 4, 24, 2, 22, 0, 20 };
 
 void FreeInvGFX()
 {
@@ -147,7 +148,7 @@ void InvDrawSlotBack(int X, int Y, int W, int H)
 
 	assert(gpBuffer);
 
-	dst = &gpBuffer[X + nBuffWTbl[Y]];
+	dst = &gpBuffer[X + PitchTbl[Y]];
 
 #ifdef USE_ASM
 	__asm {
@@ -459,8 +460,8 @@ void DrawInv()
 			        && plr[myplr].InvBody[INVLOC_HAND_LEFT]._itype != ITYPE_MACE) {
 #endif
 				InvDrawSlotBack(RIGHT_PANEL_X + 247, 160 + SCREEN_Y, 2 * INV_SLOT_SIZE_PX, 3 * INV_SLOT_SIZE_PX);
-				nLVal = 0;
-				nTrans = TRUE;
+				light_table_index = 0;
+				cel_transparency_active = TRUE;
 
 				pBuff = frame_width == INV_SLOT_SIZE_PX
 				    ? &gpBuffer[SCREENXY(RIGHT_PANEL_X + 197, SCREEN_Y)]
@@ -475,7 +476,7 @@ void DrawInv()
 				}
 #endif
 
-				nTrans = FALSE;
+				cel_transparency_active = FALSE;
 #ifdef HELLFIRE
 			}
 #endif
@@ -725,7 +726,7 @@ void DrawInvBelt()
 		    && plr[myplr].SpdList[i]._itype != ITYPE_GOLD) {
 			fi = i + 49;
 			ff = fontframe[gbFontTransTbl[fi]];
-			PrintChar(InvRect[i + SLOTXY_BELT_FIRST].X + SCREEN_X + nBuffWTbl[InvRect[i + SLOTXY_BELT_FIRST].Y + SCREEN_Y - 1] - fontkern[ff] + INV_SLOT_SIZE_PX, ff, 0);
+			PrintChar(InvRect[i + SLOTXY_BELT_FIRST].X + SCREEN_X + PitchTbl[InvRect[i + SLOTXY_BELT_FIRST].Y + SCREEN_Y - 1] - fontkern[ff] + INV_SLOT_SIZE_PX, ff, 0);
 		}
 	}
 }
@@ -2075,7 +2076,7 @@ void InvGetItem(int pnum, int ii)
 #ifdef HELLFIRE
 		if (!cursor_updated)
 #endif
-			NewCursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
+			SetCursor_(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	}
 }
 

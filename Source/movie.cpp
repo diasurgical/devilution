@@ -7,9 +7,9 @@
 #include "../3rdParty/Storm/Source/storm.h"
 
 /** Should the movie continue playing. */
-BYTE movie_playing = 0;
+BYTE movie_playing;
 /** Should the movie play in a loop. */
-BOOL loop_movie = 0;
+BOOL loop_movie;
 
 /**
  * @brief Start playback of a given video.
@@ -21,7 +21,7 @@ void play_movie(const char *pszMovie, BOOL user_can_close)
 	WNDPROC saveProc;
 	HANDLE video_stream;
 
-	if (!bActive) {
+	if (!gbActive) {
 		return;
 	}
 
@@ -37,7 +37,7 @@ void play_movie(const char *pszMovie, BOOL user_can_close)
 	if (video_stream) {
 		MSG Msg;
 		while (video_stream) {
-			if (!bActive || user_can_close && !movie_playing)
+			if (!gbActive || user_can_close && !movie_playing)
 				break;
 			while (PeekMessage(&Msg, NULL, 0, 0, PM_REMOVE)) {
 				if (Msg.message != WM_QUIT) {

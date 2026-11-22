@@ -5,7 +5,7 @@
  */
 #include "all.h"
 
-static TMsg *sgpTimedMsgHead = NULL;
+static TMsg *sgpTimedMsgHead;
 
 int tmsg_get(BYTE *pbMsg, DWORD dwMaxLen)
 {

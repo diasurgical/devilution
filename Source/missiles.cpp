@@ -5,18 +5,19 @@
  */
 #include "all.h"
 
+int missileactive[MAXMISSILES];
+int missileavail[MAXMISSILES];
+MissileStruct missile[MAXMISSILES];
+int nummissiles;
+BOOL ManashieldFlag;
+ChainStruct chain[MAXMISSILES];
+BOOL MissilePreFlag;
+int numchains;
+
 /** Maps from direction to X-offset. */
 int XDirAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 };
 /** Maps from direction to Y-offset. */
 int YDirAdd[8] = { 1, 1, 1, 0, -1, -1, -1, 0 };
-int missileactive[MAXMISSILES] = { 0 };
-int missileavail[MAXMISSILES] = { 0 };
-MissileStruct missile[MAXMISSILES] = { 0 };
-int nummissiles = 0;
-BOOL ManashieldFlag = 0;
-ChainStruct chain[MAXMISSILES] = { 0 };
-BOOL MissilePreFlag = 0;
-int numchains = 0;
 #ifdef HELLFIRE
 int CrawlNum[19] = { 0, 3, 12, 45, 94, 159, 240, 337, 450, 579, 724, 885, 1062, 1255, 1464, 1689, 1930, 2187, 2460 };
 #endif
@@ -3177,7 +3178,7 @@ void AddHealOther(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_HEALOTHER);
 	if (id == myplr)
-		NewCursor(CURSOR_HEALOTHER);
+		SetCursor_(CURSOR_HEALOTHER);
 }
 
 void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
@@ -3214,7 +3215,7 @@ void AddIdentify(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 			sbookflag = FALSE;
 		if (!invflag)
 			invflag = TRUE;
-		NewCursor(CURSOR_IDENTIFY);
+		SetCursor_(CURSOR_IDENTIFY);
 	}
 }
 
@@ -3361,7 +3362,7 @@ void AddRepair(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 			sbookflag = FALSE;
 		if (!invflag)
 			invflag = TRUE;
-		NewCursor(CURSOR_REPAIR);
+		SetCursor_(CURSOR_REPAIR);
 	}
 }
 
@@ -3374,7 +3375,7 @@ void AddRecharge(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 			sbookflag = FALSE;
 		if (!invflag)
 			invflag = TRUE;
-		NewCursor(CURSOR_RECHARGE);
+		SetCursor_(CURSOR_RECHARGE);
 	}
 }
 
@@ -3383,7 +3384,7 @@ void AddDisarm(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_DISARM);
 	if (id == myplr)
-		NewCursor(CURSOR_DISARM);
+		SetCursor_(CURSOR_DISARM);
 }
 
 void AddApoca(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
@@ -3513,7 +3514,7 @@ void AddResurrect(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 {
 	UseMana(id, SPL_RESURRECT);
 	if (id == myplr)
-		NewCursor(CURSOR_RESURRECT);
+		SetCursor_(CURSOR_RESURRECT);
 	missile[mi]._miDelFlag = TRUE;
 }
 
@@ -3533,7 +3534,7 @@ void AddTelekinesis(int mi, int sx, int sy, int dx, int dy, int midir, char mien
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_TELEKINESIS);
 	if (id == myplr)
-		NewCursor(CURSOR_TELEKINESIS);
+		SetCursor_(CURSOR_TELEKINESIS);
 }
 
 void AddBoneSpirit(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)

@@ -6,6 +6,20 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+/** Contains the audio channels used for playback of sounds. */
+LPDIRECTSOUNDBUFFER DSBs[8];
+LPDIRECTSOUND sglpDS;
+BOOLEAN gbSndInited;
+int sglMusicVolume;
+int sglSoundVolume;
+/** Provides a handle to the dynamic library dsound.dll. */
+HMODULE hDsound_dll;
+/** Specifies whether background music is enabled. */
+HANDLE sghMusic;
+LPDIRECTSOUNDBUFFER sglpDSB;
+
+/* data */
+
 BOOLEAN gbMusicOn = TRUE;
 /** Specifies whether sound effects are enabled. */
 BOOLEAN gbSoundOn = TRUE;
@@ -13,19 +27,8 @@ BOOLEAN gbSoundOn = TRUE;
 BOOLEAN gbDupSounds = TRUE;
 /** Specifies the active background music track id. */
 int sgnMusicTrack = NUM_MUSIC;
-/** Contains the audio channels used for playback of sounds. */
-LPDIRECTSOUNDBUFFER DSBs[8] = { 0 };
-LPDIRECTSOUND sglpDS = { 0 };
-BOOLEAN gbSndInited = 0;
-int sglMusicVolume = 0;
-int sglSoundVolume = 0;
-/** Provides a handle to the dynamic library dsound.dll. */
-HMODULE hDsound_dll = 0;
-/** Specifies whether background music is enabled. */
-HANDLE sghMusic = 0;
-LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
 /** Maps from track ID to track name. */
-const char *sgszMusicTracks[NUM_MUSIC] = {
+const char *const sgszMusicTracks[NUM_MUSIC] = {
 #ifdef SPAWN
 	"Music\\sTowne.wav",
 	"Music\\sLvlA.wav",
@@ -56,8 +59,6 @@ char unk_volume[4][2] = {
 	{ 30, -31 },
 	{ 30, -31 }
 };
-
-/* data */
 
 void snd_update(BOOL bStopAll)
 {
@@ -269,7 +270,7 @@ TSnd *sound_file_load(const char *path)
 	if (error_code != DS_OK)
 		DSErrMsg(error_code, 325, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
 
-	j_mem_free_dbg((void *)wave_file);
+	mem_free_dbg((void *)wave_file);
 	WCloseFile(file);
 
 	return pSnd;

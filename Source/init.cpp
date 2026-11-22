@@ -7,23 +7,27 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 
-char gszVersionNumber[MAX_PATH] = "internal version unknown";
-char gszProductName[MAX_PATH] = "Diablo v1.09";
-_SNETVERSIONDATA gVersion;
+_SNETVERSIONDATA fileinfo;
 /** True if the game is the current active window */
-int bActive;
+int gbActive;
 /** Specifies the path to diablo.exe. */
-char sgszProgramName[MAX_PATH];
+char diablo_exe_path[MAX_PATH];
 /** A handle to an unused MPQ archive. */
-HANDLE hfArchive;
+HANDLE hellfire_mpq;
 /** Specifies the path to patch_rt.mpq. */
-char sgszPatchArchiveName[MAX_PATH];
+char patch_rt_mpq_path[MAX_PATH];
+/** The current input handler function */
+WNDPROC CurrentProc;
 /** A handle to the diabdat.mpq archive. */
-HANDLE ghsMainArchive;
+HANDLE diabdat_mpq;
 /** Specifies the path to diabdat.mpq. */
-char sgszMainArchiveName[MAX_PATH];
+char diabdat_mpq_path[MAX_PATH];
 /** A handle to the patch_rt.mpq archive. */
-HANDLE sghsPatchArchive;
+HANDLE patch_rt_mpq;
+/** Specifies whether the MS Office Shortcut Bar was killed. */
+BOOL killed_mom_parent;
+/** Stores the previous state of the screensaver. */
+BOOLEAN screensaver_enabled_prev;
 #ifdef HELLFIRE
 char hellfire_mpq_path[MAX_PATH];
 char hfmonk_mpq_path[MAX_PATH];
@@ -41,14 +45,11 @@ HANDLE hfvoice_mpq;
 HANDLE hfopt1_mpq;
 HANDLE hfopt2_mpq;
 #endif
-/** Specifies whether the MS Office Shortcut Bar was killed. */
-BOOL gbMomParent;
-/** Stores the previous state of the screensaver. */
-BOOLEAN gbSaveActive;
-/** The current input handler function */
-WNDPROC CurrentProc;
 
 /* data */
+
+char gszVersionNumber[MAX_PATH] = "internal version unknown";
+char gszProductName[MAX_PATH] = "Diablo v1.09";
 
 static void init_run_office(char *dir)
 {
@@ -112,7 +113,7 @@ static void init_kill_mom_parent()
 	handle = init_find_mom_parent();
 	if (handle != NULL) {
 		PostMessage(handle, WM_CLOSE, 0, 0);
-		gbMomParent = TRUE;
+		killed_mom_parent = TRUE;
 	}
 }
 
@@ -133,11 +134,11 @@ static void init_run_office_from_start_menu()
 {
 	LPITEMIDLIST idl;
 
-	if (!gbMomParent) {
+	if (!killed_mom_parent) {
 		return;
 	}
 
-	gbMomParent = FALSE;
+	killed_mom_parent = FALSE;
 	char szPath[256] = ""; /// BUGFIX: size should be at least 'MAX_PATH'
 	idl = NULL;
 
@@ -167,10 +168,10 @@ static void init_disable_screensaver(BOOLEAN disable)
 		cbData = 16;
 		success = RegQueryValueEx(phkResult, "ScreenSaveActive", NULL, &Type, (LPBYTE)Data, &cbData);
 		if (success == ERROR_SUCCESS)
-			gbSaveActive = Data[0] != '0';
+			screensaver_enabled_prev = Data[0] != '0';
 		enabled = FALSE;
 	} else {
-		enabled = gbSaveActive;
+		enabled = screensaver_enabled_prev;
 	}
 
 	Data[0] = enabled ? '1' : '0';
@@ -185,17 +186,17 @@ void init_cleanup(BOOL show_cursor)
 	init_disable_screensaver(FALSE);
 	init_run_office_from_start_menu();
 
-	if (ghsMainArchive) {
-		SFileCloseArchive(ghsMainArchive);
-		ghsMainArchive = NULL;
+	if (diabdat_mpq) {
+		SFileCloseArchive(diabdat_mpq);
+		diabdat_mpq = NULL;
 	}
-	if (sghsPatchArchive) {
-		SFileCloseArchive(sghsPatchArchive);
-		sghsPatchArchive = NULL;
+	if (patch_rt_mpq) {
+		SFileCloseArchive(patch_rt_mpq);
+		patch_rt_mpq = NULL;
 	}
-	if (hfArchive) {
-		SFileCloseArchive(hfArchive);
-		hfArchive = NULL;
+	if (hellfire_mpq) {
+		SFileCloseArchive(hellfire_mpq);
+		hellfire_mpq = NULL;
 	}
 #ifdef HELLFIRE
 	if (hfmonk_mpq) {
@@ -342,11 +343,11 @@ static void init_get_file_info()
 	DWORD dwHandle;
 	VS_FIXEDFILEINFO *lpBuffer;
 
-	if (GetModuleFileName(ghInst, sgszProgramName, sizeof(sgszProgramName))) {
-		dwLen = GetFileVersionInfoSize(sgszProgramName, &dwHandle);
+	if (GetModuleFileName(ghInst, diablo_exe_path, sizeof(diablo_exe_path))) {
+		dwLen = GetFileVersionInfoSize(diablo_exe_path, &dwHandle);
 		if (dwLen) {
 			pBlock = DiabloAllocPtr(dwLen);
-			if (GetFileVersionInfo(sgszProgramName, 0, dwLen, pBlock)) {
+			if (GetFileVersionInfo(diablo_exe_path, 0, dwLen, pBlock)) {
 				if (VerQueryValue(pBlock, "\\", (LPVOID *)&lpBuffer, &uBytes))
 					sprintf(
 					    gszVersionNumber,
@@ -367,27 +368,27 @@ static void init_archives()
 #ifdef COPYPROT
 	int result;
 #endif
-	memset(&gVersion, 0, sizeof(gVersion));
-	gVersion.size = sizeof(gVersion);
-	gVersion.versionstring = gszVersionNumber;
-	gVersion.executablefile = sgszProgramName;
-	gVersion.originalarchivefile = sgszMainArchiveName;
-	gVersion.patcharchivefile = sgszPatchArchiveName;
+	memset(&fileinfo, 0, sizeof(fileinfo));
+	fileinfo.size = sizeof(fileinfo);
+	fileinfo.versionstring = gszVersionNumber;
+	fileinfo.executablefile = diablo_exe_path;
+	fileinfo.originalarchivefile = diabdat_mpq_path;
+	fileinfo.patcharchivefile = patch_rt_mpq_path;
 	init_get_file_info();
 #ifdef COPYPROT
 	while (1) {
 #endif
 #ifdef SPAWN
-		ghsMainArchive = init_test_access(sgszMainArchiveName, "\\spawn.mpq", "DiabloSpawn", 1000, FS_PC);
+		diabdat_mpq = init_test_access(diabdat_mpq_path, "\\spawn.mpq", "DiabloSpawn", 1000, FS_PC);
 #else
 #ifdef COPYPROT
-	ghsMainArchive = init_test_access(sgszMainArchiveName, "\\diabdat.mpq", "DiabloCD", 1000, FS_CD);
+	diabdat_mpq = init_test_access(diabdat_mpq_path, "\\diabdat.mpq", "DiabloCD", 1000, FS_CD);
 #else
-	ghsMainArchive = init_test_access(sgszMainArchiveName, "\\diabdat.mpq", "DiabloCD", 1000, FS_PC);
+	diabdat_mpq = init_test_access(diabdat_mpq_path, "\\diabdat.mpq", "DiabloCD", 1000, FS_PC);
 #endif
 #endif
 #ifdef COPYPROT
-		if (ghsMainArchive != NULL)
+		if (diabdat_mpq != NULL)
 			break;
 		UiCopyProtError(&result);
 		if (result == COPYPROT_CANCEL)
@@ -402,12 +403,12 @@ static void init_archives()
 #endif
 	WCloseFile(fh);
 #ifdef SPAWN
-	sghsPatchArchive = init_test_access(sgszPatchArchiveName, "\\patch_sh.mpq", "DiabloSpawn", 2000, FS_PC);
+	patch_rt_mpq = init_test_access(patch_rt_mpq_path, "\\patch_sh.mpq", "DiabloSpawn", 2000, FS_PC);
 #else
-	sghsPatchArchive = init_test_access(sgszPatchArchiveName, "\\patch_rt.mpq", "DiabloInstall", 2000, FS_PC);
+	patch_rt_mpq = init_test_access(patch_rt_mpq_path, "\\patch_rt.mpq", "DiabloInstall", 2000, FS_PC);
 #endif
 #ifdef HELLFIRE
-	hfArchive = init_test_access(hellfire_mpq_path, "\\hellfire.mpq", "DiabloInstall", 8000, FS_PC);
+	hellfire_mpq = init_test_access(hellfire_mpq_path, "\\hellfire.mpq", "DiabloInstall", 8000, FS_PC);
 	hfmonk_mpq = init_test_access(hfmonk_mpq_path, "\\hfmonk.mpq", "DiabloInstall", 8100, FS_PC);
 	hfbard_mpq = init_test_access(hfbard_mpq_path, "\\hfbard.mpq", "DiabloInstall", 8110, FS_PC);
 	hfbarb_mpq = init_test_access(hfbarb_mpq_path, "\\hfbarb.mpq", "DiabloInstall", 8120, FS_PC);
@@ -460,22 +461,22 @@ void init_create_window(int nCmdShow)
 	init_disable_screensaver(TRUE);
 }
 
-static void init_activate_window(HWND hWnd, BOOL bActivate)
+static void init_activate_window(HWND hWnd, BOOL bActive)
 {
 	LONG dwNewLong;
 
-	bActive = bActivate;
-	UiAppActivate(bActivate);
+	gbActive = bActive;
+	UiAppActivate(bActive);
 	dwNewLong = GetWindowLong(hWnd, GWL_STYLE);
 
-	if (bActive && fullscreen)
+	if (gbActive && fullscreen)
 		dwNewLong &= ~WS_SYSMENU;
 	else
 		dwNewLong |= WS_SYSMENU;
 
 	SetWindowLong(hWnd, GWL_STYLE, dwNewLong);
 
-	if (bActive) {
+	if (gbActive) {
 		force_redraw = 255;
 		ResetPal();
 	}
