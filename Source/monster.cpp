@@ -5618,6 +5618,9 @@ void ProcessMonsters()
 			case MM_ATTACK:
 				raflag = M_DoAttack(mi);
 				break;
+			case MM_RATTACK:
+				raflag = M_DoRAttack(mi);
+				break;
 			case MM_GOTHIT:
 				raflag = M_DoGotHit(mi);
 				break;
@@ -5632,9 +5635,6 @@ void ProcessMonsters()
 				break;
 			case MM_FADEOUT:
 				raflag = M_DoFadeout(mi);
-				break;
-			case MM_RATTACK:
-				raflag = M_DoRAttack(mi);
 				break;
 			case MM_SPSTAND:
 				raflag = M_DoSpStand(mi);
