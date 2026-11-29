@@ -2073,9 +2073,15 @@ void StartPlayerKill(int pnum, int earflag)
 #endif
 	}
 
+#ifdef HELLFIRE
 	if (p->_pgfxnum) {
 		p->_pgfxnum = 0;
 		p->_pGFXLoad = 0;
+#else
+	if (plr[pnum]._pgfxnum) {
+		plr[pnum]._pgfxnum = 0;
+		plr[pnum]._pGFXLoad = 0;
+#endif
 		SetPlrAnims(pnum);
 	}
 
@@ -2110,7 +2116,11 @@ void StartPlayerKill(int pnum, int earflag)
 
 			if (pcurs >= CURSOR_FIRSTITEM) {
 				PlrDeadItem(pnum, &p->HoldItem, 0, 0);
+#ifdef HELLFIRE
 				SetCursor_(CURSOR_HAND);
+#else
+				NewCursor(CURSOR_HAND);
+#endif
 			}
 
 			if (!diablolevel) {
