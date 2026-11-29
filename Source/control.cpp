@@ -1068,6 +1068,12 @@ void DrawPanelBox(int x, int y, int w, int h, int sx, int sy)
 #endif
 }
 
+/* In 1.09b this call goes through a one-line wrapper (name not known). */
+static void j_ClearPanel()
+{
+	ClearPanel();
+}
+
 /**
  * Draws a section of the empty flask cel on top of the panel to create the illusion
  * of the flask getting empty. This function takes a cel and draws a
@@ -1361,7 +1367,7 @@ void InitControlPan()
 	chrbtnactive = FALSE;
 	pDurIcons = LoadFileInMem("Items\\DurIcons.CEL", NULL);
 	strcpy(infostr, "");
-	ClearPanel();
+	j_ClearPanel();
 	drawhpflag = TRUE;
 	drawmanaflag = TRUE;
 	chrflag = FALSE;
