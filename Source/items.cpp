@@ -5987,10 +5987,10 @@ static void NextItemRecord(int i)
 		return;
 	}
 
-	itemrecord[i].dwTimestamp = itemrecord[gnNumGetRecords].dwTimestamp;
+	itemrecord[i].nIndex = itemrecord[gnNumGetRecords].nIndex;
 	itemrecord[i].nSeed = itemrecord[gnNumGetRecords].nSeed;
 	itemrecord[i].wCI = itemrecord[gnNumGetRecords].wCI;
-	itemrecord[i].nIndex = itemrecord[gnNumGetRecords].nIndex;
+	itemrecord[i].dwTimestamp = itemrecord[gnNumGetRecords].dwTimestamp;
 }
 
 BOOL GetItemRecord(int nSeed, WORD wCI, int nIndex)

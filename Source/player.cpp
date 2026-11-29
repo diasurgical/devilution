@@ -443,20 +443,20 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(plr_gfx_flag & 0x1)) { //STAND
 		plr_gfx_flag |= 0x1;
-		if (GetPlrGFXSize("ST") > GetPlrGFXSize("AS")) {
-			plr_sframe_size = GetPlrGFXSize("ST"); //TOWN
-		} else {
+		if (GetPlrGFXSize("AS") > GetPlrGFXSize("ST")) {
 			plr_sframe_size = GetPlrGFXSize("AS"); //DUNGEON
+		} else {
+			plr_sframe_size = GetPlrGFXSize("ST"); //TOWN
 		}
 	}
 	plr[pnum]._pNData = DiabloAllocPtr(plr_sframe_size);
 
 	if (!(plr_gfx_flag & 0x2)) { //WALK
 		plr_gfx_flag |= 0x2;
-		if (GetPlrGFXSize("WL") > GetPlrGFXSize("AW")) {
-			plr_wframe_size = GetPlrGFXSize("WL"); //TOWN
-		} else {
+		if (GetPlrGFXSize("AW") > GetPlrGFXSize("WL")) {
 			plr_wframe_size = GetPlrGFXSize("AW"); //DUNGEON
+		} else {
+			plr_wframe_size = GetPlrGFXSize("WL"); //TOWN
 		}
 	}
 	plr[pnum]._pWData = DiabloAllocPtr(plr_wframe_size);
