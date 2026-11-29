@@ -3113,7 +3113,7 @@ BOOL PlrHitPlr(int pnum, char p)
 
 	hit = random_(4, 100);
 
-	hper = (plr[pnum]._pDexterity >> 1) + plr[pnum]._pLevel + 50 - (plr[p]._pIBonusAC + plr[p]._pIAC + plr[p]._pDexterity / 5);
+	hper = (plr[pnum]._pDexterity >> 1) + plr[pnum]._pLevel + 50 - (plr[p]._pIAC + plr[p]._pIBonusAC + plr[p]._pDexterity / 5);
 
 	if (plr[pnum]._pClass == PC_WARRIOR) {
 		hper += 20;
