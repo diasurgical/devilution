@@ -6618,7 +6618,7 @@ addr = 0x44CC0A
 size = 0xED
 
 [[func]]
-name = "WallTrapLocOk"
+name = "TorchLocOK"
 addr = 0x44CCF7
 size = 0x12
 
@@ -6628,7 +6628,7 @@ addr = 0x44CD09
 size = 0x18E
 
 [[func]]
-name = "TorchLocOK"
+name = "WallTrapLocOk"
 addr = 0x44CE97
 size = 0x24
 
