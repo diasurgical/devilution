@@ -20,7 +20,7 @@ TSFX *sgpStreamSFX;
  * d: Death
  * s: Special
  */
-const char MonstSndChar[] = { 'a', 'h', 'd', 's' };
+const char MonstSndChar[] = "ahds";
 
 /* data */
 /** List of all sounds, except monsters and music */
