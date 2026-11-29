@@ -1,6 +1,7 @@
-[![Build Status](https://circleci.com/gh/diasurgical/devilution.svg?style=svg)](https://circleci.com/gh/diasurgical/devilution)
-[![Build Status](https://www.travis-ci.com/diasurgical/devilution.svg?branch=master)](https://www.travis-ci.com/diasurgical/devilution)
-[![Build status](https://ci.appveyor.com/api/projects/status/ce9wnf46gqqk6prp?svg=true)](https://ci.appveyor.com/project/AJenbo/devilution)
+[![VC6 Build](https://github.com/diasurgical/devilution/actions/workflows/vc6.yml/badge.svg)](https://github.com/diasurgical/devilution/actions/workflows/vc6.yml)
+[![Linux Build](https://github.com/diasurgical/devilution/actions/workflows/build_linux.yml/badge.svg)](https://github.com/diasurgical/devilution/actions/workflows/build_linux.yml)
+[![Windows Build](https://github.com/diasurgical/devilution/actions/workflows/build_windows.yml/badge.svg)](https://github.com/diasurgical/devilution/actions/workflows/build_windows.yml)
+[![macOS Build](https://github.com/diasurgical/devilution/actions/workflows/build_mac.yml/badge.svg)](https://github.com/diasurgical/devilution/actions/workflows/build_mac.yml)
 [![Downloads](https://img.shields.io/github/downloads/diasurgical/devilution/total.svg)](https://github.com/diasurgical/devilution/releases)
 [![github stars](https://img.shields.io/github/stars/diasurgical/devilution.svg)](https://github.com/diasurgical/devilution/stargazers)
 

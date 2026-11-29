@@ -5,19 +5,24 @@ on:
     branches:
       - master
   pull_request:
-    
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   xcode:
-    runs-on: macos-11
+    runs-on: macos-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: Install dependencies
         run: brew install mingw-w64
 
       - name: Build
-        run: make -j8
-
-      
+        run: make -j"$(sysctl -n hw.ncpu)"
