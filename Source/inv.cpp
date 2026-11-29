@@ -2076,7 +2076,7 @@ void InvGetItem(int pnum, int ii)
 #ifdef HELLFIRE
 		if (!cursor_updated)
 #endif
-			SetCursor_(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
+			NewCursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	}
 }
 

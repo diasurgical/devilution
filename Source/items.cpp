@@ -3564,7 +3564,7 @@ void CheckIdentify(int pnum, int cii)
 	CalcPlrInv(pnum, TRUE);
 
 	if (pnum == myplr)
-		SetCursor_(CURSOR_HAND);
+		NewCursor(CURSOR_HAND);
 }
 
 static void RepairItem(ItemStruct *i, int lvl)
@@ -3616,7 +3616,7 @@ void DoRepair(int pnum, int cii)
 	CalcPlrInv(pnum, TRUE);
 
 	if (pnum == myplr)
-		SetCursor_(CURSOR_HAND);
+		NewCursor(CURSOR_HAND);
 }
 
 static void RechargeItem(ItemStruct *i, int r)
@@ -3654,7 +3654,7 @@ void DoRecharge(int pnum, int cii)
 	}
 
 	if (pnum == myplr)
-		SetCursor_(CURSOR_HAND);
+		NewCursor(CURSOR_HAND);
 }
 
 #ifdef HELLFIRE
