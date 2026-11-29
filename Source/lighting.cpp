@@ -9,12 +9,12 @@ LightListStruct VisionList[MAXVISION];
 BYTE lightactive[MAXLIGHTS];
 LightListStruct LightList[MAXLIGHTS];
 int numlights;
-BYTE lightradius[16][128];
+BYTE LightLvls[16][128];
 BOOL dovision;
 int numvision;
 char lightmax;
 BOOL dolighting;
-BYTE lightblock[64][16][16];
+BYTE Dist[64][16][16];
 int visionid;
 BYTE *pLightTbl;
 BOOL lightflag;
@@ -563,19 +563,19 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 #endif
 		dLight[nXPos][nYPos] = 0;
 #ifdef HELLFIRE
-	} else if (dLight[nXPos][nYPos] > lightradius[nRadius][0]) {
-		dLight[nXPos][nYPos] = lightradius[nRadius][0];
+	} else if (dLight[nXPos][nYPos] > LightLvls[nRadius][0]) {
+		dLight[nXPos][nYPos] = LightLvls[nRadius][0];
 #endif
 	}
 
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < min_y; y++) {
 		for (x = 1; x < max_x; x++) {
-			radius_block = lightblock[mult][y][x];
+			radius_block = Dist[mult][y][x];
 			if (radius_block < 128) {
 				temp_x = nXPos + x;
 				temp_y = nYPos + y;
-				v = lightradius[nRadius][radius_block];
+				v = LightLvls[nRadius][radius_block];
 #ifndef HELLFIRE
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
@@ -588,11 +588,11 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < max_y; y++) {
 		for (x = 1; x < max_x; x++) {
-			radius_block = lightblock[mult][y + block_y][x + block_x];
+			radius_block = Dist[mult][y + block_y][x + block_x];
 			if (radius_block < 128) {
 				temp_x = nXPos + y;
 				temp_y = nYPos - x;
-				v = lightradius[nRadius][radius_block];
+				v = LightLvls[nRadius][radius_block];
 #ifndef HELLFIRE
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
@@ -605,11 +605,11 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < max_y; y++) {
 		for (x = 1; x < min_x; x++) {
-			radius_block = lightblock[mult][y + block_y][x + block_x];
+			radius_block = Dist[mult][y + block_y][x + block_x];
 			if (radius_block < 128) {
 				temp_x = nXPos - x;
 				temp_y = nYPos - y;
-				v = lightradius[nRadius][radius_block];
+				v = LightLvls[nRadius][radius_block];
 #ifndef HELLFIRE
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
@@ -622,11 +622,11 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < min_y; y++) {
 		for (x = 1; x < min_x; x++) {
-			radius_block = lightblock[mult][y + block_y][x + block_x];
+			radius_block = Dist[mult][y + block_y][x + block_x];
 			if (radius_block < 128) {
 				temp_x = nXPos - y;
 				temp_y = nYPos + x;
-				v = lightradius[nRadius][radius_block];
+				v = LightLvls[nRadius][radius_block];
 #ifndef HELLFIRE
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
@@ -972,10 +972,10 @@ void MakeLightTable()
 	for (j = 0; j < 16; j++) {
 		for (i = 0; i < 128; i++) {
 			if (i > (j + 1) * 8) {
-				lightradius[j][i] = 15;
+				LightLvls[j][i] = 15;
 			} else {
 				fs = (double)15 * i / ((double)8 * (j + 1));
-				lightradius[j][i] = (BYTE)(fs + 0.5);
+				LightLvls[j][i] = (BYTE)(fs + 0.5);
 			}
 		}
 	}
@@ -986,12 +986,12 @@ void MakeLightTable()
 			fa = (sqrt((double)(16 - j))) / 128;
 			fa *= fa;
 			for (i = 0; i < 128; i++) {
-				lightradius[15 - j][i] = 15 - (BYTE)(fa * (double)((128 - i) * (128 - i)));
-				if (lightradius[15 - j][i] > 15)
-					lightradius[15 - j][i] = 0;
-				lightradius[15 - j][i] = lightradius[15 - j][i] - (BYTE)((15 - j) / 2);
-				if (lightradius[15 - j][i] > 15)
-					lightradius[15 - j][i] = 0;
+				LightLvls[15 - j][i] = 15 - (BYTE)(fa * (double)((128 - i) * (128 - i)));
+				if (LightLvls[15 - j][i] > 15)
+					LightLvls[15 - j][i] = 0;
+				LightLvls[15 - j][i] = LightLvls[15 - j][i] - (BYTE)((15 - j) / 2);
+				if (LightLvls[15 - j][i] > 15)
+					LightLvls[15 - j][i] = 0;
 			}
 		}
 	}
@@ -1003,7 +1003,7 @@ void MakeLightTable()
 					fs = (BYTE)sqrt((8 * l - i) * (8 * l - i) + (8 * k - j) * (8 * k - j));
 					fs += fs < 0 ? -0.5 : 0.5;
 
-					lightblock[j * 8 + i][k][l] = fs;
+					Dist[j * 8 + i][k][l] = fs;
 				}
 			}
 		}

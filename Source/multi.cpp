@@ -14,11 +14,11 @@ DWORD gdwHistTicks;
 TBuffer sgHiPriBuf;
 char szPlayerDescript[128];
 WORD sgwPackPlrOffsetTbl[MAX_PLRS];
-PkPlayerStruct netplr[MAX_PLRS];
-BOOLEAN sgbPlayerTurnBitTbl[MAX_PLRS];
+PkPlayerStruct sgPackPlr[MAX_PLRS];
+BOOLEAN sgbGameJoiner[MAX_PLRS];
 BOOLEAN sgbPlayerLeftGameTbl[MAX_PLRS];
-int sgbSentThisCycle;
-BOOL gbShouldValidatePackage;
+int sgnTurnCnt;
+BOOL sgbSentThisCycle;
 BYTE gbActivePlayers;
 BOOLEAN gbGameDestroyed;
 BOOLEAN sgbSendDeltaTbl[MAX_PLRS];
@@ -189,8 +189,8 @@ void NetSendHiPri(BYTE *pbMsg, BYTE bLen)
 		multi_copy_packet(&sgHiPriBuf, pbMsg, bLen);
 		multi_send_packet(pbMsg, bLen);
 	}
-	if (!gbShouldValidatePackage) {
-		gbShouldValidatePackage = TRUE;
+	if (!sgbSentThisCycle) {
+		sgbSentThisCycle = TRUE;
 		NetRecvPlrData(&pkt);
 		size = gdwNormalMsgSize - sizeof(TPktHdr);
 		hipri_body = multi_recv_packet(&sgHiPriBuf, pkt.body, &size);
@@ -257,11 +257,11 @@ static void multi_parse_turn(int pnum, int turn)
 	if (turn >> 31)
 		multi_handle_turn_upper_bit(pnum);
 	absTurns = turn & 0x7FFFFFFF;
-	if (sgbSentThisCycle < gdwTurnsInTransit + absTurns) {
+	if (sgnTurnCnt < gdwTurnsInTransit + absTurns) {
 		if (absTurns >= 0x7FFFFFFF)
 			absTurns &= 0xFFFF;
-		sgbSentThisCycle = absTurns + gdwTurnsInTransit;
-		sgdwGameLoops = 4 * absTurns * sgbNetUpdateRate;
+		sgnTurnCnt = absTurns + gdwTurnsInTransit;
+		sgdwGameLoops = 4 * absTurns * gbGameLoopsPerPacket;
 	}
 }
 
@@ -438,7 +438,7 @@ int multi_handle_delta()
 		}
 	}
 
-	sgbSentThisCycle = nthread_send_and_recv_turn(sgbSentThisCycle, 1);
+	sgnTurnCnt = nthread_send_and_recv_turn(sgnTurnCnt, 1);
 	if (!nthread_recv_turns(&received)) {
 		multi_begin_timeout();
 		return FALSE;
@@ -446,11 +446,11 @@ int multi_handle_delta()
 
 	sgbTimeout = FALSE;
 	if (received) {
-		if (!gbShouldValidatePackage) {
+		if (!sgbSentThisCycle) {
 			NetSendHiPri(0, 0);
-			gbShouldValidatePackage = FALSE;
+			sgbSentThisCycle = FALSE;
 		} else {
-			gbShouldValidatePackage = FALSE;
+			sgbSentThisCycle = FALSE;
 			if (!multi_check_pkt_valid(&sgHiPriBuf))
 				NetSendHiPri(0, 0);
 		}
@@ -721,11 +721,11 @@ static void __stdcall multi_handle_events(_SNETEVENT *pEvt)
 		gameData = (_gamedata *)pEvt->data;
 		sgGameInitInfo.dwSeed = gameData->dwSeed;
 		sgGameInitInfo.bDiff = gameData->bDiff;
-		sgbPlayerTurnBitTbl[pEvt->playerid] = TRUE;
+		sgbGameJoiner[pEvt->playerid] = TRUE;
 		break;
 	case EVENT_TYPE_PLAYER_LEAVE_GAME:
 		sgbPlayerLeftGameTbl[pEvt->playerid] = TRUE;
-		sgbPlayerTurnBitTbl[pEvt->playerid] = FALSE;
+		sgbGameJoiner[pEvt->playerid] = FALSE;
 
 		LeftReason = 0;
 		if (pEvt->data && pEvt->databytes >= sizeof(DWORD))
@@ -834,7 +834,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		UiData.profilebitmapcallback = (void (*)())UiProfileDraw;
 		UiData.profilecallback = (void (*)())UiProfileCallback;
 		UiData.profilefields = UiProfileGetString();
-		memset(sgbPlayerTurnBitTbl, 0, sizeof(sgbPlayerTurnBitTbl));
+		memset(sgbGameJoiner, 0, sizeof(sgbGameJoiner));
 		gbGameDestroyed = FALSE;
 		memset(sgbPlayerLeftGameTbl, 0, sizeof(sgbPlayerLeftGameTbl));
 		memset(sgdwPlayerLeftReasonTbl, 0, sizeof(sgdwPlayerLeftReasonTbl));
@@ -859,13 +859,13 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		InitPlrMsg();
 		buffer_init(&sgHiPriBuf);
 		buffer_init(&sgLoPriBuf);
-		gbShouldValidatePackage = FALSE;
+		sgbSentThisCycle = FALSE;
 		sync_init();
-		nthread_start(sgbPlayerTurnBitTbl[myplr]);
+		nthread_start(sgbGameJoiner[myplr]);
 		dthread_start();
 		tmsg_start();
 		sgdwGameLoops = 0;
-		sgbSentThisCycle = 0;
+		sgnTurnCnt = 0;
 		gbDeltaSender = myplr;
 		gbSomebodyWonGameKludge = FALSE;
 		nthread_send_and_recv_turn(0, 0);
@@ -873,7 +873,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		multi_send_pinfo(-2, CMD_SEND_PLRINFO);
 		plr[myplr].plractive = TRUE;
 		gbActivePlayers = 1;
-		if (sgbPlayerTurnBitTbl[myplr] == FALSE || msg_wait_resync())
+		if (sgbGameJoiner[myplr] == FALSE || msg_wait_resync())
 			break;
 		NetClose();
 		gbSelectProvider = FALSE;
@@ -897,7 +897,7 @@ BOOL multi_init_single(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info
 {
 	int unused;
 
-	if (!SNetInitializeProvider(0, client_info, user_info, ui_info, &fileinfo)) {
+	if (!SNetInitializeProvider(0, client_info, user_info, ui_info, &gVersion)) {
 		DERROR();
 		return FALSE;
 	}
@@ -922,7 +922,7 @@ BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info,
 	for (first = TRUE;; first = FALSE) {
 		type = 0x00;
 		if (gbSelectProvider) {
-			if (!UiSelectProvider(0, client_info, user_info, ui_info, &fileinfo, &type)
+			if (!UiSelectProvider(0, client_info, user_info, ui_info, &gVersion, &type)
 			    && (!first || DERROR() != STORM_ERROR_REQUIRES_UPGRADE || !multi_upgrade(pfExitProgram))) {
 				return FALSE;
 			}
@@ -933,7 +933,7 @@ BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info,
 		}
 
 		multi_event_handler(TRUE);
-		if (UiSelectGame(1, client_info, user_info, ui_info, &fileinfo, &playerId))
+		if (UiSelectGame(1, client_info, user_info, ui_info, &gVersion, &playerId))
 			break;
 
 		gbSelectProvider = TRUE;
@@ -975,16 +975,16 @@ void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 		multi_send_pinfo(pnum, CMD_ACK_PLRINFO);
 	}
 
-	memcpy((char *)&netplr[pnum] + p->wOffset, &p[1], p->wBytes); /* todo: cast? */
+	memcpy((char *)&sgPackPlr[pnum] + p->wOffset, &p[1], p->wBytes); /* todo: cast? */
 	sgwPackPlrOffsetTbl[pnum] += p->wBytes;
-	if (sgwPackPlrOffsetTbl[pnum] != sizeof(*netplr)) {
+	if (sgwPackPlrOffsetTbl[pnum] != sizeof(*sgPackPlr)) {
 		return;
 	}
 
 	sgwPackPlrOffsetTbl[pnum] = 0;
 	multi_player_left_msg(pnum, 0);
 	plr[pnum]._pGFXLoad = 0;
-	UnPackPlayer(&netplr[pnum], pnum, TRUE);
+	UnPackPlayer(&sgPackPlr[pnum], pnum, TRUE);
 
 	if (!recv) {
 #ifdef _DEBUG
@@ -996,7 +996,7 @@ void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 	plr[pnum].plractive = TRUE;
 	gbActivePlayers++;
 
-	if (sgbPlayerTurnBitTbl[pnum] != FALSE) {
+	if (sgbGameJoiner[pnum] != FALSE) {
 		szEvent = "Player '%s' (level %d) just joined the game";
 	} else {
 		szEvent = "Player '%s' (level %d) is already in the game";

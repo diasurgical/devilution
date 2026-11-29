@@ -12,7 +12,7 @@ int itemactive[MAXITEMS];
 BOOL uitemflag;
 int itemavail[MAXITEMS];
 ItemStruct curruitem;
-ItemGetRecordStruct itemrecord[MAXITEMS];
+ItemGetRecordStruct itemgets[MAXITEMS];
 /** Contains the items on ground in the current game. */
 ItemStruct item[MAXITEMS + 1];
 BOOL itemhold[3][3];
@@ -106,7 +106,7 @@ BYTE ItemCAnimTbl[] = {
 #endif
 };
 /** Map of item type .cel file names. */
-const char *const ItemDropNames[] = {
+const char *const ItemFiles[] = {
 	"Armor2",
 	"Axe",
 	"FBttle",
@@ -528,7 +528,7 @@ void InitItemGFX()
 	char arglist[64];
 
 	for (i = 0; i < ITEMTYPES; i++) {
-		sprintf(arglist, "Items\\%s.CEL", ItemDropNames[i]);
+		sprintf(arglist, "Items\\%s.CEL", ItemFiles[i]);
 		itemanims[i] = LoadFileInMem(arglist, NULL);
 	}
 	memset(UniqueItemFlag, 0, sizeof(UniqueItemFlag));
@@ -4308,7 +4308,7 @@ void PrintUString(int x, int y, BOOL cjustflag, const char *str, int col)
 	int len, width, off, i, k;
 	BYTE c;
 
-	off = x + PitchTbl[SStringY[y] + 44 + SCREEN_Y] + 32 + SCREEN_X;
+	off = x + nBuffWTbl[SStringY[y] + 44 + SCREEN_Y] + 32 + SCREEN_X;
 	len = strlen(str);
 	k = 0;
 	if (cjustflag) {
@@ -4337,7 +4337,7 @@ void DrawULine(int y)
 #ifdef USE_ASM
 	int yy;
 
-	yy = PitchTbl[SStringY[y] + 198] + 26 + PANEL_X;
+	yy = nBuffWTbl[SStringY[y] + 198] + 26 + PANEL_X;
 
 	__asm {
 		mov		esi, gpBuffer
@@ -4360,7 +4360,7 @@ void DrawULine(int y)
 	BYTE *src, *dst;
 
 	src = &gpBuffer[SCREENXY(PANEL_LEFT + 26, 25)];
-	dst = &gpBuffer[PitchTbl[SStringY[y] + 38 + SCREEN_Y] + 26 + PANEL_X];
+	dst = &gpBuffer[nBuffWTbl[SStringY[y] + 38 + SCREEN_Y] + 26 + PANEL_X];
 
 	for (i = 0; i < 3; i++, src += BUFFER_WIDTH, dst += BUFFER_WIDTH)
 		memcpy(dst, src, 266); // BUGFIX: should be 267
@@ -5987,10 +5987,10 @@ static void NextItemRecord(int i)
 		return;
 	}
 
-	itemrecord[i].nIndex = itemrecord[gnNumGetRecords].nIndex;
-	itemrecord[i].nSeed = itemrecord[gnNumGetRecords].nSeed;
-	itemrecord[i].wCI = itemrecord[gnNumGetRecords].wCI;
-	itemrecord[i].dwTimestamp = itemrecord[gnNumGetRecords].dwTimestamp;
+	itemgets[i].nIndex = itemgets[gnNumGetRecords].nIndex;
+	itemgets[i].nSeed = itemgets[gnNumGetRecords].nSeed;
+	itemgets[i].wCI = itemgets[gnNumGetRecords].wCI;
+	itemgets[i].dwTimestamp = itemgets[gnNumGetRecords].dwTimestamp;
 }
 
 BOOL GetItemRecord(int nSeed, WORD wCI, int nIndex)
@@ -6001,11 +6001,11 @@ BOOL GetItemRecord(int nSeed, WORD wCI, int nIndex)
 	dwTicks = GetTickCount();
 
 	for (i = 0; i < gnNumGetRecords; i++) {
-		if (dwTicks - itemrecord[i].dwTimestamp > 6000) {
+		if (dwTicks - itemgets[i].dwTimestamp > 6000) {
 			// BUGFIX: loot actions for multiple quest items with same seed (e.g. blood stone) performed within less then 6 seconds will be ignored.
 			NextItemRecord(i);
 			i--;
-		} else if (nSeed == itemrecord[i].nSeed && wCI == itemrecord[i].wCI && nIndex == itemrecord[i].nIndex) {
+		} else if (nSeed == itemgets[i].nSeed && wCI == itemgets[i].wCI && nIndex == itemgets[i].nIndex) {
 			return FALSE;
 		}
 	}
@@ -6023,10 +6023,10 @@ void SetItemRecord(int nSeed, WORD wCI, int nIndex)
 		return;
 	}
 
-	itemrecord[gnNumGetRecords].dwTimestamp = dwTicks;
-	itemrecord[gnNumGetRecords].nSeed = nSeed;
-	itemrecord[gnNumGetRecords].wCI = wCI;
-	itemrecord[gnNumGetRecords].nIndex = nIndex;
+	itemgets[gnNumGetRecords].dwTimestamp = dwTicks;
+	itemgets[gnNumGetRecords].nSeed = nSeed;
+	itemgets[gnNumGetRecords].wCI = wCI;
+	itemgets[gnNumGetRecords].nIndex = nIndex;
 	gnNumGetRecords++;
 }
 
@@ -6038,10 +6038,10 @@ void PutItemRecord(int nSeed, WORD wCI, int nIndex)
 	dwTicks = GetTickCount();
 
 	for (i = 0; i < gnNumGetRecords; i++) {
-		if (dwTicks - itemrecord[i].dwTimestamp > 6000) {
+		if (dwTicks - itemgets[i].dwTimestamp > 6000) {
 			NextItemRecord(i);
 			i--;
-		} else if (nSeed == itemrecord[i].nSeed && wCI == itemrecord[i].wCI && nIndex == itemrecord[i].nIndex) {
+		} else if (nSeed == itemgets[i].nSeed && wCI == itemgets[i].wCI && nIndex == itemgets[i].nIndex) {
 			NextItemRecord(i);
 			break;
 		}

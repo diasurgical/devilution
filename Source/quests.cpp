@@ -13,12 +13,12 @@ QuestStruct quests[MAXQUESTS];
 int qline;
 int qlist[MAXQUESTS];
 int numqlines;
-int WaterDone;
+int qfade;
 int ReturnLvlX;
 int ReturnLvlY;
 int ReturnLvlT;
 /** current frame # for the quest pentagram selector */
-int questpentframe;
+int qspin;
 int ReturnLvl;
 
 /** Contains the data related to each quest_id. */
@@ -113,8 +113,8 @@ void InitQuests()
 	}
 
 	questlog = FALSE;
-	questpentframe = 1;
-	WaterDone = 0;
+	qspin = 1;
+	qfade = 0;
 	initiatedQuests = 0;
 
 	for (z = 0; z < MAXQUESTS; z++) {
@@ -227,11 +227,11 @@ void CheckQuests()
 			quests[Q_PWATER]._qactive = QUEST_DONE;
 			PlaySfxLoc(IS_QUESTDN, plr[myplr]._px, plr[myplr]._py);
 			LoadPalette("Levels\\L3Data\\L3pwater.pal");
-			WaterDone = 32;
+			qfade = 32;
 		}
-		if (WaterDone > 0) {
-			palette_update_quest_palette(WaterDone);
-			WaterDone--;
+		if (qfade > 0) {
+			palette_update_quest_palette(qfade);
+			qfade--;
 		}
 	} else if (plr[myplr]._pmode == PM_STAND) {
 		for (i = 0; i < MAXQUESTS; i++) {
@@ -829,7 +829,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 	BYTE c;
 
 	s = SStringY[y];
-	off = x + PitchTbl[SStringY[y] + 44 + SCREEN_Y] + 32 + SCREEN_X;
+	off = x + nBuffWTbl[SStringY[y] + 44 + SCREEN_Y] + 32 + SCREEN_X;
 	len = strlen(str);
 	k = 0;
 	if (cjustflag) {
@@ -841,7 +841,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 		off += k;
 	}
 	if (qline == y) {
-		CelDraw(cjustflag ? x + k + 12 + SCREEN_X : x + 12 + SCREEN_X, s + 205, pSPentSpn2Cels, questpentframe, 12);
+		CelDraw(cjustflag ? x + k + 12 + SCREEN_X : x + 12 + SCREEN_X, s + 205, pSPentSpn2Cels, qspin, 12);
 	}
 	for (i = 0; i < len; i++) {
 		c = fontframe[gbFontTransTbl[(BYTE)str[i]]];
@@ -852,7 +852,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 		off += fontkern[c] + 1;
 	}
 	if (qline == y) {
-		CelDraw(cjustflag ? x + k + 36 + SCREEN_X : 276 + SCREEN_X - x, s + 205, pSPentSpn2Cels, questpentframe, 12);
+		CelDraw(cjustflag ? x + k + 36 + SCREEN_X : 276 + SCREEN_X - x, s + 205, pSPentSpn2Cels, qspin, 12);
 	}
 }
 
@@ -868,7 +868,7 @@ void DrawQuestLog()
 		y += 2;
 	}
 	PrintQLString(0, 22, TRUE, "Close Quest Log", 0);
-	questpentframe = (questpentframe & 7) + 1;
+	qspin = (qspin & 7) + 1;
 }
 
 void StartQuestlog()
@@ -891,7 +891,7 @@ void StartQuestlog()
 	if (numqlines != 0)
 		qline = qtopline;
 	questlog = TRUE;
-	questpentframe = 1;
+	qspin = 1;
 }
 
 void QuestlogUp()

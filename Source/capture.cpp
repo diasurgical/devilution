@@ -168,7 +168,7 @@ static void RedPalette(PALETTEENTRY *pal)
 		red[i].peFlags = 0;
 	}
 
-	lpDDPalette->SetEntries(0, 0, 256, red);
+	lpDDPal->SetEntries(0, 0, 256, red);
 }
 
 /**
@@ -185,7 +185,7 @@ void CaptureScreen()
 	hObject = CaptureFile(FileName);
 	if (hObject != INVALID_HANDLE_VALUE) {
 		DrawAndBlit();
-		lpDDPalette->GetEntries(0, 0, 256, palette);
+		lpDDPal->GetEntries(0, 0, 256, palette);
 		RedPalette(palette);
 
 		lock_buf(2);
@@ -203,6 +203,6 @@ void CaptureScreen()
 			DeleteFile(FileName);
 
 		Sleep(300);
-		lpDDPalette->SetEntries(0, 0, 256, palette);
+		lpDDPal->SetEntries(0, 0, 256, palette);
 	}
 }
