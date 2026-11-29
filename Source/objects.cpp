@@ -297,17 +297,6 @@ DIABOOL RndLocOk(int xp, int yp)
 	return FALSE;
 }
 
-static DIABOOL WallTrapLocOk(int xp, int yp)
-{
-	if (dFlags[xp][yp] & BFLAG_POPULATED)
-		return FALSE;
-
-	if (nTrapTable[dPiece[xp][yp]] != FALSE)
-		return TRUE;
-	else
-		return FALSE;
-}
-
 void InitRndLocObj(int min, int max, int objtype)
 {
 	int i, xp, yp, numobjs;
@@ -644,6 +633,17 @@ void AddL2Torches()
 				AddObject(OBJ_TORCHR, i, j - 1);
 		}
 	}
+}
+
+DIABOOL WallTrapLocOk(int xp, int yp)
+{
+	if (dFlags[xp][yp] & BFLAG_POPULATED)
+		return FALSE;
+
+	if (nTrapTable[dPiece[xp][yp]] != FALSE)
+		return TRUE;
+	else
+		return FALSE;
 }
 
 void AddObjTraps()
