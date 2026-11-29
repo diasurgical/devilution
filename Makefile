@@ -15,7 +15,10 @@ endif
 # instead of
 #     (NEW_TYPE)(ptr)
 CXXFLAGS=-fpermissive
-CPPFLAGS=-MMD -MF $*.d
+# diabloui.dll and storm.dll were built with VC6, where time_t is 32 bits.
+# UCRT-based mingw (e.g. Homebrew's) defaults to a 64-bit time_t, which
+# changes the stdcall decoration of UiDrawDescCallback and breaks linking.
+CPPFLAGS=-MMD -MF $*.d -D_USE_32BIT_TIME_T
 LDLIBS=-lgdi32 -lversion -ldiabloui -lstorm
 LDFLAGS=-L./ -static-libgcc -mwindows
 

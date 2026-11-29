@@ -1,0 +1,110 @@
+name: VC6 Build
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # VC6 + VC5 linker under wine, plus the original binaries' disassembly.
+  RIIVAAJA: diasurgical/riivaaja:stable
+  # The image's wine 4.0 is 32-bit (i386 Alpine). The runner's default seccomp
+  # profile answers its 32-bit socket syscalls with ENOSYS, so wineserver dies
+  # with "socket: Function not implemented". Hence seccomp=unconfined below.
+  COMPARER_URL: https://github.com/diasurgical/devilution-comparer/releases/download/v0.4.0/devilution-comparer-v0.4.0-x86_64-unknown-linux-gnu.tar.xz
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution "$RIIVAAJA"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Diablo.exe
+          path: Diablo.exe
+
+  accuracy:
+    name: accuracy (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Diablo 1.09b
+            config: diablo
+            make_env: ""
+            exe: Diablo.exe
+            status: status.sh
+          - name: Spawn 1.09b
+            config: spawn
+            make_env: "-e SPAWN=1"
+            exe: Diablo.exe
+            status: spawn-status.sh
+          - name: Hellfire 1.01
+            config: hellfire
+            make_env: "-e HELLFIRE=1"
+            exe: hellfire.exe
+            status: hellfire-status.sh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch devilution-comparer
+        run: |
+          curl -fsSL "$COMPARER_URL" | tar -xJ
+          # The comparer reads comparer-config.toml from its own directory.
+          mv comparer-config/${{ matrix.config }}.toml comparer-config.toml
+
+      - name: Route wine through the toolchain image
+        run: |
+          # The comparer runs `wine <dir>/cvdump.exe ...`; cvdump.exe sits in
+          # the checkout, which is mounted as the container's working dir.
+          mkdir -p "$RUNNER_TEMP/bin"
+          cat > "$RUNNER_TEMP/bin/wine" <<'EOF'
+          #!/bin/sh
+          exe=$(basename "$1")
+          shift
+          exec docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution --entrypoint /usr/bin/wine "$RIIVAAJA" "$exe" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/bin/wine"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Build with PDB
+        run: docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution -e MAKE_BUILD=pdb ${{ matrix.make_env }} "$RIIVAAJA"
+
+      - name: Pad Hellfire header
+        if: matrix.config == 'hellfire'
+        run: |
+          # The original hellfire.exe has 3072 more bytes of PE header.
+          { head -c 3072 /dev/zero; cat Diablo.exe; } > hellfire.exe
+
+      - name: Disassemble
+        run: ./devilution-comparer generate-full ${{ matrix.exe }} --no-mem-disp --truncate-to-original
+
+      - name: Compare
+        run: |
+          docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution "$RIIVAAJA" ../${{ matrix.status }}
+          echo "**${{ matrix.name }}:** $(cat accuracy.txt)" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compare_full-${{ matrix.config }}
+          path: compare_full.asm
+
+      - name: Notify Discord
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: .github/scripts/are-we-d1-yet.sh "$(cat accuracy.txt)" "$DISCORD_WEBHOOK" "${{ matrix.name }}"
