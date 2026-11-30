@@ -24,4 +24,4 @@ const TextDataStruct alltext[] = {
 #undef SPEECH_TEXT
 };
 /** unused */
-const DWORD gdwAllTextEntries = 259;
+extern const DWORD gdwAllTextEntries = 259;

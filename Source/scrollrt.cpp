@@ -56,6 +56,7 @@ DWORD sgdwOldHgt;
  * Describes the surface being rendered.
  */
 DDSURFACEDESC sgDDSD;
+extern const char sgszUnknownAction[] = "unknown action";
 const char *szMonModeAssert[18] = {
 	"standing",
 	"walking (1)",
@@ -417,7 +418,7 @@ static void DrawMonster(int x, int y, int mx, int my, int m, int CelSkip, int Ce
 	pFrameTable = (DWORD *)pCelBuff;
 	if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
 		/*
-		const char *szMode = "unknown action";
+		const char *szMode = sgszUnknownAction;
 		if(monster[m]._mmode <= 17)
 			szMode = szMonModeAssert[monster[m]._mmode];
 		app_fatal(
@@ -479,7 +480,7 @@ static void DrawClippedMonster(int x, int y, int mx, int my, int m, int CelSkip,
 	pFrameTable = (DWORD *)pCelBuff;
 	if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
 		/*
-		const char *szMode = "unknown action";
+		const char *szMode = sgszUnknownAction;
 		if(monster[m]._mmode <= 17)
 			szMode = szMonModeAssert[monster[m]._mmode];
 		app_fatal(
@@ -536,7 +537,7 @@ static void DrawPlayer(int pnum, int x, int y, int px, int py, BYTE *pCelBuff, i
 		pFrameTable = (DWORD *)pCelBuff;
 		if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
 			/*
-			const char *szMode = "unknown action";
+			const char *szMode = sgszUnknownAction;
 			if(plr[pnum]._pmode <= PM_QUIT)
 				szMode = szPlrModeAssert[plr[pnum]._pmode];
 			app_fatal(
@@ -628,7 +629,7 @@ static void DrawClippedPlayer(int pnum, int x, int y, int px, int py, BYTE *pCel
 		pFrameTable = (DWORD *)pCelBuff;
 		if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
 			/*
-			const char *szMode = "unknown action";
+			const char *szMode = sgszUnknownAction;
 			if(plr[pnum]._pmode <= PM_QUIT)
 				szMode = szPlrModeAssert[plr[pnum]._pmode];
 			app_fatal(
