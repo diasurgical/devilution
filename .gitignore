@@ -382,3 +382,5 @@ ASALocalRun/
 ddraw_settings.ini
 # render_asm listing (release build)
 *.cod
+# LINK 5.10 copied next to MSVCRT.DLL (MakefileVC MSVCRT_DIR)
+vc5link/

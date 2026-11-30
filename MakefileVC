@@ -93,6 +93,20 @@ else
 	LINKFLAGS += /LIBPATH:$(VC5_LIB_DIR)
 endif
 
+# LINK 5.10 sorts with qsort from MSVCRT.DLL, and qsort is not stable: Wine's own msvcrt uses another
+# algorithm, so under Wine the import tables (and which copy identical-code folding keeps) come out
+# differently than on Windows. Set MSVCRT_DIR to a directory holding Visual C++ 5.0's MSVCRT.DLL
+# (VC/REDIST on the VC5 discs, 5.00.7022). Wine takes a native DLL only from the program's own
+# directory, so the VC5 linker is copied next to it into vc5link/.
+ifneq ($(MSVCRT_DIR),)
+ifneq ($(OS),Windows_NT)
+ifeq ($(VC_LINK),$(VC5_LINK))
+LINK_DEPS = vc5link/link.exe
+VC_LINK = WINEDLLOVERRIDES=msvcrt=n,b wine vc5link/link.exe
+endif
+endif
+endif
+
 all: Diablo.exe
 
 debug: CFLAGS += /D "_DEBUG"
@@ -114,8 +128,13 @@ RENDER_ASM=1
 endif
 endif
 
-Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib 3rdParty/PKWare/pkware.lib
+Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib 3rdParty/PKWare/pkware.lib $(LINK_DEPS)
 	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib 3rdParty/PKWare/pkware.lib
+
+vc5link/link.exe:
+	mkdir -p vc5link
+	cp $(VC5_BIN_DIR)/LINK.EXE vc5link/link.exe
+	cp $(VC5_BIN_DIR)/MSPDB50.DLL $(VC5_BIN_DIR)/MSDIS100.DLL $(MSVCRT_DIR)/MSVCRT.DLL vc5link/
 
 DiabloUI/diabloui.lib:
 	make -C DiabloUI
@@ -153,5 +172,6 @@ clean:
 	make -C DiabloUI clean
 	make -C 3rdParty/Storm clean
 	make -C 3rdParty/PKWare clean
+	$(RM) -r vc5link
 
 .PHONY: clean all
