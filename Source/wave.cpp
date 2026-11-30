@@ -223,7 +223,6 @@ BYTE *LoadWaveFile(HANDLE hsFile, WAVEFORMATEX *pwfx, CKINFO *chunk)
 	return wave_file.buf;
 }
 
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
 void j_mem_free_dbg(void *p)
 {
 	mem_free_dbg(p);

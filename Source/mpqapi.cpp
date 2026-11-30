@@ -384,7 +384,6 @@ static int FetchHandle(const char *pszName)
 	return mpqapi_get_hash_index(Hash(pszName, 0), Hash(pszName, 1), Hash(pszName, 2), 0);
 }
 
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
 void j_mpqapi_remove_hash_entry(const char *pszName)
 {
 	mpqapi_remove_hash_entry(pszName);

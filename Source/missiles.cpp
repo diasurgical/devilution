@@ -688,7 +688,6 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 			hper -= (dist * dist) >> 1;
 			hper -= plr[pnum]._pIEnAc; // BUGFIX: armor piercing DECREASES hit chance here, probably a 1.04 bug that got fixed in 1.09, go with +=
 #else
-			// 1.09b term order (the compiler keeps it when it regroups the sum)
 			hper = plr[pnum]._pIEnAc;
 			hper += plr[pnum]._pDexterity;
 			hper += plr[pnum]._pIBonusToHit;

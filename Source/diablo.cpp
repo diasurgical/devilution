@@ -997,7 +997,6 @@ static void RightMouseDown()
 	}
 }
 
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
 static void j_gmenu_on_mouse_move()
 {
 	gmenu_on_mouse_move();

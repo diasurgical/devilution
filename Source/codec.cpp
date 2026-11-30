@@ -14,7 +14,6 @@ typedef struct CodecSignature {
 
 #define BLOCKSIZE 64
 
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
 static void j_SHA1Clear()
 {
 	SHA1Clear();

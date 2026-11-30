@@ -31,8 +31,6 @@ private:
 // static float msgcmd_init_cpp_value = 0x7F800000;
 
 struct EXTERNMESSAGE;
-// 1.09b: Delete comes from a template base (as with Storm's list nodes), so it is emitted with the
-// list functions, after its callers
 template <class T>
 struct TDeletable {
 	void *Delete(DWORD flags)

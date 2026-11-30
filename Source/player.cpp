@@ -2347,7 +2347,6 @@ void SyncPlrKill(int pnum, int earflag)
 	StartPlayerKill(pnum, earflag);
 }
 
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
 void j_StartPlayerKill(int pnum, int earflag)
 {
 	StartPlayerKill(pnum, earflag);

@@ -27,7 +27,6 @@ class TLink;
  ***/
 
 //=============================================================================
-// The members are defined in the class, in this order: VC5 then emits them in the order of 1.09b
 template <class T>
 class TList {
 public:
