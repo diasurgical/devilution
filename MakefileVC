@@ -48,7 +48,22 @@ else
 	VC_INC_DIR = $(VC6_INC_DIR)
 endif
 
-CFLAGS=/nologo /c /GX /W3 /O1 /I $(VC_INC_DIR) /FD /Gr /MT /D "NDEBUG" /D "WIN32" /D "_WINDOWS" /Fp"Diablo.pch" /YX /G5 /Zi /FAs
+CFLAGS=/nologo /c /W3 /O1 /I $(VC5_INC_DIR) /I $(VC_INC_DIR) /FD /Gr /MT /D "NDEBUG" /D "WIN32" /D "_WINDOWS" /Fp"Diablo.pch" /YX /G5 /Zi /FAs
+
+ifneq ($(HELLFIRE),1)
+# Diablo 1.09b: VC5 SP3 C++ front end (C1XX.DLL 11.00.7303) driven by VC6 cl.exe and its Processor Pack back end
+# (c2.dll 13.00.9044). For front-end output of this age the back end keeps the old data alignment (only
+# structures of 64 bytes or more on 8 bytes) and stamps the objects 0x30 (Rich header: Utc12_2_C b9044 x72).
+# VC5 knows no __forceinline, and the ALIGN_BY_1 workaround is only needed with the VC6 front end.
+# 1.09b was also compiled without /GX.
+	CFLAGS += /Bx$(VC5_BIN_DIR)/C1XX.DLL /D__forceinline=__inline /DNO_ALIGN_BY_1
+ifneq ($(OS),Windows_NT)
+# the VC5 front end needs MSPDB50.DLL from its own directory
+	export WINEPATH := Z:$(subst /,\,$(VC5_BIN_DIR))
+endif
+else
+	CFLAGS += /GX
+endif
 LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
 
 VERSION := 109

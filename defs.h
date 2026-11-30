@@ -261,7 +261,7 @@ typedef void (*_PVFV)(void);
 #endif
 
 // To apply to certain functions which have local variables aligned by 1 for unknown yet reason
-#if (_MSC_VER == 1200)
+#if (_MSC_VER == 1200) && !defined(NO_ALIGN_BY_1)
 #define ALIGN_BY_1 __declspec(align(1))
 #else
 #define ALIGN_BY_1
