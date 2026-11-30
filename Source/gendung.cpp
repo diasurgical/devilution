@@ -657,7 +657,7 @@ void SetDungeonMicros()
 	MakeSpeedCels();
 	SetSpeedCels();
 
-	if (zoomflag) {
+	if (svgamode) {
 		ViewDX = SCREEN_WIDTH;
 		ViewDY = VIEWPORT_HEIGHT;
 		ViewBX = SCREEN_WIDTH / TILE_WIDTH;

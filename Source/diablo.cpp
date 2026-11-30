@@ -26,7 +26,7 @@ int MouseY;
 BOOL gbGameLoopStartup;
 BOOL gbRunGame;
 BOOL gbRunGameResult;
-BOOL zoomflag;
+BOOL svgamode;
 /** Enable updating of player character, set to false once Diablo dies */
 BOOL gbProcessPlayers;
 BOOL gbLoadGame;
@@ -308,7 +308,7 @@ void FreeGameMem()
 
 static void start_game(unsigned int uMsg)
 {
-	zoomflag = TRUE;
+	svgamode = TRUE;
 	cineflag = FALSE;
 	InitCursor();
 	InitLightTable();
@@ -1344,7 +1344,7 @@ static void PressChar(WPARAM vkey)
 		return;
 	case 'Z':
 	case 'z':
-		zoomflag = !zoomflag;
+		svgamode = !svgamode;
 		return;
 	case 'S':
 	case 's':
