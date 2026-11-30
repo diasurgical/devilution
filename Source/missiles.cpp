@@ -3684,6 +3684,24 @@ int Sentfire(int i, int sx, int sy)
 	return ex;
 }
 
+#if !defined(_DEBUG) && !defined(HELLFIRE)
+void TriggerBreak()
+{
+}
+
+void engine_debug_trap(BOOL show_cursor)
+{
+}
+
+void mpqapi_store_default_time(DWORD dwChar)
+{
+}
+
+void tmsg_start()
+{
+}
+#endif
+
 void MI_Dummy(int i)
 {
 	return;

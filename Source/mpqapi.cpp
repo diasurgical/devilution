@@ -108,6 +108,7 @@ BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
 		return SetFileAttributes(pszArchive, dwFileAttributesToSet);
 }
 
+#if defined(_DEBUG) || defined(HELLFIRE)
 void mpqapi_store_default_time(DWORD dwChar)
 {
 	/*
@@ -125,6 +126,7 @@ void mpqapi_store_default_time(DWORD dwChar)
 	mpqapi_reg_store_modification_time(dst, sizeof(dst));
 */
 }
+#endif
 
 static void mpqapi_store_modified_time(const char *pszArchive, DWORD dwChar)
 {
