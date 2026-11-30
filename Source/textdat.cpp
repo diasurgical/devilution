@@ -5,23 +5,23 @@
  */
 #include "all.h"
 
-#define TEXT(id, text, scrolling, speed, sfx) static char sz##id[] = text;
-#define TEXT_AS(id, other, scrolling, speed, sfx)
-#define TEXT_STRING(id, text) static char sz##id[] = text;
+#define SPEECH(id, text, scrolling, speed, sfx) static char sz##id[] = text;
+#define SPEECH_AS(id, other, scrolling, speed, sfx)
+#define SPEECH_TEXT(id, text) static char sz##id[] = text;
 #include "textdat.inc"
-#undef TEXT
-#undef TEXT_AS
-#undef TEXT_STRING
+#undef SPEECH
+#undef SPEECH_AS
+#undef SPEECH_TEXT
 
 /** Contains the data related to each speech ID. */
 const TextDataStruct alltext[] = {
-#define TEXT(id, text, scrolling, speed, sfx) { sz##id, scrolling, speed, sfx },
-#define TEXT_AS(id, other, scrolling, speed, sfx) { sz##other, scrolling, speed, sfx },
-#define TEXT_STRING(id, text)
+#define SPEECH(id, text, scrolling, speed, sfx) { sz##id, scrolling, speed, sfx },
+#define SPEECH_AS(id, other, scrolling, speed, sfx) { sz##other, scrolling, speed, sfx },
+#define SPEECH_TEXT(id, text)
 #include "textdat.inc"
-#undef TEXT
-#undef TEXT_AS
-#undef TEXT_STRING
+#undef SPEECH
+#undef SPEECH_AS
+#undef SPEECH_TEXT
 };
 /** unused */
 const DWORD gdwAllTextEntries = 259;
