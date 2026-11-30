@@ -113,6 +113,23 @@ endif
 endif
 endif
 
+# 1.09b links PKWARE's own Data Compression Library (IMPLODE.LIB; not distributed) instead of the C version in
+# 3rdParty/PKWare. Set PKWARE_LIB to its path to link it; it asks for libc.lib, which the game does not use.
+ifneq ($(PKWARE_LIB),)
+# (as /LIBPATH: + file name: LINK reads an absolute Unix path, /..., as an option)
+PKWARE = /LIBPATH:$(dir $(PKWARE_LIB)) $(notdir $(PKWARE_LIB)) /NODEFAULTLIB:libc.lib
+PKWARE_DEP =
+else
+PKWARE = 3rdParty/PKWare/pkware.lib
+PKWARE_DEP = 3rdParty/PKWare/pkware.lib
+endif
+
+# The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of 1.09b's link instead
+# (2001-05-18 23:10:56 UTC) into the header (offset 0xE8 = e_lfanew + 8).
+ifneq ($(PE_TIMESTAMP),)
+STAMP_CMD = printf '\000\254\005\073' | dd of=$@ bs=1 seek=232 conv=notrunc 2>/dev/null
+endif
+
 all: Diablo.exe
 
 debug: CFLAGS += /D "_DEBUG"
@@ -134,8 +151,9 @@ RENDER_ASM=1
 endif
 endif
 
-Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib 3rdParty/PKWare/pkware.lib $(LINK_DEPS)
-	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib 3rdParty/PKWare/pkware.lib
+Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib $(PKWARE_DEP) $(LINK_DEPS)
+	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib $(PKWARE)
+	$(STAMP_CMD)
 
 vc5link/link.exe:
 	mkdir -p vc5link
