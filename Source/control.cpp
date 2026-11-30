@@ -184,6 +184,15 @@ const char *PanBtnStr[8] = {
 	"Send Message",
 	"Player Attack"
 };
+/**
+ * Maps from attribute_id to the rectangle on screen used for attribute increment buttons: x, y, w, h.
+ */
+int ChrBtnsRect[4][4] = {
+	{ 137, 138, 41, 22 },
+	{ 137, 166, 41, 22 },
+	{ 137, 195, 41, 22 },
+	{ 137, 223, 41, 22 }
+};
 /** Maps from spellbook page number and position to spell_id. */
 int SpellPages[6][7] = {
 	{ SPL_NULL, SPL_FIREBOLT, SPL_CBOLT, SPL_HBOLT, SPL_HEAL, SPL_HEALOTHER, SPL_FLAME },
@@ -258,14 +267,6 @@ BOOL talkbtndown[3];
 BOOL spselflag = 0;
 
 /* data */
-
-/** Maps from attribute_id to the rectangle on screen used for attribute increment buttons. */
-RECT32 ChrBtnsRect[4] = {
-	{ 137, 138, 41, 22 },
-	{ 137, 166, 41, 22 },
-	{ 137, 195, 41, 22 },
-	{ 137, 223, 41, 22 }
-};
 
 #define SPLICONLENGTH 56
 #define SPLROWICONLS 10
@@ -2249,11 +2250,11 @@ void CheckChrBtns()
 			default:
 				continue;
 			}
-			x = ChrBtnsRect[i].x + ChrBtnsRect[i].w;
-			y = ChrBtnsRect[i].y + ChrBtnsRect[i].h;
-			if (MouseX >= ChrBtnsRect[i].x
+			x = ChrBtnsRect[i][0] + ChrBtnsRect[i][2];
+			y = ChrBtnsRect[i][1] + ChrBtnsRect[i][3];
+			if (MouseX >= ChrBtnsRect[i][0]
 			    && MouseX <= x
-			    && MouseY >= ChrBtnsRect[i].y
+			    && MouseY >= ChrBtnsRect[i][1]
 			    && MouseY <= y) {
 				chrbtn[i] = TRUE;
 				chrbtndown = TRUE;
@@ -2270,10 +2271,10 @@ void ReleaseChrBtns()
 	for (i = 0; i < 4; ++i) {
 		if (chrbtn[i]) {
 			chrbtn[i] = FALSE;
-			if (MouseX >= ChrBtnsRect[i].x
-			    && MouseX <= ChrBtnsRect[i].x + ChrBtnsRect[i].w
-			    && MouseY >= ChrBtnsRect[i].y
-			    && MouseY <= ChrBtnsRect[i].y + ChrBtnsRect[i].h) {
+			if (MouseX >= ChrBtnsRect[i][0]
+			    && MouseX <= ChrBtnsRect[i][0] + ChrBtnsRect[i][2]
+			    && MouseY >= ChrBtnsRect[i][1]
+			    && MouseY <= ChrBtnsRect[i][1] + ChrBtnsRect[i][3]) {
 				switch (i) {
 				case 0:
 					NetSendCmdParam1(TRUE, CMD_ADDSTR, 1);
