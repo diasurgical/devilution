@@ -21,6 +21,13 @@ void __cdecl operator delete(void *ptr)
 	}
 }
 
+#ifndef HELLFIRE
+void *__cdecl operator new(size_t size)
+{
+	return SMemAlloc(size, "new", -1, 0);
+}
+#endif
+
 #ifdef _DEBUG
 static LONG __stdcall BreakFilter(PEXCEPTION_POINTERS pExc)
 {
