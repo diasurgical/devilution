@@ -27,7 +27,6 @@ int sgnWidth;
 int sglGameSeed;
 /** Number of times the current seed has been fetched */
 int SeedCount;
-static CCritSect sgMemCrit;
 
 #ifdef USE_ASM
 #pragma warning(disable : 4731) // frame pointer register 'ebp' modified by inline assembly code
@@ -2577,6 +2576,8 @@ int random_(BYTE idx, int v)
 		return (GetRndSeed() >> 16) % v;
 	return GetRndSeed() % v;
 }
+
+static CCritSect sgMemCrit;
 
 /**
  * @brief Unallocate all remaining pointers
