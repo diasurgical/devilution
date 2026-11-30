@@ -6,6 +6,8 @@
 #ifndef __MPQAPI_H__
 #define __MPQAPI_H__
 
+extern char gszProgKey[];
+
 void mpqapi_store_default_time(DWORD dwChar);
 void mpqapi_remove_hash_entry(const char *pszName);
 void j_mpqapi_remove_hash_entry(const char *pszName);

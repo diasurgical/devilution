@@ -6,6 +6,14 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+static const char szSoundVolume[] = "Sound Volume";
+static const char szMusicVolume[] = "Music Volume";
+#ifdef HELLFIRE
+// Hellfire reads and writes the volumes under gszProgKey
+#define sgszAppName gszProgKey
+#else
+static const char sgszAppName[] = APP_NAME;
+#endif
 BOOLEAN gbMusicOn = TRUE;
 /** Specifies whether sound effects are enabled. */
 BOOLEAN gbSoundOn = TRUE;
@@ -101,7 +109,7 @@ static LPDIRECTSOUNDBUFFER sound_dup_channel(LPDIRECTSOUNDBUFFER DSB)
 static void snd_get_volume(const char *value_name, int *value)
 {
 	int v = *value;
-	if (!SRegLoadValue(APP_NAME, value_name, 0, &v)) {
+	if (!SRegLoadValue(sgszAppName, value_name, 0, &v)) {
 		v = VOLUME_MAX;
 	}
 	*value = v;
@@ -116,7 +124,7 @@ static void snd_get_volume(const char *value_name, int *value)
 
 static void snd_set_volume(const char *key, int value)
 {
-	SRegSaveValue(APP_NAME, key, 0, value);
+	SRegSaveValue(sgszAppName, key, 0, value);
 }
 
 static BOOL sound_file_reload(TSnd *sound_file, LPDIRECTSOUNDBUFFER DSB)
@@ -350,10 +358,10 @@ static HRESULT sound_DirectSoundCreate(LPGUID lpGuid, LPDIRECTSOUND *ppDS, LPUNK
 void snd_init(HWND hWnd)
 {
 	int error_code;
-	snd_get_volume("Sound Volume", &sglSoundVolume);
+	snd_get_volume(szSoundVolume, &sglSoundVolume);
 	gbSoundOn = sglSoundVolume > VOLUME_MIN;
 
-	snd_get_volume("Music Volume", &sglMusicVolume);
+	snd_get_volume(szMusicVolume, &sglMusicVolume);
 	gbMusicOn = sglMusicVolume > VOLUME_MIN;
 
 	error_code = sound_DirectSoundCreate(NULL, &sglpDS, NULL);
@@ -382,8 +390,8 @@ void sound_cleanup()
 
 	if (gbSndInited) {
 		gbSndInited = FALSE;
-		snd_set_volume("Sound Volume", sglSoundVolume);
-		snd_set_volume("Music Volume", sglMusicVolume);
+		snd_set_volume(szSoundVolume, sglSoundVolume);
+		snd_set_volume(szMusicVolume, sglMusicVolume);
 	}
 }
 

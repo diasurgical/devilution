@@ -50,7 +50,7 @@ static BOOL mainmenu_single_player()
 		gbMaxPlayers = 1;
 		dlgresult = 0;
 
-		if (!SRegLoadValue(APP_NAME, jogging_title, 0, &jogging_opt)) {
+		if (!SRegLoadValue(gszProgKey, jogging_title, 0, &jogging_opt)) {
 			jogging_opt = TRUE;
 		}
 

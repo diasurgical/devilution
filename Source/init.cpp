@@ -7,6 +7,8 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 
+const char gszAppName[] = GAME_NAME;
+static const char szScreenSaveActive[] = "ScreenSaveActive";
 char gszVersionNumber[MAX_PATH] = "internal version unknown";
 char gszProductName[MAX_PATH] = "Diablo v1.09";
 _SNETVERSIONDATA gVersion;
@@ -45,6 +47,7 @@ HANDLE hfopt2_mpq;
 BOOL gbMomParent;
 /** Stores the previous state of the screensaver. */
 BOOLEAN gbSaveActive;
+
 /** The current input handler function */
 WNDPROC CurrentProc;
 
@@ -165,7 +168,7 @@ static void init_disable_screensaver(BOOLEAN disable)
 
 	if (disable) {
 		cbData = 16;
-		success = RegQueryValueEx(phkResult, "ScreenSaveActive", NULL, &Type, (LPBYTE)Data, &cbData);
+		success = RegQueryValueEx(phkResult, szScreenSaveActive, NULL, &Type, (LPBYTE)Data, &cbData);
 		if (success == ERROR_SUCCESS)
 			gbSaveActive = Data[0] != '0';
 		enabled = FALSE;
@@ -175,7 +178,7 @@ static void init_disable_screensaver(BOOLEAN disable)
 
 	Data[0] = enabled ? '1' : '0';
 	Data[1] = 0;
-	RegSetValueEx(phkResult, "ScreenSaveActive", NULL, REG_SZ, (const BYTE *)Data, 2);
+	RegSetValueEx(phkResult, szScreenSaveActive, NULL, REG_SZ, (const BYTE *)Data, 2);
 	RegCloseKey(phkResult);
 }
 
@@ -434,8 +437,12 @@ void init_create_window(int nCmdShow)
 	wcex.hIcon = LoadIcon(ghInst, MAKEINTRESOURCE(IDI_ICON1));
 	wcex.hCursor = LoadCursor(NULL, IDC_ARROW);
 	wcex.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
-	wcex.lpszMenuName = GAME_NAME;
+	wcex.lpszMenuName = gszAppName;
+#ifdef HELLFIRE
 	wcex.lpszClassName = "DIABLO";
+#else
+	wcex.lpszClassName = gszAppName;
+#endif
 	wcex.hIconSm = (HICON)LoadImage(ghInst, MAKEINTRESOURCE(IDI_ICON1), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR);
 	if (!RegisterClassEx(&wcex))
 		app_fatal("Unable to register window class");
@@ -447,7 +454,11 @@ void init_create_window(int nCmdShow)
 		nHeight = SCREEN_HEIGHT;
 	else
 		nHeight = GetSystemMetrics(SM_CYSCREEN);
-	hWnd = CreateWindowEx(0, "DIABLO", GAME_NAME, WS_POPUP, 0, 0, nWidth, nHeight, NULL, NULL, ghInst, NULL);
+#ifdef HELLFIRE
+	hWnd = CreateWindowEx(0, "DIABLO", gszAppName, WS_POPUP, 0, 0, nWidth, nHeight, NULL, NULL, ghInst, NULL);
+#else
+	hWnd = CreateWindowEx(0, gszAppName, gszAppName, WS_POPUP, 0, 0, nWidth, nHeight, NULL, NULL, ghInst, NULL);
+#endif
 	if (!hWnd)
 		app_fatal("Unable to create main window");
 	ShowWindow(hWnd, SW_SHOWNORMAL); // nCmdShow used only in beta: ShowWindow(hWnd, nCmdShow)

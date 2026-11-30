@@ -104,19 +104,19 @@ static void diablo_parse_flags(char *args)
 		while (isspace(*args)) {
 			args++;
 		}
-		static char de[] = "dd_emulate";
+		static const char de[] = "dd_emulate";
 		if (_strnicmp(de, args, strlen(de)) == 0) {
 			gbUseDDEmulation = TRUE;
 			args += strlen(de);
 			continue;
 		}
-		static char db[] = "dd_backbuf";
+		static const char db[] = "dd_backbuf";
 		if (_strnicmp(db, args, strlen(db)) == 0) {
 			gbForceBackBuf = TRUE;
 			args += strlen(db);
 			continue;
 		}
-		static char ds[] = "ds_noduplicates";
+		static const char ds[] = "ds_noduplicates";
 		if (_strnicmp(ds, args, strlen(ds)) == 0) {
 			gbDupSounds = FALSE;
 			args += strlen(ds);
@@ -659,7 +659,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	if (diablo_find_window("DIABLO"))
 		return 0;
 #endif
-	if (diablo_find_window(GAME_NAME) || !bNoEvent)
+	if (diablo_find_window(gszAppName) || !bNoEvent)
 		return 0;
 
 #ifdef _DEBUG
@@ -692,7 +692,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 #ifndef SPAWN
 	{
 		char szValueName[] = "Intro";
-		if (!SRegLoadValue(APP_NAME, szValueName, 0, &nData))
+		if (!SRegLoadValue(gszProgKey, szValueName, 0, &nData))
 			nData = 1;
 #ifndef HELLFIRE
 		if (nData)
@@ -700,7 +700,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 #else
 		play_movie("gendata\\Hellfire.smk", TRUE);
 #endif
-		SRegSaveValue(APP_NAME, szValueName, 0, 0);
+		SRegSaveValue(gszProgKey, szValueName, 0, 0);
 	}
 #endif
 

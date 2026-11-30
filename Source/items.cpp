@@ -24,6 +24,9 @@ extern "C" {
 #include "missiles.h"
 #include "monstdat.h"
 #include "monster.h"
+#ifdef HELLFIRE
+#include "mpqapi.h"
+#endif
 #include "msg.h"
 #include "multi.h"
 #include "objects.h"
@@ -3288,9 +3291,9 @@ void CornerstoneSave()
 	if (CornerStone.activated) {
 		if (CornerStone.item.IDidx >= 0) {
 			PackItem(&id, &CornerStone.item);
-			SRegSaveData(APP_NAME, CornerStoneRegKey, 0, (BYTE *)&id, 19);
+			SRegSaveData(gszProgKey, CornerStoneRegKey, 0, (BYTE *)&id, 19);
 		} else {
-			SRegSaveData(APP_NAME, CornerStoneRegKey, 0, (BYTE *)"", 1);
+			SRegSaveData(gszProgKey, CornerStoneRegKey, 0, (BYTE *)"", 1);
 		}
 	}
 }
@@ -3318,7 +3321,7 @@ void CornerstoneLoad(int x, int y)
 		dItem[x][y] = 0;
 	}
 	dwSize = 0;
-	if (SRegLoadData(APP_NAME, CornerStoneRegKey, 0, (BYTE *)&PkSItem, sizeof(PkSItem), &dwSize)) {
+	if (SRegLoadData(gszProgKey, CornerStoneRegKey, 0, (BYTE *)&PkSItem, sizeof(PkSItem), &dwSize)) {
 		if (dwSize == sizeof(PkSItem)) {
 			ii = itemavail[0];
 			dItem[x][y] = ii + 1;

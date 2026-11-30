@@ -6,6 +6,7 @@
 #ifndef __INIT_H__
 #define __INIT_H__
 
+extern const char gszAppName[];
 extern _SNETVERSIONDATA gVersion;
 extern int bActive;
 extern WNDPROC CurrentProc;
