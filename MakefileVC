@@ -102,7 +102,7 @@ DIABLO_SRC += Source/render.cpp
 OBJS=$(DIABLO_SRC:.cpp=.obj)
 
 Diablo.exe: main_files diablo.res DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib 3rdParty/PKWare/pkware.lib
-	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(OBJS) diablo.res DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib 3rdParty/PKWare/pkware.lib
+	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(OBJS) diablo.res DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib 3rdParty/PKWare/pkware.lib
 
 DiabloUI/diabloui.lib:
 	make -C DiabloUI
@@ -119,6 +119,8 @@ main_files:
 ifneq ($(HELLFIRE),1)
 # 1.09b: appfat.obj was compiled with Diablo.pch already present (its static initialiser comes first)
 	$(CL) $(CFLAGS) /FoSource/ Source/appfat.cpp
+# 1.09b: loadsave.obj has no function-level linking: /O1 without /Gy (its identical WLoad/ILoad were not folded)
+	$(CL) $(subst /O1,/Og /Os /Oy /Ob1 /Gs /Gf,$(CFLAGS)) /FoSource/ Source/loadsave.cpp
 endif
 
 %.obj: %.cpp
