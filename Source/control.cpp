@@ -5,64 +5,6 @@
  */
 #include "all.h"
 
-BYTE sgbNextTalkSave;
-BYTE sgbTalkSavePos;
-BYTE *pDurIcons;
-BYTE *pChrButtons;
-BOOL drawhpflag;
-BOOL dropGoldFlag;
-BOOL panbtn[8];
-BOOL chrbtn[4];
-BYTE *pMultiBtns;
-BYTE *pPanelButtons;
-BYTE *pChrPanel;
-BOOL lvlbtndown;
-char sgszTalkSaveMsg[8][80];
-int dropGoldValue;
-BOOL drawmanaflag;
-BOOL chrbtndown;
-char sgszTalkMsg[MAX_SEND_STR_LEN];
-BYTE *pPanelText;
-/** current frame # for the pentagram caret in gold input */
-int pentaspin;
-BYTE *pLifeBuff;
-BYTE *pBtmBuff;
-BYTE *pTalkBtns;
-BOOL pstrjust[4];
-int pnumlines;
-BOOL pinfoflag;
-BOOL talkbtndown[3];
-int pSpell;
-BYTE *pManaBuff;
-char infoclr;
-int talkofs;
-BYTE *pGBoxBuff;
-BYTE *pSBkBtnCel;
-char tempstr[256];
-BOOLEAN sgbPlrTalkTbl[MAX_PLRS];
-int sbooktab;
-int pSplType;
-/** current frame # for the pentagram caret in chat input */
-int tspin;
-int initialDropGoldIndex;
-BOOL talkflag;
-BYTE *pSBkIconCels;
-BOOL sbookflag;
-BOOL chrflag;
-BOOL drawbtnflag;
-BYTE *pSpellBkCel;
-char infostr[256];
-int numpanbtns;
-BYTE *pStatusPanel;
-char panelstr[4][64];
-BOOL panelflag;
-BYTE SpellTrans[256];
-int initialDropGoldValue;
-BYTE *pSpellCels;
-BOOL panbtndown;
-BYTE *pTalkPanel;
-BOOL spselflag;
-
 /** Maps from font index to smaltext.cel frame number. */
 const BYTE fontframe[128] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -74,7 +16,6 @@ const BYTE fontframe[128] = {
 	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
 	16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 40, 66, 41, 67, 0
 };
-
 /**
  * Maps from smaltext.cel frame number to character width. Note, the
  * character width may be distinct from the frame width, which is 13 for every
@@ -129,7 +70,6 @@ const int lineOffsets[5][5] = {
 	    SCREENXY(177, 457),
 	}
 };
-
 /**
  * Maps ASCII character code to font index, as used by the
  * small, medium and large sized fonts; which corresponds to smaltext.cel,
@@ -155,9 +95,6 @@ const BYTE gbFontTransTbl[256] = {
 	'o',  'n',  'o',  'o',  'o',  'o',  'o',  '/',  '0',  'u',  'u',  'u',  'u',  'y',  'b',  'y',
 	// clang-format on
 };
-
-/* data */
-
 /** Maps from spell_id to spelicon.cel frame number. */
 char SpellITbl[MAX_SPELLS] = {
 #ifdef HELLFIRE
@@ -232,6 +169,79 @@ int PanBtnPos[8][5] = {
 	{ PANEL_LEFT + 527, PANEL_TOP +  91, 33, 32, TRUE  }, // friendly fire button
 	// clang-format on
 };
+/** Maps from spellbook page number and position to spell_id. */
+int SpellPages[6][7] = {
+	{ SPL_NULL, SPL_FIREBOLT, SPL_CBOLT, SPL_HBOLT, SPL_HEAL, SPL_HEALOTHER, SPL_FLAME },
+	{ SPL_RESURRECT, SPL_FIREWALL, SPL_TELEKINESIS, SPL_LIGHTNING, SPL_TOWN, SPL_FLASH, SPL_STONE },
+	{ SPL_RNDTELEPORT, SPL_MANASHIELD, SPL_ELEMENT, SPL_FIREBALL, SPL_WAVE, SPL_CHAIN, SPL_GUARDIAN },
+	{ SPL_NOVA, SPL_GOLEM, SPL_TELEPORT, SPL_APOCA, SPL_BONESPIRIT, SPL_FLARE, SPL_ETHEREALIZE },
+#ifndef HELLFIRE
+	{ -1, -1, -1, -1, -1, -1, -1 },
+#else
+	{ SPL_LIGHTWALL, SPL_IMMOLAT, SPL_WARP, SPL_REFLECT, SPL_BERSERK, SPL_FIRERING, SPL_SEARCH },
+#endif
+	{ -1, -1, -1, -1, -1, -1, -1 }
+};
+BYTE *pBtmBuff;
+BYTE *pStatusPanel;
+BYTE *pPanelButtons;
+BYTE *pPanelText;
+BYTE *pManaBuff;
+BYTE *pLifeBuff;
+BYTE *pChrPanel;
+BYTE *pChrButtons;
+BYTE *pSpellCels;
+BYTE *pGBoxBuff;
+char panelstr[4][64];
+BOOL pstrjust[4];
+BOOL pinfoflag;
+int pnumlines;
+char infostr[256];
+char infoclr;
+char tempstr[256];
+/** current frame # for the pentagram caret in gold input */
+int pentaspin;
+int dropGoldValue;
+int initialDropGoldValue;
+int initialDropGoldIndex;
+BOOL drawhpflag;
+BOOL drawmanaflag;
+BOOL chrflag;
+int pSpell;
+int pSplType;
+BYTE SpellTrans[256];
+BOOL panbtn[8];
+BOOL drawbtnflag;
+BOOL panbtndown;
+BOOL panelflag;
+int numpanbtns;
+BYTE *pDurIcons;
+BOOL dropGoldFlag;
+BOOL chrbtn[4];
+BOOL chrbtndown;
+BOOL lvlbtndown;
+BYTE *pSpellBkCel;
+BYTE *pSBkBtnCel;
+BYTE *pSBkIconCels;
+int sbooktab;
+BOOL sbookflag;
+BOOL talkflag;
+/** current frame # for the pentagram caret in chat input */
+int tspin;
+int talkofs;
+char sgszTalkMsg[MAX_SEND_STR_LEN];
+BYTE sgbTalkSavePos;
+BYTE sgbNextTalkSave;
+char sgszTalkSaveMsg[8][80];
+BOOLEAN sgbPlrTalkTbl[MAX_PLRS];
+BYTE *pTalkPanel;
+BYTE *pMultiBtns;
+BYTE *pTalkBtns;
+BOOL talkbtndown[3];
+BOOL spselflag = 0;
+
+/* data */
+
 /** Maps from panel_button_id to hotkey name. */
 const char *const PanBtnHotKey[8] = { "'c'", "'q'", "Tab", "Esc", "'i'", "'b'", "Enter", NULL };
 /** Maps from panel_button_id to panel button description. */
@@ -251,20 +261,6 @@ RECT32 ChrBtnsRect[4] = {
 	{ 137, 166, 41, 22 },
 	{ 137, 195, 41, 22 },
 	{ 137, 223, 41, 22 }
-};
-
-/** Maps from spellbook page number and position to spell_id. */
-int SpellPages[6][7] = {
-	{ SPL_NULL, SPL_FIREBOLT, SPL_CBOLT, SPL_HBOLT, SPL_HEAL, SPL_HEALOTHER, SPL_FLAME },
-	{ SPL_RESURRECT, SPL_FIREWALL, SPL_TELEKINESIS, SPL_LIGHTNING, SPL_TOWN, SPL_FLASH, SPL_STONE },
-	{ SPL_RNDTELEPORT, SPL_MANASHIELD, SPL_ELEMENT, SPL_FIREBALL, SPL_WAVE, SPL_CHAIN, SPL_GUARDIAN },
-	{ SPL_NOVA, SPL_GOLEM, SPL_TELEPORT, SPL_APOCA, SPL_BONESPIRIT, SPL_FLARE, SPL_ETHEREALIZE },
-#ifndef HELLFIRE
-	{ -1, -1, -1, -1, -1, -1, -1 },
-#else
-	{ SPL_LIGHTWALL, SPL_IMMOLAT, SPL_WARP, SPL_REFLECT, SPL_BERSERK, SPL_FIRERING, SPL_SEARCH },
-#endif
-	{ -1, -1, -1, -1, -1, -1, -1 }
 };
 
 #define SPLICONLENGTH 56

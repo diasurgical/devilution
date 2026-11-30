@@ -6,16 +6,6 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-/** In-memory palette to which gamma corrections are applied. */
-PALETTEENTRY sgBase[256];
-/** The active palette of the system. */
-PALETTEENTRY sgCurr[256];
-/** The original palette as loaded from file. */
-PALETTEENTRY sgLoad[256];
-int gdwPalEntries;
-
-/* data */
-
 /** Specifies the gamma correction level. */
 int gamma_correction = 100;
 #ifndef HELLFIRE
@@ -24,6 +14,15 @@ BOOL color_cycling_enabled = TRUE;
 #endif
 /** Specifies whether the palette has max brightness. */
 BOOLEAN sgbFadedIn = TRUE;
+/** In-memory palette to which gamma corrections are applied. */
+PALETTEENTRY sgBase[256];
+/** The active palette of the system. */
+PALETTEENTRY sgCurr[256];
+/** The original palette as loaded from file. */
+PALETTEENTRY sgLoad[256];
+int gdwPalEntries = 0;
+
+/* data */
 
 static void palette_update()
 {

@@ -7,38 +7,35 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 
-BOOLEAN gbSomebodyWonGameKludge;
-#ifdef _DEBUG
-DWORD gdwHistTicks;
-#endif
-TBuffer sgHiPriBuf;
-char szPlayerDescript[128];
-WORD sgwPackPlrOffsetTbl[MAX_PLRS];
-PkPlayerStruct sgPackPlr[MAX_PLRS];
-BOOLEAN sgbGameJoiner[MAX_PLRS];
-BOOLEAN sgbPlayerLeftGameTbl[MAX_PLRS];
-int sgnTurnCnt;
-BOOL sgbSentThisCycle;
-BYTE gbActivePlayers;
-BOOLEAN gbGameDestroyed;
-BOOLEAN sgbSendDeltaTbl[MAX_PLRS];
-_gamedata sgGameInitInfo;
-BOOLEAN gbSelectProvider;
-int sglTimeoutStart;
-int sgdwPlayerLeftReasonTbl[MAX_PLRS];
-TBuffer sgLoPriBuf;
-DWORD sgdwGameLoops;
 /**
  * Specifies the maximum number of players in a game, where 1
  * represents a single player game and 4 represents a multi player game.
  */
 BYTE gbMaxPlayers;
-BOOLEAN sgbTimeout;
-char szPlayerName[128];
+#ifdef _DEBUG
+DWORD gdwHistTicks;
+#endif
+BYTE gbActivePlayers;
+BOOLEAN gbGameDestroyed;
+BOOLEAN gbSelectProvider;
 BYTE gbDeltaSender;
-BOOL sgbNetInited;
-int player_state[MAX_PLRS];
-
+BOOLEAN gbSomebodyWonGameKludge;
+int sgnTurnCnt;
+BOOL sgbSentThisCycle;
+DWORD sgdwGameLoops;
+WORD sgwPackPlrOffsetTbl[MAX_PLRS];
+PkPlayerStruct sgPackPlr[MAX_PLRS];
+BOOLEAN sgbPlayerLeftGameTbl[MAX_PLRS];
+int sgdwPlayerLeftReasonTbl[MAX_PLRS];
+BOOLEAN sgbSendDeltaTbl[MAX_PLRS];
+_gamedata sgGameInitInfo;
+BOOLEAN sgbGameJoiner[MAX_PLRS];
+BOOLEAN sgbTimeout;
+int sglTimeoutStart;
+TBuffer sgLoPriBuf;
+TBuffer sgHiPriBuf;
+BOOL sgbNetInited = 0;
+int player_state[MAX_PLRS] = { 0 };
 /**
  * Contains the set of supported event types supported by the multiplayer
  * event handler.
@@ -48,6 +45,8 @@ const int event_types[3] = {
 	EVENT_TYPE_PLAYER_CREATE_GAME,
 	EVENT_TYPE_PLAYER_MESSAGE
 };
+char szPlayerDescript[128];
+char szPlayerName[128];
 
 #ifdef _DEBUG
 void __cdecl dumphist(const char *pszFmt, ...)

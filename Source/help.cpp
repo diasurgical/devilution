@@ -5,12 +5,11 @@
  */
 #include "all.h"
 
-int help_select_line;
-int unused_help;
-BOOL helpflag;
+int help_select_line = 0;
+int unused_help = 0;
+BOOL helpflag = 0;
 int displayinghelp[22]; /* check, does nothing? */
 int HelpTop;
-
 const char gszHelpText[] = {
 #ifdef SPAWN
 	"Shareware Diablo Help|"

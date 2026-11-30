@@ -16,10 +16,10 @@ IDirectDrawSurface *lpDDSPrimary;
 #ifdef _DEBUG
 int locktbl[256];
 #endif
+char gbForceBackBuf = 0;
+char gbUseDDEmulation = 0;
+HMODULE sghDDlib = 0;
 static CCritSect sgMemCrit;
-char gbForceBackBuf;
-char gbUseDDEmulation;
-HMODULE sghDDlib;
 
 static void dx_create_back_buffer()
 {

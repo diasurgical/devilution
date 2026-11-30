@@ -17,21 +17,21 @@
 #pragma warning(disable : 4731) // frame pointer register 'ebp' modified by inline assembly code
 #endif
 
-/** automap pixel color 8-bit (palette entry) */
-char dlcolor;
 /** flip - if y < x */
 BOOL dlreverse;
-/** Seed value before the most recent call to SetRndSeed() */
-int orgseed;
+/** automap pixel color 8-bit (palette entry) */
+char dlcolor;
+/** valid - if x/y are in bounds */
+BOOL dlclipflag;
 /** Width of sprite being blitted */
 int sgnWidth;
 /** Current game seed */
 int sglGameSeed;
-static CCritSect sgMemCrit;
 /** Number of times the current seed has been fetched */
 int SeedCount;
-/** valid - if x/y are in bounds */
-BOOL dlclipflag;
+static CCritSect sgMemCrit;
+/** Seed value before the most recent call to SetRndSeed() */
+int orgseed;
 
 /**
  * Specifies the increment used in the Borland C/C++ pseudo-random.

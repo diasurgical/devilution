@@ -10,12 +10,10 @@ BYTE SkelKingTrans1[] = {
 	19, 47, 26, 55,
 	26, 49, 30, 53
 };
-
 BYTE SkelKingTrans2[] = {
 	33, 19, 47, 29,
 	37, 29, 43, 39
 };
-
 BYTE SkelKingTrans3[] = {
 	27, 53, 35, 61,
 	27, 35, 34, 42,
@@ -23,7 +21,6 @@ BYTE SkelKingTrans3[] = {
 	45, 53, 53, 61,
 	31, 39, 49, 57
 };
-
 BYTE SkelKingTrans4[] = {
 	49, 45, 58, 51,
 	57, 31, 62, 37,
@@ -33,7 +30,6 @@ BYTE SkelKingTrans4[] = {
 	73, 45, 78, 51,
 	79, 43, 89, 53
 };
-
 BYTE SkelChamTrans1[] = {
 	43, 19, 50, 26,
 	51, 19, 59, 26,
@@ -41,12 +37,10 @@ BYTE SkelChamTrans1[] = {
 	43, 27, 49, 34,
 	50, 27, 59, 34
 };
-
 BYTE SkelChamTrans2[] = {
 	19, 31, 34, 47,
 	34, 35, 42, 42
 };
-
 BYTE SkelChamTrans3[] = {
 	43, 35, 50, 42,
 	51, 35, 62, 42,

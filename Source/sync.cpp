@@ -6,10 +6,10 @@
 #include "all.h"
 
 WORD sgwDelta[MAXMONSTERS];
-int sgnLRUScan;
 WORD sgwLRU[MAXMONSTERS];
-int sgnSyncItem;
-int sgnSyncPInv;
+int sgnLRUScan;
+int sgnSyncItem = 0;
+int sgnSyncPInv = 0;
 
 static void sync_one_monster()
 {

@@ -21,7 +21,7 @@ static char hero_names[MAX_CHARACTERS + 1][PLR_NAME_LEN];
 #else
 static char hero_names[MAX_CHARACTERS][PLR_NAME_LEN];
 #endif
-BOOL gbValidSaveFile;
+BOOL gbValidSaveFile = 0;
 
 static void pfile_check_available_space(char *pszDir)
 {

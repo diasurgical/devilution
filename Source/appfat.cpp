@@ -9,7 +9,7 @@
 /** Buffer used by GetErrorStr for its return value */
 char sz_error_buf[256];
 /** Set to true when a fatal error is encountered and the application should shut down. */
-BOOL terminating;
+BOOL terminating = 0;
 /** Thread id of the last callee to FreeDlg(). */
 int cleanup_thread_id;
 

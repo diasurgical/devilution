@@ -7,8 +7,8 @@
 #include "../3rdParty/Storm/Source/storm.h"
 
 static BYTE sgbTrackMode;
-static DWORD sgdwLastWalk;
-static BOOL sgbIsWalking;
+static DWORD sgdwLastWalk = 0;
+static BOOL sgbIsWalking = 0;
 
 void track_process()
 {

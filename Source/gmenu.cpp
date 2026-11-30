@@ -5,23 +5,21 @@
  */
 #include "all.h"
 
-BYTE *sgpBarCels;
-BOOLEAN sgbTracking;
+BYTE sgbGameSpin;
+BYTE *sgpLogo;
 BYTE *sgpSpinCels;
-TMenuItem *sgpCurrItem;
 BYTE *sgpMenuCels;
+BYTE *sgpSliderCels;
 #ifdef HELLFIRE
 int LogoAnim_tick;
 BYTE LogoAnim_frame;
 #endif
-int sglSpinnerTime;
-BYTE sgbGameSpin;
-void (*sgfnMenuUpdateFcn)(TMenuItem *);
+BYTE *sgpBarCels;
 TMenuItem *sgpMenu;
-BYTE *sgpSliderCels;
-BYTE *sgpLogo;
+TMenuItem *sgpCurrItem;
 int sgdwMenuItems;
-
+int sglSpinnerTime;
+BOOLEAN sgbTracking;
 /** Maps from font index to bigtgold.cel frame number. */
 const BYTE lfontframe[] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -38,7 +36,6 @@ const BYTE lfontframe[] = {
 	14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
 	24, 25, 26, 20, 0, 21, 0, 0
 };
-
 /** Maps from bigtgold.cel frame number to character width. */
 const BYTE lfontkern[] = {
 	18, 33, 21, 26, 28, 19, 19, 26, 25, 11,
@@ -48,6 +45,7 @@ const BYTE lfontkern[] = {
 	31, 17, 13, 12, 13, 18, 16, 11, 20, 21,
 	11, 10, 12, 11, 21, 23
 };
+void (*sgfnMenuUpdateFcn)(TMenuItem *);
 
 static void gmenu_print_text(int x, int y, const char *pszStr)
 {

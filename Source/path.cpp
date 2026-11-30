@@ -5,31 +5,6 @@
  */
 #include "all.h"
 
-/** Notes visisted by the path finding algorithm. */
-PATHNODE pathnodes[MAXPATHNODES];
-/** size of the Stack stack */
-int numstack;
-/** the number of in-use nodes in pathnodes */
-int numpnodes;
-/**
- * for reconstructing the path after the A* search is done. The longest
- * possible path is actually 24 steps, even though we can fit 25
- */
-int tempath[MAX_PATH_LENGTH];
-/** A linked list of all visited nodes */
-PATHNODE *CLOSED;
-/** A stack for recursively searching nodes */
-PATHNODE *Stack[MAXPATHNODES];
-/** A linked list of the A* frontier, sorted by distance */
-PATHNODE *OPEN;
-PATHNODE path_unusednodes[MAXPATHNODES];
-
-/** For iterating over the 8 possible movement directions */
-const char pathxdir[8] = { -1, -1, 1, 1, -1, 0, 1, 0 };
-const char pathydir[8] = { -1, 1, -1, 1, 0, -1, 0, 1 };
-
-/* data */
-
 /**
  * each step direction is assigned a number like this:
  *       dx
@@ -40,6 +15,29 @@ const char pathydir[8] = { -1, 1, -1, 1, 0, -1, 0, 1 };
  *    1|8 4 7
  */
 char path_directions[9] = { 5, 1, 6, 2, 0, 3, 8, 4, 7 };
+/** A linked list of the A* frontier, sorted by distance */
+PATHNODE *OPEN;
+/** A linked list of all visited nodes */
+PATHNODE *CLOSED;
+/**
+ * for reconstructing the path after the A* search is done. The longest
+ * possible path is actually 24 steps, even though we can fit 25
+ */
+int tempath[MAX_PATH_LENGTH];
+/** Notes visisted by the path finding algorithm. */
+PATHNODE pathnodes[MAXPATHNODES];
+/** the number of in-use nodes in pathnodes */
+int numpnodes;
+/** A stack for recursively searching nodes */
+PATHNODE *Stack[MAXPATHNODES];
+/** For iterating over the 8 possible movement directions */
+const char pathxdir[8] = { -1, -1, 1, 1, -1, 0, 1, 0 };
+const char pathydir[8] = { -1, 1, -1, 1, 0, -1, 0, 1 };
+/** size of the Stack stack */
+int numstack;
+PATHNODE path_unusednodes[MAXPATHNODES];
+
+/* data */
 
 /**
  * find the shortest path from (sx,sy) to (dx,dy), using PosOk(PosOkArg,x,y) to

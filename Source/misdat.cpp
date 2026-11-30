@@ -129,7 +129,6 @@ MissileData missiledata[] = {
 #endif
 	// clang-format on
 };
-
 /** Data related to each missile graphic ID. */
 MisFileData misfiledata[] = {
 	// clang-format off

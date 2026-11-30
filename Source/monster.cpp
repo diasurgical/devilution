@@ -6,31 +6,74 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+/** Maps from monster walk animation frame num to monster velocity. */
+int MWVel[24][3] = {
+	{ 256, 512, 1024 },
+	{ 128, 256, 512 },
+	{ 85, 170, 341 },
+	{ 64, 128, 256 },
+	{ 51, 102, 204 },
+	{ 42, 85, 170 },
+	{ 36, 73, 146 },
+	{ 32, 64, 128 },
+	{ 28, 56, 113 },
+	{ 26, 51, 102 },
+	{ 23, 46, 93 },
+	{ 21, 42, 85 },
+	{ 19, 39, 78 },
+	{ 18, 36, 73 },
+	{ 17, 34, 68 },
+	{ 16, 32, 64 },
+	{ 15, 30, 60 },
+	{ 14, 28, 57 },
+	{ 13, 26, 54 },
+	{ 12, 25, 51 },
+	{ 12, 24, 48 },
+	{ 11, 23, 46 },
+	{ 11, 22, 44 },
+	{ 10, 21, 42 }
+};
+/** Maps from monster action to monster animation letter. */
+char animletter[7] = "nwahds";
+/** Maps from direction to a left turn from the direction. */
+int left[8] = { 7, 0, 1, 2, 3, 4, 5, 6 };
+/** Maps from direction to a right turn from the direction. */
+int right[8] = { 1, 2, 3, 4, 5, 6, 7, 0 };
+/** Maps from direction to the opposite direction. */
+int opposite[8] = { 4, 5, 6, 7, 0, 1, 2, 3 };
+/** Maps from direction to delta X-offset. */
+int offset_x[8] = { 1, 0, -1, -1, -1, 0, 1, 1 };
+/** Maps from direction to delta Y-offset. */
+int offset_y[8] = { 1, 1, 1, 0, -1, -1, -1, 0 };
+MonsterStruct monster[MAXMONSTERS];
+int nummonsters;
+int totalmonsters;
+int monstactive[MAXMONSTERS];
+/** Maps from walking path step to facing direction. */
+const char plr2monst[9] = { 0, 5, 3, 7, 1, 4, 6, 0, 2 };
+/** Maps from monster intelligence factor to missile type. */
+const BYTE counsmiss[4] = { MIS_FIREBOLT, MIS_CBOLT, MIS_LIGHTCTRL, MIS_FIREBALL };
+int monstimgtot;
 /** Tracks which missile files are already loaded */
 int gfxflags;
-
+int uniquetrans;
 // BUGFIX: replace monstkills[MAXMONSTERS] with monstkills[NUM_MTYPES].
 /** Tracks the total number of monsters killed per monster_id. */
 int monstkills[MAXMONSTERS];
-int monstactive[MAXMONSTERS];
-int nummonsters;
 BOOLEAN sgbSaveSoundOn;
-MonsterStruct monster[MAXMONSTERS];
-int totalmonsters;
 CMonster Monsters[MAX_LVLMTYPES];
+int nummtypes = 0;
+/** unused */
+int rnd5[4] = { 5, 10, 15, 20 };
+int rnd10[4] = { 10, 15, 20, 30 };
+int rnd20[4] = { 20, 30, 40, 50 };
+int rnd60[4] = { 60, 70, 80, 90 };
+
 #ifdef HELLFIRE
 int mleveltypes[NUMLEVELS][MAX_LVLMTYPES];
 #else
 BYTE mleveltypes[NUMLEVELS][MAX_LVLMTYPES];
 #endif
-int monstimgtot;
-int uniquetrans;
-int nummtypes;
-
-/** Maps from walking path step to facing direction. */
-const char plr2monst[9] = { 0, 5, 3, 7, 1, 4, 6, 0, 2 };
-/** Maps from monster intelligence factor to missile type. */
-const BYTE counsmiss[4] = { MIS_FIREBOLT, MIS_CBOLT, MIS_LIGHTCTRL, MIS_FIREBALL };
 
 /* data */
 
@@ -71,56 +114,10 @@ const BYTE counsmiss[4] = { MIS_FIREBOLT, MIS_CBOLT, MIS_LIGHTCTRL, MIS_FIREBALL
 //      { 11, 21, 43 }
 //   };
 
-/** Maps from monster walk animation frame num to monster velocity. */
-int MWVel[24][3] = {
-	{ 256, 512, 1024 },
-	{ 128, 256, 512 },
-	{ 85, 170, 341 },
-	{ 64, 128, 256 },
-	{ 51, 102, 204 },
-	{ 42, 85, 170 },
-	{ 36, 73, 146 },
-	{ 32, 64, 128 },
-	{ 28, 56, 113 },
-	{ 26, 51, 102 },
-	{ 23, 46, 93 },
-	{ 21, 42, 85 },
-	{ 19, 39, 78 },
-	{ 18, 36, 73 },
-	{ 17, 34, 68 },
-	{ 16, 32, 64 },
-	{ 15, 30, 60 },
-	{ 14, 28, 57 },
-	{ 13, 26, 54 },
-	{ 12, 25, 51 },
-	{ 12, 24, 48 },
-	{ 11, 23, 46 },
-	{ 11, 22, 44 },
-	{ 10, 21, 42 }
-};
-/** Maps from monster action to monster animation letter. */
-char animletter[7] = "nwahds";
-/** Maps from direction to a left turn from the direction. */
-int left[8] = { 7, 0, 1, 2, 3, 4, 5, 6 };
-/** Maps from direction to a right turn from the direction. */
-int right[8] = { 1, 2, 3, 4, 5, 6, 7, 0 };
-/** Maps from direction to the opposite direction. */
-int opposite[8] = { 4, 5, 6, 7, 0, 1, 2, 3 };
-/** Maps from direction to delta X-offset. */
-int offset_x[8] = { 1, 0, -1, -1, -1, 0, 1, 1 };
-/** Maps from direction to delta Y-offset. */
-int offset_y[8] = { 1, 1, 1, 0, -1, -1, -1, 0 };
-
 #ifdef HELLFIRE
 int HorkXAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 }; // CODEFIX: same values as offset_x, remove it and use offset_x instead
 int HorkYAdd[8] = { 1, 1, 1, 0, -1, -1, -1, 0 }; // CODEFIX: same values as offset_y, remove it and use offset_y instead
 #endif
-
-/** unused */
-int rnd5[4] = { 5, 10, 15, 20 };
-int rnd10[4] = { 10, 15, 20, 30 };
-int rnd20[4] = { 20, 30, 40, 50 };
-int rnd60[4] = { 60, 70, 80, 90 };
 
 /** Maps from monster AI ID to monster AI function. */
 void (*AiProc[])(int i) = {

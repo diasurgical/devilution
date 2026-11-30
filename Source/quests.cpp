@@ -5,22 +5,6 @@
  */
 #include "all.h"
 
-int qtopline;
-BOOL questlog;
-BYTE *pQLogCel;
-/** Contains the quests of the current game. */
-QuestStruct quests[MAXQUESTS];
-int qline;
-int qlist[MAXQUESTS];
-int numqlines;
-int qfade;
-int ReturnLvlX;
-int ReturnLvlY;
-int ReturnLvlT;
-/** current frame # for the quest pentagram selector */
-int qspin;
-int ReturnLvl;
-
 /** Contains the data related to each quest_id. */
 QuestData questlist[MAXQUESTS] = {
 	// clang-format off
@@ -63,13 +47,6 @@ char questxoff[7] = { 0, -1, 0, -1, -2, -1, -2 };
  * which the hover text of the cursor will be visible.
  */
 char questyoff[7] = { 0, 0, -1, -1, -1, -2, -2 };
-const char *const questtrigstr[5] = {
-	"King Leoric's Tomb",
-	"The Chamber of Bone",
-	"Maze",
-	"A Dark Passage",
-	"Unholy Altar"
-};
 /**
  * A quest group containing the three quests the Butcher,
  * Ogden's Sign and Gharbad the Weak, which ensures that exactly
@@ -88,12 +65,35 @@ int QuestGroup2[3] = { Q_BLIND, Q_ROCK, Q_BLOOD };
  * two of these three quests appear in any single player game.
  */
 int QuestGroup3[3] = { Q_MUSHROOM, Q_ZHAR, Q_ANVIL };
+/** Contains the quests of the current game. */
+QuestStruct quests[MAXQUESTS];
+int ReturnLvlX;
+int ReturnLvlY;
+int ReturnLvl;
+int ReturnLvlT;
+BOOL questlog;
+/** current frame # for the quest pentagram selector */
+int qspin;
+int qline;
+int numqlines;
 /**
  * A quest group containing the two quests Lachdanan and Warlord
  * of Blood, which ensures that exactly one of these two quests
  * appears in any single player game.
  */
 int QuestGroup4[2] = { Q_VEIL, Q_WARLORD };
+int qtopline;
+int qlist[MAXQUESTS];
+int qfade;
+BYTE *pQLogCel;
+
+const char *const questtrigstr[5] = {
+	"King Leoric's Tomb",
+	"The Chamber of Bone",
+	"Maze",
+	"A Dark Passage",
+	"Unholy Altar"
+};
 
 void InitQuests()
 {

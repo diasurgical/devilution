@@ -10,16 +10,18 @@
  * Specifies the current light entry.
  */
 int nLVal;
+/**
+ * Specifies the monster_num to render.
+ */
+int gnMI;
 int nBuffWTbl[1024];
-DWORD sgdwOldWdt;
+BYTE sgSaveBack[8192];
 DWORD sgdwCursX;
-DWORD sgdwCursY;
 /**
  * Lower bound of back buffer.
  */
 BYTE *glClipY;
-DWORD sgdwCursHgt;
-
+DWORD sgdwCursY;
 /**
  * Specifies the current MIN block of the level CEL file, as used during rendering of the level tiles.
  *
@@ -27,8 +29,8 @@ DWORD sgdwCursHgt;
  * frameType := block & 0x7000 >> 12
  */
 DWORD gdwPNum;
-DWORD sgdwOldX;
-DWORD sgdwOldY;
+DWORD sgdwCursWdt;
+DWORD sgdwCursHgt;
 #ifdef HELLFIRE
 BOOLEAN AutoMapShowItems;
 #endif
@@ -36,10 +38,7 @@ BOOLEAN AutoMapShowItems;
  * Specifies the type of arches to render.
  */
 char gbPartialTrans;
-/**
- * Describes the surface being rendered.
- */
-DDSURFACEDESC sgDDSD;
+DWORD sgdwOldX;
 /**
  * Specifies whether transparency is active for the current CEL file being decoded.
  */
@@ -48,14 +47,15 @@ int nTrans;
  * Specifies the current dungeon piece ID of the level, as used during rendering of the level tiles.
  */
 int gnPieceNum;
-DWORD sgdwCursWdt;
-void (*DrawPlrProc)(int, int, int, int, int, BYTE *, int, int, int, int);
-BYTE sgSaveBack[8192];
-/**
- * Specifies the monster_num to render.
- */
-int gnMI;
+DWORD sgdwOldY;
+DWORD sgdwOldWdt;
 DWORD sgdwOldHgt;
+/**
+ * Describes the surface being rendered.
+ */
+DDSURFACEDESC sgDDSD;
+
+void (*DrawPlrProc)(int, int, int, int, int, BYTE *, int, int, int, int);
 
 /* data */
 

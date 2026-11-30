@@ -11,8 +11,6 @@ DWORD gdwCurrentMask = 0;
 // char world_4B3264 = 0;
 BYTE *gpCelFrame = NULL;
 DWORD *gpDrawMask = NULL;
-// char world_4B326D[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-
 /** Specifies the draw masks used to render transparency of the right side of tiles. */
 DWORD RightMask[TILE_WIDTH] = {
 	0xEAAAAAAA, 0xF5555555,
@@ -70,7 +68,6 @@ DWORD WallMask[TILE_WIDTH] = {
 	0xAAAAAAAA, 0x55555555,
 	0xAAAAAAAA, 0x55555555
 };
-
 int WorldTbl3x16[48] = {
 	0, 0, 0,
 	4, 4, 4,
@@ -89,10 +86,10 @@ int WorldTbl3x16[48] = {
 	56, 56, 56,
 	60, 60, 60
 };
-
 /** slope/angle tables, left and right */
 int WorldTbl17_1[17] = { 0, 4, 8, 16, 24, 36, 48, 64, 80, 100, 120, 144, 168, 196, 224, 256, 288 };
 int WorldTbl17_2[17] = { 0, 32, 60, 88, 112, 136, 156, 176, 192, 208, 220, 232, 240, 248, 252, 256, 288 };
+// char world_4B326D[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 /*
  32x32 arch types

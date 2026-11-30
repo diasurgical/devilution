@@ -6,22 +6,21 @@
 #include "all.h"
 
 /** Current y position of text in px */
-int qtexty;
+int qtexty = 0;
 /** Pointer to the current text being displayed */
-const char *qtextptr;
+const char *qtextptr = NULL;
 /** Time of last rendering of the text */
-int sgLastScroll;
+int sgLastScroll = 0;
 /** Specify if the quest dialog window is being shown */
-BOOLEAN qtextflag;
+BOOLEAN qtextflag = 0;
 /** Duplicate of qtextSpd */
-int qtextDelay;
+int qtextDelay = 0;
 /** Vertical speed of the scrolling text, see qtextDelaySpd */
-int qtextSpd;
+int qtextSpd = 0;
 /** Graphics for the medium size font */
-BYTE *pMedTextCels;
+BYTE *pMedTextCels = NULL;
 /** Graphics for the window border */
-BYTE *pTextBoxCels;
-
+BYTE *pTextBoxCels = NULL;
 /** Maps from font index to medtexts.cel frame number. */
 const BYTE mfontframe[128] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -51,14 +50,13 @@ const BYTE mfontkern[56] = {
 	15, 8, 6, 6, 7, 10, 9, 6, 10, 10,
 	5, 5, 5, 5, 11, 12
 };
-
-/* data */
-
 /**
  * Text scroll speeds. Positive numbers will delay scrolling 1 out of n frames,
  * negative numbers will scroll 1+(-n) pixels.
  */
 int qtextDelaySpd[9] = { 2, 4, 6, 8, 0, -1, -2, -3, -4 };
+
+/* data */
 
 /**
  * @brief Free the resouces used by the quest dialog window

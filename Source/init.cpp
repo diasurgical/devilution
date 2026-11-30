@@ -7,6 +7,8 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 
+char gszVersionNumber[MAX_PATH] = "internal version unknown";
+char gszProductName[MAX_PATH] = "Diablo v1.09";
 _SNETVERSIONDATA gVersion;
 /** True if the game is the current active window */
 int bActive;
@@ -16,18 +18,12 @@ char sgszProgramName[MAX_PATH];
 HANDLE hfArchive;
 /** Specifies the path to patch_rt.mpq. */
 char sgszPatchArchiveName[MAX_PATH];
-/** The current input handler function */
-WNDPROC CurrentProc;
 /** A handle to the diabdat.mpq archive. */
 HANDLE ghsMainArchive;
 /** Specifies the path to diabdat.mpq. */
 char sgszMainArchiveName[MAX_PATH];
 /** A handle to the patch_rt.mpq archive. */
 HANDLE sghsPatchArchive;
-/** Specifies whether the MS Office Shortcut Bar was killed. */
-BOOL gbMomParent;
-/** Stores the previous state of the screensaver. */
-BOOLEAN gbSaveActive;
 #ifdef HELLFIRE
 char hellfire_mpq_path[MAX_PATH];
 char hfmonk_mpq_path[MAX_PATH];
@@ -45,11 +41,14 @@ HANDLE hfvoice_mpq;
 HANDLE hfopt1_mpq;
 HANDLE hfopt2_mpq;
 #endif
+/** Specifies whether the MS Office Shortcut Bar was killed. */
+BOOL gbMomParent;
+/** Stores the previous state of the screensaver. */
+BOOLEAN gbSaveActive;
+/** The current input handler function */
+WNDPROC CurrentProc;
 
 /* data */
-
-char gszVersionNumber[MAX_PATH] = "internal version unknown";
-char gszProductName[MAX_PATH] = "Diablo v1.09";
 
 static void init_run_office(char *dir)
 {

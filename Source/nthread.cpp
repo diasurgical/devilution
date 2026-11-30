@@ -7,24 +7,24 @@
 #include "../3rdParty/Storm/Source/storm.h"
 
 BYTE gbGameLoopsPerPacket;
-DWORD gdwMsgLenTbl[MAX_PLRS];
-static CCritSect sgMemCrit;
-DWORD gdwDeltaBytesSec;
-BOOLEAN sgbRunThread;
 DWORD gdwTurnsInTransit;
+DWORD gdwNormalMsgSize;
+DWORD gdwLargestMsgSize;
+DWORD gdwDeltaBytesSec;
+DWORD gdwMsgLenTbl[MAX_PLRS];
 int glpMsgTbl[MAX_PLRS];
 unsigned int sgThreadID;
-char sgbSyncCountdown;
 int sgdwRequestDeltaFlag;
+BOOLEAN sgbRunThread;
+BOOLEAN sgbThreadIsRunning;
 BOOLEAN sgbGotPacketOK;
 char sgbPacketCountdown;
-BOOLEAN sgbThreadIsRunning;
-DWORD gdwLargestMsgSize;
-DWORD gdwNormalMsgSize;
-int sglGameClock;
+char sgbSyncCountdown;
+int sglGameClock = 0;
+static HANDLE sghThread = INVALID_HANDLE_VALUE;
+static CCritSect sgMemCrit;
 
 /* data */
-static HANDLE sghThread = INVALID_HANDLE_VALUE;
 
 void nthread_terminate_game(const char *pszFcn)
 {

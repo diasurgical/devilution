@@ -10,6 +10,13 @@
 #ifdef HELLFIRE
 BOOL jogging_opt = TRUE;
 #endif
+#ifdef HELLFIRE
+char *jogging_toggle_names[] = {
+	"Jog",
+	"Walk",
+};
+char *jogging_title = "Fast Walk";
+#endif
 
 /** Contains the game menu items of the single player menu. */
 TMenuItem sgSingleMenu[] = {
@@ -67,13 +74,6 @@ const char *const sgszSound[] = {
 	"Sound",
 	"Sound Disabled",
 };
-#ifdef HELLFIRE
-char *jogging_toggle_names[] = {
-	"Jog",
-	"Walk",
-};
-char *jogging_title = "Fast Walk";
-#endif
 #ifndef HELLFIRE
 /** Specifies the menu names for colour cycling disabled and enabled. */
 const char *const color_cycling_toggle_names[] = { "Color Cycling Off", "Color Cycling On" };
