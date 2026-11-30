@@ -12,27 +12,6 @@
 #ifdef HELLFIRE
 BOOL jogging_opt = TRUE;
 #endif
-/** Specifies the menu names for music enabled and disabled. */
-const char *sgszMusic[] = {
-	"Music",
-	"Music Disabled",
-};
-/** Specifies the menu names for sound enabled and disabled. */
-const char *sgszSound[] = {
-	"Sound",
-	"Sound Disabled",
-};
-#ifdef HELLFIRE
-char *jogging_toggle_names[] = {
-	"Jog",
-	"Walk",
-};
-char *jogging_title = "Fast Walk";
-#endif
-#ifndef HELLFIRE
-/** Specifies the menu names for colour cycling disabled and enabled. */
-const char *color_cycling_toggle_names[] = { "Color Cycling Off", "Color Cycling On" };
-#endif
 
 /** Contains the game menu items of the single player menu. */
 TMenuItem sgSingleMenu[] = {
@@ -80,6 +59,27 @@ TMenuItem sgOptionsMenu[] = {
 	{ GMENU_ENABLED               , NULL,            NULL                    },
 	// clang-format on
 };
+/** Specifies the menu names for music enabled and disabled. */
+const char *sgszMusic[] = {
+	"Music",
+	"Music Disabled",
+};
+/** Specifies the menu names for sound enabled and disabled. */
+const char *sgszSound[] = {
+	"Sound",
+	"Sound Disabled",
+};
+#ifdef HELLFIRE
+char *jogging_toggle_names[] = {
+	"Jog",
+	"Walk",
+};
+char *jogging_title = "Fast Walk";
+#endif
+#ifndef HELLFIRE
+/** Specifies the menu names for colour cycling disabled and enabled. */
+const char *color_cycling_toggle_names[] = { "Color Cycling Off", "Color Cycling On" };
+#endif
 
 static void gamemenu_update_single(TMenuItem *pMenuItems)
 {

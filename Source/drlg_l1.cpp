@@ -7,6 +7,7 @@
 
 /** unused */
 char sgszRegSig2[128] = "REGISTRATION_BLOCK";
+
 /**
  * A lookup table for the 16 possible patterns of a 2x2 area,
  * where each cell either contains a SW wall or it doesn't.
@@ -39,6 +40,7 @@ BOOL VR1 = 0;
 BOOL VR2 = 0;
 /** Specifies whether to generate a vertical room at position 3 in the Cathedral. */
 BOOL VR3 = 0;
+
 /** Contains shadows for 2x2 blocks of base tile IDs in the Cathedral. */
 const ShadowStruct SPATS[37] = {
 	// clang-format off
@@ -82,6 +84,7 @@ const ShadowStruct SPATS[37] = {
 	{      3, 13, 11, 12, 150,   0,   0 }
 	// clang-format on
 };
+
 // BUGFIX: This array should contain an additional 0 (207 elements).
 /** Maps tile IDs to their corresponding base tile ID. */
 const BYTE BSTYPES[206] = {
@@ -107,6 +110,7 @@ const BYTE BSTYPES[206] = {
 	28, 1, 2, 25, 26, 22, 22, 25, 26, 0,
 	0, 0, 0, 0, 0, 0
 };
+
 // BUGFIX: This array should contain an additional 0 (207 elements).
 /** Maps tile IDs to their corresponding undecorated tile ID. */
 const BYTE L5BTYPES[206] = {
@@ -148,6 +152,42 @@ const BYTE STAIRSUP[] = {
 	 0,  0,  0,  0,
 	// clang-format on
 };
+#ifdef HELLFIRE
+const BYTE L5STAIRSUP[] = {
+	// clang-format off
+	4, 5, // width, height
+
+	22, 22, 22, 22, // search
+	22, 22, 22, 22,
+	 2,  2,  2,  2,
+	13, 13, 13, 13,
+	13, 13, 13, 13,
+
+	 0, 54, 23,  0, // replace
+	 0, 53, 18,  0,
+	55, 56, 57,  0,
+	58, 59, 60,  0,
+	 0,  0,  0,  0
+	// clang-format on
+};
+#else
+/** Miniset: stairs up. */
+const BYTE L5STAIRSUP[] = {
+	// clang-format off
+	4, 4, // width, height
+
+	22, 22, 22, 22, // search
+	 2,  2,  2,  2,
+	13, 13, 13, 13,
+	13, 13, 13, 13,
+
+	 0, 66, 23,  0, // replace
+	63, 64, 65,  0,
+	 0, 67, 68,  0,
+	 0,  0,  0,  0,
+	// clang-format on
+};
+#endif
 /** Miniset: stairs down. */
 const BYTE STAIRSDOWN[] = {
 	// clang-format off
@@ -435,6 +475,9 @@ const BYTE byte_48A3CC[4] = { 1, 1, 1, 201 };
 const BYTE byte_48A3D0[4] = { 1, 1, 2, 200 };
 const BYTE byte_48A3D4[4] = { 1, 1, 2, 202 };
 #endif
+
+/* data */
+
 #ifdef HELLFIRE
 BYTE UberRoomPattern[26] = {
 	// clang-format off
@@ -462,45 +505,6 @@ BYTE CornerstoneRoomPattern[27] = {
 #endif
 /** Contains the contents of the single player quest DUN file. */
 BYTE *L5pSetPiece = NULL;
-
-#ifdef HELLFIRE
-const BYTE L5STAIRSUP[] = {
-	// clang-format off
-	4, 5, // width, height
-
-	22, 22, 22, 22, // search
-	22, 22, 22, 22,
-	 2,  2,  2,  2,
-	13, 13, 13, 13,
-	13, 13, 13, 13,
-
-	 0, 54, 23,  0, // replace
-	 0, 53, 18,  0,
-	55, 56, 57,  0,
-	58, 59, 60,  0,
-	 0,  0,  0,  0
-	// clang-format on
-};
-#else
-/** Miniset: stairs up. */
-const BYTE L5STAIRSUP[] = {
-	// clang-format off
-	4, 4, // width, height
-
-	22, 22, 22, 22, // search
-	 2,  2,  2,  2,
-	13, 13, 13, 13,
-	13, 13, 13, 13,
-
-	 0, 66, 23,  0, // replace
-	63, 64, 65,  0,
-	 0, 67, 68,  0,
-	 0,  0,  0,  0,
-	// clang-format on
-};
-#endif
-
-/* data */
 
 #ifdef HELLFIRE
 void DRLG_InitL5Vals()

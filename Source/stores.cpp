@@ -43,8 +43,8 @@ int talker = 0;
 STextStruct stext[STORE_LINES] = { 0 };
 char stextsize = 0;
 int stextsmax = 0;
-int InStoreFlag; /** current frame # for the pentagram selector */
-ItemStruct storehold[48];
+int InStoreFlag = 0; /** current frame # for the pentagram selector */
+ItemStruct storehold[48] = { 0 };
 int gossipstart = 0;
 ItemStruct witchitem[WITCH_ITEMS] = { 0 };
 BOOL stextscrl = 0;
