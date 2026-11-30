@@ -67,6 +67,12 @@ else
 	CFLAGS += /GX
 endif
 LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
+# Win32 import libraries of 1.09b: built by LIB 5.12.9049 (Rich header: Linker512 b9049 x12), from the
+# "Platform SDK November 2000" (MSDN disc 0004, January 2001). Not distributed; set SDK_LIB_DIR to a
+# directory holding kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib from it.
+ifneq ($(SDK_LIB_DIR),)
+	LINKFLAGS += /LIBPATH:$(SDK_LIB_DIR)
+endif
 
 VERSION := 109
 
