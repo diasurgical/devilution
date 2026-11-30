@@ -197,9 +197,14 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 };
 int sgnLFrame;
 int sgnWFrame;
-BYTE sgnGfxFlag = 0;
+BYTE sgnGfxFlag;
 int plr_aframe_size = 0;
 int myplr = 0;
+#ifdef HELLFIRE
+PlayerStruct *plr;
+#else
+PlayerStruct plr[MAX_PLRS] = { 0 };
+#endif
 int plr_fframe_size = 0;
 int plr_qframe_size = 0;
 BOOL deathflag = 0;
@@ -211,11 +216,6 @@ int deathdelay = 0;
 int plr_dframe_size = 0;
 /** Unused local of PM_ChangeLightOff, originally for computing light radius. */
 BYTE fix[9] = { 0, 0, 3, 3, 3, 6, 6, 6, 8 };
-#ifdef HELLFIRE
-PlayerStruct *plr;
-#else
-PlayerStruct plr[MAX_PLRS];
-#endif
 
 /** Maps from player class to letter used in graphic files. */
 const char CharChar[] = {

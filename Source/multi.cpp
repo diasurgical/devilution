@@ -49,8 +49,8 @@ const int event_types[3] = {
 	EVENT_TYPE_PLAYER_CREATE_GAME,
 	EVENT_TYPE_PLAYER_MESSAGE
 };
-char szPlayerDescript[128];
-char szPlayerName[128];
+char gszGamePass[128];
+char gszGameName[128];
 
 #ifdef _DEBUG
 void __cdecl dumphist(const char *pszFmt, ...)
@@ -888,9 +888,9 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		glSeedTbl[i] = GetRndSeed();
 		gnLevelTypeTbl[i] = InitLevelType(i);
 	}
-	if (!SNetGetGameInfo(GAMEINFO_NAME, szPlayerName, 128, &len))
+	if (!SNetGetGameInfo(GAMEINFO_NAME, gszGameName, 128, &len))
 		nthread_terminate_game("SNetGetGameInfo1");
-	if (!SNetGetGameInfo(GAMEINFO_PASSWORD, szPlayerDescript, 128, &len))
+	if (!SNetGetGameInfo(GAMEINFO_PASSWORD, gszGamePass, 128, &len))
 		nthread_terminate_game("SNetGetGameInfo2");
 
 	return TRUE;

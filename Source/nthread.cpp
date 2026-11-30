@@ -17,12 +17,12 @@ unsigned int sgThreadID;
 int sgdwRequestDeltaFlag;
 BOOLEAN sgbRunThread;
 BOOLEAN sgbThreadIsRunning;
+static CCritSect sgCrit;
 BOOLEAN sgbGotPacketOK;
 char sgbPacketCountdown;
 char sgbSyncCountdown;
 int sglGameClock = 0;
 static HANDLE sghThread = INVALID_HANDLE_VALUE;
-static CCritSect sgMemCrit;
 
 /* data */
 
@@ -114,7 +114,7 @@ static unsigned int __stdcall nthread_handler(void *data)
 
 	if (sgbRunThread) {
 		while (1) {
-			sgMemCrit.Enter();
+			sgCrit.Enter();
 			if (!sgbRunThread)
 				break;
 			nthread_send_and_recv_turn(0, 0);
@@ -122,13 +122,13 @@ static unsigned int __stdcall nthread_handler(void *data)
 				delta = sglGameClock - GetTickCount();
 			else
 				delta = 50;
-			sgMemCrit.Leave();
+			sgCrit.Leave();
 			if (delta > 0)
 				Sleep(delta);
 			if (!sgbRunThread)
 				return 0;
 		}
-		sgMemCrit.Leave();
+		sgCrit.Leave();
 	}
 	return 0;
 }
@@ -183,7 +183,7 @@ void nthread_start(BOOL set_turn_upper_bit)
 		gdwNormalMsgSize = largestMsgSize;
 	if (gbMaxPlayers > 1) {
 		sgbThreadIsRunning = FALSE;
-		sgMemCrit.Enter();
+		sgCrit.Enter();
 		sgbRunThread = TRUE;
 		sghThread = (HANDLE)_beginthreadex(NULL, 0, nthread_handler, NULL, 0, &sgThreadID);
 		if (sghThread == INVALID_HANDLE_VALUE) {
@@ -202,7 +202,7 @@ void nthread_cleanup()
 	gdwLargestMsgSize = 0;
 	if (sghThread != INVALID_HANDLE_VALUE && sgThreadID != GetCurrentThreadId()) {
 		if (!sgbThreadIsRunning)
-			sgMemCrit.Leave();
+			sgCrit.Leave();
 		if (WaitForSingleObject(sghThread, INFINITE) == -1) {
 			app_fatal("nthread3:\n(%s)", TraceLastError());
 		}
@@ -215,9 +215,9 @@ void nthread_ignore_mutex(BOOL bStart)
 {
 	if (sghThread != INVALID_HANDLE_VALUE) {
 		if (bStart)
-			sgMemCrit.Leave();
+			sgCrit.Leave();
 		else
-			sgMemCrit.Enter();
+			sgCrit.Enter();
 		sgbThreadIsRunning = bStart;
 	}
 }
