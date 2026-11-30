@@ -73,6 +73,10 @@ LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
 ifneq ($(SDK_LIB_DIR),)
 	LINKFLAGS += /LIBPATH:$(SDK_LIB_DIR)
 endif
+# MAP=1 also writes a link map (Diablo.map); the exe is unchanged
+ifneq ($(MAP),)
+	LINKFLAGS += /MAP:Diablo.map
+endif
 
 VERSION := 109
 
@@ -200,6 +204,6 @@ clean:
 	make -C DiabloUI clean
 	make -C 3rdParty/Storm clean
 	make -C 3rdParty/PKWare clean
-	$(RM) -r vc5link
+	$(RM) -r vc5link Diablo.map
 
 .PHONY: clean all

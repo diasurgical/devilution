@@ -384,3 +384,5 @@ ddraw_settings.ini
 *.cod
 # LINK 5.10 copied next to MSVCRT.DLL (MakefileVC MSVCRT_DIR)
 vc5link/
+# link map (MakefileVC MAP=1)
+Diablo.map
