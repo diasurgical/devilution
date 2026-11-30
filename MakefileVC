@@ -116,6 +116,10 @@ DiabloUI/diabloui.lib:
 # compiles all main source files with once compiler call
 main_files:
 	$(CL) $(CFLAGS) /FoSource/ $(DIABLO_SRC)
+ifneq ($(HELLFIRE),1)
+# 1.09b: appfat.obj was compiled with Diablo.pch already present (its static initialiser comes first)
+	$(CL) $(CFLAGS) /FoSource/ Source/appfat.cpp
+endif
 
 %.obj: %.cpp
 	$(CL) $(CFLAGS) /Fo$@ $<

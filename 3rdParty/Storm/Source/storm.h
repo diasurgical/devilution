@@ -53,7 +53,12 @@ typedef struct _WSIZE
 } WSIZE, *PWSIZE;
 
 #ifdef __cplusplus
+#ifdef HELLFIRE
 static float infinity = std::numeric_limits<float>::infinity();
+#else
+static const unsigned long infinity_bits = 0x7F800000;
+static float sginfinity = *(const float *)&infinity_bits;
+#endif
 
 struct CCritSect {
 	CRITICAL_SECTION m_critsect;
