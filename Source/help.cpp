@@ -8,8 +8,10 @@
 int help_select_line = 0;
 int unused_help = 0;
 BOOL helpflag = 0;
-int displayinghelp[22]; /* check, does nothing? */
-int HelpTop;
+/** unused */
+char help_unused[0x46C] = { 0 };
+int displayinghelp[22] = { 0 }; /* check, does nothing? */
+int HelpTop = 0;
 const char gszHelpText[] = {
 #ifdef SPAWN
 	"Shareware Diablo Help|"

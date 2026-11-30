@@ -35,6 +35,10 @@ int sglTimeoutStart;
 TBuffer sgLoPriBuf;
 TBuffer sgHiPriBuf;
 BOOL sgbNetInited = 0;
+#ifndef HELLFIRE
+/** unused */
+int multi_unused = 0;
+#endif
 int player_state[MAX_PLRS] = { 0 };
 /**
  * Contains the set of supported event types supported by the multiplayer

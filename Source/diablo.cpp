@@ -17,6 +17,10 @@ BOOL fullscreen = TRUE;
 /** Specifies whether players are in non-PvP mode. */
 BOOL FriendlyMode = TRUE;
 HWND ghMainWnd;
+#ifndef HELLFIRE
+/** unused */
+DWORD sgdwUnused1[5];
+#endif
 int gnLevelTypeTbl[NUMLEVELS];
 BOOL gbGameLoopStartup;
 DWORD glSeedTbl[NUMLEVELS];
