@@ -11,11 +11,11 @@ char sgszRegSig4[128] = "REGISTRATION_BLOCK";
 
 /** This will be true if a lava pool has been generated for the level */
 
-BOOLEAN lavapool;
+BOOLEAN lavapool = 0;
 /** unused */
-int abyssx;
-int lockoutcnt;
-BOOLEAN lockout[DMAXX][DMAXY];
+int abyssx = 0;
+int lockoutcnt = 0;
+BOOLEAN lockout[DMAXX][DMAXY] = { 0 };
 
 /**
  * A lookup table for the 16 possible patterns of a 2x2 area,
@@ -51,6 +51,20 @@ const BYTE L6UP[] = {
 	// clang-format on
 };
 #endif
+/** Miniset: Stairs down. */
+const BYTE L3DOWN[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	8, 9, 7, // search
+	8, 9, 7,
+	0, 0, 0,
+
+	0, 47, 0, // replace
+	0, 46, 0,
+	0,  0, 0,
+	// clang-format on
+};
 #ifdef HELLFIRE
 const BYTE L6DOWN[] = {
 	// clang-format off
@@ -66,6 +80,20 @@ const BYTE L6DOWN[] = {
 	// clang-format on
 };
 #endif
+/** Miniset: Stairs up to town. */
+const BYTE L3HOLDWARP[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	 8,  8, 0, // search
+	10, 10, 0,
+	 7,  7, 0,
+
+	125, 125, 0, // replace
+	125, 125, 0,
+	  0,   0, 0,
+	// clang-format on
+};
 #ifdef HELLFIRE
 const BYTE L6HOLDWARP[] = {
 	// clang-format off
@@ -81,341 +109,6 @@ const BYTE L6HOLDWARP[] = {
 	// clang-format on
 };
 #endif
-#ifdef HELLFIRE
-const BYTE byte_48A76C[] = { 1, 1, 8, 25 };
-const BYTE byte_48A770[] = { 1, 1, 8, 26 };
-const BYTE byte_48A774[] = { 1, 1, 8, 27 };
-const BYTE byte_48A778[] = { 1, 1, 8, 28 };
-const BYTE byte_48A77C[] = { 1, 1, 7, 29 };
-const BYTE byte_48A780[] = { 1, 1, 7, 30 };
-const BYTE byte_48A784[] = { 1, 1, 7, 31 };
-const BYTE byte_48A788[] = { 1, 1, 7, 32 };
-const BYTE byte_48A790[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	0,   0, 0, // replace
-	0, 126, 0,
-	0,   0, 0,
-	// clang-format on
-};
-const BYTE byte_48A7A8[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	0,   0, 0, // replace
-	0, 124, 0,
-	0,   0, 0,
-	// clang-format on
-};
-const BYTE byte_48A7BC[] = { 1, 1, 9, 33 };
-const BYTE byte_48A7C0[] = { 1, 1, 9, 34 };
-const BYTE byte_48A7C4[] = { 1, 1, 9, 35 };
-const BYTE byte_48A7C8[] = { 1, 1, 9, 36 };
-const BYTE byte_48A7CC[] = { 1, 1, 9, 37 };
-const BYTE byte_48A7D0[] = { 1, 1, 11, 38 };
-const BYTE byte_48A7D4[] = { 1, 1, 10, 39 };
-const BYTE byte_48A7D8[] = { 1, 1, 10, 40 };
-const BYTE byte_48A7DC[] = { 1, 1, 10, 41 };
-const BYTE byte_48A7E0[] = { 1, 1, 10, 42 };
-const BYTE byte_48A7E4[] = { 1, 1, 10, 43 };
-const BYTE byte_48A7E8[] = { 1, 1, 11, 44 };
-const BYTE byte_48A7EC[] = { 1, 1, 9, 45 };
-const BYTE byte_48A7F0[] = { 1, 1, 9, 46 };
-const BYTE byte_48A7F4[] = { 1, 1, 10, 47 };
-const BYTE byte_48A7F8[] = { 1, 1, 10, 48 };
-const BYTE byte_48A7FC[] = { 1, 1, 11, 49 };
-const BYTE byte_48A800[] = { 1, 1, 11, 50 };
-const BYTE byte_48A808[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	67,  0, 0, // replace
-	66, 51, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A820[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	69,  0, 0, // replace
-	68, 52, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A838[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	70,  0, 0, // replace
-	71, 53, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A850[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	73,  0, 0, // replace
-	72, 54, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A868[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	75,  0, 0, // replace
-	74, 55, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A880[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	77,  0, 0, // replace
-	76, 56, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A898[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	79,  0, 0, // replace
-	78, 57, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A8B0[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	81,  0, 0, // replace
-	80, 58, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A8C8[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	83,  0, 0, // replace
-	82, 59, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE byte_48A8E0[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	7, 7, 7, // search
-	7, 7, 7,
-	7, 7, 7,
-
-	84,  0, 0, // replace
-	85, 60, 0,
-	 0,  0, 0,
-	// clang-format on
-};
-const BYTE L6ISLE1[] = {
-	// clang-format off
-	2, 3, // width, height
-
-	 5, 14, // search
-	 4,  9,
-	13, 12,
-
-	7, 7, // replace
-	7, 7,
-	7, 7,
-	// clang-format on
-};
-const BYTE L6ISLE2[] = {
-	// clang-format off
-	3, 2, // width, height
-
-	 5,  2, 14, // search
-	13, 10, 12,
-
-	7, 7, 7, // replace
-	7, 7, 7,
-	// clang-format on
-};
-const BYTE L6ISLE3[] = {
-	// clang-format off
-	2, 3, // width, height
-
-	 5, 14, // search
-	 4,  9,
-	13, 12,
-
-	107, 115, // replace
-	119, 122,
-	131, 123,
-	// clang-format on
-};
-const BYTE L6ISLE4[] = {
-	// clang-format off
-	3, 2, // width, height
-
-	 5,  2, 14, // search
-	13, 10, 12,
-
-	107, 120, 115, // replace
-	131, 121, 123,
-	// clang-format on
-};
-const BYTE L6ISLE5[] = {
-	// clang-format off
-	2, 2, // width, height
-
-	 5, 14, // search
-	13, 12,
-
-	7, 7, // replace
-	7, 7,
-	// clang-format on
-};
-const BYTE byte_48A948[] = {
-	// clang-format off
-	4, 4, // width, height
-
-	7, 7, 7, 7, // search
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-
-	7,   7,   7, 7, // replace
-	7, 107, 115, 7,
-	7, 131, 123, 7,
-	7,   7,   7, 7,
-	// clang-format on
-};
-const BYTE byte_48A970[] = {
-	// clang-format off
-	4, 4, // width, height
-
-	7, 7, 7, 7, // search
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-
-	7,   7,   7, 7, // replace
-	7,   7, 108, 7,
-	7, 109, 112, 7,
-	7,   7,   7, 7,
-	// clang-format on
-};
-const BYTE byte_48A998[] = {
-	// clang-format off
-	4, 5, // width, height
-
-	7, 7, 7, 7, // search
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-
-	7,   7,   7, 7, // replace
-	7, 107, 115, 7,
-	7, 119, 122, 7,
-	7, 131, 123, 7,
-	7,   7,   7, 7,
-	// clang-format on
-};
-const BYTE byte_48A9C8[] = {
-	// clang-format off
-	4, 5, // width, height
-
-	7, 7, 7, 7, // search
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-	7, 7, 7, 7,
-
-	7,   7,   7, 7, // replace
-	7, 126, 108, 7,
-	7,   7, 117, 7,
-	7, 109, 112, 7,
-	7,   7,   7, 7,
-	// clang-format on
-};
-#endif
-/** Miniset: Stairs down. */
-const BYTE L3DOWN[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	8, 9, 7, // search
-	8, 9, 7,
-	0, 0, 0,
-
-	0, 47, 0, // replace
-	0, 46, 0,
-	0,  0, 0,
-	// clang-format on
-};
-/** Miniset: Stairs up to town. */
-const BYTE L3HOLDWARP[] = {
-	// clang-format off
-	3, 3, // width, height
-
-	 8,  8, 0, // search
-	10, 10, 0,
-	 7,  7, 0,
-
-	125, 125, 0, // replace
-	125, 125, 0,
-	  0,   0, 0,
-	// clang-format on
-};
 /** Miniset: Stalagmite white stalactite 1. */
 const BYTE L3TITE1[] = {
 	// clang-format off
@@ -841,6 +534,313 @@ const BYTE L3ANVIL[] = {
 	0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 0,
 	// clang-format on
 };
+#ifdef HELLFIRE
+const BYTE byte_48A76C[] = { 1, 1, 8, 25 };
+const BYTE byte_48A770[] = { 1, 1, 8, 26 };
+const BYTE byte_48A774[] = { 1, 1, 8, 27 };
+const BYTE byte_48A778[] = { 1, 1, 8, 28 };
+const BYTE byte_48A77C[] = { 1, 1, 7, 29 };
+const BYTE byte_48A780[] = { 1, 1, 7, 30 };
+const BYTE byte_48A784[] = { 1, 1, 7, 31 };
+const BYTE byte_48A788[] = { 1, 1, 7, 32 };
+const BYTE byte_48A790[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	0,   0, 0, // replace
+	0, 126, 0,
+	0,   0, 0,
+	// clang-format on
+};
+const BYTE byte_48A7A8[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	0,   0, 0, // replace
+	0, 124, 0,
+	0,   0, 0,
+	// clang-format on
+};
+const BYTE byte_48A7BC[] = { 1, 1, 9, 33 };
+const BYTE byte_48A7C0[] = { 1, 1, 9, 34 };
+const BYTE byte_48A7C4[] = { 1, 1, 9, 35 };
+const BYTE byte_48A7C8[] = { 1, 1, 9, 36 };
+const BYTE byte_48A7CC[] = { 1, 1, 9, 37 };
+const BYTE byte_48A7D0[] = { 1, 1, 11, 38 };
+const BYTE byte_48A7D4[] = { 1, 1, 10, 39 };
+const BYTE byte_48A7D8[] = { 1, 1, 10, 40 };
+const BYTE byte_48A7DC[] = { 1, 1, 10, 41 };
+const BYTE byte_48A7E0[] = { 1, 1, 10, 42 };
+const BYTE byte_48A7E4[] = { 1, 1, 10, 43 };
+const BYTE byte_48A7E8[] = { 1, 1, 11, 44 };
+const BYTE byte_48A7EC[] = { 1, 1, 9, 45 };
+const BYTE byte_48A7F0[] = { 1, 1, 9, 46 };
+const BYTE byte_48A7F4[] = { 1, 1, 10, 47 };
+const BYTE byte_48A7F8[] = { 1, 1, 10, 48 };
+const BYTE byte_48A7FC[] = { 1, 1, 11, 49 };
+const BYTE byte_48A800[] = { 1, 1, 11, 50 };
+const BYTE byte_48A808[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	67,  0, 0, // replace
+	66, 51, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A820[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	69,  0, 0, // replace
+	68, 52, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A838[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	70,  0, 0, // replace
+	71, 53, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A850[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	73,  0, 0, // replace
+	72, 54, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A868[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	75,  0, 0, // replace
+	74, 55, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A880[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	77,  0, 0, // replace
+	76, 56, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A898[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	79,  0, 0, // replace
+	78, 57, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A8B0[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	81,  0, 0, // replace
+	80, 58, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A8C8[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	83,  0, 0, // replace
+	82, 59, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE byte_48A8E0[] = {
+	// clang-format off
+	3, 3, // width, height
+
+	7, 7, 7, // search
+	7, 7, 7,
+	7, 7, 7,
+
+	84,  0, 0, // replace
+	85, 60, 0,
+	 0,  0, 0,
+	// clang-format on
+};
+const BYTE L6ISLE1[] = {
+	// clang-format off
+	2, 3, // width, height
+
+	 5, 14, // search
+	 4,  9,
+	13, 12,
+
+	7, 7, // replace
+	7, 7,
+	7, 7,
+	// clang-format on
+};
+const BYTE L6ISLE2[] = {
+	// clang-format off
+	3, 2, // width, height
+
+	 5,  2, 14, // search
+	13, 10, 12,
+
+	7, 7, 7, // replace
+	7, 7, 7,
+	// clang-format on
+};
+const BYTE L6ISLE3[] = {
+	// clang-format off
+	2, 3, // width, height
+
+	 5, 14, // search
+	 4,  9,
+	13, 12,
+
+	107, 115, // replace
+	119, 122,
+	131, 123,
+	// clang-format on
+};
+const BYTE L6ISLE4[] = {
+	// clang-format off
+	3, 2, // width, height
+
+	 5,  2, 14, // search
+	13, 10, 12,
+
+	107, 120, 115, // replace
+	131, 121, 123,
+	// clang-format on
+};
+const BYTE L6ISLE5[] = {
+	// clang-format off
+	2, 2, // width, height
+
+	 5, 14, // search
+	13, 12,
+
+	7, 7, // replace
+	7, 7,
+	// clang-format on
+};
+const BYTE byte_48A948[] = {
+	// clang-format off
+	4, 4, // width, height
+
+	7, 7, 7, 7, // search
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+
+	7,   7,   7, 7, // replace
+	7, 107, 115, 7,
+	7, 131, 123, 7,
+	7,   7,   7, 7,
+	// clang-format on
+};
+const BYTE byte_48A970[] = {
+	// clang-format off
+	4, 4, // width, height
+
+	7, 7, 7, 7, // search
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+
+	7,   7,   7, 7, // replace
+	7,   7, 108, 7,
+	7, 109, 112, 7,
+	7,   7,   7, 7,
+	// clang-format on
+};
+const BYTE byte_48A998[] = {
+	// clang-format off
+	4, 5, // width, height
+
+	7, 7, 7, 7, // search
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+
+	7,   7,   7, 7, // replace
+	7, 107, 115, 7,
+	7, 119, 122, 7,
+	7, 131, 123, 7,
+	7,   7,   7, 7,
+	// clang-format on
+};
+const BYTE byte_48A9C8[] = {
+	// clang-format off
+	4, 5, // width, height
+
+	7, 7, 7, 7, // search
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+	7, 7, 7, 7,
+
+	7,   7,   7, 7, // replace
+	7, 126, 108, 7,
+	7,   7, 117, 7,
+	7, 109, 112, 7,
+	7,   7,   7, 7,
+	// clang-format on
+};
+#endif
 
 static void InitL3Dungeon()
 {
@@ -1429,7 +1429,7 @@ static BOOL DRLG_L3Spawn(int x, int y, int *totarea);
 static BOOL DRLG_L3SpawnEdge(int x, int y, int *totarea)
 {
 	BYTE i;
-	static BYTE spawntable[15] = { 0x00, 0x0A, 0x43, 0x05, 0x2c, 0x06, 0x09, 0x00, 0x00, 0x1c, 0x83, 0x06, 0x09, 0x0A, 0x05 };
+	static const BYTE spawntable[15] = { 0x00, 0x0A, 0x43, 0x05, 0x2c, 0x06, 0x09, 0x00, 0x00, 0x1c, 0x83, 0x06, 0x09, 0x0A, 0x05 };
 
 	if (*totarea > 40) {
 		return TRUE;
@@ -1479,7 +1479,7 @@ static BOOL DRLG_L3SpawnEdge(int x, int y, int *totarea)
 static BOOL DRLG_L3Spawn(int x, int y, int *totarea)
 {
 	BYTE i;
-	static BYTE spawntable[15] = { 0x00, 0x0A, 0x03, 0x05, 0x0C, 0x06, 0x09, 0x00, 0x00, 0x0C, 0x03, 0x06, 0x09, 0x0A, 0x05 };
+	static const BYTE spawntable[15] = { 0x00, 0x0A, 0x03, 0x05, 0x0C, 0x06, 0x09, 0x00, 0x00, 0x0C, 0x03, 0x06, 0x09, 0x0A, 0x05 };
 
 	if (*totarea > 40) {
 		return TRUE;
@@ -1539,7 +1539,7 @@ static void DRLG_L3Pool()
 	int i, j, dunx, duny, totarea, poolchance;
 	BOOL found;
 	BYTE k;
-	static BYTE poolsub[15] = { 0, 35, 26, 36, 25, 29, 34, 7, 33, 28, 27, 37, 32, 31, 30 };
+	static const BYTE poolsub[15] = { 0, 35, 26, 36, 25, 29, 34, 7, 33, 28, 27, 37, 32, 31, 30 };
 
 	for (duny = 0; duny < DMAXY; duny++) {
 		for (dunx = 0; dunx < DMAXY; dunx++) {
