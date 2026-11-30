@@ -1068,8 +1068,7 @@ void DrawPanelBox(int x, int y, int w, int h, int sx, int sy)
 #endif
 }
 
-/* In 1.09b this call goes through a one-line wrapper (name not known). */
-static void j_ClearPanel()
+void j_ClearPanel()
 {
 	ClearPanel();
 }
