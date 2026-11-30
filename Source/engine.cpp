@@ -13,10 +13,8 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-#ifdef USE_ASM
-#pragma warning(disable : 4731) // frame pointer register 'ebp' modified by inline assembly code
-#endif
-
+/** unused */
+char sgszRegSig1[128] = "REGISTRATION_BLOCK";
 /** flip - if y < x */
 BOOL dlreverse;
 /** automap pixel color 8-bit (palette entry) */
@@ -30,6 +28,11 @@ int sglGameSeed;
 /** Number of times the current seed has been fetched */
 int SeedCount;
 static CCritSect sgMemCrit;
+
+#ifdef USE_ASM
+#pragma warning(disable : 4731) // frame pointer register 'ebp' modified by inline assembly code
+#endif
+
 /** Seed value before the most recent call to SetRndSeed() */
 int orgseed;
 

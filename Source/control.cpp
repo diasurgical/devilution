@@ -5,6 +5,8 @@
  */
 #include "all.h"
 
+/** unused */
+char sgszRegSig5[128] = "REGISTRATION_BLOCK";
 /** Maps from font index to smaltext.cel frame number. */
 const BYTE fontframe[128] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -229,6 +231,8 @@ BOOL panbtndown;
 BOOL panelflag;
 int numpanbtns;
 BYTE *pDurIcons;
+/** unused */
+BOOL drawdurflag;
 BOOL dropGoldFlag;
 BOOL chrbtn[4];
 BOOL chrbtndown;

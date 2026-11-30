@@ -7,6 +7,8 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 
+/** unused */
+char sgszTblSig[128] = "REGISTRATION_TABLE";
 /**
  * Specifies whether to give the game exclusive access to the
  * screen, as needed for efficient rendering in fullscreen mode.
@@ -26,6 +28,12 @@ BOOL gbProcessPlayers;
 BOOL gbLoadGame;
 HINSTANCE ghInst;
 int DebugMonsters[10];
+/** unused */
+long gv1;
+long gv2;
+long gv3;
+long gv4;
+long gv5;
 BOOLEAN cineflag = 0;
 int force_redraw = 0;
 BOOL visiondebug = 0;
@@ -77,6 +85,7 @@ const char *spszMsgTbl[4] = {
 };
 /** INI files variable names for quick message keys */
 const char *spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
+
 #ifndef HELLFIRE
 int glEndSeed[NUMLEVELS];
 int glMid1Seed[NUMLEVELS];

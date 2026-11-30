@@ -6,6 +6,8 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+/** unused */
+char sgszRegSig6[128] = "REGISTRATION_BLOCK";
 /**
  * Specifies the current light entry.
  */

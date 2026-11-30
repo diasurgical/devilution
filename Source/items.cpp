@@ -321,6 +321,8 @@ int itemavail[MAXITEMS];
 #ifdef HELLFIRE
 int auricGold = GOLD_MAX_LIMIT * 2;
 #endif
+/** unused */
+int tem;
 ItemGetRecordStruct itemgets[MAXITEMS];
 #ifdef HELLFIRE
 int OilLevels[] = { 1, 10, 1, 10, 4, 1, 5, 17, 1, 10 };
@@ -360,6 +362,7 @@ char *CornerStoneRegKey = "SItem";
 #endif
 int numitems = 0;
 int gnNumGetRecords = 0;
+
 BOOL uitemflag;
 
 /* data */

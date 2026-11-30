@@ -78,6 +78,8 @@ int ReturnLvlX;
 int ReturnLvlY;
 int ReturnLvl;
 int ReturnLvlT;
+/** unused */
+int rporttest;
 BOOL questlog;
 /** current frame # for the quest pentagram selector */
 int qspin;
