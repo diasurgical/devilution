@@ -143,11 +143,15 @@ CC_SRC=$(DIABLO_SRC)
 
 # 1.09b's renderer was an assembler object (Rich header: one converted OMF object next to the 72 compiled
 # ones), linked after the resources. The release build makes it from render.cpp: tools/render_asm.py turns
-# the compiler's listings into MASM input. The PDB build keeps the compiled render.cpp (for its symbols).
+# the compiler's listings into MASM input. The PDB build keeps the compiled render.cpp (for its symbols), and
+# so does the release build where $(PYTHON) is not available.
+PYTHON ?= python3
 ifneq ($(HELLFIRE),1)
 ifneq ($(MAKE_BUILD),pdb)
+ifneq ($(shell command -v $(PYTHON)),)
 CC_SRC=$(filter-out Source/render.cpp, $(DIABLO_SRC))
 RENDER_ASM=1
+endif
 endif
 endif
 
@@ -182,7 +186,7 @@ endif
 Source/render.obj: Source/render.cpp tools/render_asm.py
 	$(CL) $(CFLAGS) /FA /FaSource/render_cl.asm /FoSource/render_cl.obj Source/render.cpp
 	$(CL) $(CFLAGS) /FAc /FaSource/render_cl.cod /FoSource/render_cl.obj Source/render.cpp
-	python3 tools/render_asm.py Source/render_cl.asm Source/render_cl.cod Source/render_ml.asm
+	$(PYTHON) tools/render_asm.py Source/render_cl.asm Source/render_cl.cod Source/render_ml.asm
 	$(ML) /nologo /c /FoSource/render.obj Source/render_ml.asm
 
 %.obj: %.cpp
