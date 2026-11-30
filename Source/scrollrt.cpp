@@ -54,13 +54,7 @@ DWORD sgdwOldHgt;
  * Describes the surface being rendered.
  */
 DDSURFACEDESC sgDDSD;
-
-void (*DrawPlrProc)(int, int, int, int, int, BYTE *, int, int, int, int);
-
-/* data */
-
-/* used in 1.00 debug */
-const char *const szMonModeAssert[18] = {
+const char *szMonModeAssert[18] = {
 	"standing",
 	"walking (1)",
 	"walking (2)",
@@ -80,8 +74,7 @@ const char *const szMonModeAssert[18] = {
 	"healing",
 	"talking"
 };
-
-const char *const szPlrModeAssert[12] = {
+const char *szPlrModeAssert[12] = {
 	"standing",
 	"walking (1)",
 	"walking (2)",
@@ -95,6 +88,12 @@ const char *const szPlrModeAssert[12] = {
 	"changing levels",
 	"quitting"
 };
+
+void (*DrawPlrProc)(int, int, int, int, int, BYTE *, int, int, int, int);
+
+/* data */
+
+/* used in 1.00 debug */
 
 /**
  * @brief Clear cursor state

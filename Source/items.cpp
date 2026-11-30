@@ -54,6 +54,54 @@ BYTE ItemCAnimTbl[] = {
 	6, 8, 1, 6, 6, 17, 40, 0, 0
 #endif
 };
+/** Map of item type .cel file names. */
+const char *ItemFiles[] = {
+	"Armor2",
+	"Axe",
+	"FBttle",
+	"Bow",
+	"GoldFlip",
+	"Helmut",
+	"Mace",
+	"Shield",
+	"SwrdFlip",
+	"Rock",
+	"Cleaver",
+	"Staff",
+	"Ring",
+	"CrownF",
+	"LArmor",
+	"WShield",
+	"Scroll",
+	"FPlateAr",
+	"FBook",
+	"Food",
+	"FBttleBB",
+	"FBttleDY",
+	"FBttleOR",
+	"FBttleBR",
+	"FBttleBL",
+	"FBttleBY",
+	"FBttleWH",
+	"FBttleDB",
+	"FEar",
+	"FBrain",
+	"FMush",
+	"Innsign",
+	"Bldstn",
+	"Fanvil",
+	"FLazStaf",
+#ifdef HELLFIRE
+	"bombs1",
+	"halfps1",
+	"wholeps1",
+	"runes1",
+	"teddys1",
+	"cows1",
+	"donkys1",
+	"mooses1",
+#endif
+};
 /** Maps of item drop animation length. */
 BYTE ItemAnimLs[] = {
 	15,
@@ -278,55 +326,6 @@ int gnNumGetRecords = 0;
 BOOL uitemflag;
 
 /* data */
-
-/** Map of item type .cel file names. */
-const char *const ItemFiles[] = {
-	"Armor2",
-	"Axe",
-	"FBttle",
-	"Bow",
-	"GoldFlip",
-	"Helmut",
-	"Mace",
-	"Shield",
-	"SwrdFlip",
-	"Rock",
-	"Cleaver",
-	"Staff",
-	"Ring",
-	"CrownF",
-	"LArmor",
-	"WShield",
-	"Scroll",
-	"FPlateAr",
-	"FBook",
-	"Food",
-	"FBttleBB",
-	"FBttleDY",
-	"FBttleOR",
-	"FBttleBR",
-	"FBttleBL",
-	"FBttleBY",
-	"FBttleWH",
-	"FBttleDB",
-	"FEar",
-	"FBrain",
-	"FMush",
-	"Innsign",
-	"Bldstn",
-	"Fanvil",
-	"FLazStaf",
-#ifdef HELLFIRE
-	"bombs1",
-	"halfps1",
-	"wholeps1",
-	"runes1",
-	"teddys1",
-	"cows1",
-	"donkys1",
-	"mooses1",
-#endif
-};
 
 #ifdef HELLFIRE
 int get_ring_max_value(int i)

@@ -24,17 +24,8 @@ HMODULE hDsound_dll = 0;
 /** Specifies whether background music is enabled. */
 HANDLE sghMusic = 0;
 LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
-char unk_volume[4][2] = {
-	{ 15, -16 },
-	{ 15, -16 },
-	{ 30, -31 },
-	{ 30, -31 }
-};
-
-/* data */
-
 /** Maps from track ID to track name. */
-const char *const sgszMusicTracks[NUM_MUSIC] = {
+const char *sgszMusicTracks[NUM_MUSIC] = {
 #ifdef SPAWN
 	"Music\\sTowne.wav",
 	"Music\\sLvlA.wav",
@@ -59,6 +50,14 @@ const char *const sgszMusicTracks[NUM_MUSIC] = {
 	"Music\\Dintro.wav",
 #endif
 };
+char unk_volume[4][2] = {
+	{ 15, -16 },
+	{ 15, -16 },
+	{ 30, -31 },
+	{ 30, -31 }
+};
+
+/* data */
 
 void snd_update(BOOL bStopAll)
 {

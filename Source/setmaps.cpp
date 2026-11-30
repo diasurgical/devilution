@@ -52,9 +52,8 @@ BYTE SkelChamTrans3[] = {
 	43, 43, 49, 51,
 	50, 43, 59, 51
 };
-
 /** Maps from quest level to quest level names. */
-const char *const quest_level_names[] = {
+const char *quest_level_names[] = {
 	"",
 	"Skeleton King's Lair",
 	"Bone Chamber",

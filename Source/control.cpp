@@ -169,6 +169,19 @@ int PanBtnPos[8][5] = {
 	{ PANEL_LEFT + 527, PANEL_TOP +  91, 33, 32, TRUE  }, // friendly fire button
 	// clang-format on
 };
+/** Maps from panel_button_id to hotkey name. */
+const char *PanBtnHotKey[8] = { "'c'", "'q'", "Tab", "Esc", "'i'", "'b'", "Enter", NULL };
+/** Maps from panel_button_id to panel button description. */
+const char *PanBtnStr[8] = {
+	"Character Information",
+	"Quests log",
+	"Automap",
+	"Main Menu",
+	"Inventory",
+	"Spell book",
+	"Send Message",
+	"Player Attack"
+};
 /** Maps from spellbook page number and position to spell_id. */
 int SpellPages[6][7] = {
 	{ SPL_NULL, SPL_FIREBOLT, SPL_CBOLT, SPL_HBOLT, SPL_HEAL, SPL_HEALOTHER, SPL_FLAME },
@@ -242,19 +255,6 @@ BOOL spselflag = 0;
 
 /* data */
 
-/** Maps from panel_button_id to hotkey name. */
-const char *const PanBtnHotKey[8] = { "'c'", "'q'", "Tab", "Esc", "'i'", "'b'", "Enter", NULL };
-/** Maps from panel_button_id to panel button description. */
-const char *const PanBtnStr[8] = {
-	"Character Information",
-	"Quests log",
-	"Automap",
-	"Main Menu",
-	"Inventory",
-	"Spell book",
-	"Send Message",
-	"Player Attack"
-};
 /** Maps from attribute_id to the rectangle on screen used for attribute increment buttons. */
 RECT32 ChrBtnsRect[4] = {
 	{ 137, 138, 41, 22 },

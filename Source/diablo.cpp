@@ -68,6 +68,15 @@ int framerate = 0;
 int framestart = 0;
 #endif
 int color_cycle_timer = 0;
+/** Default quick messages */
+const char *spszMsgTbl[4] = {
+	"I need help! Come Here!",
+	"Follow me.",
+	"Here's something for you.",
+	"Now you DIE!"
+};
+/** INI files variable names for quick message keys */
+const char *spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
 #ifndef HELLFIRE
 int glEndSeed[NUMLEVELS];
 int glMid1Seed[NUMLEVELS];
@@ -83,16 +92,6 @@ int MouseX;
 int MouseY;
 
 /* rdata */
-
-/** Default quick messages */
-const char *const spszMsgTbl[4] = {
-	"I need help! Come Here!",
-	"Follow me.",
-	"Here's something for you.",
-	"Now you DIE!"
-};
-/** INI files variable names for quick message keys */
-const char *const spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
 
 static void diablo_parse_flags(char *args)
 {

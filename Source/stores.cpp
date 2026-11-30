@@ -64,9 +64,8 @@ ItemStruct smithitem[SMITH_ITEMS] = { 0 };
 int stextdown = 0;
 char stextscrlubtn = 0;
 char stextflag = 0;
-
 /** Maps from towner IDs to NPC names. */
-const char *const talkname[9] = {
+const char *talkname[9] = {
 	"Griswold",
 	"Pepin",
 	"",

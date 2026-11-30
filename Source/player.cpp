@@ -104,6 +104,16 @@ int ToBlkTbl[NUM_CLASSES] = {
 	30,
 #endif
 };
+const char *ClassStrTblOld[] = {
+	"Warrior",
+	"Rogue",
+	"Sorceror",
+#ifdef HELLFIRE
+	"Monk",
+	"Bard",
+	"Barbarian",
+#endif
+};
 /** Maps from player_class to maximum stats. */
 int MaxStats[NUM_CLASSES][4] = {
 	// clang-format off
@@ -175,6 +185,16 @@ int ExpLvlsTbl[MAXCHARLEVEL] = {
 const char ArmourChar[4] = { 'L', 'M', 'H', 0 };
 /** Maps from weapon animation to letter used in graphic files. */
 const char WepChar[10] = { 'N', 'U', 'S', 'D', 'B', 'A', 'M', 'H', 'T', 0 };
+const char *ClassStrTbl[NUM_CLASSES] = {
+	"Warrior",
+	"Rogue",
+	"Sorceror",
+#ifdef HELLFIRE
+	"Monk",
+	"Rogue",
+	"Warrior",
+#endif
+};
 int sgnLFrame;
 int sgnWFrame;
 BYTE sgnGfxFlag = 0;
@@ -220,27 +240,6 @@ const char CharCharHF[] = {
 };
 
 /* data */
-
-const char *const ClassStrTblOld[] = {
-	"Warrior",
-	"Rogue",
-	"Sorceror",
-#ifdef HELLFIRE
-	"Monk",
-	"Bard",
-	"Barbarian",
-#endif
-};
-const char *const ClassStrTbl[NUM_CLASSES] = {
-	"Warrior",
-	"Rogue",
-	"Sorceror",
-#ifdef HELLFIRE
-	"Monk",
-	"Rogue",
-	"Warrior",
-#endif
-};
 
 void SetPlayerGPtrs(BYTE *pData, BYTE **pAnim)
 {
