@@ -7,6 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+#ifdef _DEBUG
+#include "appfat.h"
+#endif
 #include "control.h"
 #include "cursor.h"
 #include "diablo.h"
