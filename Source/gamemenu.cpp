@@ -5,7 +5,9 @@
  * Implementation of the in-game menu functions.
  */
 #include "all.h"
+#ifdef HELLFIRE
 #include "../3rdParty/Storm/Source/storm.h"
+#endif
 
 #ifdef HELLFIRE
 BOOL jogging_opt = TRUE;
