@@ -380,3 +380,5 @@ ASALocalRun/
 
 # ddraw wrapper configuration file
 ddraw_settings.ini
+# render_asm listing (release build)
+*.cod

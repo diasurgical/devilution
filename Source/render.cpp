@@ -12,7 +12,7 @@ DWORD gdwCurrentMask = 0;
 BYTE *gpCelFrame = NULL;
 DWORD *gpDrawMask = NULL;
 /** Specifies the draw masks used to render transparency of the right side of tiles. */
-DWORD RightMask[TILE_WIDTH] = {
+DWORD RightMask[TILE_WIDTH / 2] = {
 	0xEAAAAAAA, 0xF5555555,
 	0xFEAAAAAA, 0xFF555555,
 	0xFFEAAAAA, 0xFFF55555,
@@ -31,7 +31,7 @@ DWORD RightMask[TILE_WIDTH] = {
 	0xFFFFFFFF, 0xFFFFFFFF
 };
 /** Specifies the draw masks used to render transparency of the left side of tiles. */
-DWORD LeftMask[TILE_WIDTH] = {
+DWORD LeftMask[TILE_WIDTH / 2] = {
 	0xAAAAAAAB, 0x5555555F,
 	0xAAAAAABF, 0x555555FF,
 	0xAAAAABFF, 0x55555FFF,
@@ -50,7 +50,7 @@ DWORD LeftMask[TILE_WIDTH] = {
 	0xFFFFFFFF, 0xFFFFFFFF
 };
 /** Specifies the draw masks used to render transparency of wall tiles. */
-DWORD WallMask[TILE_WIDTH] = {
+DWORD WallMask[TILE_WIDTH / 2] = {
 	0xAAAAAAAA, 0x55555555,
 	0xAAAAAAAA, 0x55555555,
 	0xAAAAAAAA, 0x55555555,
