@@ -15,6 +15,7 @@
  *    1|8 4 7
  */
 char path_directions[9] = { 5, 1, 6, 2, 0, 3, 8, 4, 7 };
+PATHNODE PNodePool[MAXPATHNODES];
 /** A linked list of the A* frontier, sorted by distance */
 PATHNODE *OPEN;
 /** A linked list of all visited nodes */
@@ -35,7 +36,6 @@ const char pathxdir[8] = { -1, -1, 1, 1, -1, 0, 1, 0 };
 const char pathydir[8] = { -1, 1, -1, 1, 0, -1, 0, 1 };
 /** size of the Stack stack */
 int numstack;
-PATHNODE path_unusednodes[MAXPATHNODES];
 
 /* data */
 

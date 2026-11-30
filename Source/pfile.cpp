@@ -24,9 +24,9 @@ static const char szTempSetLevel[] = "temps%02d";
 
 /** List of character names for the character selection screen. */
 #ifdef HELLFIRE
-static char hero_names[MAX_CHARACTERS + 1][PLR_NAME_LEN];
+static char hero_names[MAX_CHARACTERS + 1][PLR_NAME_LEN] = { 0 };
 #else
-static char hero_names[MAX_CHARACTERS][PLR_NAME_LEN];
+static char hero_names[MAX_CHARACTERS][PLR_NAME_LEN] = { 0 };
 #endif
 BOOL gbValidSaveFile = 0;
 
@@ -885,7 +885,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 void pfile_update(BOOL force_save)
 {
 	// BUGFIX: these tick values should be treated as unsigned to handle overflows correctly
-	static int save_prev_tc;
+	static int save_prev_tc = 0;
 
 	if (gbMaxPlayers != 1) {
 		int tick = GetTickCount();

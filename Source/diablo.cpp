@@ -92,7 +92,7 @@ const char *spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
 
 #ifndef HELLFIRE
 int glEndSeed[NUMLEVELS];
-int glMid1Seed[NUMLEVELS];
+int glMid1Seed[NUMLEVELS + 1];
 int glMid2Seed[NUMLEVELS];
 int glMid3Seed[NUMLEVELS];
 #else
