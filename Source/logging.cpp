@@ -16,6 +16,14 @@ char log_buffer[388] = { 0 };
 LPCVOID lpAddress = { 0 };
 DWORD nNumberOfBytesToWrite = 0;
 
+#ifndef HELLFIRE
+/** unused */
+void __cdecl log_vprintf_unused(char *msg, const char *pszFmt, va_list va)
+{
+	_vsnprintf(msg, 0x200, pszFmt, va);
+}
+#endif
+
 /* data */
 
 static void log_get_version(VS_FIXEDFILEINFO *file_info)

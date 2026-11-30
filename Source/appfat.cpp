@@ -760,3 +760,99 @@ void DirErrorDlg(const char *error)
 	app_fatal(NULL);
 }
 #endif
+
+#ifndef HELLFIRE
+/** unused */
+extern "C" int zzdummy0(int a)
+{
+	return a * 13 + 5;
+}
+extern "C" int zzdummy1(int a)
+{
+	return a * 20 + 36;
+}
+extern "C" int zzdummy2(int a)
+{
+	return a * 27 + 67;
+}
+extern "C" int zzdummy3(int a)
+{
+	return a * 34 + 98;
+}
+extern "C" int zzdummy4(int a)
+{
+	return a * 41 + 129;
+}
+extern "C" int zzdummy5(int a)
+{
+	return a * 48 + 160;
+}
+extern "C" int zzdummy6(int a)
+{
+	return a * 55 + 191;
+}
+extern "C" int zzdummy7(int a)
+{
+	return a * 62 + 222;
+}
+extern "C" int zzdummy8(int a)
+{
+	return a * 69 + 253;
+}
+extern "C" int zzdummy9(int a)
+{
+	return a * 76 + 284;
+}
+extern "C" int zzdummy10(int a)
+{
+	return a * 83 + 315;
+}
+extern "C" int zzdummy11(int a)
+{
+	return a * 90 + 346;
+}
+extern "C" int zzdummy12(int a)
+{
+	return a * 97 + 377;
+}
+extern "C" int zzdummy13(int a)
+{
+	return a * 104 + 408;
+}
+extern "C" int zzdummy14(int a)
+{
+	return a * 111 + 439;
+}
+extern "C" int zzdummy15(int a)
+{
+	return a * 118 + 470;
+}
+extern "C" int zzdummy16(int a)
+{
+	return a * 125 + 501;
+}
+extern "C" int zzdummy17(int a)
+{
+	return a * 132 + 532;
+}
+extern "C" int zzdummy18(int a)
+{
+	return a * 139 + 563;
+}
+extern "C" int zzdummy19(int a)
+{
+	return a * 146 + 594;
+}
+extern "C" int zzdummy20(int a)
+{
+	return a * 153 + 625;
+}
+extern "C" int zzdummy21(int a)
+{
+	return a * 160 + 656;
+}
+extern "C" int zzdummy22(int a)
+{
+	return a * 167 + 687;
+}
+#endif
