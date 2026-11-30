@@ -3,7 +3,41 @@
  *
  * Implementation of item functionality.
  */
-#include "all.h"
+#include "../types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#include "control.h"
+#include "cursor.h"
+#include "diablo.h"
+#include "doom.h"
+#include "drlg_l1.h"
+#include "dx.h"
+#include "effects.h"
+#include "engine.h"
+#include "gendung.h"
+#include "inv.h"
+#include "itemdat.h"
+#include "items.h"
+#include "lighting.h"
+#include "minitext.h"
+#include "missiles.h"
+#include "monstdat.h"
+#include "monster.h"
+#include "msg.h"
+#include "multi.h"
+#include "objects.h"
+#include "pack.h"
+#include "player.h"
+#include "quests.h"
+#include "scrollrt.h"
+#include "sound.h"
+#include "spelldat.h"
+#include "spells.h"
+#include "stores.h"
+#ifdef __cplusplus
+}
+#endif
 #ifdef HELLFIRE
 #include "../3rdParty/Storm/Source/storm.h"
 #endif
