@@ -172,6 +172,7 @@ int objectactive[MAXOBJECTS] = { 0 };
 #ifdef HELLFIRE
 int dword_6DE0E0 = 0;
 #endif
+
 /** Specifies the number of active objects. */
 int nobjects = 0;
 int leverid = 0;
@@ -198,6 +199,13 @@ const char *StoryBookName[] = {
 };
 int objectavail[MAXOBJECTS] = { 0 };
 ObjectStruct object[MAXOBJECTS] = { 0 };
+/**
+ * Specifies the game type for which each shrine may appear.
+ * SHRINETYPE_ANY - 0 - sp & mp
+ * SHRINETYPE_SINGLE - 1 - sp only
+ * SHRINETYPE_MULTI - 2 - mp only
+ */
+
 BOOL InitObjFlag = 0;
 /** Specifies the speech IDs of each dungeon type narrator book, for each player class. */
 int StoryText[3][3] = {
@@ -206,13 +214,6 @@ int StoryText[3][3] = {
 	{ TEXT_BOOK31, TEXT_BOOK32, TEXT_BOOK33 }
 };
 int numobjfiles = 0;
-
-/**
- * Specifies the game type for which each shrine may appear.
- * SHRINETYPE_ANY - 0 - sp & mp
- * SHRINETYPE_SINGLE - 1 - sp only
- * SHRINETYPE_MULTI - 2 - mp only
- */
 
 void InitObjectGFX()
 {
@@ -1475,17 +1476,19 @@ void AddBookcase(int i)
 	object[i]._oPreFlag = TRUE;
 }
 
-void AddBookstand(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddBloodFtn(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
-}
-
 void AddPurifyingFountain(int i)
+{
+	int ox, oy;
+
+	ox = object[i]._ox;
+	oy = object[i]._oy;
+	dObject[ox][oy - 1] = -1 - i;
+	dObject[ox - 1][oy] = -1 - i;
+	dObject[ox - 1][oy - 1] = -1 - i;
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddMurkyFountain(int i)
 {
 	int ox, oy;
 
@@ -1504,33 +1507,6 @@ void AddArmorStand(int i)
 		object[i]._oSelFlag = 0;
 	}
 
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddGoatShrine(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddCauldron(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddMurkyFountain(int i)
-{
-	int ox, oy;
-
-	ox = object[i]._ox;
-	oy = object[i]._oy;
-	dObject[ox][oy - 1] = -1 - i;
-	dObject[ox - 1][oy] = -1 - i;
-	dObject[ox - 1][oy - 1] = -1 - i;
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddTearFountain(int i)
-{
 	object[i]._oRndSeed = GetRndSeed();
 }
 
@@ -1554,6 +1530,31 @@ void AddMagicCircle(int i)
 	object[i]._oPreFlag = TRUE;
 	object[i]._oVar6 = 0;
 	object[i]._oVar5 = 1;
+}
+
+void AddBookstand(int i)
+{
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddBloodFtn(int i)
+{
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddGoatShrine(int i)
+{
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddCauldron(int i)
+{
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddTearFountain(int i)
+{
+	object[i]._oRndSeed = GetRndSeed();
 }
 
 void AddBrnCross(int i)
@@ -5335,6 +5336,9 @@ void GetObjectStr(int i)
 	case OBJ_BLINDBOOK:
 		strcpy(infostr, "Book of the Blind");
 		break;
+	case OBJ_STEELTOME:
+		strcpy(infostr, "Steel Tome");
+		break;
 	case OBJ_BLOODBOOK:
 		strcpy(infostr, "Book of Blood");
 		break;
@@ -5359,9 +5363,6 @@ void GetObjectStr(int i)
 		break;
 	case OBJ_TEARFTN:
 		strcpy(infostr, "Fountain of Tears");
-		break;
-	case OBJ_STEELTOME:
-		strcpy(infostr, "Steel Tome");
 		break;
 	case OBJ_PEDISTAL:
 		strcpy(infostr, "Pedestal of Blood");
