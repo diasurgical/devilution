@@ -8,8 +8,8 @@
 
 static CCritSect sgMemCrit;
 unsigned int glpDThreadId = 0;
-TMegaPkt *sgpInfoHead; /* may not be right struct */
-BOOLEAN dthread_running;
+TMegaPkt *sgpInfoHead = NULL; /* may not be right struct */
+BOOLEAN dthread_running = 0;
 HANDLE sghWorkToDoEvent = 0;
 static HANDLE sghThread = INVALID_HANDLE_VALUE;
 
