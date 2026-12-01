@@ -2528,11 +2528,6 @@ static DWORD On_CHEAT_SPELL_LEVEL(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 
-static DWORD On_DEBUG(TCmd *pCmd, int pnum)
-{
-	return sizeof(*pCmd);
-}
-
 #ifndef HELLFIRE
 static DWORD On_NOVA(TCmd *pCmd, int pnum)
 {
@@ -2614,6 +2609,11 @@ static DWORD On_OPENCRYPT(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 #endif
+
+static DWORD On_DEBUG(TCmd *pCmd, int pnum)
+{
+	return sizeof(*pCmd);
+}
 
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
