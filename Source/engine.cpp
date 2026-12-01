@@ -2579,7 +2579,6 @@ int random_(BYTE idx, int v)
 
 static CCritSect sgMemCrit;
 
-#if defined(_DEBUG) || defined(HELLFIRE)
 /**
  * @brief Unallocate all remaining pointers
  * @param show_cursor unused
@@ -2598,7 +2597,6 @@ void engine_debug_trap(BOOL show_cursor)
 	sgMemCrit.Leave();
 */
 }
-#endif
 
 /**
  * @brief Multithreaded safe malloc

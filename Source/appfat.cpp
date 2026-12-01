@@ -763,5 +763,5 @@ void DirErrorDlg(const char *error)
 
 #ifndef HELLFIRE
 /** unused */
-ZZDUMMY16(1) ZZDUMMY4(2) ZZDUMMY2(3) ZZDUMMY(4)
+ZZDUMMY2(1) ZZDUMMY(2)
 #endif
