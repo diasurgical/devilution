@@ -50,7 +50,7 @@ else
 	VC_INC_DIR = $(VC6_INC_DIR)
 endif
 
-CFLAGS=/nologo /c /W3 /O1 /I $(VC5_INC_DIR) /I $(VC_INC_DIR) /FD /Gr /MT /D "NDEBUG" /D "WIN32" /D "_WINDOWS" /Fp"Diablo.pch" /YX /G5 /Zi /FAs
+CFLAGS=/nologo /c /W3 /O1 $(SDK_INC) /I $(VC5_INC_DIR) /I $(VC_INC_DIR) /FD /Gr /MT /D "NDEBUG" /D "WIN32" /D "_WINDOWS" /Fp"Diablo.pch" /YX /G5 /Zi /FAs
 
 ifneq ($(HELLFIRE),1)
 # Diablo 1.09b: VC5 SP3 C++ front end (C1XX.DLL 11.00.7303) driven by VC6 cl.exe and its Processor Pack back end
@@ -88,6 +88,12 @@ endif
 
 ifeq ($(SPAWN),1)
 	CFLAGS += /D "SPAWN"
+# Spawn 1.09 was compiled against the DirectX 7 dsound.h of the "Platform SDK November 2000" (DSBUFFERDESC is
+# 0x24 bytes there, 0x14 in VC5's header, as 1.09b has it). Not distributed; set SDK_INC_DIR to a directory
+# holding dsound.h from it.
+ifneq ($(SDK_INC_DIR),)
+	SDK_INC = /I $(SDK_INC_DIR)
+endif
 endif
 
 ifeq ($(MAKE_BUILD),pdb)
