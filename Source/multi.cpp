@@ -804,11 +804,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		sgGameInitInfo.bDiff = gnDifficulty;
 		memset(&ProgramData, 0, sizeof(ProgramData));
 		ProgramData.size = sizeof(ProgramData);
-#ifdef SPAWN
-		ProgramData.programname = "Diablo Shareware";
-#else
 		ProgramData.programname = PROGRAM_NAME;
-#endif
 		ProgramData.programdescription = gszVersionNumber;
 		ProgramData.programid = GAME_ID;
 		ProgramData.versionid = GAME_VERSION;

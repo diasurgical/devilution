@@ -1492,7 +1492,7 @@ void S_StartTalk()
 	AddSText(0, 10, TRUE, tempstr, COL_WHITE, FALSE);
 	AddSText(0, 12, TRUE, "is not available", COL_WHITE, FALSE);
 	AddSText(0, 14, TRUE, "in the shareware", COL_WHITE, FALSE);
-	AddSText(0, 16, TRUE, "version", COL_WHITE, FALSE);
+	AddSText(0, 16, TRUE, "version.", COL_WHITE, FALSE);
 #else
 	sn = 0;
 	for (i = 0; i < MAXQUESTS; i++) {

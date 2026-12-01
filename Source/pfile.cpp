@@ -139,7 +139,7 @@ static void pfile_get_save_path(char *pszBuf, DWORD dwBufSize, DWORD save_num)
 	fmt = "\\share_%d.sv";
 
 	if (gbMaxPlayers <= 1)
-		fmt = "\\spawn%d.sv";
+		fmt = "\\spawn_%d.sv";
 #else
 	fmt = "\\multi_%d.sv";
 

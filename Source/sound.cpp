@@ -36,13 +36,13 @@ LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
 const char *sgszMusicTracks[NUM_MUSIC] = {
 #ifdef SPAWN
 	"Music\\sTowne.wav",
-	"Music\\sLvlA.wav",
-	"Music\\sLvlA.wav",
-	"Music\\sLvlA.wav",
-	"Music\\sLvlA.wav",
+	"Music\\sLvla.wav",
+	"Music\\sLvla.wav",
+	"Music\\sLvla.wav",
+	"Music\\sLvla.wav",
 #ifdef HELLFIRE
-	"Music\\sLvlA.wav",
-	"Music\\sLvlA.wav",
+	"Music\\sLvla.wav",
+	"Music\\sLvla.wav",
 #endif
 	"Music\\sintro.wav",
 #else

@@ -145,6 +145,10 @@
 #define GAME_ID					((int)'HRTL')
 #define GAME_VERSION			34
 #define PROGRAM_NAME			"Hellfire Retail"
+#elif defined(SPAWN)
+#define GAME_ID					((int)'DSHR')
+#define GAME_VERSION			42
+#define PROGRAM_NAME			"Diablo Shareware"
 #else
 #define GAME_ID					((int)'DRTL')
 #define GAME_VERSION			42
