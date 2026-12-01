@@ -42,19 +42,32 @@ else
 	VC6_LINK = wine $(VC6_BIN_DIR)/link.exe
 endif
 
+VERSION ?= 109
+
+# Hellfire 1.01 and Diablo 1.07 were built with VC5 SP3 alone (CL, C1XX and C2 11.00.7303, LINK 5.10)
+ifeq ($(HELLFIRE),1)
+	VC5_BUILD = 1
+endif
+ifeq ($(VERSION),107)
+	VC5_BUILD = 1
+endif
+
 ifeq ($(HELLFIRE),1)
 	UI_LIB = DiabloUI/hellfrui.lib
+else
+	UI_LIB = DiabloUI/diabloui.lib
+endif
+ifeq ($(VC5_BUILD),1)
 	CL = $(CL5)
 	VC_INC_DIR = $(VC5_INC_DIR)
 else
-	UI_LIB = DiabloUI/diabloui.lib
 	CL = $(CL6)
 	VC_INC_DIR = $(VC6_INC_DIR)
 endif
 
 CFLAGS=/nologo /c /W3 /O1 $(SDK_INC) /I $(VC5_INC_DIR) /I $(VC_INC_DIR) /FD /Gr /MT /D "NDEBUG" /D "WIN32" /D "_WINDOWS" /Fp"Diablo.pch" /YX /G5 /Zi /FAs
 
-ifneq ($(HELLFIRE),1)
+ifneq ($(VC5_BUILD),1)
 # Diablo 1.09b: VC5 SP3 C++ front end (C1XX.DLL 11.00.7303) driven by VC6 cl.exe and its Processor Pack back end
 # (c2.dll 13.00.9044). For front-end output of this age the back end keeps the old data alignment (only
 # structures of 64 bytes or more on 8 bytes) and stamps the objects 0x30 (Rich header: Utc12_2_C b9044 x72).
@@ -66,7 +79,7 @@ ifneq ($(OS),Windows_NT)
 	export WINEPATH := Z:$(subst /,\,$(VC5_BIN_DIR))
 endif
 else
-	CFLAGS += /GX
+	CFLAGS += /GX /D__forceinline=__inline
 endif
 LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
 # Win32 import libraries of 1.09b: built by LIB 5.12.9049 (Rich header: Linker512 b9049 x12), from the
@@ -79,8 +92,6 @@ endif
 ifneq ($(MAP),)
 	LINKFLAGS += /MAP:Diablo.map
 endif
-
-VERSION ?= 109
 
 CFLAGS += /D "VERSION=$(VERSION)"
 
@@ -112,6 +123,9 @@ ifeq ($(MAKE_BUILD),pdb)
 ifeq ($(HELLFIRE),1)
 	VC_LINK = $(VC5_LINK)
 	LINKFLAGS += /pdb:"hellfire.pdb" /LIBPATH:$(VC5_LIB_DIR) /debug
+else ifeq ($(VC5_BUILD),1)
+	VC_LINK = $(VC5_LINK)
+	LINKFLAGS += /pdb:"Diablo.pdb" /LIBPATH:$(VC5_LIB_DIR) /debug
 else
 	VC_LINK = $(VC6_LINK)
 	LINKFLAGS += /pdb:"Diablo.pdb" /LIBPATH:$(VC6_LIB_DIR) /debug

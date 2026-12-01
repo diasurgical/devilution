@@ -882,19 +882,12 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 	if (gbMaxPlayers != 1) {
 		if (Monst->_mAi == AI_LAZHELP)
 			Monst->mtalkmsg = 0;
-#ifndef HELLFIRE
-		if (Monst->_mAi != AI_LAZURUS || quests[Q_BETRAYER]._qvar1 <= 3) {
-			if (Monst->mtalkmsg) {
-				Monst->_mgoal = MGOAL_INQUIRING;
-			}
-		} else {
-			Monst->_mgoal = MGOAL_NORMAL;
-		}
-#endif
 	}
 #ifdef HELLFIRE
 	if (Monst->mtalkmsg)
 #else
+	if (gbMaxPlayers != 1 && Monst->_mAi == AI_LAZURUS && quests[Q_BETRAYER]._qvar1 > 3)
+		Monst->_mgoal = MGOAL_NORMAL;
 	else if (Monst->mtalkmsg)
 #endif
 		Monst->_mgoal = MGOAL_INQUIRING;
@@ -1407,7 +1400,7 @@ void M_Enemy(int i)
 #endif
 			)
 				continue;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 108
 			sameroom = (dTransVal[Monst->_mx][Monst->_my] == dTransVal[plr[pnum]._px][plr[pnum]._py]);
 #else
 			if (dTransVal[Monst->_mx][Monst->_my] == dTransVal[plr[pnum]._px][plr[pnum]._py])

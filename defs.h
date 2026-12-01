@@ -151,7 +151,9 @@
 #define PROGRAM_NAME			"Diablo Shareware"
 #else
 #define GAME_ID					((int)'DRTL')
-#if VERSION == 108
+#if VERSION == 107
+#define GAME_VERSION			38
+#elif VERSION == 108
 #define GAME_VERSION			40
 #else
 #define GAME_VERSION			42
