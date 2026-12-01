@@ -5,8 +5,8 @@ objects). render.cpp is still the readable source; this script turns cl's listin
 MASM 6.15 assembles into the same bytes:
   - jumps written as "$+N" get the encoding size the compiler used (taken from the /FAc listing),
   - [r1+r2] operands are swapped (MASM uses the second register as the SIB base, cl the first),
-  - the listing's explicit-segment branch is used and _TEXT is BYTE aligned (flat-model MASM forces DWORD;
-    the original render code starts at an odd address),
+  - the listing's explicit-segment branch is used and _TEXT is declared DWORD aligned (Spawn's render code
+    starts at the next DWORD, padded by the linker),
   - "include listing.inc" is dropped.
 
 MakefileVC runs it for the release build (see the Source/render.obj rule):
@@ -35,11 +35,10 @@ for line in open(asm, newline="").read().split("\n"):
     # MASM takes the second register of [r1+r2] as the base, cl the first: swap so the SIB byte comes out the same
     if not line.lstrip().startswith(";"):
         line = re.sub(r"\[(e[a-ds][xpi]|e[sd]i|ebp)\+(e[a-ds][xpi]|e[sd]i|ebp)(?=[\]+-])", lambda m: m.group(0) if "esp" in m.group(0) else f"[{m.group(2)}+{m.group(1)}", line)
-    # flat-model MASM forces _TEXT to DWORD alignment, but the original render code is byte aligned: take the
-    # listing's explicit-segment branch (FLAT group + ASSUME) and declare _TEXT BYTE
+    # take the listing's explicit-segment branch (FLAT group + ASSUME) and declare _TEXT DWORD aligned
     if line.strip() == "if @Version gt 510": line = "if 0"
     if re.match(r"^FLAT\tGROUP\b", line): continue   # FLAT is predefined (reserved) in MASM 6
-    line = line.replace("_TEXT\tSEGMENT PARA USE32 PUBLIC 'CODE'", "_TEXT\tSEGMENT BYTE USE32 PUBLIC 'CODE'")
+    line = line.replace("_TEXT\tSEGMENT PARA USE32 PUBLIC 'CODE'", "_TEXT\tSEGMENT DWORD USE32 PUBLIC 'CODE'")
     res.append(line)
 assert k == len(enc), (k, len(enc))
 # 1.09b's render data came from TASM (scroll.asm .DATA): the variables are packed, byte aligned, in the data
