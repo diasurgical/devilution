@@ -1377,7 +1377,9 @@ typedef struct _SNETPLAYERDATA {
 	int size;
 	char *playername;
 	char *playerdescription;
+#ifndef HELLFIRE
 	int reserved;
+#endif
 } _SNETPLAYERDATA;
 
 typedef struct _SNETPROGRAMDATA {
@@ -1392,10 +1394,12 @@ typedef struct _SNETPROGRAMDATA {
 	int initdatabytes;
 	void *reserved2;
 	int optcategorybits;
+#ifndef HELLFIRE
 	char *cdkey;
 	char *registereduser;
 	int spawned;
 	int lcid;
+#endif
 } _SNETPROGRAMDATA;
 
 typedef struct _SNETUIDATA {
@@ -1412,6 +1416,7 @@ typedef struct _SNETUIDATA {
 	void (*statuscallback)();
 	void (*getdatacallback)();
 	void (*categorycallback)();
+#ifndef HELLFIRE
 	void (*categorylistcallback)();
 	void (*newaccountcallback)();
 	void (*profilecallback)();
@@ -1428,6 +1433,7 @@ typedef struct _SNETUIDATA {
 	    BOOL *          /* new character? - unsure about this */
 	);
 	void (*changenamecallback)();
+#endif
 } _SNETUIDATA;
 
 typedef struct _SNETVERSIONDATA {

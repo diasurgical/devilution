@@ -705,7 +705,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	if (lpCmdLine[0] == '\0') {
 		content[0] = '\0';
 		if (file = fopen("command.txt", "r")) {
-			fgets(content, sizeof(content) / sizeof(char), file);
+			fgets(content, sizeof(content) / sizeof(char) - 1, file);
 			lpCmdLine = content;
 			fclose(file);
 		}

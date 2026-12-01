@@ -3329,6 +3329,96 @@ BOOL PM_DoAttack(int pnum)
 
 BOOL PM_DoRangeAttack(int pnum)
 {
+#ifdef HELLFIRE
+	int arrow, arrows, multi, mistype, angle, dx, dy, xoff, yoff, dmg;
+
+	arrows = 0;
+	multi = 0;
+	xoff = 0;
+	yoff = 0;
+
+	if ((DWORD)pnum >= MAX_PLRS) {
+		app_fatal("PM_DoRangeAttack: illegal player %d", pnum);
+	}
+
+	if (plr[pnum]._pAnimFrame == plr[pnum]._pAFNum) {
+		arrows = 1;
+	}
+	if (plr[pnum]._pIFlags & ISPL_MULT_ARROWS && plr[pnum]._pAnimFrame == plr[pnum]._pAFNum + 2) {
+		arrows = 2;
+		multi = 1;
+	}
+
+	for (arrow = 0; arrow < arrows; arrow++) {
+		switch (multi) {
+		case 0:
+			break;
+		case 1:
+			angle = arrow == 0 ? -1 : 1;
+			dx = plr[pnum]._pVar1 - plr[pnum]._px;
+			dy = plr[pnum]._pVar2 - plr[pnum]._py;
+			if (dx < 0) {
+				yoff = angle;
+			}
+			if (dx > 0) {
+				yoff = -angle;
+			}
+			if (dy < 0) {
+				xoff = -angle;
+			}
+			if (dy > 0) {
+				xoff = angle;
+			}
+			break;
+		}
+
+		mistype = MIS_ARROW;
+		if (plr[pnum]._pIFlags & ISPL_FIRE_ARROWS) {
+			mistype = MIS_FARROW;
+		}
+		if (plr[pnum]._pIFlags & ISPL_LIGHT_ARROWS) {
+			mistype = MIS_LARROW;
+		}
+		if (plr[pnum]._pIFlags & ISPL_FIRE_ARROWS && plr[pnum]._pIFlags & ISPL_LIGHT_ARROWS) {
+			dmg = plr[pnum]._pIFMinDam + random_(3, plr[pnum]._pIFMaxDam - plr[pnum]._pIFMinDam);
+			AddMissile(
+			    plr[pnum]._px,
+			    plr[pnum]._py,
+			    plr[pnum]._pVar1 + xoff,
+			    plr[pnum]._pVar2 + yoff,
+			    plr[pnum]._pdir,
+			    MIS_SPECARROW,
+			    TARGET_MONSTERS,
+			    pnum,
+			    dmg,
+			    0);
+		} else {
+			AddMissile(
+			    plr[pnum]._px,
+			    plr[pnum]._py,
+			    plr[pnum]._pVar1 + xoff,
+			    plr[pnum]._pVar2 + yoff,
+			    plr[pnum]._pdir,
+			    mistype,
+			    TARGET_MONSTERS,
+			    pnum,
+			    4,
+			    0);
+			if (arrow == 0) {
+				if (multi == 0)
+					PlaySfxLoc(PS_BFIRE, plr[pnum]._px, plr[pnum]._py);
+				else
+					PlaySfxLoc(IS_STING1, plr[pnum]._px, plr[pnum]._py);
+			}
+		}
+
+		if (WeaponDur(pnum, 40)) {
+			StartStand(pnum, plr[pnum]._pdir);
+			ClearPlrPVars(pnum);
+			return TRUE;
+		}
+	}
+#else
 	int origFrame, mistype;
 
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -3371,6 +3461,7 @@ BOOL PM_DoRangeAttack(int pnum)
 			return TRUE;
 		}
 	}
+#endif
 
 	if (plr[pnum]._pAnimFrame >= plr[pnum]._pAFrames) {
 		StartStand(pnum, plr[pnum]._pdir);

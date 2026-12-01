@@ -786,6 +786,7 @@ void NetClose()
 		Sleep(2000);
 }
 
+#ifndef HELLFIRE
 static BOOL multi_init_single(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info)
 {
 	int unused;
@@ -805,6 +806,7 @@ static BOOL multi_init_single(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *us
 
 	return TRUE;
 }
+#endif
 
 BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 {
@@ -813,11 +815,26 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	_SNETUIDATA UiData;
 	_SNETPLAYERDATA plrdata;
 	unsigned int len;
+#ifdef HELLFIRE
+	char desc[128];
+	_uiheroinfo uihero;
+	BOOL first;
+	int playerId;
+	int type;
+	int unused;
+#endif
 
 	while (1) {
 		*pfExitProgram = FALSE;
 #ifdef HELLFIRE
-		pfile_create_player_description(NULL, 0);
+		memset(desc, 0, sizeof(desc));
+		if (!bSinglePlayer) {
+			myplr = 0;
+			pfile_read_player_from_save();
+			game_2_ui_player(plr, &uihero, gbValidSaveFile);
+			if (!UiCreatePlayerDescription(&uihero, GAME_ID, desc))
+				return FALSE;
+		}
 #endif
 		SetRndSeed(0);
 		sgGameInitInfo.dwSeed = time(NULL);
@@ -837,6 +854,10 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 #endif
 		memset(&plrdata, 0, sizeof(plrdata));
 		plrdata.size = sizeof(plrdata);
+#ifdef HELLFIRE
+		plrdata.playername = gszHero;
+		plrdata.playerdescription = desc;
+#endif
 		memset(&UiData, 0, sizeof(UiData));
 		UiData.size = sizeof(UiData);
 		UiData.parentwindow = SDrawGetFrameWindow(NULL);
@@ -848,19 +869,53 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		UiData.authcallback = (void (*)())UiAuthCallback;
 		UiData.getdatacallback = (void (*)())UiGetDataCallback;
 		UiData.categorycallback = (void (*)())UiCategoryCallback;
+#ifndef HELLFIRE
 		UiData.selectnamecallback = mainmenu_select_hero_dialog;
 		UiData.changenamecallback = (void (*)())mainmenu_change_name;
 		UiData.profilebitmapcallback = (void (*)())UiProfileDraw;
 		UiData.profilecallback = (void (*)())UiProfileCallback;
 		UiData.profilefields = UiProfileGetString();
+#endif
 		memset(sgbGameJoiner, 0, sizeof(sgbGameJoiner));
 		gbGameDestroyed = FALSE;
 		memset(sgbPlayerLeftGameTbl, 0, sizeof(sgbPlayerLeftGameTbl));
 		memset(sgdwPlayerLeftReasonTbl, 0, sizeof(sgdwPlayerLeftReasonTbl));
 		memset(sgbSendDeltaTbl, 0, sizeof(sgbSendDeltaTbl));
-		memset(plr, 0, sizeof(plr));
+		memset(plr, 0, sizeof(*plr) * MAX_PLRS);
 		memset(sgwPackPlrOffsetTbl, 0, sizeof(sgwPackPlrOffsetTbl));
 		SNetSetBasePlayer(0);
+#ifdef HELLFIRE
+		if (bSinglePlayer) {
+			if (!SNetInitializeProvider(0, &ProgramData, &plrdata, &UiData, &gVersion)) {
+				app_fatal("SNetInitializeProvider:\n%s", TraceLastError());
+			}
+
+			unused = 0;
+			if (!SNetCreateGame("local", "local", "local", 0, (char *)&sgGameInitInfo, sizeof(sgGameInitInfo), 1, "local", "local", &unused)) {
+				app_fatal("SNetCreateGame1:\n%s", TraceLastError());
+			}
+
+			myplr = 0;
+			gbMaxPlayers = 1;
+		} else {
+			if (gbSelectProvider) {
+				first = TRUE;
+				while (!UiSelectProvider(0, &ProgramData, &plrdata, &UiData, &gVersion, &type)) {
+					if (!first || DERROR() != STORM_ERROR_REQUIRES_UPGRADE || !multi_upgrade(pfExitProgram))
+						return FALSE;
+					first = FALSE;
+				}
+			}
+
+			multi_event_handler(TRUE);
+			if (!UiSelectGame(1, &ProgramData, &plrdata, &UiData, &gVersion, &playerId))
+				return FALSE;
+			if ((DWORD)playerId >= MAX_PLRS)
+				return FALSE;
+			myplr = playerId;
+			gbMaxPlayers = MAX_PLRS;
+		}
+#else
 		if (bSinglePlayer) {
 			if (!multi_init_single(&ProgramData, &plrdata, &UiData))
 				return FALSE;
@@ -868,6 +923,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 			if (!multi_init_multi(&ProgramData, &plrdata, &UiData, pfExitProgram))
 				return FALSE;
 		}
+#endif
 #ifdef _DEBUG
 		gdwHistTicks = GetTickCount();
 		dumphist("(%d) new game started", myplr);
@@ -887,6 +943,9 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		sgnTurnCnt = 0;
 		gbDeltaSender = myplr;
 		gbSomebodyWonGameKludge = FALSE;
+#ifdef HELLFIRE
+		pfile_read_player_from_save();
+#endif
 		nthread_send_and_recv_turn(0, 0);
 		SetupLocalCoords();
 		multi_send_pinfo(-2, CMD_SEND_PLRINFO);
@@ -912,6 +971,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	return TRUE;
 }
 
+#ifndef HELLFIRE
 BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, BOOL *pfExitProgram)
 {
 	BOOL first;
@@ -954,6 +1014,7 @@ BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info,
 		return TRUE;
 	}
 }
+#endif
 
 void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 {

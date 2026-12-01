@@ -41,6 +41,7 @@ static BOOL mainmenu_init_menu(int type)
 	return success;
 }
 
+#ifndef HELLFIRE
 void __stdcall mainmenu_change_name(int arg1, int arg2, int arg3, int arg4, char *name_1, char *name_2)
 {
 	if (UiValidPlayerName(name_2))
@@ -104,6 +105,7 @@ BOOL __stdcall mainmenu_select_hero_dialog(
 
 	return TRUE;
 }
+#endif
 
 static BOOL mainmenu_single_player()
 {
@@ -125,10 +127,9 @@ static BOOL mainmenu_single_player()
 		        pfile_ui_set_class_stats,
 		        &dlgresult,
 		        gszHero,
-		        &gnDifficulty
-		        //,UseBardTest,
-		        //UseBarbarianTest
-		        )) {
+		        &gnDifficulty,
+		        UseBardTest,
+		        UseBarbarianTest)) {
 			app_fatal("Unable to display SelHeroSing");
 		}
 
@@ -147,7 +148,6 @@ static BOOL mainmenu_multi_player()
 {
 #ifdef HELLFIRE
 	int dlgresult;
-	BOOL hero_is_created = TRUE;
 
 	while (TRUE) {
 		gbMaxPlayers = MAX_PLRS;
@@ -159,11 +159,9 @@ static BOOL mainmenu_multi_player()
 		        pfile_delete_save,
 		        pfile_ui_set_class_stats,
 		        &dlgresult,
-		        &hero_is_created, // Not in hellfire
-		        gszHero
-		        //,UseBardTest,
-		        //UseBarbarianTest
-		        )) {
+		        gszHero,
+		        UseBardTest,
+		        UseBarbarianTest)) {
 			app_fatal("Can't load multiplayer dialog");
 		}
 
@@ -200,8 +198,7 @@ void mainmenu_loop()
 	do {
 		menu = 0;
 #ifdef HELLFIRE
-		//if (!UiMainMenuDialog(gszProductName, &menu, UseMultiTest, effects_play_sound, 30))
-		if (!UiMainMenuDialog(gszProductName, &menu, effects_play_sound, 30))
+		if (!UiMainMenuDialog(gszProductName, &menu, UseMultiTest, effects_play_sound, 30))
 #else
 		if (!UiMainMenuDialog(gszProductName, &menu, effects_play_sound, 30))
 #endif
@@ -235,8 +232,7 @@ void mainmenu_loop()
 			break;
 #ifdef HELLFIRE
 		case MAINMENU_SHOW_SUPPORT:
-			//UiSupportDialog(16);
-			UiCreditsDialog(16);
+			UiSupportDialog(16);
 			break;
 #endif
 		case MAINMENU_EXIT_DIABLO:

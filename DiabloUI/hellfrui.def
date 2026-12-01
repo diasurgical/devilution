@@ -1,0 +1,25 @@
+LIBRARY "hellfrui"
+
+EXPORTS
+	UiAppActivate
+	UiArtCallback
+	UiAuthCallback
+	UiCategoryCallback
+	UiCopyProtError
+	UiCreateGameCallback
+	UiCreatePlayerDescription
+	UiCreditsDialog
+	UiDestroy
+	UiDrawDescCallback
+	UiGetDataCallback
+	UiInitialize
+	UiMainMenuDialog
+	UiMessageBoxCallback
+	UiProgressDialog
+	UiSelHeroMultDialog
+	UiSelHeroSingDialog
+	UiSelectGame
+	UiSelectProvider
+	UiSoundCallback
+	UiSupportDialog
+	UiTitleDialog

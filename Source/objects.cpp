@@ -1058,11 +1058,13 @@ void InitObjects()
 				AddObject(OBJ_SIGNCHEST, 2 * setpc_x + 26, 2 * setpc_y + 19);
 			InitRndLocBigObj(10, 15, OBJ_SARC);
 #ifdef HELLFIRE
-			if (currlevel >= 21)
-				add_crypt_objs(0, 0, MAXDUNX, MAXDUNY);
-			else
+			if (currlevel < 21)
 #endif
 				AddL1Objs(0, 0, MAXDUNX, MAXDUNY);
+#ifdef HELLFIRE
+			else
+				add_crypt_objs(0, 0, MAXDUNX, MAXDUNY);
+#endif
 			InitRndBarrels();
 		}
 		if (leveltype == DTYPE_CATACOMBS) {

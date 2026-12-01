@@ -43,9 +43,11 @@ else
 endif
 
 ifeq ($(HELLFIRE),1)
+	UI_LIB = DiabloUI/hellfrui.lib
 	CL = $(CL5)
 	VC_INC_DIR = $(VC5_INC_DIR)
 else
+	UI_LIB = DiabloUI/diabloui.lib
 	CL = $(CL6)
 	VC_INC_DIR = $(VC6_INC_DIR)
 endif
@@ -170,8 +172,8 @@ endif
 endif
 endif
 
-Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib $(PKWARE_DEP) $(LINK_DEPS)
-	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) DiabloUI/diabloui.lib 3rdParty/Storm/storm.lib libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib $(PKWARE)
+Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) $(UI_LIB) 3rdParty/Storm/storm.lib $(PKWARE_DEP) $(LINK_DEPS)
+	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) $(UI_LIB) 3rdParty/Storm/storm.lib libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib $(PKWARE)
 	$(STAMP_CMD)
 
 vc5link/link.exe:
@@ -181,6 +183,9 @@ vc5link/link.exe:
 
 DiabloUI/diabloui.lib:
 	make -C DiabloUI
+
+DiabloUI/hellfrui.lib: DiabloUI/hellfrui.cpp DiabloUI/hellfrui.def DiabloUI/diabloui.h
+	make -C DiabloUI hellfrui.lib
 
 3rdParty/Storm/storm.lib:
 	make -C 3rdParty/Storm

@@ -403,6 +403,7 @@ void pfile_write_hero()
 	}
 }
 
+#ifndef HELLFIRE
 BOOL pfile_create_player_description(char *dst, DWORD len)
 {
 	char desc[128];
@@ -452,6 +453,7 @@ BOOL pfile_rename_hero(const char *name_1, const char *name_2)
 	pfile_write_hero();
 	return TRUE;
 }
+#endif
 
 void pfile_flush_W()
 {
