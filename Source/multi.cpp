@@ -786,6 +786,26 @@ void NetClose()
 		Sleep(2000);
 }
 
+static BOOL multi_init_single(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info)
+{
+	int unused;
+
+	if (!SNetInitializeProvider(0, client_info, user_info, ui_info, &gVersion)) {
+		DERROR();
+		return FALSE;
+	}
+
+	unused = 0;
+	if (!SNetCreateGame("local", "local", "local", 0, (char *)&sgGameInitInfo, sizeof(sgGameInitInfo), 1, "local", "local", &unused)) {
+		app_fatal("SNetCreateGame1:\n%s", TraceLastError());
+	}
+
+	myplr = 0;
+	gbMaxPlayers = 1;
+
+	return TRUE;
+}
+
 BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 {
 	int i;
@@ -888,26 +908,6 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		nthread_terminate_game("SNetGetGameInfo1");
 	if (!SNetGetGameInfo(GAMEINFO_PASSWORD, gszGamePass, 128, &len))
 		nthread_terminate_game("SNetGetGameInfo2");
-
-	return TRUE;
-}
-
-BOOL multi_init_single(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info)
-{
-	int unused;
-
-	if (!SNetInitializeProvider(0, client_info, user_info, ui_info, &gVersion)) {
-		DERROR();
-		return FALSE;
-	}
-
-	unused = 0;
-	if (!SNetCreateGame("local", "local", "local", 0, (char *)&sgGameInitInfo, sizeof(sgGameInitInfo), 1, "local", "local", &unused)) {
-		app_fatal("SNetCreateGame1:\n%s", TraceLastError());
-	}
-
-	myplr = 0;
-	gbMaxPlayers = 1;
 
 	return TRUE;
 }

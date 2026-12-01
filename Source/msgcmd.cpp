@@ -61,6 +61,15 @@ struct EXTERNMESSAGE : TDeletable<EXTERNMESSAGE> {
 
 static TList<EXTERNMESSAGE> sgChat_Cmd;
 
+static void msgcmd_add_server_cmd(const char *command)
+{
+	size_t len = strlen(command);
+	if (len && ++len <= COMMAND_LEN) {
+		struct EXTERNMESSAGE *msg = sgChat_Cmd.Create();
+		memcpy(msg->command, command, len);
+	}
+}
+
 void msgcmd_cmd_cleanup()
 {
 	sgChat_Cmd.DeleteAll();
@@ -88,14 +97,5 @@ BOOL msgcmd_add_server_cmd_W(const char *chat_message)
 		return FALSE;
 	msgcmd_add_server_cmd(chat_message);
 	return TRUE;
-}
-
-void msgcmd_add_server_cmd(const char *command)
-{
-	size_t len = strlen(command);
-	if (len && ++len <= COMMAND_LEN) {
-		struct EXTERNMESSAGE *msg = sgChat_Cmd.Create();
-		memcpy(msg->command, command, len);
-	}
 }
 #endif

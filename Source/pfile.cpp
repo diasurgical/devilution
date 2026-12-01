@@ -177,6 +177,31 @@ static DWORD pfile_get_save_num_from_name(const char *name)
 	return i;
 }
 
+static BOOL __stdcall pfile_get_file_name(DWORD lvl, char *dst)
+{
+	const char *fmt;
+
+	if (gbMaxPlayers > 1) {
+		if (lvl)
+			return FALSE;
+		fmt = szHeroName;
+	} else {
+		if (lvl < NUMLEVELS)
+			fmt = szPermLevel;
+		else if (lvl < NUMLEVELS * 2) {
+			lvl -= NUMLEVELS;
+			fmt = szPermSetLevel;
+		} else if (lvl == NUMLEVELS * 2)
+			fmt = szGameName;
+		else if (lvl == NUMLEVELS * 2 + 1)
+			fmt = szHeroName;
+		else
+			return FALSE;
+	}
+	sprintf(dst, fmt, lvl);
+	return TRUE;
+}
+
 static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 {
 	HANDLE file;
@@ -303,6 +328,62 @@ static HANDLE pfile_open_save_archive(BOOL *showFixedMsg, DWORD save_num)
 static void pfile_SFileCloseArchive(HANDLE hsArchive)
 {
 	SFileCloseArchive(hsArchive);
+}
+
+static BOOL pfile_archive_contains_game(HANDLE hsArchive, DWORD save_num)
+{
+	HANDLE file;
+
+#ifdef HELLFIRE
+	DWORD read, size;
+	BOOL ret = FALSE;
+	gbLoadGame = FALSE;
+#endif
+
+	if (gbMaxPlayers != 1)
+		return FALSE;
+
+	if (!SFileOpenFileEx(hsArchive, szGameName, 0, &file))
+		return FALSE;
+
+#ifdef HELLFIRE
+	DWORD dwlen = SFileGetFileSize(file, NULL);
+	if (!dwlen)
+		app_fatal("Invalid save file");
+
+	BYTE *ptr = DiabloAllocPtr(dwlen + 8);
+	BYTE *buf = ptr + 4;
+
+	if (SFileReadFile(file, buf, dwlen, &read, NULL)) {
+		if (read == dwlen) {
+			char password[16] = PASSWORD_SINGLE;
+			size = 16;
+			if (gbMaxPlayers > 1)
+				GetComputerName(password, &size);
+			gbLoadGame = TRUE;
+			if (codec_decode(buf, dwlen, password)) {
+				int magic = *buf << 24;
+				buf++;
+				magic |= *buf << 16;
+				buf++;
+				magic |= *buf << 8;
+				buf++;
+				magic |= *buf;
+				if (magic == 'HELF') {
+					ret = TRUE;
+				}
+			}
+		}
+	}
+
+	if (ptr)
+		mem_free_dbg(ptr);
+	SFileCloseFile(file);
+	return ret;
+#else
+	SFileCloseFile(file);
+	return TRUE;
+#endif
 }
 
 void pfile_write_hero()
@@ -500,62 +581,6 @@ BOOL __stdcall pfile_ui_set_hero_infos(BOOL(__stdcall *ui_add_hero_info)(_uihero
 	return TRUE;
 }
 
-BOOL pfile_archive_contains_game(HANDLE hsArchive, DWORD save_num)
-{
-	HANDLE file;
-
-#ifdef HELLFIRE
-	DWORD read, size;
-	BOOL ret = FALSE;
-	gbLoadGame = FALSE;
-#endif
-
-	if (gbMaxPlayers != 1)
-		return FALSE;
-
-	if (!SFileOpenFileEx(hsArchive, szGameName, 0, &file))
-		return FALSE;
-
-#ifdef HELLFIRE
-	DWORD dwlen = SFileGetFileSize(file, NULL);
-	if (!dwlen)
-		app_fatal("Invalid save file");
-
-	BYTE *ptr = DiabloAllocPtr(dwlen + 8);
-	BYTE *buf = ptr + 4;
-
-	if (SFileReadFile(file, buf, dwlen, &read, NULL)) {
-		if (read == dwlen) {
-			char password[16] = PASSWORD_SINGLE;
-			size = 16;
-			if (gbMaxPlayers > 1)
-				GetComputerName(password, &size);
-			gbLoadGame = TRUE;
-			if (codec_decode(buf, dwlen, password)) {
-				int magic = *buf << 24;
-				buf++;
-				magic |= *buf << 16;
-				buf++;
-				magic |= *buf << 8;
-				buf++;
-				magic |= *buf;
-				if (magic == 'HELF') {
-					ret = TRUE;
-				}
-			}
-		}
-	}
-
-	if (ptr)
-		mem_free_dbg(ptr);
-	SFileCloseFile(file);
-	return ret;
-#else
-	SFileCloseFile(file);
-	return TRUE;
-#endif
-}
-
 BOOL __stdcall pfile_ui_set_class_stats(unsigned int player_class_nr, _uidefaultstats *class_stats)
 {
 	int c;
@@ -608,31 +633,6 @@ BOOL __stdcall pfile_ui_save_create(_uiheroinfo *heroinfo)
 	pfile_encode_hero(&pkplr);
 	game_2_ui_player(&plr[0], heroinfo, FALSE);
 	pfile_flush(TRUE, save_num);
-	return TRUE;
-}
-
-BOOL __stdcall pfile_get_file_name(DWORD lvl, char *dst)
-{
-	const char *fmt;
-
-	if (gbMaxPlayers > 1) {
-		if (lvl)
-			return FALSE;
-		fmt = szHeroName;
-	} else {
-		if (lvl < NUMLEVELS)
-			fmt = szPermLevel;
-		else if (lvl < NUMLEVELS * 2) {
-			lvl -= NUMLEVELS;
-			fmt = szPermSetLevel;
-		} else if (lvl == NUMLEVELS * 2)
-			fmt = szGameName;
-		else if (lvl == NUMLEVELS * 2 + 1)
-			fmt = szHeroName;
-		else
-			return FALSE;
-	}
-	sprintf(dst, fmt, lvl);
 	return TRUE;
 }
 

@@ -1784,625 +1784,46 @@ void drawBottomArchesUpperScreen(BYTE *pBuff, DWORD *pMask)
 }
 
 /**
- * While blitting this function will check for the upper bound of the buffer
- * @brief Blit current world CEL to the given buffer
- * @param pBuff Output buffer
+ * @brief Render a black tile
+ * @param pBuff pointer where to render the tile
  */
-void drawUpperScreen(BYTE *pBuff)
+void world_draw_black_tile(BYTE *pBuff)
 {
-	BYTE *dst, *src;
-	BYTE *tbl;
-	short cel_type_16;
-	unsigned int width;
-	unsigned int chk_sh_and;
-	unsigned int n_draw_shift;
+	BYTE *dst;
 	int i, j;
-	int xx_32, yy_32;
+	int xx, yy;
 
-	if (nTrans) {
-		if (!gbPartialTrans) {
-			drawTopArchesUpperScreen(pBuff);
-			return;
-		}
-		if (gbPartialTrans == 1) {
-			if (block_lvid[gnPieceNum] == 1 || block_lvid[gnPieceNum] == 3) {
-				drawBottomArchesUpperScreen(pBuff, &LeftMask[31]);
-				return;
-			}
-		}
-		if (gbPartialTrans == 2) {
-			if (block_lvid[gnPieceNum] == 2 || block_lvid[gnPieceNum] == 3) {
-				drawBottomArchesUpperScreen(pBuff, &RightMask[31]);
-				return;
-			}
-		}
-	}
-	gpCelFrame = (BYTE *)SpeedFrameTbl;
 	dst = pBuff;
-	if ((BYTE)nLVal == 0) {
-		if (gdwPNum & 0x8000)
-			gdwPNum = *(DWORD *)&gpCelFrame[64 * (gdwPNum & 0xFFF)]
-			    + (WORD)(gdwPNum & 0xF000);
-		src = pDungeonCels + *((DWORD *)pDungeonCels + (gdwPNum & 0xFFF));
-		cel_type_16 = ((gdwPNum >> 12) & 7) + 8;
-	LABEL_22:
-		switch (cel_type_16) {
-		case 8: // upper (solid), without lighting
-			i = 32;
-			do {
-				if (dst < glClipY)
-					break;
-				j = 8;
-				do {
-					*(DWORD *)dst = *(DWORD *)src;
-					src += 4;
-					dst += 4;
-					--j;
-				} while (j);
-				dst -= (SCREEN_WIDTH + 160);
-				--i;
-			} while (i);
-			break;
-		case 9: // upper (solid), without lighting
-			xx_32 = 32;
-			do {
-				yy_32 = 32;
-				do {
-					while (1) {
-						width = *src++;
-						if ((width & 0x80) == 0)
-							break;
-						width = -(char)width;
-						dst += width;
-						yy_32 -= width;
-						if (!yy_32)
-							goto LABEL_133;
-					}
-					yy_32 -= width;
-					if (dst < glClipY)
-						return;
-					chk_sh_and = width >> 1;
-					if (width & 1) {
-						*dst++ = *src++;
-						if (!chk_sh_and)
-							continue;
-					}
-					n_draw_shift = chk_sh_and >> 1;
-					if (chk_sh_and & 1) {
-						*(WORD *)dst = *(WORD *)src;
-						src += 2;
-						dst += 2;
-						if (!n_draw_shift)
-							continue;
-					}
-					do {
-						*(DWORD *)dst = *(DWORD *)src;
-						src += 4;
-						dst += 4;
-						--n_draw_shift;
-					} while (n_draw_shift);
-				} while (yy_32);
-			LABEL_133:
-				dst -= (SCREEN_WIDTH + 160);
-				--xx_32;
-			} while (xx_32);
-			break;
-		case 10: // upper (solid), without lighting
-			xx_32 = 30;
-			while (dst >= glClipY) {
-				dst += xx_32;
-				n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
-				if ((32 - xx_32) & 2) {
-					*(WORD *)dst = *((WORD *)src + 1);
-					src += 4;
-					dst += 2;
-				}
-				if (n_draw_shift) {
-					do {
-						*(DWORD *)dst = *(DWORD *)src;
-						src += 4;
-						dst += 4;
-						--n_draw_shift;
-					} while (n_draw_shift);
-				}
-				dst -= (SCREEN_WIDTH + 160);
-				xx_32 -= 2;
-				if (xx_32 < 0) {
-					yy_32 = 2;
-					do {
-						if (dst < glClipY)
-							break;
-						dst += yy_32;
-						n_draw_shift = (unsigned int)(32 - yy_32) >> 2;
-						if ((32 - yy_32) & 2) {
-							*(WORD *)dst = *((WORD *)src + 1);
-							src += 4;
-							dst += 2;
-						}
-						if (n_draw_shift) {
-							do {
-								*(DWORD *)dst = *(DWORD *)src;
-								src += 4;
-								dst += 4;
-								--n_draw_shift;
-							} while (n_draw_shift);
-						}
-						dst -= (SCREEN_WIDTH + 160);
-						yy_32 += 2;
-					} while (yy_32 != 32);
-					return;
-				}
-			}
-			break;
-		case 11: // upper (solid), without lighting
-			xx_32 = 30;
-			while (dst >= glClipY) {
-				for (n_draw_shift = (unsigned int)(32 - xx_32) >> 2; n_draw_shift; --n_draw_shift) {
-					*(DWORD *)dst = *(DWORD *)src;
-					src += 4;
-					dst += 4;
-				}
-				if ((32 - (BYTE)xx_32) & 2) {
-					*(WORD *)dst = *(WORD *)src;
-					src += 4;
-					dst += 2;
-				}
-				dst = &dst[xx_32 - (SCREEN_WIDTH + 160)];
-				xx_32 -= 2;
-				if (xx_32 < 0) {
-					yy_32 = 2;
-					do {
-						if (dst < glClipY)
-							break;
-						for (n_draw_shift = (unsigned int)(32 - yy_32) >> 2; n_draw_shift; --n_draw_shift) {
-							*(DWORD *)dst = *(DWORD *)src;
-							src += 4;
-							dst += 4;
-						}
-						if ((32 - (BYTE)yy_32) & 2) {
-							*(WORD *)dst = *(WORD *)src;
-							src += 4;
-							dst += 2;
-						}
-						dst = &dst[yy_32 - (SCREEN_WIDTH + 160)];
-						yy_32 += 2;
-					} while (yy_32 != 32);
-					return;
-				}
-			}
-			break;
-		case 12: // upper (solid), without lighting
-			xx_32 = 30;
-			while (dst >= glClipY) {
-				dst += xx_32;
-				n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
-				if ((32 - xx_32) & 2) {
-					*(WORD *)dst = *((WORD *)src + 1);
-					src += 4;
-					dst += 2;
-				}
-				if (n_draw_shift) {
-					do {
-						*(DWORD *)dst = *(DWORD *)src;
-						src += 4;
-						dst += 4;
-						--n_draw_shift;
-					} while (n_draw_shift);
-				}
-				dst -= (SCREEN_WIDTH + 160);
-				xx_32 -= 2;
-				if (xx_32 < 0) {
-					i = 16;
-					do {
-						if (dst < glClipY)
-							break;
-						j = 8;
-						do {
-							*(DWORD *)dst = *(DWORD *)src;
-							src += 4;
-							dst += 4;
-							--j;
-						} while (j);
-						dst -= (SCREEN_WIDTH + 160);
-						--i;
-					} while (i);
-					return;
-				}
-			}
-			break;
-		default: // upper (solid), without lighting
-			xx_32 = 30;
-			while (dst >= glClipY) {
-				for (n_draw_shift = (unsigned int)(32 - xx_32) >> 2; n_draw_shift; --n_draw_shift) {
-					*(DWORD *)dst = *(DWORD *)src;
-					src += 4;
-					dst += 4;
-				}
-				if ((32 - (BYTE)xx_32) & 2) {
-					*(WORD *)dst = *(WORD *)src;
-					src += 4;
-					dst += 2;
-				}
-				dst = &dst[xx_32 - (SCREEN_WIDTH + 160)];
-				xx_32 -= 2;
-				if (xx_32 < 0) {
-					i = 16;
-					do {
-						if (dst < glClipY)
-							break;
-						j = 8;
-						do {
-							*(DWORD *)dst = *(DWORD *)src;
-							src += 4;
-							dst += 4;
-							--j;
-						} while (j);
-						dst -= (SCREEN_WIDTH + 160);
-						--i;
-					} while (i);
-					return;
-				}
-			}
-			break;
-		}
-		return;
-	}
-	if ((BYTE)nLVal != lightmax) {
-		if (!(gdwPNum & 0x8000)) {
-			src = pDungeonCels + *((DWORD *)pDungeonCels + (gdwPNum & 0xFFF));
-			tbl = &pLightTbl[256 * nLVal];
-			cel_type_16 = (WORD)gdwPNum >> 12;
-			switch (cel_type_16) {
-			case 0: // upper (solid), with lighting
-				xx_32 = 32;
-				do {
-					if (dst < glClipY)
-						break;
-					asm_cel_light_square(8, tbl, &dst, &src);
-					dst -= (SCREEN_WIDTH + 160);
-					--xx_32;
-				} while (xx_32);
-				break;
-			case 1: // upper (solid), with lighting
-				xx_32 = 32;
-				do {
-					yy_32 = 32;
-					do {
-						while (1) {
-							width = *src++;
-							if ((width & 0x80) == 0)
-								break;
-							width = -(char)width;
-							dst += width;
-							yy_32 -= width;
-							if (!yy_32)
-								goto LABEL_58;
-						}
-						yy_32 -= width;
-						if (dst < glClipY)
-							return;
-						asm_cel_light_edge(width, tbl, &dst, &src);
-					} while (yy_32);
-				LABEL_58:
-					dst -= (SCREEN_WIDTH + 160);
-					--xx_32;
-				} while (xx_32);
-				break;
-			case 2: // upper (solid), with lighting
-				xx_32 = 30;
-				while (dst >= glClipY) {
-					dst += xx_32;
-					src += (32 - (BYTE)xx_32) & 2;
-					asm_cel_light_edge(32 - xx_32, tbl, &dst, &src);
-					dst -= (SCREEN_WIDTH + 160);
-					xx_32 -= 2;
-					if (xx_32 < 0) {
-						yy_32 = 2;
-						do {
-							if (dst < glClipY)
-								break;
-							dst += yy_32;
-							src += (32 - (BYTE)yy_32) & 2;
-							asm_cel_light_edge(32 - yy_32, tbl, &dst, &src);
-							dst -= (SCREEN_WIDTH + 160);
-							yy_32 += 2;
-						} while (yy_32 != 32);
-						return;
-					}
-				}
-				break;
-			case 3: // upper (solid), with lighting
-				xx_32 = 30;
-				while (dst >= glClipY) {
-					asm_cel_light_edge(32 - xx_32, tbl, &dst, &src);
-					src += (BYTE)src & 2;
-					dst = &dst[xx_32 - (SCREEN_WIDTH + 160)];
-					xx_32 -= 2;
-					if (xx_32 < 0) {
-						yy_32 = 2;
-						do {
-							if (dst < glClipY)
-								break;
-							asm_cel_light_edge(32 - yy_32, tbl, &dst, &src);
-							src += (BYTE)src & 2;
-							dst = &dst[yy_32 - (SCREEN_WIDTH + 160)];
-							yy_32 += 2;
-						} while (yy_32 != 32);
-						return;
-					}
-				}
-				break;
-			case 4: // upper (solid), with lighting
-				xx_32 = 30;
-				while (dst >= glClipY) {
-					dst += xx_32;
-					src += (32 - (BYTE)xx_32) & 2;
-					asm_cel_light_edge(32 - xx_32, tbl, &dst, &src);
-					dst -= (SCREEN_WIDTH + 160);
-					xx_32 -= 2;
-					if (xx_32 < 0) {
-						yy_32 = 16;
-						do {
-							if (dst < glClipY)
-								break;
-							asm_cel_light_square(8, tbl, &dst, &src);
-							dst -= (SCREEN_WIDTH + 160);
-							--yy_32;
-						} while (yy_32);
-						return;
-					}
-				}
-				break;
-			default: // upper (solid), with lighting
-				xx_32 = 30;
-				while (dst >= glClipY) {
-					asm_cel_light_edge(32 - xx_32, tbl, &dst, &src);
-					src += (BYTE)src & 2;
-					dst = &dst[xx_32 - (SCREEN_WIDTH + 160)];
-					xx_32 -= 2;
-					if (xx_32 < 0) {
-						yy_32 = 16;
-						do {
-							if (dst < glClipY)
-								break;
-							asm_cel_light_square(8, tbl, &dst, &src);
-							dst -= (SCREEN_WIDTH + 160);
-							--yy_32;
-						} while (yy_32);
-						return;
-					}
-				}
-				break;
-			}
-			return;
-		}
-		src = pSpeedCels
-		    + *(DWORD *)&gpCelFrame[4 * (nLVal + 16 * (gdwPNum & 0xFFF))];
-		cel_type_16 = (WORD)gdwPNum >> 12;
-		goto LABEL_22;
-	}
-	if (gdwPNum & 0x8000)
-		gdwPNum = *(DWORD *)&gpCelFrame[64 * (gdwPNum & 0xFFF)]
-		    + (WORD)(gdwPNum & 0xF000);
-	src = pDungeonCels + *((DWORD *)pDungeonCels + (gdwPNum & 0xFFF));
-	cel_type_16 = ((unsigned int)gdwPNum >> 12) & 7;
-	switch (cel_type_16) {
-	case 0: // upper (solid), black
-		i = 32;
+
+	xx = 30;
+	for (i = 1;; i++) {
+		dst += xx;
+		j = i;
 		do {
-			if (dst < glClipY)
-				break;
-			j = 8;
-			do {
-				*(DWORD *)dst = 0;
-				dst += 4;
-				--j;
-			} while (j);
-			dst -= (SCREEN_WIDTH + 160);
-			--i;
-		} while (i);
-		break;
-	case 1: // upper (solid), black
-		xx_32 = 32;
-		do {
-			yy_32 = 32;
-			do {
-				while (1) {
-					width = *src++;
-					if ((width & 0x80) == 0)
-						break;
-					width = -(char)width;
-					dst += width;
-					yy_32 -= width;
-					if (!yy_32)
-						goto LABEL_205;
-				}
-				yy_32 -= width;
-				if (dst < glClipY)
-					return;
-				src += width;
-				chk_sh_and = width >> 1;
-				if (width & 1) {
-					*dst++ = 0;
-					if (!chk_sh_and)
-						continue;
-				}
-				n_draw_shift = width >> 2;
-				if (chk_sh_and & 1) {
-					*(WORD *)dst = 0;
-					dst += 2;
-					if (!n_draw_shift)
-						continue;
-				}
-				do {
-					*(DWORD *)dst = 0;
-					dst += 4;
-					--n_draw_shift;
-				} while (n_draw_shift);
-			} while (yy_32);
-		LABEL_205:
-			dst -= (SCREEN_WIDTH + 160);
-			--xx_32;
-		} while (xx_32);
-		break;
-	case 2: // upper (solid), black
-		xx_32 = 30;
-		while (dst >= glClipY) {
-			dst += xx_32;
-			n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
-			if ((32 - xx_32) & 2) {
-				*(WORD *)dst = 0;
-				dst += 2;
-			}
-			if (n_draw_shift) {
-				do {
-					*(DWORD *)dst = 0;
-					dst += 4;
-					--n_draw_shift;
-				} while (n_draw_shift);
-			}
-			dst -= (SCREEN_WIDTH + 160);
-			if (!xx_32) {
-				yy_32 = 2;
-				do {
-					if (dst < glClipY)
-						break;
-					dst += yy_32;
-					n_draw_shift = (unsigned int)(32 - yy_32) >> 2;
-					if ((32 - yy_32) & 2) {
-						*(WORD *)dst = 0;
-						dst += 2;
-					}
-					if (n_draw_shift) {
-						do {
-							*(DWORD *)dst = 0;
-							dst += 4;
-							--n_draw_shift;
-						} while (n_draw_shift);
-					}
-					dst -= (SCREEN_WIDTH + 160);
-					yy_32 += 2;
-				} while (yy_32 != 32);
-				return;
-			}
-			xx_32 -= 2;
-		}
-		break;
-	case 3: // upper (solid), black
-		xx_32 = 30;
-		while (dst >= glClipY) {
-			n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
-			if ((32 - xx_32) & 2) {
-				*(WORD *)dst = 0;
-				dst += 2;
-			}
-			if (n_draw_shift) {
-				do {
-					*(DWORD *)dst = 0;
-					dst += 4;
-					--n_draw_shift;
-				} while (n_draw_shift);
-			}
-			dst -= (SCREEN_WIDTH + 160);
-			if (!xx_32) {
-				yy_32 = 2;
-				do {
-					if (dst < glClipY)
-						break;
-					n_draw_shift = (unsigned int)(32 - yy_32) >> 2;
-					if ((32 - yy_32) & 2) {
-						*(WORD *)dst = 0;
-						dst += 2;
-					}
-					if (n_draw_shift) {
-						do {
-							*(DWORD *)dst = 0;
-							dst += 4;
-							--n_draw_shift;
-						} while (n_draw_shift);
-					}
-					dst = &dst[yy_32 - (SCREEN_WIDTH + 160)];
-					yy_32 += 2;
-				} while (yy_32 != 32);
-				return;
-			}
-			dst += xx_32;
-			xx_32 -= 2;
-		}
-		break;
-	case 4: // upper (solid), black
-		xx_32 = 30;
-		while (dst >= glClipY) {
-			dst += xx_32;
-			n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
-			if ((32 - xx_32) & 2) {
-				*(WORD *)dst = 0;
-				dst += 2;
-			}
-			if (n_draw_shift) {
-				do {
-					*(DWORD *)dst = 0;
-					dst += 4;
-					--n_draw_shift;
-				} while (n_draw_shift);
-			}
-			dst -= (SCREEN_WIDTH + 160);
-			if (!xx_32) {
-				i = 16;
-				do {
-					if (dst < glClipY)
-						break;
-					j = 8;
-					do {
-						*(DWORD *)dst = 0;
-						dst += 4;
-						--j;
-					} while (j);
-					dst -= (SCREEN_WIDTH + 160);
-					--i;
-				} while (i);
-				return;
-			}
-			xx_32 -= 2;
-		}
-		break;
-	default: // upper (solid), black
-		xx_32 = 30;
-		while (dst >= glClipY) {
-			n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
-			if ((32 - xx_32) & 2) {
-				*(WORD *)dst = 0;
-				dst += 2;
-			}
-			if (n_draw_shift) {
-				do {
-					*(DWORD *)dst = 0;
-					dst += 4;
-					--n_draw_shift;
-				} while (n_draw_shift);
-			}
-			dst -= (SCREEN_WIDTH + 160);
-			if (!xx_32) {
-				i = 16;
-				do {
-					if (dst < glClipY)
-						break;
-					j = 8;
-					do {
-						*(DWORD *)dst = 0;
-						dst += 4;
-						--j;
-					} while (j);
-					dst -= (SCREEN_WIDTH + 160);
-					--i;
-				} while (i);
-				return;
-			}
-			dst += xx_32;
-			xx_32 -= 2;
-		}
-		break;
+			*(DWORD *)dst = 0;
+			dst += 4;
+			j--;
+		} while (j);
+		dst = &dst[xx - 832];
+		if (!xx)
+			break;
+		xx -= 2;
 	}
+
+	yy = 2;
+	i = 15;
+	do {
+		dst += yy;
+		j = i;
+		do {
+			*(DWORD *)dst = 0;
+			dst += 4;
+			j--;
+		} while (j);
+		dst = &dst[yy - 832];
+		i--;
+		yy += 2;
+	} while (yy != 32);
 }
 
 /**
@@ -4445,6 +3866,628 @@ void drawBottomArchesLowerScreen(BYTE *pBuff, DWORD *pMask)
 }
 
 /**
+ * While blitting this function will check for the upper bound of the buffer
+ * @brief Blit current world CEL to the given buffer
+ * @param pBuff Output buffer
+ */
+void drawUpperScreen(BYTE *pBuff)
+{
+	BYTE *dst, *src;
+	BYTE *tbl;
+	short cel_type_16;
+	unsigned int width;
+	unsigned int chk_sh_and;
+	unsigned int n_draw_shift;
+	int i, j;
+	int xx_32, yy_32;
+
+	if (nTrans) {
+		if (!gbPartialTrans) {
+			drawTopArchesUpperScreen(pBuff);
+			return;
+		}
+		if (gbPartialTrans == 1) {
+			if (block_lvid[gnPieceNum] == 1 || block_lvid[gnPieceNum] == 3) {
+				drawBottomArchesUpperScreen(pBuff, &LeftMask[31]);
+				return;
+			}
+		}
+		if (gbPartialTrans == 2) {
+			if (block_lvid[gnPieceNum] == 2 || block_lvid[gnPieceNum] == 3) {
+				drawBottomArchesUpperScreen(pBuff, &RightMask[31]);
+				return;
+			}
+		}
+	}
+	gpCelFrame = (BYTE *)SpeedFrameTbl;
+	dst = pBuff;
+	if ((BYTE)nLVal == 0) {
+		if (gdwPNum & 0x8000)
+			gdwPNum = *(DWORD *)&gpCelFrame[64 * (gdwPNum & 0xFFF)]
+			    + (WORD)(gdwPNum & 0xF000);
+		src = pDungeonCels + *((DWORD *)pDungeonCels + (gdwPNum & 0xFFF));
+		cel_type_16 = ((gdwPNum >> 12) & 7) + 8;
+	LABEL_22:
+		switch (cel_type_16) {
+		case 8: // upper (solid), without lighting
+			i = 32;
+			do {
+				if (dst < glClipY)
+					break;
+				j = 8;
+				do {
+					*(DWORD *)dst = *(DWORD *)src;
+					src += 4;
+					dst += 4;
+					--j;
+				} while (j);
+				dst -= (SCREEN_WIDTH + 160);
+				--i;
+			} while (i);
+			break;
+		case 9: // upper (solid), without lighting
+			xx_32 = 32;
+			do {
+				yy_32 = 32;
+				do {
+					while (1) {
+						width = *src++;
+						if ((width & 0x80) == 0)
+							break;
+						width = -(char)width;
+						dst += width;
+						yy_32 -= width;
+						if (!yy_32)
+							goto LABEL_133;
+					}
+					yy_32 -= width;
+					if (dst < glClipY)
+						return;
+					chk_sh_and = width >> 1;
+					if (width & 1) {
+						*dst++ = *src++;
+						if (!chk_sh_and)
+							continue;
+					}
+					n_draw_shift = chk_sh_and >> 1;
+					if (chk_sh_and & 1) {
+						*(WORD *)dst = *(WORD *)src;
+						src += 2;
+						dst += 2;
+						if (!n_draw_shift)
+							continue;
+					}
+					do {
+						*(DWORD *)dst = *(DWORD *)src;
+						src += 4;
+						dst += 4;
+						--n_draw_shift;
+					} while (n_draw_shift);
+				} while (yy_32);
+			LABEL_133:
+				dst -= (SCREEN_WIDTH + 160);
+				--xx_32;
+			} while (xx_32);
+			break;
+		case 10: // upper (solid), without lighting
+			xx_32 = 30;
+			while (dst >= glClipY) {
+				dst += xx_32;
+				n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
+				if ((32 - xx_32) & 2) {
+					*(WORD *)dst = *((WORD *)src + 1);
+					src += 4;
+					dst += 2;
+				}
+				if (n_draw_shift) {
+					do {
+						*(DWORD *)dst = *(DWORD *)src;
+						src += 4;
+						dst += 4;
+						--n_draw_shift;
+					} while (n_draw_shift);
+				}
+				dst -= (SCREEN_WIDTH + 160);
+				xx_32 -= 2;
+				if (xx_32 < 0) {
+					yy_32 = 2;
+					do {
+						if (dst < glClipY)
+							break;
+						dst += yy_32;
+						n_draw_shift = (unsigned int)(32 - yy_32) >> 2;
+						if ((32 - yy_32) & 2) {
+							*(WORD *)dst = *((WORD *)src + 1);
+							src += 4;
+							dst += 2;
+						}
+						if (n_draw_shift) {
+							do {
+								*(DWORD *)dst = *(DWORD *)src;
+								src += 4;
+								dst += 4;
+								--n_draw_shift;
+							} while (n_draw_shift);
+						}
+						dst -= (SCREEN_WIDTH + 160);
+						yy_32 += 2;
+					} while (yy_32 != 32);
+					return;
+				}
+			}
+			break;
+		case 11: // upper (solid), without lighting
+			xx_32 = 30;
+			while (dst >= glClipY) {
+				for (n_draw_shift = (unsigned int)(32 - xx_32) >> 2; n_draw_shift; --n_draw_shift) {
+					*(DWORD *)dst = *(DWORD *)src;
+					src += 4;
+					dst += 4;
+				}
+				if ((32 - (BYTE)xx_32) & 2) {
+					*(WORD *)dst = *(WORD *)src;
+					src += 4;
+					dst += 2;
+				}
+				dst = &dst[xx_32 - (SCREEN_WIDTH + 160)];
+				xx_32 -= 2;
+				if (xx_32 < 0) {
+					yy_32 = 2;
+					do {
+						if (dst < glClipY)
+							break;
+						for (n_draw_shift = (unsigned int)(32 - yy_32) >> 2; n_draw_shift; --n_draw_shift) {
+							*(DWORD *)dst = *(DWORD *)src;
+							src += 4;
+							dst += 4;
+						}
+						if ((32 - (BYTE)yy_32) & 2) {
+							*(WORD *)dst = *(WORD *)src;
+							src += 4;
+							dst += 2;
+						}
+						dst = &dst[yy_32 - (SCREEN_WIDTH + 160)];
+						yy_32 += 2;
+					} while (yy_32 != 32);
+					return;
+				}
+			}
+			break;
+		case 12: // upper (solid), without lighting
+			xx_32 = 30;
+			while (dst >= glClipY) {
+				dst += xx_32;
+				n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
+				if ((32 - xx_32) & 2) {
+					*(WORD *)dst = *((WORD *)src + 1);
+					src += 4;
+					dst += 2;
+				}
+				if (n_draw_shift) {
+					do {
+						*(DWORD *)dst = *(DWORD *)src;
+						src += 4;
+						dst += 4;
+						--n_draw_shift;
+					} while (n_draw_shift);
+				}
+				dst -= (SCREEN_WIDTH + 160);
+				xx_32 -= 2;
+				if (xx_32 < 0) {
+					i = 16;
+					do {
+						if (dst < glClipY)
+							break;
+						j = 8;
+						do {
+							*(DWORD *)dst = *(DWORD *)src;
+							src += 4;
+							dst += 4;
+							--j;
+						} while (j);
+						dst -= (SCREEN_WIDTH + 160);
+						--i;
+					} while (i);
+					return;
+				}
+			}
+			break;
+		default: // upper (solid), without lighting
+			xx_32 = 30;
+			while (dst >= glClipY) {
+				for (n_draw_shift = (unsigned int)(32 - xx_32) >> 2; n_draw_shift; --n_draw_shift) {
+					*(DWORD *)dst = *(DWORD *)src;
+					src += 4;
+					dst += 4;
+				}
+				if ((32 - (BYTE)xx_32) & 2) {
+					*(WORD *)dst = *(WORD *)src;
+					src += 4;
+					dst += 2;
+				}
+				dst = &dst[xx_32 - (SCREEN_WIDTH + 160)];
+				xx_32 -= 2;
+				if (xx_32 < 0) {
+					i = 16;
+					do {
+						if (dst < glClipY)
+							break;
+						j = 8;
+						do {
+							*(DWORD *)dst = *(DWORD *)src;
+							src += 4;
+							dst += 4;
+							--j;
+						} while (j);
+						dst -= (SCREEN_WIDTH + 160);
+						--i;
+					} while (i);
+					return;
+				}
+			}
+			break;
+		}
+		return;
+	}
+	if ((BYTE)nLVal != lightmax) {
+		if (!(gdwPNum & 0x8000)) {
+			src = pDungeonCels + *((DWORD *)pDungeonCels + (gdwPNum & 0xFFF));
+			tbl = &pLightTbl[256 * nLVal];
+			cel_type_16 = (WORD)gdwPNum >> 12;
+			switch (cel_type_16) {
+			case 0: // upper (solid), with lighting
+				xx_32 = 32;
+				do {
+					if (dst < glClipY)
+						break;
+					asm_cel_light_square(8, tbl, &dst, &src);
+					dst -= (SCREEN_WIDTH + 160);
+					--xx_32;
+				} while (xx_32);
+				break;
+			case 1: // upper (solid), with lighting
+				xx_32 = 32;
+				do {
+					yy_32 = 32;
+					do {
+						while (1) {
+							width = *src++;
+							if ((width & 0x80) == 0)
+								break;
+							width = -(char)width;
+							dst += width;
+							yy_32 -= width;
+							if (!yy_32)
+								goto LABEL_58;
+						}
+						yy_32 -= width;
+						if (dst < glClipY)
+							return;
+						asm_cel_light_edge(width, tbl, &dst, &src);
+					} while (yy_32);
+				LABEL_58:
+					dst -= (SCREEN_WIDTH + 160);
+					--xx_32;
+				} while (xx_32);
+				break;
+			case 2: // upper (solid), with lighting
+				xx_32 = 30;
+				while (dst >= glClipY) {
+					dst += xx_32;
+					src += (32 - (BYTE)xx_32) & 2;
+					asm_cel_light_edge(32 - xx_32, tbl, &dst, &src);
+					dst -= (SCREEN_WIDTH + 160);
+					xx_32 -= 2;
+					if (xx_32 < 0) {
+						yy_32 = 2;
+						do {
+							if (dst < glClipY)
+								break;
+							dst += yy_32;
+							src += (32 - (BYTE)yy_32) & 2;
+							asm_cel_light_edge(32 - yy_32, tbl, &dst, &src);
+							dst -= (SCREEN_WIDTH + 160);
+							yy_32 += 2;
+						} while (yy_32 != 32);
+						return;
+					}
+				}
+				break;
+			case 3: // upper (solid), with lighting
+				xx_32 = 30;
+				while (dst >= glClipY) {
+					asm_cel_light_edge(32 - xx_32, tbl, &dst, &src);
+					src += (BYTE)src & 2;
+					dst = &dst[xx_32 - (SCREEN_WIDTH + 160)];
+					xx_32 -= 2;
+					if (xx_32 < 0) {
+						yy_32 = 2;
+						do {
+							if (dst < glClipY)
+								break;
+							asm_cel_light_edge(32 - yy_32, tbl, &dst, &src);
+							src += (BYTE)src & 2;
+							dst = &dst[yy_32 - (SCREEN_WIDTH + 160)];
+							yy_32 += 2;
+						} while (yy_32 != 32);
+						return;
+					}
+				}
+				break;
+			case 4: // upper (solid), with lighting
+				xx_32 = 30;
+				while (dst >= glClipY) {
+					dst += xx_32;
+					src += (32 - (BYTE)xx_32) & 2;
+					asm_cel_light_edge(32 - xx_32, tbl, &dst, &src);
+					dst -= (SCREEN_WIDTH + 160);
+					xx_32 -= 2;
+					if (xx_32 < 0) {
+						yy_32 = 16;
+						do {
+							if (dst < glClipY)
+								break;
+							asm_cel_light_square(8, tbl, &dst, &src);
+							dst -= (SCREEN_WIDTH + 160);
+							--yy_32;
+						} while (yy_32);
+						return;
+					}
+				}
+				break;
+			default: // upper (solid), with lighting
+				xx_32 = 30;
+				while (dst >= glClipY) {
+					asm_cel_light_edge(32 - xx_32, tbl, &dst, &src);
+					src += (BYTE)src & 2;
+					dst = &dst[xx_32 - (SCREEN_WIDTH + 160)];
+					xx_32 -= 2;
+					if (xx_32 < 0) {
+						yy_32 = 16;
+						do {
+							if (dst < glClipY)
+								break;
+							asm_cel_light_square(8, tbl, &dst, &src);
+							dst -= (SCREEN_WIDTH + 160);
+							--yy_32;
+						} while (yy_32);
+						return;
+					}
+				}
+				break;
+			}
+			return;
+		}
+		src = pSpeedCels
+		    + *(DWORD *)&gpCelFrame[4 * (nLVal + 16 * (gdwPNum & 0xFFF))];
+		cel_type_16 = (WORD)gdwPNum >> 12;
+		goto LABEL_22;
+	}
+	if (gdwPNum & 0x8000)
+		gdwPNum = *(DWORD *)&gpCelFrame[64 * (gdwPNum & 0xFFF)]
+		    + (WORD)(gdwPNum & 0xF000);
+	src = pDungeonCels + *((DWORD *)pDungeonCels + (gdwPNum & 0xFFF));
+	cel_type_16 = ((unsigned int)gdwPNum >> 12) & 7;
+	switch (cel_type_16) {
+	case 0: // upper (solid), black
+		i = 32;
+		do {
+			if (dst < glClipY)
+				break;
+			j = 8;
+			do {
+				*(DWORD *)dst = 0;
+				dst += 4;
+				--j;
+			} while (j);
+			dst -= (SCREEN_WIDTH + 160);
+			--i;
+		} while (i);
+		break;
+	case 1: // upper (solid), black
+		xx_32 = 32;
+		do {
+			yy_32 = 32;
+			do {
+				while (1) {
+					width = *src++;
+					if ((width & 0x80) == 0)
+						break;
+					width = -(char)width;
+					dst += width;
+					yy_32 -= width;
+					if (!yy_32)
+						goto LABEL_205;
+				}
+				yy_32 -= width;
+				if (dst < glClipY)
+					return;
+				src += width;
+				chk_sh_and = width >> 1;
+				if (width & 1) {
+					*dst++ = 0;
+					if (!chk_sh_and)
+						continue;
+				}
+				n_draw_shift = width >> 2;
+				if (chk_sh_and & 1) {
+					*(WORD *)dst = 0;
+					dst += 2;
+					if (!n_draw_shift)
+						continue;
+				}
+				do {
+					*(DWORD *)dst = 0;
+					dst += 4;
+					--n_draw_shift;
+				} while (n_draw_shift);
+			} while (yy_32);
+		LABEL_205:
+			dst -= (SCREEN_WIDTH + 160);
+			--xx_32;
+		} while (xx_32);
+		break;
+	case 2: // upper (solid), black
+		xx_32 = 30;
+		while (dst >= glClipY) {
+			dst += xx_32;
+			n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
+			if ((32 - xx_32) & 2) {
+				*(WORD *)dst = 0;
+				dst += 2;
+			}
+			if (n_draw_shift) {
+				do {
+					*(DWORD *)dst = 0;
+					dst += 4;
+					--n_draw_shift;
+				} while (n_draw_shift);
+			}
+			dst -= (SCREEN_WIDTH + 160);
+			if (!xx_32) {
+				yy_32 = 2;
+				do {
+					if (dst < glClipY)
+						break;
+					dst += yy_32;
+					n_draw_shift = (unsigned int)(32 - yy_32) >> 2;
+					if ((32 - yy_32) & 2) {
+						*(WORD *)dst = 0;
+						dst += 2;
+					}
+					if (n_draw_shift) {
+						do {
+							*(DWORD *)dst = 0;
+							dst += 4;
+							--n_draw_shift;
+						} while (n_draw_shift);
+					}
+					dst -= (SCREEN_WIDTH + 160);
+					yy_32 += 2;
+				} while (yy_32 != 32);
+				return;
+			}
+			xx_32 -= 2;
+		}
+		break;
+	case 3: // upper (solid), black
+		xx_32 = 30;
+		while (dst >= glClipY) {
+			n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
+			if ((32 - xx_32) & 2) {
+				*(WORD *)dst = 0;
+				dst += 2;
+			}
+			if (n_draw_shift) {
+				do {
+					*(DWORD *)dst = 0;
+					dst += 4;
+					--n_draw_shift;
+				} while (n_draw_shift);
+			}
+			dst -= (SCREEN_WIDTH + 160);
+			if (!xx_32) {
+				yy_32 = 2;
+				do {
+					if (dst < glClipY)
+						break;
+					n_draw_shift = (unsigned int)(32 - yy_32) >> 2;
+					if ((32 - yy_32) & 2) {
+						*(WORD *)dst = 0;
+						dst += 2;
+					}
+					if (n_draw_shift) {
+						do {
+							*(DWORD *)dst = 0;
+							dst += 4;
+							--n_draw_shift;
+						} while (n_draw_shift);
+					}
+					dst = &dst[yy_32 - (SCREEN_WIDTH + 160)];
+					yy_32 += 2;
+				} while (yy_32 != 32);
+				return;
+			}
+			dst += xx_32;
+			xx_32 -= 2;
+		}
+		break;
+	case 4: // upper (solid), black
+		xx_32 = 30;
+		while (dst >= glClipY) {
+			dst += xx_32;
+			n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
+			if ((32 - xx_32) & 2) {
+				*(WORD *)dst = 0;
+				dst += 2;
+			}
+			if (n_draw_shift) {
+				do {
+					*(DWORD *)dst = 0;
+					dst += 4;
+					--n_draw_shift;
+				} while (n_draw_shift);
+			}
+			dst -= (SCREEN_WIDTH + 160);
+			if (!xx_32) {
+				i = 16;
+				do {
+					if (dst < glClipY)
+						break;
+					j = 8;
+					do {
+						*(DWORD *)dst = 0;
+						dst += 4;
+						--j;
+					} while (j);
+					dst -= (SCREEN_WIDTH + 160);
+					--i;
+				} while (i);
+				return;
+			}
+			xx_32 -= 2;
+		}
+		break;
+	default: // upper (solid), black
+		xx_32 = 30;
+		while (dst >= glClipY) {
+			n_draw_shift = (unsigned int)(32 - xx_32) >> 2;
+			if ((32 - xx_32) & 2) {
+				*(WORD *)dst = 0;
+				dst += 2;
+			}
+			if (n_draw_shift) {
+				do {
+					*(DWORD *)dst = 0;
+					dst += 4;
+					--n_draw_shift;
+				} while (n_draw_shift);
+			}
+			dst -= (SCREEN_WIDTH + 160);
+			if (!xx_32) {
+				i = 16;
+				do {
+					if (dst < glClipY)
+						break;
+					j = 8;
+					do {
+						*(DWORD *)dst = 0;
+						dst += 4;
+						--j;
+					} while (j);
+					dst -= (SCREEN_WIDTH + 160);
+					--i;
+				} while (i);
+				return;
+			}
+			dst += xx_32;
+			xx_32 -= 2;
+		}
+		break;
+	}
+}
+
+/**
  * While blitting this function will check for the lower bound of the buffer
  * @brief Blit current world CEL to the given buffer
  * @param pBuff Output buffer
@@ -5224,48 +5267,5 @@ void drawLowerScreen(BYTE *pBuff)
 		} while (xx_32 >= 0);
 		goto LABEL_205;
 	}
-}
-
-/**
- * @brief Render a black tile
- * @param pBuff pointer where to render the tile
- */
-void world_draw_black_tile(BYTE *pBuff)
-{
-	BYTE *dst;
-	int i, j;
-	int xx, yy;
-
-	dst = pBuff;
-
-	xx = 30;
-	for (i = 1;; i++) {
-		dst += xx;
-		j = i;
-		do {
-			*(DWORD *)dst = 0;
-			dst += 4;
-			j--;
-		} while (j);
-		dst = &dst[xx - 832];
-		if (!xx)
-			break;
-		xx -= 2;
-	}
-
-	yy = 2;
-	i = 15;
-	do {
-		dst += yy;
-		j = i;
-		do {
-			*(DWORD *)dst = 0;
-			dst += 4;
-			j--;
-		} while (j);
-		dst = &dst[yy - 832];
-		i--;
-		yy += 2;
-	} while (yy != 32);
 }
 #endif

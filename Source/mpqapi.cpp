@@ -384,12 +384,7 @@ static int FetchHandle(const char *pszName)
 	return mpqapi_get_hash_index(Hash(pszName, 0), Hash(pszName, 1), Hash(pszName, 2), 0);
 }
 
-void j_mpqapi_remove_hash_entry(const char *pszName)
-{
-	mpqapi_remove_hash_entry(pszName);
-}
-
-void mpqapi_remove_hash_entry(const char *pszName)
+static void mpqapi_remove_hash_entry(const char *pszName)
 {
 	_HASHENTRY *pHashTbl;
 	_BLOCKENTRY *blockEntry;
@@ -406,6 +401,11 @@ void mpqapi_remove_hash_entry(const char *pszName)
 		mpqapi_alloc_block(block_offset, block_size);
 		save_archive_modified = TRUE;
 	}
+}
+
+void j_mpqapi_remove_hash_entry(const char *pszName)
+{
+	mpqapi_remove_hash_entry(pszName);
 }
 
 void mpqapi_remove_hash_entries(BOOL(__stdcall *fnGetName)(DWORD, char *))

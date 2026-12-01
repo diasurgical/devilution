@@ -41,6 +41,12 @@ static BOOL mainmenu_init_menu(int type)
 	return success;
 }
 
+void __stdcall mainmenu_change_name(int arg1, int arg2, int arg3, int arg4, char *name_1, char *name_2)
+{
+	if (UiValidPlayerName(name_2))
+		pfile_rename_hero(name_1, name_2);
+}
+
 static BOOL mainmenu_single_player()
 {
 #ifdef HELLFIRE
@@ -123,12 +129,6 @@ static void mainmenu_play_intro()
 	play_movie("gendata\\diablo1.smk", TRUE);
 #endif
 	mainmenu_refresh_music();
-}
-
-void __stdcall mainmenu_change_name(int arg1, int arg2, int arg3, int arg4, char *name_1, char *name_2)
-{
-	if (UiValidPlayerName(name_2))
-		pfile_rename_hero(name_1, name_2);
 }
 
 BOOL __stdcall mainmenu_select_hero_dialog(

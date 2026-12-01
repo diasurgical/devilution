@@ -84,18 +84,20 @@ static void FillMemFile(MEMFILE *pMemFile);
 static int SeekMemFile(MEMFILE *pMemFile, ULONG lDist, DWORD dwMethod);
 static BOOL ReadWaveSection(MEMFILE *pMemFile, DWORD id, CKINFO *chunk);
 
-BOOL LoadWaveFormat(HANDLE hsFile, WAVEFORMATEX *pwfx)
+static void FillMemFile(MEMFILE *pMemFile)
 {
-	BOOL ret;
-	MEMFILE wave_file;
-
-	AllocateMemFile(hsFile, &wave_file, 0);
-	ret = ReadWaveFile(&wave_file, pwfx, NULL);
-	FreeMemFile(&wave_file);
-	return ret;
+	DWORD to_read;
+	WSetFilePointer(pMemFile->file, pMemFile->offset, NULL, FILE_BEGIN);
+	to_read = pMemFile->end - pMemFile->offset;
+	if (pMemFile->buf_len < to_read)
+		to_read = pMemFile->buf_len;
+	if (to_read)
+		WReadFile(pMemFile->file, pMemFile->buf, to_read);
+	pMemFile->dist = 0;
+	pMemFile->bytes_to_read = to_read;
 }
 
-void AllocateMemFile(HANDLE hsFile, MEMFILE *pMemFile, DWORD dwPos)
+static void AllocateMemFile(HANDLE hsFile, MEMFILE *pMemFile, DWORD dwPos)
 {
 	DWORD length;
 
@@ -115,6 +117,56 @@ void AllocateMemFile(HANDLE hsFile, MEMFILE *pMemFile, DWORD dwPos)
 static void FreeMemFile(MEMFILE *pMemFile)
 {
 	MemFreeDbg(pMemFile->buf);
+}
+
+static BOOL ReadMemFile(MEMFILE *pMemFile, void *lpBuf, size_t length)
+{
+	while (length) {
+		size_t to_copy;
+		if (!pMemFile->bytes_to_read)
+			FillMemFile(pMemFile);
+		to_copy = pMemFile->bytes_to_read;
+		if (length < to_copy)
+			to_copy = length;
+		if (!to_copy)
+			return FALSE;
+		memcpy(lpBuf, &pMemFile->buf[pMemFile->dist], to_copy);
+		pMemFile->offset += to_copy;
+		pMemFile->dist += to_copy;
+		pMemFile->bytes_to_read -= to_copy;
+		// BUGFIX: lpBuf is not incremented, next read will overwrite data
+		length -= to_copy;
+	}
+	return TRUE;
+}
+
+static int SeekMemFile(MEMFILE *pMemFile, ULONG lDist, DWORD dwMethod)
+{
+	if (lDist < pMemFile->bytes_to_read) {
+		pMemFile->bytes_to_read -= lDist;
+		pMemFile->dist += lDist;
+	} else
+		pMemFile->bytes_to_read = 0;
+	pMemFile->offset += lDist;
+	return pMemFile->offset;
+}
+
+static BOOL ReadWaveSection(MEMFILE *pMemFile, DWORD id, CKINFO *chunk)
+{
+	DWORD hdr[2];
+
+	while (1) {
+		if (!ReadMemFile(pMemFile, hdr, sizeof(hdr)))
+			return FALSE;
+		if (hdr[0] == id)
+			break;
+		if (SeekMemFile(pMemFile, hdr[1], FILE_CURRENT) == -1)
+			return FALSE;
+	}
+
+	chunk->dwSize = hdr[1];
+	chunk->dwOffset = SeekMemFile(pMemFile, 0, FILE_CURRENT);
+	return chunk->dwOffset != (DWORD)-1;
 }
 
 static BOOL ReadWaveFile(MEMFILE *pMemFile, WAVEFORMATEX *pwfx, CKINFO *chunk)
@@ -148,67 +200,15 @@ static BOOL ReadWaveFile(MEMFILE *pMemFile, WAVEFORMATEX *pwfx, CKINFO *chunk)
 	return ReadWaveSection(pMemFile, MAKEFOURCC('d', 'a', 't', 'a'), chunk);
 }
 
-static BOOL ReadMemFile(MEMFILE *pMemFile, void *lpBuf, size_t length)
+BOOL LoadWaveFormat(HANDLE hsFile, WAVEFORMATEX *pwfx)
 {
-	while (length) {
-		size_t to_copy;
-		if (!pMemFile->bytes_to_read)
-			FillMemFile(pMemFile);
-		to_copy = pMemFile->bytes_to_read;
-		if (length < to_copy)
-			to_copy = length;
-		if (!to_copy)
-			return FALSE;
-		memcpy(lpBuf, &pMemFile->buf[pMemFile->dist], to_copy);
-		pMemFile->offset += to_copy;
-		pMemFile->dist += to_copy;
-		pMemFile->bytes_to_read -= to_copy;
-		// BUGFIX: lpBuf is not incremented, next read will overwrite data
-		length -= to_copy;
-	}
-	return TRUE;
-}
+	BOOL ret;
+	MEMFILE wave_file;
 
-static void FillMemFile(MEMFILE *pMemFile)
-{
-	DWORD to_read;
-	WSetFilePointer(pMemFile->file, pMemFile->offset, NULL, FILE_BEGIN);
-	to_read = pMemFile->end - pMemFile->offset;
-	if (pMemFile->buf_len < to_read)
-		to_read = pMemFile->buf_len;
-	if (to_read)
-		WReadFile(pMemFile->file, pMemFile->buf, to_read);
-	pMemFile->dist = 0;
-	pMemFile->bytes_to_read = to_read;
-}
-
-static int SeekMemFile(MEMFILE *pMemFile, ULONG lDist, DWORD dwMethod)
-{
-	if (lDist < pMemFile->bytes_to_read) {
-		pMemFile->bytes_to_read -= lDist;
-		pMemFile->dist += lDist;
-	} else
-		pMemFile->bytes_to_read = 0;
-	pMemFile->offset += lDist;
-	return pMemFile->offset;
-}
-
-static BOOL ReadWaveSection(MEMFILE *pMemFile, DWORD id, CKINFO *chunk)
-{
-	DWORD hdr[2];
-
-	while (1) {
-		if (!ReadMemFile(pMemFile, hdr, sizeof(hdr)))
-			return FALSE;
-		if (hdr[0] == id)
-			break;
-		if (SeekMemFile(pMemFile, hdr[1], FILE_CURRENT) == -1)
-			return FALSE;
-	}
-
-	chunk->dwSize = hdr[1];
-	chunk->dwOffset = SeekMemFile(pMemFile, 0, FILE_CURRENT);
-	return chunk->dwOffset != (DWORD)-1;
+	AllocateMemFile(hsFile, &wave_file, 0);
+	ret = ReadWaveFile(&wave_file, pwfx, NULL);
+	FreeMemFile(&wave_file);
+	return ret;
 }
 
 BYTE *LoadWaveFile(HANDLE hsFile, WAVEFORMATEX *pwfx, CKINFO *chunk)
