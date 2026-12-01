@@ -80,9 +80,19 @@ ifneq ($(MAP),)
 	LINKFLAGS += /MAP:Diablo.map
 endif
 
-VERSION := 109
+VERSION ?= 109
 
 CFLAGS += /D "VERSION=$(VERSION)"
+
+ifeq ($(VERSION),108)
+ifneq ($(HELLFIRE),1)
+# Diablo 1.08: the same VC5 SP3 front end, but VC6 SP3's back end (c2.dll 12.00.8447, Rich header:
+# Utc12_C b8447 x72). The SP3 disc has it as os/system/msvcep.dll; kept next to the Processor Pack's
+# c2.dll as C2_8447.DLL.
+	C2_DLL ?= $(VC6_BIN_DIR)/C2_8447.DLL
+	CFLAGS += /B2$(C2_DLL)
+endif
+endif
 
 ifeq ($(HELLFIRE),1)
 	CFLAGS += /D "HELLFIRE"

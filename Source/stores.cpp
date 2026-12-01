@@ -1372,7 +1372,10 @@ BOOL IdItemOk(ItemStruct *i)
 	if (i->_iMagical == ITEM_QUALITY_NORMAL) {
 		return FALSE;
 	}
-	return !i->_iIdentified;
+	if (i->_iIdentified) {
+		return FALSE;
+	}
+	return TRUE;
 }
 
 void AddStoreHoldId(ItemStruct itm, int i)

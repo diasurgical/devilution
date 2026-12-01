@@ -518,7 +518,7 @@ void InitRndBarrels()
 		while (random_(143, p) == 0 && found) {
 			t = 0;
 			found = FALSE;
-			while (TRUE) {
+			while (!found) {
 				if (t >= 3)
 					break;
 				dir = random_(143, 8);
@@ -526,8 +526,6 @@ void InitRndBarrels()
 				yp += byadd[dir];
 				found = RndLocOk(xp, yp);
 				t++;
-				if (found)
-					break;
 			}
 			if (found) {
 				o = (random_(143, 5) != 0) ? OBJ_BARREL : OBJ_BARRELEX;

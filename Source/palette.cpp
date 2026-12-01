@@ -122,7 +122,7 @@ void palette_init()
 	LoadGamma();
 	memcpy(sgCurr, sgLoad, sizeof(sgLoad));
 	LoadSysPal();
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 109
 	error_code = lpDD->CreatePalette(DDPCAPS_ALLOW256 | DDPCAPS_INITIALIZE | DDPCAPS_8BIT, sgCurr, &lpDDPal, NULL);
 #else
 	error_code = lpDD->CreatePalette(DDPCAPS_ALLOW256 | DDPCAPS_8BIT, sgCurr, &lpDDPal, NULL);

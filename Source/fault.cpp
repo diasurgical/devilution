@@ -145,7 +145,7 @@ static void fault_call_stack(void *instr, STACK_FRAME *stackFrame)
 	int sectionNumber, sectionOffset;
 
 	log_printf("Call stack:\r\nAddress  Frame    Logical addr  Module\r\n");
-	do {
+	while (TRUE) {
 		fault_unknown_module(instr, szModuleName, MAX_PATH, &sectionNumber, &sectionOffset);
 		log_printf("%08X %08X %04X:%08X %s\r\n", instr, stackFrame, sectionNumber, sectionOffset, szModuleName);
 
@@ -158,7 +158,11 @@ static void fault_call_stack(void *instr, STACK_FRAME *stackFrame)
 
 		if ((DWORD)stackFrame % 4 != 0)
 			break;
-	} while (stackFrame > oldStackFrame && !IsBadWritePtr(stackFrame, 8));
+		if (stackFrame <= oldStackFrame)
+			break;
+		if (IsBadWritePtr(stackFrame, 8))
+			break;
+	}
 
 	log_printf("\r\n");
 }

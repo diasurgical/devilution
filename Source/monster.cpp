@@ -3282,9 +3282,9 @@ void PrepDoEnding()
 
 	killLevel = &plr[myplr].pDiabloKillLevel;
 	newKillLevel = gnDifficulty + 1;
-	if (*killLevel > newKillLevel)
-		newKillLevel = *killLevel;
-	plr[myplr].pDiabloKillLevel = newKillLevel;
+	if (plr[myplr].pDiabloKillLevel > newKillLevel)
+		newKillLevel = plr[myplr].pDiabloKillLevel;
+	*killLevel = newKillLevel;
 
 	for (i = 0; i < MAX_PLRS; i++) {
 		plr[i]._pmode = PM_QUIT;
@@ -6264,7 +6264,7 @@ BOOL PosOkMonst(int i, int x, int y)
 				}
 			}
 		}
-		if (fire && (!(monster[i].mMagicRes & IMMUNE_FIRE) || monster[i].MType->mtype == MT_DIABLO))
+		if (fire && (!(monster[i].mMagicRes & IMMUNE_FIRE) || fire && monster[i].MType->mtype == MT_DIABLO))
 			ret = FALSE;
 	}
 #endif

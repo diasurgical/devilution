@@ -32,11 +32,10 @@ class TList {
 public:
 	TList()
 	{
-		size_t offset = offsetof(T, m_Link);
 		// Mark this node as the end of the list, with the link offset set
 		m_link.m_prevLink = &m_link;
-		m_offset = offset;
-		m_link.m_nextNode = (T *)~((size_t)&m_link - offset);
+		m_offset = offsetof(T, m_Link);
+		m_link.m_nextNode = (T *)~((size_t)&m_link - offsetof(T, m_Link));
 	}
 	~TList()
 	{
@@ -168,14 +167,24 @@ public:
 
 	T *Next()
 	{
+#if VERSION < 109
+		if ((ptrdiff_t)m_nextNode > 0)
+			return m_nextNode;
+		return NULL;
+#else
 		if ((ptrdiff_t)m_nextNode <= 0)
 			return NULL;
 		return m_nextNode;
+#endif
 	}
 
 	TLink<T> *NextLink(size_t offset = -1)
 	{
+#if VERSION < 109
+		if ((ptrdiff_t)m_nextNode < 0)
+#else
 		if ((ptrdiff_t)m_nextNode <= 0)
+#endif
 			return (TLink<T> *)~((size_t)m_nextNode);
 
 		if ((int)offset < 0) {

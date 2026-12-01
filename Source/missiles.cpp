@@ -2472,12 +2472,15 @@ void AddFirewall(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	missile[mi]._midam <<= 4;
 	missile[mi]._midam >>= 1;
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
+#ifdef HELLFIRE
 	i = missile[mi]._mispllvl;
 	missile[mi]._mirange = 10;
-#ifndef HELLFIRE
-	if (i > 0)
+	missile[mi]._mirange *= i + 1;
+#else
+	missile[mi]._mirange = 10;
+	for (i = missile[mi]._mispllvl; i > 0; i--)
+		missile[mi]._mirange += 10;
 #endif
-		missile[mi]._mirange *= i + 1;
 #ifdef HELLFIRE
 	if (mienemy != TARGET_MONSTERS || id < 0)
 		missile[mi]._mirange += currlevel;
@@ -2556,20 +2559,22 @@ void AddLightning(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 
 void AddMisexp(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+#ifdef HELLFIRE
 	CMonster *mon;
+#endif
 
 	if (mienemy && id > 0) {
-		mon = monster[id].MType;
 #ifndef HELLFIRE
-		if (mon->mtype == MT_SUCCUBUS)
+		if (monster[id].MType->mtype == MT_SUCCUBUS)
 			SetMissAnim(mi, MFILE_FLAREEXP);
-		if (mon->mtype == MT_SNOWWICH)
+		if (monster[id].MType->mtype == MT_SNOWWICH)
 			SetMissAnim(mi, MFILE_SCBSEXPB);
-		if (mon->mtype == MT_HLSPWN)
+		if (monster[id].MType->mtype == MT_HLSPWN)
 			SetMissAnim(mi, MFILE_SCBSEXPD);
-		if (mon->mtype == MT_SOLBRNR)
+		if (monster[id].MType->mtype == MT_SOLBRNR)
 			SetMissAnim(mi, MFILE_SCBSEXPC);
 #else
+		mon = monster[id].MType;
 		switch (mon->mtype) {
 		case MT_SUCCUBUS:
 			SetMissAnim(mi, MFILE_FLAREEXP);
