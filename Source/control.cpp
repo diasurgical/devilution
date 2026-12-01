@@ -979,38 +979,6 @@ void PrintChar(int nOffset, int nCel, char col)
 #endif
 }
 
-static void CPrintString(int y, const char *str, BOOL center, int lines)
-{
-	BYTE c;
-	const char *tmp;
-	int strWidth, lineOffset, lineStart;
-
-	lineOffset = 0;
-	lineStart = lineOffsets[lines][y] + PANEL_LEFT;
-	if (center == TRUE) {
-		strWidth = 0;
-		tmp = str;
-		while (*tmp) {
-			c = gbFontTransTbl[(BYTE)*tmp++];
-			strWidth += fontkern[fontframe[c]] + 2;
-		}
-		if (strWidth < 288)
-			lineOffset = (288 - strWidth) >> 1;
-		lineStart += lineOffset;
-	}
-	while (*str) {
-		c = gbFontTransTbl[(BYTE)*str++];
-		c = fontframe[c];
-		lineOffset += fontkern[c] + 2;
-		if (c) {
-			if (lineOffset < 288) {
-				PrintChar(lineStart, c, infoclr);
-			}
-		}
-		lineStart += fontkern[c] + 2;
-	}
-}
-
 void AddPanelString(const char *str, BOOL just)
 {
 	strcpy(panelstr[pnumlines], str);
@@ -1797,6 +1765,38 @@ BOOL control_WriteStringToBuffer(BYTE *str)
 	}
 
 	return TRUE;
+}
+
+static void CPrintString(int y, const char *str, BOOL center, int lines)
+{
+	BYTE c;
+	const char *tmp;
+	int strWidth, lineOffset, lineStart;
+
+	lineOffset = 0;
+	lineStart = lineOffsets[lines][y] + PANEL_LEFT;
+	if (center == TRUE) {
+		strWidth = 0;
+		tmp = str;
+		while (*tmp) {
+			c = gbFontTransTbl[(BYTE)*tmp++];
+			strWidth += fontkern[fontframe[c]] + 2;
+		}
+		if (strWidth < 288)
+			lineOffset = (288 - strWidth) >> 1;
+		lineStart += lineOffset;
+	}
+	while (*str) {
+		c = gbFontTransTbl[(BYTE)*str++];
+		c = fontframe[c];
+		lineOffset += fontkern[c] + 2;
+		if (c) {
+			if (lineOffset < 288) {
+				PrintChar(lineStart, c, infoclr);
+			}
+		}
+		lineStart += fontkern[c] + 2;
+	}
 }
 
 static void PrintInfo()

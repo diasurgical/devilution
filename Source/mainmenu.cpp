@@ -47,6 +47,64 @@ void __stdcall mainmenu_change_name(int arg1, int arg2, int arg3, int arg4, char
 		pfile_rename_hero(name_1, name_2);
 }
 
+BOOL __stdcall mainmenu_select_hero_dialog(
+    const _SNETPROGRAMDATA *client_info,
+    const _SNETPLAYERDATA *user_info,
+    const _SNETUIDATA *ui_info,
+    const _SNETVERSIONDATA *gVersion,
+    DWORD mode,
+    char *cname, DWORD clen,
+    char *cdesc, DWORD cdlen,
+    BOOL *multi)
+{
+	BOOL hero_is_created = TRUE;
+	int dlgresult = 0;
+	if (gbMaxPlayers == 1) {
+		if (!UiSelHeroSingDialog(
+		        pfile_ui_set_hero_infos,
+		        pfile_ui_save_create,
+		        pfile_delete_save,
+		        pfile_ui_set_class_stats,
+		        &dlgresult,
+		        gszHero,
+		        &gnDifficulty))
+			app_fatal("Unable to display SelHeroSing");
+
+		if (dlgresult == SELHERO_CONTINUE)
+			gbLoadGame = TRUE;
+		else
+			gbLoadGame = FALSE;
+
+	} else if (!UiSelHeroMultDialog(
+	               pfile_ui_set_hero_infos,
+	               pfile_ui_save_create,
+	               pfile_delete_save,
+	               pfile_ui_set_class_stats,
+	               &dlgresult,
+	               &hero_is_created,
+	               gszHero)) {
+		app_fatal("Can't load multiplayer dialog");
+	}
+	if (dlgresult == SELHERO_PREVIOUS) {
+		SErrSetLastError(1223);
+		return FALSE;
+	}
+
+	pfile_create_player_description(cdesc, cdlen);
+	if (multi) {
+#ifndef HELLFIRE
+		if (mode == 'BNET')
+			*multi = hero_is_created || !plr[myplr].pBattleNet;
+		else
+			*multi = hero_is_created;
+#endif
+	}
+	if (cname && clen)
+		SStrCopy(cname, gszHero, clen);
+
+	return TRUE;
+}
+
 static BOOL mainmenu_single_player()
 {
 #ifdef HELLFIRE
@@ -129,64 +187,6 @@ static void mainmenu_play_intro()
 	play_movie("gendata\\diablo1.smk", TRUE);
 #endif
 	mainmenu_refresh_music();
-}
-
-BOOL __stdcall mainmenu_select_hero_dialog(
-    const _SNETPROGRAMDATA *client_info,
-    const _SNETPLAYERDATA *user_info,
-    const _SNETUIDATA *ui_info,
-    const _SNETVERSIONDATA *gVersion,
-    DWORD mode,
-    char *cname, DWORD clen,
-    char *cdesc, DWORD cdlen,
-    BOOL *multi)
-{
-	BOOL hero_is_created = TRUE;
-	int dlgresult = 0;
-	if (gbMaxPlayers == 1) {
-		if (!UiSelHeroSingDialog(
-		        pfile_ui_set_hero_infos,
-		        pfile_ui_save_create,
-		        pfile_delete_save,
-		        pfile_ui_set_class_stats,
-		        &dlgresult,
-		        gszHero,
-		        &gnDifficulty))
-			app_fatal("Unable to display SelHeroSing");
-
-		if (dlgresult == SELHERO_CONTINUE)
-			gbLoadGame = TRUE;
-		else
-			gbLoadGame = FALSE;
-
-	} else if (!UiSelHeroMultDialog(
-	               pfile_ui_set_hero_infos,
-	               pfile_ui_save_create,
-	               pfile_delete_save,
-	               pfile_ui_set_class_stats,
-	               &dlgresult,
-	               &hero_is_created,
-	               gszHero)) {
-		app_fatal("Can't load multiplayer dialog");
-	}
-	if (dlgresult == SELHERO_PREVIOUS) {
-		SErrSetLastError(1223);
-		return FALSE;
-	}
-
-	pfile_create_player_description(cdesc, cdlen);
-	if (multi) {
-#ifndef HELLFIRE
-		if (mode == 'BNET')
-			*multi = hero_is_created || !plr[myplr].pBattleNet;
-		else
-			*multi = hero_is_created;
-#endif
-	}
-	if (cname && clen)
-		SStrCopy(cname, gszHero, clen);
-
-	return TRUE;
 }
 
 void mainmenu_loop()
