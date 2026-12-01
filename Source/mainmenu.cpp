@@ -114,7 +114,6 @@ static BOOL mainmenu_multi_player()
 #endif
 }
 
-#ifndef SPAWN
 static void mainmenu_play_intro()
 {
 	music_stop();
@@ -125,7 +124,6 @@ static void mainmenu_play_intro()
 #endif
 	mainmenu_refresh_music();
 }
-#endif
 
 void __stdcall mainmenu_change_name(int arg1, int arg2, int arg3, int arg4, char *name_1, char *name_2)
 {

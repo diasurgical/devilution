@@ -3,7 +3,6 @@
  *
  * Implementation of the caves level generation algorithms.
  */
-#ifndef SPAWN
 #include "all.h"
 
 /** unused */
@@ -2855,4 +2854,3 @@ void LoadPreL3Dungeon(const char *sFileName, int vx, int vy)
 	memcpy(pdungeon, dungeon, sizeof(pdungeon));
 	mem_free_dbg(pLevelMap);
 }
-#endif

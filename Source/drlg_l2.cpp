@@ -3,7 +3,6 @@
  *
  * Implementation of the catacombs level generation algorithms.
  */
-#ifndef SPAWN
 #include "all.h"
 
 /** unused */
@@ -3510,6 +3509,7 @@ void LoadPreL2Dungeon(const char *sFileName, int vx, int vy)
 	mem_free_dbg(pLevelMap);
 }
 
+#ifndef SPAWN
 void CreateL2Dungeon(DWORD rseed, int entry)
 {
 	if (gbMaxPlayers == 1) {

@@ -725,7 +725,6 @@ void PlaceMonster(int i, int mtype, int x, int y)
 	InitMonster(i, rd, mtype, x, y);
 }
 
-#ifndef SPAWN
 void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 {
 	int xp, yp, x, y, i;
@@ -991,6 +990,7 @@ static void PlaceUniques()
 	}
 }
 
+#ifndef SPAWN
 void PlaceQuestMonsters()
 {
 	int skeltype;
@@ -1156,7 +1156,6 @@ void PlaceGroup(int mtype, int num, int leaderf, int leader)
 	}
 }
 
-#ifndef SPAWN
 void LoadDiabMonsts()
 {
 	BYTE *lpSetPiece;
@@ -1174,7 +1173,6 @@ void LoadDiabMonsts()
 	SetMapMonsters(lpSetPiece, 2 * diabquad4x, 2 * diabquad4y);
 	mem_free_dbg(lpSetPiece);
 }
-#endif
 
 void InitMonsters()
 {
@@ -1254,7 +1252,6 @@ void InitMonsters()
 	}
 }
 
-#ifndef SPAWN
 void SetMapMonsters(BYTE *pMap, int startx, int starty)
 {
 	WORD rw, rh;
@@ -1294,7 +1291,6 @@ void SetMapMonsters(BYTE *pMap, int startx, int starty)
 		}
 	}
 }
-#endif
 
 void DeleteMonster(int i)
 {

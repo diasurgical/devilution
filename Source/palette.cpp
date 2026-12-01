@@ -366,7 +366,6 @@ void palette_update_hive()
 }
 
 #endif
-#ifndef SPAWN
 void palette_update_quest_palette(int n)
 {
 	int i;
@@ -377,7 +376,6 @@ void palette_update_quest_palette(int n)
 	ApplyGamma(sgCurr, sgBase, 32);
 	palette_update();
 }
-#endif
 
 #ifndef HELLFIRE
 BOOL palette_get_color_cycling()

@@ -51,13 +51,11 @@ int L6UpList[] = { 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, -1 };
 int L6DownList[] = { 57, 58, 59, 60, 61, 62, 63, 64, -1 };
 #endif
 
-#ifndef SPAWN
 void InitNoTriggers()
 {
 	numtrigs = 0;
 	trigflag = FALSE;
 }
-#endif
 
 void InitTownTriggers()
 {
@@ -218,7 +216,6 @@ void InitL1Triggers()
 	trigflag = FALSE;
 }
 
-#ifndef SPAWN
 void InitL2Triggers()
 {
 	int i, j;
@@ -395,7 +392,6 @@ void InitVPTriggers()
 	trigs[0]._ty = 32;
 	trigs[0]._tmsg = WM_DIABRTNLVL;
 }
-#endif
 
 BOOL ForceTownTrig()
 {

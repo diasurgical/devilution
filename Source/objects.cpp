@@ -1160,7 +1160,6 @@ void InitObjects()
 	}
 }
 
-#ifndef SPAWN
 void SetMapObjects(BYTE *pMap, int startx, int starty)
 {
 	int rw, rh;
@@ -1220,7 +1219,6 @@ void SetMapObjects(BYTE *pMap, int startx, int starty)
 	}
 	InitObjFlag = FALSE;
 }
-#endif
 
 void DeleteObject_(int oi, int i)
 {

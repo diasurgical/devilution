@@ -13,7 +13,6 @@ int diabquad1y;
 int diabquad2y;
 int diabquad3y;
 int diabquad4y;
-#ifndef SPAWN
 BOOL hallok[20];
 int l4holdx;
 int l4holdy;
@@ -1850,4 +1849,3 @@ void CreateL4Dungeon(DWORD rseed, int entry)
 	DRLG_FreeL4SP();
 	DRLG_SetPC();
 }
-#endif
