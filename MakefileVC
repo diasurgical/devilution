@@ -128,10 +128,15 @@ PKWARE = 3rdParty/PKWare/pkware.lib
 PKWARE_DEP = 3rdParty/PKWare/pkware.lib
 endif
 
-# The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of 1.09b's link instead
-# (2001-05-18 23:10:56 UTC) into the header (offset 0xE8 = e_lfanew + 8).
+# The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
+# (1.09b: 2001-05-18 23:10:56 UTC, Spawn 1.09: 2001-05-12 00:54:54 UTC) into the header (offset 0xE8 =
+# e_lfanew + 8).
 ifneq ($(PE_TIMESTAMP),)
+ifeq ($(SPAWN),1)
+STAMP_CMD = printf '\336\211\374\072' | dd of=$@ bs=1 seek=232 conv=notrunc 2>/dev/null
+else
 STAMP_CMD = printf '\000\254\005\073' | dd of=$@ bs=1 seek=232 conv=notrunc 2>/dev/null
+endif
 endif
 
 all: Diablo.exe
