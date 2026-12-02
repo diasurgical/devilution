@@ -6,6 +6,11 @@
 
 #include "../3rdParty/Storm/Source/storm.h"
 
+#if defined(_MSC_VER) && _MSC_VER < 1100
+// VC4.2 has no bool
+typedef int bool;
+#endif
+
 #define OBJECT_NAME(obj) (((const char *)&typeid(obj)) + 8)
 
 /******************************************************************************

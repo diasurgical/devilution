@@ -7,7 +7,10 @@
 #include <winuser.h>
 #include <winsock.h>
 #include <ddraw.h>
+// VC4.2 (Diablo 1.00-1.04) cannot parse its own <limits>; only Hellfire uses it
+#if !defined(_MSC_VER) || _MSC_VER >= 1100
 #include <limits>
+#endif
 
 // Note to self: Linker error => forgot a return value in cpp
 

@@ -4,6 +4,11 @@
  * Implementation of error dialogs.
  */
 #include "all.h"
+
+#ifndef _FACDD
+// VC4.2's ddraw.h calls it _FAC
+#define _FACDD _FAC
+#endif
 #include "../3rdParty/Storm/Source/storm.h"
 
 /** Buffer used by GetErrorStr for its return value */

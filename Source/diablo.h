@@ -47,7 +47,7 @@ LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 void LoadGameLevel(BOOL firstflag, int lvldir);
 void game_loop(BOOL bStartup);
 void diablo_color_cyc_logic();
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 void alloc_plr();
 #endif
 

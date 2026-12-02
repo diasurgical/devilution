@@ -24,20 +24,33 @@ VC5_BIN_DIR = $(VC5_DIR)/bin
 VC5_INC_DIR = $(VC5_DIR)/include
 VC5_LIB_DIR = $(VC5_DIR)/lib
 
+# Visual C++ 4.2 (MSDEV/BIN, INCLUDE and LIB of its disc), for Diablo 1.00-1.04
+VC42_DIR ?= $(HOME)/MSDEV42
+
+VC42_BIN_DIR = $(VC42_DIR)/BIN
+VC42_INC_DIR = $(VC42_DIR)/INCLUDE
+VC42_LIB_DIR = $(VC42_DIR)/LIB
+
 IDE_DIR ?= $(VS6_DIR)/Common/MSDev98
 IDE_BIN_DIR = $(IDE_DIR)/bin
 ifeq ($(OS),Windows_NT)
+	CL42 = $(VC42_BIN_DIR)/CL.EXE
 	CL5 = $(VC5_BIN_DIR)/CL.EXE
 	CL6 = $(VC6_BIN_DIR)/CL.EXE
 	ML = $(VC6_BIN_DIR)/ml.exe
 	RC = $(IDE_BIN_DIR)/RC.EXE
+	VC42_LINK = $(VC42_BIN_DIR)/LINK.EXE
+	VC42_LIB = $(VC42_BIN_DIR)/LIB.EXE
 	VC5_LINK = $(VC5_BIN_DIR)/link.exe
 	VC6_LINK = $(VC6_BIN_DIR)/link.exe
 else
+	CL42 = wine $(VC42_BIN_DIR)/CL.EXE
 	CL5 = wine $(VC5_BIN_DIR)/CL.EXE
 	CL6 = wine $(VC6_BIN_DIR)/CL.EXE
 	ML = wine $(VC6_BIN_DIR)/ml.exe
 	RC = wine $(IDE_BIN_DIR)/RC.EXE
+	VC42_LINK = wine $(VC42_BIN_DIR)/LINK.EXE
+	VC42_LIB = wine $(VC42_BIN_DIR)/LIB.EXE
 	VC5_LINK = wine $(VC5_BIN_DIR)/link.exe
 	VC6_LINK = wine $(VC6_BIN_DIR)/link.exe
 endif
@@ -54,13 +67,20 @@ endif
 ifeq ($(VERSION),107)
 	VC5_BUILD = 1
 endif
+# Diablo 1.00-1.04: Visual C++ 4.2 (CL 10.20, LINK 4.20)
+ifneq ($(filter 100 102 103 104,$(VERSION)),)
+	VC42_BUILD = 1
+endif
 
 ifeq ($(HELLFIRE),1)
 	UI_LIB = DiabloUI/hellfrui.lib
 else
 	UI_LIB = DiabloUI/diabloui.lib
 endif
-ifeq ($(VC5_BUILD),1)
+ifeq ($(VC42_BUILD),1)
+	CL = $(CL42)
+	VC_INC_DIR = $(VC42_INC_DIR)
+else ifeq ($(VC5_BUILD),1)
 	CL = $(CL5)
 	VC_INC_DIR = $(VC5_INC_DIR)
 else
@@ -68,9 +88,14 @@ else
 	VC_INC_DIR = $(VC6_INC_DIR)
 endif
 
-CFLAGS=/nologo /c /W3 /O1 $(SDK_INC) /I $(VC5_INC_DIR) /I $(VC_INC_DIR) /FD /Gr /MT /D "NDEBUG" /D "WIN32" /D "_WINDOWS" /Fp"Diablo.pch" /YX /G5 /Zi /FAs
+ifeq ($(VC42_BUILD),1)
+	BASE_INC_DIR = $(VC42_INC_DIR)
+else
+	BASE_INC_DIR = $(VC5_INC_DIR)
+endif
+CFLAGS=/nologo /c /W3 /O1 $(SDK_INC) /I $(BASE_INC_DIR) /I $(VC_INC_DIR) /FD /Gr /MT /D "NDEBUG" /D "WIN32" /D "_WINDOWS" /Fp"Diablo.pch" /YX /G5 /Zi /FAs
 
-ifneq ($(VC5_BUILD),1)
+ifeq ($(VC5_BUILD)$(VC42_BUILD),)
 # Diablo 1.09b: VC5 SP3 C++ front end (C1XX.DLL 11.00.7303) driven by VC6 cl.exe and its Processor Pack back end
 # (c2.dll 13.00.9044). For front-end output of this age the back end keeps the old data alignment (only
 # structures of 64 bytes or more on 8 bytes) and stamps the objects 0x30 (Rich header: Utc12_2_C b9044 x72).
@@ -83,6 +108,11 @@ ifneq ($(OS),Windows_NT)
 endif
 else
 	CFLAGS += /GX /D__forceinline=__inline
+ifeq ($(VC42_BUILD),1)
+ifneq ($(OS),Windows_NT)
+	export WINEPATH := Z:$(subst /,\,$(VC42_BIN_DIR))
+endif
+endif
 endif
 LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
 # Win32 import libraries of 1.09b: built by LIB 5.12.9049 (Rich header: Linker512 b9049 x12), from the
@@ -98,6 +128,10 @@ endif
 
 CFLAGS += /D "VERSION=$(VERSION)"
 
+ifeq ($(VC42_BUILD),1)
+# VC4.2 has no /FD (minimal-rebuild dependencies)
+	CFLAGS := $(filter-out /FD,$(CFLAGS))
+endif
 ifeq ($(VERSION),105)
 # Diablo 1.05 was optimised for speed, inlining any suitable function
 	CFLAGS := $(subst /O1,/O2 /Ob2,$(CFLAGS))
@@ -131,6 +165,9 @@ ifeq ($(MAKE_BUILD),pdb)
 ifeq ($(HELLFIRE),1)
 	VC_LINK = $(VC5_LINK)
 	LINKFLAGS += /pdb:"hellfire.pdb" /LIBPATH:$(VC5_LIB_DIR) /debug
+else ifeq ($(VC42_BUILD),1)
+	VC_LINK = $(VC42_LINK)
+	LINKFLAGS += /pdb:"Diablo.pdb" /LIBPATH:$(VC42_LIB_DIR) /debug
 else ifeq ($(VC5_BUILD),1)
 	VC_LINK = $(VC5_LINK)
 	LINKFLAGS += /pdb:"Diablo.pdb" /LIBPATH:$(VC5_LIB_DIR) /debug
@@ -138,6 +175,9 @@ else
 	VC_LINK = $(VC6_LINK)
 	LINKFLAGS += /pdb:"Diablo.pdb" /LIBPATH:$(VC6_LIB_DIR) /debug
 endif
+else ifeq ($(VC42_BUILD),1)
+	VC_LINK = $(VC42_LINK)
+	LINKFLAGS += /LIBPATH:$(VC42_LIB_DIR)
 else
 	VC_LINK = $(VC5_LINK)
 	LINKFLAGS += /LIBPATH:$(VC5_LIB_DIR)
@@ -163,6 +203,10 @@ ifneq ($(PKWARE_LIB),)
 # (as /LIBPATH: + file name: LINK reads an absolute Unix path, /..., as an option)
 PKWARE = /LIBPATH:$(dir $(PKWARE_LIB)) $(notdir $(PKWARE_LIB)) /NODEFAULTLIB:libc.lib
 PKWARE_DEP =
+else ifeq ($(VC42_BUILD),1)
+# (LINK 4.20 cannot read VC6's debugging information either)
+PKWARE = vc42lib/pkware.lib
+PKWARE_DEP = vc42lib/pkware.lib
 else
 PKWARE = 3rdParty/PKWare/pkware.lib
 PKWARE_DEP = 3rdParty/PKWare/pkware.lib
@@ -204,14 +248,32 @@ endif
 endif
 endif
 
-Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) $(UI_LIB) 3rdParty/Storm/storm.lib $(PKWARE_DEP) $(LINK_DEPS)
-	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) $(UI_LIB) 3rdParty/Storm/storm.lib libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib $(PKWARE)
+# LINK 4.20 cannot read the import libraries VC6's linker writes (short import format): the VC4.2 build links
+# against a Storm stub of its own
+ifeq ($(VC42_BUILD),1)
+STORM_LIB = vc42lib/storm.lib
+else
+STORM_LIB = 3rdParty/Storm/storm.lib
+endif
+
+Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) $(UI_LIB) $(STORM_LIB) $(PKWARE_DEP) $(LINK_DEPS)
+	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) $(UI_LIB) $(STORM_LIB) libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib $(PKWARE)
 	$(STAMP_CMD)
 
 vc5link/link.exe:
 	mkdir -p vc5link
 	cp $(VC5_BIN_DIR)/LINK.EXE vc5link/link.exe
 	cp $(VC5_BIN_DIR)/MSPDB50.DLL $(VC5_BIN_DIR)/MSDIS100.DLL $(MSVCRT_DIR)/MSVCRT.DLL vc5link/
+
+vc42lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.def
+	mkdir -p vc42lib
+	$(CL42) /nologo /c /O1 /Dbool=BOOL /I $(VC42_INC_DIR) /Fovc42lib/storm.obj 3rdParty/Storm/Source/storm.cpp
+	$(VC42_LINK) vc42lib/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/storm.dll
+
+vc42lib/pkware.lib: 3rdParty/PKWare/explode.cpp 3rdParty/PKWare/implode.cpp
+	mkdir -p vc42lib
+	$(CL42) /nologo /c /O1 /MT /I $(VC42_INC_DIR) /Fovc42lib/ 3rdParty/PKWare/explode.cpp 3rdParty/PKWare/implode.cpp
+	$(VC42_LIB) /nologo /OUT:$@ vc42lib/explode.obj vc42lib/implode.obj
 
 DiabloUI/diabloui.lib:
 	make -C DiabloUI
@@ -252,6 +314,6 @@ clean:
 	make -C DiabloUI clean
 	make -C 3rdParty/Storm clean
 	make -C 3rdParty/PKWare clean
-	$(RM) -r vc5link Diablo.map
+	$(RM) -r vc5link vc42lib Diablo.map
 
 .PHONY: clean all

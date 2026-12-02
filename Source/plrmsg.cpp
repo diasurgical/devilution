@@ -12,8 +12,8 @@ const char text_color_from_player_num[MAX_PLRS + 1] = { COL_WHITE, COL_WHITE, CO
 
 void plrmsg_delay(BOOL delay)
 {
-	int i;
 	_plrmsg *pMsg;
+	int i;
 	static DWORD plrmsg_ticks;
 
 	if (delay) {
@@ -23,7 +23,7 @@ void plrmsg_delay(BOOL delay)
 
 	plrmsg_ticks += GetTickCount();
 	pMsg = plr_msgs;
-	for (i = 0; i < PMSG_COUNT; i++, pMsg++)
+	for (i = PMSG_COUNT; i--; pMsg++)
 		pMsg->time += plrmsg_ticks;
 }
 
@@ -71,7 +71,7 @@ void ClearPlrMsg()
 	_plrmsg *pMsg = plr_msgs;
 	DWORD tick = GetTickCount();
 
-	for (i = 0; i < PMSG_COUNT; i++, pMsg++) {
+	for (i = PMSG_COUNT; i--; pMsg++) {
 		if ((int)(tick - pMsg->time) > 10000)
 			pMsg->str[0] = '\0';
 	}

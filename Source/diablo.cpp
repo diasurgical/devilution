@@ -520,7 +520,7 @@ static void diablo_init_screen()
 	ClrDiabloMsg();
 }
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 {
 	dx_cleanup();
@@ -682,7 +682,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	ShowCursor(FALSE);
 	srand(GetTickCount());
 	InitHash();
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	alloc_plr();
 	lpTopLevelExceptionFilter = SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
 #else
@@ -2225,7 +2225,7 @@ void diablo_color_cyc_logic()
 	}
 }
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 static PlayerStruct *get_plr_mem(PlayerStruct *p)
 {
 	void *r;

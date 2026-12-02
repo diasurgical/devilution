@@ -200,7 +200,7 @@ int sgnWFrame;
 BYTE sgnGfxFlag;
 int plr_aframe_size = 0;
 int myplr = 0;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 PlayerStruct *plr;
 #else
 PlayerStruct plr[MAX_PLRS] = { 0 };
