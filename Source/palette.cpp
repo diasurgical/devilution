@@ -6,6 +6,8 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+extern int gdwPalEntries;
+
 /** Specifies the gamma correction level. */
 int gamma_correction = 100;
 #ifndef HELLFIRE

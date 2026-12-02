@@ -5,6 +5,8 @@
  */
 #include "all.h"
 
+extern int stextsel;
+
 int SStringY[24] = {
 	0,
 	12,

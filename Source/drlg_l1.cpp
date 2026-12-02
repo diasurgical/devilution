@@ -5,6 +5,8 @@
  */
 #include "all.h"
 
+extern const BYTE BSTYPES[206];
+
 /** unused */
 char sgszRegSig2[128] = "REGISTRATION_BLOCK";
 

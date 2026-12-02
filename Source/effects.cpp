@@ -6,6 +6,8 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+extern TSFX *sgpStreamSFX;
+
 /** List of all sounds, except monsters and music */
 TSFX sgSFX[] = {
 	// clang-format off
