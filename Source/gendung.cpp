@@ -344,7 +344,7 @@ void MakeSpeedCels()
 
 	if (leveltype == DTYPE_HELL) {
 		for (i = 0; i < nlevel_frames; i++) {
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			if (i == 0)
 				level_frame_count[0] = 0;
 #endif

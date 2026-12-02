@@ -816,8 +816,11 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	_SNETUIDATA UiData;
 	_SNETPLAYERDATA plrdata;
 	unsigned int len;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	char desc[128];
+#if !defined(HELLFIRE) && VERSION < 103
+	char criteria[128];
+#endif
 	_uiheroinfo uihero;
 	BOOL first;
 	int playerId;
@@ -827,14 +830,20 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 
 	while (1) {
 		*pfExitProgram = FALSE;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		memset(desc, 0, sizeof(desc));
+#if !defined(HELLFIRE) && VERSION < 103
+		memset(criteria, 0, sizeof(criteria));
+#endif
 		if (!bSinglePlayer) {
 			myplr = 0;
 			pfile_read_player_from_save();
 			game_2_ui_player(plr, &uihero, gbValidSaveFile);
 			if (!UiCreatePlayerDescription(&uihero, GAME_ID, desc))
 				return FALSE;
+#if !defined(HELLFIRE) && VERSION < 103
+			UiCreateGameCriteria(&uihero, criteria);
+#endif
 		}
 #endif
 		SetRndSeed(0);
@@ -849,13 +858,17 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		ProgramData.maxplayers = MAX_PLRS;
 		ProgramData.initdata = &sgGameInitInfo;
 		ProgramData.initdatabytes = sizeof(sgGameInitInfo);
+#if !defined(HELLFIRE) && VERSION < 103
+		ProgramData.reserved2 = criteria;
+#else
 		ProgramData.optcategorybits = 15;
-#ifndef HELLFIRE
+#endif
+#if !defined(HELLFIRE) && VERSION >= 105
 		ProgramData.lcid = 1033; /* LANG_ENGLISH */
 #endif
 		memset(&plrdata, 0, sizeof(plrdata));
 		plrdata.size = sizeof(plrdata);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		plrdata.playername = gszHero;
 		plrdata.playerdescription = desc;
 #endif
@@ -869,8 +882,10 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		UiData.soundcallback = (void (*)())UiSoundCallback;
 		UiData.authcallback = (void (*)())UiAuthCallback;
 		UiData.getdatacallback = (void (*)())UiGetDataCallback;
+#if defined(HELLFIRE) || VERSION >= 103
 		UiData.categorycallback = (void (*)())UiCategoryCallback;
-#ifndef HELLFIRE
+#endif
+#if !defined(HELLFIRE) && VERSION >= 105
 		UiData.selectnamecallback = mainmenu_select_hero_dialog;
 		UiData.changenamecallback = (void (*)())mainmenu_change_name;
 		UiData.profilebitmapcallback = (void (*)())UiProfileDraw;
@@ -885,7 +900,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		memset(plr, 0, sizeof(*plr) * MAX_PLRS);
 		memset(sgwPackPlrOffsetTbl, 0, sizeof(sgwPackPlrOffsetTbl));
 		SNetSetBasePlayer(0);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		if (bSinglePlayer) {
 			if (!SNetInitializeProvider(0, &ProgramData, &plrdata, &UiData, &gVersion)) {
 				app_fatal("SNetInitializeProvider:\n%s", TraceLastError());
@@ -902,7 +917,11 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 			if (gbSelectProvider) {
 				first = TRUE;
 				while (!UiSelectProvider(0, &ProgramData, &plrdata, &UiData, &gVersion, &type)) {
-					if (!first || DERROR() != STORM_ERROR_REQUIRES_UPGRADE || !multi_upgrade(pfExitProgram))
+					if (!first)
+						return FALSE;
+					if (DERROR() != STORM_ERROR_REQUIRES_UPGRADE)
+						return FALSE;
+					if (!multi_upgrade(pfExitProgram))
 						return FALSE;
 					first = FALSE;
 				}
@@ -944,7 +963,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		sgnTurnCnt = 0;
 		gbDeltaSender = myplr;
 		gbSomebodyWonGameKludge = FALSE;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		pfile_read_player_from_save();
 #endif
 		nthread_send_and_recv_turn(0, 0);

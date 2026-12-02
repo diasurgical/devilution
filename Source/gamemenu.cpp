@@ -274,7 +274,7 @@ void gamemenu_options(BOOL bActivate)
 	gamemenu_jogging();
 #endif
 	gamemenu_get_gamma();
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	gamemenu_get_color_cycling();
 #endif
 	gmenu_set_items(sgOptionsMenu, NULL);

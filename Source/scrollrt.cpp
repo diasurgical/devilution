@@ -556,7 +556,7 @@ static void DrawPlayer(int pnum, int x, int y, int px, int py, BYTE *pCelBuff, i
 			Cl2DrawOutline(165, px, py, pCelBuff, nCel, nWidth, CelSkip, CelCap);
 		if (pnum == myplr) {
 			Cl2Draw(px, py, pCelBuff, nCel, nWidth, CelSkip, CelCap);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			if (plr[pnum].pManaShield)
 				Cl2Draw(
 				    px + plr[pnum]._pAnimWidth2 - misfiledata[MFILE_MANASHLD].mAnimWidth2[0],
@@ -569,7 +569,7 @@ static void DrawPlayer(int pnum, int x, int y, int px, int py, BYTE *pCelBuff, i
 #endif
 		} else if (!(dFlags[x][y] & BFLAG_LIT) || plr[myplr]._pInfraFlag && nLVal > 8) {
 			Cl2DrawLightTbl(px, py, pCelBuff, nCel, nWidth, CelSkip, CelCap, 1);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			if (plr[pnum].pManaShield)
 				Cl2DrawLightTbl(
 				    px + plr[pnum]._pAnimWidth2 - misfiledata[MFILE_MANASHLD].mAnimWidth2[0],
@@ -588,7 +588,7 @@ static void DrawPlayer(int pnum, int x, int y, int px, int py, BYTE *pCelBuff, i
 			else
 				nLVal -= 5;
 			Cl2DrawLight(px, py, pCelBuff, nCel, nWidth, CelSkip, CelCap);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			if (plr[pnum].pManaShield)
 				Cl2DrawLight(
 				    px + plr[pnum]._pAnimWidth2 - misfiledata[MFILE_MANASHLD].mAnimWidth2[0],
@@ -648,7 +648,7 @@ static void DrawClippedPlayer(int pnum, int x, int y, int px, int py, BYTE *pCel
 			Cl2DrawOutlineSafe(165, px, py, pCelBuff, nCel, nWidth, CelSkip, CelCap);
 		if (pnum == myplr) {
 			Cl2DrawSafe(px, py, pCelBuff, nCel, nWidth, CelSkip, CelCap);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			if (plr[pnum].pManaShield)
 				Cl2DrawSafe(
 				    px + plr[pnum]._pAnimWidth2 - misfiledata[MFILE_MANASHLD].mAnimWidth2[0],
@@ -661,7 +661,7 @@ static void DrawClippedPlayer(int pnum, int x, int y, int px, int py, BYTE *pCel
 #endif
 		} else if (!(dFlags[x][y] & BFLAG_LIT) || plr[myplr]._pInfraFlag && nLVal > 8) {
 			Cl2DrawLightTblSafe(px, py, pCelBuff, nCel, nWidth, CelSkip, CelCap, 1);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			if (plr[pnum].pManaShield)
 				Cl2DrawLightTblSafe(
 				    px + plr[pnum]._pAnimWidth2 - misfiledata[MFILE_MANASHLD].mAnimWidth2[0],
@@ -680,7 +680,7 @@ static void DrawClippedPlayer(int pnum, int x, int y, int px, int py, BYTE *pCel
 			else
 				nLVal -= 5;
 			Cl2DrawLightSafe(px, py, pCelBuff, nCel, nWidth, CelSkip, CelCap);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			if (plr[pnum].pManaShield)
 				Cl2DrawLightSafe(
 				    px + plr[pnum]._pAnimWidth2 - misfiledata[MFILE_MANASHLD].mAnimWidth2[0],
@@ -1021,7 +1021,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 			pItem = &item[bItem - 1];
 			if (!pItem->_iPostDraw) {
 				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 				if (bItem > MAXITEMS || bItem < 0)
 #else
 				if ((BYTE)bItem > MAXITEMS)
@@ -1516,7 +1516,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 			pItem = &item[bItem - 1];
 			if (!pItem->_iPostDraw) {
 				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
 				if (bItem > MAXITEMS || bItem < 0)
 #else
 				if ((BYTE)bItem > MAXITEMS)

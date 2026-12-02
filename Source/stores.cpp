@@ -719,7 +719,7 @@ void S_StartSSell()
 		storehold[i]._itype = ITYPE_NONE;
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		if (storenumh >= 48)
 			break;
 #endif
@@ -1019,7 +1019,7 @@ void S_StartWSell()
 	}
 
 	for (i = 0; i < MAXBELTITEMS; i++) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
 		if (storenumh >= 48)
 			break;
 #endif
@@ -1101,7 +1101,7 @@ void S_StartWRecharge()
 		storehold[i]._itype = ITYPE_NONE;
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 103 && VERSION < 105)
 	if ((plr[myplr].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_STAFF || plr[myplr].InvBody[INVLOC_HAND_LEFT]._iMiscId == IMISC_UNIQUE)
 #else
 	if (plr[myplr].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_STAFF
@@ -1432,7 +1432,7 @@ void S_StartSIdentify()
 	}
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
 		if (storenumh >= 48)
 			break;
 #endif
@@ -2511,7 +2511,7 @@ void S_BBuyEnter()
 		stextshold = STORE_BBOY;
 		stextvhold = stextsval;
 		stextlhold = 10;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 104 && VERSION < 105)
 		if (plr[myplr]._pGold < boyitem._iIvalue - (boyitem._iIvalue >> 2)) {
 #else
 		if (plr[myplr]._pGold < boyitem._iIvalue + (boyitem._iIvalue >> 1)) {

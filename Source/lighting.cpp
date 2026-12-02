@@ -555,7 +555,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 		max_y = 15;
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	if (currlevel < 17) {
 #else
 	if (nXPos >= 0 && nXPos < MAXDUNX && nYPos >= 0 && nYPos < MAXDUNY) {
@@ -609,7 +609,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos - x;
 				temp_y = nYPos - y;
 				v = LightLvls[nRadius][radius_block];
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && (VERSION < 102 || VERSION >= 105)
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])
@@ -626,7 +626,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos - y;
 				temp_y = nYPos + x;
 				v = LightLvls[nRadius][radius_block];
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && (VERSION < 102 || VERSION >= 105)
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])
@@ -661,7 +661,7 @@ void DoUnLight(int nXPos, int nYPos, int nRadius)
 
 	for (y = min_y; y < max_y; y++) {
 		for (x = min_x; x < max_x; x++) {
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY)
 #endif
 				dLight[x][y] = dPreLight[x][y];

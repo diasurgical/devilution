@@ -7,7 +7,7 @@
 #define __PLAYER_H__
 
 extern int myplr;
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 extern PlayerStruct *plr;
 #else
 extern PlayerStruct plr[MAX_PLRS];

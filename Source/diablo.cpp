@@ -89,7 +89,7 @@ const char *spszMsgTbl[4] = {
 };
 /** INI files variable names for quick message keys */
 const char *spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 /** Specifies whether the player data is currently encrypted. */
 static BOOL sgbPlrProtected = FALSE;
 /** Set once the player data was found changed while encrypted. */
@@ -408,7 +408,7 @@ static void run_game_loop(unsigned int uMsg)
 	force_redraw = 255;
 	gbGameLoopStartup = TRUE;
 	nthread_ignore_mutex(FALSE);
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 	protect_plr(TRUE);
 #endif
 
@@ -416,7 +416,7 @@ static void run_game_loop(unsigned int uMsg)
 		diablo_color_cyc_logic();
 		if (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
 			SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 			protect_plr(FALSE);
 #endif
 			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
@@ -429,7 +429,7 @@ static void run_game_loop(unsigned int uMsg)
 				DispatchMessage(&msg);
 			}
 			bLoop = gbRunGame && nthread_has_500ms_passed(FALSE);
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 			if (!bLoop)
 				protect_plr(TRUE);
 #endif
@@ -443,7 +443,7 @@ static void run_game_loop(unsigned int uMsg)
 #endif
 			continue;
 		}
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 		protect_plr(FALSE);
 #endif
 		multi_process_network_packets();
@@ -453,11 +453,11 @@ static void run_game_loop(unsigned int uMsg)
 #endif
 		gbGameLoopStartup = FALSE;
 		DrawAndBlit();
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 		protect_plr(TRUE);
 #endif
 	}
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 	protect_plr(FALSE);
 #endif
 
@@ -490,7 +490,7 @@ BOOL StartGame(BOOL bNewGame, BOOL bSinglePlayer)
 
 	do {
 		fExitProgram = FALSE;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 		gbLoadGame = FALSE;
 #endif
 
@@ -712,7 +712,9 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	srand(GetTickCount());
 	InitHash();
 #if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION > 100
 	alloc_plr();
+#endif
 	lpTopLevelExceptionFilter = SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
 #else
 	fault_get_filter();
@@ -2254,7 +2256,7 @@ void diablo_color_cyc_logic()
 	}
 }
 
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 static PlayerStruct *get_plr_mem(PlayerStruct *p)
 {
 	void *r;
@@ -2289,7 +2291,7 @@ void alloc_plr()
 }
 #endif
 
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 #pragma intrinsic(_rotl)
 
 static DWORD plr_checksum(DWORD *p, DWORD size, DWORD seed)

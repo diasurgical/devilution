@@ -1239,7 +1239,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 				cn = SwapItem(&plr[pnum].InvBody[INVLOC_HAND_LEFT], &plr[pnum].HoldItem);
 				break;
 			}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 			NetSendCmdChItem(FALSE, INVLOC_HAND_LEFT);
 #else
 			NetSendCmdDelItem(FALSE, INVLOC_HAND_LEFT);
@@ -2108,7 +2108,7 @@ void AutoGetItem(int pnum, int ii)
 	SetICursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	if (plr[pnum].HoldItem._itype == ITYPE_GOLD) {
 		done = GoldAutoPlace(pnum);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		if (!done)
 			item[ii]._ivalue = plr[pnum].HoldItem._ivalue;
 #endif

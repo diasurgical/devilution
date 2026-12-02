@@ -1377,7 +1377,7 @@ typedef struct _SNETPLAYERDATA {
 	int size;
 	char *playername;
 	char *playerdescription;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	int reserved;
 #endif
 } _SNETPLAYERDATA;
@@ -1393,8 +1393,10 @@ typedef struct _SNETPROGRAMDATA {
 	_gamedata *initdata;
 	int initdatabytes;
 	void *reserved2;
+#if defined(HELLFIRE) || VERSION >= 103
 	int optcategorybits;
-#ifndef HELLFIRE
+#endif
+#if !defined(HELLFIRE) && VERSION >= 105
 	char *cdkey;
 	char *registereduser;
 	int spawned;
@@ -1404,7 +1406,9 @@ typedef struct _SNETPROGRAMDATA {
 
 typedef struct _SNETUIDATA {
 	int size;
+#if defined(HELLFIRE) || VERSION >= 103
 	int uiflags;
+#endif
 	HWND parentwindow;
 	void (*artcallback)();
 	void (*authcallback)();
@@ -1415,8 +1419,10 @@ typedef struct _SNETUIDATA {
 	void (*soundcallback)();
 	void (*statuscallback)();
 	void (*getdatacallback)();
+#if defined(HELLFIRE) || VERSION >= 103
 	void (*categorycallback)();
-#ifndef HELLFIRE
+#endif
+#if !defined(HELLFIRE) && VERSION >= 105
 	void (*categorylistcallback)();
 	void (*newaccountcallback)();
 	void (*profilecallback)();

@@ -1197,7 +1197,7 @@ void DrawLifeFlask()
 	plr[myplr]._pHPPer = p;
 	filled = plr[myplr]._pHPPer;
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	if (filled > 80)
 		filled = 80;
 #endif
@@ -1235,7 +1235,7 @@ void UpdateLifeFlask()
 
 	if (filled > 69)
 		filled = 69;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	else if (filled < 0)
 		filled = 0;
 #endif
@@ -1248,7 +1248,7 @@ void UpdateLifeFlask()
 void DrawManaFlask()
 {
 	int filled = plr[myplr]._pManaPer;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	if (filled > 80)
 		filled = 80;
 #endif
@@ -2895,7 +2895,7 @@ static void control_press_enter()
 	BYTE talk_save;
 
 	if (sgszTalkMsg[0] != 0) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		int pmask;
 		pmask = 0;
 

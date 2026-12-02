@@ -732,7 +732,7 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 
 	int iflgs = ISPL_NONE; // item_special_effect flags
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	int pDamAcFlags = 0;
 #endif
 
@@ -1336,7 +1336,7 @@ void CalcPlrBookVals(int p)
 	if (currlevel == 0) {
 		for (i = 1; witchitem[i]._itype != ITYPE_NONE; i++) {
 			WitchBookLevel(i);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			witchitem[i]._iStatFlag = StoreStatOk(&witchitem[i]);
 #endif
 		}
@@ -2186,7 +2186,7 @@ void SaveItemPower(int i, int power, int param1, int param2, int minval, int max
 		break;
 	case IPL_LIGHTDAM:
 		item[i]._iFlags |= ISPL_LIGHTDAM;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION == 100
 		item[i]._iFlags &= ~ISPL_FIREDAM;
 #endif
 		item[i]._iLMinDam = param1;
@@ -4973,7 +4973,7 @@ void SpawnSmith(int lvl)
 {
 	int i, iCnt, idata;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION == 100
 	ItemStruct holditem;
 	holditem = item[0];
 #endif

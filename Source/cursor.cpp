@@ -417,7 +417,7 @@ void CheckCursMove()
 				cursmx = mx;
 				cursmy = my;
 			}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 			if (pcursmonst != -1 && monster[pcursmonst]._mFlags & MFLAG_GOLEM && !(monster[pcursmonst]._mFlags & MFLAG_BERSERK)) {
 				pcursmonst = -1;
 			}

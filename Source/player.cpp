@@ -200,7 +200,7 @@ int sgnWFrame;
 BYTE sgnGfxFlag;
 int plr_aframe_size = 0;
 int myplr = 0;
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 PlayerStruct *plr;
 #else
 PlayerStruct plr[MAX_PLRS] = { 0 };
@@ -1122,7 +1122,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 		} else {
 			plr[pnum]._pwtype = WT_MELEE;
 		}
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION != 100
 		plr[pnum].pManaShield = FALSE;
 #endif
 	}
@@ -1292,7 +1292,7 @@ void CheckEFlag(int pnum, BOOL flag)
 
 BOOL SolidLoc(int x, int y)
 {
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	if (x < 0 || y < 0 || x >= MAXDUNX || y >= MAXDUNY) {
 		return FALSE;
 	}
@@ -2071,7 +2071,7 @@ void StartPlayerKill(int pnum, int earflag)
 #endif
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	if (p->_pgfxnum) {
 		p->_pgfxnum = 0;
 		p->_pGFXLoad = 0;
@@ -2161,7 +2161,7 @@ void StartPlayerKill(int pnum, int earflag)
 			}
 		}
 	}
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	SetPlayerHitPoints(pnum, 0);
 #endif
 }
@@ -2946,7 +2946,7 @@ BOOL PlrHitMonst(int pnum, int m)
 			if (phanditype == ITYPE_SWORD) {
 				dam -= dam >> 1;
 			}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 			else
 #endif
 			    if (phanditype == ITYPE_MACE) {
@@ -3255,7 +3255,7 @@ BOOL PM_DoAttack(int pnum)
 			if (plr[pnum]._pIFlags & ISPL_FIREDAM) {
 				AddMissile(dx, dy, 1, 0, 0, MIS_WEAPEXP, TARGET_MONSTERS, pnum, 0, 0);
 			}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 104 && VERSION < 105)
 			else
 #endif
 			    if (plr[pnum]._pIFlags & ISPL_LIGHTDAM) {
@@ -3642,7 +3642,7 @@ BOOL PM_DoGotHit(int pnum)
 		app_fatal("PM_DoGotHit: illegal player %d", pnum);
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	if (plr[pnum]._pIFlags & (ISPL_FASTRECOVER | ISPL_FASTERRECOVER | ISPL_FASTESTRECOVER)) {
 		frame = 3;
 		if (plr[pnum]._pIFlags & ISPL_FASTERRECOVER)
@@ -4590,7 +4590,7 @@ void SyncInitPlrPos(int pnum)
 		}
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	plr[pnum]._px += plrxoff2[i];
 	plr[pnum]._py += plryoff2[i];
 	dPlayer[plr[pnum]._px][plr[pnum]._py] = pnum + 1;

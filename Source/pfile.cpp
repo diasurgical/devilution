@@ -256,7 +256,7 @@ static void pfile_encode_hero(const PkPlayerStruct *pPack)
 	BYTE *packed;
 	char password[16] = PASSWORD_SINGLE;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	DWORD size = 161;
 	if (gbMaxPlayers > 1)
 		GetComputerName(password, &size);
@@ -783,7 +783,7 @@ void pfile_rename_temp_to_perm()
 void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD qwLen)
 {
 	DWORD save_num;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	char FileName[MAX_PATH];
 
 	pfile_strcpy(FileName, pszName);
@@ -803,7 +803,7 @@ void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD
 		codec_encode(pbData, dwLen, qwLen, password);
 	}
 	if (!pfile_open_archive(FALSE, save_num))
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		app_fatal("Unable to write to save file archive");
 	mpqapi_write_file(pszName, pbData, qwLen);
 #else
@@ -825,7 +825,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	HANDLE archive, save;
 	BYTE *buf;
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION != 100
 	pfile_strcpy(FileName, pszName);
 #endif
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
@@ -833,7 +833,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	if (archive == NULL)
 		app_fatal("Unable to open save file archive");
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	if (!SFileOpenFileEx(archive, pszName, 0, &save))
 #else
 	if (!SFileOpenFileEx(archive, FileName, 0, &save))
@@ -854,7 +854,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	DWORD nSize = 16;
 
 	if (gbMaxPlayers > 1)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		GetComputerName(password, &nSize);
 	{
 		{

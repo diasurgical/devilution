@@ -422,7 +422,7 @@ int GetDirection16(int x1, int y1, int x2, int y2)
 
 void DeleteMissile(int mi, int i)
 {
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	int src;
 
 	if (missile[mi]._mitype == MIS_MANASHIELD) {
@@ -680,7 +680,7 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 	if (pnum != -1) {
 #endif
 		if (missiledata[t].mType == 0) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
 			hper = plr[pnum]._pDexterity;
 			hper += plr[pnum]._pIBonusToHit;
 			hper += plr[pnum]._pLevel;
@@ -2464,7 +2464,7 @@ void AddFirewall(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 {
 	int i;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION == 100
 	missile[mi]._midam = (random_(53, 10) + random_(53, 10) + 2 + (id > 0) ? plr[id]._pLevel : currlevel); // BUGFIX: missing parenthesis around ternary
 #else
 	missile[mi]._midam = (random_(53, 10) + random_(53, 10) + 2 + plr[id]._pLevel);
@@ -2751,7 +2751,7 @@ void AddManashield(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 	missile[mi]._miVar8 = -1;
 	if (mienemy == TARGET_MONSTERS)
 		UseMana(id, SPL_MANASHIELD);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	if (id == myplr)
 		NetSendCmd(TRUE, CMD_SETSHIELD);
 	plr[id].pManaShield = TRUE;
@@ -3601,7 +3601,7 @@ int AddMissile(int sx, int sy, int dx, int dy, int midir, int mitype, char micas
 #endif
 		return -1;
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION != 100
 	if (mitype == MIS_MANASHIELD && plr[id].pManaShield == TRUE) {
 		if (currlevel != plr[id].plrlevel)
 			return -1;
@@ -3620,7 +3620,7 @@ int AddMissile(int sx, int sy, int dx, int dy, int midir, int mitype, char micas
 	missileactive[nummissiles] = mi;
 	nummissiles++;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 103 && VERSION < 105)
 	memset(&missile[mi], 0, sizeof(*missile));
 #endif
 
@@ -4888,7 +4888,7 @@ void MI_Manashield(int i)
 			missile[i]._mirange = 0;
 		if (plr[id]._pHitPoints < missile[i]._miVar1) {
 			diff = missile[i]._miVar1 - plr[id]._pHitPoints;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
 			int div = 0;
 			for (int m = 0; m < missile[i]._mispllvl && m < 7; m++) {
 				div += 3;
@@ -4912,7 +4912,7 @@ void MI_Manashield(int i)
 				plr[id]._pMana -= diff;
 				plr[id]._pManaBase -= diff;
 			} else {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 				plr[id]._pHitPoints += plr[id]._pMana - diff;
 				plr[id]._pHPBase += plr[id]._pMana - diff;
 #else
@@ -4931,7 +4931,7 @@ void MI_Manashield(int i)
 			}
 		}
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && (VERSION < 102 || VERSION >= 105)
 		if (id == myplr && plr[id]._pHitPoints == 0 && missile[i]._miVar1 == 0 && plr[id]._pmode != PM_DEATH) {
 			missile[i]._mirange = 0;
 			missile[i]._miDelFlag = TRUE;
@@ -5030,7 +5030,7 @@ void MI_Guardian(int i)
 
 	/// ASSERT: assert((DWORD)i < MAXMISSILES);
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	sx1 = 0;
 	sy1 = 0;
 #endif
@@ -5263,7 +5263,7 @@ void MI_Stone(int i)
 	missile[i]._mirange--;
 	m = missile[i]._miVar2;
 	if (monster[m]._mhitpoints == 0 && missile[i]._miAnimType != MFILE_SHATTER1) {
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 		missile[i]._mimfnum = 0;
 		missile[i]._miDrawFlag = TRUE;
 #endif

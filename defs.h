@@ -4,6 +4,10 @@
  * Global definitions and Macros.
  */
 
+#ifndef VERSION
+#define VERSION 109
+#endif
+
 #ifdef HELLFIRE
 #define DIABOOL					BOOLEAN
 #define GAME_NAME				"HELLFIRE"
@@ -16,9 +20,12 @@
 
 #ifdef HELLFIRE
 #define HFAND &&
-#define DERROR					GetLastError
 #else
 #define HFAND &
+#endif
+#if defined(HELLFIRE) || VERSION < 105
+#define DERROR					GetLastError
+#else
 #define DERROR					SErrGetLastError
 #endif
 
@@ -151,11 +158,19 @@
 #define PROGRAM_NAME			"Hellfire Retail"
 #elif defined(SPAWN)
 #define GAME_ID					((int)'DSHR')
+#if VERSION == 100
+#define GAME_VERSION			30
+#elif VERSION == 108
+#define GAME_VERSION			40
+#else
 #define GAME_VERSION			42
+#endif
 #define PROGRAM_NAME			"Diablo Shareware"
 #else
 #define GAME_ID					((int)'DRTL')
-#if VERSION < 107
+#if VERSION == 100
+#define GAME_VERSION			30
+#elif VERSION < 107
 #define GAME_VERSION			34
 #elif VERSION == 107
 #define GAME_VERSION			38

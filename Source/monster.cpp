@@ -1490,7 +1490,7 @@ void M_CheckEFlag(int i)
 	f = 0;
 	// BUGFIX check (x > 0 && y < MAXDUNY)
 	m = dpiece_defs_map_2[x][y].mt;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	for (j = 2; j < 10; j++) {
 		f |= m[j];
 	}
@@ -1625,7 +1625,7 @@ void M_StartWalk3(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int y
 	int x = mapx + monster[i]._mx;
 	int y = mapy + monster[i]._my;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION == 100
 	if (!(monster[i]._mFlags & MFLAG_HIDDEN) && monster[i].mlid != 0)
 #else
 	if (monster[i]._uniqtype != 0)
@@ -1744,7 +1744,7 @@ void M_ClearSquares(int i)
 	m1 = -1 - i;
 	m2 = i + 1;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	for (y = my - 1; y <= my + 1; y++) {
 		for (x = mx - 1; x <= mx + 1; x++) {
 			if (dMonster[x][y] == m1 || dMonster[x][y] == m2)
@@ -1861,7 +1861,7 @@ void M_DiabloDeath(int i, BOOL sendmsg)
 		NetSendCmdQuest(TRUE, Q_DIABLO);
 	sgbSaveSoundOn = gbSoundOn;
 	gbProcessPlayers = FALSE;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	gbSoundOn = FALSE;
 #endif
 	for (j = 0; j < nummonsters; j++) {
@@ -2204,7 +2204,7 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 		monster[i]._moldy = y;
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	MonstStartKill(i, pnum, FALSE);
 #else
 	if (monster[i]._mmode == MM_STONE) {
@@ -2608,7 +2608,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 		hper = 1000;
 #endif
 	ac = plr[pnum]._pIAC + plr[pnum]._pIBonusAC;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 104 && VERSION < 105)
 	if (plr[pnum].pDamAcFlags & ISPLHF_ACDEMON && monster[i].MData->mMonstClass == MC_DEMON)
 		ac += 40;
 	if (plr[pnum].pDamAcFlags & ISPLHF_ACUNDEAD && monster[i].MData->mMonstClass == MC_UNDEAD)
@@ -2678,7 +2678,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 				ms_num = misnum;
 		}
 		if (plr[pnum]._pMaxHP > 64) {
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && (VERSION < 102 || VERSION >= 105)
 			if (plr[pnum]._pMaxHPBase > 64)
 #endif
 			{
@@ -2735,7 +2735,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 	}
 	if (plr[pnum]._pHitPoints >> 6 <= 0) {
 		SyncPlrKill(pnum, 0);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		M_StartStand(i, monster[i]._mdir);
 #endif
 		return;
@@ -3017,7 +3017,7 @@ BOOL M_DoHeal(int i)
 #endif
 	Monst = &monster[i];
 	if (monster[i]._mFlags & MFLAG_NOHEAL) {
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 		Monst->_mFlags &= ~MFLAG_ALLOW_SPECIAL;
 		Monst->_mmode = MM_SATTACK;
 #endif
@@ -4554,7 +4554,7 @@ void MAI_Garg(int i)
 	}
 
 	if (Monst->_mhitpoints < (Monst->_mmaxhp >> 1))
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 		if (!(Monst->_mFlags & MFLAG_NOHEAL))
 #endif
 			Monst->_mgoal = MGOAL_RETREAT;
