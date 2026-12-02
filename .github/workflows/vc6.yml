@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  # the riivaaja image on ghcr.io
+  packages: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
