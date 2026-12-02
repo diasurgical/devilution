@@ -62,6 +62,13 @@ jobs:
           - name: Diablo 1.09b
             make_env: ""
             artifact: Diablo.exe
+          # Spawn: the same toolchains as retail, with SPAWN defined
+          - name: Spawn 1.08
+            make_env: "-e VERSION=108 -e SPAWN=1"
+            artifact: Spawn-1.08.exe
+          - name: Spawn 1.09
+            make_env: "-e VERSION=109 -e SDK_INC_DIR=/opt/toolchain/psdk2000-11/include -e SPAWN=1"
+            artifact: Spawn-1.09.exe
     steps:
       - uses: actions/checkout@v7
 
@@ -163,6 +170,19 @@ jobs:
             make_env: ""
             exe: Diablo.exe
             orig: diablo-1.09b.exe
+          - name: Spawn 1.08
+            id: spawn-1.08
+            config: spawn-1.08
+            make_env: "-e VERSION=108 -e SPAWN=1"
+            exe: Diablo.exe
+            orig: spawn-1.08.exe
+          # Same code and layout as Spawn 1.09b
+          - name: Spawn 1.09
+            id: spawn-1.09
+            config: spawn
+            make_env: "-e VERSION=109 -e SDK_INC_DIR=/opt/toolchain/psdk2000-11/include -e SPAWN=1"
+            exe: Diablo.exe
+            orig: spawn-1.09.exe
           - name: Spawn 1.09b
             id: spawn
             config: spawn
@@ -264,7 +284,8 @@ jobs:
           mkdir -p previous
           .github/scripts/discord.py result previous \
             "diablo-1.04=Diablo 1.04" "diablo-1.05=Diablo 1.05" "diablo-1.07=Diablo 1.07" \
-            "diablo-1.08=Diablo 1.08" "diablo-1.09=Diablo 1.09" "diablo=Diablo 1.09b" "spawn=Spawn 1.09b" "hellfire=Hellfire 1.01"
+            "diablo-1.08=Diablo 1.08" "diablo-1.09=Diablo 1.09" "diablo=Diablo 1.09b" \
+            "spawn-1.08=Spawn 1.08" "spawn-1.09=Spawn 1.09" "spawn=Spawn 1.09b" "hellfire=Hellfire 1.01"
 
       # A build without a result this time keeps its previous one.
       - name: Keep the results
