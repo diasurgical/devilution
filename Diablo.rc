@@ -37,8 +37,13 @@ IDI_ICON1               ICON    DISCARDABLE     "Diablo.ico"
 //
 
 VS_VERSION_INFO VERSIONINFO
+#ifdef VERSION_109
+ FILEVERSION 2001,5,11,1
+ PRODUCTVERSION 1,0,9,1
+#else
  FILEVERSION 2001,5,18,1
  PRODUCTVERSION 1,0,9,2
+#endif
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -55,12 +60,20 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Blizzard Entertainment\0"
             VALUE "FileDescription", "Diablo\0"
+#ifdef VERSION_109
+            VALUE "FileVersion", "2001, 5, 11, 1\0"
+#else
             VALUE "FileVersion", "2001, 5, 18, 1\0"
+#endif
             VALUE "InternalName", "Diablo\0"
             VALUE "LegalCopyright", "Copyright © 1996-2001\0"
             VALUE "OriginalFilename", "Diablo.exe\0"
             VALUE "ProductName", "Blizzard Entertainment Diablo\0"
+#ifdef VERSION_109
+            VALUE "ProductVersion", "1, 0, 9, 1\0"
+#else
             VALUE "ProductVersion", "1, 0, 9, 2\0"
+#endif
         END
     END
     BLOCK "VarFileInfo"

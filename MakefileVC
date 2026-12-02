@@ -55,7 +55,11 @@ else
 	VC6_LINK = wine $(VC6_BIN_DIR)/link.exe
 endif
 
-VERSION ?= 109
+# Game version: 100-108, 109 (1.09) or 109b (1.09b, the default). 1.09 and 1.09b are the same code
+# (VERSION=109 to the compiler for both); they differ in build inputs: dsound.h, the version
+# resource and the link time.
+VERSION ?= 109b
+C_VERSION = $(patsubst 109b,109,$(VERSION))
 
 # Hellfire 1.01, Diablo 1.05 and 1.07 were built with VC5 SP3 alone (CL, C1XX and C2 11.00.7303, LINK 5.10)
 ifeq ($(HELLFIRE),1)
@@ -132,7 +136,7 @@ ifneq ($(MAP),)
 	LINKFLAGS += /MAP:Diablo.map
 endif
 
-CFLAGS += /D "VERSION=$(VERSION)"
+CFLAGS += /D "VERSION=$(C_VERSION)"
 
 ifeq ($(VC42_BUILD),1)
 # VC4.2 has no /FD (minimal-rebuild dependencies)
@@ -159,12 +163,16 @@ endif
 
 ifeq ($(SPAWN),1)
 	CFLAGS += /D "SPAWN"
-# Spawn 1.09 was compiled against the DirectX 7 dsound.h of the "Platform SDK November 2000" (DSBUFFERDESC is
-# 0x24 bytes there, 0x14 in VC5's header, as 1.09b has it). Not distributed; set SDK_INC_DIR to a directory
-# holding dsound.h from it.
-ifneq ($(SDK_INC_DIR),)
-	SDK_INC = /I $(SDK_INC_DIR)
 endif
+
+# 1.09 (and Spawn 1.09) were compiled against the DirectX 7 dsound.h of the "Platform SDK November 2000"
+# (DSBUFFERDESC is 0x24 bytes there, 0x14 in VC5's header, as 1.09b has it). Not distributed; set
+# SDK_INC_DIR to a directory holding dsound.h from it.
+ifeq ($(VERSION),109)
+ifeq ($(SDK_INC_DIR),)
+$(error VERSION=109 needs SDK_INC_DIR: a directory with the Platform SDK November 2000 dsound.h)
+endif
+	SDK_INC = /I $(SDK_INC_DIR)
 endif
 
 ifeq ($(MAKE_BUILD),pdb)
@@ -219,13 +227,20 @@ PKWARE_DEP = 3rdParty/PKWare/pkware.lib
 endif
 
 # The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
-# (1.09b: 2001-05-18 23:10:56 UTC, Spawn 1.09: 2001-05-12 00:54:54 UTC) into the header (offset 0xE8 =
-# e_lfanew + 8).
+# into the header (offset 0xE8 = e_lfanew + 8; 1.09/1.09b only): 1.09b 2001-05-18 23:10:56 UTC, Spawn 1.09b
+# 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54.
 ifneq ($(PE_TIMESTAMP),)
-ifeq ($(SPAWN),1)
-STAMP_CMD = printf '\336\211\374\072' | dd of=$@ bs=1 seek=232 conv=notrunc 2>/dev/null
-else
-STAMP_CMD = printf '\000\254\005\073' | dd of=$@ bs=1 seek=232 conv=notrunc 2>/dev/null
+ifeq ($(VERSION)$(SPAWN),109b)
+STAMP = \000\254\005\073
+else ifeq ($(VERSION)$(SPAWN),109b1)
+STAMP = \152\254\005\073
+else ifeq ($(VERSION)$(SPAWN),109)
+STAMP = \174\211\374\072
+else ifeq ($(VERSION)$(SPAWN),1091)
+STAMP = \336\211\374\072
+endif
+ifneq ($(STAMP),)
+STAMP_CMD = printf '$(STAMP)' | dd of=$@ bs=1 seek=232 conv=notrunc 2>/dev/null
 endif
 endif
 
@@ -315,7 +330,7 @@ Source/render.obj: Source/render.cpp tools/render_asm.py
 	$(CL) $(CFLAGS) /Fo$@ $<
 
 diablo.res: Diablo.rc
-	$(RC) /i $(RC_INC_DIR) /l 0x409 /fo $@ $<
+	$(RC) /i $(RC_INC_DIR) /d "VERSION_$(VERSION)" /l 0x409 /fo $@ $<
 
 clean:
 	@$(RM) -v $(OBJS) Source/render_cl.* Source/render_ml.asm vc60.idb vc60.pdb Diablo.pdb Diablo.pch vc50.idb vc50.pdb hellfire.pdb

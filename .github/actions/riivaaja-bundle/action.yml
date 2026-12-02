@@ -1,5 +1,5 @@
 name: Riivaaja
-description: Log in to ghcr.io for the riivaaja image (private; this repository has read access), and download, check and decrypt the riivaaja bundle (toolchains and golden set) into $RUNNER_TEMP/bundle, outside the checkout, setting BUNDLE to that path.
+description: Log in to ghcr.io for the riivaaja image (private; this repository has read access), and download and decrypt the riivaaja bundle (toolchains and golden set) into $RUNNER_TEMP/bundle, outside the checkout, setting BUNDLE to that path.
 inputs:
   key:
     description: The bundle's passphrase
@@ -17,7 +17,6 @@ runs:
         KEY: ${{ inputs.key }}
       run: |
         curl -fsSL -o "$RUNNER_TEMP/bundle.gpg" "$BUNDLE_URL"
-        echo "$BUNDLE_SHA256  $RUNNER_TEMP/bundle.gpg" | sha256sum -c --quiet -
         mkdir -p "$RUNNER_TEMP/bundle"
         printf '%s' "$KEY" | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 0 \
           --decrypt "$RUNNER_TEMP/bundle.gpg" | xz -d | tar -xf - -C "$RUNNER_TEMP/bundle"

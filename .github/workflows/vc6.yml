@@ -23,10 +23,10 @@ env:
   # not implemented". Hence seccomp=unconfined below.
   RIIVAAJA: ghcr.io/diasurgical/riivaaja:latest
   # The toolchains and the golden set (retail executables, byte-exact inputs),
-  # encrypted. Pull requests from forks don't get the key; they still build in
+  # encrypted; gpg's integrity check only lets an unaltered bundle made with the
+  # key decrypt. Pull requests from forks don't get the key; they still build in
   # the other workflows.
-  BUNDLE_URL: https://github.com/diasurgical/riivaaja/releases/download/0.2.0/riivaaja-bundle-e3134719601d.tar.xz.gpg
-  BUNDLE_SHA256: 2e12ab98557211f891a62bac8f2e84c75ea421834f79f2b765f906f9fcf6fb4d
+  BUNDLE_URL: https://github.com/diasurgical/riivaaja/releases/latest/download/riivaaja-bundle.tar.xz.gpg
   COMPARER_URL: https://github.com/diasurgical/devilution-comparer/releases/download/v0.4.0/devilution-comparer-v0.4.0-x86_64-unknown-linux-gnu.tar.xz
 
 jobs:
@@ -54,12 +54,16 @@ jobs:
           - name: Diablo 1.08
             make_env: "-e VERSION=108"
             artifact: Diablo-1.08.exe
-          # Visual C++ 5.0 SP3 front end, Visual C++ 6.0 Processor Pack back end
+          # Visual C++ 5.0 SP3 front end, Visual C++ 6.0 Processor Pack back end;
+          # 1.09 also the DirectX 7 dsound.h of the Platform SDK November 2000
+          - name: Diablo 1.09
+            make_env: "-e VERSION=109 -e SDK_INC_DIR=/opt/toolchain/psdk2000-11/include"
+            artifact: Diablo-1.09.exe
           - name: Diablo 1.09b
             make_env: ""
             artifact: Diablo.exe
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/riivaaja-bundle
         with:
@@ -68,7 +72,7 @@ jobs:
       - name: Build
         run: docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution -v "$BUNDLE/toolchain":/opt/toolchain:ro ${{ matrix.make_env }} "$RIIVAAJA"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
           path: Diablo.exe
@@ -78,7 +82,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/riivaaja-bundle
         with:
@@ -105,7 +109,7 @@ jobs:
             echo "**Diablo 1.09b:** not byte-exact ($md5)" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: result-byte-exact
           path: result/byte-exact.json
@@ -123,42 +127,56 @@ jobs:
       matrix:
         include:
           - name: Diablo 1.04
+            id: diablo-1.04
             config: diablo-1.04
             make_env: "-e VERSION=104"
             exe: Diablo.exe
             orig: diablo-1.04.exe
           - name: Diablo 1.05
+            id: diablo-1.05
             config: diablo-1.05
             make_env: "-e VERSION=105"
             exe: Diablo.exe
             orig: diablo-1.05.exe
           - name: Diablo 1.07
+            id: diablo-1.07
             config: diablo-1.07
             make_env: "-e VERSION=107"
             exe: Diablo.exe
             orig: diablo-1.07.exe
           - name: Diablo 1.08
+            id: diablo-1.08
             config: diablo-1.08
             make_env: "-e VERSION=108"
             exe: Diablo.exe
             orig: diablo-1.08.exe
+          # Same code and layout as 1.09b (see the build job)
+          - name: Diablo 1.09
+            id: diablo-1.09
+            config: diablo
+            make_env: "-e VERSION=109 -e SDK_INC_DIR=/opt/toolchain/psdk2000-11/include"
+            exe: Diablo.exe
+            orig: diablo-1.09.exe
           - name: Diablo 1.09b
+            id: diablo
             config: diablo
             make_env: ""
             exe: Diablo.exe
             orig: diablo-1.09b.exe
           - name: Spawn 1.09b
+            id: spawn
             config: spawn
             make_env: "-e SPAWN=1"
             exe: Diablo.exe
             orig: spawn-1.09b.exe
           - name: Hellfire 1.01
+            id: hellfire
             config: hellfire
             make_env: "-e HELLFIRE=1"
             exe: hellfire.exe
             orig: hellfire-1.01.exe
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/riivaaja-bundle
         with:
@@ -205,18 +223,18 @@ jobs:
       - name: Compare
         run: |
           mkdir -p result
-          line=$(.github/scripts/status.py orig_full.asm compare_full.asm "${{ matrix.name }}" result/${{ matrix.config }}.json)
+          line=$(.github/scripts/status.py orig_full.asm compare_full.asm "${{ matrix.name }}" result/${{ matrix.id }}.json)
           echo "**${{ matrix.name }}:** $line" >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: compare_full-${{ matrix.config }}
+          name: compare_full-${{ matrix.id }}
           path: compare_full.asm
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: result-${{ matrix.config }}
-          path: result/${{ matrix.config }}.json
+          name: result-${{ matrix.id }}
+          path: result/${{ matrix.id }}.json
 
   # One Discord message for all builds, with the landmarks reached since the
   # previous master run.
@@ -225,15 +243,15 @@ jobs:
     if: always() && github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: result-*
           merge-multiple: true
           path: result
 
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: previous
           key: results-${{ github.run_id }}-${{ github.run_attempt }}
@@ -246,13 +264,13 @@ jobs:
           mkdir -p previous
           .github/scripts/discord.py result previous \
             "diablo-1.04=Diablo 1.04" "diablo-1.05=Diablo 1.05" "diablo-1.07=Diablo 1.07" \
-            "diablo-1.08=Diablo 1.08" "diablo=Diablo 1.09b" "spawn=Spawn 1.09b" "hellfire=Hellfire 1.01"
+            "diablo-1.08=Diablo 1.08" "diablo-1.09=Diablo 1.09" "diablo=Diablo 1.09b" "spawn=Spawn 1.09b" "hellfire=Hellfire 1.01"
 
       # A build without a result this time keeps its previous one.
       - name: Keep the results
         run: cp result/*.json previous/ || true
 
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         with:
           path: previous
           key: results-${{ github.run_id }}-${{ github.run_attempt }}

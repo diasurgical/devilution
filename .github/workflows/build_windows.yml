@@ -19,16 +19,16 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: microsoft/setup-msbuild@v2
+      - uses: microsoft/setup-msbuild@v3
 
       # The projects pin toolset v141 and the 8.1 SDK, neither of which is
       # installed on current runners.
       - name: Build
         run: msbuild Diablo.sln /m /verbosity:minimal /p:Configuration=Release /p:Platform=x86 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Diablo-msvc.exe
           path: Source/WinRel/Diablo.exe
