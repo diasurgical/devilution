@@ -39,6 +39,15 @@ jobs:
       matrix:
         include:
           # Visual C++ 4.2
+          - name: Diablo 1.00
+            make_env: "-e VERSION=100"
+            artifact: Diablo-1.00.exe
+          - name: Diablo 1.02
+            make_env: "-e VERSION=102"
+            artifact: Diablo-1.02.exe
+          - name: Diablo 1.03
+            make_env: "-e VERSION=103"
+            artifact: Diablo-1.03.exe
           - name: Diablo 1.04
             make_env: "-e VERSION=104"
             artifact: Diablo-1.04.exe
@@ -63,6 +72,9 @@ jobs:
             make_env: ""
             artifact: Diablo.exe
           # Spawn: the same toolchains as retail, with SPAWN defined
+          - name: Spawn 1.00
+            make_env: "-e VERSION=100 -e SPAWN=1"
+            artifact: Spawn-1.00.exe
           - name: Spawn 1.08
             make_env: "-e VERSION=108 -e SPAWN=1"
             artifact: Spawn-1.08.exe
@@ -137,6 +149,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - name: Diablo 1.00
+            id: diablo-1.00
+            config: diablo-1.00
+            make_env: "-e VERSION=100"
+            exe: Diablo.exe
+            orig: diablo-1.00.exe
+          - name: Diablo 1.02
+            id: diablo-1.02
+            config: diablo-1.02
+            make_env: "-e VERSION=102"
+            exe: Diablo.exe
+            orig: diablo-1.02.exe
+          - name: Diablo 1.03
+            id: diablo-1.03
+            config: diablo-1.03
+            make_env: "-e VERSION=103"
+            exe: Diablo.exe
+            orig: diablo-1.03.exe
           - name: Diablo 1.04
             id: diablo-1.04
             config: diablo-1.04
@@ -174,6 +204,12 @@ jobs:
             make_env: ""
             exe: Diablo.exe
             orig: diablo-1.09b.exe
+          - name: Spawn 1.00
+            id: spawn-1.00
+            config: spawn-1.00
+            make_env: "-e VERSION=100 -e SPAWN=1"
+            exe: Diablo.exe
+            orig: spawn-1.00.exe
           - name: Spawn 1.08
             id: spawn-1.08
             config: spawn-1.08
@@ -293,9 +329,10 @@ jobs:
         run: |
           mkdir -p previous
           .github/scripts/discord.py result previous \
+            "diablo-1.00=Diablo 1.00" "diablo-1.02=Diablo 1.02" "diablo-1.03=Diablo 1.03" \
             "diablo-1.04=Diablo 1.04" "diablo-1.05=Diablo 1.05" "diablo-1.07=Diablo 1.07" \
             "diablo-1.08=Diablo 1.08" "diablo-1.09=Diablo 1.09" "diablo=Diablo 1.09b" \
-            "spawn-1.08=Spawn 1.08" "spawn-1.09=Spawn 1.09" "spawn=Spawn 1.09b" \
+            "spawn-1.00=Spawn 1.00" "spawn-1.08=Spawn 1.08" "spawn-1.09=Spawn 1.09" "spawn=Spawn 1.09b" \
             "hellfire-1.00=Hellfire 1.00" "hellfire=Hellfire 1.01"
 
       # A build without a result this time keeps its previous one.
