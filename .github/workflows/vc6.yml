@@ -15,51 +15,173 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # VC6 + VC5 linker under wine, plus the original binaries' disassembly.
-  RIIVAAJA: diasurgical/riivaaja:stable
-  # The image's wine 4.0 is 32-bit (i386 Alpine). The runner's default seccomp
-  # profile answers its 32-bit socket syscalls with ENOSYS, so wineserver dies
-  # with "socket: Function not implemented". Hence seccomp=unconfined below.
+  # Wine, make and python3; the toolchains come from the bundle. The image's wine
+  # 4.0 is 32-bit (i386 Alpine). The runner's default seccomp profile answers its
+  # 32-bit socket syscalls with ENOSYS, so wineserver dies with "socket: Function
+  # not implemented". Hence seccomp=unconfined below.
+  RIIVAAJA: ghcr.io/diasurgical/riivaaja:latest
+  # The toolchains and the golden set (retail executables, byte-exact inputs),
+  # encrypted. Pull requests from forks don't get the key; they still build in
+  # the other workflows.
+  BUNDLE_URL: https://github.com/diasurgical/riivaaja/releases/download/0.2.0/riivaaja-bundle-e3134719601d.tar.xz.gpg
+  BUNDLE_SHA256: 2e12ab98557211f891a62bac8f2e84c75ea421834f79f2b765f906f9fcf6fb4d
   COMPARER_URL: https://github.com/diasurgical/devilution-comparer/releases/download/v0.4.0/devilution-comparer-v0.4.0-x86_64-unknown-linux-gnu.tar.xz
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Build
-        run: docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution "$RIIVAAJA"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Diablo.exe
-          path: Diablo.exe
-
-  accuracy:
-    name: accuracy (${{ matrix.name }})
+    name: build (${{ matrix.name }})
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
+          # Visual C++ 4.2
+          - name: Diablo 1.04
+            make_env: "-e VERSION=104"
+            artifact: Diablo-1.04.exe
+          # Visual C++ 5.0 SP3, /O2
+          - name: Diablo 1.05
+            make_env: "-e VERSION=105"
+            artifact: Diablo-1.05.exe
+          # Visual C++ 5.0 SP3, the closest found so far: the original back end is unknown
+          - name: Diablo 1.07
+            make_env: "-e VERSION=107"
+            artifact: Diablo-1.07.exe
+          # Visual C++ 5.0 SP3 front end, Visual C++ 6.0 SP3 back end
+          - name: Diablo 1.08
+            make_env: "-e VERSION=108"
+            artifact: Diablo-1.08.exe
+          # Visual C++ 5.0 SP3 front end, Visual C++ 6.0 Processor Pack back end
+          - name: Diablo 1.09b
+            make_env: ""
+            artifact: Diablo.exe
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/riivaaja-bundle
+        with:
+          key: ${{ secrets.RIIVAAJA_PASS_KEY }}
+
+      - name: Build
+        run: docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution -v "$BUNDLE/toolchain":/opt/toolchain:ro ${{ matrix.make_env }} "$RIIVAAJA"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: Diablo.exe
+
+  byte-exact:
+    name: byte-exact (Diablo 1.09b)
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/riivaaja-bundle
+        with:
+          key: ${{ secrets.RIIVAAJA_PASS_KEY }}
+
+      - name: Build
+        run: |
+          docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution \
+            -v "$BUNDLE/toolchain":/opt/toolchain:ro -v "$BUNDLE/golden":/opt/golden:ro \
+            -e MSVCRT_DIR=/opt/toolchain/DevStudio_5.10/VC/redist \
+            -e SDK_LIB_DIR=/opt/golden/lib/psdk2000-11 -e PKWARE_LIB=/opt/golden/lib/IMPLODE.LIB \
+            -e PE_TIMESTAMP=1 "$RIIVAAJA"
+
+      # No artifact: a match is the retail executable.
+      - name: Compare with retail
+        run: |
+          if cmp -s Diablo.exe "$BUNDLE/golden/retail/diablo-1.09b.exe"; then
+            echo "byte-exact" > accuracy.txt
+          else
+            echo "not byte-exact ($(md5sum < Diablo.exe | cut -c1-32))" > accuracy.txt
+          fi
+          echo "**Diablo 1.09b:** $(cat accuracy.txt)" >> "$GITHUB_STEP_SUMMARY"
+
+      # The previous master result, for the landmarks in the Discord message
+      - name: Previous result
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/cache/restore@v4
+        with:
+          path: previous-accuracy.txt
+          key: byte-exact-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: byte-exact-
+
+      # Only when it becomes (or stops being) byte-exact
+      - name: Notify Discord
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          MILESTONES_ONLY: 1
+        run: .github/scripts/are-we-d1-yet.sh "$(cat accuracy.txt)" "$DISCORD_WEBHOOK" "Diablo 1.09b" "$(cat previous-accuracy.txt 2>/dev/null)"
+
+      - name: Save result
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: cp accuracy.txt previous-accuracy.txt
+
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/cache/save@v4
+        with:
+          path: previous-accuracy.txt
+          key: byte-exact-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Fail unless byte-exact
+        run: test "$(cat accuracy.txt)" = byte-exact
+
+  accuracy:
+    name: accuracy (${{ matrix.name }})
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Diablo 1.04
+            config: diablo-1.04
+            make_env: "-e VERSION=104"
+            exe: Diablo.exe
+            orig: diablo-1.04.exe
+          - name: Diablo 1.05
+            config: diablo-1.05
+            make_env: "-e VERSION=105"
+            exe: Diablo.exe
+            orig: diablo-1.05.exe
+          - name: Diablo 1.07
+            config: diablo-1.07
+            make_env: "-e VERSION=107"
+            exe: Diablo.exe
+            orig: diablo-1.07.exe
+          - name: Diablo 1.08
+            config: diablo-1.08
+            make_env: "-e VERSION=108"
+            exe: Diablo.exe
+            orig: diablo-1.08.exe
           - name: Diablo 1.09b
             config: diablo
             make_env: ""
             exe: Diablo.exe
-            status: status.sh
+            orig: diablo-1.09b.exe
+            notify: true
           - name: Spawn 1.09b
             config: spawn
             make_env: "-e SPAWN=1"
             exe: Diablo.exe
-            status: spawn-status.sh
+            orig: spawn-1.09b.exe
+            notify: true
           - name: Hellfire 1.01
             config: hellfire
             make_env: "-e HELLFIRE=1"
             exe: hellfire.exe
-            status: hellfire-status.sh
+            orig: hellfire-1.01.exe
+            notify: true
     steps:
       - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/riivaaja-bundle
+        with:
+          key: ${{ secrets.RIIVAAJA_PASS_KEY }}
 
       - name: Fetch devilution-comparer
         run: |
@@ -82,20 +204,26 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - name: Build with PDB
-        run: docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution -e MAKE_BUILD=pdb ${{ matrix.make_env }} "$RIIVAAJA"
+        run: docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution -v "$BUNDLE/toolchain":/opt/toolchain:ro -e MAKE_BUILD=pdb ${{ matrix.make_env }} "$RIIVAAJA"
 
-      - name: Pad Hellfire header
-        if: matrix.config == 'hellfire'
+      - name: Pad the header
         run: |
-          # The original hellfire.exe has 3072 more bytes of PE header.
-          { head -c 3072 /dev/zero; cat Diablo.exe; } > hellfire.exe
+          # The comparer reads our exe as a VC6 link (code at file offset 0x1000);
+          # LINK 4.20 and 5.10 put it at 0x400.
+          pad=$(python3 -c 'import struct,sys; d=open(sys.argv[1],"rb").read(); pe=struct.unpack_from("<I",d,60)[0]; o=pe+24+struct.unpack_from("<H",d,pe+20)[0]; print(0x1000-struct.unpack_from("<I",d,o+20)[0])' Diablo.exe)
+          { head -c "$pad" /dev/zero; cat Diablo.exe; } > padded.exe
+          mv padded.exe ${{ matrix.exe }}
 
+      # The original's listing is made from the retail executable with the
+      # current config, so config changes need no new baseline.
       - name: Disassemble
-        run: ./devilution-comparer generate-full ${{ matrix.exe }} --no-mem-disp --truncate-to-original
+        run: |
+          ./devilution-comparer generate-full --orig-file --no-mem-disp "$BUNDLE/golden/retail/${{ matrix.orig }}"
+          ./devilution-comparer generate-full ${{ matrix.exe }} --no-mem-disp --truncate-to-original
 
       - name: Compare
         run: |
-          docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution "$RIIVAAJA" ../${{ matrix.status }}
+          .github/scripts/status.sh orig_full.asm compare_full.asm
           echo "**${{ matrix.name }}:** $(cat accuracy.txt)" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
@@ -103,8 +231,27 @@ jobs:
           name: compare_full-${{ matrix.config }}
           path: compare_full.asm
 
+      # The previous master result, for the landmarks in the Discord message
+      - name: Previous result
+        if: matrix.notify && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/cache/restore@v4
+        with:
+          path: previous-accuracy.txt
+          key: accuracy-${{ matrix.config }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: accuracy-${{ matrix.config }}-
+
       - name: Notify Discord
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        if: matrix.notify && github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: .github/scripts/are-we-d1-yet.sh "$(cat accuracy.txt)" "$DISCORD_WEBHOOK" "${{ matrix.name }}"
+        run: .github/scripts/are-we-d1-yet.sh "$(cat accuracy.txt)" "$DISCORD_WEBHOOK" "${{ matrix.name }}" "$(cat previous-accuracy.txt 2>/dev/null)"
+
+      - name: Save result
+        if: matrix.notify && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: cp accuracy.txt previous-accuracy.txt
+
+      - if: matrix.notify && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/cache/save@v4
+        with:
+          path: previous-accuracy.txt
+          key: accuracy-${{ matrix.config }}-${{ github.run_id }}-${{ github.run_attempt }}

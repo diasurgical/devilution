@@ -93,6 +93,12 @@ ifeq ($(VC42_BUILD),1)
 else
 	BASE_INC_DIR = $(VC5_INC_DIR)
 endif
+# VC4.2's headers have no winresrc.h; the resources go through the VS6 RC either way
+ifeq ($(VC42_BUILD),1)
+	RC_INC_DIR = $(VC5_INC_DIR)
+else
+	RC_INC_DIR = $(VC_INC_DIR)
+endif
 CFLAGS=/nologo /c /W3 /O1 $(SDK_INC) /I $(BASE_INC_DIR) /I $(VC_INC_DIR) /FD /Gr /MT /D "NDEBUG" /D "WIN32" /D "_WINDOWS" /Fp"Diablo.pch" /YX /G5 /Zi /FAs
 
 ifeq ($(VC5_BUILD)$(VC42_BUILD),)
@@ -241,7 +247,9 @@ CC_SRC=$(DIABLO_SRC)
 PYTHON ?= python3
 ifneq ($(HELLFIRE),1)
 ifneq ($(MAKE_BUILD),pdb)
-ifneq ($(shell command -v $(PYTHON)),)
+# (the redirection makes make run it through the shell: make 4.2 executes simple commands directly, and
+# command is a shell builtin)
+ifneq ($(shell command -v $(PYTHON) 2>/dev/null),)
 CC_SRC=$(filter-out Source/render.cpp, $(DIABLO_SRC))
 RENDER_ASM=1
 endif
@@ -267,7 +275,7 @@ vc5link/link.exe:
 
 vc42lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.def
 	mkdir -p vc42lib
-	$(CL42) /nologo /c /O1 /Dbool=BOOL /I $(VC42_INC_DIR) /Fovc42lib/storm.obj 3rdParty/Storm/Source/storm.cpp
+	$(CL42) /nologo /c /O1 /MT /Dbool=BOOL /I $(VC42_INC_DIR) /Fovc42lib/storm.obj 3rdParty/Storm/Source/storm.cpp
 	$(VC42_LINK) vc42lib/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/storm.dll
 
 vc42lib/pkware.lib: 3rdParty/PKWare/explode.cpp 3rdParty/PKWare/implode.cpp
@@ -307,7 +315,7 @@ Source/render.obj: Source/render.cpp tools/render_asm.py
 	$(CL) $(CFLAGS) /Fo$@ $<
 
 diablo.res: Diablo.rc
-	$(RC) /i $(VC_INC_DIR) /l 0x409 /fo $@ $<
+	$(RC) /i $(RC_INC_DIR) /l 0x409 /fo $@ $<
 
 clean:
 	@$(RM) -v $(OBJS) Source/render_cl.* Source/render_ml.asm vc60.idb vc60.pdb Diablo.pdb Diablo.pch vc50.idb vc50.pdb hellfire.pdb

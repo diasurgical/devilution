@@ -1,0 +1,20 @@
+name: Riivaaja bundle
+description: Download, check and decrypt the riivaaja bundle (toolchains and golden set) into $RUNNER_TEMP/bundle, outside the checkout, and set BUNDLE to that path.
+inputs:
+  key:
+    description: The bundle's passphrase
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+      run: |
+        curl -fsSL -o "$RUNNER_TEMP/bundle.gpg" "$BUNDLE_URL"
+        echo "$BUNDLE_SHA256  $RUNNER_TEMP/bundle.gpg" | sha256sum -c --quiet -
+        mkdir -p "$RUNNER_TEMP/bundle"
+        printf '%s' "$KEY" | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 0 \
+          --decrypt "$RUNNER_TEMP/bundle.gpg" | xz -d | tar -xf - -C "$RUNNER_TEMP/bundle"
+        rm "$RUNNER_TEMP/bundle.gpg"
+        echo "BUNDLE=$RUNNER_TEMP/bundle" >> "$GITHUB_ENV"

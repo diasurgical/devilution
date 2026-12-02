@@ -89,6 +89,16 @@ const char *spszMsgTbl[4] = {
 };
 /** INI files variable names for quick message keys */
 const char *spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
+#if !defined(HELLFIRE) && VERSION < 105
+/** Specifies whether the player data is currently encrypted. */
+static BOOL sgbPlrProtected = FALSE;
+/** Set once the player data was found changed while encrypted. */
+static BOOL sgbCheatDetected = FALSE;
+static DWORD sgdwPlrChecksum = 0;
+static DWORD sgdwPlrSeed = 0;
+
+static void protect_plr(BOOL bProtect);
+#endif
 
 #ifndef HELLFIRE
 int glEndSeed[NUMLEVELS];
@@ -398,11 +408,17 @@ static void run_game_loop(unsigned int uMsg)
 	force_redraw = 255;
 	gbGameLoopStartup = TRUE;
 	nthread_ignore_mutex(FALSE);
+#if !defined(HELLFIRE) && VERSION < 105
+	protect_plr(TRUE);
+#endif
 
 	while (gbRunGame) {
 		diablo_color_cyc_logic();
 		if (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
 			SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
+#if !defined(HELLFIRE) && VERSION < 105
+			protect_plr(FALSE);
+#endif
 			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
 				if (msg.message == WM_QUIT) {
 					gbRunGameResult = FALSE;
@@ -413,6 +429,10 @@ static void run_game_loop(unsigned int uMsg)
 				DispatchMessage(&msg);
 			}
 			bLoop = gbRunGame && nthread_has_500ms_passed(FALSE);
+#if !defined(HELLFIRE) && VERSION < 105
+			if (!bLoop)
+				protect_plr(TRUE);
+#endif
 			SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_NORMAL);
 			if (!bLoop) {
 				continue;
@@ -423,14 +443,23 @@ static void run_game_loop(unsigned int uMsg)
 #endif
 			continue;
 		}
+#if !defined(HELLFIRE) && VERSION < 105
+		protect_plr(FALSE);
+#endif
 		multi_process_network_packets();
 		game_loop(gbGameLoopStartup);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 		msgcmd_send_chat();
 #endif
 		gbGameLoopStartup = FALSE;
 		DrawAndBlit();
+#if !defined(HELLFIRE) && VERSION < 105
+		protect_plr(TRUE);
+#endif
 	}
+#if !defined(HELLFIRE) && VERSION < 105
+	protect_plr(FALSE);
+#endif
 
 	if (gbMaxPlayers > 1) {
 		pfile_write_hero();
@@ -2257,5 +2286,71 @@ void alloc_plr()
 	}
 
 	memset(plr, 0, sizeof(PlayerStruct) * MAX_PLRS);
+}
+#endif
+
+#if !defined(HELLFIRE) && VERSION < 105
+#pragma intrinsic(_rotl)
+
+static DWORD plr_checksum(DWORD *p, DWORD size, DWORD seed)
+{
+	size >>= 2;
+	while (size--) {
+		seed ^= *p++;
+		seed = _rotl(seed, 3);
+	}
+
+	return seed;
+}
+
+/**
+ * @brief Damages the current frame of the player's animation, the penalty for tampering with the player data.
+ */
+static void punish_cheater()
+{
+	((DWORD *)plr[myplr]._pAnimData)[plr[myplr]._pAnimFrame + 1] ^= 0x3FFFFFFF;
+	scrollrt_draw_game_screen(TRUE);
+}
+
+static void crypt_plr(void (*crypt)(DWORD *, DWORD, DWORD))
+{
+	DWORD *p;
+	int i, j;
+
+	for (i = 0; i < MAX_PLRS; i++) {
+		crypt((DWORD *)&plr[i], (BYTE *)&plr[i]._pGFXLoad - (BYTE *)&plr[i], 3);
+		p = (DWORD *)plr[i].InvBody;
+		for (j = sizeof(plr[i].InvBody) / sizeof(DWORD); j--; p++) {
+			*p ^= 0xF0638142;
+		}
+	}
+}
+
+/**
+ * @brief Encrypts the player data outside of game ticks, and checks that it was not changed in the meantime.
+ * @param bProtect TRUE to encrypt, FALSE to decrypt
+ */
+static void protect_plr(BOOL bProtect)
+{
+	if (sgbPlrProtected == bProtect)
+		return;
+
+	sgbPlrProtected = bProtect;
+	if (sgbCheatDetected) {
+		punish_cheater();
+	} else if (bProtect) {
+		sgdwPlrSeed = rand();
+		sgdwPlrChecksum = plr_checksum((DWORD *)plr, sizeof(PlayerStruct) * MAX_PLRS, sgdwPlrSeed);
+		crypt_plr(Encrypt);
+	} else {
+		crypt_plr(Decrypt);
+		if (plr_checksum((DWORD *)plr, sizeof(PlayerStruct) * MAX_PLRS, sgdwPlrSeed) != sgdwPlrChecksum) {
+			punish_cheater();
+			sgbCheatDetected = TRUE;
+		}
+	}
+
+	if ((rand() & 0xF) == 0xF)
+		plr = get_plr_mem(plr);
 }
 #endif
