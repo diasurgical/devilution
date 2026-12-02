@@ -20,9 +20,22 @@ VC6_LIB_DIR = $(VC6_DIR)/Lib
 
 VC5_DIR ?= $(HOME)/DevStudio_5.10/VC
 
-VC5_BIN_DIR = $(VC5_DIR)/bin
-VC5_INC_DIR = $(VC5_DIR)/include
-VC5_LIB_DIR = $(VC5_DIR)/lib
+# Visual C++ 5.0 RTM (VC/BIN, INCLUDE and LIB of its disc, MSPDB50.DLL and MSDIS100.DLL from
+# SHAREDIDE/BIN in bin), for Hellfire 1.00
+VC50_DIR ?= $(HOME)/DevStudio_5.00/VC
+
+# Hellfire version (with HELLFIRE=1): 100 or 101 (the default)
+HELLFIRE_VERSION ?= 101
+
+ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
+	VC5_BIN_DIR = $(VC50_DIR)/bin
+	VC5_INC_DIR = $(VC50_DIR)/include
+	VC5_LIB_DIR = $(VC50_DIR)/lib
+else
+	VC5_BIN_DIR = $(VC5_DIR)/bin
+	VC5_INC_DIR = $(VC5_DIR)/include
+	VC5_LIB_DIR = $(VC5_DIR)/lib
+endif
 
 # Visual C++ 4.2 (MSDEV/BIN, INCLUDE and LIB of its disc), for Diablo 1.00-1.04
 VC42_DIR ?= $(HOME)/MSDEV42
@@ -61,7 +74,8 @@ endif
 VERSION ?= 109b
 C_VERSION = $(patsubst 109b,109,$(VERSION))
 
-# Hellfire 1.01, Diablo 1.05 and 1.07 were built with VC5 SP3 alone (CL, C1XX and C2 11.00.7303, LINK 5.10)
+# Hellfire 1.01, Diablo 1.05 and 1.07 were built with VC5 SP3 alone (CL, C1XX and C2 11.00.7303, LINK 5.10),
+# Hellfire 1.00 with VC5 RTM (11.00.7022, LINK 5.00; VC5_BIN_DIR above)
 ifeq ($(HELLFIRE),1)
 	VC5_BUILD = 1
 endif
@@ -158,7 +172,7 @@ endif
 endif
 
 ifeq ($(HELLFIRE),1)
-	CFLAGS += /D "HELLFIRE"
+	CFLAGS += /D "HELLFIRE" /D "HELLFIRE_VERSION=$(HELLFIRE_VERSION)"
 endif
 
 ifeq ($(SPAWN),1)
@@ -275,6 +289,9 @@ endif
 # against a Storm stub of its own
 ifeq ($(VC42_BUILD),1)
 STORM_LIB = vc42lib/storm.lib
+else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
+# LINK 5.00 can't either (nor VC6's objects): Hellfire 1.00 gets one built with VC5 RTM
+STORM_LIB = vc50lib/storm.lib
 else
 STORM_LIB = 3rdParty/Storm/storm.lib
 endif
@@ -292,6 +309,12 @@ vc42lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.d
 	mkdir -p vc42lib
 	$(CL42) /nologo /c /O1 /MT /Dbool=BOOL /I $(VC42_INC_DIR) /Fovc42lib/storm.obj 3rdParty/Storm/Source/storm.cpp
 	$(VC42_LINK) vc42lib/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/storm.dll
+
+# (VC5's trimmed headers lack what windows.h includes without WIN32_LEAN_AND_MEAN)
+vc50lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.def
+	mkdir -p vc50lib
+	$(CL5) /nologo /c /O1 /MT /D "WIN32_LEAN_AND_MEAN" /I $(VC5_INC_DIR) /Fovc50lib/storm.obj 3rdParty/Storm/Source/storm.cpp
+	$(VC5_LINK) vc50lib/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc50lib/storm.dll
 
 vc42lib/pkware.lib: 3rdParty/PKWare/explode.cpp 3rdParty/PKWare/implode.cpp
 	mkdir -p vc42lib
@@ -337,6 +360,6 @@ clean:
 	make -C DiabloUI clean
 	make -C 3rdParty/Storm clean
 	make -C 3rdParty/PKWare clean
-	$(RM) -r vc5link vc42lib Diablo.map
+	$(RM) -r vc5link vc42lib vc50lib Diablo.map
 
 .PHONY: clean all

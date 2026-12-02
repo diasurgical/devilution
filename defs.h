@@ -140,6 +140,10 @@
 
 #define PMSG_COUNT				8
 
+#if defined(HELLFIRE) && !defined(HELLFIRE_VERSION)
+#define HELLFIRE_VERSION		101
+#endif
+
 // Diablo Retail Version Game ID
 #ifdef HELLFIRE
 #define GAME_ID					((int)'HRTL')

@@ -69,6 +69,10 @@ jobs:
           - name: Spawn 1.09
             make_env: "-e VERSION=109 -e SDK_INC_DIR=/opt/toolchain/psdk2000-11/include -e SPAWN=1"
             artifact: Spawn-1.09.exe
+          # Visual C++ 5.0 RTM (CL, C1XX and C2 11.00.7022, LINK 5.00)
+          - name: Hellfire 1.00
+            make_env: "-e HELLFIRE=1 -e HELLFIRE_VERSION=100 -e VC50_DIR=/opt/toolchain/DevStudio_5.00/VC"
+            artifact: Hellfire-1.00.exe
     steps:
       - uses: actions/checkout@v7
 
@@ -189,6 +193,12 @@ jobs:
             make_env: "-e SPAWN=1"
             exe: Diablo.exe
             orig: spawn-1.09b.exe
+          - name: Hellfire 1.00
+            id: hellfire-1.00
+            config: hellfire-1.00
+            make_env: "-e HELLFIRE=1 -e HELLFIRE_VERSION=100 -e VC50_DIR=/opt/toolchain/DevStudio_5.00/VC"
+            exe: hellfire.exe
+            orig: hellfire-1.00.exe
           - name: Hellfire 1.01
             id: hellfire
             config: hellfire
@@ -285,7 +295,8 @@ jobs:
           .github/scripts/discord.py result previous \
             "diablo-1.04=Diablo 1.04" "diablo-1.05=Diablo 1.05" "diablo-1.07=Diablo 1.07" \
             "diablo-1.08=Diablo 1.08" "diablo-1.09=Diablo 1.09" "diablo=Diablo 1.09b" \
-            "spawn-1.08=Spawn 1.08" "spawn-1.09=Spawn 1.09" "spawn=Spawn 1.09b" "hellfire=Hellfire 1.01"
+            "spawn-1.08=Spawn 1.08" "spawn-1.09=Spawn 1.09" "spawn=Spawn 1.09b" \
+            "hellfire-1.00=Hellfire 1.00" "hellfire=Hellfire 1.01"
 
       # A build without a result this time keeps its previous one.
       - name: Keep the results
