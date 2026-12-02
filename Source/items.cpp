@@ -4493,7 +4493,7 @@ void PrintItemMisc(ItemStruct *x)
 	}
 #ifdef HELLFIRE
 	if (x->_iMiscId == IMISC_AURIC) {
-		sprintf(tempstr, "Doubles gold capacity");
+		strcpy(tempstr, "Doubles gold capacity");
 		AddPanelString(tempstr, TRUE);
 	}
 #endif

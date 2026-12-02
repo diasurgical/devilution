@@ -29,8 +29,8 @@ size = 0xD
 
 [[func]]
 name = "app_fatal"
-addr = 0x401946
-size = 0x2E
+addr = 0x401941
+size = 0x33
 
 [[func]]
 name = "MsgBox"

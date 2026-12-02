@@ -51,7 +51,7 @@ static LONG __stdcall BreakFilter(PEXCEPTION_POINTERS pExc)
 }
 #endif
 
-#if defined(_DEBUG) || defined(HELLFIRE)
+#if defined(_DEBUG) || defined(HELLFIRE) || VERSION < 109
 void TriggerBreak()
 {
 #ifdef _DEBUG
@@ -539,7 +539,7 @@ __declspec(naked)
 
 	va_start(va, pszFmt);
 	FreeDlg();
-#if defined(_DEBUG) || defined(HELLFIRE)
+#if defined(_DEBUG) || defined(HELLFIRE) || VERSION < 109
 	TriggerBreak();
 #endif
 

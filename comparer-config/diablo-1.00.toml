@@ -280,7 +280,12 @@ size = 0x8D
 [[func]]
 name = "game_2_ui_class"
 addr = 0x4033AC
-size = 0xBF
+size = 0x16
+
+[[func]]
+name = "pfile_ui_set_hero_infos"
+addr = 0x4033C2
+size = 0xA9
 
 [[func]]
 name = "pfile_open_save_archive"
@@ -290,17 +295,32 @@ size = 0x52
 [[func]]
 name = "pfile_archive_contains_game"
 addr = 0x4034C4
-size = 0x84
+size = 0x3D
+
+[[func]]
+name = "pfile_ui_set_class_stats"
+addr = 0x403501
+size = 0x47
 
 [[func]]
 name = "pfile_get_player_class"
 addr = 0x403548
-size = 0xFA
+size = 0xF
+
+[[func]]
+name = "pfile_ui_save_create"
+addr = 0x403557
+size = 0xEB
 
 [[func]]
 name = "pfile_get_file_name"
 addr = 0x403642
-size = 0xA6
+size = 0x5B
+
+[[func]]
+name = "pfile_delete_save"
+addr = 0x40369D
+size = 0x4B
 
 [[func]]
 name = "GetTempLevelNames"
@@ -390,7 +410,17 @@ size = 0x47
 [[func]]
 name = "PressEscKey"
 addr = 0x4041D3
-size = 0x485
+size = 0xA9
+
+[[func]]
+name = "DisableInputWndProc"
+addr = 0x40427C
+size = 0xEF
+
+[[func]]
+name = "GM_Game"
+addr = 0x40436B
+size = 0x2ED
 
 [[func]]
 name = "LeftMouseDown"
@@ -749,8 +779,8 @@ size = 0xD
 
 [[func]]
 name = "app_fatal"
-addr = 0x409DC7
-size = 0x33
+addr = 0x409DC2
+size = 0x38
 
 [[func]]
 name = "MsgBox"
@@ -1540,7 +1570,17 @@ size = 0x2A6
 [[func]]
 name = "PosOkMonst"
 addr = 0x414F4C
-size = 0x361
+size = 0x10C
+
+[[func]]
+name = "PosOkMonst2"
+addr = 0x415058
+size = 0xF0
+
+[[func]]
+name = "PosOkMonst3"
+addr = 0x415148
+size = 0x165
 
 [[func]]
 name = "IsSkel"
@@ -3065,7 +3105,12 @@ size = 0xBE
 [[func]]
 name = "play_movie"
 addr = 0x42A22D
-size = 0x16F
+size = 0x10A
+
+[[func]]
+name = "MovieWndProc"
+addr = 0x42A337
+size = 0x65
 
 [[func]]
 name = "InitAutomapOnce"
@@ -4025,7 +4070,12 @@ size = 0x62
 [[func]]
 name = "PkwareCompress"
 addr = 0x435721
-size = 0xD0
+size = 0x9C
+
+[[func]]
+name = "PkwareBufferRead"
+addr = 0x4357BD
+size = 0x34
 
 [[func]]
 name = "PkwareBufferWrite"
@@ -5760,7 +5810,12 @@ size = 0x3C
 [[func]]
 name = "msg_free_packets"
 addr = 0x449636
-size = 0x113
+size = 0x38
+
+[[func]]
+name = "msg_wait_for_turns"
+addr = 0x44966E
+size = 0xDB
 
 [[func]]
 name = "run_delta_info"
@@ -6055,7 +6110,12 @@ size = 0xA2
 [[func]]
 name = "init_activate_window"
 addr = 0x44D53C
-size = 0x80
+size = 0x5A
+
+[[func]]
+name = "WindowProc"
+addr = 0x44D596
+size = 0x26
 
 [[func]]
 name = "SetWindowProc"
@@ -6235,7 +6295,17 @@ size = 0x63
 [[func]]
 name = "gamemenu_on"
 addr = 0x44E435
-size = 0x77
+size = 0x29
+
+[[func]]
+name = "gamemenu_update_single"
+addr = 0x44E45E
+size = 0x3E
+
+[[func]]
+name = "gamemenu_update_multi"
+addr = 0x44E49C
+size = 0x10
 
 [[func]]
 name = "gamemenu_off"
@@ -7415,7 +7485,12 @@ size = 0xB
 [[func]]
 name = "nthread_start"
 addr = 0x45B025
-size = 0x205
+size = 0x187
+
+[[func]]
+name = "nthread_handler"
+addr = 0x45B1AC
+size = 0x7E
 
 [[func]]
 name = "nthread_cleanup"

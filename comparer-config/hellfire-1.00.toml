@@ -5600,7 +5600,12 @@ size = 0x80
 [[func]]
 name = "msg_free_packets"
 addr = 0x445AE6
-size = 0xFC
+size = 0x2C
+
+[[func]]
+name = "msg_wait_for_turns"
+addr = 0x445B12
+size = 0xD0
 
 [[func]]
 name = "run_delta_info"

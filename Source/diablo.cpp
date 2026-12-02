@@ -606,6 +606,9 @@ static void diablo_reload_process(HINSTANCE hInstance)
 	PROCESS_INFORMATION pi;
 	char szReload[MAX_PATH + 16];
 	char szFileName[MAX_PATH] = "";
+#ifdef HELLFIRE
+	char szDiablo[MAX_PATH + 16];
+#endif
 
 	GetModuleFileName(hInstance, szFileName, sizeof(szFileName));
 	wsprintf(szReload, "Reload-%s", szFileName);
@@ -626,6 +629,10 @@ static void diablo_reload_process(HINSTANCE hInstance)
 	if (hMap == NULL) {
 		return;
 	}
+#ifdef HELLFIRE
+	strcpy(szDiablo, "Reload-Diablo");
+	CreateFileMapping(INVALID_HANDLE_VALUE, NULL, SEC_COMMIT | PAGE_READWRITE, 0, dwSize, szDiablo);
+#endif
 	plMap = (long *)MapViewOfFile(hMap, FILE_MAP_ALL_ACCESS, 0, 0, dwSize);
 	if (plMap == NULL) {
 		return;

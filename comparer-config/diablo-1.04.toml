@@ -749,7 +749,17 @@ size = 0x2AE
 [[func]]
 name = "PosOkMonst"
 addr = 0x40BC94
-size = 0x361
+size = 0x10C
+
+[[func]]
+name = "PosOkMonst2"
+addr = 0x40BDA0
+size = 0xF0
+
+[[func]]
+name = "PosOkMonst3"
+addr = 0x40BE90
+size = 0x165
 
 [[func]]
 name = "IsSkel"
@@ -824,7 +834,12 @@ size = 0x3C
 [[func]]
 name = "msg_free_packets"
 addr = 0x40C77E
-size = 0x121
+size = 0x38
+
+[[func]]
+name = "msg_wait_for_turns"
+addr = 0x40C7B6
+size = 0xE9
 
 [[func]]
 name = "run_delta_info"
@@ -2354,7 +2369,12 @@ size = 0xB
 [[func]]
 name = "nthread_start"
 addr = 0x41DA1E
-size = 0x205
+size = 0x187
+
+[[func]]
+name = "nthread_handler"
+addr = 0x41DBA5
+size = 0x7E
 
 [[func]]
 name = "nthread_cleanup"
@@ -3539,7 +3559,12 @@ size = 0x62
 [[func]]
 name = "PkwareCompress"
 addr = 0x428D87
-size = 0xD0
+size = 0x9C
+
+[[func]]
+name = "PkwareBufferRead"
+addr = 0x428E23
+size = 0x34
 
 [[func]]
 name = "PkwareBufferWrite"
@@ -4358,8 +4383,8 @@ size = 0xD
 
 [[func]]
 name = "app_fatal"
-addr = 0x433F8A
-size = 0x33
+addr = 0x433F85
+size = 0x38
 
 [[func]]
 name = "MsgBox"
@@ -4484,7 +4509,12 @@ size = 0xA2
 [[func]]
 name = "init_activate_window"
 addr = 0x434CF9
-size = 0x80
+size = 0x5A
+
+[[func]]
+name = "WindowProc"
+addr = 0x434D53
+size = 0x26
 
 [[func]]
 name = "SetWindowProc"
@@ -4694,7 +4724,12 @@ size = 0x8D
 [[func]]
 name = "game_2_ui_class"
 addr = 0x43604D
-size = 0xC0
+size = 0x16
+
+[[func]]
+name = "pfile_ui_set_hero_infos"
+addr = 0x436063
+size = 0xAA
 
 [[func]]
 name = "pfile_open_save_archive"
@@ -4704,17 +4739,32 @@ size = 0x41
 [[func]]
 name = "pfile_archive_contains_game"
 addr = 0x43622C
-size = 0x84
+size = 0x3D
+
+[[func]]
+name = "pfile_ui_set_class_stats"
+addr = 0x436269
+size = 0x47
 
 [[func]]
 name = "pfile_get_player_class"
 addr = 0x4362B0
-size = 0x107
+size = 0xF
+
+[[func]]
+name = "pfile_ui_save_create"
+addr = 0x4362BF
+size = 0xF8
 
 [[func]]
 name = "pfile_get_file_name"
 addr = 0x4363B7
-size = 0xA6
+size = 0x5B
+
+[[func]]
+name = "pfile_delete_save"
+addr = 0x436412
+size = 0x4B
 
 [[func]]
 name = "GetTempLevelNames"
@@ -7239,7 +7289,12 @@ size = 0xDE
 [[func]]
 name = "diablo_init_screen"
 addr = 0x45860F
-size = 0x72
+size = 0x50
+
+[[func]]
+name = "diablo_TopLevelExceptionFilter"
+addr = 0x45865F
+size = 0x22
 
 [[func]]
 name = "diablo_find_window"
@@ -7249,7 +7304,17 @@ size = 0x47
 [[func]]
 name = "PressEscKey"
 addr = 0x4586C8
-size = 0x485
+size = 0xA9
+
+[[func]]
+name = "DisableInputWndProc"
+addr = 0x458771
+size = 0xEF
+
+[[func]]
+name = "GM_Game"
+addr = 0x458860
+size = 0x2ED
 
 [[func]]
 name = "LeftMouseDown"
@@ -8524,7 +8589,12 @@ size = 0x20D
 [[func]]
 name = "play_movie"
 addr = 0x467A5F
-size = 0x16F
+size = 0x10A
+
+[[func]]
+name = "MovieWndProc"
+addr = 0x467B69
+size = 0x65
 
 [[func]]
 name = "dx_init"
@@ -8754,7 +8824,17 @@ size = 0x10B
 [[func]]
 name = "gamemenu_on"
 addr = 0x46B01E
-size = 0x7A
+size = 0x29
+
+[[func]]
+name = "gamemenu_update_single"
+addr = 0x46B047
+size = 0x41
+
+[[func]]
+name = "gamemenu_update_multi"
+addr = 0x46B088
+size = 0x10
 
 [[func]]
 name = "gamemenu_off"

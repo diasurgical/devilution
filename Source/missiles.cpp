@@ -3686,7 +3686,7 @@ int Sentfire(int i, int sx, int sy)
 	return ex;
 }
 
-#if !defined(_DEBUG) && !defined(HELLFIRE)
+#if !defined(_DEBUG) && !defined(HELLFIRE) && VERSION >= 109
 void TriggerBreak()
 {
 }
