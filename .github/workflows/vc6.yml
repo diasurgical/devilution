@@ -92,45 +92,27 @@ jobs:
             -e SDK_LIB_DIR=/opt/golden/lib/psdk2000-11 -e PKWARE_LIB=/opt/golden/lib/IMPLODE.LIB \
             -e PE_TIMESTAMP=1 "$RIIVAAJA"
 
-      # No artifact: a match is the retail executable.
+      # The executable stays here: a match is the retail executable.
       - name: Compare with retail
         run: |
+          mkdir -p result
           if cmp -s Diablo.exe "$BUNDLE/golden/retail/diablo-1.09b.exe"; then
-            echo "byte-exact" > accuracy.txt
+            echo '{"byte_exact": true, "md5": ""}' > result/byte-exact.json
+            echo "**Diablo 1.09b:** byte-exact" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "not byte-exact ($(md5sum < Diablo.exe | cut -c1-32))" > accuracy.txt
+            md5=$(md5sum < Diablo.exe | cut -c1-32)
+            echo '{"byte_exact": false, "md5": "'"$md5"'"}' > result/byte-exact.json
+            echo "**Diablo 1.09b:** not byte-exact ($md5)" >> "$GITHUB_STEP_SUMMARY"
           fi
-          echo "**Diablo 1.09b:** $(cat accuracy.txt)" >> "$GITHUB_STEP_SUMMARY"
 
-      # The previous master result, for the landmarks in the Discord message
-      - name: Previous result
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: actions/cache/restore@v4
+      - uses: actions/upload-artifact@v4
         with:
-          path: previous-accuracy.txt
-          key: byte-exact-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: byte-exact-
-
-      # Only when it becomes (or stops being) byte-exact
-      - name: Notify Discord
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          MILESTONES_ONLY: 1
-        run: .github/scripts/are-we-d1-yet.sh "$(cat accuracy.txt)" "$DISCORD_WEBHOOK" "Diablo 1.09b" "$(cat previous-accuracy.txt 2>/dev/null)"
-
-      - name: Save result
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        run: cp accuracy.txt previous-accuracy.txt
-
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: actions/cache/save@v4
-        with:
-          path: previous-accuracy.txt
-          key: byte-exact-${{ github.run_id }}-${{ github.run_attempt }}
+          name: result-byte-exact
+          path: result/byte-exact.json
 
       - name: Fail unless byte-exact
-        run: test "$(cat accuracy.txt)" = byte-exact
+        run: |
+          grep -q '"byte_exact": true' result/byte-exact.json
 
   accuracy:
     name: accuracy (${{ matrix.name }})
@@ -165,19 +147,16 @@ jobs:
             make_env: ""
             exe: Diablo.exe
             orig: diablo-1.09b.exe
-            notify: true
           - name: Spawn 1.09b
             config: spawn
             make_env: "-e SPAWN=1"
             exe: Diablo.exe
             orig: spawn-1.09b.exe
-            notify: true
           - name: Hellfire 1.01
             config: hellfire
             make_env: "-e HELLFIRE=1"
             exe: hellfire.exe
             orig: hellfire-1.01.exe
-            notify: true
     steps:
       - uses: actions/checkout@v4
 
@@ -225,35 +204,55 @@ jobs:
 
       - name: Compare
         run: |
-          .github/scripts/status.sh orig_full.asm compare_full.asm
-          echo "**${{ matrix.name }}:** $(cat accuracy.txt)" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p result
+          line=$(.github/scripts/status.py orig_full.asm compare_full.asm "${{ matrix.name }}" result/${{ matrix.config }}.json)
+          echo "**${{ matrix.name }}:** $line" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
           name: compare_full-${{ matrix.config }}
           path: compare_full.asm
 
-      # The previous master result, for the landmarks in the Discord message
-      - name: Previous result
-        if: matrix.notify && github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: actions/cache/restore@v4
+      - uses: actions/upload-artifact@v4
         with:
-          path: previous-accuracy.txt
-          key: accuracy-${{ matrix.config }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: accuracy-${{ matrix.config }}-
+          name: result-${{ matrix.config }}
+          path: result/${{ matrix.config }}.json
+
+  # One Discord message for all builds, with the landmarks reached since the
+  # previous master run.
+  notify:
+    needs: [byte-exact, accuracy]
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: result
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: previous
+          key: results-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: results-
 
       - name: Notify Discord
-        if: matrix.notify && github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: .github/scripts/are-we-d1-yet.sh "$(cat accuracy.txt)" "$DISCORD_WEBHOOK" "${{ matrix.name }}" "$(cat previous-accuracy.txt 2>/dev/null)"
+        run: |
+          mkdir -p previous
+          .github/scripts/discord.py result previous \
+            "diablo-1.04=Diablo 1.04" "diablo-1.05=Diablo 1.05" "diablo-1.07=Diablo 1.07" \
+            "diablo-1.08=Diablo 1.08" "diablo=Diablo 1.09b" "spawn=Spawn 1.09b" "hellfire=Hellfire 1.01"
 
-      - name: Save result
-        if: matrix.notify && github.event_name == 'push' && github.ref == 'refs/heads/master'
-        run: cp accuracy.txt previous-accuracy.txt
+      # A build without a result this time keeps its previous one.
+      - name: Keep the results
+        run: cp result/*.json previous/ || true
 
-      - if: matrix.notify && github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: actions/cache/save@v4
+      - uses: actions/cache/save@v4
         with:
-          path: previous-accuracy.txt
-          key: accuracy-${{ matrix.config }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: previous
+          key: results-${{ github.run_id }}-${{ github.run_attempt }}
