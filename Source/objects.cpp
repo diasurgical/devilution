@@ -412,8 +412,8 @@ void ClrAllObjects()
 #ifdef HELLFIRE
 	memset(objectactive, 0, sizeof(objectactive));
 #endif
-	trapdir = 0;
 	trapid = 1;
+	trapdir = 0;
 	leverid = 1;
 }
 

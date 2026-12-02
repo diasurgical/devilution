@@ -2350,9 +2350,7 @@ BOOL CanPut(int x, int y)
 			return FALSE;
 	}
 
-	if (currlevel == 0 && dMonster[x][y] != 0)
-		return FALSE;
-	if (currlevel == 0 && dMonster[x + 1][y + 1] != 0)
+	if ((currlevel == 0 && dMonster[x][y] != 0) || (currlevel == 0 && dMonster[x + 1][y + 1] != 0))
 		return FALSE;
 
 	return TRUE;

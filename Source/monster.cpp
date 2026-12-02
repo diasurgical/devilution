@@ -586,6 +586,8 @@ void InitMonster(int i, int rd, int mtype, int x, int y)
 	if (gnDifficulty == DIFF_NIGHTMARE) {
 #ifdef HELLFIRE
 		monster[i]._mmaxhp = 3 * monster[i]._mmaxhp + ((gbMaxPlayers != 1 ? 100 : 50) << 6);
+#elif VERSION < 107
+		monster[i]._mmaxhp = 3 * monster[i]._mmaxhp + 100;
 #else
 		monster[i]._mmaxhp = 3 * monster[i]._mmaxhp + 64;
 #endif
@@ -607,6 +609,8 @@ void InitMonster(int i, int rd, int mtype, int x, int y)
 	    if (gnDifficulty == DIFF_HELL) {
 #ifdef HELLFIRE
 		monster[i]._mmaxhp = 4 * monster[i]._mmaxhp + ((gbMaxPlayers != 1 ? 200 : 100) << 6);
+#elif VERSION < 107
+		monster[i]._mmaxhp = 4 * monster[i]._mmaxhp + 200;
 #else
 		monster[i]._mmaxhp = 4 * monster[i]._mmaxhp + 192;
 #endif
@@ -1347,8 +1351,8 @@ void NewMonsterAnim(int i, AnimStruct &anim, int md)
 	MonsterStruct *Monst = &monster[i];
 	Monst->_mAnimData = anim.Data[md];
 	Monst->_mAnimLen = anim.Frames;
-	Monst->_mAnimCnt = 0;
 	Monst->_mAnimFrame = 1;
+	Monst->_mAnimCnt = 0;
 	Monst->_mAnimDelay = anim.Rate;
 	Monst->_mFlags &= ~(MFLAG_LOCK_ANIMATION | MFLAG_ALLOW_SPECIAL);
 	Monst->_mdir = md;

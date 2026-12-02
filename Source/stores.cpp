@@ -282,8 +282,8 @@ void DrawSSlider(int y1, int y2)
 
 void DrawSTextHelp()
 {
-	stextsel = -1;
 	stextsize = TRUE;
+	stextsel = -1;
 }
 
 void ClearSText(int s, int e)
@@ -2288,9 +2288,9 @@ void S_WitchEnter()
 {
 	switch (stextsel) {
 	case 12:
-		stextlhold = 12;
 		talker = 6;
 		stextshold = STORE_WITCH;
+		stextlhold = 12;
 		gossipstart = TEXT_ADRIA2;
 		gossipend = TEXT_ADRIA13;
 		StartStore(STORE_GOSSIP);
@@ -2611,9 +2611,9 @@ void S_HealerEnter()
 {
 	switch (stextsel) {
 	case 12:
-		stextlhold = 12;
 		talker = 1;
 		stextshold = STORE_HEALER;
+		stextlhold = 12;
 		gossipstart = TEXT_PEPIN2;
 		gossipend = TEXT_PEPIN11;
 		StartStore(STORE_GOSSIP);
@@ -2679,9 +2679,9 @@ void S_StoryEnter()
 {
 	switch (stextsel) {
 	case 12:
-		stextlhold = 12;
 		talker = 4;
 		stextshold = STORE_STORY;
+		stextlhold = 12;
 		gossipstart = TEXT_STORY2;
 		gossipend = TEXT_STORY11;
 		StartStore(STORE_GOSSIP);
@@ -2759,9 +2759,9 @@ void S_TavernEnter()
 {
 	switch (stextsel) {
 	case 12:
-		stextlhold = 12;
 		talker = 3;
 		stextshold = STORE_TAVERN;
+		stextlhold = 12;
 		gossipstart = TEXT_OGDEN2;
 		gossipend = TEXT_OGDEN10;
 		StartStore(STORE_GOSSIP);
@@ -2776,9 +2776,9 @@ void S_BarmaidEnter()
 {
 	switch (stextsel) {
 	case 12:
-		stextlhold = 12;
 		talker = 7;
 		stextshold = STORE_BARMAID;
+		stextlhold = 12;
 		gossipstart = TEXT_GILLIAN2;
 		gossipend = TEXT_GILLIAN10;
 		StartStore(STORE_GOSSIP);
@@ -2793,9 +2793,9 @@ void S_DrunkEnter()
 {
 	switch (stextsel) {
 	case 12:
-		stextlhold = 12;
 		talker = 5;
 		stextshold = STORE_DRUNK;
+		stextlhold = 12;
 		gossipstart = TEXT_FARNHAM2;
 		gossipend = TEXT_FARNHAM13;
 		StartStore(STORE_GOSSIP);

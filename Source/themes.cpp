@@ -399,8 +399,8 @@ void InitThemes()
 {
 	int i, j;
 
-	zharlib = -1;
 	numthemes = 0;
+	zharlib = -1;
 	armorFlag = TRUE;
 	bFountainFlag = TRUE;
 	cauldronFlag = TRUE;

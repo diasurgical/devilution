@@ -359,38 +359,38 @@ void InitL4Triggers()
 
 void InitSKingTriggers()
 {
-	trigflag = FALSE;
 	numtrigs = 1;
 	trigs[0]._tx = 82;
 	trigs[0]._ty = 42;
 	trigs[0]._tmsg = WM_DIABRTNLVL;
+	trigflag = FALSE;
 }
 
 void InitSChambTriggers()
 {
-	trigflag = FALSE;
 	numtrigs = 1;
 	trigs[0]._tx = 70;
 	trigs[0]._ty = 39;
 	trigs[0]._tmsg = WM_DIABRTNLVL;
+	trigflag = FALSE;
 }
 
 void InitPWaterTriggers()
 {
-	trigflag = FALSE;
 	numtrigs = 1;
 	trigs[0]._tx = 30;
 	trigs[0]._ty = 83;
 	trigs[0]._tmsg = WM_DIABRTNLVL;
+	trigflag = FALSE;
 }
 
 void InitVPTriggers()
 {
-	trigflag = FALSE;
 	numtrigs = 1;
 	trigs[0]._tx = 35;
 	trigs[0]._ty = 32;
 	trigs[0]._tmsg = WM_DIABRTNLVL;
+	trigflag = FALSE;
 }
 
 BOOL ForceTownTrig()

@@ -2546,9 +2546,9 @@ int GetDirection(int x1, int y1, int x2, int y2)
  */
 void SetRndSeed(int s)
 {
-	SeedCount = 0;
 	sglGameSeed = s;
 	orgseed = s;
+	SeedCount = 0;
 }
 
 /**

@@ -814,9 +814,9 @@ void SetAutomapView(int x, int y)
  */
 void AutomapZoomReset()
 {
+	AmLine64 = (AutoMapScale << 6) / 100;
 	AutoMapXOfs = 0;
 	AutoMapYOfs = 0;
-	AmLine64 = (AutoMapScale << 6) / 100;
 	AmLine32 = AmLine64 >> 1;
 	AmLine16 = AmLine32 >> 1;
 	AmLine8 = AmLine16 >> 1;

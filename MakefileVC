@@ -44,8 +44,11 @@ endif
 
 VERSION ?= 109
 
-# Hellfire 1.01 and Diablo 1.07 were built with VC5 SP3 alone (CL, C1XX and C2 11.00.7303, LINK 5.10)
+# Hellfire 1.01, Diablo 1.05 and 1.07 were built with VC5 SP3 alone (CL, C1XX and C2 11.00.7303, LINK 5.10)
 ifeq ($(HELLFIRE),1)
+	VC5_BUILD = 1
+endif
+ifeq ($(VERSION),105)
 	VC5_BUILD = 1
 endif
 ifeq ($(VERSION),107)
@@ -94,6 +97,11 @@ ifneq ($(MAP),)
 endif
 
 CFLAGS += /D "VERSION=$(VERSION)"
+
+ifeq ($(VERSION),105)
+# Diablo 1.05 was optimised for speed, inlining any suitable function
+	CFLAGS := $(subst /O1,/O2 /Ob2,$(CFLAGS))
+endif
 
 ifeq ($(VERSION),108)
 ifneq ($(HELLFIRE),1)
