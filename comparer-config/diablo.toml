@@ -5928,7 +5928,7 @@ addr = 0x43F999
 size = 0x4C
 
 [[func]]
-name = "EXTERNMESSAGE::Delete"
+name = "TDeletable<EXTERNMESSAGE>::Delete"
 addr = 0x43F9E5
 size = 0x2F
 
