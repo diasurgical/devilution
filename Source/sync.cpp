@@ -15,7 +15,7 @@ int sgnSyncPInv = 0;
 
 static void sync_one_monster()
 {
-	int i, m;
+	int m, i;
 
 	for (i = 0; i < nummonsters; i++) {
 		m = monstactive[i];

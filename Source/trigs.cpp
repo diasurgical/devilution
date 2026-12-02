@@ -164,7 +164,7 @@ void InitTownTriggers()
 
 void InitL1Triggers()
 {
-	int i, j;
+	int j, i;
 
 	numtrigs = 0;
 #ifdef HELLFIRE

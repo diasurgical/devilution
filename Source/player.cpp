@@ -252,13 +252,13 @@ void SetPlayerGPtrs(BYTE *pData, BYTE **pAnim)
 
 void LoadPlrGFX(int pnum, player_graphic gfxflag)
 {
-	char prefix[16];
-	char pszName[256];
-	const char *szCel;
-	PlayerStruct *p;
 	const char *cs;
-	BYTE *pData, *pAnim;
+	char pszName[256];
 	DWORD i;
+	BYTE *pData, *pAnim;
+	PlayerStruct *p;
+	const char *szCel;
+	char prefix[16];
 
 	if ((DWORD)pnum >= MAX_PLRS) {
 		app_fatal("LoadPlrGFX: illegal player %d", pnum);
@@ -1331,7 +1331,7 @@ BOOL PlrDirOK(int pnum, int dir)
 
 void PlrClrTrans(int x, int y)
 {
-	int i, j;
+	int j, i;
 
 	for (i = y - 1; i <= y + 1; i++) {
 		for (j = x - 1; j <= x + 1; j++) {
@@ -1342,7 +1342,7 @@ void PlrClrTrans(int x, int y)
 
 void PlrDoTrans(int x, int y)
 {
-	int i, j;
+	int j, i;
 
 	if (leveltype != DTYPE_CATHEDRAL && leveltype != DTYPE_CATACOMBS) {
 		TransList[1] = TRUE;
@@ -1478,7 +1478,7 @@ void PM_ChangeLightOff(int pnum)
 
 void PM_ChangeOffset(int pnum)
 {
-	int px, py;
+	int py, px;
 
 	if ((DWORD)pnum >= MAX_PLRS) {
 		app_fatal("PM_ChangeOffset: illegal player %d", pnum);
@@ -1996,8 +1996,7 @@ void RespawnDeadItem(ItemStruct *itm, int x, int y)
 
 static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 {
-	int x, y;
-	int i, j, k;
+	int x, y, i, k, j;
 
 	if (itm->_itype == ITYPE_NONE)
 		return;
@@ -2321,7 +2320,7 @@ void StripTopGold(int pnum)
 #endif
 void SyncPlrKill(int pnum, int earflag)
 {
-	int ma, i;
+	int i, ma;
 
 #ifdef HELLFIRE
 	if (plr[pnum]._pHitPoints <= 0 && currlevel == 0) {
@@ -3723,8 +3722,7 @@ BOOL PM_DoNewLvl(int pnum)
 
 void CheckNewPath(int pnum)
 {
-	int i, x, y, d;
-	int xvel3, xvel, yvel;
+	int xvel, d, y, i, x, xvel3, yvel;
 
 	if ((DWORD)pnum >= MAX_PLRS) {
 		app_fatal("CheckNewPath: illegal player %d", pnum);
@@ -4067,7 +4065,7 @@ BOOL PlrDeathModeOK(int p)
 void ValidatePlayer()
 {
 	__int64 msk;
-	int gt, pc, i, b;
+	int gt, b, pc, i;
 
 	msk = 0;
 

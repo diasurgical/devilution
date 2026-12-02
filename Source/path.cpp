@@ -47,7 +47,7 @@ int numstack;
 int FindPath(BOOL (*PosOk)(int, int, int), int PosOkArg, int sx, int sy, int dx, int dy, char *path)
 {
 	PATHNODE *path_start, *next_node, *current;
-	int path_length, i;
+	int i, path_length;
 
 	// clear all nodes, create root nodes for the visited/frontier linked lists
 	numpnodes = 0;
@@ -322,9 +322,8 @@ void path_next_node(PATHNODE *pPath)
  */
 void path_set_coords(PATHNODE *pPath)
 {
-	PATHNODE *PathOld;
-	PATHNODE *PathAct;
 	int i;
+	PATHNODE *PathAct, *PathOld;
 
 	path_push_active_step(pPath);
 	while (numstack) {

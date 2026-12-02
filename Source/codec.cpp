@@ -21,11 +21,11 @@ static void j_SHA1Clear()
 
 static void codec_init_key(int unused, const char *pszPassword)
 {
-	int i, ch, n;
-	char key[136]; // last 64 bytes are the SHA1
-	char pw[64];
 	char digest[SHA1HashSize];
 	char *keyInit;
+	int n, ch, i;
+	char pw[64];
+	char key[136]; // last 64 bytes are the SHA1
 
 	srand(0x7058);
 

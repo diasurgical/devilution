@@ -1035,7 +1035,7 @@ static void DRLG_L3FillSingles()
 
 static void DRLG_L3FillStraights()
 {
-	int i, j, xc, xs, yc, ys, k, rv;
+	int xc, yc, ys, rv, xs, j, k, i;
 
 	for (j = 0; j < DMAXY - 1; j++) {
 		xs = 0;
@@ -1176,11 +1176,9 @@ static void DRLG_L3MakeMegas()
 
 static void DRLG_L3River()
 {
-	int rx, ry, px, py, dir, pdir, nodir, nodir2, dircheck;
-	int river[3][100];
-	int rivercnt, riveramt;
-	int i, trys, found, bridge, lpcnt;
+	int found, nodir, i, nodir2, rx, pdir, lpcnt, trys, py, px;
 	BOOL bail;
+	int bridge, dircheck, riveramt, ry, river[3][100], rivercnt, dir;
 
 	rivercnt = 0;
 	bail = FALSE;
@@ -1612,8 +1610,9 @@ static void DRLG_L3PoolFix()
 
 static BOOL DRLG_L3PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int ldir)
 {
-	int sx, sy, sw, sh, xx, yy, i, ii, numt, trys;
+	int sx, sy, trys, i, sw;
 	BOOL found;
+	int yy, sh, xx, ii, numt;
 
 	sw = miniset[0];
 	sh = miniset[1];
@@ -2172,8 +2171,9 @@ static void DRLG_L3Wood()
 
 BOOL DRLG_L3Anvil()
 {
-	int sx, sy, sw, sh, xx, yy, ii, trys;
+	int xx, ii, sx, sw, trys, sy;
 	BOOL found;
+	int sh, yy;
 
 	sw = L3ANVIL[0];
 	sh = L3ANVIL[1];
@@ -2233,7 +2233,7 @@ BOOL DRLG_L3Anvil()
 
 void FixL3Warp()
 {
-	int i, j;
+	int j, i;
 
 	for (j = 0; j < DMAXY; j++) {
 		for (i = 0; i < DMAXX; i++) {
@@ -2318,8 +2318,10 @@ BOOL DRLG_L3Lockout()
 
 static void DRLG_L3(int entry)
 {
-	int x1, y1, x2, y2, i, j;
-	BOOL found, genok;
+	BOOL genok;
+	int y2;
+	BOOL found;
+	int i, j, x1, x2, y1;
 
 	lavapool = FALSE;
 
@@ -2758,8 +2760,9 @@ void CreateL3Dungeon(DWORD rseed, int entry)
 
 void LoadL3Dungeon(const char *sFileName, int vx, int vy)
 {
-	int i, j, rw, rh;
+	int i, rh;
 	BYTE *pLevelMap, *lm;
+	int j, rw;
 
 	InitL3Dungeon();
 	dminx = 16;

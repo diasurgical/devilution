@@ -511,11 +511,11 @@ void DrawWarLord(int x, int y)
 
 void DrawSChamber(int q, int x, int y)
 {
-	int i, j;
-	int rw, rh;
-	int xx, yy;
-	BYTE *sp, *setp;
-	int v;
+	int xx;
+	BYTE *sp;
+	int i, rw;
+	BYTE *setp;
+	int j, v, rh, yy;
 
 	setp = LoadFileInMem("Levels\\L2Data\\Bonestr1.DUN", NULL);
 	rw = *setp;
@@ -572,8 +572,7 @@ void DrawLTBanner(int x, int y)
 
 void DrawBlind(int x, int y)
 {
-	int rw, rh;
-	int i, j;
+	int rw, i, j, rh;
 	BYTE *sp, *setp;
 
 	setp = LoadFileInMem("Levels\\L2Data\\Blind1.DUN", NULL);
@@ -598,8 +597,7 @@ void DrawBlind(int x, int y)
 
 void DrawBlood(int x, int y)
 {
-	int rw, rh;
-	int i, j;
+	int rw, i, rh, j;
 	BYTE *sp, *setp;
 
 	setp = LoadFileInMem("Levels\\L2Data\\Blood2.DUN", NULL);
@@ -826,8 +824,9 @@ void ResyncQuests()
 
 void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 {
-	int len, width, off, i, k, s;
+	int width, i;
 	BYTE c;
+	int k, s, len, off;
 
 	s = SStringY[y];
 	off = x + nBuffWTbl[SStringY[y] + 44 + SCREEN_Y] + 32 + SCREEN_X;
@@ -859,7 +858,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 
 void DrawQuestLog()
 {
-	int y, i;
+	int i, y;
 
 	PrintQLString(0, 2, TRUE, "Quest Log", 3);
 	CelDraw(64, 511, pQLogCel, 1, 320);
@@ -933,7 +932,7 @@ void QuestlogEnter()
 
 void QuestlogESC()
 {
-	int y, i;
+	int i, y;
 
 	y = (MouseY - 32) / 12;
 	if (numqlines) {

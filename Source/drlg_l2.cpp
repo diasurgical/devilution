@@ -1626,8 +1626,9 @@ int Patterns[100][10] = {
 
 static BOOL DRLG_L2PlaceMiniSet(BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int ldir)
 {
-	int sx, sy, sw, sh, xx, yy, i, ii, numt, bailcnt;
+	int sy, i, ii, sw, sh, bailcnt, numt;
 	BOOL found;
+	int xx, yy, sx;
 
 	sw = miniset[0];
 	sh = miniset[1];
@@ -1712,8 +1713,9 @@ static BOOL DRLG_L2PlaceMiniSet(BYTE *miniset, int tmin, int tmax, int cx, int c
 
 static void DRLG_L2PlaceRndSet(BYTE *miniset, int rndper)
 {
-	int sx, sy, sw, sh, xx, yy, ii, kk;
+	int kk, sy, xx, yy, sw, sh, ii;
 	BOOL found;
+	int sx;
 
 	sw = miniset[0];
 	sh = miniset[1];
@@ -2157,8 +2159,11 @@ static void GetHall(int *nX1, int *nY1, int *nX2, int *nY2, int *nHd)
 
 static void ConnectHall(int nX1, int nY1, int nX2, int nY2, int nHd)
 {
-	int nCurrd, nDx, nDy, nRp, nOrigX1, nOrigY1, fMinusFlag, fPlusFlag;
-	BOOL fDoneflag, fInroom;
+	int fPlusFlag;
+	BOOL fDoneflag;
+	int fMinusFlag;
+	BOOL fInroom;
+	int nOrigY1, nCurrd, nDy, nDx, nRp, nOrigX1;
 
 	fDoneflag = FALSE;
 	fMinusFlag = random_(0, 100);
@@ -2491,9 +2496,11 @@ static void DL2_KnockWalls(int x1, int y1, int x2, int y2)
 
 static BOOL DL2_FillVoids()
 {
-	int ii, jj, xx, yy, x1, x2, y1, y2;
-	BOOL xf1, xf2, yf1, yf2;
-	int to;
+	int yy;
+	BOOL xf1, yf2;
+	int jj, to, x2;
+	BOOL yf1, xf2;
+	int y1, ii, y2, x1, xx;
 
 	to = 0;
 	while (DL2_NumNoChar() > 700 && to < 100) {
@@ -2763,7 +2770,7 @@ static BOOL DL2_FillVoids()
 
 static BOOL CreateDungeon()
 {
-	int i, j, nHx1, nHy1, nHx2, nHy2, nHd, ForceH, ForceW;
+	int j, nHd, ForceH, nHy2, ForceW, i, nHx1, nHy1, nHx2;
 	BOOL ForceHW;
 
 	ForceW = 0;
@@ -2862,8 +2869,11 @@ static BOOL CreateDungeon()
 
 static void DRLG_L2Pass3()
 {
-	int i, j, xx, yy;
-	long v1, v2, v3, v4, lv;
+	int j;
+	long v3;
+	int xx, yy;
+	long v4, v1, v2, lv;
+	int i;
 
 	lv = 12 - 1;
 
@@ -3372,8 +3382,8 @@ static void DRLG_InitL2Vals()
 
 void LoadL2Dungeon(const char *sFileName, int vx, int vy)
 {
-	int i, j, rw, rh, pc;
 	BYTE *pLevelMap, *lm;
+	int rw, j, i, pc, rh;
 
 	InitDungeon();
 	DRLG_InitTrans();
@@ -3462,8 +3472,9 @@ void LoadL2Dungeon(const char *sFileName, int vx, int vy)
 
 void LoadPreL2Dungeon(const char *sFileName, int vx, int vy)
 {
-	int i, j, rw, rh;
+	int i, rw;
 	BYTE *pLevelMap, *lm;
+	int j, rh;
 
 	InitDungeon();
 	DRLG_InitTrans();

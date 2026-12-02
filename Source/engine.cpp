@@ -2304,9 +2304,7 @@ void engine_draw_pixel(int sx, int sy)
  */
 void DrawLine(int x0, int y0, int x1, int y1, BYTE col)
 {
-	int dx, dy, incr1, incr2, D, x, y, xend, c, pixels_left;
-	int sign_x, sign_y, step, i;
-	int x1_, y1_;
+	int x, dy, dx, y, pixels_left, incr1, c, incr2, step, sign_x, y1_, sign_y, xend, x1_, D, i;
 
 	dlcolor = col;
 
@@ -3782,8 +3780,9 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
  */
 void Cl2DrawOutline(char col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, int CelCap)
 {
-	int nDataStart, nDataSize;
+	int nDataStart;
 	BYTE *pRLEBytes;
+	int nDataSize;
 	DWORD *pFrameTable;
 
 	assert(gpBuffer != NULL);
@@ -3987,8 +3986,9 @@ void Cl2DrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSk
  */
 void Cl2DrawOutlineSafe(char col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, int CelCap)
 {
-	int nDataStart, nDataSize;
+	int nDataStart;
 	BYTE *pRLEBytes;
+	int nDataSize;
 	DWORD *pFrameTable;
 
 	assert(gpBuffer != NULL);
@@ -4038,8 +4038,9 @@ void Cl2DrawOutlineSafe(char col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
  */
 void Cl2DrawLightTblSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, int CelCap, char light)
 {
-	int nDataStart, nDataSize, idx, nSize;
+	int nDataSize, idx, nDataStart;
 	BYTE *pRLEBytes, *pDecodeTo;
+	int nSize;
 	DWORD *pFrameTable;
 
 	assert(gpBuffer != NULL);

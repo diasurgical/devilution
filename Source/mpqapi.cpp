@@ -72,8 +72,9 @@ static BOOL mpqapi_reg_load_modification_time(char *dst, int size)
 
 static BOOLEAN mpqapi_reg_store_modification_time(char *pbData, DWORD dwLen)
 {
-	char *pbCurrentData, *pbDataToXor;
+	char *pbDataToXor;
 	DWORD i;
+	char *pbCurrentData;
 
 	pbCurrentData = pbData;
 	if (dwLen >= 8) {
@@ -588,10 +589,9 @@ static void CloseMPQ(const char *pszArchive, BOOL bFree, DWORD dwChar)
 
 BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 {
-	DWORD dwFlagsAndAttributes;
-	DWORD key;
-	DWORD dwTemp;
+	DWORD key, dwTemp;
 	_FILEHEADER fhdr;
+	DWORD dwFlagsAndAttributes;
 
 	InitHash();
 	if (!mpqapi_set_hidden(pszArchive, hidden)) {

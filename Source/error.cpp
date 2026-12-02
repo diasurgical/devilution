@@ -100,8 +100,9 @@ void ClrDiabloMsg()
 
 void DrawDiabloMsg()
 {
-	int i, len, off, width, sx, sy;
+	int sx, i, off;
 	BYTE c;
+	int len, sy, width;
 
 	CelDraw(PANEL_X + 101, DIALOG_Y, pSTextSlidCels, 1, 12);
 	CelDraw(PANEL_X + 527, DIALOG_Y, pSTextSlidCels, 4, 12);

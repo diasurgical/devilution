@@ -1427,7 +1427,7 @@ void FreeMissiles2()
 
 void InitMissiles()
 {
-	int mi, src, i, j;
+	int i, j, mi, src;
 
 #ifdef HELLFIRE
 	AutoMapShowItems = FALSE;
@@ -2270,7 +2270,7 @@ void AddArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 
 void GetVileMissPos(int mi, int dx, int dy)
 {
-	int xx, yy, k, j, i;
+	int xx, yy, j, i, k;
 
 	for (k = 1; k < 50; k++) {
 		for (j = -k; j <= k; j++) {
@@ -2346,7 +2346,7 @@ void AddRndTeleport(int mi, int sx, int sy, int dx, int dy, int midir, char mien
 
 void AddFirebolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, int id, int dam)
 {
-	int i, mx, sp;
+	int mx, sp, i;
 
 	if (sx == dx && sy == dy) {
 		dx += XDirAdd[midir];
@@ -5346,7 +5346,7 @@ void MI_Rhino(int i)
 
 void mi_null_32(int i)
 {
-	int src, enemy, ax, ay, bx, by, cx, cy, j;
+	int bx, cx, src, ax, cy, enemy, j, ay, by;
 
 	GetMissilePos(i);
 	ax = missile[i]._mix;
@@ -5472,10 +5472,11 @@ void MI_Apoca(int i)
 
 void MI_Wave(int i)
 {
-	int sx, sy, sd, nxa, nxb, nya, nyb, dira, dirb;
-	int j, id, pn;
-	BOOL f1, f2;
-	int v1, v2;
+	int sd, nxa, pn, id, dirb, sy, nya, nxb, dira, v2, j;
+	BOOL f1;
+	int nyb;
+	BOOL f2;
+	int v1, sx;
 
 	f1 = FALSE;
 	f2 = FALSE;
@@ -5527,7 +5528,7 @@ void MI_Wave(int i)
 
 void MI_Nova(int i)
 {
-	int k, id, sx, sy, dir, en, sx1, sy1, dam;
+	int sy1, en, sx, dir, sx1, k, dam, id, sy;
 
 	sx1 = 0;
 	sy1 = 0;

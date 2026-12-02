@@ -256,8 +256,7 @@ static void init_strip_trailing_slash(char *path)
 static BOOL init_read_test_file(char *pszPath, const char *pszArchive, int dwPriority, HANDLE *phArchive)
 {
 	DWORD dwSize;
-	char *pszDrive, *pszRoot;
-	char szDrive[MAX_PATH];
+	char *pszRoot, *pszDrive, szDrive[MAX_PATH];
 
 	dwSize = GetLogicalDriveStrings(sizeof(szDrive), szDrive);
 	if (dwSize == 0 || dwSize > sizeof(szDrive)) {

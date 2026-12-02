@@ -595,7 +595,7 @@ BOOL ItemPlace(int xp, int yp)
 
 void AddInitItems()
 {
-	int x, y, i, j, rnd;
+	int i, x, y, j, rnd;
 
 #ifdef HELLFIRE
 	int curlv = items_get_currlevel();
@@ -1241,11 +1241,13 @@ void CalcPlrStaff(int p)
 
 void CalcSelfItems(int pnum)
 {
-	int i;
-	PlayerStruct *p;
+	int ma, da;
 	ItemStruct *pi;
-	BOOL sf, changeflag;
-	int sa, ma, da;
+	PlayerStruct *p;
+	BOOL changeflag;
+	int sa;
+	BOOL sf;
+	int i;
 
 	p = &plr[pnum];
 
@@ -1724,7 +1726,7 @@ void GetSuperItemSpace(int x, int y, char inum)
 
 void GetSuperItemLoc(int x, int y, int &xx, int &yy)
 {
-	int i, j, k;
+	int i, k, j;
 
 	for (k = 1; k < 50; k++) {
 		for (j = -k; j <= k; j++) {
@@ -1811,11 +1813,10 @@ void GetBookSpell(int i, int lvl)
 
 void GetStaffPower(int i, int lvl, int bs, BOOL onlygood)
 {
-	int l[256];
 	char istr[128];
-	int nl, j, preidx;
+	int nl, l[256], preidx;
 	BOOL addok;
-	int tmp;
+	int j, tmp;
 
 	tmp = random_(15, 10);
 	preidx = -1;
@@ -3080,7 +3081,7 @@ void CreateItem(int uid, int x, int y)
 
 void CreateRndItem(int x, int y, BOOL onlygood, BOOL sendmsg, BOOL delta)
 {
-	int idx, ii;
+	int ii, idx;
 
 #ifdef HELLFIRE
 	int curlv = items_get_currlevel();
@@ -3184,7 +3185,7 @@ void CreateRndUseful(int pnum, int x, int y, BOOL sendmsg)
 
 void CreateTypeItem(int x, int y, BOOL onlygood, int itype, int imisc, BOOL sendmsg, BOOL delta)
 {
-	int idx, ii;
+	int ii, idx;
 
 #ifdef HELLFIRE
 	int curlv = items_get_currlevel();
@@ -4911,8 +4912,7 @@ BOOL SmithItemOk(int i)
 
 int RndSmithItem(int lvl)
 {
-	int i, ri;
-	int ril[512];
+	int ri, i, ril[512];
 
 	ri = 0;
 	for (i = 1; AllItemsList[i].iLoc != ILOC_INVALID; i++) {
@@ -5257,8 +5257,7 @@ BOOL WitchItemOk(int i)
 
 int RndWitchItem(int lvl)
 {
-	int i, ri;
-	int ril[512];
+	int ri, i, ril[512];
 
 	ri = 0;
 	for (i = 1; AllItemsList[i].iLoc != ILOC_INVALID; i++) {
@@ -5397,8 +5396,7 @@ void SpawnWitch(int lvl)
 
 int RndBoyItem(int lvl)
 {
-	int i, ri;
-	int ril[512];
+	int ril[512], ri, i;
 
 	ri = 0;
 	for (i = 1; AllItemsList[i].iLoc != ILOC_INVALID; i++) {
@@ -5616,8 +5614,7 @@ BOOL HealerItemOk(int i)
 
 int RndHealerItem(int lvl)
 {
-	int i, ri;
-	int ril[512];
+	int ri, i, ril[512];
 
 	ri = 0;
 	for (i = 1; AllItemsList[i].iLoc != ILOC_INVALID; i++) {
@@ -6073,8 +6070,8 @@ void SetItemRecord(int nSeed, WORD wCI, int nIndex)
 
 void PutItemRecord(int nSeed, WORD wCI, int nIndex)
 {
-	int i;
 	DWORD dwTicks;
+	int i;
 
 	dwTicks = GetTickCount();
 

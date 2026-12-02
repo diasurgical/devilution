@@ -432,8 +432,9 @@ void town_draw_clipped_e_flag(BYTE *pBuff, int x, int y, int sx, int sy)
  */
 void town_draw_clipped_town(BYTE *pBuff, int sx, int sy, int dx, int dy, int eflag)
 {
-	int mi, px, py;
+	int py;
 	char bv;
+	int mi, px;
 
 	assert(gpBuffer);
 
@@ -650,8 +651,8 @@ void town_draw_clipped_e_flag_2(BYTE *pBuff, int x, int y, int row, int CelSkip,
  */
 void town_draw_clipped_town_2(BYTE *pBuff, int sx, int sy, int row, int CelSkip, int dx, int dy, int eflag)
 {
-	int mi, px, py;
 	char bv;
+	int mi, px, py;
 
 	if (dItem[sx][sy] != 0) {
 		bv = dItem[sx][sy] - 1;
@@ -724,7 +725,7 @@ void town_draw_clipped_town_2(BYTE *pBuff, int sx, int sy, int row, int CelSkip,
  */
 void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int eflag)
 {
-	int i, j, CelSkip;
+	int j, i, CelSkip;
 	BYTE *dst;
 	MICROS *pMap;
 
@@ -835,8 +836,8 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
  */
 void town_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, int sy)
 {
-	int i;
 	BYTE *dst;
+	int i;
 	MICROS *pMap;
 
 	dst = pBuff;

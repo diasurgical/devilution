@@ -101,11 +101,9 @@ void AddVileObjs()
 
 void DRLG_SetMapTrans(const char *sFileName)
 {
-	int x, y;
-	int i, j;
-	BYTE *pLevelMap;
-	BYTE *d;
 	DWORD dwOffset;
+	int i, x, j, y;
+	BYTE *pLevelMap, *d;
 
 	pLevelMap = LoadFileInMem(sFileName, NULL);
 	d = pLevelMap + 2;

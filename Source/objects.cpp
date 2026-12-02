@@ -325,7 +325,7 @@ void InitRndLocObj(int min, int max, int objtype)
 
 void InitRndLocBigObj(int min, int max, int objtype)
 {
-	int i, xp, yp, numobjs;
+	int i, yp, xp, numobjs;
 
 	numobjs = random_(140, max - min) + min;
 	for (i = 0; i < numobjs; i++) {
@@ -353,8 +353,9 @@ void InitRndLocBigObj(int min, int max, int objtype)
 
 void InitRndLocObj5x5(int min, int max, int objtype)
 {
+	int yp, xp;
 	DIABOOL exit;
-	int xp, yp, numobjs, i, cnt, m, n;
+	int m, cnt, n, numobjs, i;
 
 	numobjs = min + random_(139, max - min);
 	for (i = 0; i < numobjs; i++) {
@@ -442,7 +443,7 @@ void AddTortures()
 }
 void AddCandles()
 {
-	int tx, ty;
+	int ty, tx;
 
 	tx = quests[Q_PWATER]._qtx;
 	ty = quests[Q_PWATER]._qty;
@@ -454,8 +455,9 @@ void AddCandles()
 
 void AddBookLever(int lx1, int ly1, int lx2, int ly2, int x1, int y1, int x2, int y2, int msg)
 {
+	int xp, yp;
 	DIABOOL exit;
-	int xp, yp, ob, cnt, m, n;
+	int cnt, m, ob, n;
 
 	cnt = 0;
 	exit = FALSE;
@@ -728,8 +730,9 @@ void AddChestTraps()
 
 void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, int h, int leveridx)
 {
-	int rw, rh, i, j, oi, type;
+	int i;
 	BYTE *lm;
+	int oi, rw, rh, j, type;
 	long mapoff;
 
 	InitObjFlag = TRUE;
@@ -760,8 +763,7 @@ void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, i
 
 void LoadMapObjs(BYTE *pMap, int startx, int starty)
 {
-	int rw, rh;
-	int i, j;
+	int rw, i, j, rh;
 	BYTE *lm;
 	long mapoff;
 
@@ -913,7 +915,7 @@ void AddStoryBooks()
 
 void AddHookedBodies(int freq)
 {
-	int i, j, ii, jj;
+	int i, ii, jj, j;
 
 	for (j = 0; j < DMAXY; j++) {
 		jj = 16 + j * 2;
@@ -1162,12 +1164,13 @@ void InitObjects()
 
 void SetMapObjects(BYTE *pMap, int startx, int starty)
 {
-	int rw, rh;
 	int i, j;
-	BYTE *lm, *h;
 	long mapoff;
-	int fileload[56];
+	int rw;
 	char filestr[32];
+	int rh;
+	BYTE *h, *lm;
+	int fileload[56];
 
 	ClrAllObjects();
 	for (i = 0; i < 56; i++)
@@ -1917,7 +1920,7 @@ void Obj_Light(int i, int lr)
 
 void Obj_Circle(int i)
 {
-	int ox, oy, wx, wy;
+	int ox, wx, wy, oy;
 
 	ox = object[i]._ox;
 	oy = object[i]._oy;
@@ -2837,7 +2840,7 @@ void OperateL3RDoor(int pnum, int oi, DIABOOL sendflag)
 
 void OperateL3LDoor(int pnum, int oi, DIABOOL sendflag)
 {
-	int xp, yp;
+	int yp, xp;
 	DIABOOL dok;
 
 	if (object[oi]._oVar4 == 2) {
@@ -3022,10 +3025,10 @@ void OperateLever(int pnum, int i)
 
 void OperateBook(int pnum, int i)
 {
-	int j, oi;
-	int dx, dy;
+	int oi, j, dx, dy;
+	DIABOOL missile_added;
 	int otype;
-	DIABOOL do_add_missile, missile_added;
+	DIABOOL do_add_missile;
 
 	if (object[i]._oSelFlag == 0)
 		return;
@@ -3466,8 +3469,9 @@ void OperatePedistal(int pnum, int i)
 
 void TryDisarm(int pnum, int i)
 {
-	int j, oi, oti, trapdisper;
+	int j, oi, trapdisper;
 	DIABOOL checkflag;
+	int oti;
 
 	if (pnum == myplr)
 		NewCursor(CURSOR_HAND);
@@ -3510,12 +3514,14 @@ int ItemMiscIdIdx(int imiscid)
 
 void OperateShrine(int pnum, int i, int sType)
 {
-	int cnt;
-	int r, j;
-	DWORD lv, t;
-	int xx, yy;
-	int v1, v2, v3, v4;
-	unsigned __int64 spell, spells;
+	int yy, v4;
+	unsigned __int64 spell;
+	int v3;
+	DWORD t;
+	int j, v1, v2, cnt;
+	unsigned __int64 spells;
+	DWORD lv;
+	int r, xx;
 
 	if (dropGoldFlag) {
 		dropGoldFlag = FALSE;
@@ -5197,7 +5203,7 @@ void SyncL3Doors(int i)
 
 void SyncObjectAnim(int o)
 {
-	int i, index;
+	int index, i;
 
 	index = AllObjects[object[o]._otype].ofindex;
 	i = 0;

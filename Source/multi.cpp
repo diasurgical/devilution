@@ -352,8 +352,9 @@ static void multi_check_drop_player()
 
 static void multi_begin_timeout()
 {
-	int i, nTicks, nState, nLowestActive, nLowestPlayer;
+	int nState, nLowestActive, nLowestPlayer, i;
 	BYTE bGroupPlayers, bGroupCount;
+	int nTicks;
 
 	if (!sgbTimeout) {
 		return;

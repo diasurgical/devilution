@@ -99,8 +99,7 @@ BOOL TFit_Shrine(int i)
 
 BOOL TFit_Obj5(int t)
 {
-	int xp, yp;
-	int i, r, rs;
+	int xp, yp, i, rs, r;
 	BOOL found;
 
 	xp = 0;
@@ -355,7 +354,7 @@ BOOL SpecialThemeFit(int i, int t)
 
 BOOL CheckThemeRoom(int tv)
 {
-	int i, j, tarea;
+	int tarea, i, j;
 
 	for (i = 0; i < numtrigs; i++) {
 		if (dTransVal[trigs[i]._tx][trigs[i]._ty] == tv)

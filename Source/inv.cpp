@@ -204,9 +204,11 @@ void InvDrawSlotBack(int X, int Y, int W, int H)
  */
 void DrawInv()
 {
+	int ii;
 	BOOL invtest[NUM_INV_GRID_ELEM];
-	int frame, frame_width, color, screen_x, screen_y, i, j, ii;
+	int screen_y, color, j, frame_width;
 	BYTE *pBuff;
+	int i, frame, screen_x;
 
 	CelDraw(RIGHT_PANEL_X, 351 + SCREEN_Y, pInvCels, 1, 320);
 
@@ -732,7 +734,7 @@ void DrawInvBelt()
 
 BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 {
-	int i, j, xx, yy;
+	int j, i, xx, yy;
 	BOOL done;
 
 	done = TRUE;
@@ -1008,11 +1010,12 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 
 void CheckInvPaste(int pnum, int mx, int my)
 {
-	int r, sx, sy;
-	int i, j, xx, yy, ii;
-	BOOL done, done2h;
-	int il, cn, it, iv, ig, gt;
+	int i, ii, cn;
+	BOOL done;
+	int j, xx, sx;
 	ItemStruct tempitem;
+	BOOL done2h;
+	int r, ig, il, gt, iv, sy, it, yy;
 
 	SetICursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	i = mx + (icursW >> 1);
@@ -1484,10 +1487,10 @@ void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed, BOOL bId)
 
 void CheckInvCut(int pnum, int mx, int my)
 {
-	int r;
+	int iv, offs;
 	BOOL done;
+	int j, ig, r, i;
 	char ii;
-	int iv, i, j, offs, ig;
 
 	if (plr[pnum]._pmode > PM_WALK3) {
 		return;
@@ -2081,8 +2084,7 @@ void InvGetItem(int pnum, int ii)
 
 void AutoGetItem(int pnum, int ii)
 {
-	int i, idx;
-	int w, h;
+	int idx, w, i, h;
 	BOOL done;
 
 	if (dropGoldFlag) {
@@ -2394,11 +2396,8 @@ void DrawInvMsg(const char *msg)
 
 int InvPutItem(int pnum, int x, int y)
 {
+	int d, xp, l, yy, j, ii, yp, xx, i;
 	BOOL done;
-	int d, ii;
-	int i, j, l;
-	int xx, yy;
-	int xp, yp;
 
 	if (numitems >= MAXITEMS)
 		return -1;

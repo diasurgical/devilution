@@ -139,11 +139,13 @@ static void snd_set_volume(const char *key, int value)
 
 static BOOL sound_file_reload(TSnd *sound_file, LPDIRECTSOUNDBUFFER DSB)
 {
-	HANDLE file;
-	LPVOID buf1, buf2;
-	DWORD size1, size2;
-	BOOL rv;
+	DWORD size1;
 	HRESULT error_code;
+	BOOL rv;
+	LPVOID buf2;
+	HANDLE file;
+	DWORD size2;
+	LPVOID buf1;
 
 	if (DSB->Restore() != DS_OK)
 		return FALSE;
@@ -255,11 +257,13 @@ static void sound_CreateSoundBuffer(TSnd *sound_file)
 
 TSnd *sound_file_load(const char *path)
 {
+	TSnd *pSnd;
+	DWORD size2;
+	LPVOID buf2;
 	HANDLE file;
 	BYTE *wave_file;
-	TSnd *pSnd;
-	LPVOID buf1, buf2;
-	DWORD size1, size2;
+	LPVOID buf1;
+	DWORD size1;
 	HRESULT error_code;
 
 	if (!sglpDS)

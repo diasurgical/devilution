@@ -113,11 +113,12 @@ static void LoadPortal(int i)
  */
 void LoadGame(BOOL firstflag)
 {
-	int i, j;
-	DWORD dwLen;
+	int _nummonsters;
 	char szName[MAX_PATH];
+	int _ViewX, i, j, _numitems, _nummissiles, _ViewY;
+	DWORD dwLen;
+	int _nobjects;
 	BYTE *LoadBuff;
-	int _ViewX, _ViewY, _nummonsters, _numitems, _nummissiles, _nobjects;
 
 	FreeGameMem();
 	pfile_remove_temp_files();
@@ -388,7 +389,7 @@ static void SavePortal(int i)
 
 void SaveGame()
 {
-	int i, j;
+	int j, i;
 	char szName[MAX_PATH];
 
 	DWORD dwLen = codec_get_encoded_len(FILEBUFF);
@@ -632,10 +633,10 @@ void SaveLevel()
 
 void LoadLevel()
 {
-	int i, j;
 	DWORD dwLen;
 	char szName[MAX_PATH];
 	BYTE *LoadBuff;
+	int i, j;
 
 	GetPermLevelNames(szName);
 	LoadBuff = pfile_read(szName, &dwLen);

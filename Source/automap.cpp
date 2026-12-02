@@ -68,12 +68,12 @@ void InitAutomapOnce()
  */
 void InitAutomap()
 {
-	BYTE b1, b2;
+	int y, j;
+	BYTE b1, *pAFile, b2;
+	int x, i;
 	DWORD dwTiles;
-	int x, y;
-	BYTE *pAFile, *pTmp;
-	int i, j;
 	int d;
+	BYTE *pTmp;
 
 	j = 50;
 
@@ -647,10 +647,7 @@ static void DrawAutomapText()
  */
 void DrawAutomap()
 {
-	int cells;
-	int sx, sy;
-	int i, j;
-	int mapx, mapy;
+	int sx, i, mapy, j, mapx, cells, sy;
 
 	if (leveltype == DTYPE_TOWN) {
 		DrawAutomapText();

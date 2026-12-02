@@ -470,7 +470,7 @@ static void DrawHelpLine(int x, int y, char *text, char color)
 
 void DrawHelp()
 {
-	int i, c, w;
+	int i, w, c;
 	char col;
 	const char *s;
 

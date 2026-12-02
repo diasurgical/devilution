@@ -112,8 +112,8 @@ void ClearCursor() // CODE_FIX: this was supposed to be in cursor.cpp
  */
 static void scrollrt_draw_cursor_back_buffer()
 {
-	int i;
 	BYTE *src, *dst;
+	int i;
 
 	if (sgdwCursWdt == 0) {
 		return;
@@ -320,9 +320,10 @@ void DrawMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre
  */
 void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre)
 {
-	int i, mx, my, nCel;
+	int mx, my, i;
 	MissileStruct *m;
 	BYTE *pCelBuff;
+	int nCel;
 	DWORD *pFrameTable;
 
 	if (dMissile[x][y] == -1) {
@@ -753,10 +754,12 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
  */
 static void DrawObject(int x, int y, int ox, int oy, BOOL pre, int CelSkip, int CelCap)
 {
-	int sx, sy, xx, yy, nCel;
-	char bv;
-	BYTE *pCelBuff;
 	DWORD *pFrameTable;
+	int sx, sy;
+	BYTE *pCelBuff;
+	int xx;
+	char bv;
+	int yy, nCel;
 
 	if (dObject[x][y] > 0) {
 		bv = dObject[x][y] - 1;
@@ -889,8 +892,9 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
  */
 static void scrollrt_draw_clipped_e_flag(BYTE *pBuff, int x, int y, int sx, int sy)
 {
-	int i, lti_old, cta_old, lpi_old;
+	int i;
 	BYTE *dst;
+	int lti_old, cta_old, lpi_old;
 	MICROS *pMap;
 
 	lti_old = nLVal;
@@ -946,14 +950,23 @@ static void scrollrt_draw_clipped_e_flag(BYTE *pBuff, int x, int y, int sx, int 
  */
 static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, int dy, BOOL eflag)
 {
-	int px, py, nCel, nMon, negMon, p;
-	char bFlag, bDead, bObj, bItem, bPlr, bArch, bMap, negPlr, dd;
-	DeadStruct *pDeadGuy;
-	ItemStruct *pItem;
-	PlayerStruct *pPlayer;
-	MonsterStruct *pMonster;
-	BYTE *pCelBuff;
 	DWORD *pFrameTable;
+	PlayerStruct *pPlayer;
+	BYTE *pCelBuff;
+	char bArch;
+	int p;
+	char bItem;
+	int px;
+	char dd;
+	int py;
+	ItemStruct *pItem;
+	char bFlag, bPlr, negPlr, bDead, bMap;
+	DeadStruct *pDeadGuy;
+	int nMon;
+	char bObj;
+	int nCel;
+	MonsterStruct *pMonster;
+	int negMon;
 
 	/// ASSERT: assert((DWORD)sx < MAXDUNX);
 	/// ASSERT: assert((DWORD)sy < MAXDUNY);
@@ -1817,8 +1830,9 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
  */
 static void scrollrt_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, int sy)
 {
-	int i, lti_old, cta_old, lpi_old;
+	int i, lti_old;
 	BYTE *dst;
+	int cta_old, lpi_old;
 	MICROS *pMap;
 
 	lti_old = nLVal;
@@ -1877,14 +1891,23 @@ static void scrollrt_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap,
  */
 static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelCap, int dx, int dy, BOOL eflag)
 {
-	int px, py, nCel, nMon, negMon, p;
-	char bFlag, bDead, bObj, bItem, bPlr, bArch, bMap, negPlr, dd;
-	DeadStruct *pDeadGuy;
+	int nMon, p;
+	char bFlag, dd;
 	ItemStruct *pItem;
-	PlayerStruct *pPlayer;
-	MonsterStruct *pMonster;
+	char negPlr, bArch;
+	DeadStruct *pDeadGuy;
+	char bItem;
+	int px;
 	BYTE *pCelBuff;
+	char bPlr, bDead;
+	MonsterStruct *pMonster;
+	int nCel;
+	char bObj;
 	DWORD *pFrameTable;
+	int py;
+	PlayerStruct *pPlayer;
+	int negMon;
+	char bMap;
 
 	/// ASSERT: assert((DWORD)sx < MAXDUNX);
 	/// ASSERT: assert((DWORD)sy < MAXDUNY);
@@ -2390,8 +2413,7 @@ static void DrawGame(int x, int y)
  */
 static void DrawZoom(int x, int y)
 {
-	int i, sx, sy, chunks, blocks;
-	int wdt, nSrcOff, nDstOff;
+	int sy, nSrcOff, blocks, i, sx, chunks, wdt, nDstOff;
 
 	ViewDX = ZOOM_WIDTH;
 	ViewDY = ZOOM_HEIGHT - TILE_HEIGHT;
@@ -3009,8 +3031,9 @@ void scrollrt_draw_game_screen(BOOL draw_cursor)
  */
 void DrawAndBlit()
 {
+	BOOL ddsdesc;
 	int hgt;
-	BOOL ddsdesc, ctrlPan;
+	BOOL ctrlPan;
 
 	if (!gbRunGame) {
 		return;

@@ -150,10 +150,11 @@ void DrawSTextBack()
 
 void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int val)
 {
-	int len, width, off, i, k, s;
-	int xx, yy;
+	int k, i, s, len, width;
 	BYTE c;
+	int yy;
 	char valstr[32];
+	int off, xx;
 
 	s = SStringY[y] + stext[y]._syoff;
 	if (stextsize != 0)
@@ -253,7 +254,7 @@ void DrawSLine(int y)
 
 void DrawSSlider(int y1, int y2)
 {
-	int yd1, yd2, yd3;
+	int yd1, yd3, yd2;
 
 	yd1 = SStringY[y1] + 44 + SCREEN_Y;
 	yd2 = SStringY[y2] + 44 + SCREEN_Y;
@@ -400,7 +401,7 @@ static void PrintStoreItem(ItemStruct *x, int l, char iclr)
 void StoreAutoPlace()
 {
 	BOOL done;
-	int i, w, h, idx;
+	int i, h, idx, w;
 
 	SetICursor(plr[myplr].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	w = icursW28;
@@ -1160,8 +1161,8 @@ void S_StartNoRoom()
 
 void S_StartConfirm()
 {
-	BOOL idprint;
 	char iclr;
+	BOOL idprint;
 
 	StartStore(stextshold);
 	stextscrl = FALSE;
@@ -2055,7 +2056,7 @@ void S_SBuyEnter()
 
 void SmithBuyPItem()
 {
-	int i, xx, idx;
+	int idx, i, xx;
 
 	TakePlrsMoney(plr[myplr].HoldItem._iIvalue);
 	if (plr[myplr].HoldItem._iMagical == ITEM_QUALITY_NORMAL)
@@ -2120,7 +2121,7 @@ void S_SPBuyEnter()
 
 BOOL StoreGoldFit(int idx)
 {
-	int i, sz, cost, numsqrs;
+	int i, numsqrs, sz, cost;
 
 	cost = storehold[idx]._iIvalue;
 	sz = cost / GOLD_MAX_LIMIT;

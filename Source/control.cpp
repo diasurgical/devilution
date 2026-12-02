@@ -497,8 +497,11 @@ void DrawSpell()
 
 void DrawSpellList()
 {
-	int i, j, x, y, c, s, t, v, lx, ly, trans;
-	unsigned __int64 mask, spl;
+	int y;
+	unsigned __int64 mask;
+	int v, ly, j, trans, s, i;
+	unsigned __int64 spl;
+	int lx, t, c, x;
 
 	pSpell = SPL_INVALID;
 	infostr[0] = '\0';
@@ -1895,8 +1898,9 @@ void DrawInfoBox()
 static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char col)
 {
 	BYTE c;
+	int nOffset, widthOffset, screen_x;
 	const char *tmp;
-	int nOffset, screen_x, line, widthOffset;
+	int line;
 
 	nOffset = x + nBuffWTbl[y + SCREEN_Y] + SCREEN_X;
 	widthOffset = width - x + 1;
@@ -1948,8 +1952,9 @@ void PrintGameStr(int x, int y, const char *str, int color)
 static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col, int base)
 {
 	BYTE c;
+	int nOffset, screen_x;
 	const char *tmp;
-	int nOffset, screen_x, line, widthOffset;
+	int line, widthOffset;
 
 	nOffset = x + nBuffWTbl[y + SCREEN_Y] + SCREEN_X;
 	widthOffset = endX - x + 1;
@@ -1977,9 +1982,8 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 
 void DrawChr()
 {
-	char col;
-	char chrstr[64];
-	int pc, mindam, maxdam;
+	char col, chrstr[64];
+	int mindam, maxdam, pc;
 
 	CelDraw(SCREEN_X, 351 + SCREEN_Y, pChrPanel, 1, 320);
 	ADD_PlrStringXY(20, 32, 151, plr[myplr]._pName, COL_WHITE);
@@ -2225,7 +2229,7 @@ void DrawLevelUpIcon()
 
 void CheckChrBtns()
 {
-	int pc, i, x, y;
+	int i, pc, x, y;
 
 	if (!chrbtndown && plr[myplr]._pStatPts) {
 		pc = plr[myplr]._pClass;
@@ -2740,7 +2744,7 @@ static char *control_print_talk_msg(char *msg, int x, int y, int *nOffset, int c
 
 void DrawTalkPan()
 {
-	int i, off, talk_btn, color, nCel, x;
+	int off, talk_btn, i, nCel, x, color;
 	char *msg;
 
 	if (!talkflag)
@@ -2825,7 +2829,7 @@ BOOL control_check_talk_btn()
 
 void control_release_talk_btn()
 {
-	int i, p, off;
+	int p, i, off;
 
 	if (talkflag) {
 		for (i = 0; i < sizeof(talkbtndown) / sizeof(talkbtndown[0]); i++)

@@ -235,7 +235,7 @@ void DRLG_L4SetSPRoom(int rx1, int ry1)
 
 static void L4makeDmt()
 {
-	int i, j, idx, val, dmtx, dmty;
+	int i, idx, j, val, dmtx, dmty;
 
 	for (j = 0, dmty = 1; dmty <= 77; j++, dmty += 2) {
 		for (i = 0, dmtx = 1; dmtx <= 77; i++, dmtx += 2) {
@@ -447,7 +447,7 @@ static void L4VertWall(int i, int j, int dy)
 
 static void L4AddWall()
 {
-	int i, j, x, y;
+	int j, i, x, y;
 
 	for (j = 0; j < DMAXY; j++) {
 		for (i = 0; i < DMAXX; i++) {
@@ -937,7 +937,7 @@ static void DRLG_L4Subs()
 
 static void L4makeDungeon()
 {
-	int i, j, k, l;
+	int l, i, j, k;
 
 	for (j = 0; j < 20; j++) {
 		for (i = 0; i < 20; i++) {
@@ -1733,8 +1733,10 @@ static void DRLG_L4(int entry)
 
 static void DRLG_L4Pass3()
 {
-	int i, j, xx, yy;
-	long v1, v2, v3, v4, lv;
+	long v2, v3, v4, v1;
+	int yy, i;
+	long lv;
+	int j, xx;
 
 	lv = 30 - 1;
 

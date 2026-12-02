@@ -238,12 +238,14 @@ void PrintQTextChr(int sx, int sy, BYTE *pCelBuff, int nCel)
  */
 void DrawQText()
 {
-	int i, l, w, tx, ty;
 	BYTE c;
-	const char *p, *pnl, *s;
-	char tempstr[128];
+	const char *s;
+	int w, l, tx, i;
 	BOOL doneflag;
+	const char *p, *pnl;
+	char tempstr[128];
 	DWORD currTime;
+	int ty;
 
 	DrawQTextBack();
 

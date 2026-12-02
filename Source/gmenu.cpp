@@ -225,8 +225,8 @@ static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 void gmenu_draw()
 {
 	int y;
-	TMenuItem *i;
 	DWORD ticks;
+	TMenuItem *i;
 
 	if (sgpMenu) {
 		if (sgfnMenuUpdateFcn)

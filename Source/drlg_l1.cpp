@@ -1328,7 +1328,7 @@ void LoadL1Dungeon(const char *sFileName, int vx, int vy)
 
 void LoadPreL1Dungeon(const char *sFileName, int vx, int vy)
 {
-	int i, j, rw, rh;
+	int i, j, rh, rw;
 	BYTE *pLevelMap, *lm;
 
 	dminx = 16;
@@ -1410,7 +1410,7 @@ static void L5drawRoom(int x, int y, int w, int h)
 
 static BOOL L5checkRoom(int x, int y, int width, int height)
 {
-	int i, j;
+	int j, i;
 
 	for (j = 0; j < height; j++) {
 		for (i = 0; i < width; i++) {
@@ -1483,8 +1483,7 @@ static void L5roomGen(int x, int y, int w, int h, int dir)
 
 static void L5firstRoom()
 {
-	int ys, ye, y;
-	int xs, xe, x;
+	int ys, y, ye, xs, xe, x;
 
 	if (random_(0, 2) == 0) {
 		ys = 1;
@@ -1821,7 +1820,7 @@ static void L5AddWall()
 
 static void DRLG_L5GChamber(int sx, int sy, BOOL topflag, BOOL bottomflag, BOOL leftflag, BOOL rightflag)
 {
-	int i, j;
+	int j, i;
 
 	if (topflag == TRUE) {
 		dungeon[sx + 2][sy] = 12;
@@ -2105,8 +2104,9 @@ static void DRLG_L5Subs()
 
 static void DRLG_L5SetRoom(int rx1, int ry1)
 {
-	int rw, rh, i, j;
+	int rw, rh;
 	BYTE *sp;
+	int i, j;
 
 	rw = *L5pSetPiece;
 	rh = *(L5pSetPiece + 2);

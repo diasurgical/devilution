@@ -718,10 +718,9 @@ void DeltaSaveLevel()
 
 void DeltaLoadLevel()
 {
-	int ii, ot;
-	int i, j, k, l;
-	int x, y, xx, yy;
+	int ot, xx, l;
 	BOOL done;
+	int y, j, ii, i, k, x, yy;
 
 	if (gbMaxPlayers == 1)
 		return;

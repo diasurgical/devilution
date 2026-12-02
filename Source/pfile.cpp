@@ -34,10 +34,7 @@ static void pfile_check_available_space(char *pszDir)
 {
 	char *s;
 	BOOL hasSpace;
-	DWORD TotalNumberOfClusters;
-	DWORD NumberOfFreeClusters;
-	DWORD BytesPerSector;
-	DWORD SectorsPerCluster;
+	DWORD TotalNumberOfClusters, SectorsPerCluster, BytesPerSector, NumberOfFreeClusters;
 
 	s = pszDir;
 	while (*s) {
@@ -255,8 +252,8 @@ static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 
 static void pfile_encode_hero(const PkPlayerStruct *pPack)
 {
-	BYTE *packed;
 	DWORD packed_len;
+	BYTE *packed;
 	char password[16] = PASSWORD_SINGLE;
 
 #ifdef HELLFIRE

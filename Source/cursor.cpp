@@ -219,9 +219,13 @@ void CheckRportal()
 
 void CheckCursMove()
 {
-	int i, sx, sy, fx, fy, mx, my, tx, ty, px, py, xx, yy, mi;
+	int fy;
+	BOOL flipx;
+	int i;
 	char bv;
-	BOOL flipflag, flipx, flipy;
+	int py, sy, yy, tx, my, xx, fx, ty, px, mx;
+	BOOL flipy, flipflag;
+	int sx, mi;
 
 	sx = MouseX;
 	sy = MouseY;

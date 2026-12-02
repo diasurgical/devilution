@@ -268,11 +268,13 @@ static void SortTiles(int frames)
 
 void MakeSpeedCels()
 {
-	int i, j, x, y, mt, t, z;
-	int total_frames, blocks, total_size, frameidx, blk_cnt, nDataSize;
-	WORD m;
-	BOOL blood_flag;
+	int t, frameidx, j;
 	DWORD *pFrameTable;
+	int blocks, mt, blk_cnt, x;
+	BOOL blood_flag;
+	int z, y, total_frames, i;
+	WORD m;
+	int total_size, nDataSize;
 	MICROS *pMap;
 #ifndef USE_ASM
 	int l, k;
@@ -790,11 +792,10 @@ void Make_SetPC(int x, int y, int w, int h)
 
 BOOL DRLG_WillThemeRoomFit(int floor, int x, int y, int minSize, int maxSize, int *width, int *height)
 {
-	int ii, xx, yy;
-	int xSmallest, ySmallest;
-	int xArray[20], yArray[20];
-	int xCount, yCount;
-	BOOL yFlag, xFlag;
+	BOOL xFlag;
+	int ii, yy;
+	BOOL yFlag;
+	int xCount, yCount, yArray[20], xSmallest, ySmallest, xx, xArray[20];
 
 	yFlag = TRUE;
 	xFlag = TRUE;
@@ -999,9 +1000,7 @@ void DRLG_CreateThemeRoom(int themeIndex)
 
 void DRLG_PlaceThemeRooms(int minSize, int maxSize, int floor, int freq, int rndSize)
 {
-	int i, j;
-	int themeW, themeH;
-	int rv2, min, max;
+	int i, themeW, min, j, max, rv2, themeH;
 
 	themeCount = 0;
 	memset(themeLoc, 0, sizeof(*themeLoc));
@@ -1040,7 +1039,7 @@ void DRLG_PlaceThemeRooms(int minSize, int maxSize, int floor, int freq, int rnd
 
 void DRLG_HoldThemeRooms()
 {
-	int i, x, y, xx, yy;
+	int i, xx, yy, x, y;
 
 	for (i = 0; i < themeCount; i++) {
 		for (y = themeLoc[i].y; y < themeLoc[i].y + themeLoc[i].height - 1; y++) {

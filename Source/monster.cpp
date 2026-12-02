@@ -1173,12 +1173,7 @@ void LoadDiabMonsts()
 
 void InitMonsters()
 {
-	int na, nt;
-	int i, s, t;
-	int numplacemonsters;
-	int mtype;
-	int numscattypes;
-	int scattertypes[NUM_MTYPES];
+	int numscattypes, numplacemonsters, mtype, nt, s, t, i, na, scattertypes[NUM_MTYPES];
 
 	numscattypes = 0;
 	if (gbMaxPlayers != 1)
@@ -1251,10 +1246,8 @@ void InitMonsters()
 
 void SetMapMonsters(BYTE *pMap, int startx, int starty)
 {
-	WORD rw, rh;
-	WORD *lm;
-	int i, j;
-	int mtype;
+	WORD rw, rh, *lm;
+	int j, mtype, i;
 
 	AddMonsterType(MT_GOLEM, PLACE_SPECIAL);
 	// See https://github.com/diasurgical/devilutionX/pull/2822
@@ -2584,12 +2577,7 @@ void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 
 void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 {
-	int hit, hper;
-	int dx, dy;
-	int blk, blkper;
-	int dam, mdam;
-	int newx, newy;
-	int j, misnum, ms_num, cur_ms_num, new_hp, dir, ac;
+	int dir, misnum, blk, cur_ms_num, dam, blkper, dx, newx, mdam, new_hp, j, dy, hit, newy, ms_num, ac, hper;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #ifdef HELLFIRE
@@ -3634,8 +3622,7 @@ BOOL M_RoundWalk(int i, int md, int &dir)
 void MAI_Zombie(int i)
 {
 	MonsterStruct *Monst;
-	int mx, my;
-	int md, v;
+	int my, mx, md, v;
 
 	if ((DWORD)i >= MAXMONSTERS) {
 #ifdef HELLFIRE
@@ -3926,7 +3913,7 @@ void MAI_Bat(int i)
 void MAI_SkelBow(int i)
 {
 	MonsterStruct *Monst;
-	int mx, my, md, v;
+	int my, mx, md, v;
 	BOOL walking;
 
 	walking = FALSE;
@@ -4153,9 +4140,9 @@ void MAI_Fireman(int i)
 
 void MAI_Fallen(int i)
 {
-	int x, y, xpos, ypos;
-	int m, rad;
+	int xpos, y, rad;
 	MonsterStruct *Monst;
+	int m, ypos, x;
 
 	if ((DWORD)i >= MAXMONSTERS) {
 #ifdef HELLFIRE
@@ -4228,7 +4215,7 @@ void MAI_Fallen(int i)
 void MAI_Cleaver(int i)
 {
 	MonsterStruct *Monst;
-	int x, y, mx, my, md;
+	int x, y, mx, md, my;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #ifdef HELLFIRE
@@ -4261,10 +4248,9 @@ void MAI_Cleaver(int i)
 
 void MAI_Round(int i, BOOL special)
 {
+	int v, my, fy;
 	MonsterStruct *Monst;
-	int fx, fy;
-	int mx, my, md;
-	int dist, v;
+	int mx, fx, md, dist;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #ifdef HELLFIRE
@@ -4429,8 +4415,9 @@ void MAI_Torchant(int i)
 
 void MAI_Scav(int i)
 {
+	int x;
 	BOOL done;
-	int x, y;
+	int y;
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
@@ -5065,9 +5052,8 @@ void MAI_HorkDemon(int i)
 
 void MAI_Counselor(int i)
 {
-	int mx, my, fx, fy;
-	int dist, md, v;
 	MonsterStruct *Monst;
+	int dist, fx, mx, fy, my, md, v;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #ifdef HELLFIRE
@@ -5191,8 +5177,9 @@ void MAI_Garbud(int i)
 
 void MAI_Zhar(int i)
 {
-	int mx, my, md;
+	int mx, my;
 	MonsterStruct *Monst;
+	int md;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #ifdef HELLFIRE
@@ -5243,8 +5230,9 @@ void MAI_Zhar(int i)
 
 void MAI_SnotSpil(int i)
 {
-	int mx, my, md;
+	int mx, my;
 	MonsterStruct *Monst;
+	int md;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #ifdef HELLFIRE
@@ -5846,11 +5834,7 @@ BOOL LineClear(int x1, int y1, int x2, int y2)
 
 BOOL LineClearF1(BOOL (*Clear)(int, int, int), int monst, int x1, int y1, int x2, int y2)
 {
-	int dx, dy;
-	int d;
-	int xorg, yorg;
-	int xincD, yincD, dincD, dincH;
-	int tmp;
+	int yorg, dx, tmp, d, dincD, dincH, xorg, dy, xincD, yincD;
 	BOOL done = FALSE;
 
 	xorg = x1;
@@ -6136,11 +6120,11 @@ void PrintUniqueHistory()
 
 void MissToMonst(int i, int x, int y)
 {
-	int oldx, oldy;
-	int newx, newy;
-	int m, pnum;
-	MissileStruct *Miss;
+	int newx, m;
 	MonsterStruct *Monst;
+	int pnum, newy, oldx;
+	MissileStruct *Miss;
+	int oldy;
 
 	if ((DWORD)i >= MAXMISSILES)
 #ifdef HELLFIRE
@@ -6440,7 +6424,7 @@ BOOL IsGoat(int mt)
 
 int M_SpawnSkel(int x, int y, int dir)
 {
-	int i, j, skeltypes, skel;
+	int j, i, skeltypes, skel;
 
 	j = 0;
 	for (i = 0; i < nummtypes; i++) {
@@ -6479,9 +6463,9 @@ void ActivateSpawn(int i, int x, int y, int dir)
 
 BOOL SpawnSkeleton(int ii, int x, int y)
 {
-	int dx, dy, xx, yy, dir, j, k, rs;
+	int dir;
 	BOOL savail;
-	int monstok[3][3];
+	int xx, k, j, monstok[3][3], dx, rs, dy, yy;
 
 	if (ii == -1)
 		return FALSE;
@@ -6534,7 +6518,7 @@ BOOL SpawnSkeleton(int ii, int x, int y)
 
 int PreSpawnSkeleton()
 {
-	int i, j, skeltypes, skel;
+	int i, skeltypes, j, skel;
 
 	j = 0;
 
@@ -6562,8 +6546,9 @@ int PreSpawnSkeleton()
 
 void TalktoMonster(int i)
 {
+	int pnum;
 	MonsterStruct *Monst;
-	int pnum, itm;
+	int itm;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #ifdef HELLFIRE

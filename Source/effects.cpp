@@ -1372,7 +1372,7 @@ void PlaySfxLoc(int psfx, int x, int y)
 
 void sound_stop()
 {
-	int i, j, k;
+	int j, k, i;
 
 	snd_update(TRUE);
 	stream_stop();

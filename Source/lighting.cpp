@@ -509,9 +509,7 @@ void RotateRadius(int *x, int *y, int *dx, int *dy, int *lx, int *ly, int *bx, i
 
 void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 {
-	int x, y, v, xoff, yoff, mult, radius_block;
-	int min_x, max_x, min_y, max_y;
-	int dist_x, dist_y, light_x, light_y, block_x, block_y, temp_x, temp_y;
+	int dist_y, max_y, v, temp_x, xoff, mult, y, dist_x, x, block_x, max_x, min_x, min_y, light_y, yoff, radius_block, temp_y, light_x, block_y;
 
 	xoff = 0;
 	yoff = 0;
@@ -640,7 +638,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 
 void DoUnLight(int nXPos, int nYPos, int nRadius)
 {
-	int x, y, min_x, min_y, max_x, max_y;
+	int x, y, min_x, max_x, min_y, max_y;
 
 	nRadius++;
 	min_y = nYPos - nRadius;
@@ -803,11 +801,19 @@ void InitLightTable()
 
 void MakeLightTable()
 {
-	int i, j, k, l, lights, shade, l1, l2, cnt, rem, div;
-	double fs, fa;
-	BYTE col, max;
-	BYTE *tbl, *trn;
+	int shade, l2, k;
+	BYTE max;
+	int i;
+	BYTE *tbl;
+	int rem;
+	BYTE col;
+	int lights;
+	BYTE *trn;
+	double fa;
+	int l1, div, cnt;
 	BYTE blood[16];
+	int l, j;
+	double fs;
 
 	tbl = pLightTbl;
 	shade = 0;
