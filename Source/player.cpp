@@ -2328,6 +2328,7 @@ void SyncPlrKill(int pnum, int earflag)
 {
 	int i, ma;
 
+#if defined(HELLFIRE) || VERSION > 100
 #ifdef HELLFIRE
 	if (plr[pnum]._pHitPoints <= 0 && currlevel == 0) {
 #else
@@ -2336,6 +2337,7 @@ void SyncPlrKill(int pnum, int earflag)
 		SetPlayerHitPoints(pnum, 64);
 		return;
 	}
+#endif
 
 	for (i = 0; i < nummissiles; i++) {
 		ma = missileactive[i];
@@ -3580,6 +3582,10 @@ BOOL PM_DoSpell(int pnum)
 			StartWalkStand(pnum);
 			ClearPlrPVars(pnum);
 			return TRUE;
+#if VERSION < 105
+		} else {
+			return FALSE;
+#endif
 		}
 	} else if (plr[pnum]._pAnimFrame == plr[pnum]._pSFrames) {
 		StartStand(pnum, plr[pnum]._pdir);

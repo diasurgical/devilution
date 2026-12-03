@@ -105,7 +105,9 @@ void SetupTownStores()
 {
 	int i, l;
 
+#if defined(HELLFIRE) || VERSION >= 103
 	SetRndSeed(glSeedTbl[currlevel] * GetTickCount());
+#endif
 	if (gbMaxPlayers == 1) {
 		l = 0;
 		for (i = 0; i < NUMLEVELS; i++) {
@@ -2171,7 +2173,9 @@ void PlaceStoreGold(int v)
 		xx = i % 10;
 		if (plr[myplr].InvGrid[xx + yy] == 0) {
 			ii = plr[myplr]._pNumInv;
+#if defined(HELLFIRE) || VERSION >= 102
 			GetGoldSeed(myplr, &golditem);
+#endif
 			plr[myplr].InvList[ii] = golditem;
 			plr[myplr]._pNumInv++;
 			plr[myplr].InvGrid[xx + yy] = plr[myplr]._pNumInv;

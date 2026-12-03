@@ -3010,7 +3010,12 @@ size = 0x76
 [[func]]
 name = "dthread_start"
 addr = 0x426896
-size = 0x13E
+size = 0x71
+
+[[func]]
+name = "dthread_handler"
+addr = 0x426907
+size = 0xCD
 
 [[func]]
 name = "dthread_cleanup"

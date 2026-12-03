@@ -273,10 +273,30 @@ void multi_msg_countdown()
 	int i;
 
 	for (i = 0; i < MAX_PLRS; i++) {
+#if !defined(HELLFIRE) && VERSION < 103
+		switch (player_state[i]) {
+		case 0:
+			break;
+		case 1:
+			if (gdwMsgLenTbl[i] == 4)
+				multi_parse_turn(i, *(DWORD *)glpMsgTbl[i]);
+			break;
+		case 2:
+			app_fatal("SNET_PS_WAITING");
+			break;
+		case 3:
+			app_fatal("SNET_PS_NOTRESPONDING");
+			break;
+		default:
+			app_fatal("SNET_PS_UNKNOWN");
+			break;
+		}
+#else
 		if (player_state[i] & PS_TURN_ARRIVED) {
 			if (gdwMsgLenTbl[i] == 4)
 				multi_parse_turn(i, *(DWORD *)glpMsgTbl[i]);
 		}
+#endif
 	}
 }
 

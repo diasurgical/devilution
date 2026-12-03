@@ -609,7 +609,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos - x;
 				temp_y = nYPos - y;
 				v = LightLvls[nRadius][radius_block];
-#if !defined(HELLFIRE) && (VERSION < 102 || VERSION >= 105)
+#if !defined(HELLFIRE) && VERSION >= 105
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])
@@ -626,7 +626,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos - y;
 				temp_y = nYPos + x;
 				v = LightLvls[nRadius][radius_block];
-#if !defined(HELLFIRE) && (VERSION < 102 || VERSION >= 105)
+#if !defined(HELLFIRE) && VERSION >= 105
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])

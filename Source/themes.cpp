@@ -420,11 +420,17 @@ void InitThemes()
 		for (i = 0; i < 256 && numthemes < MAXTHEMES; i++) {
 			if (CheckThemeRoom(i)) {
 				themes[numthemes].ttval = i;
+#if VERSION < 107
+				j = ThemeGood[random_(0, 4)];
+				while (!SpecialThemeFit(numthemes, j))
+					j = random_(0, 17);
+#else
 				for (j = ThemeGood[random_(0, 4)];; j = random_(0, 17)) {
 					if (SpecialThemeFit(numthemes, j)) {
 						break;
 					}
 				}
+#endif
 				themes[numthemes].ttype = j;
 				numthemes++;
 			}
@@ -446,11 +452,17 @@ void InitThemes()
 		for (i = 0; i < themeCount; i++) {
 			if (themes[i].ttype == THEME_NONE) {
 				themes[i].ttval = themeLoc[i].ttval;
+#if VERSION < 107
+				j = ThemeGood[random_(0, 4)];
+				while (!SpecialThemeFit(i, j))
+					j = random_(0, 17);
+#else
 				for (j = ThemeGood[random_(0, 4)];; j = random_(0, 17)) {
 					if (SpecialThemeFit(i, j)) {
 						break;
 					}
 				}
+#endif
 				themes[i].ttype = j;
 			}
 		}

@@ -152,6 +152,22 @@ static BOOL sound_file_reload(TSnd *sound_file, LPDIRECTSOUNDBUFFER DSB)
 	if (DSB->Restore() != DS_OK)
 		return FALSE;
 
+#if VERSION == 100
+	WOpenFile(sound_file->sound_path, &file, FALSE);
+	WSetFilePointer(file, sound_file->chunk.dwOffset, NULL, FILE_BEGIN);
+
+	error_code = DSB->Lock(0, sound_file->chunk.dwSize, &buf1, &size1, &buf2, &size2, 0);
+	if (error_code != DS_OK)
+		DSErrMsg(error_code, 164, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+	WReadFile(file, buf1, size1);
+	error_code = DSB->Unlock(buf1, size1, buf2, size2);
+	if (error_code != DS_OK)
+		DSErrMsg(error_code, 170, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+
+	WCloseFile(file);
+
+	return TRUE;
+#else
 	rv = FALSE;
 
 	WOpenFile(sound_file->sound_path, &file, FALSE);
@@ -168,6 +184,7 @@ static BOOL sound_file_reload(TSnd *sound_file, LPDIRECTSOUNDBUFFER DSB)
 	WCloseFile(file);
 
 	return rv;
+#endif
 }
 
 void snd_stop_snd(TSnd *pSnd)
@@ -179,6 +196,9 @@ void snd_stop_snd(TSnd *pSnd)
 BOOL snd_playing(TSnd *pSnd)
 {
 	DWORD dwStatus;
+#if VERSION == 100
+	HRESULT error_code;
+#endif
 
 	if (!pSnd)
 		return FALSE;
@@ -186,8 +206,14 @@ BOOL snd_playing(TSnd *pSnd)
 	if (pSnd->DSB == NULL)
 		return FALSE;
 
+#if VERSION == 100
+	error_code = pSnd->DSB->GetStatus(&dwStatus);
+	if (error_code != DS_OK)
+		DSErrMsg(error_code, 196, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+#else
 	if (pSnd->DSB->GetStatus(&dwStatus) != DS_OK)
 		return FALSE;
+#endif
 
 	return dwStatus == DSBSTATUS_PLAYING;
 }

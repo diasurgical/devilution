@@ -1467,7 +1467,12 @@ void CreatePlrItems(int p)
 	int i;
 	ItemStruct *pi = plr[p].InvBody;
 
+#if VERSION < 105
+	i = NUM_INVLOC;
+	while (i--) {
+#else
 	for (i = NUM_INVLOC; i != 0; i--) {
+#endif
 		pi->_itype = ITYPE_NONE;
 		pi++;
 	}
@@ -1477,7 +1482,12 @@ void CreatePlrItems(int p)
 	ZeroMemory(&plr[p].InvGrid, sizeof(plr[p].InvGrid));
 
 	pi = plr[p].InvList;
+#if VERSION < 105
+	i = NUM_INV_GRID_ELEM;
+	while (i--) {
+#else
 	for (i = NUM_INV_GRID_ELEM; i != 0; i--) {
+#endif
 		pi->_itype = ITYPE_NONE;
 		pi++;
 	}
@@ -1485,7 +1495,12 @@ void CreatePlrItems(int p)
 	plr[p]._pNumInv = 0;
 
 	pi = &plr[p].SpdList[0];
+#if VERSION < 105
+	i = MAXBELTITEMS;
+	while (i--) {
+#else
 	for (i = MAXBELTITEMS; i != 0; i--) {
+#endif
 		pi->_itype = ITYPE_NONE;
 		pi++;
 	}
@@ -3554,6 +3569,18 @@ void ProcessItems()
 			}
 		}
 	}
+#if VERSION == 100
+	i = 0;
+	while (i < numitems) {
+		ii = itemactive[i];
+		if (item[ii]._iDelFlag) {
+			DeleteItem(ii, i);
+			i = 0;
+		} else {
+			i++;
+		}
+	}
+#endif
 	ItemDoppel();
 }
 

@@ -3806,11 +3806,21 @@ void MI_LArrow(int i)
 			missile[i]._mitxoff -= missile[i]._mixvel;
 			missile[i]._mityoff -= missile[i]._miyvel;
 			GetMissilePos(i);
+#if VERSION < 107
+			if (missile[i]._mitype == MIS_LARROW) {
+				SetMissAnim(i, MFILE_MINILTNG);
+				missile[i]._mirange = missile[i]._miAnimLen - 1;
+			} else {
+				SetMissAnim(i, MFILE_MAGBLOS);
+				missile[i]._mirange = missile[i]._miAnimLen - 1;
+			}
+#else
 			if (missile[i]._mitype == MIS_LARROW)
 				SetMissAnim(i, MFILE_MINILTNG);
 			else
 				SetMissAnim(i, MFILE_MAGBLOS);
 			missile[i]._mirange = missile[i]._miAnimLen - 1;
+#endif
 		} else {
 			if (missile[i]._mix != missile[i]._miVar1 || missile[i]._miy != missile[i]._miVar2) {
 				missile[i]._miVar1 = missile[i]._mix;
@@ -4888,7 +4898,7 @@ void MI_Manashield(int i)
 			missile[i]._mirange = 0;
 		if (plr[id]._pHitPoints < missile[i]._miVar1) {
 			diff = missile[i]._miVar1 - plr[id]._pHitPoints;
-#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
+#if defined(HELLFIRE) || VERSION < 105
 			int div = 0;
 			for (int m = 0; m < missile[i]._mispllvl && m < 7; m++) {
 				div += 3;
@@ -4931,7 +4941,7 @@ void MI_Manashield(int i)
 			}
 		}
 
-#if !defined(HELLFIRE) && (VERSION < 102 || VERSION >= 105)
+#if !defined(HELLFIRE) && VERSION >= 105
 		if (id == myplr && plr[id]._pHitPoints == 0 && missile[i]._miVar1 == 0 && plr[id]._pmode != PM_DEATH) {
 			missile[i]._mirange = 0;
 			missile[i]._miDelFlag = TRUE;

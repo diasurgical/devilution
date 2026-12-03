@@ -8350,7 +8350,12 @@ size = 0x76
 [[func]]
 name = "dthread_start"
 addr = 0x46210A
-size = 0x13E
+size = 0x71
+
+[[func]]
+name = "dthread_handler"
+addr = 0x46217B
+size = 0xCD
 
 [[func]]
 name = "dthread_cleanup"
@@ -8378,6 +8383,16 @@ addr = 0x4626A1
 size = 0x11F
 
 [[func]]
+name = "DrawPlayer"
+addr = 0x4627C0
+size = 0x18A
+
+[[func]]
+name = "DrawClippedPlayer"
+addr = 0x46294A
+size = 0x175
+
+[[func]]
 name = "DrawView"
 addr = 0x462ABF
 size = 0x11E
@@ -8401,6 +8416,11 @@ size = 0x72E
 name = "DrawClippedMonster"
 addr = 0x4639BC
 size = 0x164
+
+[[func]]
+name = "DrawClippedObject"
+addr = 0x463B20
+size = 0x157
 
 [[func]]
 name = "scrollrt_draw_clipped_e_flag"
@@ -8436,6 +8456,11 @@ size = 0x76E
 name = "DrawMonster"
 addr = 0x465689
 size = 0x164
+
+[[func]]
+name = "DrawObject"
+addr = 0x4657ED
+size = 0x157
 
 [[func]]
 name = "scrollrt_draw_e_flag"
