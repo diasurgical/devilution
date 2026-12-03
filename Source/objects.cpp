@@ -221,7 +221,7 @@ void InitObjectGFX()
 	char filestr[32];
 	int i, j;
 
-	memset(fileload, FALSE, sizeof(fileload));
+	ZeroMemory(fileload, sizeof(fileload));
 
 #ifdef HELLFIRE
 	int lvl = currlevel;
@@ -1230,7 +1230,7 @@ void DeleteObject_(int oi, int i)
 	ox = object[oi]._ox;
 	oy = object[oi]._oy;
 	dObject[ox][oy] = 0;
-	objectavail[-nobjects + MAXOBJECTS] = oi;
+	objectavail[MAXOBJECTS - nobjects] = oi;
 	nobjects--;
 	if (nobjects > 0 && i != nobjects)
 		objectactive[i] = objectactive[nobjects];
@@ -4625,7 +4625,10 @@ void OperateObject(int pnum, int i, BOOL TeleFlag)
 {
 	BOOL sendmsg;
 
-	sendmsg = (pnum == myplr);
+	if (pnum == myplr)
+		sendmsg = TRUE;
+	else
+		sendmsg = FALSE;
 	switch (object[i]._otype) {
 	case OBJ_L1LDOOR:
 	case OBJ_L1RDOOR:

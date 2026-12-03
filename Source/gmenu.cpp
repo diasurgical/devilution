@@ -165,7 +165,7 @@ static void gmenu_clear_buffer(int x, int y, int width, int height)
 
 	i = gpBuffer + nBuffWTbl[y] + x;
 	while (height--) {
-		memset(i, 205, width);
+		FillMemory(i, width, 205);
 		i -= BUFFER_WIDTH;
 	}
 }

@@ -176,8 +176,8 @@ static void InitL4Dungeon()
 {
 	int i, j;
 
-	memset(dung, 0, sizeof(dung));
-	memset(L4dungeon, 0, sizeof(L4dungeon));
+	ZeroMemory(dung, sizeof(dung));
+	ZeroMemory(L4dungeon, sizeof(L4dungeon));
 
 	for (j = 0; j < DMAXY; j++) {
 		for (i = 0; i < DMAXX; i++) {

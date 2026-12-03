@@ -1089,7 +1089,7 @@ void AddPlrMonstExper(int lvl, int exp, char pmask)
 
 	totplrs = 0;
 	for (i = 0; i < MAX_PLRS; i++) {
-		if ((1 << i) & pmask) {
+		if (pmask & (1 << i)) {
 			totplrs++;
 		}
 	}
@@ -3196,7 +3196,7 @@ BOOL PlrHitObj(int pnum, int mx, int my)
 	if (dObject[mx][my] > 0) {
 		oi = dObject[mx][my] - 1;
 	} else {
-		oi = -dObject[mx][my] - 1;
+		oi = -(dObject[mx][my] + 1);
 	}
 
 	if (object[oi]._oBreak == 1) {
@@ -4269,7 +4269,7 @@ void ClrPlrPath(int pnum)
 		app_fatal("ClrPlrPath: illegal player %d", pnum);
 	}
 
-	memset(plr[pnum].walkpath, WALK_NONE, sizeof(plr[pnum].walkpath));
+	FillMemory(plr[pnum].walkpath, sizeof(plr[pnum].walkpath), WALK_NONE);
 }
 
 BOOL PosOkPlayer(int pnum, int x, int y)
@@ -4837,7 +4837,7 @@ void SetPlayerHitPoints(int pnum, int val)
 	}
 
 	plr[pnum]._pHitPoints = val;
-	plr[pnum]._pHPBase = val + plr[pnum]._pMaxHPBase - plr[pnum]._pMaxHP;
+	plr[pnum]._pHPBase = val - (plr[pnum]._pMaxHP - plr[pnum]._pMaxHPBase);
 
 	if (pnum == myplr) {
 		drawhpflag = TRUE;

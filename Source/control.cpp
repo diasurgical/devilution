@@ -1316,15 +1316,15 @@ void InitControlPan()
 
 	if (gbMaxPlayers == 1) {
 		pBtmBuff = DiabloAllocPtr((PANEL_HEIGHT + 16) * PANEL_WIDTH);
-		memset(pBtmBuff, 0, (PANEL_HEIGHT + 16) * PANEL_WIDTH);
+		ZeroMemory(pBtmBuff, (PANEL_HEIGHT + 16) * PANEL_WIDTH);
 	} else {
 		pBtmBuff = DiabloAllocPtr((PANEL_HEIGHT + 16) * 2 * PANEL_WIDTH);
-		memset(pBtmBuff, 0, (PANEL_HEIGHT + 16) * 2 * PANEL_WIDTH);
+		ZeroMemory(pBtmBuff, (PANEL_HEIGHT + 16) * 2 * PANEL_WIDTH);
 	}
 	pManaBuff = DiabloAllocPtr(88 * 88);
-	memset(pManaBuff, 0, 88 * 88);
+	ZeroMemory(pManaBuff, 88 * 88);
 	pLifeBuff = DiabloAllocPtr(88 * 88);
-	memset(pLifeBuff, 0, 88 * 88);
+	ZeroMemory(pLifeBuff, 88 * 88);
 	pPanelText = LoadFileInMem("CtrlPan\\SmalText.CEL", NULL);
 	pChrPanel = LoadFileInMem("Data\\Char.CEL", NULL);
 #ifndef HELLFIRE

@@ -201,7 +201,7 @@ static BYTE *DeltaImportItem(BYTE *src, TCmdPItem *dst)
 {
 	for (int i = 0; i < MAXITEMS; i++, dst++) {
 		if (*src == 0xFF) {
-			memset(dst, 0xFF, sizeof(TCmdPItem));
+			FillMemory(dst, sizeof(TCmdPItem), 0xFF);
 			src++;
 		} else {
 #ifdef HELLFIRE
@@ -250,7 +250,7 @@ static BYTE *DeltaImportMonster(BYTE *src, DMonsterStr *dst)
 {
 	for (int i = 0; i < MAXMONSTERS; i++, dst++) {
 		if (*src == 0xFF) {
-			memset(dst, 0xFF, sizeof(DMonsterStr));
+			FillMemory(dst, sizeof(DMonsterStr), 0xFF);
 			src++;
 		} else {
 #ifdef HELLFIRE
@@ -306,7 +306,7 @@ static void DeltaImportJunk(BYTE *src)
 
 	for (i = 0; i < MAXPORTAL; i++) {
 		if (*src == 0xFF) {
-			memset(&sgJunk.portal[i], 0xFF, sizeof(DPortal));
+			FillMemory(&sgJunk.portal[i], sizeof(DPortal), 0xFF);
 			src++;
 			SetPortalStats(i, FALSE, 0, 0, 0, DTYPE_TOWN);
 		} else {
@@ -446,9 +446,9 @@ static DWORD On_DLEVEL(int pnum, TCmd *pCmd)
 void delta_init()
 {
 	sgbDeltaChanged = FALSE;
-	memset(&sgJunk, 0xFF, sizeof(sgJunk));
-	memset(sgLevels, 0xFF, sizeof(sgLevels));
-	memset(sgLocals, 0, sizeof(sgLocals));
+	FillMemory(&sgJunk, sizeof(sgJunk), 0xFF);
+	FillMemory(sgLevels, sizeof(sgLevels), 0xFF);
+	ZeroMemory(sgLocals, sizeof(sgLocals));
 	deltaload = FALSE;
 }
 
@@ -1321,7 +1321,7 @@ static void delta_open_portal(int pnum, BYTE x, BYTE y, BYTE bLevel, BYTE bLType
 
 void delta_close_portal(int pnum)
 {
-	memset(&sgJunk.portal[pnum], 0xFF, sizeof(sgJunk.portal[pnum]));
+	FillMemory(&sgJunk.portal[pnum], sizeof(sgJunk.portal[pnum]), 0xFF);
 	sgbDeltaChanged = TRUE;
 }
 

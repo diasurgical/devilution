@@ -244,7 +244,7 @@ static void sound_CreateSoundBuffer(TSnd *sound_file)
 {
 	DSBUFFERDESC DSB;
 	HRESULT error_code;
-	memset(&DSB, 0, sizeof(DSBUFFERDESC));
+	ZeroMemory(&DSB, sizeof(DSBUFFERDESC));
 
 	DSB.dwSize = sizeof(DSBUFFERDESC);
 	DSB.dwFlags = DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPAN | DSBCAPS_STATIC;
@@ -271,7 +271,7 @@ TSnd *sound_file_load(const char *path)
 
 	WOpenFile(path, &file, FALSE);
 	pSnd = (TSnd *)DiabloAllocPtr(sizeof(TSnd));
-	memset(pSnd, 0, sizeof(TSnd));
+	ZeroMemory(pSnd, sizeof(TSnd));
 	pSnd->sound_path = path;
 	pSnd->start_tc = GetTickCount() - 80 - 1;
 
@@ -317,7 +317,7 @@ static void sound_create_primary_buffer(HANDLE music_track)
 	WAVEFORMATEX format;
 
 	if (music_track == NULL) {
-		memset(&dsbuf, 0, sizeof(DSBUFFERDESC));
+		ZeroMemory(&dsbuf, sizeof(DSBUFFERDESC));
 		dsbuf.dwSize = sizeof(DSBUFFERDESC);
 		dsbuf.dwFlags = DSBCAPS_PRIMARYBUFFER;
 
@@ -335,7 +335,7 @@ static void sound_create_primary_buffer(HANDLE music_track)
 			DSErrMsg(error_code, SND_LINE(383), "C:\\Src\\Diablo\\Source\\SOUND.CPP");
 
 		if (!music_track || !LoadWaveFormat(music_track, &format)) {
-			memset(&format, 0, sizeof(WAVEFORMATEX));
+			ZeroMemory(&format, sizeof(WAVEFORMATEX));
 			format.wFormatTag = WAVE_FORMAT_PCM;
 			format.nSamplesPerSec = 22050;
 			format.wBitsPerSample = 16;

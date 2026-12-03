@@ -87,7 +87,7 @@ void InitAutomap()
 		j += 5;
 	}
 
-	memset(automaptype, 0, sizeof(automaptype));
+	ZeroMemory(automaptype, sizeof(automaptype));
 
 	switch (leveltype) {
 	case DTYPE_CATHEDRAL:
@@ -130,7 +130,7 @@ void InitAutomap()
 	}
 
 	mem_free_dbg(pAFile);
-	memset(automapview, 0, sizeof(automapview));
+	ZeroMemory(automapview, sizeof(automapview));
 
 	for (y = 0; y < MAXDUNY; y++) {
 		for (x = 0; x < MAXDUNX; x++)

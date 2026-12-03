@@ -2197,28 +2197,26 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 		app_fatal("M_SyncStartKill: Invalid monster %d", i);
 #endif
 
-	if (monster[i]._mhitpoints == 0 || monster[i]._mmode == MM_DEATH) {
-		return;
-	}
-
-	if (dMonster[x][y] == 0) {
-		M_ClearSquares(i);
-		monster[i]._mx = x;
-		monster[i]._my = y;
-		monster[i]._moldx = x;
-		monster[i]._moldy = y;
-	}
+	if (monster[i]._mhitpoints != 0 && monster[i]._mmode != MM_DEATH) {
+		if (dMonster[x][y] == 0) {
+			M_ClearSquares(i);
+			monster[i]._mx = x;
+			monster[i]._my = y;
+			monster[i]._moldx = x;
+			monster[i]._moldy = y;
+		}
 
 #if defined(HELLFIRE) || VERSION < 105
-	MonstStartKill(i, pnum, FALSE);
+		MonstStartKill(i, pnum, FALSE);
 #else
-	if (monster[i]._mmode == MM_STONE) {
-		MonstStartKill(i, pnum, FALSE);
-		monster[i]._mmode = MM_STONE;
-	} else {
-		MonstStartKill(i, pnum, FALSE);
-	}
+		if (monster[i]._mmode == MM_STONE) {
+			MonstStartKill(i, pnum, FALSE);
+			monster[i]._mmode = MM_STONE;
+		} else {
+			MonstStartKill(i, pnum, FALSE);
+		}
 #endif
+	}
 }
 
 void M_StartFadein(int i, int md, BOOL backwards)
@@ -5748,7 +5746,7 @@ BOOL PosOkMissile(int x, int y)
 
 BOOL CheckNoSolid(int x, int y)
 {
-	return nSolidTable[dPiece[x][y]] == FALSE;
+	return !nSolidTable[dPiece[x][y]];
 }
 
 BOOL LineClearF(BOOL (*Clear)(int, int), int x1, int y1, int x2, int y2)
@@ -6033,8 +6031,8 @@ void PrintMonstHistory(int mt)
 		minHP = monsterdata[mt].mMinHP;
 		maxHP = monsterdata[mt].mMaxHP;
 		if (gbMaxPlayers == 1) {
-			minHP = monsterdata[mt].mMinHP >> 1;
-			maxHP = monsterdata[mt].mMaxHP >> 1;
+			minHP = minHP >> 1;
+			maxHP = maxHP >> 1;
 		}
 		if (minHP < 1)
 			minHP = 1;
@@ -6107,6 +6105,7 @@ void PrintUniqueHistory()
 		strcpy(tempstr, "No resistances");
 		AddPanelString(tempstr, TRUE);
 		strcpy(tempstr, "No Immunities");
+		AddPanelString(tempstr, TRUE);
 	} else {
 		if (res & (RESIST_MAGIC | RESIST_FIRE | RESIST_LIGHTNING))
 			strcpy(tempstr, "Some Magic Resistances");
@@ -6118,8 +6117,8 @@ void PrintUniqueHistory()
 		} else {
 			strcpy(tempstr, "No Immunities");
 		}
+		AddPanelString(tempstr, TRUE);
 	}
-	AddPanelString(tempstr, TRUE);
 	pinfoflag = TRUE;
 }
 

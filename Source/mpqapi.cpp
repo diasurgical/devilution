@@ -49,7 +49,7 @@ static BOOL mpqapi_reg_load_modification_time(char *dst, int size)
 	DWORD nbytes_read;
 
 	pszDst = dst;
-	memset(dst, 0, size);
+	ZeroMemory(dst, size);
 #ifdef SPAWN
 	if (!SRegLoadData(gszProgKey, "Audio Playback ", 0, (BYTE *)pszDst, size, &nbytes_read)) {
 #else
@@ -197,13 +197,13 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 			if (block->offset + block->sizealloc == block_offset) {
 				block_offset = block->offset;
 				block_size += block->sizealloc;
-				memset(block, 0, sizeof(_BLOCKENTRY));
+				ZeroMemory(block, sizeof(_BLOCKENTRY));
 				mpqapi_alloc_block(block_offset, block_size);
 				return;
 			}
 			if (block_offset + block_size == block->offset) {
 				block_size += block->sizealloc;
-				memset(block, 0, sizeof(_BLOCKENTRY));
+				ZeroMemory(block, sizeof(_BLOCKENTRY));
 				mpqapi_alloc_block(block_offset, block_size);
 				return;
 			}
@@ -245,7 +245,7 @@ static int mpqapi_find_free_block(int size, DWORD *block_size)
 		pBlockTbl->sizealloc -= size;
 
 		if (pBlockTbl->sizealloc == 0)
-			memset(pBlockTbl, 0, sizeof(*pBlockTbl));
+			ZeroMemory(pBlockTbl, sizeof(*pBlockTbl));
 
 		return result;
 	}
@@ -284,7 +284,7 @@ static BOOL WriteMPQHeader()
 	_FILEHEADER fhdr;
 	DWORD NumberOfBytesWritten;
 
-	memset(&fhdr, 0, sizeof(fhdr));
+	ZeroMemory(&fhdr, sizeof(fhdr));
 	fhdr.signature = '\x1AQPM';
 	fhdr.headersize = 32;
 	fhdr.filesize = GetFileSize(sghArchive, 0);
@@ -365,7 +365,7 @@ static BOOL ParseMPQHeader(_FILEHEADER *pHdr, DWORD *pdwNextFileStart)
 		if (!SetEndOfFile(sghArchive))
 			return FALSE;
 
-		memset(pHdr, 0, sizeof(*pHdr));
+		ZeroMemory(pHdr, sizeof(*pHdr));
 		pHdr->signature = '\x1AQPM';
 		pHdr->headersize = 32;
 		pHdr->sectorsizeid = 3;
@@ -396,7 +396,7 @@ static void mpqapi_remove_hash_entry(const char *pszName)
 		pHashTbl->block = -2;
 		block_offset = blockEntry->offset;
 		block_size = blockEntry->sizealloc;
-		memset(blockEntry, 0, sizeof(*blockEntry));
+		ZeroMemory(blockEntry, sizeof(*blockEntry));
 		mpqapi_alloc_block(block_offset, block_size);
 		save_archive_modified = TRUE;
 	}
@@ -485,7 +485,7 @@ static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, 
 		if (j == 0) {
 			nNumberOfBytesToWrite = 4 * num_bytes + 4;
 			sectoroffsettable = (DWORD *)DiabloAllocPtr(nNumberOfBytesToWrite);
-			memset(sectoroffsettable, 0, nNumberOfBytesToWrite);
+			ZeroMemory(sectoroffsettable, nNumberOfBytesToWrite);
 			if (!WriteFile(sghArchive, sectoroffsettable, nNumberOfBytesToWrite, &nNumberOfBytesToWrite, 0)) {
 				goto on_error;
 			}
@@ -608,12 +608,12 @@ BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 		save_archive_modified = TRUE;
 	}
 	if (sgpBlockTbl == NULL || sgpHashTbl == NULL) {
-		memset(&fhdr, 0, sizeof(fhdr));
+		ZeroMemory(&fhdr, sizeof(fhdr));
 		if (ParseMPQHeader(&fhdr, &sgdwMpqOffset) == FALSE) {
 			goto on_error;
 		}
 		sgpBlockTbl = (_BLOCKENTRY *)DiabloAllocPtr(BLOCK_TABLE_SIZE);
-		memset(sgpBlockTbl, 0, BLOCK_TABLE_SIZE);
+		ZeroMemory(sgpBlockTbl, BLOCK_TABLE_SIZE);
 		if (fhdr.blockcount) {
 			if (SetFilePointer(sghArchive, 104, NULL, FILE_BEGIN) == -1)
 				goto on_error;
@@ -623,7 +623,7 @@ BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 			Decrypt((DWORD *)sgpBlockTbl, BLOCK_TABLE_SIZE, key);
 		}
 		sgpHashTbl = (_HASHENTRY *)DiabloAllocPtr(HASH_TABLE_SIZE);
-		memset(sgpHashTbl, 255, HASH_TABLE_SIZE);
+		FillMemory(sgpHashTbl, HASH_TABLE_SIZE, 255);
 		if (fhdr.hashcount) {
 			if (SetFilePointer(sghArchive, 32872, NULL, FILE_BEGIN) == -1)
 				goto on_error;

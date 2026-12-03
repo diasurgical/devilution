@@ -292,5 +292,5 @@ DWORD sync_update(int pnum, const BYTE *pbBuf)
 void sync_init()
 {
 	sgnLRUScan = 16 * myplr;
-	memset(sgwLRU, 255, sizeof(sgwLRU));
+	FillMemory(sgwLRU, sizeof(sgwLRU), 255);
 }

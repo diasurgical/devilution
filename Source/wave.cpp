@@ -101,7 +101,7 @@ static void AllocateMemFile(HANDLE hsFile, MEMFILE *pMemFile, DWORD dwPos)
 {
 	DWORD length;
 
-	memset(pMemFile, 0, sizeof(*pMemFile));
+	ZeroMemory(pMemFile, sizeof(*pMemFile));
 	pMemFile->end = WGetFileSize(hsFile, NULL);
 	length = 4096;
 	if (dwPos > length)

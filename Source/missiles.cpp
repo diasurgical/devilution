@@ -2974,7 +2974,7 @@ void AddAcid(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	else
 		missile[mi]._mirange = 1;
 #else
-	missile[mi]._mirange = 5 * (monster[id]._mint + 4);
+	missile[mi]._mirange = 5 * (monster[id]._mint + 1) + 15;
 #endif
 	missile[mi]._mlid = -1;
 	missile[mi]._miVar1 = sx;
@@ -4007,7 +4007,7 @@ void MI_Acidpud(int i)
 	range = missile[i]._mirange;
 	CheckMissileCol(i, missile[i]._midam, missile[i]._midam, TRUE, missile[i]._mix, missile[i]._miy, FALSE);
 	missile[i]._mirange = range;
-	if (range == 0) {
+	if (missile[i]._mirange == 0) {
 		if (missile[i]._mimfnum != 0) {
 			missile[i]._miDelFlag = TRUE;
 		} else {
@@ -4792,7 +4792,7 @@ void MI_Town(int i)
 		SetMissDir(i, 1);
 	if (currlevel != 0 && missile[i]._mimfnum != 1 && missile[i]._mirange != 0) {
 		if (missile[i]._miVar2 == 0)
-			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, 1);
+			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar2]);
 		ChangeLight(missile[i]._mlid, missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar2]);
 		missile[i]._miVar2++;
 	}
@@ -5909,7 +5909,7 @@ void MI_Rportal(int i)
 
 	if (currlevel != 0 && missile[i]._mimfnum != 1 && missile[i]._mirange != 0) {
 		if (missile[i]._miVar2 == 0)
-			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, 1);
+			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar2]);
 		ChangeLight(missile[i]._mlid, missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar2]);
 		missile[i]._miVar2++;
 	}

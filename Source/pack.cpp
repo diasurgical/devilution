@@ -51,7 +51,7 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	ItemStruct *pi;
 	PkItemStruct *pki;
 
-	memset(pPack, 0, sizeof(*pPack));
+	ZeroMemory(pPack, sizeof(*pPack));
 	pPlayer = &plr[pnum];
 	pPack->destAction = pPlayer->destAction;
 	pPack->destParam1 = pPlayer->destParam1;

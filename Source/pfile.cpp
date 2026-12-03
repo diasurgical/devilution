@@ -501,7 +501,7 @@ static BYTE game_2_ui_class(const PlayerStruct *p)
 
 void game_2_ui_player(const PlayerStruct *p, _uiheroinfo *heroinfo, BOOL bHasSaveFile)
 {
-	memset(heroinfo, 0, sizeof(*heroinfo));
+	ZeroMemory(heroinfo, sizeof(*heroinfo));
 	strncpy(heroinfo->name, p->_pName, sizeof(heroinfo->name) - 1);
 	heroinfo->name[sizeof(heroinfo->name) - 1] = '\0';
 	heroinfo->level = p->_pLevel;
@@ -527,7 +527,7 @@ BOOL __stdcall pfile_ui_set_hero_infos(BOOL(__stdcall *ui_add_hero_info)(_uihero
 	char NewFileName[MAX_PATH];
 	BOOL showFixedMsg;
 
-	memset(hero_names, 0, sizeof(hero_names));
+	ZeroMemory(hero_names, sizeof(hero_names));
 #ifndef HELLFIRE
 	if (gbMaxPlayers > 1) {
 		for (i = 0, save_num = 0; i < MAX_CHARACTERS && save_num < MAX_CHARACTERS; i++) {

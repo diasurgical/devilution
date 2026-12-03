@@ -118,7 +118,7 @@ static void SHA1Input(SHA1Context *context, const char *message_array, int len)
 
 void SHA1Clear()
 {
-	memset(sgSHA1, 0, sizeof(sgSHA1));
+	ZeroMemory(sgSHA1, sizeof(sgSHA1));
 }
 
 void SHA1Result(int n, char Message_Digest[SHA1HashSize])

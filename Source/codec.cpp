@@ -46,13 +46,13 @@ static void codec_init_key(int unused, const char *pszPassword)
 	SHA1Clear();
 	for (i = 0; i < sizeof(key); i++)
 		key[i] ^= digest[i % SHA1HashSize];
-	memset(pw, 0, sizeof(pw));
-	memset(digest, 0, sizeof(digest));
+	ZeroMemory(pw, sizeof(pw));
+	ZeroMemory(digest, sizeof(digest));
 	for (n = 0; n < 3; n++) {
 		SHA1Reset(n);
 		SHA1Calculate(n, &key[72], NULL);
 	}
-	memset(key, 0, sizeof(key));
+	ZeroMemory(key, sizeof(key));
 }
 
 int codec_decode(BYTE *pbSrcDst, DWORD size, const char *pszPassword)
@@ -75,11 +75,11 @@ int codec_decode(BYTE *pbSrcDst, DWORD size, const char *pszPassword)
 			buf[j] ^= dst[j % SHA1HashSize];
 		}
 		SHA1Calculate(0, buf, NULL);
-		memset(dst, 0, sizeof(dst));
+		ZeroMemory(dst, sizeof(dst));
 		memcpy(pbSrcDst, buf, BLOCKSIZE);
 	}
 
-	memset(buf, 0, sizeof(buf));
+	ZeroMemory(buf, sizeof(buf));
 	sig = (CodecSignature *)pbSrcDst;
 	if (sig->error > 0) {
 		goto error;
@@ -87,7 +87,7 @@ int codec_decode(BYTE *pbSrcDst, DWORD size, const char *pszPassword)
 
 	SHA1Result(0, dst);
 	if (sig->checksum != *(DWORD *)dst) {
-		memset(dst, 0, sizeof(dst));
+		ZeroMemory(dst, sizeof(dst));
 		goto error;
 	}
 
@@ -124,19 +124,19 @@ void codec_encode(BYTE *pbSrcDst, DWORD size, int size_64, const char *pszPasswo
 		chunk = size < BLOCKSIZE ? size : BLOCKSIZE;
 		memcpy(buf, pbSrcDst, chunk);
 		if (chunk < BLOCKSIZE)
-			memset(buf + chunk, 0, BLOCKSIZE - chunk);
+			ZeroMemory(buf + chunk, BLOCKSIZE - chunk);
 		SHA1Result(0, dst);
 		SHA1Calculate(0, buf, NULL);
 		for (int j = 0; j < BLOCKSIZE; j++) {
 			buf[j] ^= dst[j % SHA1HashSize];
 		}
-		memset(dst, 0, sizeof(dst));
+		ZeroMemory(dst, sizeof(dst));
 		memcpy(pbSrcDst, buf, BLOCKSIZE);
 		last_chunk = chunk;
 		pbSrcDst += BLOCKSIZE;
 		size -= chunk;
 	}
-	memset(buf, 0, sizeof(buf));
+	ZeroMemory(buf, sizeof(buf));
 	SHA1Result(0, tmp);
 	sig = (CodecSignature *)pbSrcDst;
 	sig->error = 0;

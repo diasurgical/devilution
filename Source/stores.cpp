@@ -1147,8 +1147,8 @@ void S_StartWRecharge()
 void S_StartNoMoney()
 {
 	StartStore(stextshold);
-	stextscrl = FALSE;
 	stextsize = TRUE;
+	stextscrl = FALSE;
 	ClearSText(5, 23);
 	AddSText(0, 14, TRUE, "You do not have enough gold", COL_WHITE, TRUE);
 }
@@ -1894,8 +1894,8 @@ void S_SmithEnter()
 	switch (stextsel) {
 	case 10:
 		talker = 0;
-		stextlhold = 10;
 		stextshold = STORE_SMITH;
+		stextlhold = 10;
 		gossipstart = TEXT_GRISWOLD2;
 		gossipend = TEXT_GRISWOLD13;
 		StartStore(STORE_GOSSIP);
@@ -2632,9 +2632,9 @@ void S_HealerEnter()
 	case 14:
 		if (plr[myplr]._pHitPoints != plr[myplr]._pMaxHP)
 			PlaySFX(IS_CAST8);
-		drawhpflag = TRUE;
 		plr[myplr]._pHitPoints = plr[myplr]._pMaxHP;
 		plr[myplr]._pHPBase = plr[myplr]._pMaxHPBase;
+		drawhpflag = TRUE;
 		break;
 	case 16:
 		StartStore(STORE_HBUY);

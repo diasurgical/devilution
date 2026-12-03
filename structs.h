@@ -827,7 +827,7 @@ typedef struct TCmdGItem {
 	BYTE y;
 	WORD wIndx;
 	WORD wCI;
-	int dwSeed;
+	DWORD dwSeed;
 	BYTE bId;
 	BYTE bDur;
 	BYTE bMDur;
@@ -852,7 +852,7 @@ typedef struct TCmdPItem {
 	BYTE y;
 	WORD wIndx;
 	WORD wCI;
-	int dwSeed;
+	DWORD dwSeed;
 	BYTE bId;
 	BYTE bDur;
 	BYTE bMDur;
@@ -875,7 +875,7 @@ typedef struct TCmdChItem {
 	BYTE bLoc;
 	WORD wIndx;
 	WORD wCI;
-	int dwSeed;
+	DWORD dwSeed;
 	BOOLEAN bId;
 } TCmdChItem;
 

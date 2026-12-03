@@ -79,7 +79,7 @@ void ClearPlrMsg()
 
 void InitPlrMsg()
 {
-	memset(plr_msgs, 0, sizeof(plr_msgs));
+	ZeroMemory(plr_msgs, sizeof(plr_msgs));
 	plr_msg_slot = 0;
 }
 

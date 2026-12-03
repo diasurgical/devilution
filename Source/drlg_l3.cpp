@@ -845,7 +845,7 @@ static void InitL3Dungeon()
 {
 	int i, j;
 
-	memset(dungeon, 0, sizeof(dungeon));
+	ZeroMemory(dungeon, sizeof(dungeon));
 
 	for (j = 0; j < DMAXY; j++) {
 		for (i = 0; i < DMAXX; i++) {
@@ -919,7 +919,7 @@ static void DRLG_L3CreateBlock(int x, int y, int obs, int dir)
 		if (blksizex > obs) {
 			x1 = x - random_(0, blksizex);
 		}
-		x2 = blksizex + x1;
+		x2 = x1 + blksizex;
 	}
 	if (dir == 3) {
 		x2 = x - 1;
@@ -947,7 +947,7 @@ static void DRLG_L3CreateBlock(int x, int y, int obs, int dir)
 		if (blksizex > obs) {
 			x1 = x - random_(0, blksizex);
 		}
-		x2 = blksizex + x1;
+		x2 = x1 + blksizex;
 	}
 	if (dir == 1) {
 		x1 = x + 1;

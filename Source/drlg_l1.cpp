@@ -1043,7 +1043,7 @@ static int DRLG_PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, in
 			}
 		}
 
-		ii = sw * sh + 2;
+		ii = sh * sw + 2;
 
 		for (yy = 0; yy < sh; yy++) {
 			for (xx = 0; xx < sw; xx++) {
@@ -1215,14 +1215,14 @@ void DRLG_Init_Globals()
 {
 	char c;
 
-	memset(dFlags, 0, sizeof(dFlags));
-	memset(dPlayer, 0, sizeof(dPlayer));
-	memset(dMonster, 0, sizeof(dMonster));
-	memset(dDead, 0, sizeof(dDead));
-	memset(dObject, 0, sizeof(dObject));
-	memset(dItem, 0, sizeof(dItem));
-	memset(dMissile, 0, sizeof(dMissile));
-	memset(dSpecial, 0, sizeof(dSpecial));
+	ZeroMemory(dFlags, sizeof(dFlags));
+	ZeroMemory(dPlayer, sizeof(dPlayer));
+	ZeroMemory(dMonster, sizeof(dMonster));
+	ZeroMemory(dDead, sizeof(dDead));
+	ZeroMemory(dObject, sizeof(dObject));
+	ZeroMemory(dItem, sizeof(dItem));
+	ZeroMemory(dMissile, sizeof(dMissile));
+	ZeroMemory(dSpecial, sizeof(dSpecial));
 	if (!lightflag) {
 		if (light4flag)
 			c = 3;
@@ -1231,7 +1231,7 @@ void DRLG_Init_Globals()
 	} else {
 		c = 0;
 	}
-	memset(dLight, c, sizeof(dLight));
+	FillMemory(dLight, sizeof(dLight), c);
 }
 
 static void DRLG_InitL1Vals()
@@ -2303,35 +2303,7 @@ static void L5FillChambers()
 	}
 #endif
 	if (L5setloadflag) {
-		if (VR1 || VR2 || VR3) {
-			c = 1;
-			if (!VR1 && VR2 && VR3 && random_(0, 2) != 0)
-				c = 2;
-			if (VR1 && VR2 && !VR3 && random_(0, 2) != 0)
-				c = 0;
-
-			if (VR1 && !VR2 && VR3) {
-				if (random_(0, 2) != 0)
-					c = 0;
-				else
-					c = 2;
-			}
-
-			if (VR1 && VR2 && VR3)
-				c = random_(0, 3);
-
-			switch (c) {
-			case 0:
-				DRLG_L5SetRoom(16, 2);
-				break;
-			case 1:
-				DRLG_L5SetRoom(16, 16);
-				break;
-			case 2:
-				DRLG_L5SetRoom(16, 30);
-				break;
-			}
-		} else {
+		if (!VR1 && !VR2 && !VR3) {
 			c = 1;
 			if (!HR1 && HR2 && HR3 && random_(0, 2) != 0)
 				c = 2;
@@ -2357,6 +2329,34 @@ static void L5FillChambers()
 				break;
 			case 2:
 				DRLG_L5SetRoom(30, 16);
+				break;
+			}
+		} else {
+			c = 1;
+			if (!VR1 && VR2 && VR3 && random_(0, 2) != 0)
+				c = 2;
+			if (VR1 && VR2 && !VR3 && random_(0, 2) != 0)
+				c = 0;
+
+			if (VR1 && !VR2 && VR3) {
+				if (random_(0, 2) != 0)
+					c = 0;
+				else
+					c = 2;
+			}
+
+			if (VR1 && VR2 && VR3)
+				c = random_(0, 3);
+
+			switch (c) {
+			case 0:
+				DRLG_L5SetRoom(16, 2);
+				break;
+			case 1:
+				DRLG_L5SetRoom(16, 16);
+				break;
+			case 2:
+				DRLG_L5SetRoom(16, 30);
 				break;
 			}
 		}

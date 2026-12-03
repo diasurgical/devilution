@@ -214,7 +214,7 @@ void NewTownerAnim(int tnum, BYTE *pAnim, int numFrames, int Delay)
 
 void InitTownerInfo(int i, int w, int sel, int t, int x, int y, int ao, int tp)
 {
-	memset(&towner[i], 0, sizeof(TownerStruct));
+	ZeroMemory(&towner[i], sizeof(TownerStruct));
 	towner[i]._tSelFlag = sel;
 	towner[i]._tAnimWidth = w;
 	towner[i]._tAnimWidth2 = (w - 64) >> 1;
@@ -233,7 +233,7 @@ void InitQstSnds(int i)
 	int j, tl;
 	tl = i;
 	if (boyloadflag)
-		tl++;
+		tl = i + 1;
 	for (j = 0; j < MAXQUESTS; j++) {
 		towner[i].qsts[j]._qsttype = quests[j]._qtype;
 		towner[i].qsts[j]._qstmsg = Qtalklist[tl][j];

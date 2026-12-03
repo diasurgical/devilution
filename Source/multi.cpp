@@ -831,9 +831,9 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	while (1) {
 		*pfExitProgram = FALSE;
 #if defined(HELLFIRE) || VERSION < 105
-		memset(desc, 0, sizeof(desc));
+		ZeroMemory(desc, sizeof(desc));
 #if !defined(HELLFIRE) && VERSION < 103
-		memset(criteria, 0, sizeof(criteria));
+		ZeroMemory(criteria, sizeof(criteria));
 #endif
 		if (!bSinglePlayer) {
 			myplr = 0;
@@ -849,7 +849,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		SetRndSeed(0);
 		sgGameInitInfo.dwSeed = time(NULL);
 		sgGameInitInfo.bDiff = gnDifficulty;
-		memset(&ProgramData, 0, sizeof(ProgramData));
+		ZeroMemory(&ProgramData, sizeof(ProgramData));
 		ProgramData.size = sizeof(ProgramData);
 		ProgramData.programname = PROGRAM_NAME;
 		ProgramData.programdescription = gszVersionNumber;
@@ -866,13 +866,13 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 #if !defined(HELLFIRE) && VERSION >= 105
 		ProgramData.lcid = 1033; /* LANG_ENGLISH */
 #endif
-		memset(&plrdata, 0, sizeof(plrdata));
+		ZeroMemory(&plrdata, sizeof(plrdata));
 		plrdata.size = sizeof(plrdata);
 #if defined(HELLFIRE) || VERSION < 105
 		plrdata.playername = gszHero;
 		plrdata.playerdescription = desc;
 #endif
-		memset(&UiData, 0, sizeof(UiData));
+		ZeroMemory(&UiData, sizeof(UiData));
 		UiData.size = sizeof(UiData);
 		UiData.parentwindow = SDrawGetFrameWindow(NULL);
 		UiData.artcallback = (void (*)())UiArtCallback;
@@ -892,13 +892,13 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		UiData.profilecallback = (void (*)())UiProfileCallback;
 		UiData.profilefields = UiProfileGetString();
 #endif
-		memset(sgbGameJoiner, 0, sizeof(sgbGameJoiner));
+		ZeroMemory(sgbGameJoiner, sizeof(sgbGameJoiner));
 		gbGameDestroyed = FALSE;
-		memset(sgbPlayerLeftGameTbl, 0, sizeof(sgbPlayerLeftGameTbl));
-		memset(sgdwPlayerLeftReasonTbl, 0, sizeof(sgdwPlayerLeftReasonTbl));
-		memset(sgbSendDeltaTbl, 0, sizeof(sgbSendDeltaTbl));
-		memset(plr, 0, sizeof(*plr) * MAX_PLRS);
-		memset(sgwPackPlrOffsetTbl, 0, sizeof(sgwPackPlrOffsetTbl));
+		ZeroMemory(sgbPlayerLeftGameTbl, sizeof(sgbPlayerLeftGameTbl));
+		ZeroMemory(sgdwPlayerLeftReasonTbl, sizeof(sgdwPlayerLeftReasonTbl));
+		ZeroMemory(sgbSendDeltaTbl, sizeof(sgbSendDeltaTbl));
+		ZeroMemory(plr, sizeof(*plr) * MAX_PLRS);
+		ZeroMemory(sgwPackPlrOffsetTbl, sizeof(sgwPackPlrOffsetTbl));
 		SNetSetBasePlayer(0);
 #if defined(HELLFIRE) || VERSION < 105
 		if (bSinglePlayer) {

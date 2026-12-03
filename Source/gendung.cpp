@@ -166,11 +166,11 @@ void FillSolidBlockTbls()
 	BYTE *pSBFile, *pTmp;
 	int i;
 
-	memset(nBlockTable, 0, sizeof(nBlockTable));
-	memset(nSolidTable, 0, sizeof(nSolidTable));
-	memset(nTransTable, 0, sizeof(nTransTable));
-	memset(nMissileTable, 0, sizeof(nMissileTable));
-	memset(nTrapTable, 0, sizeof(nTrapTable));
+	ZeroMemory(nBlockTable, sizeof(nBlockTable));
+	ZeroMemory(nSolidTable, sizeof(nSolidTable));
+	ZeroMemory(nTransTable, sizeof(nTransTable));
+	ZeroMemory(nMissileTable, sizeof(nMissileTable));
+	ZeroMemory(nTrapTable, sizeof(nTrapTable));
 
 	switch (leveltype) {
 	case DTYPE_TOWN:
@@ -680,8 +680,8 @@ void SetDungeonMicros()
 
 void DRLG_InitTrans()
 {
-	memset(dTransVal, 0, sizeof(dTransVal));
-	memset(TransList, 0, sizeof(TransList));
+	ZeroMemory(dTransVal, sizeof(dTransVal));
+	ZeroMemory(TransList, sizeof(TransList));
 	TransVal = 1;
 }
 

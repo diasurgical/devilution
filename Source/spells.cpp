@@ -125,9 +125,6 @@ void CastSpell(int id, int spl, int sx, int sy, int dx, int dy, int caster, int 
 	int dir; // missile direction
 
 	switch (caster) {
-	case TARGET_PLAYERS:
-		dir = monster[id]._mdir;
-		break;
 	case TARGET_MONSTERS:
 		// caster must be 0 already in this case, but oh well,
 		// it's needed to generate the right code
@@ -141,6 +138,9 @@ void CastSpell(int id, int spl, int sx, int sy, int dx, int dy, int caster, int 
 #endif
 			dir = plr[id]._pVar3;
 		}
+		break;
+	case TARGET_PLAYERS:
+		dir = monster[id]._mdir;
 		break;
 	}
 

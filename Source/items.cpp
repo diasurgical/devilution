@@ -572,7 +572,7 @@ void InitItemGFX()
 		sprintf(arglist, "Items\\%s.CEL", ItemFiles[i]);
 		itemanims[i] = LoadFileInMem(arglist, NULL);
 	}
-	memset(UniqueItemFlag, 0, sizeof(UniqueItemFlag));
+	ZeroMemory(UniqueItemFlag, sizeof(UniqueItemFlag));
 }
 
 BOOL ItemPlace(int xp, int yp)
@@ -1382,7 +1382,7 @@ void SetPlrHandItem(ItemStruct *h, int idata)
 	pAllItem = &AllItemsList[idata];
 
 	// zero-initialize struct
-	memset(h, 0, sizeof(*h));
+	ZeroMemory(h, sizeof(*h));
 
 	h->_itype = pAllItem->itype;
 	h->_iCurs = pAllItem->iCurs;
@@ -1474,7 +1474,7 @@ void CreatePlrItems(int p)
 
 	// converting this to a for loop creates a `rep stosd` instruction,
 	// so this probably actually was a memset
-	memset(&plr[p].InvGrid, 0, sizeof(plr[p].InvGrid));
+	ZeroMemory(&plr[p].InvGrid, sizeof(plr[p].InvGrid));
 
 	pi = plr[p].InvList;
 	for (i = NUM_INV_GRID_ELEM; i != 0; i--) {
@@ -2051,8 +2051,10 @@ void GetItemAttrs(int i, int idata, int lvl)
 
 		if (rndv >= GOLD_MEDIUM_LIMIT)
 			item[i]._iCurs = ICURS_GOLD_LARGE;
+		else if (rndv <= GOLD_SMALL_LIMIT)
+			item[i]._iCurs = ICURS_GOLD_SMALL;
 		else
-			item[i]._iCurs = (rndv > GOLD_SMALL_LIMIT) + 4;
+			item[i]._iCurs = ICURS_GOLD_MEDIUM;
 	}
 }
 
@@ -2849,7 +2851,7 @@ int CheckUnique(int i, int lvl, int uper, BOOL recreate)
 		return UITYPE_INVALID;
 
 	numu = 0;
-	memset(uok, 0, sizeof(uok));
+	ZeroMemory(uok, sizeof(uok));
 	for (j = 0; UniqueItemList[j].UIItemId != UITYPE_INVALID; j++) {
 		if (UniqueItemList[j].UIItemId == AllItemsList[item[i].IDidx].iItemId
 		    && lvl >= UniqueItemList[j].UIMinLvl
@@ -2950,7 +2952,7 @@ void SetupAllItems(int ii, int idx, int iseed, int lvl, int uper, BOOL onlygood,
 	item[ii]._iCreateInfo = lvl;
 
 	if (pregen)
-		item[ii]._iCreateInfo = lvl | CF_PREGEN;
+		item[ii]._iCreateInfo |= CF_PREGEN;
 	if (onlygood)
 		item[ii]._iCreateInfo |= CF_ONLYGOOD;
 
@@ -3648,10 +3650,10 @@ void DoRepair(int pnum, int cii)
 	p = &plr[pnum];
 	PlaySfxLoc(IS_REPAIR, p->_px, p->_py);
 
-	if (cii >= NUM_INVLOC) {
-		pi = &p->InvList[cii - NUM_INVLOC];
-	} else {
+	if (cii < NUM_INVLOC) {
 		pi = &p->InvBody[cii];
+	} else {
+		pi = &p->InvList[cii - NUM_INVLOC];
 	}
 
 	RepairItem(pi, p->_pLevel);
@@ -3683,10 +3685,10 @@ void DoRecharge(int pnum, int cii)
 	int r;
 
 	p = &plr[pnum];
-	if (cii >= NUM_INVLOC) {
-		pi = &p->InvList[cii - NUM_INVLOC];
-	} else {
+	if (cii < NUM_INVLOC) {
 		pi = &p->InvBody[cii];
+	} else {
+		pi = &p->InvList[cii - NUM_INVLOC];
 	}
 	if (pi->_itype == ITYPE_STAFF && pi->_iSpell != SPL_NULL) {
 		r = spelldata[pi->_iSpell].sBookLvl;

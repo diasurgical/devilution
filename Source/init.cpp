@@ -369,7 +369,7 @@ static void init_archives()
 #ifdef COPYPROT
 	int result;
 #endif
-	memset(&gVersion, 0, sizeof(gVersion));
+	ZeroMemory(&gVersion, sizeof(gVersion));
 	gVersion.size = sizeof(gVersion);
 	gVersion.versionstring = gszVersionNumber;
 	gVersion.executablefile = sgszProgramName;
@@ -428,7 +428,7 @@ void init_create_window(int nCmdShow)
 
 	init_kill_mom_parent();
 	pfile_init_save_directory();
-	memset(&wcex, 0, sizeof(wcex));
+	ZeroMemory(&wcex, sizeof(wcex));
 	wcex.cbSize = sizeof(wcex);
 	wcex.style = CS_HREDRAW | CS_VREDRAW;
 	wcex.lpfnWndProc = WindowProc;
