@@ -210,10 +210,18 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 		}
 		block++;
 	}
+#if VERSION < 105
+	if (sgdwMpqOffset < block_offset + block_size) {
+#else
 	if (block_offset + block_size > sgdwMpqOffset) {
+#endif
 		app_fatal("MPQ free list error");
 	}
+#if VERSION < 105
+	if (sgdwMpqOffset == block_offset + block_size) {
+#else
 	if (block_offset + block_size == sgdwMpqOffset) {
+#endif
 		sgdwMpqOffset = block_offset;
 	} else {
 		block = mpqapi_new_block(NULL);

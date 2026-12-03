@@ -457,7 +457,32 @@ const char *GetErrorStr(DWORD error_code)
 {
 	int size;
 	char *chr;
+#if VERSION < 104
+	BOOL found;
+	char szFmt[256];
 
+	found = FALSE;
+	if (HRESULT_FACILITY(error_code) == _FACDS) {
+		TraceErrorDS(error_code, sz_error_buf, sizeof(sz_error_buf) / sizeof(sz_error_buf[0]));
+		found = TRUE;
+	} else if (HRESULT_FACILITY(error_code) == _FACDD) {
+		TraceErrorDD(error_code, sz_error_buf, sizeof(sz_error_buf) / sizeof(sz_error_buf[0]));
+		found = TRUE;
+	} else if (error_code & 0x20000000) {
+		if (error_code > 0x21050000 && error_code <= 0x2105000A)
+			error_code -= 0x21050000 - 30000;
+		else if (error_code > 0x21030000 && error_code <= 0x21030003)
+			error_code -= 0x21030000 - 31000;
+		if (LoadString(ghInst, error_code, sz_error_buf, sizeof(sz_error_buf) / sizeof(sz_error_buf[0]))) {
+			found = TRUE;
+		} else if (LoadString(ghInst, 1, szFmt, sizeof(szFmt) / sizeof(szFmt[0]))) {
+			wsprintf(sz_error_buf, szFmt, error_code);
+			found = TRUE;
+		}
+	}
+	if (!found)
+		FormatMessage(FORMAT_MESSAGE_FROM_SYSTEM, NULL, error_code, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), sz_error_buf, sizeof(sz_error_buf) / sizeof(sz_error_buf[0]), NULL);
+#else
 	if (HRESULT_FACILITY(error_code) == _FACDS) {
 		TraceErrorDS(error_code, sz_error_buf, sizeof(sz_error_buf) / sizeof(sz_error_buf[0]));
 	} else if (HRESULT_FACILITY(error_code) == _FACDD) {
@@ -466,6 +491,7 @@ const char *GetErrorStr(DWORD error_code)
 	    && !FormatMessage(FORMAT_MESSAGE_FROM_SYSTEM, NULL, error_code, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), sz_error_buf, sizeof(sz_error_buf) / sizeof(sz_error_buf[0]), NULL)) {
 		wsprintf(sz_error_buf, "unknown error 0x%08x", error_code);
 	}
+#endif
 
 	size = strlen(sz_error_buf);
 
@@ -738,7 +764,11 @@ void DiskFreeDlg(const char *error)
 /**
  * @brief Terminates the game with an insert CD error dialog.
  */
+#if VERSION == 100
+void InsertCDDlg()
+#else
 BOOL InsertCDDlg()
+#endif
 {
 	int nResult;
 
@@ -750,7 +780,9 @@ BOOL InsertCDDlg()
 
 	ShowCursor(FALSE);
 
+#if VERSION != 100
 	return nResult == IDOK;
+#endif
 }
 
 #ifndef HELLFIRE

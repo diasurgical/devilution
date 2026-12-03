@@ -34,7 +34,9 @@ PALETTEENTRY sgCurr[256];
 PALETTEENTRY sgLoad[256];
 int gdwPalEntries = 0;
 static const char gszGammaCorrection[] = "Gamma Correction";
+#if !defined(HELLFIRE) && VERSION >= 108
 static const char gszColorCycling[] = "Color Cycling";
+#endif
 
 /* data */
 
@@ -73,7 +75,7 @@ static void ApplyGamma(PALETTEENTRY *dst, PALETTEENTRY *src, int n)
 void SaveGamma()
 {
 	SRegSaveValue(gszProgKey, gszGammaCorrection, 0, gamma_correction);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 	SRegSaveValue(gszProgKey, gszColorCycling, FALSE, color_cycling_enabled);
 #endif
 }
@@ -93,7 +95,7 @@ static void LoadGamma()
 		gamma_value = 100;
 	}
 	gamma_correction = gamma_value - gamma_value % 5;
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 108
 	if (!SRegLoadValue(gszProgKey, gszColorCycling, 0, &value))
 		value = 1;
 	color_cycling_enabled = value;

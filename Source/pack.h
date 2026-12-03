@@ -11,6 +11,8 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok);
 void PackPlayer(PkPlayerStruct *pPack, int pnum);
 void PackItem(PkItemStruct *id, ItemStruct *is);
 void UnPackItem(PkItemStruct *is, ItemStruct *id);
+#elif VERSION < 107
+void PackPlayer(PkPlayerStruct *pPack, int pnum);
 #else
 void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield);
 #endif

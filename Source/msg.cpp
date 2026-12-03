@@ -108,6 +108,9 @@ static int msg_wait_for_turns()
 	BOOL received;
 	DWORD turns;
 
+#if VERSION < 104
+	multi_process_network_packets();
+#endif
 	if (sgbDeltaChunks == 0) {
 		nthread_send_and_recv_turn(0, 0);
 		if (!SNetGetOwnerTurnsWaiting(&turns) && DERROR() == STORM_ERROR_NOT_IN_GAME)
@@ -116,21 +119,35 @@ static int msg_wait_for_turns()
 			return 0;
 		sgbDeltaChunks++;
 	}
+#if VERSION < 104
+	nthread_send_and_recv_turn(0, 0);
+	nthread_recv_turns(&received);
+#else
 	multi_process_network_packets();
 	nthread_send_and_recv_turn(0, 0);
 	if (nthread_has_500ms_passed(FALSE))
 		nthread_recv_turns(&received);
+#endif
 
 	if (gbGameDestroyed)
 		return 100;
 	if (gbDeltaSender >= MAX_PLRS) {
+#if VERSION < 105
+		sgbRecvCmd = CMD_DLEVEL_END;
+		sgbDeltaChunks = 0;
+#else
 		sgbDeltaChunks = 0;
 		sgbRecvCmd = CMD_DLEVEL_END;
+#endif
 		gbDeltaSender = myplr;
 		nthread_set_turn_upper_bit();
 	}
 	if (sgbDeltaChunks == MAX_CHUNKS - 1) {
+#if VERSION < 105
+		sgbDeltaChunks++;
+#else
 		sgbDeltaChunks = MAX_CHUNKS;
+#endif
 		return 99;
 	}
 	return 100 * sgbDeltaChunks / MAX_CHUNKS;
@@ -758,7 +775,12 @@ void DeltaLoadLevel()
 						dMonster[monster[i]._mx][monster[i]._my] = i + 1;
 					if (i < MAX_PLRS) {
 						MAI_Golum(i);
+#if VERSION < 105
+						monster[i]._mFlags |= MFLAG_TARGETS_MONSTER;
+						monster[i]._mFlags |= MFLAG_GOLEM;
+#else
 						monster[i]._mFlags |= (MFLAG_TARGETS_MONSTER | MFLAG_GOLEM);
+#endif
 					} else {
 						M_StartStand(i, monster[i]._mdir);
 					}
@@ -822,6 +844,7 @@ void DeltaLoadLevel()
 				}
 				x = sgLevels[currlevel].item[i].x;
 				y = sgLevels[currlevel].item[i].y;
+#if VERSION > 100
 				if (!CanPut(x, y)) {
 					done = FALSE;
 					for (k = 1; k < 50 && !done; k++) {
@@ -838,6 +861,7 @@ void DeltaLoadLevel()
 						}
 					}
 				}
+#endif
 				item[ii]._ix = x;
 				item[ii]._iy = y;
 				dItem[item[ii]._ix][item[ii]._iy] = ii + 1;

@@ -40,7 +40,7 @@ static
 	}
 }
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 void PackPlayer(PkPlayerStruct *pPack, int pnum)
 #else
 void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
@@ -91,7 +91,12 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	pki = &pPack->InvBody[0];
 	pi = &pPlayer->InvBody[0];
 
+#if VERSION < 105
+	i = NUM_INVLOC;
+	while (i--) {
+#else
 	for (i = 0; i < NUM_INVLOC; i++) {
+#endif
 		PackItem(pki, pi);
 		pki++;
 		pi++;
@@ -100,7 +105,12 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	pki = &pPack->InvList[0];
 	pi = &pPlayer->InvList[0];
 
+#if VERSION < 105
+	i = NUM_INV_GRID_ELEM;
+	while (i--) {
+#else
 	for (i = 0; i < NUM_INV_GRID_ELEM; i++) {
+#endif
 		PackItem(pki, pi);
 		pki++;
 		pi++;
@@ -113,7 +123,12 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	pki = &pPack->SpdList[0];
 	pi = &pPlayer->SpdList[0];
 
+#if VERSION < 105
+	i = MAXBELTITEMS;
+	while (i--) {
+#else
 	for (i = 0; i < MAXBELTITEMS; i++) {
+#endif
 		PackItem(pki, pi);
 		pki++;
 		pi++;
@@ -127,10 +142,12 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 #else
 	pPack->pDiabloKillLevel = pPlayer->pDiabloKillLevel;
 
+#if VERSION >= 107
 	if (gbMaxPlayers == 1 || manashield)
 		pPack->pManaShield = pPlayer->pManaShield;
 	else
 		pPack->pManaShield = FALSE;
+#endif
 #endif
 }
 
@@ -251,7 +268,12 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pki = &pPack->InvBody[0];
 	pi = &pPlayer->InvBody[0];
 
+#if VERSION < 105
+	i = NUM_INVLOC;
+	while (i--) {
+#else
 	for (i = 0; i < NUM_INVLOC; i++) {
+#endif
 		UnPackItem(pki, pi);
 		pki++;
 		pi++;
@@ -260,7 +282,12 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pki = &pPack->InvList[0];
 	pi = &pPlayer->InvList[0];
 
+#if VERSION < 105
+	i = NUM_INV_GRID_ELEM;
+	while (i--) {
+#else
 	for (i = 0; i < NUM_INV_GRID_ELEM; i++) {
+#endif
 		UnPackItem(pki, pi);
 		pki++;
 		pi++;
@@ -275,7 +302,12 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pki = &pPack->SpdList[0];
 	pi = &pPlayer->SpdList[0];
 
+#if VERSION < 105
+	i = MAXBELTITEMS;
+	while (i--) {
+#else
 	for (i = 0; i < MAXBELTITEMS; i++) {
+#endif
 		UnPackItem(pki, pi);
 		pki++;
 		pi++;
@@ -301,7 +333,11 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pPlayer->pDifficulty = pPack->pDifficulty;
 	pPlayer->pDamAcFlags = pPack->pDamAcFlags;
 #else
+#if VERSION >= 105
 	pPlayer->pBattleNet = pPack->pBattleNet;
+#endif
+#if VERSION >= 107
 	pPlayer->pManaShield = pPack->pManaShield;
+#endif
 #endif
 }

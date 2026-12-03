@@ -29,7 +29,11 @@ static BOOLEAN sgbPlayerLeftGameTbl[MAX_PLRS];
 int sgdwPlayerLeftReasonTbl[MAX_PLRS];
 static BOOLEAN sgbSendDeltaTbl[MAX_PLRS];
 _gamedata sgGameInitInfo;
+#if VERSION < 103
+static BOOLEAN sgbGameJoiner;
+#else
 static BOOLEAN sgbGameJoiner[MAX_PLRS];
+#endif
 static BOOLEAN sgbTimeout;
 static int sglTimeoutStart;
 TBuffer sgLoPriBuf;
@@ -650,12 +654,16 @@ static void multi_send_pinfo(int pnum, char cmd)
 {
 	PkPlayerStruct pkplr;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 	PackPlayer(&pkplr, myplr);
 #else
 	PackPlayer(&pkplr, myplr, TRUE);
 #endif
+#if VERSION < 103
+	multi_send_zero_packet(pnum, cmd, (BYTE *)&pkplr, sizeof(pkplr));
+#else
 	dthread_send_delta(pnum, cmd, &pkplr, sizeof(pkplr));
+#endif
 }
 
 static int InitLevelType(int l)
@@ -747,11 +755,17 @@ static void __stdcall multi_handle_events(_SNETEVENT *pEvt)
 		gameData = (_gamedata *)pEvt->data;
 		sgGameInitInfo.dwSeed = gameData->dwSeed;
 		sgGameInitInfo.bDiff = gameData->bDiff;
+#if VERSION < 103
+		sgbGameJoiner = TRUE;
+#else
 		sgbGameJoiner[pEvt->playerid] = TRUE;
+#endif
 		break;
 	case EVENT_TYPE_PLAYER_LEAVE_GAME:
 		sgbPlayerLeftGameTbl[pEvt->playerid] = TRUE;
+#if VERSION >= 103
 		sgbGameJoiner[pEvt->playerid] = FALSE;
+#endif
 
 		LeftReason = 0;
 		if (pEvt->data && pEvt->databytes >= sizeof(DWORD))
@@ -809,7 +823,7 @@ void NetClose()
 		Sleep(2000);
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 103
 static BOOL multi_init_single(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info)
 {
 	int unused;
@@ -847,7 +861,9 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	BOOL first;
 	int playerId;
 	int type;
+#if VERSION >= 103
 	int unused;
+#endif
 #endif
 
 	while (1) {
@@ -914,7 +930,11 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		UiData.profilecallback = (void (*)())UiProfileCallback;
 		UiData.profilefields = UiProfileGetString();
 #endif
+#if VERSION < 103
+		sgbGameJoiner = FALSE;
+#else
 		ZeroMemory(sgbGameJoiner, sizeof(sgbGameJoiner));
+#endif
 		gbGameDestroyed = FALSE;
 		ZeroMemory(sgbPlayerLeftGameTbl, sizeof(sgbPlayerLeftGameTbl));
 		ZeroMemory(sgdwPlayerLeftReasonTbl, sizeof(sgdwPlayerLeftReasonTbl));
@@ -928,8 +948,13 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 				app_fatal("SNetInitializeProvider:\n%s", TraceLastError());
 			}
 
+#if VERSION < 103
+			playerId = 0;
+			if (!SNetCreateGame("local", "local", "local", (char *)&sgGameInitInfo, sizeof(sgGameInitInfo), 1, "local", "local", &playerId)) {
+#else
 			unused = 0;
 			if (!SNetCreateGame("local", "local", "local", 0, (char *)&sgGameInitInfo, sizeof(sgGameInitInfo), 1, "local", "local", &unused)) {
+#endif
 				app_fatal("SNetCreateGame1:\n%s", TraceLastError());
 			}
 
@@ -978,7 +1003,11 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		buffer_init(&sgLoPriBuf);
 		sgbSentThisCycle = FALSE;
 		sync_init();
+#if VERSION < 103
+		nthread_start(sgbGameJoiner);
+#else
 		nthread_start(sgbGameJoiner[myplr]);
+#endif
 		dthread_start();
 		tmsg_start();
 		sgdwGameLoops = 0;
@@ -988,12 +1017,18 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 #if defined(HELLFIRE) || VERSION < 105
 		pfile_read_player_from_save();
 #endif
+#if VERSION >= 103
 		nthread_send_and_recv_turn(0, 0);
+#endif
 		SetupLocalCoords();
 		multi_send_pinfo(-2, CMD_SEND_PLRINFO);
 		plr[myplr].plractive = TRUE;
 		gbActivePlayers = 1;
+#if VERSION < 103
+		if (sgbGameJoiner == FALSE || msg_wait_resync())
+#else
 		if (sgbGameJoiner[myplr] == FALSE || msg_wait_resync())
+#endif
 			break;
 		NetClose();
 		gbSelectProvider = FALSE;
@@ -1013,7 +1048,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	return TRUE;
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 103
 BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, BOOL *pfExitProgram)
 {
 	BOOL first;
@@ -1098,12 +1133,16 @@ void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 	plr[pnum].plractive = TRUE;
 	gbActivePlayers++;
 
+#if VERSION < 103
+	EventPlrMsg("Player '%s' (level %d) is already in the game", plr[pnum]._pName, plr[pnum]._pLevel);
+#else
 	if (sgbGameJoiner[pnum] != FALSE) {
 		szEvent = "Player '%s' (level %d) just joined the game";
 	} else {
 		szEvent = "Player '%s' (level %d) is already in the game";
 	}
 	EventPlrMsg(szEvent, plr[pnum]._pName, plr[pnum]._pLevel);
+#endif
 
 	LoadPlrGFX(pnum, PFILE_STAND);
 	SyncInitPlr(pnum);

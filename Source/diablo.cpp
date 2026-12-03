@@ -541,12 +541,12 @@ BOOL StartGame(BOOL bNewGame, BOOL bSinglePlayer)
 			InitQuests();
 			InitPortals();
 			InitDungMsgs(myplr);
-#ifndef HELLFIRE
-		}
-		if (!gbValidSaveFile || !gbLoadGame) {
-#else
+#ifdef HELLFIRE
 			if (!gbValidSaveFile && gbLoadGame)
 				inv_diablo_to_hellfire(myplr);
+#elif VERSION >= 105
+		}
+		if (!gbValidSaveFile || !gbLoadGame) {
 #endif
 			uMsg = WM_DIABNEWGAME;
 		} else {
@@ -554,11 +554,11 @@ BOOL StartGame(BOOL bNewGame, BOOL bSinglePlayer)
 		}
 		run_game_loop(uMsg);
 		NetClose();
-#ifndef HELLFIRE
-		pfile_create_player_description(NULL, 0);
-#else
+#if defined(HELLFIRE) || VERSION < 105
 		if (gbMaxPlayers == 1)
 			break;
+#else
+		pfile_create_player_description(NULL, 0);
 #endif
 	} while (gbRunGameResult);
 

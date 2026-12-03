@@ -124,12 +124,20 @@ static void init_await_mom_parent_exit()
 	DWORD tick;
 
 	tick = GetTickCount();
+#if VERSION < 105
+	while (init_find_mom_parent() != NULL) {
+		Sleep(250);
+		if (GetTickCount() - tick > 4000)
+			break;
+	}
+#else
 	if (!init_find_mom_parent()) {
 		return;
 	}
 	do {
 		Sleep(250);
 	} while (GetTickCount() - tick <= 4000 && init_find_mom_parent() != NULL);
+#endif
 }
 
 static void init_run_office_from_start_menu()
@@ -196,10 +204,12 @@ void init_cleanup(BOOL show_cursor)
 		SFileCloseArchive(sghsPatchArchive);
 		sghsPatchArchive = NULL;
 	}
+#if defined(HELLFIRE) || VERSION >= 108
 	if (hfArchive) {
 		SFileCloseArchive(hfArchive);
 		hfArchive = NULL;
 	}
+#endif
 #ifdef HELLFIRE
 	if (hfmonk_mpq) {
 		SFileCloseArchive(hfmonk_mpq);

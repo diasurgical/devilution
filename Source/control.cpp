@@ -1191,10 +1191,11 @@ void DrawLifeFlask()
 	} else {
 		p = (double)plr[myplr]._pHitPoints / (double)plr[myplr]._pMaxHP * 80.0;
 	}
-#else
-	p = (double)plr[myplr]._pHitPoints / (double)plr[myplr]._pMaxHP * 80.0;
-#endif
 	plr[myplr]._pHPPer = p;
+#elif VERSION >= 104
+	p = (double)plr[myplr]._pHitPoints / (double)plr[myplr]._pMaxHP * 80.0;
+	plr[myplr]._pHPPer = p;
+#endif
 	filled = plr[myplr]._pHPPer;
 
 #if !defined(HELLFIRE) && VERSION >= 105

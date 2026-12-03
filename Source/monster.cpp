@@ -2668,6 +2668,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 #endif
 		return;
 	}
+#if VERSION != 100
 	if (monster[i].MType->mtype == MT_YZOMBIE && pnum == myplr) {
 		ms_num = -1;
 		cur_ms_num = -1;
@@ -2681,7 +2682,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 				ms_num = misnum;
 		}
 		if (plr[pnum]._pMaxHP > 64) {
-#if !defined(HELLFIRE) && (VERSION < 102 || VERSION >= 105)
+#if !defined(HELLFIRE) && VERSION >= 107
 			if (plr[pnum]._pMaxHPBase > 64)
 #endif
 			{
@@ -2700,6 +2701,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 			}
 		}
 	}
+#endif
 	dam = (MinDam << 6) + random_(99, (MaxDam - MinDam + 1) << 6);
 	dam += (plr[pnum]._pIGetHit << 6);
 	if (dam < 64)
@@ -2722,6 +2724,18 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 		plr[pnum]._pHitPoints -= dam;
 		plr[pnum]._pHPBase -= dam;
 	}
+#if VERSION == 100
+	if (monster[i].MType->mtype == MT_YZOMBIE && pnum == myplr) {
+		if (plr[pnum]._pMaxHP > 64) {
+			plr[pnum]._pMaxHP -= 64;
+			if (plr[pnum]._pHitPoints > plr[pnum]._pMaxHP)
+				plr[pnum]._pHitPoints = plr[pnum]._pMaxHP;
+			plr[pnum]._pMaxHPBase -= 64;
+			if (plr[pnum]._pHPBase > plr[pnum]._pMaxHPBase)
+				plr[pnum]._pHPBase = plr[pnum]._pMaxHPBase;
+		}
+	}
+#endif
 	if (plr[pnum]._pIFlags & ISPL_THORNS) {
 		mdam = (random_(99, 3) + 1) << 6;
 		monster[i]._mhitpoints -= mdam;
@@ -2738,7 +2752,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 	}
 	if (plr[pnum]._pHitPoints >> 6 <= 0) {
 		SyncPlrKill(pnum, 0);
-#if defined(HELLFIRE) || VERSION < 105
+#ifdef HELLFIRE
 		M_StartStand(i, monster[i]._mdir);
 #endif
 		return;

@@ -14,11 +14,20 @@ static void WGetFileArchive(HANDLE hsFile, DWORD *retries, const char *FileName)
 	if (*retries >= 5)
 		FileErrDlg(FileName);
 
+#if VERSION == 100
+	if (hsFile && SFileGetFileArchive(hsFile, &archive) && ghsMainArchive != archive) {
+#else
 	if (hsFile && SFileGetFileArchive(hsFile, &archive) && archive != ghsMainArchive) {
+#endif
 		Sleep(20);
 		(*retries)++;
+#if VERSION == 100
+	} else
+		InsertCDDlg();
+#else
 	} else if (!InsertCDDlg())
 		FileErrDlg(FileName);
+#endif
 }
 
 void WCloseFile(HANDLE file)
@@ -55,12 +64,22 @@ void WReadFile(HANDLE hsFile, LPVOID buf, DWORD to_read)
 {
 	DWORD retry = 0;
 	DWORD readed;
+#if VERSION == 100
+	while (to_read) {
+		if (SFileReadFile(hsFile, buf, to_read, &readed, NULL))
+			break;
+		buf = (BYTE *)buf + readed;
+		to_read -= readed;
+		WGetFileArchive(hsFile, &retry, NULL);
+	}
+#else
 	int initial_pos = WSetFilePointer(hsFile, 0, NULL, FILE_CURRENT);
 
 	while (!SFileReadFile(hsFile, buf, to_read, &readed, NULL)) {
 		WGetFileArchive(hsFile, &retry, NULL);
 		WSetFilePointer(hsFile, initial_pos, NULL, FILE_BEGIN);
 	}
+#endif
 }
 
 int WSetFilePointer(HANDLE file1, int offset, HANDLE file2, int whence)

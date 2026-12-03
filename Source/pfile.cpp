@@ -257,7 +257,11 @@ static void pfile_encode_hero(const PkPlayerStruct *pPack)
 	char password[16] = PASSWORD_SINGLE;
 
 #if defined(HELLFIRE) || VERSION < 105
+#ifdef HELLFIRE
 	DWORD size = 161;
+#else
+	DWORD size = 16;
+#endif
 	if (gbMaxPlayers > 1)
 		GetComputerName(password, &size);
 #else
@@ -390,7 +394,7 @@ void pfile_write_hero()
 
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
 	if (pfile_open_archive(TRUE, save_num)) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 		PackPlayer(&pkplr, myplr);
 #else
 		PackPlayer(&pkplr, myplr, gbMaxPlayers == 1);
@@ -624,7 +628,7 @@ BOOL __stdcall pfile_ui_save_create(_uiheroinfo *heroinfo)
 	CreatePlayer(0, cl);
 	strncpy(plr[0]._pName, heroinfo->name, PLR_NAME_LEN);
 	plr[0]._pName[PLR_NAME_LEN - 1] = '\0';
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 	PackPlayer(&pkplr, 0);
 #else
 	PackPlayer(&pkplr, 0, TRUE);
@@ -791,7 +795,7 @@ void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
 	{
 		char password[16] = PASSWORD_SINGLE;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 		DWORD size = 16;
 		if (gbMaxPlayers > 1)
 			GetComputerName(password, &size);

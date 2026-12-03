@@ -5,7 +5,11 @@
 #define rVoid { return; }
 #define rInt { return 0; }
 
+#if defined(VERSION) && VERSION < 103
+BOOL STORMAPI SNetCreateGame(const char *pszGameName, const char *pszGamePassword, const char *pszGameStatString, char *GameTemplateData, int GameTemplateSize, int playerCount, const char *creatorName, const char *a11, int *playerID) rBool;
+#else
 BOOL STORMAPI SNetCreateGame(const char *pszGameName, const char *pszGamePassword, const char *pszGameStatString, DWORD dwGameType, char *GameTemplateData, int GameTemplateSize, int playerCount, const char *creatorName, const char *a11, int *playerID) rBool;
+#endif
 BOOL STORMAPI SNetDestroy() rBool;
 
 BOOL STORMAPI SNetDropPlayer(int playerid, DWORD flags) rBool;

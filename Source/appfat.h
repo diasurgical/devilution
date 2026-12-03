@@ -19,7 +19,11 @@ void ErrDlg(int template_id, DWORD error_code, const char *log_file_path, int lo
 void ErrOkDlg(int template_id, DWORD error_code, const char *log_file_path, int log_line_nr);
 void FileErrDlg(const char *error);
 void DiskFreeDlg(const char *error);
+#if VERSION == 100
+void InsertCDDlg();
+#else
 BOOL InsertCDDlg();
+#endif
 void DirErrorDlg(const char *error);
 
 #endif /* __APPFAT_H__ */

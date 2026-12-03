@@ -50,10 +50,10 @@ TMenuItem sgOptionsMenu[] = {
 	{ GMENU_ENABLED | GMENU_SLIDER, NULL,            &gamemenu_music_volume  },
 	{ GMENU_ENABLED | GMENU_SLIDER, NULL,            &gamemenu_sound_volume  },
 	{ GMENU_ENABLED | GMENU_SLIDER, "Gamma",         &gamemenu_gamma         },
-#ifndef HELLFIRE
-	{ GMENU_ENABLED               , NULL,            &gamemenu_color_cycling },
-#else
+#ifdef HELLFIRE
 	{ GMENU_ENABLED | GMENU_SLIDER, NULL,            &gamemenu_loadjog       },
+#elif VERSION >= 108
+	{ GMENU_ENABLED               , NULL,            &gamemenu_color_cycling },
 #endif
 	{ GMENU_ENABLED               , "Previous Menu", &gamemenu_previous      },
 	{ GMENU_ENABLED               , NULL,            NULL                    },
@@ -76,7 +76,7 @@ char *jogging_toggle_names[] = {
 };
 char *jogging_title = "Fast Walk";
 #endif
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 /** Specifies the menu names for colour cycling disabled and enabled. */
 const char *color_cycling_toggle_names[] = { "Color Cycling Off", "Color Cycling On" };
 #endif
@@ -248,7 +248,7 @@ static void gamemenu_jogging()
 }
 #endif
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 static void gamemenu_get_color_cycling()
 {
 	sgOptionsMenu[3].pszStr = color_cycling_toggle_names[palette_get_color_cycling() & 1];
@@ -274,7 +274,7 @@ void gamemenu_options(BOOL bActivate)
 	gamemenu_jogging();
 #endif
 	gamemenu_get_gamma();
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 108
 	gamemenu_get_color_cycling();
 #endif
 	gmenu_set_items(sgOptionsMenu, NULL);
@@ -391,7 +391,7 @@ void gamemenu_gamma(BOOL bActivate)
 	gamemenu_get_gamma();
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 void gamemenu_color_cycling(BOOL bActivate)
 {
 	BOOL color_cycling;

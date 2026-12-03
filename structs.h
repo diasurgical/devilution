@@ -634,7 +634,7 @@ typedef struct MonsterStruct { // note: missing field _mAFNum
 	unsigned char mHit2;
 	unsigned char mMinDamage2;
 	unsigned char mMaxDamage2;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 	char mArmorClass;
 #else
 	unsigned char mArmorClass;

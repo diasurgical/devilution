@@ -7088,7 +7088,7 @@ addr = 0x4528D4
 size = 0x16
 
 [[func]]
-name = "gamemenu_color_cycling"
+name = "gamemenu_previous"
 addr = 0x4528EA
 size = 0x5
 

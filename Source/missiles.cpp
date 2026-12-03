@@ -587,7 +587,7 @@ BOOL MonsterTrapHit(int m, int mindam, int maxdam, int dist, int t, BOOLEAN shif
 	}
 
 	hit = random_(68, 100);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 	hper = 90 - (char)monster[m].mArmorClass - dist;
 #else
 	hper = 90 - (BYTE)monster[m].mArmorClass - dist;
@@ -680,13 +680,13 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 	if (pnum != -1) {
 #endif
 		if (missiledata[t].mType == 0) {
-#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
+#if defined(HELLFIRE) || VERSION < 107
 			hper = plr[pnum]._pDexterity;
 			hper += plr[pnum]._pIBonusToHit;
 			hper += plr[pnum]._pLevel;
 			hper -= monster[m].mArmorClass;
 			hper -= (dist * dist) >> 1;
-			hper -= plr[pnum]._pIEnAc; // BUGFIX: armor piercing DECREASES hit chance here, probably a 1.04 bug that got fixed in 1.09, go with +=
+			hper -= plr[pnum]._pIEnAc; // BUGFIX: armor piercing DECREASES hit chance here, fixed in 1.07, go with +=
 #else
 			hper = plr[pnum]._pIEnAc;
 			hper += plr[pnum]._pDexterity;
@@ -740,7 +740,12 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 			dam = mindam + random_(70, maxdam - mindam + 1);
 		}
 		if (missiledata[t].mType == 0) {
+#if !defined(HELLFIRE) && VERSION < 105
+			dam += dam * plr[pnum]._pIBonusDam / 100;
+			dam += plr[pnum]._pIBonusDamMod;
+#else
 			dam = plr[pnum]._pIBonusDamMod + dam * plr[pnum]._pIBonusDam / 100 + dam;
+#endif
 			if (plr[pnum]._pClass == PC_ROGUE)
 				dam += plr[pnum]._pDamageMod;
 			else
@@ -3458,6 +3463,14 @@ void AddCbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, 
 	/// ASSERT: assert((DWORD)mi < MAXMISSILES);
 
 	if (micaster == 0) {
+#if !defined(HELLFIRE) && VERSION < 107
+		if (id == myplr) {
+			missile[mi]._mirnd = random_(63, 15) + 1;
+		} else {
+			missile[mi]._mirnd = random_(63, 15) + 1;
+		}
+		missile[mi]._midam = random_(68, plr[id]._pMagic >> 2) + 1;
+#else
 		if (id == myplr) {
 			missile[mi]._mirnd = random_(63, 15) + 1;
 			missile[mi]._midam = random_(68, plr[id]._pMagic >> 2) + 1;
@@ -3465,6 +3478,7 @@ void AddCbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, 
 			missile[mi]._mirnd = random_(63, 15) + 1;
 			missile[mi]._midam = random_(68, plr[id]._pMagic >> 2) + 1;
 		}
+#endif
 	} else {
 		missile[mi]._mirnd = random_(63, 15) + 1;
 		missile[mi]._midam = 15;
@@ -3750,6 +3764,10 @@ void MI_LArrow(int i)
 		ChangeLight(missile[i]._mlid, missile[i]._mix, missile[i]._miy, missile[i]._miAnimFrame + 5);
 		rst = missiledata[missile[i]._mitype].mResist;
 		if (missile[i]._mitype == MIS_LARROW) {
+#if VERSION == 100
+			mind = plr[p]._pILMinDam;
+			maxd = plr[p]._pILMaxDam;
+#else
 			if (p != -1) {
 				// BUGFIX: damage of missile should be encoded in missile struct; player can be dead/have left the game before missile arrives.
 				mind = plr[p]._pILMinDam;
@@ -3758,10 +3776,15 @@ void MI_LArrow(int i)
 				mind = random_(68, 10) + 1 + currlevel;
 				maxd = random_(68, 10) + 1 + currlevel * 2;
 			}
+#endif
 			missiledata[MIS_LARROW].mResist = MISR_LIGHTNING;
 			CheckMissileCol(i, mind, maxd, FALSE, missile[i]._mix, missile[i]._miy, TRUE);
 		}
 		if (missile[i]._mitype == MIS_FARROW) {
+#if VERSION == 100
+			mind = plr[p]._pIFMinDam;
+			maxd = plr[p]._pIFMaxDam;
+#else
 			if (p != -1) {
 				// BUGFIX: damage of missile should be encoded in missile struct; player can be dead/have left the game before missile arrives.
 				mind = plr[p]._pIFMinDam;
@@ -3770,6 +3793,7 @@ void MI_LArrow(int i)
 				mind = random_(68, 10) + 1 + currlevel;
 				maxd = random_(68, 10) + 1 + currlevel * 2;
 			}
+#endif
 			missiledata[MIS_FARROW].mResist = MISR_FIRE;
 			CheckMissileCol(i, mind, maxd, FALSE, missile[i]._mix, missile[i]._miy, TRUE);
 		}

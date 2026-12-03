@@ -883,6 +883,11 @@ addr = 0x40A10D
 size = 0x40
 
 [[func]]
+name = "InsertCDDlg"
+addr = 0x40A14D
+size = 0x41
+
+[[func]]
 name = "ObjIndex"
 addr = 0x40A18E
 size = 0x4E
@@ -5280,7 +5285,7 @@ size = 0x2FB
 [[func]]
 name = "LoadLevel"
 addr = 0x43FE86
-size = 0x1BB
+size = 0x2FA
 
 [[func]]
 name = "CaptureScreen"
@@ -6538,7 +6543,7 @@ addr = 0x44E4B5
 size = 0x16
 
 [[func]]
-name = "gamemenu_color_cycling"
+name = "gamemenu_previous"
 addr = 0x44E4CB
 size = 0x5
 

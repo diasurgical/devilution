@@ -695,7 +695,10 @@ void SetPlrAnims(int pnum)
 void ClearPlrRVars(PlayerStruct *p)
 {
 	// TODO: Missing debug assert p != NULL
-#ifdef HELLFIRE
+#if !defined(HELLFIRE) && VERSION < 105
+	p->pBattleNet = 0;
+#endif
+#if defined(HELLFIRE) || VERSION < 107
 	p->pManaShield = 0;
 #endif
 	p->bReserved[0] = 0;
@@ -737,7 +740,11 @@ void CreatePlayer(int pnum, char c)
 	memset(&plr[pnum], 0, sizeof(PlayerStruct));
 #endif
 	ClearPlrRVars(&plr[pnum]);
+#if VERSION == 100
+	SetRndSeed(time(NULL));
+#else
 	SetRndSeed(GetTickCount());
+#endif
 
 	if ((DWORD)pnum >= MAX_PLRS) {
 		app_fatal("CreatePlayer: illegal player %d", pnum);
@@ -883,7 +890,11 @@ void CreatePlayer(int pnum, char c)
 		plr[pnum]._pMemSpells = 0;
 	}
 
+#if VERSION >= 102 && VERSION < 105
+	for (i = 0; i < 64; i++) {
+#else
 	for (i = 0; i < sizeof(plr[pnum]._pSplLvl) / sizeof(plr[pnum]._pSplLvl[0]); i++) {
+#endif
 		plr[pnum]._pSplLvl[i] = 0;
 	}
 
@@ -929,8 +940,10 @@ void CreatePlayer(int pnum, char c)
 	plr[pnum].pTownWarps = 0;
 	plr[pnum].pLvlLoad = 0;
 #ifndef HELLFIRE
+#if VERSION >= 105
 	plr[pnum].pBattleNet = FALSE;
 	plr[pnum].pManaShield = FALSE;
+#endif
 #else
 	plr[pnum].pDamAcFlags = 0;
 	plr[pnum].wReflections = 0;

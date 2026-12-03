@@ -1422,7 +1422,7 @@ addr = 0x41EFD0
 size = 0x40
 
 [[func]]
-name = "gamemenu_color_cycling"
+name = "gamemenu_previous"
 addr = 0x41F010
 size = 0x30
 

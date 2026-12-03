@@ -105,7 +105,12 @@ struct CCritSect {
 extern "C" {
 #endif
 
+#if defined(VERSION) && VERSION < 103
+// Storm before Diablo 1.03 has no dwGameType
+BOOL STORMAPI SNetCreateGame(const char *pszGameName, const char *pszGamePassword, const char *pszGameStatString, char *GameTemplateData, int GameTemplateSize, int playerCount, const char *creatorName, const char *a11, int *playerID);
+#else
 BOOL STORMAPI SNetCreateGame(const char *pszGameName, const char *pszGamePassword, const char *pszGameStatString, DWORD dwGameType, char *GameTemplateData, int GameTemplateSize, int playerCount, const char *creatorName, const char *a11, int *playerID);
+#endif
 BOOL STORMAPI SNetDestroy();
 
 /*  SNetDropPlayer @ 106
@@ -1044,14 +1049,30 @@ void STORMAPI SErrSuppressErrors(BOOL suppressErrors);
 #define STORM_ERROR_GAME_ALREADY_STARTED         0x85100066
 #define STORM_ERROR_GAME_FULL                    0x85100067
 #define STORM_ERROR_GAME_NOT_FOUND               0x85100068
+#if VERSION < 104
+#define STORM_ERROR_GAME_TERMINATED              0x21050005
+#else
 #define STORM_ERROR_GAME_TERMINATED              0x85100069
+#endif
+#if VERSION < 104
+#define STORM_ERROR_INVALID_PLAYER               0x21050001
+#else
 #define STORM_ERROR_INVALID_PLAYER               0x8510006a
+#endif
+#if VERSION < 104
+#define STORM_ERROR_NO_MESSAGES_WAITING          0x21050006
+#else
 #define STORM_ERROR_NO_MESSAGES_WAITING          0x8510006b
+#endif
 #define STORM_ERROR_NOT_ARCHIVE                  0x8510006c
 #define STORM_ERROR_NOT_ENOUGH_ARGUMENTS         0x8510006d
 #define STORM_ERROR_NOT_IMPLEMENTED              0x8510006e
 #define STORM_ERROR_NOT_IN_ARCHIVE               0x8510006f
+#if VERSION < 104
+#define STORM_ERROR_NOT_IN_GAME                  0x21050008
+#else
 #define STORM_ERROR_NOT_IN_GAME                  0x85100070
+#endif
 #define STORM_ERROR_NOT_INITIALIZED              0x85100071
 #define STORM_ERROR_NOT_PLAYING                  0x85100072
 #define STORM_ERROR_NOT_REGISTERED               0x85100073
