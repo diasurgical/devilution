@@ -2161,11 +2161,13 @@ void DrawChr()
 	sprintf(chrstr, "%i", plr[myplr]._pVitality);
 	ADD_PlrStringXY(143, 239, 173, chrstr, col);
 
+#if VERSION >= 102
 	if (plr[myplr]._pStatPts > 0) {
 		if (CalcStatDiff(myplr) < plr[myplr]._pStatPts) {
 			plr[myplr]._pStatPts = CalcStatDiff(myplr);
 		}
 	}
+#endif
 	if (plr[myplr]._pStatPts > 0) {
 		sprintf(chrstr, "%i", plr[myplr]._pStatPts);
 		ADD_PlrStringXY(95, 266, 126, chrstr, COL_RED);
@@ -2847,7 +2849,7 @@ void control_release_talk_btn()
 	}
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 void control_reset_talk_msg(char *msg)
 {
 	int i, pmask;

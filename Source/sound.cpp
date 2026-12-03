@@ -6,9 +6,11 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-// Line numbers of the error reports: 1.07's SOUND.CPP was 4 lines shorter above snd_play_snd, and 1.07 and
-// Hellfire both lack 4 lines above sound_file_load
-#if VERSION == 107
+// Line numbers of the error reports: 1.02-1.07's SOUND.CPP was 4 lines shorter above snd_play_snd, and
+// 1.02-1.07 and Hellfire both lack 4 lines above sound_file_load; 1.00's was shorter still
+#if VERSION == 100
+#define SND_LINE(l) ((l) - ((l) < 300 ? 19 : (l) < 400 ? 23 : 25))
+#elif VERSION >= 102 && VERSION <= 107
 #define SND_LINE(l) ((l) - ((l) < 300 ? 4 : 8))
 #elif defined(HELLFIRE)
 #define SND_LINE(l) ((l) - ((l) < 300 ? 0 : 4))
@@ -224,8 +226,17 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 	} else if (lVolume > VOLUME_MAX) {
 		lVolume = VOLUME_MAX;
 	}
+#if VERSION == 100
+	error_code = DSB->SetVolume(lVolume);
+	if (error_code != DS_OK)
+		DSErrMsg(error_code, 236, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+	error_code = DSB->SetPan(lPan);
+	if (error_code != DS_OK)
+		DSErrMsg(error_code, 239, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+#else
 	DSB->SetVolume(lVolume);
 	DSB->SetPan(lPan);
+#endif
 
 	error_code = DSB->Play(0, 0, 0);
 
@@ -346,7 +357,14 @@ static void sound_create_primary_buffer(HANDLE music_track)
 		format.nBlockAlign = format.nChannels * format.wBitsPerSample / 8;
 		format.nAvgBytesPerSec = format.nSamplesPerSec * format.nBlockAlign;
 
+#if VERSION == 100
+		error_code = sglpDSB->SetFormat(&format);
+		if (error_code != DS_OK && error_code != DSERR_BADFORMAT && error_code != DSERR_PRIOLEVELNEEDED)
+			if (error_code != DS_OK) // checked twice in 1.00's code
+				DSErrMsg(error_code, 384, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+#else
 		sglpDSB->SetFormat(&format);
+#endif
 	}
 }
 

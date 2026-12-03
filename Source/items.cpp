@@ -1782,11 +1782,11 @@ void GetBookSpell(int i, int lvl)
 		s++;
 		if (gbMaxPlayers == 1) {
 			if (s == SPL_RESURRECT)
-				s = SPL_TELEKINESIS;
+				s++; // SPL_TELEKINESIS
 		}
 		if (gbMaxPlayers == 1) {
 			if (s == SPL_HEALOTHER)
-				s = SPL_FLARE;
+				s++; // SPL_FLARE
 		}
 		if (s == MAX_SPELLS)
 			s = 1;
@@ -1894,9 +1894,9 @@ void GetStaffSpell(int i, int lvl, BOOL onlygood)
 			}
 			s++;
 			if (gbMaxPlayers == 1 && s == SPL_RESURRECT)
-				s = SPL_TELEKINESIS;
+				s++; // SPL_TELEKINESIS
 			if (gbMaxPlayers == 1 && s == SPL_HEALOTHER)
-				s = SPL_FLARE;
+				s++; // SPL_FLARE
 			if (s == MAX_SPELLS)
 				s = SPL_FIREBOLT;
 		}
@@ -4975,7 +4975,7 @@ void SpawnSmith(int lvl)
 {
 	int i, iCnt, idata;
 
-#if defined(HELLFIRE) || VERSION == 100
+#ifdef HELLFIRE
 	ItemStruct holditem;
 	holditem = item[0];
 #endif

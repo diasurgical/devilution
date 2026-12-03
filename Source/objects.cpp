@@ -2055,7 +2055,11 @@ void Obj_FlameTrap(int i)
 void Obj_Trap(int i)
 {
 	int oti, dir;
+#if !defined(HELLFIRE) && VERSION < 108
+	BOOL otrig;
+#else
 	BOOLEAN otrig;
+#endif
 	int sx, sy, dx, dy, x, y;
 
 	otrig = FALSE;

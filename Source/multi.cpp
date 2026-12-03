@@ -470,9 +470,11 @@ static void multi_handle_all_packets(int pnum, BYTE *pData, int nSize)
 
 	while (nSize != 0) {
 		nLen = ParseCmd(pnum, (TCmd *)pData);
+#if defined(HELLFIRE) || VERSION >= 104
 		if (nLen == 0) {
 			break;
 		}
+#endif
 		pData += nLen;
 		nSize -= nLen;
 	}
@@ -780,7 +782,7 @@ void NetClose()
 	tmsg_cleanup();
 	multi_event_handler(FALSE);
 	SNetLeaveGame(3);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	msgcmd_cmd_cleanup();
 #endif
 	if (gbMaxPlayers > 1)

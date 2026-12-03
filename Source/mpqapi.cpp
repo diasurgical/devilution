@@ -111,11 +111,11 @@ BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
 
 void mpqapi_store_default_time(DWORD dwChar)
 {
-	/*
+#if VERSION == 100
 	DWORD idx;
 	char dst[160];
 
-	if(gbMaxPlayers == 1) {
+	if (gbMaxPlayers == 1) {
 		return;
 	}
 
@@ -124,7 +124,7 @@ void mpqapi_store_default_time(DWORD dwChar)
 	mpqapi_reg_load_modification_time(dst, sizeof(dst));
 	*(DWORD *)&dst[idx + 4] = 0x78341348; // dwHighDateTime
 	mpqapi_reg_store_modification_time(dst, sizeof(dst));
-*/
+#endif
 }
 
 static void mpqapi_store_modified_time(const char *pszArchive, DWORD dwChar)

@@ -310,7 +310,7 @@ static void DeltaImportJunk(BYTE *src)
 			src++;
 			SetPortalStats(i, FALSE, 0, 0, 0, DTYPE_TOWN);
 		} else {
-#if defined(HELLFIRE) || VERSION < 105
+#ifdef HELLFIRE
 			sgJunk.portal[i] = *reinterpret_cast<DPortal *>(src);
 #else
 			memcpy(&sgJunk.portal[i], src, sizeof(DPortal));

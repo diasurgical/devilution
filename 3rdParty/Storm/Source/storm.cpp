@@ -134,9 +134,15 @@ BOOL STORMAPI SGdiSetPitch(int pitch) rBool;
 
 BOOL STORMAPI Ordinal393(char *string, int, int) rBool;
 
+#if defined(VERSION) && VERSION < 103
+void *STORMAPI SMemAlloc(size_t amount, const char *logfilename, int logline) rPVoid;
+
+BOOL STORMAPI SMemFree(void *location, const char *logfilename, int logline) rBool;
+#else
 void *STORMAPI SMemAlloc(size_t amount, const char *logfilename, int logline, int defaultValue) rPVoid;
 
 BOOL STORMAPI SMemFree(void *location, const char *logfilename, int logline, char defaultValue) rBool;
+#endif
 
 void* STORMAPI SMemReAlloc(void *location, size_t amount, const char *logfilename, int logline, char defaultValue) rPVoid;
 

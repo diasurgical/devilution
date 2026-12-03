@@ -6,6 +6,16 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+// Line numbers of the error reports: PALETTE.CPP was 14 lines shorter above palette_init before 1.08,
+// 10 in Hellfire
+#ifdef HELLFIRE
+#define PAL_LINE(l) ((l) - 10)
+#elif VERSION < 108
+#define PAL_LINE(l) ((l) - 14)
+#else
+#define PAL_LINE(l) (l)
+#endif
+
 extern int gdwPalEntries;
 
 /** Specifies the gamma correction level. */
@@ -130,11 +140,11 @@ void palette_init()
 	error_code = lpDD->CreatePalette(DDPCAPS_ALLOW256 | DDPCAPS_8BIT, sgCurr, &lpDDPal, NULL);
 #endif
 	if (error_code)
-		ErrDlg(IDD_DIALOG8, error_code, "C:\\Src\\Diablo\\Source\\PALETTE.CPP", 143);
+		ErrDlg(IDD_DIALOG8, error_code, "C:\\Src\\Diablo\\Source\\PALETTE.CPP", PAL_LINE(143));
 	error_code = lpDDSPrimary->SetPalette(lpDDPal);
 #ifndef RGBMODE
 	if (error_code)
-		ErrDlg(IDD_DIALOG8, error_code, "C:\\Src\\Diablo\\Source\\PALETTE.CPP", 146);
+		ErrDlg(IDD_DIALOG8, error_code, "C:\\Src\\Diablo\\Source\\PALETTE.CPP", PAL_LINE(146));
 #endif
 }
 

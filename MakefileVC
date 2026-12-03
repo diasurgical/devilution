@@ -288,7 +288,7 @@ endif
 # LINK 4.20 cannot read the import libraries VC6's linker writes (short import format): the VC4.2 build links
 # against a Storm stub of its own
 ifeq ($(VC42_BUILD),1)
-STORM_LIB = vc42lib/storm.lib
+STORM_LIB = vc42lib/$(C_VERSION)/storm.lib
 else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
 # LINK 5.00 can't either (nor VC6's objects): Hellfire 1.00 gets one built with VC5 RTM
 STORM_LIB = vc50lib/storm.lib
@@ -305,10 +305,11 @@ vc5link/link.exe:
 	cp $(VC5_BIN_DIR)/LINK.EXE vc5link/link.exe
 	cp $(VC5_BIN_DIR)/MSPDB50.DLL $(VC5_BIN_DIR)/MSDIS100.DLL $(MSVCRT_DIR)/MSVCRT.DLL vc5link/
 
-vc42lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.def
-	mkdir -p vc42lib
-	$(CL42) /nologo /c /O1 /MT /Dbool=BOOL /I $(VC42_INC_DIR) /Fovc42lib/storm.obj 3rdParty/Storm/Source/storm.cpp
-	$(VC42_LINK) vc42lib/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/storm.dll
+# (one per VERSION: Storm's API changed between them)
+vc42lib/%/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.def 3rdParty/Storm/Source/storm.h
+	mkdir -p vc42lib/$*
+	$(CL42) /nologo /c /O1 /MT /Dbool=BOOL /D "VERSION=$*" /I $(VC42_INC_DIR) /Fovc42lib/$*/storm.obj 3rdParty/Storm/Source/storm.cpp
+	$(VC42_LINK) vc42lib/$*/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/$*/storm.dll
 
 # (VC5's trimmed headers lack what windows.h includes without WIN32_LEAN_AND_MEAN)
 vc50lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.def

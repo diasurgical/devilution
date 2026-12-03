@@ -387,15 +387,49 @@ static void free_game()
 	FreeGameMem();
 }
 
+#if VERSION == 100
+static void game_loop_tick(BOOL bStartup);
+#endif
+
 static void run_game_loop(unsigned int uMsg)
 {
+#if VERSION > 100
 	BOOL bLoop;
+#endif
 	WNDPROC saveProc;
 	MSG msg;
 
 	nthread_ignore_mutex(TRUE);
 	start_game(uMsg);
 	assert(ghMainWnd);
+#if VERSION == 100
+	saveProc = SetWindowProc(GM_Game);
+	control_update_life_mana();
+	nthread_ignore_mutex(FALSE);
+	run_delta_info();
+	gbRunGame = TRUE;
+	gbProcessPlayers = TRUE;
+	gbRunGameResult = TRUE;
+	force_redraw = 255;
+	DrawAndBlit();
+	PaletteFadeIn(8);
+	force_redraw = 255;
+	gbGameLoopStartup = TRUE;
+
+	while (gbRunGame) {
+		if (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
+			if (!GetMessage(&msg, NULL, 0, 0)) {
+				gbRunGame = FALSE;
+				gbRunGameResult = FALSE;
+			}
+			TranslateMessage(&msg);
+			DispatchMessage(&msg);
+		} else {
+			game_loop_tick(gbGameLoopStartup);
+			gbGameLoopStartup = FALSE;
+		}
+	}
+#else
 	saveProc = SetWindowProc(GM_Game);
 	control_update_life_mana();
 	run_delta_info();
@@ -459,6 +493,7 @@ static void run_game_loop(unsigned int uMsg)
 	}
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 	protect_plr(FALSE);
+#endif
 #endif
 
 	if (gbMaxPlayers > 1) {
@@ -2215,6 +2250,18 @@ static void timeout_cursor(BOOL bTimeout)
 	}
 }
 
+#if VERSION == 100
+static void game_loop_tick(BOOL bStartup)
+{
+	diablo_color_cyc_logic();
+	multi_process_network_packets();
+	if (nthread_has_500ms_passed(FALSE)) {
+		game_loop(bStartup);
+		DrawAndBlit();
+	}
+}
+#endif
+
 /**
  * @param bStartup Process additional ticks before returning
  */
@@ -2244,7 +2291,7 @@ void diablo_color_cyc_logic()
 	tc = GetTickCount();
 	if (tc - color_cycle_timer >= 50) {
 		color_cycle_timer = tc;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 		if (!palette_get_color_cycling())
 			return;
 #endif

@@ -941,6 +941,7 @@ void CreatePlayer(int pnum, char c)
 	SetRndSeed(0);
 }
 
+#if VERSION >= 102
 int CalcStatDiff(int pnum)
 {
 	int c;
@@ -955,6 +956,7 @@ int CalcStatDiff(int pnum)
 	    + MaxStats[c][ATTRIB_VIT]
 	    - plr[pnum]._pBaseVit;
 }
+#endif
 
 void NextPlrLevel(int pnum)
 {
@@ -971,11 +973,15 @@ void NextPlrLevel(int pnum)
 	CalcPlrInv(pnum, TRUE);
 #endif
 
+#if VERSION >= 102
 	if (CalcStatDiff(pnum) < 5) {
 		plr[pnum]._pStatPts = CalcStatDiff(pnum);
 	} else {
 		plr[pnum]._pStatPts += 5;
 	}
+#else
+	plr[pnum]._pStatPts += 5;
+#endif
 
 	plr[pnum]._pNextExper = ExpLvlsTbl[plr[pnum]._pLevel];
 

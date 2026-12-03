@@ -2605,11 +2605,21 @@ BYTE *DiabloAllocPtr(DWORD dwBytes)
 	BYTE *buf;
 
 	sgMemCrit.Enter();
+#if VERSION == 100
+	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2104);
+#elif VERSION < 103
+	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2236);
+#else
 	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2236, 0);
+#endif
 	sgMemCrit.Leave();
 
 	if (buf == NULL) {
+#if VERSION == 100
+		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2137);
+#else
 		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2269);
+#endif
 	}
 
 	return buf;
@@ -2623,7 +2633,13 @@ void mem_free_dbg(void *p)
 {
 	if (p) {
 		sgMemCrit.Enter();
+#if VERSION == 100
+		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2185);
+#elif VERSION < 103
+		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2317);
+#else
 		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2317, 0);
+#endif
 		sgMemCrit.Leave();
 	}
 }

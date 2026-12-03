@@ -18,6 +18,7 @@ static BOOL terminating = 0;
 /** Thread id of the last callee to FreeDlg(). */
 static int cleanup_thread_id = 0;
 
+#if VERSION >= 103
 // delete overloads the delete operator.
 void __cdecl operator delete(void *ptr)
 {
@@ -31,6 +32,7 @@ void *__cdecl operator new(size_t size)
 {
 	return SMemAlloc(size, "new", -1, 0);
 }
+#endif
 #endif
 
 #ifdef _DEBUG

@@ -333,6 +333,11 @@ addr = 0x4051DA
 size = 0x84
 
 [[func]]
+name = "M_SyncStartKill"
+addr = 0x40525E
+size = 0x80
+
+[[func]]
 name = "M_StartFadein"
 addr = 0x4052DE
 size = 0xCF
@@ -793,6 +798,11 @@ addr = 0x40C26A
 size = 0xDE
 
 [[func]]
+name = "SpawnGolum"
+addr = 0x40C348
+size = 0x13B
+
+[[func]]
 name = "CanTalkToMonst"
 addr = 0x40C483
 size = 0x39
@@ -826,6 +836,11 @@ size = 0x63
 name = "msg_get_next_packet"
 addr = 0x40C635
 size = 0x3C
+
+[[func]]
+name = "msg_wait_resync"
+addr = 0x40C671
+size = 0x86
 
 [[func]]
 name = "msg_free_packets"
@@ -1103,6 +1118,11 @@ addr = 0x410239
 size = 0x46
 
 [[func]]
+name = "mpqapi_store_default_time"
+addr = 0x41027F
+size = 0x1
+
+[[func]]
 name = "mpqapi_store_creation_time"
 addr = 0x410280
 size = 0x73
@@ -1121,6 +1141,11 @@ size = 0x26
 name = "mpqapi_reg_store_modification_time"
 addr = 0x410378
 size = 0x39
+
+[[func]]
+name = "j_mpqapi_remove_hash_entry"
+addr = 0x4103B1
+size = 0x5
 
 [[func]]
 name = "mpqapi_remove_hash_entry"
@@ -1688,6 +1713,11 @@ addr = 0x418C31
 size = 0x4B
 
 [[func]]
+name = "StartGoldDrop"
+addr = 0x418C7C
+size = 0x7C
+
+[[func]]
 name = "DoTelekinesis"
 addr = 0x418FA5
 size = 0x82
@@ -1758,6 +1788,11 @@ addr = 0x419BDC
 size = 0x70
 
 [[func]]
+name = "j_ClearPanel"
+addr = 0x419C4C
+size = 0x5
+
+[[func]]
 name = "SetFlaskHeight"
 addr = 0x419C51
 size = 0x54
@@ -1781,6 +1816,11 @@ size = 0x97
 name = "DrawManaFlask"
 addr = 0x419E08
 size = 0x89
+
+[[func]]
+name = "control_update_life_mana"
+addr = 0x419E91
+size = 0x8E
 
 [[func]]
 name = "UpdateManaFlask"
@@ -2618,6 +2658,11 @@ addr = 0x422A32
 size = 0xB8
 
 [[func]]
+name = "S_ScrollWBuy"
+addr = 0x422AEA
+size = 0xBD
+
+[[func]]
 name = "S_StartWBuy"
 addr = 0x422BA7
 size = 0xE4
@@ -3103,6 +3148,11 @@ addr = 0x4273D4
 size = 0x33
 
 [[func]]
+name = "multi_process_network_packets"
+addr = 0x427407
+size = 0x37A
+
+[[func]]
 name = "multi_handle_all_packets"
 addr = 0x427781
 size = 0x24
@@ -3123,6 +3173,21 @@ addr = 0x4278C1
 size = 0x37
 
 [[func]]
+name = "NetClose"
+addr = 0x4278F8
+size = 0x41
+
+[[func]]
+name = "multi_event_handler"
+addr = 0x427939
+size = 0x4B
+
+[[func]]
+name = "multi_handle_events"
+addr = 0x427984
+size = 0x99
+
+[[func]]
 name = "NetInit"
 addr = 0x427A1D
 size = 0x484
@@ -3141,6 +3206,11 @@ size = 0x3F
 name = "SetupLocalCoords"
 addr = 0x427EE8
 size = 0x127
+
+[[func]]
+name = "multi_upgrade"
+addr = 0x42800F
+size = 0x53
 
 [[func]]
 name = "mainmenu_refresh_music"
@@ -3181,6 +3251,11 @@ size = 0x56
 name = "tmsg_add"
 addr = 0x428474
 size = 0x56
+
+[[func]]
+name = "tmsg_start"
+addr = 0x4284CA
+size = 0x1
 
 [[func]]
 name = "tmsg_cleanup"
@@ -3516,6 +3591,11 @@ size = 0x3
 name = "SetPlrHandGoldCurs"
 addr = 0x42CD34
 size = 0x35
+
+[[func]]
+name = "CreatePlrItems"
+addr = 0x42CD69
+size = 0x2B2
 
 [[func]]
 name = "ItemSpaceOk"
@@ -4013,6 +4093,11 @@ addr = 0x432E1E
 size = 0x2B
 
 [[func]]
+name = "TriggerBreak"
+addr = 0x432E49
+size = 0x1
+
+[[func]]
 name = "GetErrorStr"
 addr = 0x432E4A
 size = 0x133
@@ -4098,6 +4183,11 @@ addr = 0x433C5C
 size = 0x4D
 
 [[func]]
+name = "init_cleanup"
+addr = 0x433CA9
+size = 0x77
+
+[[func]]
 name = "init_run_office_from_start_menu"
 addr = 0x433D20
 size = 0x74
@@ -4156,6 +4246,11 @@ size = 0x97
 name = "init_get_file_info"
 addr = 0x4344F6
 size = 0xA2
+
+[[func]]
+name = "MainWndProc"
+addr = 0x434598
+size = 0xAD
 
 [[func]]
 name = "init_activate_window"
@@ -4383,9 +4478,19 @@ addr = 0x4359B0
 size = 0xAA
 
 [[func]]
+name = "pfile_read_hero"
+addr = 0x435A5A
+size = 0xD7
+
+[[func]]
 name = "pfile_open_save_archive"
 addr = 0x435B31
 size = 0x41
+
+[[func]]
+name = "pfile_SFileCloseArchive"
+addr = 0x435B72
+size = 0x7
 
 [[func]]
 name = "pfile_archive_contains_game"
@@ -4418,6 +4523,11 @@ addr = 0x435D5F
 size = 0x4B
 
 [[func]]
+name = "pfile_read_player_from_save"
+addr = 0x435DAA
+size = 0x7B
+
+[[func]]
 name = "GetTempLevelNames"
 addr = 0x435E25
 size = 0x50
@@ -4436,6 +4546,11 @@ size = 0x30
 name = "pfile_remove_temp_files"
 addr = 0x435F35
 size = 0x5B
+
+[[func]]
+name = "GetTempSaveNames"
+addr = 0x435F90
+size = 0x37
 
 [[func]]
 name = "pfile_rename_temp_to_perm"
@@ -4511,6 +4626,11 @@ size = 0x322
 name = "ClearPlrRVars"
 addr = 0x436E28
 size = 0x83
+
+[[func]]
+name = "CreatePlayer"
+addr = 0x436EAB
+size = 0x4EA
 
 [[func]]
 name = "CalcStatDiff"
@@ -5463,6 +5583,11 @@ addr = 0x443FB2
 size = 0x3A
 
 [[func]]
+name = "j_mem_free_dbg"
+addr = 0x443FEC
+size = 0x5
+
+[[func]]
 name = "town_clear_upper_buf"
 addr = 0x443FF1
 size = 0x69
@@ -5471,6 +5596,16 @@ size = 0x69
 name = "town_clear_low_buf"
 addr = 0x44405A
 size = 0x72
+
+[[func]]
+name = "town_special_lower"
+addr = 0x4440CC
+size = 0x1
+
+[[func]]
+name = "town_special_upper"
+addr = 0x4440CD
+size = 0x1
 
 [[func]]
 name = "town_draw_clipped_e_flag"
@@ -5788,6 +5923,11 @@ addr = 0x448109
 size = 0x13
 
 [[func]]
+name = "AddBloodFtn"
+addr = 0x44811C
+size = 0x13
+
+[[func]]
 name = "AddPurifyingFountain"
 addr = 0x44812F
 size = 0x3A
@@ -5796,6 +5936,26 @@ size = 0x3A
 name = "AddArmorStand"
 addr = 0x448169
 size = 0x32
+
+[[func]]
+name = "AddGoatShrine"
+addr = 0x44819B
+size = 0x13
+
+[[func]]
+name = "AddCauldron"
+addr = 0x4481AE
+size = 0x13
+
+[[func]]
+name = "AddMurkyFountain"
+addr = 0x4481C1
+size = 0x3A
+
+[[func]]
+name = "AddTearFountain"
+addr = 0x4481FB
+size = 0x13
 
 [[func]]
 name = "AddDecap"
@@ -5813,6 +5973,11 @@ addr = 0x448261
 size = 0x2E
 
 [[func]]
+name = "AddBrnCross"
+addr = 0x44828F
+size = 0x13
+
+[[func]]
 name = "AddPedistal"
 addr = 0x4482A2
 size = 0x36
@@ -5821,6 +5986,11 @@ size = 0x36
 name = "AddStoryBook"
 addr = 0x4482D8
 size = 0x9B
+
+[[func]]
+name = "AddWeaponRack"
+addr = 0x448373
+size = 0x32
 
 [[func]]
 name = "AddTorturedBody"
@@ -6608,6 +6778,11 @@ addr = 0x454C7B
 size = 0x82
 
 [[func]]
+name = "CelClippedDrawSafe"
+addr = 0x454CFD
+size = 0x8E
+
+[[func]]
 name = "CelClippedBlitSafe"
 addr = 0x454D8B
 size = 0x59
@@ -6688,6 +6863,11 @@ addr = 0x455ACC
 size = 0x29
 
 [[func]]
+name = "engine_debug_trap"
+addr = 0x455B25
+size = 0x1
+
+[[func]]
 name = "DiabloAllocPtr"
 addr = 0x455B26
 size = 0x4D
@@ -6733,7 +6913,7 @@ addr = 0x455E69
 size = 0xBC
 
 [[func]]
-name = "Cl2DrawLightTblSafe"
+name = "Cl2DrawLightTbl"
 addr = 0x455F25
 size = 0xBF
 
@@ -6741,6 +6921,11 @@ size = 0xBF
 name = "Cl2BlitLight"
 addr = 0x455FE4
 size = 0xA5
+
+[[func]]
+name = "Cl2DrawLight"
+addr = 0x456089
+size = 0xA1
 
 [[func]]
 name = "Cl2DrawSafe"
@@ -6761,6 +6946,11 @@ size = 0x95
 name = "Cl2BlitOutlineSafe"
 addr = 0x4562D6
 size = 0xD0
+
+[[func]]
+name = "Cl2DrawLightTblSafe"
+addr = 0x4563A6
+size = 0xBD
 
 [[func]]
 name = "Cl2BlitLightSafe"
@@ -7033,6 +7223,11 @@ addr = 0x459FDA
 size = 0x90
 
 [[func]]
+name = "diablo_color_cyc_logic"
+addr = 0x45A06A
+size = 0x3B
+
+[[func]]
 name = "alloc_plr"
 addr = 0x45A0A5
 size = 0x33
@@ -7151,6 +7346,11 @@ size = 0x15
 name = "doom_load_graphics"
 addr = 0x45A8C2
 size = 0x4D
+
+[[func]]
+name = "doom_init"
+addr = 0x45A90F
+size = 0x32
 
 [[func]]
 name = "doom_close"
@@ -8103,6 +8303,16 @@ addr = 0x465B24
 size = 0x17
 
 [[func]]
+name = "codec_decode"
+addr = 0x465B3B
+size = 0x10C
+
+[[func]]
+name = "j_SHA1Clear"
+addr = 0x465C47
+size = 0x5
+
+[[func]]
 name = "codec_init_key"
 addr = 0x465C4C
 size = 0xE3
@@ -8281,6 +8491,11 @@ size = 0xC9
 name = "dx_reinit"
 addr = 0x467851
 size = 0x63
+
+[[func]]
+name = "j_dx_reinit"
+addr = 0x4678B4
+size = 0x5
 
 [[func]]
 name = "DRLG_LoadL4SP"

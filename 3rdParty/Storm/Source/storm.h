@@ -832,6 +832,10 @@ BOOL STORMAPI Ordinal393(char *pszString, int, int);
  *  Returns a pointer to the allocated memory. This pointer does NOT include
  *  the additional storm header.
  */
+#if defined(VERSION) && VERSION < 103
+// Storm before Diablo 1.03 has no defaultValue
+void *STORMAPI SMemAlloc(unsigned int amount, const char *logfilename, int logline);
+#else
 void *
     STORMAPI
     SMemAlloc(
@@ -839,6 +843,7 @@ void *
         const char *logfilename,
         int logline,
         int defaultValue);
+#endif
 
 #define SMAlloc(amount) SMemAlloc((amount), __FILE__, __LINE__)
 
@@ -855,6 +860,9 @@ void *
  *
  *  Returns TRUE if the call was successful and FALSE otherwise.
  */
+#if defined(VERSION) && VERSION < 103
+BOOL STORMAPI SMemFree(void *location, const char *logfilename, int logline);
+#else
 BOOL
 STORMAPI
 SMemFree(
@@ -862,6 +870,7 @@ SMemFree(
     const char *logfilename,
     int  logline,
     char defaultValue);
+#endif
 
 #define SMFree(loc) SMemFree((loc), __FILE__, __LINE__)
 

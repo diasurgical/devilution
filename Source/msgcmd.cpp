@@ -8,7 +8,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 
 #include <stddef.h> // for offsetof
 #ifdef _MSC_VER
