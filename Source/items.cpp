@@ -1214,10 +1214,10 @@ void CalcPlrScrolls(int p)
 		}
 	}
 
-	for (j = 0; j < MAXBELTITEMS; j++) {
-		if (plr[p].SpdList[j]._itype != ITYPE_NONE && (plr[p].SpdList[j]._iMiscId == IMISC_SCROLL || plr[p].SpdList[j]._iMiscId == IMISC_SCROLLT)) {
-			if (plr[p].SpdList[j]._iStatFlag)
-				plr[p]._pScrlSpells |= SPELLBIT(plr[p].SpdList[j]._iSpell);
+	for (i = 0; i < MAXBELTITEMS; i++) {
+		if (plr[p].SpdList[i]._itype != ITYPE_NONE && (plr[p].SpdList[i]._iMiscId == IMISC_SCROLL || plr[p].SpdList[i]._iMiscId == IMISC_SCROLLT)) {
+			if (plr[p].SpdList[i]._iStatFlag)
+				plr[p]._pScrlSpells |= SPELLBIT(plr[p].SpdList[i]._iSpell);
 		}
 	}
 	if (plr[p]._pRSplType == RSPLTYPE_SCROLL) {

@@ -742,9 +742,10 @@ void SetAutomapView(int x, int y)
 	xx = (x - 16) >> 1;
 	yy = (y - 16) >> 1;
 
-	if (xx < 0 || xx >= DMAXX || yy < 0 || yy >= DMAXY) {
+	if (xx < 0 || xx >= DMAXX)
 		return;
-	}
+	if (yy < 0 || yy >= DMAXY)
+		return;
 
 	automapview[xx][yy] = TRUE;
 

@@ -470,7 +470,7 @@ void PutMissile(int i)
 	if (!missile[i]._miDelFlag) {
 		dFlags[x][y] |= BFLAG_MISSILE;
 		if (dMissile[x][y] == 0)
-			dMissile[x][y] = i + 1;
+			dMissile[x][y] = (char)i + 1;
 		else
 			dMissile[x][y] = -1;
 		if (missile[i]._miPreFlag)

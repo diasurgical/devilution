@@ -1307,23 +1307,24 @@ void S_StartHealer()
 
 void S_ScrollHBuy(int idx)
 {
-	int l;
+	int l, ls;
 	char iclr;
 
+	ls = idx;
 	ClearSText(5, 21);
 	stextup = 5;
 	for (l = 5; l < 20; l += 4) {
-		if (healitem[idx]._itype != ITYPE_NONE) {
+		if (healitem[ls]._itype != ITYPE_NONE) {
 			iclr = COL_WHITE;
-			if (!healitem[idx]._iStatFlag) {
+			if (!healitem[ls]._iStatFlag) {
 				iclr = COL_RED;
 			}
 
-			AddSText(20, l, FALSE, healitem[idx]._iName, iclr, TRUE);
-			AddSTextVal(l, healitem[idx]._iIvalue);
-			PrintStoreItem(&healitem[idx], l + 1, iclr);
+			AddSText(20, l, FALSE, healitem[ls]._iName, iclr, TRUE);
+			AddSTextVal(l, healitem[ls]._iIvalue);
+			PrintStoreItem(&healitem[ls], l + 1, iclr);
 			stextdown = l;
-			idx++;
+			ls++;
 		}
 	}
 
@@ -2542,7 +2543,7 @@ void S_BBuyEnter()
 
 void StoryIdItem()
 {
-	int idx;
+	int i, idx;
 
 	idx = storehidx[((stextlhold - stextup) >> 2) + stextvhold];
 	if (idx < 0) {

@@ -395,7 +395,7 @@ void InitVPTriggers()
 
 BOOL ForceTownTrig()
 {
-	int i, j, k, l;
+	int i, j;
 
 #ifdef HELLFIRE
 	for (i = 0; TownCryptList[i] != -1; i++) {
@@ -437,8 +437,8 @@ BOOL ForceTownTrig()
 	}
 
 	if (townwarps[1]) {
-		for (k = 1199; k <= 1220; k++) {
-			if (dPiece[cursmx][cursmy] == k) {
+		for (i = 1199; i <= 1220; i++) {
+			if (dPiece[cursmx][cursmy] == i) {
 				strcpy(infostr, "Down to caves");
 				cursmx = 17;
 				cursmy = 69;
@@ -448,8 +448,8 @@ BOOL ForceTownTrig()
 	}
 
 	if (townwarps[2]) {
-		for (l = 1240; l <= 1255; l++) {
-			if (dPiece[cursmx][cursmy] == l) {
+		for (j = 1240; j <= 1255; j++) {
+			if (dPiece[cursmx][cursmy] == j) {
 				strcpy(infostr, "Down to hell");
 				cursmx = 41;
 				cursmy = 80;
