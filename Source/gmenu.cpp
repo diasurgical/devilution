@@ -5,21 +5,21 @@
  */
 #include "all.h"
 
-BYTE sgbGameSpin;
-BYTE *sgpLogo;
-BYTE *sgpSpinCels;
-BYTE *sgpMenuCels;
-BYTE *sgpSliderCels;
+static BYTE sgbGameSpin;
+static BYTE *sgpLogo;
+static BYTE *sgpSpinCels;
+static BYTE *sgpMenuCels;
+static BYTE *sgpSliderCels;
 #ifdef HELLFIRE
 int LogoAnim_tick;
 BYTE LogoAnim_frame;
 #endif
-BYTE *sgpBarCels;
-TMenuItem *sgpMenu;
-TMenuItem *sgpCurrItem;
-int sgdwMenuItems;
-int sglSpinnerTime;
-BOOLEAN sgbTracking;
+static BYTE *sgpBarCels;
+static TMenuItem *sgpMenu;
+static TMenuItem *sgpCurrItem;
+static int sgdwMenuItems;
+static int sglSpinnerTime;
+static BOOLEAN sgbTracking;
 /** Maps from font index to bigtgold.cel frame number. */
 const BYTE lfontframe[] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -172,8 +172,8 @@ static void gmenu_clear_buffer(int x, int y, int width, int height)
 
 static int gmenu_get_lfont(TMenuItem *pItem)
 {
-	const char *text;
 	int i;
+	const char *text;
 	BYTE c;
 
 	if (pItem->dwFlags & GMENU_SLIDER)

@@ -1081,7 +1081,7 @@ TSFX sgSFX[] = {
 int sfxdelay = 0;
 int sfxdnum = 0;
 /** A handle to the current sound effect playing. */
-HANDLE sghStream = 0;
+static HANDLE sghStream = 0;
 /**
  * Monster sound type prefix
  * a: Attack

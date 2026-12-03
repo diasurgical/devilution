@@ -1370,9 +1370,9 @@ void CalcPlrInv(int p, BOOL Loadgfx)
 		CalcPlrBookVals(p);
 		CalcPlrScrolls(p);
 		CalcPlrStaff(p);
-		if (p == myplr && currlevel == 0)
-			RecalcStoreStats();
 	}
+	if (p == myplr && currlevel == 0)
+		RecalcStoreStats();
 }
 
 void SetPlrHandItem(ItemStruct *h, int idata)
@@ -3224,11 +3224,11 @@ void RecreateItem(int ii, int idx, WORD icreateinfo, int iseed, int ivalue)
 	BOOL onlygood, recreate, pregen;
 
 	if (!idx) {
-		SetPlrHandItem(&item[ii], IDI_GOLD);
+		SetPlrHandItem(&item[ii], idx);
 		item[ii]._iSeed = iseed;
 		item[ii]._iCreateInfo = icreateinfo;
 		item[ii]._ivalue = ivalue;
-		if (ivalue >= GOLD_MEDIUM_LIMIT)
+		if (item[ii]._ivalue >= GOLD_MEDIUM_LIMIT)
 			item[ii]._iCurs = ICURS_GOLD_LARGE;
 		else if (ivalue <= GOLD_SMALL_LIMIT)
 			item[ii]._iCurs = ICURS_GOLD_SMALL;
@@ -4948,7 +4948,7 @@ void BubbleSwapItem(ItemStruct *a, ItemStruct *b)
 
 void SortSmith()
 {
-	int j, k;
+	int k, j;
 	BOOL sorted;
 
 	j = 0;
@@ -5277,7 +5277,7 @@ int RndWitchItem(int lvl)
 
 void SortWitch()
 {
-	int j, k;
+	int k, j;
 	BOOL sorted;
 
 	j = 3;
@@ -5633,7 +5633,7 @@ int RndHealerItem(int lvl)
 
 void SortHealer()
 {
-	int j, k;
+	int k, j;
 	BOOL sorted;
 
 	j = 2;
@@ -5756,7 +5756,7 @@ void RecreateBoyItem(int ii, int idx, int lvl, int iseed)
 
 void RecreateWitchItem(int ii, int idx, int lvl, int iseed)
 {
-	int iblvl, itype;
+	int itype, iblvl;
 
 	if (idx == IDI_MANA || idx == IDI_FULLMANA || idx == IDI_PORTAL) {
 		GetItemAttrs(ii, idx, lvl);

@@ -213,7 +213,7 @@ int StoryText[3][3] = {
 	{ TEXT_BOOK21, TEXT_BOOK22, TEXT_BOOK23 },
 	{ TEXT_BOOK31, TEXT_BOOK32, TEXT_BOOK33 }
 };
-int numobjfiles = 0;
+static int numobjfiles = 0;
 
 void InitObjectGFX()
 {
@@ -541,7 +541,7 @@ void InitRndBarrels()
 
 void AddL1Objs(int x1, int y1, int x2, int y2)
 {
-	int i, j, pn;
+	int pn, i, j;
 
 	for (j = y1; j < y2; j++) {
 		for (i = x1; i < x2; i++) {
@@ -575,7 +575,7 @@ void add_crypt_objs(int x1, int y1, int x2, int y2)
 #endif
 void AddL2Objs(int x1, int y1, int x2, int y2)
 {
-	int i, j, pn;
+	int pn, i, j;
 
 	for (j = y1; j < y2; j++) {
 		for (i = x1; i < x2; i++) {
@@ -590,7 +590,7 @@ void AddL2Objs(int x1, int y1, int x2, int y2)
 
 void AddL3Objs(int x1, int y1, int x2, int y2)
 {
-	int i, j, pn;
+	int pn, i, j;
 
 	for (j = y1; j < y2; j++) {
 		for (i = x1; i < x2; i++) {
@@ -894,7 +894,7 @@ void AddStoryBooks()
 		yp = random_(139, 80) + 16;
 		for (yy = -2; yy <= 2; yy++) {
 			for (xx = -3; xx <= 3; xx++) {
-				if (!RndLocOk(xx + xp, yy + yp))
+				if (!RndLocOk(xp + xx, yp + yy))
 					done = FALSE;
 			}
 		}
@@ -1621,7 +1621,7 @@ void GetRndObjLoc(int randarea, int &xx, int &yy)
 		failed = FALSE;
 		for (i = 0; i < randarea && !failed; i++) {
 			for (j = 0; j < randarea && !failed; j++) {
-				failed = !RndLocOk(i + xx, j + yy);
+				failed = !RndLocOk(xx + i, yy + j);
 			}
 		}
 		if (!failed)

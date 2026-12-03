@@ -8,7 +8,7 @@
 #include "../DiabloUI/diabloui.h"
 
 /** The active music track id for the main menu. */
-int menu_music_track_id = TMUSIC_INTRO;
+static int menu_music_track_id = TMUSIC_INTRO;
 char gszHero[16] = { 0 };
 
 /* data */

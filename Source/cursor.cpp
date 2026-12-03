@@ -103,7 +103,7 @@ int cursmx = 0;
 /** Current highlighted tile column */
 int cursmy = 0;
 /** Previously highlighted monster */
-int pcurstemp = 0;
+static int pcurstemp = 0;
 /** Index of current cursor image */
 int pcurs = 0;
 

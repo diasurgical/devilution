@@ -9,13 +9,13 @@
 extern int gdwPalEntries;
 
 /** Specifies the gamma correction level. */
-int gamma_correction = 100;
+static int gamma_correction = 100;
 #ifndef HELLFIRE
 /** Specifies whether colour cycling is enabled. */
-BOOL color_cycling_enabled = TRUE;
+static BOOL color_cycling_enabled = TRUE;
 #endif
 /** Specifies whether the palette has max brightness. */
-BOOLEAN sgbFadedIn = TRUE;
+static BOOLEAN sgbFadedIn = TRUE;
 /** In-memory palette to which gamma corrections are applied. */
 PALETTEENTRY sgBase[256];
 /** The active palette of the system. */
@@ -141,8 +141,8 @@ void palette_init()
 void LoadPalette(const char *pszFileName)
 {
 	int i;
-	void *pBuf;
 	BYTE PalData[256][3];
+	void *pBuf;
 
 	/// ASSERT: assert(pszFileName);
 

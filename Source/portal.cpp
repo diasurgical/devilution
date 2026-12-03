@@ -99,7 +99,7 @@ BOOL PortalOnLevel(int i)
 	if (portal[i].level == currlevel)
 		return TRUE;
 	else
-		return currlevel == 0;
+		return currlevel == 0 ? TRUE : FALSE;
 }
 
 void RemovePortalMissile(int id)

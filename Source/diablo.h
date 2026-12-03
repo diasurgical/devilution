@@ -36,7 +36,7 @@ extern BOOLEAN UseBardTest;
 extern BOOLEAN UseBarbarianTest;
 extern BOOLEAN UseMultiTest;
 #endif
-extern char sgbMouseDown;
+extern BYTE sgbMouseDown;
 
 void FreeGameMem();
 BOOL StartGame(BOOL bNewGame, BOOL bSinglePlayer);

@@ -13,15 +13,15 @@ DWORD gdwLargestMsgSize;
 DWORD gdwDeltaBytesSec;
 DWORD gdwMsgLenTbl[MAX_PLRS];
 int glpMsgTbl[MAX_PLRS];
-unsigned int sgThreadID;
+static unsigned int sgThreadID;
 int sgdwRequestDeltaFlag;
-BOOLEAN sgbRunThread;
-BOOLEAN sgbThreadIsRunning;
+static BOOLEAN sgbRunThread;
+static BOOLEAN sgbThreadIsRunning;
 static CCritSect sgCrit;
-BOOLEAN sgbGotPacketOK;
-char sgbPacketCountdown;
-char sgbSyncCountdown;
-int sglGameClock = 0;
+static BOOLEAN sgbGotPacketOK;
+static char sgbPacketCountdown;
+static char sgbSyncCountdown;
+static int sglGameClock = 0;
 static HANDLE sghThread = INVALID_HANDLE_VALUE;
 
 /* data */

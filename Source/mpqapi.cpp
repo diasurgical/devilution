@@ -7,14 +7,14 @@
 #include "../3rdParty/Storm/Source/storm.h"
 
 char gszProgKey[] = APP_NAME;
-DWORD sgdwMpqOffset = 0;
+static DWORD sgdwMpqOffset = 0;
 BYTE mpq_buf[4096] = { 0 };
-_HASHENTRY *sgpHashTbl = NULL;
+static _HASHENTRY *sgpHashTbl = NULL;
 /** Has the savegame-file been modified in memory. */
-BOOL save_archive_modified = 0;
-_BLOCKENTRY *sgpBlockTbl = NULL;
+static BOOL save_archive_modified = 0;
+static _BLOCKENTRY *sgpBlockTbl = NULL;
 /** Is the savegame-file currently open. */
-BOOLEAN save_archive_open = 0;
+static BOOLEAN save_archive_open = 0;
 
 #define INDEX_ENTRIES 2048
 #define BLOCK_TABLE_SIZE (INDEX_ENTRIES * sizeof(_BLOCKENTRY))
@@ -24,7 +24,7 @@ BOOLEAN save_archive_open = 0;
 
 /* data */
 
-HANDLE sghArchive = INVALID_HANDLE_VALUE;
+static HANDLE sghArchive = INVALID_HANDLE_VALUE;
 
 static void mpqapi_xor_buf(char *pbData)
 {
@@ -224,7 +224,7 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 	}
 }
 
-static int mpqapi_find_free_block(int size, int *block_size)
+static int mpqapi_find_free_block(int size, DWORD *block_size)
 {
 	int result;
 

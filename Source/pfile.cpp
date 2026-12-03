@@ -655,8 +655,8 @@ BOOL __stdcall pfile_delete_save(_uiheroinfo *hero_info)
 
 void pfile_read_player_from_save()
 {
-	HANDLE archive;
 	DWORD save_num;
+	HANDLE archive;
 	PkPlayerStruct pkplr;
 
 	save_num = pfile_get_save_num_from_name(gszHero);

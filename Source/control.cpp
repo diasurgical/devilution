@@ -206,16 +206,16 @@ int SpellPages[6][7] = {
 #endif
 	{ -1, -1, -1, -1, -1, -1, -1 }
 };
-BYTE *pBtmBuff;
+static BYTE *pBtmBuff;
 BYTE *pStatusPanel;
-BYTE *pPanelButtons;
-BYTE *pPanelText;
-BYTE *pManaBuff;
-BYTE *pLifeBuff;
-BYTE *pChrPanel;
-BYTE *pChrButtons;
-BYTE *pSpellCels;
-BYTE *pGBoxBuff;
+static BYTE *pPanelButtons;
+static BYTE *pPanelText;
+static BYTE *pManaBuff;
+static BYTE *pLifeBuff;
+static BYTE *pChrPanel;
+static BYTE *pChrButtons;
+static BYTE *pSpellCels;
+static BYTE *pGBoxBuff;
 char panelstr[4][64];
 BOOL pstrjust[4];
 BOOL pinfoflag;
@@ -239,30 +239,30 @@ BOOL drawbtnflag;
 BOOL panbtndown;
 BOOL panelflag;
 int numpanbtns;
-BYTE *pDurIcons;
+static BYTE *pDurIcons;
 /** unused */
 BOOL drawdurflag;
 BOOL dropGoldFlag;
 BOOL chrbtn[4];
 BOOL chrbtndown;
 BOOL lvlbtndown;
-BYTE *pSpellBkCel;
-BYTE *pSBkBtnCel;
-BYTE *pSBkIconCels;
+static BYTE *pSpellBkCel;
+static BYTE *pSBkBtnCel;
+static BYTE *pSBkIconCels;
 int sbooktab;
 BOOL sbookflag;
 BOOL talkflag;
 /** current frame # for the pentagram caret in chat input */
 int tspin;
-int talkofs;
-char sgszTalkMsg[MAX_SEND_STR_LEN];
-BYTE sgbTalkSavePos;
-BYTE sgbNextTalkSave;
+static int talkofs;
+static char sgszTalkMsg[MAX_SEND_STR_LEN];
+static BYTE sgbTalkSavePos;
+static BYTE sgbNextTalkSave;
 char sgszTalkSaveMsg[8][80];
 BOOLEAN sgbPlrTalkTbl[MAX_PLRS];
 BYTE *pTalkPanel;
-BYTE *pMultiBtns;
-BYTE *pTalkBtns;
+static BYTE *pMultiBtns;
+static BYTE *pTalkBtns;
 BOOL talkbtndown[3];
 BOOL spselflag = 0;
 

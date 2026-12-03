@@ -182,7 +182,7 @@ int ExpLvlsTbl[MAXCHARLEVEL] = {
 	1583495809
 };
 /** Maps from armor animation to letter used in graphic files. */
-const char ArmourChar[4] = { 'L', 'M', 'H', 0 };
+static const char ArmourChar[4] = { 'L', 'M', 'H', 0 };
 /** Maps from weapon animation to letter used in graphic files. */
 const char WepChar[10] = { 'N', 'U', 'S', 'D', 'B', 'A', 'M', 'H', 'T', 0 };
 const char *ClassStrTbl[NUM_CLASSES] = {
@@ -195,25 +195,25 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 	"Warrior",
 #endif
 };
-int sgnLFrame;
-int sgnWFrame;
-BYTE sgnGfxFlag;
-int plr_aframe_size = 0;
+static int sgnLFrame;
+static int sgnWFrame;
+static BYTE sgnGfxFlag;
+static int plr_aframe_size = 0;
 int myplr = 0;
 #if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 PlayerStruct *plr;
 #else
 PlayerStruct plr[MAX_PLRS] = { 0 };
 #endif
-int plr_fframe_size = 0;
-int plr_qframe_size = 0;
+static int plr_fframe_size = 0;
+static int plr_qframe_size = 0;
 BOOL deathflag = 0;
-int plr_hframe_size = 0;
-int plr_bframe_size = 0;
-BYTE plr_gfx_bflag = 0;
-int plr_sframe_size = 0;
+static int plr_hframe_size = 0;
+static int plr_bframe_size = 0;
+static BYTE plr_gfx_bflag = 0;
+static int plr_sframe_size = 0;
 int deathdelay = 0;
-int plr_dframe_size = 0;
+static int plr_dframe_size = 0;
 /** Unused local of PM_ChangeLightOff, originally for computing light radius. */
 BYTE fix[9] = { 0, 0, 3, 3, 3, 6, 6, 6, 8 };
 

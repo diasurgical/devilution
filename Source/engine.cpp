@@ -22,9 +22,9 @@ char dlcolor;
 /** valid - if x/y are in bounds */
 BOOL dlclipflag;
 /** Width of sprite being blitted */
-int sgnWidth;
+static int sgnWidth;
 /** Current game seed */
-int sglGameSeed;
+static int sglGameSeed;
 /** Number of times the current seed has been fetched */
 int SeedCount;
 

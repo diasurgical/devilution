@@ -13,7 +13,7 @@ int nSy1;
 int nSx2;
 int nSy2;
 int nRoomCnt;
-BYTE predungeon[DMAXX][DMAXY];
+char predungeon[DMAXX][DMAXY];
 ROOMNODE RoomList[81];
 HALLNODE *pHallList;
 

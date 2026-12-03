@@ -127,7 +127,7 @@ int Qtalklist[][MAXQUESTS] = {
 	// clang-format on
 };
 /** Specifies the active sound effect ID for interacting with cows. */
-int CowPlaying = -1;
+static int CowPlaying = -1;
 #ifndef SPAWN
 /**
  * Maps from active cow sound effect index and player class to sound
@@ -149,9 +149,9 @@ const int snSFX[3][NUM_CLASSES] = {
 };
 #endif
 BOOL storeflag = 0;
-int sgnCowMsg = 0;
+static int sgnCowMsg = 0;
 int numtowners = 0;
-DWORD sgdwCowClicks = 0;
+static DWORD sgdwCowClicks = 0;
 /** unused 0x6AAC28 */
 BOOL bannerflag = 0;
 BOOL boyloadflag = 0;

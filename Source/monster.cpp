@@ -61,7 +61,7 @@ int uniquetrans;
 // BUGFIX: replace monstkills[MAXMONSTERS] with monstkills[NUM_MTYPES].
 /** Tracks the total number of monsters killed per monster_id. */
 int monstkills[MAXMONSTERS];
-BOOLEAN sgbSaveSoundOn;
+static BOOLEAN sgbSaveSoundOn;
 CMonster Monsters[MAX_LVLMTYPES];
 int nummtypes = 0;
 /** unused */
@@ -1353,8 +1353,11 @@ void NewMonsterAnim(int i, AnimStruct &anim, int md)
 
 BOOL M_Ranged(int i)
 {
-	char ai = monster[i]._mAi;
-	return ai == AI_SKELBOW || ai == AI_GOATBOW || ai == AI_SUCC || ai == AI_LAZHELP;
+	BYTE ai = monster[i]._mAi;
+
+	if (ai == AI_SKELBOW || ai == AI_GOATBOW || ai == AI_SUCC || ai == AI_LAZHELP)
+		return TRUE;
+	return FALSE;
 }
 
 BOOL M_Talker(int i)
@@ -1773,7 +1776,7 @@ void M_ClearSquares(int i)
 
 void M_GetKnockback(int i)
 {
-	int d = (monster[i]._mdir - 4) & 7;
+	int d = (monster[i]._mdir + 4) & 7;
 	if (DirOK(i, d)) {
 		M_ClearSquares(i);
 		monster[i]._moldx += offset_x[d];
@@ -1835,8 +1838,8 @@ void M_StartHit(int i, int pnum, int dam)
 			monster[i]._myoff = 0;
 			monster[i]._mx = monster[i]._moldx;
 			monster[i]._my = monster[i]._moldy;
-			monster[i]._mfutx = monster[i]._moldx;
-			monster[i]._mfuty = monster[i]._moldy;
+			monster[i]._mfutx = monster[i]._mx;
+			monster[i]._mfuty = monster[i]._my;
 			monster[i]._moldx = monster[i]._mx;
 			monster[i]._moldy = monster[i]._my;
 			M_CheckEFlag(i);
@@ -1968,7 +1971,7 @@ void M2MStartHit(int mid, int i, int dam)
 
 	if (monster[mid].MType->mtype >= MT_SNEAK && monster[mid].MType->mtype <= MT_ILLWEAV || dam >> 6 >= monster[mid].mLevel + 3) {
 		if (i >= 0)
-			monster[mid]._mdir = (monster[i]._mdir - 4) & 7;
+			monster[mid]._mdir = (monster[i]._mdir + 4) & 7;
 
 		if (monster[mid].MType->mtype == MT_BLINK) {
 			M_Teleport(mid);
@@ -1994,8 +1997,8 @@ void M2MStartHit(int mid, int i, int dam)
 			monster[mid]._myoff = 0;
 			monster[mid]._mx = monster[mid]._moldx;
 			monster[mid]._my = monster[mid]._moldy;
-			monster[mid]._mfutx = monster[mid]._moldx;
-			monster[mid]._mfuty = monster[mid]._moldy;
+			monster[mid]._mfutx = monster[mid]._mx;
+			monster[mid]._mfuty = monster[mid]._my;
 			monster[mid]._moldx = monster[mid]._mx;
 			monster[mid]._moldy = monster[mid]._my;
 			M_CheckEFlag(mid);
@@ -2062,8 +2065,10 @@ void MonstStartKill(int i, int pnum, BOOL sendmsg)
 	Monst->_mVar1 = 0;
 	Monst->_mx = Monst->_moldx;
 	Monst->_my = Monst->_moldy;
-	Monst->_mfutx = Monst->_moldx;
-	Monst->_mfuty = Monst->_moldy;
+	Monst->_mfutx = Monst->_mx;
+	Monst->_mfuty = Monst->_my;
+	Monst->_moldx = Monst->_mx;
+	Monst->_moldy = Monst->_my;
 	M_CheckEFlag(i);
 	M_ClearSquares(i);
 	dMonster[Monst->_mx][Monst->_my] = i + 1;
@@ -2133,7 +2138,7 @@ void M2MStartKill(int i, int mid)
 #endif
 	PlayEffect(mid, 2);
 
-	md = (monster[i]._mdir - 4) & 7;
+	md = (monster[i]._mdir + 4) & 7;
 	if (monster[mid].MType->mtype == MT_GOLEM)
 		md = 0;
 
@@ -2965,15 +2970,15 @@ BOOL M_DoFadein(int i)
 		app_fatal("M_DoFadein: Invalid monster %d", i);
 #endif
 
-	if ((!(monster[i]._mFlags & MFLAG_LOCK_ANIMATION) || monster[i]._mAnimFrame != 1)
-	    && (monster[i]._mFlags & MFLAG_LOCK_ANIMATION || monster[i]._mAnimFrame != monster[i]._mAnimLen)) {
-		return FALSE;
+	if ((monster[i]._mFlags & MFLAG_LOCK_ANIMATION && monster[i]._mAnimFrame == 1)
+	    || (!(monster[i]._mFlags & MFLAG_LOCK_ANIMATION) && monster[i]._mAnimFrame == monster[i]._mAnimLen)) {
+		M_StartStand(i, monster[i]._mdir);
+		monster[i]._mFlags &= ~MFLAG_LOCK_ANIMATION;
+
+		return TRUE;
 	}
 
-	M_StartStand(i, monster[i]._mdir);
-	monster[i]._mFlags &= ~MFLAG_LOCK_ANIMATION;
-
-	return TRUE;
+	return FALSE;
 }
 
 BOOL M_DoFadeout(int i)
@@ -2987,22 +2992,22 @@ BOOL M_DoFadeout(int i)
 		app_fatal("M_DoFadeout: Invalid monster %d", i);
 #endif
 
-	if ((!(monster[i]._mFlags & MFLAG_LOCK_ANIMATION) || monster[i]._mAnimFrame != 1)
-	    && (monster[i]._mFlags & MFLAG_LOCK_ANIMATION || monster[i]._mAnimFrame != monster[i]._mAnimLen)) {
-		return FALSE;
+	if ((monster[i]._mFlags & MFLAG_LOCK_ANIMATION && monster[i]._mAnimFrame == 1)
+	    || (!(monster[i]._mFlags & MFLAG_LOCK_ANIMATION) && monster[i]._mAnimFrame == monster[i]._mAnimLen)) {
+		mt = monster[i].MType->mtype;
+		if (mt >= MT_INCIN && mt <= MT_HELLBURN) {
+			monster[i]._mFlags &= ~MFLAG_LOCK_ANIMATION;
+		} else {
+			monster[i]._mFlags &= ~MFLAG_LOCK_ANIMATION;
+			monster[i]._mFlags |= MFLAG_HIDDEN;
+		}
+
+		M_StartStand(i, monster[i]._mdir);
+
+		return TRUE;
 	}
 
-	mt = monster[i].MType->mtype;
-	if (mt < MT_INCIN || mt > MT_HELLBURN) {
-		monster[i]._mFlags &= ~MFLAG_LOCK_ANIMATION;
-		monster[i]._mFlags |= MFLAG_HIDDEN;
-	} else {
-		monster[i]._mFlags &= ~MFLAG_LOCK_ANIMATION;
-	}
-
-	M_StartStand(i, monster[i]._mdir);
-
-	return TRUE;
+	return FALSE;
 }
 
 BOOL M_DoHeal(int i)

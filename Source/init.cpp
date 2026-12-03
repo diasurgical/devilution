@@ -17,7 +17,7 @@ int bActive;
 /** Specifies the path to diablo.exe. */
 char sgszProgramName[MAX_PATH];
 /** A handle to an unused MPQ archive. */
-HANDLE hfArchive;
+static HANDLE hfArchive;
 /** Specifies the path to patch_rt.mpq. */
 char sgszPatchArchiveName[MAX_PATH];
 /** A handle to the diabdat.mpq archive. */
@@ -25,7 +25,7 @@ HANDLE ghsMainArchive;
 /** Specifies the path to diabdat.mpq. */
 char sgszMainArchiveName[MAX_PATH];
 /** A handle to the patch_rt.mpq archive. */
-HANDLE sghsPatchArchive;
+static HANDLE sghsPatchArchive;
 #ifdef HELLFIRE
 char hellfire_mpq_path[MAX_PATH];
 char hfmonk_mpq_path[MAX_PATH];

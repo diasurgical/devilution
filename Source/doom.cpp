@@ -5,9 +5,9 @@
  */
 #include "all.h"
 
-int doom_quest_time = 0;
-int doom_stars_drawn = 0;
-BYTE *pDoomCel = NULL;
+static int doom_quest_time = 0;
+static int doom_stars_drawn = 0;
+static BYTE *pDoomCel = NULL;
 DIABOOL doomflag = 0;
 int DoomQuestState = 0;
 
@@ -109,7 +109,10 @@ void doom_init()
 #else
 	doomflag = TRUE;
 	doom_alloc_cel();
-	doom_quest_time = doom_get_frame_from_time() == 31 ? 31 : 0;
+	if (doom_get_frame_from_time() == 31)
+		doom_quest_time = 31;
+	else
+		doom_quest_time = 0;
 	doom_load_graphics();
 #endif
 }

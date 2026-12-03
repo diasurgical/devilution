@@ -14,9 +14,9 @@
 /** Buffer used by GetErrorStr for its return value */
 char sz_error_buf[256] = { 0 };
 /** Set to true when a fatal error is encountered and the application should shut down. */
-BOOL terminating = 0;
+static BOOL terminating = 0;
 /** Thread id of the last callee to FreeDlg(). */
-int cleanup_thread_id = 0;
+static int cleanup_thread_id = 0;
 
 // delete overloads the delete operator.
 void __cdecl operator delete(void *ptr)
@@ -560,8 +560,8 @@ __declspec(naked)
  */
 void __cdecl DrawDlg(const char *pszFmt, ...)
 {
-	char text[256];
 	va_list arglist;
+	char text[256];
 
 	va_start(arglist, pszFmt);
 	wvsprintf(text, pszFmt, arglist);

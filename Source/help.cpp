@@ -564,8 +564,8 @@ void DrawHelp()
 
 void DisplayHelp()
 {
-	help_select_line = 0;
 	helpflag = TRUE;
+	help_select_line = 0;
 	HelpTop = 5000;
 }
 

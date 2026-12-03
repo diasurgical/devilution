@@ -18,12 +18,12 @@ int nLVal;
 int gnMI;
 int nBuffWTbl[1024];
 BYTE sgSaveBack[8192];
-DWORD sgdwCursX;
+static DWORD sgdwCursX;
 /**
  * Lower bound of back buffer.
  */
 BYTE *glClipY;
-DWORD sgdwCursY;
+static DWORD sgdwCursY;
 /**
  * Specifies the current MIN block of the level CEL file, as used during rendering of the level tiles.
  *
@@ -31,8 +31,8 @@ DWORD sgdwCursY;
  * frameType := block & 0x7000 >> 12
  */
 DWORD gdwPNum;
-DWORD sgdwCursWdt;
-DWORD sgdwCursHgt;
+static DWORD sgdwCursWdt;
+static DWORD sgdwCursHgt;
 #ifdef HELLFIRE
 BOOLEAN AutoMapShowItems;
 #endif
@@ -40,7 +40,7 @@ BOOLEAN AutoMapShowItems;
  * Specifies the type of arches to render.
  */
 char gbPartialTrans;
-DWORD sgdwOldX;
+static DWORD sgdwOldX;
 /**
  * Specifies whether transparency is active for the current CEL file being decoded.
  */
@@ -49,9 +49,9 @@ int nTrans;
  * Specifies the current dungeon piece ID of the level, as used during rendering of the level tiles.
  */
 int gnPieceNum;
-DWORD sgdwOldY;
-DWORD sgdwOldWdt;
-DWORD sgdwOldHgt;
+static DWORD sgdwOldY;
+static DWORD sgdwOldWdt;
+static DWORD sgdwOldHgt;
 /**
  * Describes the surface being rendered.
  */

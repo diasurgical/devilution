@@ -288,29 +288,29 @@ typedef struct PlayerStruct {
 	BOOLEAN _pLvlVisited[NUMLEVELS];
 	BOOLEAN _pSLvlVisited[NUMLEVELS]; // only 10 used
 	int _pGFXLoad;
-	unsigned char *_pNAnim[8]; // Stand animations
+	unsigned char *_pNAnim[CEL_GROUPS(8)]; // Stand animations
 	int _pNFrames;
 	int _pNWidth;
-	unsigned char *_pWAnim[8]; // Walk animations
+	unsigned char *_pWAnim[CEL_GROUPS(8)]; // Walk animations
 	int _pWFrames;
 	int _pWWidth;
-	unsigned char *_pAAnim[8]; // Attack animations
+	unsigned char *_pAAnim[CEL_GROUPS(8)]; // Attack animations
 	int _pAFrames;
 	int _pAWidth;
 	int _pAFNum;
-	unsigned char *_pLAnim[8]; // Lightning spell cast animations
-	unsigned char *_pFAnim[8]; // Fire spell cast animations
-	unsigned char *_pTAnim[8]; // Generic spell cast animations
+	unsigned char *_pLAnim[CEL_GROUPS(8)]; // Lightning spell cast animations
+	unsigned char *_pFAnim[CEL_GROUPS(8)]; // Fire spell cast animations
+	unsigned char *_pTAnim[CEL_GROUPS(8)]; // Generic spell cast animations
 	int _pSFrames;
 	int _pSWidth;
 	int _pSFNum;
-	unsigned char *_pHAnim[8]; // Getting hit animations
+	unsigned char *_pHAnim[CEL_GROUPS(8)]; // Getting hit animations
 	int _pHFrames;
 	int _pHWidth;
-	unsigned char *_pDAnim[8]; // Death animations
+	unsigned char *_pDAnim[CEL_GROUPS(8)]; // Death animations
 	int _pDFrames;
 	int _pDWidth;
-	unsigned char *_pBAnim[8]; // Block animations
+	unsigned char *_pBAnim[CEL_GROUPS(8)]; // Block animations
 	int _pBFrames;
 	int _pBWidth;
 	ItemStruct InvBody[NUM_INVLOC];
@@ -363,7 +363,9 @@ typedef struct PlayerStruct {
 	unsigned char *_pHData;
 	unsigned char *_pDData;
 	unsigned char *_pBData;
+#ifndef MAC
 	void *pReserved;
+#endif
 } PlayerStruct;
 
 //////////////////////////////////////////////////
@@ -401,7 +403,7 @@ typedef struct MisFileData {
 	unsigned char mAnimFAmt;
 	const char *mName;
 	int mFlags;
-	unsigned char *mAnimData[16];
+	unsigned char *mAnimData[CEL_GROUPS(16)];
 	unsigned char mAnimDelay[16];
 	unsigned char mAnimLen[16];
 	int mAnimWidth[16];
@@ -432,6 +434,9 @@ typedef struct MissileStruct {
 	BYTE _miAnimType;
 	int _miAnimFlags;
 	unsigned char *_miAnimData;
+#ifdef MAC
+	DWORD _miAnimOfs;
+#endif
 	int _miAnimDelay; // Tick length of each frame in the current animation
 	int _miAnimLen;   // Number of frames in current animation
 	int _miAnimWidth;
@@ -492,7 +497,7 @@ typedef struct TSFX {
 
 typedef struct AnimStruct {
 	BYTE *CMem;
-	BYTE *Data[8];
+	BYTE *Data[CEL_GROUPS(8)];
 	int Frames;
 	int Rate;
 } AnimStruct;
@@ -587,6 +592,9 @@ typedef struct MonsterStruct { // note: missing field _mAFNum
 	unsigned char _menemyy; // Y-coordinate of enemy (usually correspond's to the enemy's futy value)
 	short falign_52;        // probably _mAFNum (unused)
 	unsigned char *_mAnimData;
+#ifdef MAC
+	DWORD _mAnimOfs;
+#endif
 	int _mAnimDelay; // Tick length of each frame in the current animation
 	int _mAnimCnt;   // Increases by one each game tick, counting how close we are to _pAnimDelay
 	int _mAnimLen;   // Number of frames in current animation
@@ -606,7 +614,7 @@ typedef struct MonsterStruct { // note: missing field _mAFNum
 	unsigned char _mAi;
 	unsigned char _mint;
 	short falign_9A;
-	int _mFlags;
+	DWORD _mFlags;
 	BYTE _msquelch;
 	int falign_A4;
 	int _lastx;
@@ -1151,9 +1159,12 @@ typedef struct TownerStruct {
 	int _tVar3;
 	int _tVar4;
 	char _tName[PLR_NAME_LEN];
-	unsigned char *_tNAnim[8];
+	unsigned char *_tNAnim[CEL_GROUPS(8)];
 	int _tNFrames;
 	unsigned char *_tNData;
+#ifdef MAC
+	DWORD _tNOfs;
+#endif
 } TownerStruct;
 
 typedef struct QuestTalkData {
@@ -1597,10 +1608,10 @@ typedef struct _HASHENTRY {
 } _HASHENTRY;
 
 typedef struct _BLOCKENTRY {
-	int offset;
-	int sizealloc;
-	int sizefile;
-	int flags;
+	DWORD offset;
+	DWORD sizealloc;
+	DWORD sizefile;
+	DWORD flags;
 } _BLOCKENTRY;
 
 // TPDEF PTR FCN UCHAR TGetNameFcn
@@ -1614,7 +1625,7 @@ typedef struct _BLOCKENTRY {
 typedef struct TriggerStruct {
 	int _tx;
 	int _ty;
-	int _tmsg;
+	UINT _tmsg;
 	int _tlvl;
 } TriggerStruct;
 

@@ -23,6 +23,21 @@
 #else
 #define HFAND &
 #endif
+#ifdef MAC
+// the Mac keeps a CEL frame group as a pair: the file and the group's offset in it
+#define CEL_GROUPS(n)			((n) * 2)
+#else
+#define CEL_GROUPS(n)			(n)
+#endif
+#ifdef MAC
+// the Mac allocates the level arrays and keeps a pointer to their rows; dPiece and dMonster are short
+#define LEVEL_ARRAY(type, name)	type(*name)[MAXDUNY]
+#define LEVEL_INT				short
+#else
+#define LEVEL_ARRAY(type, name)	type name[MAXDUNX][MAXDUNY]
+#define LEVEL_INT				int
+#endif
+
 #if defined(HELLFIRE) || VERSION < 105
 #define DERROR					GetLastError
 #else

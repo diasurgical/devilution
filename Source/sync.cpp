@@ -7,11 +7,11 @@
 
 WORD sgwDelta[MAXMONSTERS];
 WORD sgwLRU[MAXMONSTERS];
-int sgnLRUScan;
-int sgnSyncItem = 0;
+static int sgnLRUScan;
+static int sgnSyncItem = 0;
 /** unused */
 int sgnSyncObj = 0;
-int sgnSyncPInv = 0;
+static int sgnSyncPInv = 0;
 
 static void sync_one_monster()
 {

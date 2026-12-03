@@ -28,11 +28,11 @@ BOOLEAN nTransTable[MAXTILES + 1] = { 0 };
  * towner number (towners array index) in Tristram and a monster number
  * (monsters array index) in the dungeon.
  */
-int dMonster[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(LEVEL_INT, dMonster) = { 0 };
 /** Contains the tile IDs of the map. */
 BYTE dungeon[DMAXX][DMAXY] = { 0 };
 /** Contains the object numbers (objects array indices) of the map. */
-char dObject[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dObject) = { 0 };
 BYTE *pSpeedCels = NULL;
 /** Specifies the number of frames in the level cel (e.g. "levels/l1data/l1.cel"). */
 int nlevel_frames = 0;
@@ -44,16 +44,16 @@ BYTE pdungeon[DMAXX][DMAXY] = { 0 };
  * dDead[x][y] & 0x1F - index of dead
  * dDead[x][y] >> 0x5 - direction
  */
-char dDead[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dDead) = { 0 };
 /** Specifies the dungeon piece information for a given coordinate and block number, optimized for diagonal access. */
 MICROS dpiece_defs_map_1[MAXDUNX * MAXDUNY] = { 0 };
-char dPreLight[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dPreLight) = { 0 };
 char TransVal = 0;
 int MicroTileLen = 0;
 char dflags[DMAXX][DMAXY] = { 0 };
 /** Contains the piece IDs of each tile on the map. */
-int dPiece[MAXDUNX][MAXDUNY] = { 0 };
-char dLight[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(LEVEL_INT, dPiece) = { 0 };
+LEVEL_ARRAY(char, dLight) = { 0 };
 /** Specifies whether a single player quest DUN has been loaded. */
 BOOL setloadflag = 0;
 int tile_defs[MAXTILES] = { 0 };
@@ -66,7 +66,7 @@ int gnDifficulty = 0;
  */
 char block_lvid[MAXTILES + 1] = { 0 };
 /** Specifies the transparency at each coordinate of the map. */
-char dTransVal[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dTransVal) = { 0 };
 BOOLEAN nTrapTable[MAXTILES + 1] = { 0 };
 /** Specifies the active dungeon type of the current game. */
 BYTE leveltype = 0;
@@ -90,7 +90,7 @@ BYTE *pDungeonCels = NULL;
 int SpeedFrameTbl[128][16] = { 0 };
 THEME_LOC themeLoc[MAXTHEMES] = { 0 };
 /** Contains the player numbers (players array indices) of the map. */
-char dPlayer[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dPlayer) = { 0 };
 int ViewBX = 0;
 int ViewBY = 0;
 int ViewDX = 0;
@@ -100,15 +100,15 @@ int ViewDY = 0;
  * (e.g. "levels/l1data/l1s.cel"). Note, the special tileset of Tristram (i.e.
  * "levels/towndata/towns.cel") contains trees rather than arches.
  */
-char dSpecial[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dSpecial) = { 0 };
 /**
  * List of light blocking dPieces
  */
 BOOLEAN nBlockTable[MAXTILES + 1] = { 0 };
 BYTE *pSpecialCels = NULL;
-char dFlags[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dFlags) = { 0 };
 /** Contains the item numbers (items array indices) of the map. */
-char dItem[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dItem) = { 0 };
 /** Specifies the active quest level of the current game. */
 BYTE setlvlnum = 0;
 /**
@@ -148,7 +148,7 @@ int setpc_y = 0;
 int btmbx = 0;
 int btmby = 0;
 /** Contains the missile numbers (missiles array indices) of the map. */
-char dMissile[MAXDUNX][MAXDUNY] = { 0 };
+LEVEL_ARRAY(char, dMissile) = { 0 };
 /** unused */
 int btmdx = 0;
 int btmdy = 0;

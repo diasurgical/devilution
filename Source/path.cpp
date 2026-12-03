@@ -131,7 +131,7 @@ PATHNODE *GetNextPath()
 
 	result = OPEN->NextNode;
 	if (result == NULL) {
-		return result;
+		return NULL;
 	}
 
 	OPEN->NextNode = result->NextNode;
@@ -298,7 +298,7 @@ PATHNODE *path_get_node2(int dx, int dy)
  */
 void path_next_node(PATHNODE *pPath)
 {
-	PATHNODE *next, *current;
+	PATHNODE *current, *next;
 	int f;
 
 	next = OPEN;
@@ -350,9 +350,7 @@ void path_set_coords(PATHNODE *pPath)
  */
 void path_push_active_step(PATHNODE *pPath)
 {
-	int stack_index = numstack;
-	numstack++;
-	Stack[stack_index] = pPath;
+	Stack[numstack++] = pPath;
 }
 
 /**
@@ -360,8 +358,7 @@ void path_push_active_step(PATHNODE *pPath)
  */
 PATHNODE *path_pop_active_step()
 {
-	numstack--;
-	return Stack[numstack];
+	return Stack[--numstack];
 }
 
 /**
@@ -374,8 +371,7 @@ PATHNODE *path_new_step()
 	if (numpnodes == MAXPATHNODES)
 		return NULL;
 
-	new_node = &pathnodes[numpnodes];
-	numpnodes++;
+	new_node = &pathnodes[numpnodes++];
 	memset(new_node, 0, sizeof(PATHNODE));
 	return new_node;
 }

@@ -59,8 +59,8 @@ BOOLEAN UseMultiTest = 0;
 #endif
 int debugmonsttypes = 0;
 int PauseMode = 0;
-int sgnTimeoutCurs = 0;
-char sgbMouseDown = 0;
+static int sgnTimeoutCurs = 0;
+BYTE sgbMouseDown = 0;
 #ifdef _DEBUG
 int showintrodebug = 1;
 int questdebug = -1;
@@ -79,7 +79,7 @@ int frameend = 0;
 int framerate = 0;
 int framestart = 0;
 #endif
-int color_cycle_timer = 0;
+static int color_cycle_timer = 0;
 /** Default quick messages */
 const char *spszMsgTbl[4] = {
 	"I need help! Come Here!",

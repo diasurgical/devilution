@@ -10,9 +10,9 @@ char sgszRegSig4[128] = "REGISTRATION_BLOCK";
 
 /** This will be true if a lava pool has been generated for the level */
 
-BOOLEAN lavapool = 0;
+static BOOLEAN lavapool = 0;
 /** unused */
-int abyssx = 0;
+static int abyssx = 0;
 int lockoutcnt = 0;
 BOOLEAN lockout[DMAXX][DMAXY] = { 0 };
 
