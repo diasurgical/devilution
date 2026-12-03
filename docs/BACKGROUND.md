@@ -46,7 +46,7 @@ Id  Build  Count  Name       Description
 
 4. Discovery of the original set of compiler flags used to build `Diablo.exe` (see [[5]]).
 
-Primarily "/O1" was used, but there are also peculiarities such as the use of both Microsoft Visual Studio 6 and Microsoft Visual Code 5 for linking the game.
+Primarily "/O1" was used (1.05 alone used "/O2"), but there are also peculiarities: 1.09b was compiled by the Visual C++ 5.0 C++ front end driving the Visual C++ 6.0 Processor Pack code generator, and linked with the Visual C++ 5.0 linker. Earlier versions used other compilers; see [VERSIONS.md](VERSIONS.md).
 
 5. The heartfelt dedication of a team of people. GalaXyHaXz did the initial heavy lifting and succeeded in the tremendous task of getting the decompiled source code of Diablo 1 compiling with the original toolchain. Later on she released the project open source and a community of open source collaborators formed. Most of us have never met in real life prior to joining the project, which stands to show that there is strength in online collaboration that transcend both culture and borders.
 

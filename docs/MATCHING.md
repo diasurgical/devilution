@@ -1,0 +1,148 @@
+# Matching the original builds
+
+The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo 1.09b builds
+byte-identical ([BUILD_109b.md](BUILD_109b.md)); the other versions build with their own compilers and are
+measured function by function against the retail executables. This document is what you need to carry on
+that work. Facts about the versions themselves (hashes, toolchains, what changed) are in
+[VERSIONS.md](VERSIONS.md).
+
+## The bar
+
+What gets accepted is in [CONTRIBUTING.md](CONTRIBUTING.md#what-gets-accepted). For matching work in particular:
+
+- 1.09b must stay byte-identical. In the other versions, judge a change by the functions it touches:
+  flips elsewhere are [compiler entropy](#compiler-entropy), and a correction is still welcome when it
+  loses a match that only held in one version while the code was wrong in the rest.
+- Evidence comes from the binaries, the PlayStation symbols ([scalpel](https://github.com/diasurgical/scalpel))
+  and the 1996-12-21 debug build. A name chosen because it reproduces VC5's `.bss` hash order counts as
+  evidence unless something contradicts it (a PSX or Hellfire name for the same variable). A version branch
+  goes in only where that version's binary shows it; a constant that matches by coincidence isn't a reason.
+- A form that matches but reads worse is fine when it's the original's; say why in the commit message (and
+  in a comment when a rewrite only exists for the code generator, e.g. `s++` for a constant).
+
+## Building the variants
+
+`MakefileVC` builds every version; the toolchain is picked from the variables:
+
+| Variables | Builds | Compiler |
+|---|---|---|
+| (none) | Diablo 1.09b | VC5 SP3 front end + VC6 PP back end |
+| `VERSION=109 SDK_INC_DIR=...` | Diablo 1.09 (needs the DirectX 7 `dsound.h`) | same |
+| `VERSION=108` | Diablo 1.08 | VC5 SP3 front end + VC6 SP3 back end (`C2_DLL`, default `$(VS6_DIR)/VC98/Bin/C2_8447.DLL`) |
+| `VERSION=107` | Diablo 1.07 | VC5 SP3 (closest known, see VERSIONS.md) |
+| `VERSION=105` | Diablo 1.05 | VC5 SP3, `/O2 /Ob2` |
+| `VERSION=100`, `102`, `103`, `104` | Diablo 1.00-1.04 | VC4.2 (`VC42_DIR`) |
+| `SPAWN=1` plus `VERSION=100`, `108`, `109` or none | Spawn | as retail |
+| `HELLFIRE=1` | Hellfire 1.01 | VC5 SP3 |
+| `HELLFIRE=1 HELLFIRE_VERSION=100 VC50_DIR=...` | Hellfire 1.00 | VC5 RTM, LINK 5.00 |
+| `MAKE_BUILD=pdb` | any of the above with a PDB, for the comparers | |
+
+Toolchain locations: `VS6_DIR`, `VC5_DIR` (VC5 SP3's `VC`), `VC50_DIR` (VC5 RTM), `VC42_DIR`. Byte-identical
+1.09b inputs: `MSVCRT_DIR`, `SDK_LIB_DIR`, `PKWARE_LIB`, `PE_TIMESTAMP=1` (BUILD_109b.md).
+
+In the source, `VERSION` is 100..109 (defs.h defaults to 109; 1.09 and 1.09b are the same code),
+`HELLFIRE_VERSION` 100 or 101, and `GAME_VERSION` follows from them. The MinGW, `.dsp` and `.vcxproj`
+builds never set `VERSION`, so they build 1.09b.
+
+Things the old compilers need, invisible to the others: storm.h includes `<limits>` only from VC5 on,
+appfat.cpp maps `_FACDD` to VC4.2's `_FAC`, list.h has `typedef int bool` for VC4.2. LINK 4.20 and LINK 5.00
+read neither VC6's import libraries nor its objects, so those builds make their own Storm stub (and PKWARE
+library for VC4.2) in `vc42lib/` and `vc50lib/`. Hellfire links a `hellfrui.dll` stub
+(`DiabloUI/hellfrui.cpp`/`.def`, the 22 exports Hellfire imports, with Hellfire's arguments).
+
+## Toolchains: riivaaja
+
+[diasurgical/riivaaja](https://github.com/diasurgical/riivaaja) is the build environment; its README explains
+how to build with it, with or without Docker, and how to make a new bundle.
+
+- **The image** (`ghcr.io/diasurgical/riivaaja`): Wine 4.0.3, make and python3, nothing else.
+- **The bundle**: the toolchains (VC4.2, VC5 RTM, VC5 SP3, the VC6 parts), cvdump, and the golden set: every
+  retail exe as `golden/retail/{diablo,spawn,hellfire}-<version>.exe`, plus the byte-exact 1.09b libraries.
+  `bundle.sha256` in riivaaja lists every file with its hash, so any bundle with those files is the same
+  bundle.
+
+## CI
+
+`.github/workflows/vc6.yml`:
+
+- `build`: every version, artifacts uploaded.
+- `byte-exact`: the 1.09b release build against the retail exe. Fails if it isn't identical.
+- `accuracy`: the PDB build of each version against the retail exe, both disassembled by
+  [devilution-comparer](https://github.com/diasurgical/devilution-comparer) `generate-full --no-mem-disp`
+  with that version's `comparer-config/*.toml`. LINK 4.20/5.x put code at file offset 0x400, so the job pads
+  our exe to look like a VC6 link. `.github/scripts/status.py` counts the functions that match with
+  addresses and jump/call targets masked; the score is in the job's summary.
+- `notify`: a Discord message per master push with every score and the milestones reached.
+
+## Comparing locally
+
+- **devilution-comparer** for one function: `devilution-comparer RETAIL.exe Diablo.exe FUNC` (with the right
+  config copied to `comparer-config.toml` next to it), or `generate-full` for all of them as CI does. Leave
+  `--no-mem-disp` off when stack or struct offsets matter. Remember the header padding for non-VC6 links.
+- **[reccmp](https://github.com/isledecomp/reccmp)** is stricter and worth setting up: it names globals,
+  strings, imports and call targets through our PDB and compares jump tables, so it catches a wrong call
+  target or case order that the masked listings can't. It needs the functions as a CSV (name and address,
+  from the toml) and a map of the retail data, which can be built by pairing the instructions of matched
+  functions. Expect noise from references past the end of an array and from folded functions.
+- **A whole-build check** is the only reliable one: single-file compiles are a quick guide, but they don't
+  reproduce everything the full build does.
+
+## The comparer configs
+
+`comparer-config/*.toml` give each function's address and size in a retail exe: `diablo.toml`,
+`spawn.toml`, `hellfire.toml` (1.09b, Spawn 1.09b, Hellfire 1.01) are the old hand-made ones; the others
+were generated. How:
+
+1. Map functions from a configured exe: pair by identical bytes (addresses masked), then extend through
+   the call graph (a mapped caller's n-th call goes to the callee's counterpart).
+2. Better for the old versions, which don't map well from VC6 code: build that version with its own
+   compiler, find each of our compiled functions in the retail exe by its bytes (relocations as wildcards,
+   unique hits only), then run the call-graph pass with our own build (names from our PDB) as the
+   reference, seeded by what was found, and locate again.
+3. Read every new entry: each must end in a `ret` or tail `jmp`, and its calls and strings must agree with
+   the neighbouring versions. Byte search can land on a look-alike sibling (our codegen can match the
+   wrong one); strings, callees and neighbours decide.
+
+Known traps:
+- **Fused entries**: a size that runs to the next call target swallows a function only reached through a
+  pointer or a tail jump (`msg_free_packets`/`msg_wait_for_turns`, `dthread_start`/`dthread_handler`,
+  `WindowProc`, ...). Fixed in 1.00-1.04, Spawn 1.00 and Hellfire 1.00; 1.05, 1.07, 1.08 and Spawn 1.08
+  are still to check ([TODO.md](TODO.md)).
+- **Byte tables** in `.data` that look like code addresses can cut a function short. A config size that
+  stops before a jump table hides the table from listing-based comparisons.
+- **Folded functions**: retail keeps one copy of identical functions under every caller; the toml names
+  the address once. `TorchLocOK`/`WallTrapLocOk` were swapped in several configs, and `S_ScrollSBuy`/
+  `S_ScrollWBuy` in 1.04; trust a config entry only as far as its neighbours agree.
+- A function the version doesn't have must not be in its config, and one it has must be: old versions keep
+  functions later ones dropped (`alloc_plr`, `protect_plr`, `TriggerBreak`, ...), which a remap from 1.09b
+  can't name.
+
+## Compiler entropy
+
+The biggest time sink. All of these compilers change register allocation, operand order and frame
+layout in functions you didn't touch:
+
+- **VC5** (1.05, 1.07, Hellfire) reacts to header declarations: adding, removing or moving a prototype or
+  `extern` in a header flips register allocation in unrelated functions, even across the whole exe.
+- **VC4.2** (1.00-1.04) is worse. It breaks ties by the order locals and globals are first *declared*:
+  reordering a function's leading declarations, or an `extern` for a file-local global placed before its
+  definition, fixes operand order and register choice. Swapping a comparison's operands in the source does
+  nothing. It also depends on what the same compiler process compiled before, and on source position
+  (pasting a header in instead of including it changes code).
+- A build that reuses the PCH and `vc50.pdb` can differ from a clean one. Compare clean builds.
+
+So: judge a change by the functions it touches, expect churn elsewhere, and don't chase flips in untouched
+functions. Where a header change would be the faithful form but costs more than it gains, leave the header
+as it is. File-local globals that need a declaration-order fix get an extern block right after the includes
+of their .cpp (header order would be the original's, but VC5 sees any change there).
+
+For the register-only leftovers in VC4.2 builds, brute force works: try every order of a function's
+leading locals with single-file compiles, then check the winners with a full build.
+
+Other things that are not source differences:
+- Frame slot order: VC5 orders the frame by something usage-based, not declaration order, name or scope
+  (Hellfire's `NetInit`, `diablo_reload_process`).
+- The PDB build doesn't fold identical functions (LINK's `/DEBUG` turns ICF off), so callers of folded
+  functions differ in call targets. Adding `/OPT:REF /OPT:ICF` to the PDB link may fix this; untested.
+- The PDB link places data differently from the release link; 1.09b's release build is byte-identical
+  while its PDB build shows array-end references landing on other globals.

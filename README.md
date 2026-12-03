@@ -27,7 +27,7 @@ In order to ensure that everything is preserved, Devilution keeps everything as 
 As a side goal Devilution tries to document the unused and cut content from the final game. Development of Diablo was rushed near the end--many ideas were scrapped and multiplayer was quickly hacked in. By examining the source, we can see various quirks of planned development.
 
 # Compiling
-Diablo was developed on Windows 95 using Visual C++ 4.20 and later 5.10 and 6 for newer patches. Devilution aims to be compatible with both the original and modern tools, but will adhere to standards used for the original compiler.
+Diablo was developed on Windows 95 using Visual C++ 4.2, later 5.0, and from 1.08 on VC5 with VC6's code generator ([details](docs/VERSIONS.md)). Devilution aims to be compatible with both the original and modern tools, but will adhere to standards used for the original compiler. Every version from 1.00 to 1.09b, Spawn and Hellfire builds from this source with its own toolchain.
 
 ### Building with Visual C++ 6
 - Open the project workspace `Diablo.dsw`, choose `Debug` or `Release`, and then `Build Diablo.exe`.
@@ -53,6 +53,8 @@ Make sure to enable these when installing (or modify your installation):
 To compile with MinGW64 on different platforms, refer to the respective documentation: [Linux](docs/INSTALL_linux.md) | [Windows](docs/INSTALL_windows.md) | [Mac](docs/INSTALL_mac.md).
 
 [Debug Build Features](docs/debug.md)
+| [Versions](docs/VERSIONS.md)
+| [Matching the original builds](docs/MATCHING.md)
 | [Compatibility Matrix](docs/compatibility_matrix.md)
 | [Troubleshooting](docs/troubleshooting.md)
 
@@ -93,7 +95,7 @@ Devilution aims to keep the original code unaltered, for documentation purposes.
 Yes! This has been done as a side project, please see [DevilutionX](https://github.com/diasurgical/devilutionX).
 > What about Hellfire?
 
-Hellfire was a bit of a flop on the developer's part. Support may come in the future once the base game is finished.
+Hellfire 1.00 and 1.01 build from this source with `HELLFIRE` defined (`HELLFIRE=1` with `MakefileVC`).
 > I think that's about all, but is Devilution even legal?
 
 That's a tricky question. Under the DMCA, reverse-engineering has exceptions for the purpose of documentation and interoperability. Devilution provides the necessary documentation needed to achieve the latter. However, it falls into an entirely gray area. The real question is whether or not Blizzard deems it necessary to take action.

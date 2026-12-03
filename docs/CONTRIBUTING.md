@@ -11,12 +11,14 @@ Devilution.
 
 * [diasurgical/scalpel](https://github.com/diasurgical/scalpel) - uploaded .SYM files from each release of Diablo 1 on Playstation
 * [diasurgical/devilution-comparer](https://github.com/diasurgical/devilution-comparer) - small helper tool to aid comparing functions between devilution and the original binary
+* [diasurgical/riivaaja](https://github.com/diasurgical/riivaaja) - the build environment with the original toolchains
+* [isledecomp/reccmp](https://github.com/isledecomp/reccmp) - a stricter comparer (call targets, jump tables, data)
 * [sanctuary/notes](https://github.com/sanctuary/notes) - documented Windows-specific Diablo code
 * [sanctuary/psx](https://github.com/sanctuary/psx) - .SYM files converted to C headers
 
 ## Software and Utils
 
-* A clean installation of Diablo patched to version 1.09b (Diablo.exe)
+* A clean installation of Diablo patched to version 1.09b (Diablo.exe), or the version you work on ([VERSIONS.md](VERSIONS.md) lists their md5s)
 * Download IDA (Interactive Disassembler) [Hex-Rays](https://www.hex-rays.com/products/ida/support/download_freeware.shtml)
 * Download IDC script from sanctuary/notes repository: [notes.idc](http://sanctuary.github.io/notes/notes.idc)
 
@@ -145,63 +147,36 @@ release.
 
 ## Comparing a function with the original exe
 
-### Using Riivaaja
+The build environment is [diasurgical/riivaaja](https://github.com/diasurgical/riivaaja): an image with Wine
+and make, plus a bundle with the original toolchains and the retail executables. Its README shows how to
+build any version, with or without Docker.
 
-* Step 1:
-https://docs.docker.com/install/
-* Step 2:
-Download latest devilution-comparer: https://github.com/diasurgical/devilution-comparer/releases (build from src if on Mac)
-* Step 3:
-Get the Diablo 1.09 exe
-* Step 4:
-If not on Windows Devilution-comparer requires Wine, either install Wine or use Riivaaja as a proxy (more on this later if you would like to go this route).
-* Step 5:
+Build with a PDB, then compare with
+[devilution-comparer](https://github.com/diasurgical/devilution-comparer):
 
-#### To get a function for comparison
-
-Build:
-`docker run --rm -v $(pwd):/root/devilution -e MAKE_BUILD=pdb diasurgical/riivaaja`
-Generate diff:
-`devilution-comparer Diablo_original.exe Diablo.exe <function_name>`
-You can add `--no-mem-disp` if you want a cleaner output but this can also hide valuable details
-This will generate an `orig.asm` and `compare.asm` that you can compare in your favorit `diff` application, in the folder that you can the command from.
-
-To use Riivaaja instead of installing Wine, create `wine` in your `$PATH` and add this content:
-
-```bash
-#!/bin/sh
-docker run --rm -v $(pwd):/root/devilution --entrypoint "/usr/bin/wine" diasurgical/riivaaja:stable $(basename $1) $2 $3
+```
+make -f MakefileVC MAKE_BUILD=pdb            # plus VERSION=..., SPAWN=1, HELLFIRE=1 for other versions
+cp comparer-config/diablo.toml /path/to/devilution-comparer/comparer-config.toml
+devilution-comparer diablo-1.09b.exe Diablo.exe InitMonsterTRN
+diff -u orig.asm compare.asm
 ```
 
-(Don't forget to also set exec permissions on the file)
+`comparer-config/` has a config per version (`diablo-1.04.toml`, `hellfire-1.00.toml`, ...). Add
+`--no-mem-disp` for a cleaner output that hides stack and struct offsets, and `-w` to watch the build
+directory for changes. Versions before 1.08 need the exe padded first (see [MATCHING.md](MATCHING.md#ci)).
 
-### Using devilution-comparer with Wine
+CI builds every version and posts a score per version on every push to this repository.
+[MATCHING.md](MATCHING.md) explains the whole setup, what to watch out for and what is left;
+[VERSIONS.md](VERSIONS.md) has the facts about each version.
 
-Install dependencies:
-1. Install Wine if not on Windows (e.g. `sudo pacman -S wine`)
-2. Install MS VC+ 5 + SP3 and MS VC+ 6 + SP5 + PP. (for more information see the [building instructions](https://github.com/diasurgical/devilution/#compiling) of the readme)
+## What gets accepted
 
-Install `devililution-comparer` from release (or from source below):
-1. Download and extract the latest release from https://github.com/diasurgical/devilution-comparer/releases
-
-Or install `devililution-comparer` from source:
-1. `git clone https://github.com/diasurgical/devililution-comparer`
-2. `cd devililution-comparer`
-3. `cargo build --release`
-4. `cp cvdump.exe target/release/`
-5. `cp comparer-config.toml target/release/`
-
-Clone Devilution nightly, build and compare against the original Diablo binary:
-1. `git clone https://github.com/diasurgical/devil-nightly`
-2. `make MAKE_BUILD=pdb -f MakefileVC`
-3. `cp /path/to/diablo-v1.09b.exe .`
-4. `../devilution-comparer/target/debug/devilution-comparer diablo-v1.09b.exe Diablo.exe <function name>` (replace `<function name>` with e.g. `InitMonsterTRN`)
-5. `code --diff orig.asm compare.asm` (or `diff -u orig.asm compare.asm`)
-
-To watch build directory for changes use the `-w` command line flag:
-
-```bash
-$ ./devilution-comparer -w diablo-v1.09b.exe Diablo.exe InitMonsterTRN
-Found InitMonsterTRN at 0x4322EC, size: 0x8C; orig size: 0x8C
-Started watching Diablo.pdb for changes. CTRL+C to quit.
-```
+- Changes that make the compiled output closer to a retail binary, measured, without making any version
+  worse; or that document the original better.
+- `// BUGFIX: <what goes wrong>` with the fix ("should be `x`, was `y`", or the corrected line commented out
+  underneath) for behaviour bugs of the original, including latent ones no caller triggers (say so).
+  `// CODEFIX:` for code that is redundant or clumsy without a behavioural effect. The code lines stay as
+  they were; a note about one build goes in that build's `#if` branch or says so.
+- Behaviour fixes, quality-of-life changes and ports belong in
+  [DevilutionX](https://github.com/diasurgical/devilutionX).
+- Source files are CRLF.
