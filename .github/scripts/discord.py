@@ -2,8 +2,8 @@
 # discord.py RESULTS PREVIOUS CONFIG=NAME...: post one message with every build's result to the Discord webhook
 # in $DISCORD_WEBHOOK, with a line for each landmark a build reached since the previous results.
 #
-# RESULTS and PREVIOUS hold CONFIG.json files from status.py, and byte-exact.json from the byte-exact job
-# (it belongs to the "diablo" entry). A build without a previous result counts as starting from nothing, so
+# RESULTS and PREVIOUS hold CONFIG.json files from status.py, and byte-exact-CONFIG.json from the byte-exact job
+# (byte-exact.json for the "diablo" entry). A build without a previous result counts as starting from nothing, so
 # a newly tracked build announces the landmarks it has already reached. A missing current result shows as
 # failed. Without DISCORD_WEBHOOK it prints the message instead.
 import json
@@ -50,14 +50,14 @@ for cfg, name in builds:
     else:
         value = f"{now['functions']}/{now['total']} functions ({100 * now['functions'] / now['total']:.1f}%)\n{now['lines']} differing lines"
         m = landmark(now, before)
-    if cfg == "diablo":
-        exact, was = load(results, "byte-exact"), load(previous, "byte-exact")
-        if exact is not None:
-            value += "\n✅ byte-exact" if exact["byte_exact"] else f"\n❌ not byte-exact ({exact['md5']})"
-            if exact["byte_exact"] and not (was and was["byte_exact"]):
-                m = "🏆 byte-exact, the build is identical to the original!"
-            elif not exact["byte_exact"] and was and was["byte_exact"]:
-                m = "💔 no longer byte-exact."
+    key = "byte-exact" if cfg == "diablo" else f"byte-exact-{cfg}"
+    exact, was = load(results, key), load(previous, key)
+    if exact is not None:
+        value += "\n✅ byte-exact" if exact["byte_exact"] else f"\n❌ not byte-exact ({exact['md5']})"
+        if exact["byte_exact"] and not (was and was["byte_exact"]):
+            m = "🏆 byte-exact, the build is identical to the original!"
+        elif not exact["byte_exact"] and was and was["byte_exact"]:
+            m = "💔 no longer byte-exact."
     if m:
         milestones.append(f"**{name}**: {m}")
     fields.append({"name": name, "value": value, "inline": True})
