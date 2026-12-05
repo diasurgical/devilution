@@ -140,8 +140,8 @@ endif
 endif
 LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
 # Win32 import libraries of 1.09b: built by LIB 5.12.9049 (Rich header: Linker512 b9049 x12), from the
-# "Platform SDK November 2000" (MSDN disc 0004, January 2001). Not distributed; set SDK_LIB_DIR to a
-# directory holding kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib from it.
+# "Platform SDK November 2000" (MSDN disc 0004, January 2001). Set SDK_LIB_DIR to a directory holding
+# kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib from it.
 ifneq ($(SDK_LIB_DIR),)
 	LINKFLAGS += /LIBPATH:$(SDK_LIB_DIR)
 endif
@@ -179,12 +179,14 @@ ifeq ($(SPAWN),1)
 	CFLAGS += /D "SPAWN"
 endif
 
-# 1.09 (and Spawn 1.09) were compiled against the DirectX 7 dsound.h of the "Platform SDK November 2000"
-# (DSBUFFERDESC is 0x24 bytes there, 0x14 in VC5's header, as 1.09b has it). Not distributed; set
-# SDK_INC_DIR to a directory holding dsound.h from it.
+# 1.09 (and Spawn 1.09) were compiled against the DirectX 8.0 SDK's dsound.h and a DirectX 7 ddraw.h: set
+# SDK_INC_DIR to a directory holding both (docs/BUILD_109b.md).
 ifeq ($(VERSION),109)
 ifeq ($(SDK_INC_DIR),)
-$(error VERSION=109 needs SDK_INC_DIR: a directory with the Platform SDK November 2000 dsound.h)
+$(error VERSION=109 needs SDK_INC_DIR: a directory with the DirectX 8 dsound.h and a DirectX 7 ddraw.h)
+endif
+ifeq ($(wildcard $(SDK_INC_DIR)/ddraw.h),)
+$(warning SDK_INC_DIR has no DirectX 7 ddraw.h: the build will not match 1.09)
 endif
 	SDK_INC = /I $(SDK_INC_DIR)
 endif
@@ -225,7 +227,7 @@ endif
 endif
 endif
 
-# 1.09b links PKWARE's own Data Compression Library (IMPLODE.LIB; not distributed) instead of the C version in
+# 1.09b links PKWARE's own Data Compression Library (IMPLODE.LIB) instead of the C version in
 # 3rdParty/PKWare. Set PKWARE_LIB to its path to link it; it asks for libc.lib, which the game does not use.
 ifneq ($(PKWARE_LIB),)
 # (as /LIBPATH: + file name: LINK reads an absolute Unix path, /..., as an option)
@@ -361,6 +363,6 @@ clean:
 	make -C DiabloUI clean
 	make -C 3rdParty/Storm clean
 	make -C 3rdParty/PKWare clean
-	$(RM) -r vc5link vc42lib vc50lib Diablo.map
+	$(RM) -r vc5link vc42lib vc50lib Diablo.map diablo.res
 
 .PHONY: clean all

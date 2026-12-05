@@ -81,6 +81,10 @@ From the PE and Rich headers, and confirmed by rebuilding.
   `os/system/msvcep.dll`; the SP3 installer renames it to `VC98\BIN\C2.DLL`.
 - Which import library version 1.00-1.04 linked hasn't been checked.
 - What the byte-identical 1.09b build needs beyond the compilers: [BUILD_109b.md](BUILD_109b.md).
+- **1.09 vs 1.09b**: same compilers (identical PE and Rich headers up to the link time) and the same code. 1.09
+  was compiled against the DirectX 8.0 SDK's `dsound.h` (`DSBUFFERDESC` is 0x24 bytes), 1.09b against VC5's (0x14). The two
+  exes differ in 26 bytes: link time, version resource and the two `DSBUFFERDESC` stack frames in `sound.cpp`.
+  Spawn 1.09 vs Spawn 1.09b shows the same 26-byte pattern.
 
 ### Hellfire relationships
 
