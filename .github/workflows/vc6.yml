@@ -64,7 +64,7 @@ jobs:
             make_env: "-e VERSION=108"
             artifact: Diablo-1.08.exe
           # Visual C++ 5.0 SP3 front end, Visual C++ 6.0 Processor Pack back end;
-          # 1.09 also the DirectX 7 dsound.h of the Platform SDK November 2000
+          # 1.09 also the DirectX 8.0 SDK's dsound.h and a DirectX 7 ddraw.h
           - name: Diablo 1.09
             make_env: "-e VERSION=109 -e SDK_INC_DIR=/opt/toolchain/psdk2000-11/include"
             artifact: Diablo-1.09.exe

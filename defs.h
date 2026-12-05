@@ -324,10 +324,3 @@ typedef void (*_PVFV)(void);
 #else
 #define SwapLE32(value) (value << 24 | (value & 0xFF00) << 8 | (value & 0xFF0000) >> 8 | value >> 24);
 #endif
-
-// ZZDUMMY<n>(p): n unused functions, named zzdummy<p>...
-#define ZZDUMMY(p)   extern "C" int zzdummy##p(int a) { return a * 0x1##p + 0x2##p; }
-#define ZZDUMMY2(p)  ZZDUMMY(p##0) ZZDUMMY(p##1)
-#define ZZDUMMY4(p)  ZZDUMMY2(p##0) ZZDUMMY2(p##1)
-#define ZZDUMMY8(p)  ZZDUMMY4(p##0) ZZDUMMY4(p##1)
-#define ZZDUMMY16(p) ZZDUMMY8(p##0) ZZDUMMY8(p##1)

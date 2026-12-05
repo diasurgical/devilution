@@ -1477,19 +1477,17 @@ void AddBookcase(int i)
 	object[i]._oPreFlag = TRUE;
 }
 
-void AddPurifyingFountain(int i)
+void AddBookstand(int i)
 {
-	int ox, oy;
-
-	ox = object[i]._ox;
-	oy = object[i]._oy;
-	dObject[ox][oy - 1] = -1 - i;
-	dObject[ox - 1][oy] = -1 - i;
-	dObject[ox - 1][oy - 1] = -1 - i;
 	object[i]._oRndSeed = GetRndSeed();
 }
 
-void AddMurkyFountain(int i)
+void AddBloodFtn(int i)
+{
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddPurifyingFountain(int i)
 {
 	int ox, oy;
 
@@ -1508,6 +1506,33 @@ void AddArmorStand(int i)
 		object[i]._oSelFlag = 0;
 	}
 
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddGoatShrine(int i)
+{
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddCauldron(int i)
+{
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddMurkyFountain(int i)
+{
+	int ox, oy;
+
+	ox = object[i]._ox;
+	oy = object[i]._oy;
+	dObject[ox][oy - 1] = -1 - i;
+	dObject[ox - 1][oy] = -1 - i;
+	dObject[ox - 1][oy - 1] = -1 - i;
+	object[i]._oRndSeed = GetRndSeed();
+}
+
+void AddTearFountain(int i)
+{
 	object[i]._oRndSeed = GetRndSeed();
 }
 
@@ -1531,31 +1556,6 @@ void AddMagicCircle(int i)
 	object[i]._oPreFlag = TRUE;
 	object[i]._oVar6 = 0;
 	object[i]._oVar5 = 1;
-}
-
-void AddBookstand(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddBloodFtn(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddGoatShrine(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddCauldron(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
-}
-
-void AddTearFountain(int i)
-{
-	object[i]._oRndSeed = GetRndSeed();
 }
 
 void AddBrnCross(int i)

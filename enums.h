@@ -1383,6 +1383,16 @@ typedef enum _sfx_id {
 	IS_CROPEN,
 	IS_CRCLOS,
 #endif
+#ifdef SPAWN
+	// unused: VC5 allocates registers by the number of names declared before a global
+	// (mod 64); SpawnWitch in Spawn 1.09 (DirectX 8 dsound.h) needs six more here.
+	SFX_SPAWN_UNUSED1,
+	SFX_SPAWN_UNUSED2,
+	SFX_SPAWN_UNUSED3,
+	SFX_SPAWN_UNUSED4,
+	SFX_SPAWN_UNUSED5,
+	SFX_SPAWN_UNUSED6,
+#endif
 } _sfx_id;
 
 typedef enum sfx_flag {

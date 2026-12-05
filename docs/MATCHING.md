@@ -1,7 +1,7 @@
 # Matching the original builds
 
-The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo 1.09b and 1.09 build
-byte-identical ([BUILD_109b.md](BUILD_109b.md)); the other versions build with their own compilers and are
+The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo and Spawn 1.09b and 1.09
+build byte-identical ([BUILD_109b.md](BUILD_109b.md)); the other versions build with their own compilers and are
 measured function by function against the retail executables. This document is what you need to carry on
 that work. Facts about the versions themselves (hashes, toolchains, what changed) are in
 [VERSIONS.md](VERSIONS.md).

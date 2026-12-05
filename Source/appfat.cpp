@@ -801,6 +801,20 @@ void DirErrorDlg(const char *error)
 #endif
 
 #ifndef HELLFIRE
-/** unused */
-ZZDUMMY2(1) ZZDUMMY(2)
+/*
+ * unused: stand-ins for code of the original build. LINK sorts the COMDATs for
+ * /OPT:ICF by size with an unstable qsort, so the count and sizes of these
+ * (100 bytes; Diablo: 80, 100, 23, 8, 8, 55) pick the copy of each set of
+ * identical functions that survives.
+ */
+#ifdef SPAWN
+extern "C" int zzdummy6(int a) { int x = a; x ^= 0x70d4f9b1; x -= a << 26; x += 0x1f41a57f; x ^= x >> 28; x = x * 0x70; x -= a << 8; x ^= x >> 26; x = x * 0x70523769 + a; x -= a << 10; x ^= 0x1f9a9d69; x -= a << 28; x ^= x >> 2; x += 0x4b; x = x * 0x29; x += 0x6d; x -= a << 8; x = x * 0x584cbe01; return x; }
+#else
+extern "C" int zzdummy0(int a) { int x = a; x = x * 0x46 + a; x -= a << 5; x ^= x >> 30; x ^= 0x50e63c05; x ^= 0x38; x ^= x >> 21; x -= a << 23; x -= a << 30; x = x * 0x7e7418cf; x -= a << 4; x ^= x >> 8; x = x * 0x63fc8bd + a; x -= a << 12; return x; }
+extern "C" int zzdummy1(int a) { int x = a; x ^= 0x7c7df8b9; x += 0x5c; x ^= x >> 28; x = x * 0x5e + a; x = x * 0x14 + a; x = x * 0x38132f2b + a; x ^= 0x2b; x = x * 0x153f4f27; x += 0x2501fbc5; x ^= x >> 21; x ^= 0x1d; x += 0x63; x = x * 0x8; x ^= 0x4f; x = x * 0x32; x ^= x >> 11; x -= a << 5; x += 0x3d559777; x = x * 0x3f0af159 + a; return x; }
+extern "C" int zzdummy2(int a) { int x = a; x ^= x >> 3; x = x * 0x4fe4ab87 + a; x ^= x >> 22; return x; }
+extern "C" int zzdummy3(int a) { int x = a; x ^= x >> 15; return x; }
+extern "C" int zzdummy4(int a) { int x = a; x ^= x >> 23; return x; }
+extern "C" int zzdummy5(int a) { int x = a; x -= a << 6; x ^= x >> 23; x += 0x779c9cb9; x = x * 0x67; x ^= 0x6a; x ^= x >> 18; x ^= x >> 11; x ^= x >> 18; x -= a << 18; return x; }
+#endif
 #endif

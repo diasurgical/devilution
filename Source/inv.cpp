@@ -1080,9 +1080,9 @@ void CheckInvPaste(int pnum, int mx, int my)
 	}
 
 	if (il == ILOC_UNEQUIPABLE) {
-		done = TRUE;
-		it = 0;
 		ii = r - SLOTXY_INV_FIRST;
+		it = 0;
+		done = TRUE;
 		if (plr[pnum].HoldItem._itype == ITYPE_GOLD) {
 			yy = 10 * (ii / 10);
 			xx = ii % 10;
@@ -1156,8 +1156,9 @@ void CheckInvPaste(int pnum, int mx, int my)
 	if (!done)
 		return;
 
+	i = ItemCAnimTbl[plr[pnum].HoldItem._iCurs];
 	if (pnum == myplr)
-		PlaySFX(ItemInvSnds[ItemCAnimTbl[plr[pnum].HoldItem._iCurs]]);
+		PlaySFX(ItemInvSnds[i]);
 
 	cn = CURSOR_HAND;
 	switch (il) {
@@ -1239,7 +1240,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 				cn = SwapItem(&plr[pnum].InvBody[INVLOC_HAND_LEFT], &plr[pnum].HoldItem);
 				break;
 			}
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 			NetSendCmdChItem(FALSE, INVLOC_HAND_LEFT);
 #else
 			NetSendCmdDelItem(FALSE, INVLOC_HAND_LEFT);
@@ -1282,13 +1283,14 @@ void CheckInvPaste(int pnum, int mx, int my)
 				SetCursor_(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 			else
 				SetICursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
-			if (!done2h)
+			if (done2h) {
+				if (plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_SHIELD)
+					plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype = ITYPE_NONE;
+				else
+					plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype = ITYPE_NONE;
+			} else {
 				return;
-
-			if (plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_SHIELD)
-				plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype = ITYPE_NONE;
-			else
-				plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype = ITYPE_NONE;
+			}
 		}
 
 		if (plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype != ITYPE_NONE || plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype != ITYPE_NONE) {
@@ -1321,19 +1323,18 @@ void CheckInvPaste(int pnum, int mx, int my)
 			if (plr[pnum].InvGrid[yy + xx] > 0) {
 				il = plr[pnum].InvGrid[yy + xx];
 				il--;
-				gt = plr[pnum].InvList[il]._ivalue;
-				ig = plr[pnum].HoldItem._ivalue + gt;
-				if (ig <= GOLD_MAX_LIMIT) {
-					plr[pnum].InvList[il]._ivalue = ig;
+				gt = plr[pnum].InvList[il]._ivalue + plr[pnum].HoldItem._ivalue;
+				if (gt <= GOLD_MAX_LIMIT) {
+					plr[pnum].InvList[il]._ivalue += plr[pnum].HoldItem._ivalue;
 					plr[pnum]._pGold += plr[pnum].HoldItem._ivalue;
-					if (ig >= GOLD_MEDIUM_LIMIT)
+					if (gt >= GOLD_MEDIUM_LIMIT)
 						plr[pnum].InvList[il]._iCurs = ICURS_GOLD_LARGE;
-					else if (ig <= GOLD_SMALL_LIMIT)
+					else if (gt <= GOLD_SMALL_LIMIT)
 						plr[pnum].InvList[il]._iCurs = ICURS_GOLD_SMALL;
 					else
 						plr[pnum].InvList[il]._iCurs = ICURS_GOLD_MEDIUM;
 				} else {
-					ig = GOLD_MAX_LIMIT - gt;
+					ig = GOLD_MAX_LIMIT - plr[pnum].InvList[il]._ivalue;
 					plr[pnum]._pGold += ig;
 					plr[pnum].HoldItem._ivalue -= ig;
 					plr[pnum].InvList[il]._ivalue = GOLD_MAX_LIMIT;

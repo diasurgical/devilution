@@ -9,8 +9,8 @@ original toolchain and three [libraries](#libraries).
 | md5 | `da62d5cd8bd71a0b66e6d4ef7a111233` |
 
 Without the three libraries the build still works, but differs from retail (see [Build options](#build-options)).
-Diablo 1.09 builds byte-identical the same way, with newer DirectX headers ([Diablo 1.09](#diablo-109)). Spawn and
-Hellfire are not byte-identical yet.
+Diablo 1.09 builds byte-identical the same way, with newer DirectX headers ([Diablo 1.09](#diablo-109)), and so do
+Spawn 1.09b and Spawn 1.09 ([Spawn](#spawn-109b-and-109)). Hellfire is not byte-identical yet.
 
 ## Toolchain
 
@@ -140,9 +140,27 @@ mv sdk-inc/ddraw_h.957644AC_A68D_11D2_A852_00C04FC2A854 sdk-inc/ddraw.h
 | `dsound.h` (DirectX 8.0 SDK) | `42ea18db6e037a39caa96498109a8340` |
 | `ddraw.h` (Platform SDK November 2000, DirectX 7) | `c5d598e2a9849fb4ecabde43f05e4934` |
 
+## Spawn 1.09b and 1.09
+
+| | Spawn 1.09b | Spawn 1.09 |
+|---|---|---|
+| File | `Diablo.exe`, 627,200 bytes | `Diablo.exe`, 627,200 bytes |
+| md5 | `93f09fb1f796d8370fde4d9665e70b74` | `922e23864c4659856bb146a8fb6ae50d` |
+
+The shareware builds use the same compilers, libraries and options; add `SPAWN=1` (and for 1.09 the same
+`VERSION=109 SDK_INC_DIR=...` as [Diablo 1.09](#diablo-109)):
+
+```
+make -f MakefileVC SPAWN=1 ...
+make -f MakefileVC SPAWN=1 VERSION=109 SDK_INC_DIR=/path/to/dx-include ...
+```
+
 ## Keeping it byte-identical
 
 The linker folds identical functions into one copy, and which copy it keeps depends on every function it sees,
-including unused ones the linker then drops. The unused functions at the end of `appfat.cpp` stand in for 1.09b's
-unknown unused code. Adding or removing any function can change which copies are kept; if the md5 stops matching
-after a change that should not affect the code, check the placeholder count before suspecting the change.
+including unused ones the linker then drops. LINK sorts all candidates by size (and relocation count) with the C
+runtime's `qsort`, which is not stable, and keeps the first of each identical set in the sorted order; where each
+function lands depends on all the others. The unused functions at the end of `appfat.cpp` stand in for unknown
+unused code of the original build: their count and sizes pick the copies retail kept. Diablo and Spawn have their
+own set. Adding or removing any function, or changing a function's size, can change which copies are kept;
+if the md5 stops matching after a change that should not affect the code, suspect the folding first.

@@ -873,7 +873,8 @@ void TalkToTowner(int p, int t)
 			}
 			if (!towner[t]._tMsgSaid && PlrHasItem(p, IDI_BANNER, i) != NULL) {
 #else
-				if (quests[Q_LTBANNER]._qvar2 == 1 && PlrHasItem(p, IDI_BANNER, i) != NULL && !towner[t]._tMsgSaid) {
+				if (quests[Q_LTBANNER]._qvar2 == 1 && PlrHasItem(p, IDI_BANNER, i) != NULL) {
+					if (!towner[t]._tMsgSaid) {
 #endif
 				quests[Q_LTBANNER]._qactive = QUEST_DONE;
 				quests[Q_LTBANNER]._qvar1 = 3;
@@ -886,6 +887,7 @@ void TalkToTowner(int p, int t)
 			}
 		}
 #ifndef HELLFIRE
+	}
 	}
 #endif
 	if (!qtextflag) {
