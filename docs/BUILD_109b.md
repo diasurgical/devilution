@@ -9,7 +9,8 @@ original toolchain and three [libraries](#libraries).
 | md5 | `da62d5cd8bd71a0b66e6d4ef7a111233` |
 
 Without the three libraries the build still works, but differs from retail (see [Build options](#build-options)).
-Spawn and Hellfire are not byte-identical yet.
+Diablo 1.09 builds byte-identical the same way, with newer DirectX headers ([Diablo 1.09](#diablo-109)). Spawn and
+Hellfire are not byte-identical yet.
 
 ## Toolchain
 
@@ -104,6 +105,40 @@ with fresh builds, and `MakefileVC` reproduces the order in which 1.09b's object
 | `PE_TIMESTAMP=1` | writes 1.09b's link time (2001-05-18 23:10:56 UTC) into the header | the current time |
 | `MAP=1` | also writes a link map, `Diablo.map` (the exe is unchanged) | |
 | `PYTHON` | the python3 interpreter for `tools/render_asm.py` (default `python3`) | |
+
+## Diablo 1.09
+
+| | |
+|---|---|
+| File | `Diablo.exe`, 757,760 bytes |
+| md5 | `0d1a2b10f8b7fc1a388109bd8abf05d1` |
+
+Retail 1.09 and 1.09b differ in 26 bytes: the link time, the version resource, and the size of `DSBUFFERDESC`
+in `sound_CreateSoundBuffer` and `sound_create_primary_buffer` (0x24 bytes in the DirectX 8 `dsound.h`, 0x14 in
+VC5's). The compilers, the objects and the code are otherwise the same, so 1.09 builds with the 1.09b options plus:
+
+```
+make -f MakefileVC VERSION=109 SDK_INC_DIR=/path/to/dx-include ...
+```
+
+`SDK_INC_DIR` must hold the `dsound.h` of the DirectX 8.0 SDK and a DirectX 7 `ddraw.h`. Both count: VC5's register
+allocation depends on how many names are declared before the globals a function uses, modulo 64
+([MATCHING.md](MATCHING.md#compiler-entropy)).
+
+`dsound.h` is in the DirectX 8.0 SDK (`dx8sdk.exe`, md5 `9106e17618a531ca9ec2533984fd1c78`), `ddraw.h` on the same
+Platform SDK disc as the [import libraries](#2-win32-import-libraries-from-the-platform-sdk-november-2000):
+
+```
+7z e -osdk-inc dx8sdk.exe include/dsound.h
+7z x Platform_SDK.iso Setup/psdk-common.11.cab
+7z e -osdk-inc Setup/psdk-common.11.cab 'ddraw_h.957644AC*'
+mv sdk-inc/ddraw_h.957644AC_A68D_11D2_A852_00C04FC2A854 sdk-inc/ddraw.h
+```
+
+| File | md5 |
+|---|---|
+| `dsound.h` (DirectX 8.0 SDK) | `42ea18db6e037a39caa96498109a8340` |
+| `ddraw.h` (Platform SDK November 2000, DirectX 7) | `c5d598e2a9849fb4ecabde43f05e4934` |
 
 ## Keeping it byte-identical
 

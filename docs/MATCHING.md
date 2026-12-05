@@ -1,6 +1,6 @@
 # Matching the original builds
 
-The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo 1.09b builds
+The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo 1.09b and 1.09 build
 byte-identical ([BUILD_109b.md](BUILD_109b.md)); the other versions build with their own compilers and are
 measured function by function against the retail executables. This document is what you need to carry on
 that work. Facts about the versions themselves (hashes, toolchains, what changed) are in
@@ -27,7 +27,7 @@ What gets accepted is in [CONTRIBUTING.md](CONTRIBUTING.md#what-gets-accepted). 
 | Variables | Builds | Compiler |
 |---|---|---|
 | (none) | Diablo 1.09b | VC5 SP3 front end + VC6 PP back end |
-| `VERSION=109 SDK_INC_DIR=...` | Diablo 1.09 (needs the DirectX 7 `dsound.h`) | same |
+| `VERSION=109 SDK_INC_DIR=...` | Diablo 1.09 (needs the DirectX 8 `dsound.h` and a DirectX 7 `ddraw.h`; [BUILD_109b.md](BUILD_109b.md#diablo-109)) | same |
 | `VERSION=108` | Diablo 1.08 | VC5 SP3 front end + VC6 SP3 back end (`C2_DLL`, default `$(VS6_DIR)/VC98/Bin/C2_8447.DLL`) |
 | `VERSION=107` | Diablo 1.07 | VC5 SP3 (closest known, see VERSIONS.md) |
 | `VERSION=105` | Diablo 1.05 | VC5 SP3, `/O2 /Ob2` |
@@ -124,6 +124,12 @@ layout in functions you didn't touch:
 
 - **VC5** (1.05, 1.07, Hellfire) reacts to header declarations: adding, removing or moving a prototype or
   `extern` in a header flips register allocation in unrelated functions, even across the whole exe.
+  Measured for the 1.09b/1.09 front end: what counts is the number of names declared before the globals a
+  function uses (functions, parameters, variables, typedefs and enumerators each count one; macros don't),
+  and the effect repeats every 64 names. Declarations after those globals change nothing. For example,
+  `SpawnPremium`, `SpawnWitch` and `SpawnHealer` in `items.cpp` depend on how many names come before
+  `premiumitem`, `witchitem` and `healitem` (`stores.h`). To probe a function, insert N dummy `extern`s
+  at different points and compile the one file.
 - **VC4.2** (1.00-1.04) is worse. It breaks ties by the order locals and globals are first *declared*:
   reordering a function's leading declarations, or an `extern` for a file-local global placed before its
   definition, fixes operand order and register choice. Swapping a comparison's operands in the source does
