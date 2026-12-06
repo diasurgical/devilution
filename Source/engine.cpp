@@ -89,12 +89,14 @@ void CelBlit(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 {
 	int w;
 
+#if VERSION >= 102
 	assert(pDecodeTo != NULL);
 	if (pDecodeTo == NULL)
 		return;
 	assert(pRLEBytes != NULL);
 	if (pRLEBytes == NULL)
 		return;
+#endif
 
 #ifdef USE_ASM
 	__asm {
@@ -356,12 +358,14 @@ void CelBlitLight(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 	int w;
 	BYTE *tbl;
 
+#if VERSION >= 102
 	assert(pDecodeTo != NULL);
 	if (pDecodeTo == NULL)
 		return;
 	assert(pRLEBytes != NULL);
 	if (pRLEBytes == NULL)
 		return;
+#endif
 
 #ifdef USE_ASM
 	__asm {
@@ -517,12 +521,14 @@ void CelBlitLightTrans(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWid
 	BOOL shift;
 	BYTE *tbl;
 
+#if VERSION >= 102
 	assert(pDecodeTo != NULL);
 	if (pDecodeTo == NULL)
 		return;
 	assert(pRLEBytes != NULL);
 	if (pRLEBytes == NULL)
 		return;
+#endif
 
 #ifdef USE_ASM
 	__asm {
@@ -972,6 +978,7 @@ void CelBlitSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 {
 	int w;
 
+#if VERSION >= 102
 	assert(pDecodeTo != NULL);
 	if (pDecodeTo == NULL)
 		return;
@@ -981,6 +988,7 @@ void CelBlitSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 	assert(gpBuffer);
 	if (gpBuffer == NULL)
 		return;
+#endif
 
 #ifdef USE_ASM
 	__asm {
@@ -1182,6 +1190,7 @@ void CelBlitLightSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidt
 	int w;
 	BYTE *tbl;
 
+#if VERSION >= 102
 	assert(pDecodeTo != NULL);
 	if (pDecodeTo == NULL)
 		return;
@@ -1191,6 +1200,7 @@ void CelBlitLightSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidt
 	assert(gpBuffer);
 	if (gpBuffer == NULL)
 		return;
+#endif
 
 #ifdef USE_ASM
 	__asm {
@@ -1358,6 +1368,7 @@ void CelBlitLightTransSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int 
 	BOOL shift;
 	BYTE *tbl;
 
+#if VERSION >= 102
 	assert(pDecodeTo != NULL);
 	if (pDecodeTo == NULL)
 		return;
@@ -1367,6 +1378,7 @@ void CelBlitLightTransSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int 
 	assert(gpBuffer);
 	if (gpBuffer == NULL)
 		return;
+#endif
 
 #ifdef USE_ASM
 	__asm {

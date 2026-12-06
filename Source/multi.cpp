@@ -526,7 +526,9 @@ void multi_process_network_packets()
 	multi_clear_left_tbl();
 	multi_process_tmsgs();
 	while (SNetReceiveMessage((int *)&dwID, &data, (int *)&dwMsgSize)) {
+#if defined(HELLFIRE) || VERSION > 100
 		dwRecCount++;
+#endif
 		multi_clear_left_tbl();
 		pkt = (TPktHdr *)data;
 		if (dwMsgSize < sizeof(TPktHdr))
@@ -543,11 +545,18 @@ void multi_process_network_packets()
 			// ASSERT: gbBufferMsgs != BUFFER_PROCESS (2)
 			plr[dwID]._pHitPoints = pkt->php;
 			plr[dwID]._pMaxHP = pkt->pmhp;
+#if !defined(HELLFIRE) && VERSION < 105
+			plr[dwID]._pBaseStr = pkt->bstr;
+			plr[dwID]._pBaseMag = pkt->bmag;
+			plr[dwID]._pBaseDex = pkt->bdex;
+			if (gbBufferMsgs != 1 && plr[dwID].plractive && plr[dwID]._pHitPoints != 0) {
+#else
 			cond = gbBufferMsgs == 1;
 			plr[dwID]._pBaseStr = pkt->bstr;
 			plr[dwID]._pBaseMag = pkt->bmag;
 			plr[dwID]._pBaseDex = pkt->bdex;
 			if (!cond && plr[dwID].plractive && plr[dwID]._pHitPoints != 0) {
+#endif
 				if (currlevel == plr[dwID].plrlevel && !plr[dwID]._pLvlChanging) {
 					dx = abs(plr[dwID]._px - pkt->px);
 					dy = abs(plr[dwID]._py - pkt->py);
@@ -733,6 +742,21 @@ static BOOL multi_upgrade(BOOL *pfExitProgram)
 	int status;
 
 	SNetPerformUpgrade((LPDWORD)&status);
+#if !defined(HELLFIRE) && VERSION < 105
+	switch ((DWORD)status) {
+	case 0:
+		return TRUE;
+	case 1:
+		return TRUE;
+	case 2:
+		*pfExitProgram = TRUE;
+		break;
+	case -1:
+		DrawDlg("Network upgrade failed");
+		break;
+	}
+	return FALSE;
+#else
 	result = TRUE;
 	if (status && status != 1) {
 		if (status != 2) {
@@ -747,6 +771,7 @@ static BOOL multi_upgrade(BOOL *pfExitProgram)
 	}
 
 	return result;
+#endif
 }
 
 static void __stdcall multi_handle_events(_SNETEVENT *pEvt)

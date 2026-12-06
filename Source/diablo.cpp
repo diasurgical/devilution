@@ -128,19 +128,31 @@ static void diablo_parse_flags(char *args)
 			args++;
 		}
 		static const char de[] = "dd_emulate";
+#if VERSION == 100
+		if (_stricmp(de, args) == 0) {
+#else
 		if (_strnicmp(de, args, strlen(de)) == 0) {
+#endif
 			gbUseDDEmulation = TRUE;
 			args += strlen(de);
 			continue;
 		}
 		static const char db[] = "dd_backbuf";
+#if VERSION == 100
+		if (_stricmp(db, args) == 0) {
+#else
 		if (_strnicmp(db, args, strlen(db)) == 0) {
+#endif
 			gbForceBackBuf = TRUE;
 			args += strlen(db);
 			continue;
 		}
 		static const char ds[] = "ds_noduplicates";
+#if VERSION == 100
+		if (_stricmp(ds, args) == 0) {
+#else
 		if (_strnicmp(ds, args, strlen(ds)) == 0) {
+#endif
 			gbDupSounds = FALSE;
 			args += strlen(ds);
 			continue;
@@ -584,7 +596,36 @@ static void diablo_init_screen()
 	ClrDiabloMsg();
 }
 
-#if defined(HELLFIRE) || VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 103
+static const char szCrashLog[] = "c:\\diablo__.err";
+
+static void diablo_write_crash_log(PEXCEPTION_POINTERS pExc)
+{
+	FILE *f;
+	PEXCEPTION_RECORD pRec;
+
+	f = fopen(szCrashLog, "wb");
+	if (f != NULL) {
+		for (pRec = pExc->ExceptionRecord; pRec != NULL; pRec = pRec->ExceptionRecord) {
+			fprintf(f, "exception: 0x%08x\r\ncode address: 0x%08x\r\n", pRec->ExceptionCode, pRec->ExceptionAddress);
+			if (pRec->ExceptionCode == EXCEPTION_ACCESS_VIOLATION) {
+				if (pRec->ExceptionInformation[0])
+					fprintf(f, "write access violation at 0x%08x\r\n", pRec->ExceptionInformation[1]);
+				else
+					fprintf(f, "read access violation at 0x%08x\r\n", pRec->ExceptionInformation[1]);
+			}
+		}
+		fclose(f);
+	}
+}
+
+static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
+{
+	dx_cleanup();
+	diablo_write_crash_log(pExc);
+	return EXCEPTION_CONTINUE_SEARCH;
+}
+#elif defined(HELLFIRE) || VERSION < 105
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 {
 	dx_cleanup();
@@ -628,6 +669,10 @@ static BOOL diablo_find_window(LPCSTR lpClassName)
 	return TRUE;
 }
 
+#if defined(HELLFIRE) || VERSION > 102
+#if !defined(HELLFIRE) && VERSION < 105
+__inline
+#endif
 static void diablo_reload_process(HINSTANCE hInstance)
 {
 	DWORD dwSize, dwProcessId;
@@ -655,7 +700,11 @@ static void diablo_reload_process(HINSTANCE hInstance)
 
 	GetSystemInfo(&sinf);
 	dwSize = sinf.dwPageSize;
+#if !defined(HELLFIRE) && VERSION < 105
+	if (dwSize <= 4096) {
+#else
 	if (dwSize < 4096) {
+#endif
 		dwSize = 4096;
 	}
 
@@ -715,6 +764,7 @@ static void diablo_reload_process(HINSTANCE hInstance)
 		ExitProcess(0);
 	}
 }
+#endif
 
 /**
  * @brief Main entry point, check env, initialize systesm, play intros, start main menu, shut down
@@ -727,7 +777,9 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 {
 	HINSTANCE hInst;
 	int nData;
+#if !defined(HELLFIRE) && VERSION >= 108
 	char szFileName[MAX_PATH];
+#endif
 	BOOL bNoEvent;
 #ifdef HELLFIRE
 	char content[256];
@@ -736,11 +788,13 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 
 	hInst = hInstance;
 #ifndef DEBUGGER
+#if defined(HELLFIRE) || VERSION > 102
 	diablo_reload_process(hInstance);
+#endif
 #endif
 	ghInst = hInst;
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 	if (RestrictedTest())
 		ErrOkDlg(IDD_DIALOG10, 0, "C:\\Src\\Diablo\\Source\\DIABLO.CPP", 877);
 	if (ReadOnlyTest()) {
@@ -751,13 +805,20 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 #endif
 
 	ShowCursor(FALSE);
+#if defined(HELLFIRE) || VERSION > 100
 	srand(GetTickCount());
 	InitHash();
+#endif
 #if defined(HELLFIRE) || VERSION < 105
 #if defined(HELLFIRE) || VERSION > 100
 	alloc_plr();
 #endif
+#if !defined(HELLFIRE) && VERSION < 103
+	DeleteFile(szCrashLog);
+	SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
+#else
 	lpTopLevelExceptionFilter = SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
+#endif
 #else
 	fault_get_filter();
 #endif
@@ -1723,6 +1784,44 @@ LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		MouseY = HIWORD(lParam); // BUGFIX (short)HIWORD coords are signed
 		j_gmenu_on_mouse_move();
 		return 0;
+#if !defined(HELLFIRE) && VERSION < 105
+	case WM_LBUTTONDOWN:
+		MouseX = LOWORD(lParam);
+		MouseY = HIWORD(lParam);
+		if (sgbMouseDown != CLICK_NONE)
+			return 0;
+		sgbMouseDown = CLICK_LEFT;
+		SetCapture(hWnd);
+		track_repeat_walk(LeftMouseDown(wParam));
+		return 0;
+	case WM_LBUTTONUP:
+		MouseX = LOWORD(lParam);
+		MouseY = HIWORD(lParam);
+		if (sgbMouseDown != CLICK_LEFT)
+			return 0;
+		sgbMouseDown = CLICK_NONE;
+		LeftMouseUp();
+		track_repeat_walk(FALSE);
+		ReleaseCapture();
+		return 0;
+	case WM_RBUTTONDOWN:
+		MouseX = LOWORD(lParam);
+		MouseY = HIWORD(lParam);
+		if (sgbMouseDown != CLICK_NONE)
+			return 0;
+		sgbMouseDown = CLICK_RIGHT;
+		SetCapture(hWnd);
+		RightMouseDown();
+		return 0;
+	case WM_RBUTTONUP:
+		MouseX = LOWORD(lParam);
+		MouseY = HIWORD(lParam);
+		if (sgbMouseDown != CLICK_RIGHT)
+			return 0;
+		sgbMouseDown = CLICK_NONE;
+		ReleaseCapture();
+		return 0;
+#else
 	case WM_LBUTTONDOWN:
 		MouseX = LOWORD(lParam); // BUGFIX (short)LOWORD coords are signed
 		MouseY = HIWORD(lParam); // BUGFIX (short)HIWORD coords are signed
@@ -1759,6 +1858,7 @@ LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 			ReleaseCapture();
 		}
 		return 0;
+#endif
 	case WM_CAPTURECHANGED:
 		if (hWnd != (HWND)lParam) {
 			sgbMouseDown = CLICK_NONE;

@@ -443,6 +443,11 @@ addr = 0x404017
 size = 0x2C
 
 [[func]]
+name = "WinMain"
+addr = 0x404043
+size = 0x2FF
+
+[[func]]
 name = "diablo_parse_flags"
 addr = 0x404342
 size = 0xDE

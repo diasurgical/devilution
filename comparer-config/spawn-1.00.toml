@@ -1248,9 +1248,29 @@ addr = 0x40DEC3
 size = 0x2C
 
 [[func]]
+name = "WinMain"
+addr = 0x40DEEF
+size = 0xBB
+
+[[func]]
+name = "diablo_parse_flags"
+addr = 0x40DFAA
+size = 0xC0
+
+[[func]]
 name = "diablo_init_screen"
 addr = 0x40E06A
 size = 0x50
+
+[[func]]
+name = "diablo_TopLevelExceptionFilter"
+addr = 0x40E0BA
+size = 0x13
+
+[[func]]
+name = "diablo_write_crash_log"
+addr = 0x40E0CD
+size = 0x6E
 
 [[func]]
 name = "diablo_find_window"

@@ -7477,6 +7477,11 @@ addr = 0x458206
 size = 0x2C
 
 [[func]]
+name = "WinMain"
+addr = 0x458232
+size = 0x2FF
+
+[[func]]
 name = "diablo_parse_flags"
 addr = 0x458531
 size = 0xDE

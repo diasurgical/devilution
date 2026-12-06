@@ -1,0 +1,26 @@
+LIBRARY "diabloui"
+
+EXPORTS
+	UiAppActivate
+	UiArtCallback
+	UiAuthCallback
+	UiCategoryCallback
+	UiCopyProtError
+	UiCreateGameCallback
+	UiCreateGameCriteria
+	UiCreatePlayerDescription
+	UiCreditsDialog
+	UiDestroy
+	UiDrawDescCallback
+	UiGetDataCallback
+	UiInitialize
+	UiMainMenuDialog
+	UiMessageBoxCallback
+	UiProgressDialog
+	UiSelHeroMultDialog
+	UiSelHeroSingDialog
+	UiSelectGame
+	UiSelectProvider
+	UiSetSpawned
+	UiSoundCallback
+	UiTitleDialog

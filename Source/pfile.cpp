@@ -478,7 +478,7 @@ void pfile_write_hero()
 	}
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 BOOL pfile_create_player_description(char *dst, DWORD len)
 {
 	char desc[128];

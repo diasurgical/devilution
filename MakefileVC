@@ -92,6 +92,8 @@ endif
 
 ifeq ($(HELLFIRE),1)
 	UI_LIB = DiabloUI/hellfrui.lib
+else ifeq ($(VC42_BUILD),1)
+	UI_LIB = vc42lib/diabloui.lib
 else
 	UI_LIB = DiabloUI/diabloui.lib
 endif
@@ -318,6 +320,12 @@ vc50lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.d
 	mkdir -p vc50lib
 	$(CL5) /nologo /c /O1 /MT /D "WIN32_LEAN_AND_MEAN" /I $(VC5_INC_DIR) /Fovc50lib/storm.obj 3rdParty/Storm/Source/storm.cpp
 	$(VC5_LINK) vc50lib/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc50lib/storm.dll
+
+# (1.00-1.04's diabloui.dll: UiSelHeroMultDialog takes 6 arguments there)
+vc42lib/diabloui.lib: DiabloUI/diabloui_old.cpp DiabloUI/diabloui_old.def DiabloUI/diabloui.h
+	mkdir -p vc42lib
+	$(CL42) /nologo /c /O1 /MT /I $(VC42_INC_DIR) /Fovc42lib/diabloui.obj DiabloUI/diabloui_old.cpp
+	$(VC42_LINK) vc42lib/diabloui.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:DiabloUI/diabloui_old.def /out:vc42lib/diabloui.dll
 
 vc42lib/pkware.lib: 3rdParty/PKWare/explode.cpp 3rdParty/PKWare/implode.cpp
 	mkdir -p vc42lib

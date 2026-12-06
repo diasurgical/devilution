@@ -41,7 +41,7 @@ static BOOL mainmenu_init_menu(int type)
 	return success;
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 void __stdcall mainmenu_change_name(int arg1, int arg2, int arg3, int arg4, char *name_1, char *name_2)
 {
 	if (UiValidPlayerName(name_2))
@@ -109,17 +109,19 @@ BOOL __stdcall mainmenu_select_hero_dialog(
 
 static BOOL mainmenu_single_player()
 {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	int dlgresult;
 
 	while (TRUE) {
 		gbMaxPlayers = 1;
 		dlgresult = 0;
 
+#ifdef HELLFIRE
 		if (!SRegLoadValue(gszProgKey, jogging_title, 0, &jogging_opt)) {
 			jogging_opt = TRUE;
 		}
 
+#endif
 		if (!UiSelHeroSingDialog(
 		        pfile_ui_set_hero_infos,
 		        pfile_ui_save_create,
@@ -127,9 +129,13 @@ static BOOL mainmenu_single_player()
 		        pfile_ui_set_class_stats,
 		        &dlgresult,
 		        gszHero,
+#ifdef HELLFIRE
 		        &gnDifficulty,
 		        UseBardTest,
 		        UseBarbarianTest)) {
+#else
+		        &gnDifficulty)) {
+#endif
 			app_fatal("Unable to display SelHeroSing");
 		}
 
@@ -146,22 +152,28 @@ static BOOL mainmenu_single_player()
 
 static BOOL mainmenu_multi_player()
 {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	int dlgresult;
 
 	while (TRUE) {
 		gbMaxPlayers = MAX_PLRS;
 		dlgresult = 0;
+#ifdef HELLFIRE
 		jogging_opt = FALSE;
+#endif
 		if (!UiSelHeroMultDialog(
 		        pfile_ui_set_hero_infos,
 		        pfile_ui_save_create,
 		        pfile_delete_save,
 		        pfile_ui_set_class_stats,
 		        &dlgresult,
+#ifdef HELLFIRE
 		        gszHero,
 		        UseBardTest,
 		        UseBarbarianTest)) {
+#else
+		        gszHero)) {
+#endif
 			app_fatal("Can't load multiplayer dialog");
 		}
 

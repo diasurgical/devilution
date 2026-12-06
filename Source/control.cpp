@@ -1265,9 +1265,10 @@ void DrawManaFlask()
 
 void control_update_life_mana()
 {
+	int mana, maxMana;
 	int manaPer;
-	int maxMana = plr[myplr]._pMaxMana;
-	int mana = plr[myplr]._pMana;
+	maxMana = plr[myplr]._pMaxMana;
+	mana = plr[myplr]._pMana;
 	if (maxMana < 0)
 		maxMana = 0;
 	if (mana < 0)
@@ -1286,9 +1287,10 @@ void control_update_life_mana()
  */
 void UpdateManaFlask()
 {
+	int mana, maxMana;
 	int filled;
-	int maxMana = plr[myplr]._pMaxMana;
-	int mana = plr[myplr]._pMana;
+	maxMana = plr[myplr]._pMaxMana;
+	mana = plr[myplr]._pMana;
 	if (maxMana < 0)
 		maxMana = 0;
 	if (mana < 0)
