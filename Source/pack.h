@@ -16,6 +16,9 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum);
 #else
 void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield);
 #endif
+#if VERSION == 100
+void ClearPackItems(PkPlayerStruct *pPack);
+#endif
 
 /* rdata */
 

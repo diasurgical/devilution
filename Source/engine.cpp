@@ -195,16 +195,28 @@ void CelBlit(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 {
 	int nDataSize;
+#if VERSION == 100
+	DWORD *pFrameTable, nCellStart;
+#endif
 	BYTE *pRLEBytes;
 
+#if VERSION >= 102
 	assert(gpBuffer);
 	if (gpBuffer == NULL)
 		return;
 	assert(pCelBuff != NULL);
 	if (pCelBuff == NULL)
 		return;
+#endif
 
+#if VERSION == 100
+	pFrameTable = (DWORD *)pCelBuff;
+	nCellStart = pFrameTable[nCel];
+	nDataSize = pFrameTable[nCel + 1] - nCellStart;
+	pRLEBytes = pCelBuff + nCellStart;
+#else
 	pRLEBytes = CelGetFrame(pCelBuff, nCel, &nDataSize);
+#endif
 	CelBlit(&gpBuffer[sx + nBuffWTbl[sy]], pRLEBytes, nDataSize, nWidth);
 }
 
@@ -218,16 +230,28 @@ void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 void CelBlitFrame(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth)
 {
 	int nDataSize;
+#if VERSION == 100
+	DWORD *pFrameTable, nCellStart;
+#endif
 	BYTE *pRLEBytes;
 
+#if VERSION >= 102
 	assert(pCelBuff != NULL);
 	if (pCelBuff == NULL)
 		return;
 	assert(pBuff != NULL);
 	if (pBuff == NULL)
 		return;
+#endif
 
+#if VERSION == 100
+	pFrameTable = (DWORD *)pCelBuff;
+	nCellStart = pFrameTable[nCel];
+	nDataSize = pFrameTable[nCel + 1] - nCellStart;
+	pRLEBytes = pCelBuff + nCellStart;
+#else
 	pRLEBytes = CelGetFrame(pCelBuff, nCel, &nDataSize);
+#endif
 	CelBlit(pBuff, pRLEBytes, nDataSize, nWidth);
 }
 
@@ -685,16 +709,28 @@ void CelBlitLightTrans(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWid
 void CelDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 {
 	int nDataSize;
+#if VERSION == 100
+	DWORD *pFrameTable, nCellStart;
+#endif
 	BYTE *pDecodeTo, *pRLEBytes;
 
+#if VERSION >= 102
 	assert(gpBuffer);
 	if (gpBuffer == NULL)
 		return;
 	assert(pCelBuff != NULL);
 	if (pCelBuff == NULL)
 		return;
+#endif
 
+#if VERSION == 100
+	pFrameTable = (DWORD *)pCelBuff;
+	nCellStart = pFrameTable[nCel];
+	nDataSize = pFrameTable[nCel + 1] - nCellStart;
+	pRLEBytes = pCelBuff + nCellStart;
+#else
 	pRLEBytes = CelGetFrame(pCelBuff, nCel, &nDataSize);
+#endif
 	pDecodeTo = &gpBuffer[sx + nBuffWTbl[sy]];
 
 	if (nLVal)

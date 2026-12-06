@@ -983,6 +983,11 @@ addr = 0x40BCE6
 size = 0xBA
 
 [[func]]
+name = "ClearPackItems"
+addr = 0x40BDA0
+size = 0x64
+
+[[func]]
 name = "CelBlit"
 addr = 0x40BE04
 size = 0x66
@@ -4148,6 +4153,11 @@ addr = 0x432DB1
 size = 0x9D
 
 [[func]]
+name = "pfile_check_save_file"
+addr = 0x432E4E
+size = 0x12B
+
+[[func]]
 name = "pfile_read_hero"
 addr = 0x432F79
 size = 0xD7
@@ -5103,6 +5113,11 @@ addr = 0x43DD7D
 size = 0x46
 
 [[func]]
+name = "mpqapi_check_time"
+addr = 0x43DDC3
+size = 0x79
+
+[[func]]
 name = "mpqapi_reg_load_modification_time"
 addr = 0x43DE3C
 size = 0x5F
@@ -5111,6 +5126,11 @@ size = 0x5F
 name = "mpqapi_xor_buf"
 addr = 0x43DE9B
 size = 0x26
+
+[[func]]
+name = "mpqapi_time_equal"
+addr = 0x43DEC1
+size = 0x14
 
 [[func]]
 name = "mpqapi_store_default_time"

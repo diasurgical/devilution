@@ -9,6 +9,11 @@
 extern char gszProgKey[];
 
 void mpqapi_store_default_time(DWORD dwChar);
+#if VERSION == 100
+BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden);
+BOOL mpqapi_check_time(const char *pszArchive, DWORD dwChar);
+void mpqapi_store_creation_time(const char *pszArchive, DWORD dwChar);
+#endif
 void j_mpqapi_remove_hash_entry(const char *pszName);
 void mpqapi_remove_hash_entries(BOOL(__stdcall *fnGetName)(DWORD, char *));
 BOOL mpqapi_write_file(const char *pszName, const BYTE *pbData, DWORD dwLen);

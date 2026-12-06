@@ -215,7 +215,7 @@ static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 		nSize = 16;
 
 		if (gbMaxPlayers > 1)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 108
 			GetComputerName(password, &nSize);
 #else
 			strcpy(password, PASSWORD_MULTI);
@@ -228,7 +228,7 @@ static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 			if (SFileReadFile(file, buf, dwlen, &read, NULL)) {
 				decoded = TRUE;
 				read = codec_decode(buf, dwlen, password);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 				if (!read && gbMaxPlayers > 1) {
 					GetComputerName(password, &nSize);
 					if (SFileSetFilePointer(file, 0, NULL, FILE_BEGIN) || !SFileReadFile(file, buf, dwlen, &read, NULL))
@@ -256,7 +256,7 @@ static void pfile_encode_hero(const PkPlayerStruct *pPack)
 	BYTE *packed;
 	char password[16] = PASSWORD_SINGLE;
 
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 108
 #ifdef HELLFIRE
 	DWORD size = 161;
 #else
@@ -277,12 +277,77 @@ static void pfile_encode_hero(const PkPlayerStruct *pPack)
 	mem_free_dbg(packed);
 }
 
+#if VERSION == 100
+/**
+ * @brief Strip the items from a multiplayer hero whose save file was changed outside of the game
+ * @param showFixedMsg Display a dialog if a save file was corrected
+ */
+static BOOL pfile_check_save_file(BOOL *showFixedMsg, DWORD save_num)
+{
+	HANDLE archive;
+	char FileName[MAX_PATH];
+	PkPlayerStruct pkplr;
+
+	if (gbMaxPlayers == 1)
+		return TRUE;
+
+	GetSaveDirectory(FileName, sizeof(FileName), save_num);
+	if (mpqapi_check_time(FileName, save_num))
+		return TRUE;
+
+	archive = NULL;
+	if (!SFileOpenArchive(FileName, 0x7000, FS_PC, &archive))
+		return TRUE;
+	if (!pfile_read_hero(archive, &pkplr))
+		pkplr.pName[0] = '\0';
+	else
+		ClearPackItems(&pkplr);
+	SFileCloseArchive(archive);
+	archive = NULL;
+
+	if (pkplr.pName[0] != '\0') {
+		if (!OpenMPQ(FileName, TRUE, save_num))
+			return FALSE;
+		pfile_encode_hero(&pkplr);
+		mpqapi_flush_and_close(FileName, TRUE, save_num);
+		mpqapi_store_creation_time(FileName, save_num);
+	} else {
+		mpqapi_set_hidden(FileName, FALSE);
+		DeleteFile(FileName);
+	}
+
+	if (showFixedMsg != NULL && *showFixedMsg) {
+		*showFixedMsg = FALSE;
+		UiMessageBoxCallback(ghMainWnd, "A problem with your saved game file has been detected.The file has been fixed, but changes to it may have occurred.", "Diablo", MB_OK);
+	}
+
+	return TRUE;
+}
+
+static BOOL pfile_open_archive(BOOL update, DWORD save_num)
+{
+	char FileName[MAX_PATH];
+
+	if (pfile_check_save_file(NULL, save_num)) {
+		GetSaveDirectory(FileName, sizeof(FileName), save_num);
+		if (OpenMPQ(FileName, gbMaxPlayers > 1, save_num))
+			return TRUE;
+	}
+
+	if (update && gbMaxPlayers > 1)
+		mpqapi_store_default_time(save_num);
+	return FALSE;
+}
+#else
 static BOOL pfile_open_archive(BOOL update, DWORD save_num)
 {
 	char FileName[MAX_PATH];
 
 #ifdef HELLFIRE
 	pfile_get_save_path(FileName, sizeof(FileName), save_num, TRUE);
+	if (OpenMPQ(FileName, gbMaxPlayers > 1, save_num))
+#elif VERSION < 108
+	GetSaveDirectory(FileName, sizeof(FileName), save_num);
 	if (OpenMPQ(FileName, gbMaxPlayers > 1, save_num))
 #else
 	pfile_get_save_path(FileName, sizeof(FileName), save_num);
@@ -294,6 +359,7 @@ static BOOL pfile_open_archive(BOOL update, DWORD save_num)
 		mpqapi_store_default_time(save_num);
 	return FALSE;
 }
+#endif
 
 static void pfile_flush(BOOL is_single_player, DWORD save_num)
 {
@@ -301,6 +367,8 @@ static void pfile_flush(BOOL is_single_player, DWORD save_num)
 
 #ifdef HELLFIRE
 	pfile_get_save_path(FileName, sizeof(FileName), save_num, TRUE);
+#elif VERSION < 108
+	GetSaveDirectory(FileName, sizeof(FileName), save_num);
 #else
 	pfile_get_save_path(FileName, sizeof(FileName), save_num);
 #endif
@@ -316,8 +384,14 @@ static HANDLE pfile_open_save_archive(BOOL *showFixedMsg, DWORD save_num)
 	char SrcStr[MAX_PATH];
 	HANDLE archive;
 
+#if VERSION == 100
+	if (!pfile_check_save_file(showFixedMsg, save_num))
+		return NULL;
+#endif
 #ifdef HELLFIRE
 	pfile_get_save_path(SrcStr, sizeof(SrcStr), save_num, TRUE);
+#elif VERSION < 108
+	GetSaveDirectory(SrcStr, sizeof(SrcStr), save_num);
 #else
 	pfile_get_save_path(SrcStr, sizeof(SrcStr), save_num);
 #endif
@@ -532,7 +606,7 @@ BOOL __stdcall pfile_ui_set_hero_infos(BOOL(__stdcall *ui_add_hero_info)(_uihero
 	BOOL showFixedMsg;
 
 	ZeroMemory(hero_names, sizeof(hero_names));
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 	if (gbMaxPlayers > 1) {
 		for (i = 0, save_num = 0; i < MAX_CHARACTERS && save_num < MAX_CHARACTERS; i++) {
 			struct _OFSTRUCT ReOpenBuff;
@@ -649,6 +723,8 @@ BOOL __stdcall pfile_delete_save(_uiheroinfo *hero_info)
 		hero_names[save_num][0] = '\0';
 #ifdef HELLFIRE
 		pfile_get_save_path(FileName, sizeof(FileName), save_num, TRUE);
+#elif VERSION < 108
+		GetSaveDirectory(FileName, sizeof(FileName), save_num);
 #else
 		pfile_get_save_path(FileName, sizeof(FileName), save_num);
 #endif
@@ -787,7 +863,7 @@ void pfile_rename_temp_to_perm()
 void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD qwLen)
 {
 	DWORD save_num;
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 108
 	char FileName[MAX_PATH];
 
 	pfile_strcpy(FileName, pszName);
@@ -795,7 +871,7 @@ void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
 	{
 		char password[16] = PASSWORD_SINGLE;
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 108
 		DWORD size = 16;
 		if (gbMaxPlayers > 1)
 			GetComputerName(password, &size);
@@ -807,7 +883,7 @@ void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD
 		codec_encode(pbData, dwLen, qwLen, password);
 	}
 	if (!pfile_open_archive(FALSE, save_num))
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 108
 		app_fatal("Unable to write to save file archive");
 	mpqapi_write_file(pszName, pbData, qwLen);
 #else
@@ -829,7 +905,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	HANDLE archive, save;
 	BYTE *buf;
 
-#if !defined(HELLFIRE) && VERSION != 100
+#if !defined(HELLFIRE) && VERSION >= 108
 	pfile_strcpy(FileName, pszName);
 #endif
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
@@ -837,7 +913,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	if (archive == NULL)
 		app_fatal("Unable to open save file archive");
 
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 108
 	if (!SFileOpenFileEx(archive, pszName, 0, &save))
 #else
 	if (!SFileOpenFileEx(archive, FileName, 0, &save))
@@ -858,7 +934,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	DWORD nSize = 16;
 
 	if (gbMaxPlayers > 1)
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 108
 		GetComputerName(password, &nSize);
 	{
 		{

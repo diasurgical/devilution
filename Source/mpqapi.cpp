@@ -109,6 +109,36 @@ BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
 		return SetFileAttributes(pszArchive, dwFileAttributesToSet);
 }
 
+#if VERSION == 100
+static BOOL mpqapi_time_equal(const FILETIME *pTime, const char *pbData)
+{
+	return memcmp(pTime, pbData, sizeof(FILETIME)) == 0;
+}
+
+/**
+ * @brief Check the archive's creation and modification time against the ones stored in the registry
+ */
+BOOL mpqapi_check_time(const char *pszArchive, DWORD dwChar)
+{
+	HANDLE handle;
+	struct _WIN32_FIND_DATAA FindFileData;
+	char dst[160];
+
+	if (mpqapi_reg_load_modification_time(dst, sizeof(dst))) {
+		handle = FindFirstFile(pszArchive, &FindFileData);
+		if (handle != INVALID_HANDLE_VALUE) {
+			FindClose(handle);
+			dwChar *= 16;
+			if (mpqapi_time_equal(&FindFileData.ftCreationTime, &dst[dwChar])
+			    && mpqapi_time_equal(&FindFileData.ftLastWriteTime, &dst[dwChar + 8]))
+				return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+#endif
+
 void mpqapi_store_default_time(DWORD dwChar)
 {
 #if VERSION == 100
@@ -194,6 +224,12 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 	i = INDEX_ENTRIES;
 	while (i-- != 0) {
 		if (block->offset && !block->flags && !block->sizefile) {
+#if VERSION < 105
+			if (block->offset + block->sizealloc == block_offset) {
+				block_offset = block->offset;
+				goto merge;
+			}
+#else
 			if (block->offset + block->sizealloc == block_offset) {
 				block_offset = block->offset;
 				block_size += block->sizealloc;
@@ -201,7 +237,11 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 				mpqapi_alloc_block(block_offset, block_size);
 				return;
 			}
+#endif
 			if (block_offset + block_size == block->offset) {
+#if VERSION < 105
+			merge:
+#endif
 				block_size += block->sizealloc;
 				ZeroMemory(block, sizeof(_BLOCKENTRY));
 				mpqapi_alloc_block(block_offset, block_size);

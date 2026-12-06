@@ -341,3 +341,15 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 #endif
 #endif
 }
+
+#if VERSION == 100
+void ClearPackItems(PkPlayerStruct *pPack)
+{
+	pPack->pGold = 0;
+	memset(pPack->InvBody, 0xFF, sizeof(pPack->InvBody));
+	memset(pPack->InvList, 0xFF, sizeof(pPack->InvList));
+	memset(pPack->InvGrid, 0, sizeof(pPack->InvGrid));
+	pPack->_pNumInv = 0;
+	memset(pPack->SpdList, 0xFF, sizeof(pPack->SpdList));
+}
+#endif
