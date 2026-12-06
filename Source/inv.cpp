@@ -1460,7 +1460,11 @@ void CheckInvPaste(int pnum, int mx, int my)
 	}
 }
 
+#if defined(HELLFIRE) || VERSION >= 102
 void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed, BOOL bId)
+#else
+void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed)
+#endif
 {
 	PlayerStruct *p;
 
@@ -1469,9 +1473,11 @@ void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed, BOOL bId)
 	p = &plr[pnum];
 	p->HoldItem = item[MAXITEMS];
 
+#if defined(HELLFIRE) || VERSION >= 102
 	if (bId) {
 		p->HoldItem._iIdentified = TRUE;
 	}
+#endif
 
 	if (bLoc < NUM_INVLOC) {
 		p->InvBody[bLoc] = p->HoldItem;

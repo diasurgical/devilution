@@ -822,7 +822,9 @@ typedef struct TCmdGItem {
 	BYTE bMaster;
 	BYTE bPnum;
 	BYTE bCursitem;
+#if defined(HELLFIRE) || VERSION >= 102
 	BYTE bLevel;
+#endif
 	BYTE x;
 	BYTE y;
 	WORD wIndx;
@@ -876,7 +878,9 @@ typedef struct TCmdChItem {
 	WORD wIndx;
 	WORD wCI;
 	DWORD dwSeed;
+#if defined(HELLFIRE) || VERSION >= 102
 	BOOLEAN bId;
+#endif
 } TCmdChItem;
 
 typedef struct TCmdDelItem {

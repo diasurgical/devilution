@@ -612,7 +612,11 @@ void multi_send_zero_packet(int pnum, BYTE bCmd, BYTE *pbSrc, DWORD dwLen)
 		p->bCmd = bCmd;
 		p->wOffset = dwOffset;
 		dwBody = gdwLargestMsgSize - sizeof(pkt.hdr) - sizeof(*p);
+#if !defined(HELLFIRE) && VERSION < 105
+		if (dwLen <= dwBody) {
+#else
 		if (dwLen < dwBody) {
+#endif
 			dwBody = dwLen;
 		}
 		/// ASSERT: assert(dwBody <= 0x0ffff);

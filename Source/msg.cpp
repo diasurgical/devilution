@@ -1039,9 +1039,14 @@ void NetSendCmdGItem(BOOL bHiPri, BYTE bCmd, BYTE mast, BYTE pnum, BYTE ii)
 	cmd.bCmd = bCmd;
 	cmd.bPnum = pnum;
 	cmd.bMaster = mast;
+#if defined(HELLFIRE) || VERSION >= 102
 	cmd.bLevel = currlevel;
 	cmd.bCursitem = ii;
 	cmd.dwTime = 0;
+#else
+	cmd.dwTime = 0;
+	cmd.bCursitem = ii;
+#endif
 	cmd.x = item[ii]._ix;
 	cmd.y = item[ii]._iy;
 	cmd.wIndx = item[ii].IDidx;
@@ -1201,7 +1206,9 @@ void NetSendCmdChItem(BOOL bHiPri, BYTE bLoc)
 	cmd.wIndx = plr[myplr].HoldItem.IDidx;
 	cmd.wCI = plr[myplr].HoldItem._iCreateInfo;
 	cmd.dwSeed = plr[myplr].HoldItem._iSeed;
+#if defined(HELLFIRE) || VERSION >= 102
 	cmd.bId = plr[myplr].HoldItem._iIdentified;
+#endif
 
 	if (bHiPri)
 		NetSendHiPri((BYTE *)&cmd, sizeof(cmd));
@@ -1372,6 +1379,1146 @@ static void __cdecl msg_errorf(const char *pszFmt, ...)
 	va_end(va);
 }
 
+#if !defined(HELLFIRE) && VERSION < 103
+DWORD ParseCmd(int pnum, TCmd *pCmd)
+{
+	sbLastCmd = pCmd->bCmd;
+
+	switch (pCmd->bCmd) {
+	case CMD_SYNCDATA: {
+		return sync_update(pnum, (const BYTE *)pCmd);
+	}
+	case CMD_WALKXY: {
+		TCmdLoc *p = (TCmdLoc *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			MakePlrPath(pnum, p->x, p->y, TRUE);
+			plr[pnum].destAction = ACTION_NONE;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_ADDSTR: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else
+			ModifyPlrStr(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_ADDDEX: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else
+			ModifyPlrDex(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_ADDMAG: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else
+			ModifyPlrMag(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_ADDVIT: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else
+			ModifyPlrVit(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_SBSPELL: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1) {
+			plr[pnum]._pSpell = p->wParam1;
+			plr[pnum]._pSplType = plr[pnum]._pSBkSplType;
+			plr[pnum]._pSplFrom = 1;
+			plr[pnum].destAction = ACTION_SPELL;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_GOTOGETITEM: {
+		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			MakePlrPath(pnum, p->x, p->y, FALSE);
+			plr[pnum].destAction = ACTION_PICKUPITEM;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_REQUESTGITEM: {
+#if VERSION >= 102
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs != 1 && i_own_level(plr[pnum].plrlevel)) {
+			if (GetItemRecord(p->dwSeed, p->wCI, p->wIndx)) {
+				int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
+				if (ii != -1) {
+					NetSendCmdGItem2(FALSE, CMD_GETITEM, myplr, p->bPnum, p);
+					if (p->bPnum != myplr)
+						SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+					else
+						InvGetItem(myplr, ii);
+					SetItemRecord(p->dwSeed, p->wCI, p->wIndx);
+				} else if (!NetSendCmdReq2(CMD_REQUESTGITEM, myplr, p->bPnum, p))
+					NetSendCmdExtra(p);
+			}
+		}
+
+		return sizeof(*p);
+#else
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs != 1 && i_own_level(plr[pnum].plrlevel)) {
+			int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
+			if (ii != -1 && !item[ii]._iDelFlag) {
+				NetSendCmdGItem2(FALSE, CMD_GETITEM, myplr, p->bPnum, p);
+				if (p->bPnum != myplr)
+					SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+				else
+					InvGetItem(myplr, p->bCursitem);
+			} else if (ii == -1 && !NetSendCmdReq2(CMD_REQUESTGITEM, myplr, p->bPnum, p))
+				NetSendCmdExtra(p);
+		}
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_GETITEM: {
+#if VERSION >= 102
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
+			if (delta_get_item(p, p->bLevel)) {
+				if ((currlevel == p->bLevel || p->bPnum == myplr) && p->bMaster != myplr) {
+					if (p->bPnum == myplr) {
+						if (currlevel != p->bLevel) {
+							ii = SyncPutItem(myplr, plr[myplr]._px, plr[myplr]._py, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
+							);
+							if (ii != -1)
+								InvGetItem(myplr, ii);
+						} else
+							InvGetItem(myplr, ii);
+					} else
+						SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+				}
+			} else
+				NetSendCmdGItem2(TRUE, CMD_GETITEM, p->bMaster, p->bPnum, p);
+		}
+
+		return sizeof(*p);
+#else
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (delta_get_item(p, plr[pnum].plrlevel)) {
+				if (currlevel == plr[pnum].plrlevel && p->bMaster != myplr) {
+					if (p->bPnum == myplr)
+						InvGetItem(myplr, p->bCursitem);
+					else
+						SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+				}
+			} else
+				NetSendCmdGItem2(TRUE, CMD_GETITEM, p->bMaster, p->bPnum, p);
+		}
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_GOTOAGETITEM: {
+		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			MakePlrPath(pnum, p->x, p->y, FALSE);
+			plr[pnum].destAction = ACTION_PICKUPAITEM;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_REQUESTAGITEM: {
+#if VERSION >= 102
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs != 1 && i_own_level(plr[pnum].plrlevel)) {
+			if (GetItemRecord(p->dwSeed, p->wCI, p->wIndx)) {
+				int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
+				if (ii != -1) {
+					NetSendCmdGItem2(FALSE, CMD_AGETITEM, myplr, p->bPnum, p);
+					if (p->bPnum != myplr)
+						SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+					else
+						AutoGetItem(myplr, p->bCursitem);
+					SetItemRecord(p->dwSeed, p->wCI, p->wIndx);
+				} else if (!NetSendCmdReq2(CMD_REQUESTAGITEM, myplr, p->bPnum, p))
+					NetSendCmdExtra(p);
+			}
+		}
+
+		return sizeof(*p);
+#else
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs != 1 && i_own_level(plr[pnum].plrlevel)) {
+			int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
+			if (ii != -1 && !item[ii]._iDelFlag) {
+				NetSendCmdGItem2(FALSE, CMD_AGETITEM, myplr, p->bPnum, p);
+				if (p->bPnum != myplr)
+					SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+				else
+					AutoGetItem(myplr, p->bCursitem);
+			} else if (ii == -1 && !NetSendCmdReq2(CMD_REQUESTAGITEM, myplr, p->bPnum, p))
+				NetSendCmdExtra(p);
+		}
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_AGETITEM: {
+#if VERSION >= 102
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			FindGetItem(p->wIndx, p->wCI, p->dwSeed);
+			if (delta_get_item(p, p->bLevel)) {
+				if ((currlevel == p->bLevel || p->bPnum == myplr) && p->bMaster != myplr) {
+					if (p->bPnum == myplr) {
+						if (currlevel != p->bLevel) {
+							int ii = SyncPutItem(myplr, plr[myplr]._px, plr[myplr]._py, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
+							);
+							if (ii != -1)
+								AutoGetItem(myplr, ii);
+						} else
+							AutoGetItem(myplr, p->bCursitem);
+					} else
+						SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+				}
+			} else
+				NetSendCmdGItem2(TRUE, CMD_AGETITEM, p->bMaster, p->bPnum, p);
+		}
+
+		return sizeof(*p);
+#else
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (delta_get_item(p, plr[pnum].plrlevel)) {
+				if (currlevel == plr[pnum].plrlevel && p->bMaster != myplr) {
+					if (p->bPnum == myplr)
+						AutoGetItem(myplr, p->bCursitem);
+					else
+						SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+				}
+			} else
+				NetSendCmdGItem2(TRUE, CMD_AGETITEM, p->bMaster, p->bPnum, p);
+		}
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_ITEMEXTRA: {
+#if VERSION >= 102
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			delta_get_item(p, p->bLevel);
+			if (currlevel == plr[pnum].plrlevel)
+				SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+		}
+
+		return sizeof(*p);
+#else
+		TCmdGItem *p = (TCmdGItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			delta_get_item(p, plr[p->bPnum].plrlevel);
+			if (currlevel == plr[pnum].plrlevel)
+				SyncGetItem(p->x, p->y, p->wIndx, p->wCI, p->dwSeed);
+		}
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_PUTITEM: {
+#if VERSION >= 102
+		TCmdPItem *p = (TCmdPItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (currlevel == plr[pnum].plrlevel) {
+			int ii;
+			if (pnum == myplr)
+				ii = InvPutItem(pnum, p->x, p->y);
+			else
+				ii = SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
+				);
+			if (ii != -1) {
+				PutItemRecord(p->dwSeed, p->wCI, p->wIndx);
+				delta_put_item(p, item[ii]._ix, item[ii]._iy, plr[pnum].plrlevel);
+				check_update_plr(pnum);
+			}
+			return sizeof(*p);
+		} else {
+			PutItemRecord(p->dwSeed, p->wCI, p->wIndx);
+			delta_put_item(p, p->x, p->y, plr[pnum].plrlevel);
+			check_update_plr(pnum);
+		}
+
+		return sizeof(*p);
+#else
+		TCmdPItem *p = (TCmdPItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (currlevel == plr[pnum].plrlevel) {
+			int ii;
+			if (pnum == myplr)
+				ii = InvPutItem(pnum, p->x, p->y);
+			else
+				ii = SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
+				);
+			if (ii != -1) {
+				delta_put_item(p, item[ii]._ix, item[ii]._iy, plr[pnum].plrlevel);
+				check_update_plr(pnum);
+			}
+			return sizeof(*p);
+		} else {
+			delta_put_item(p, p->x, p->y, plr[pnum].plrlevel);
+			check_update_plr(pnum);
+		}
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_SYNCPUTITEM: {
+#if VERSION >= 102
+		TCmdPItem *p = (TCmdPItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (currlevel == plr[pnum].plrlevel) {
+			int ii = SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
+			);
+			if (ii != -1) {
+				PutItemRecord(p->dwSeed, p->wCI, p->wIndx);
+				delta_put_item(p, item[ii]._ix, item[ii]._iy, plr[pnum].plrlevel);
+				check_update_plr(pnum);
+			}
+			return sizeof(*p);
+		} else {
+			PutItemRecord(p->dwSeed, p->wCI, p->wIndx);
+			delta_put_item(p, p->x, p->y, plr[pnum].plrlevel);
+			check_update_plr(pnum);
+		}
+
+		return sizeof(*p);
+#else
+		TCmdPItem *p = (TCmdPItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (currlevel == plr[pnum].plrlevel) {
+			int ii = SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
+			);
+			if (ii != -1) {
+				delta_put_item(p, item[ii]._ix, item[ii]._iy, plr[pnum].plrlevel);
+				check_update_plr(pnum);
+			}
+			return sizeof(*p);
+		} else {
+			delta_put_item(p, p->x, p->y, plr[pnum].plrlevel);
+			check_update_plr(pnum);
+		}
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_RESPAWNITEM: {
+#if VERSION >= 102
+		TCmdPItem *p = (TCmdPItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (currlevel == plr[pnum].plrlevel && pnum != myplr) {
+				SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
+				);
+			}
+			PutItemRecord(p->dwSeed, p->wCI, p->wIndx);
+			delta_put_item(p, p->x, p->y, plr[pnum].plrlevel);
+		}
+
+		return sizeof(*p);
+#else
+		TCmdPItem *p = (TCmdPItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (currlevel == plr[pnum].plrlevel && pnum != myplr) {
+				SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
+				);
+			}
+			delta_put_item(p, p->x, p->y, plr[pnum].plrlevel);
+		}
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_ATTACKXY: {
+		TCmdLoc *p = (TCmdLoc *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			MakePlrPath(pnum, p->x, p->y, FALSE);
+			plr[pnum].destAction = ACTION_ATTACK;
+			plr[pnum].destParam1 = p->x;
+			plr[pnum].destParam2 = p->y;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_SATTACKXY: {
+		TCmdLoc *p = (TCmdLoc *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_ATTACK;
+			plr[pnum].destParam1 = p->x;
+			plr[pnum].destParam2 = p->y;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_RATTACKXY: {
+		TCmdLoc *p = (TCmdLoc *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_RATTACK;
+			plr[pnum].destParam1 = p->x;
+			plr[pnum].destParam2 = p->y;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_SPELLXYD: {
+		TCmdLocParam3 *p = (TCmdLocParam3 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_SPELLWALL;
+			plr[pnum].destParam1 = p->x;
+			plr[pnum].destParam2 = p->y;
+			plr[pnum].destParam3 = p->wParam2;
+			plr[pnum].destParam4 = p->wParam3;
+			plr[pnum]._pSpell = p->wParam1;
+			plr[pnum]._pSplType = plr[pnum]._pRSplType;
+			plr[pnum]._pSplFrom = 0;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_SPELLXY: {
+		TCmdLocParam2 *p = (TCmdLocParam2 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_SPELL;
+			plr[pnum].destParam1 = p->x;
+			plr[pnum].destParam2 = p->y;
+			plr[pnum].destParam3 = p->wParam2;
+			plr[pnum]._pSpell = p->wParam1;
+			plr[pnum]._pSplType = plr[pnum]._pRSplType;
+			plr[pnum]._pSplFrom = 0;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_TSPELLXY: {
+		TCmdLocParam2 *p = (TCmdLocParam2 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_SPELL;
+			plr[pnum].destParam1 = p->x;
+			plr[pnum].destParam2 = p->y;
+			plr[pnum].destParam3 = p->wParam2;
+			plr[pnum]._pSpell = p->wParam1;
+			plr[pnum]._pSplType = plr[pnum]._pTSplType;
+			plr[pnum]._pSplFrom = 2;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_OPOBJXY: {
+		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			if (object[p->wParam1]._oSolidFlag || object[p->wParam1]._oDoorFlag)
+				MakePlrPath(pnum, p->x, p->y, FALSE);
+			else
+				MakePlrPath(pnum, p->x, p->y, TRUE);
+			plr[pnum].destAction = ACTION_OPERATE;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_DISARMXY: {
+		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			if (object[p->wParam1]._oSolidFlag || object[p->wParam1]._oDoorFlag)
+				MakePlrPath(pnum, p->x, p->y, FALSE);
+			else
+				MakePlrPath(pnum, p->x, p->y, TRUE);
+			plr[pnum].destAction = ACTION_DISARM;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_OPOBJT: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			plr[pnum].destAction = ACTION_OPERATETK;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_ATTACKID: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			int distx = abs(plr[pnum]._px - monster[p->wParam1]._mfutx);
+			int disty = abs(plr[pnum]._py - monster[p->wParam1]._mfuty);
+			if (distx > 1 || disty > 1)
+				MakePlrPath(pnum, monster[p->wParam1]._mfutx, monster[p->wParam1]._mfuty, FALSE);
+			plr[pnum].destAction = ACTION_ATTACKMON;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_ATTACKPID: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			MakePlrPath(pnum, plr[p->wParam1]._pfutx, plr[p->wParam1]._pfuty, FALSE);
+			plr[pnum].destAction = ACTION_ATTACKPLR;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_RATTACKID: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_RATTACKMON;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_RATTACKPID: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_RATTACKPLR;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_SPELLID: {
+		TCmdParam3 *p = (TCmdParam3 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_SPELLMON;
+			plr[pnum].destParam1 = p->wParam1;
+			plr[pnum].destParam2 = p->wParam3;
+			plr[pnum]._pSpell = p->wParam2;
+			plr[pnum]._pSplType = plr[pnum]._pRSplType;
+			plr[pnum]._pSplFrom = 0;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_SPELLPID: {
+		TCmdParam3 *p = (TCmdParam3 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_SPELLPLR;
+			plr[pnum].destParam1 = p->wParam1;
+			plr[pnum].destParam2 = p->wParam3;
+			plr[pnum]._pSpell = p->wParam2;
+			plr[pnum]._pSplType = plr[pnum]._pRSplType;
+			plr[pnum]._pSplFrom = 0;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_TSPELLID: {
+		TCmdParam3 *p = (TCmdParam3 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_SPELLMON;
+			plr[pnum].destParam1 = p->wParam1;
+			plr[pnum].destParam2 = p->wParam3;
+			plr[pnum]._pSpell = p->wParam2;
+			plr[pnum]._pSplType = plr[pnum]._pTSplType;
+			plr[pnum]._pSplFrom = 2;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_TSPELLPID: {
+		TCmdParam3 *p = (TCmdParam3 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			ClrPlrPath(pnum);
+			plr[pnum].destAction = ACTION_SPELLPLR;
+			plr[pnum].destParam1 = p->wParam1;
+			plr[pnum].destParam2 = p->wParam3;
+			plr[pnum]._pSpell = p->wParam2;
+			plr[pnum]._pSplType = plr[pnum]._pTSplType;
+			plr[pnum]._pSplFrom = 2;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_KNOCKBACK: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			M_GetKnockback(p->wParam1);
+			M_StartHit(p->wParam1, pnum, 0);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_RESURRECT: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			DoResurrect(pnum, p->wParam1);
+			check_update_plr(pnum);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_HEALOTHER: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel)
+			DoHealOther(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_TALKXY: {
+		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
+
+		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
+			MakePlrPath(pnum, p->x, p->y, FALSE);
+			plr[pnum].destAction = ACTION_TALK;
+			plr[pnum].destParam1 = p->wParam1;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_DEBUG: {
+		return sizeof(*pCmd);
+	}
+	case CMD_NEWLVL: {
+		TCmdParam2 *p = (TCmdParam2 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+			StartNewLvl(pnum, p->wParam1, p->wParam2);
+
+		return sizeof(*p);
+	}
+	case CMD_WARP: {
+#if VERSION >= 102
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			StartWarpLvl(pnum, p->wParam1);
+			if (pnum == myplr && pcurs >= CURSOR_FIRSTITEM) {
+				item[MAXITEMS] = plr[myplr].HoldItem;
+				AutoGetItem(myplr, MAXITEMS);
+			}
+		}
+
+		return sizeof(*p);
+#else
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else
+			StartWarpLvl(pnum, p->wParam1);
+
+		return sizeof(*p);
+#endif
+	}
+	case CMD_MONSTDEATH: {
+		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr) {
+			if (currlevel == plr[pnum].plrlevel)
+				M_SyncStartKill(p->wParam1, p->x, p->y, pnum);
+			delta_kill_monster(p->wParam1, p->x, p->y, plr[pnum].plrlevel);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_KILLGOLEM: {
+		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr) {
+			if (currlevel == p->wParam1)
+				M_SyncStartKill(pnum, p->x, p->y, pnum);
+			delta_kill_monster(pnum, p->x, p->y, plr[pnum].plrlevel); // BUGFIX: should be p->wParam1, plrlevel will be incorrect if golem is killed because player changed levels
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_AWAKEGOLEM: {
+		TCmdGolem *p = (TCmdGolem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (currlevel != plr[pnum].plrlevel)
+			delta_sync_golem(p, pnum, p->_currlevel);
+		else if (pnum != myplr) {
+			int i;
+			// check if this player already has an active golem
+			BOOL addGolem = TRUE;
+			for (i = 0; i < nummissiles; i++) {
+				int mi = missileactive[i];
+				if (missile[mi]._mitype == MIS_GOLEM && missile[mi]._misource == pnum) {
+					addGolem = FALSE;
+					// CODEFIX: break, don't need to check the rest
+				}
+			}
+			if (addGolem)
+				AddMissile(plr[pnum]._px, plr[pnum]._py, p->_mx, p->_my, p->_mdir, MIS_GOLEM, TARGET_MONSTERS, pnum, 0, 1);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_MONSTDAMAGE: {
+		TCmdParam2 *p = (TCmdParam2 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(TCmdParam2)); // BUGFIX: change to sizeof(*p) or it still uses TCmdParam2 size for hellfire
+		else if (pnum != myplr) {
+			if (currlevel == plr[pnum].plrlevel) {
+				monster[p->wParam1].mWhoHit |= 1 << pnum;
+				if (monster[p->wParam1]._mhitpoints != 0) {
+					monster[p->wParam1]._mhitpoints -= p->wParam2;
+					if ((monster[p->wParam1]._mhitpoints >> 6) < 1)
+						monster[p->wParam1]._mhitpoints = 1 << 6;
+					delta_monster_hp(p->wParam1, monster[p->wParam1]._mhitpoints, plr[pnum].plrlevel);
+				}
+			}
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_PLRDEAD: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+			j_StartPlayerKill(pnum, p->wParam1);
+		else
+			check_update_plr(pnum);
+
+		return sizeof(*p);
+	}
+	case CMD_PLRDAMAGE: {
+		TCmdDamage *p = (TCmdDamage *)pCmd;
+
+#if VERSION >= 102
+		if (p->bPlr == myplr && currlevel != 0 && gbBufferMsgs != 1) {
+#else
+		if (p->bPlr == myplr && gbBufferMsgs != 1) {
+#endif
+			if (plr[myplr]._pHitPoints >> 6 > 0) {
+				drawhpflag = TRUE;
+				plr[myplr]._pHitPoints -= p->dwDam;
+				plr[myplr]._pHPBase -= p->dwDam;
+				if (plr[myplr]._pHitPoints > plr[myplr]._pMaxHP) {
+					plr[myplr]._pHitPoints = plr[myplr]._pMaxHP;
+					plr[myplr]._pHPBase = plr[myplr]._pMaxHPBase;
+				}
+				if (plr[myplr]._pHitPoints >> 6 <= 0) {
+					SyncPlrKill(myplr, 1);
+				}
+			}
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_OPENDOOR: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (currlevel == plr[pnum].plrlevel)
+				SyncOpObject(pnum, CMD_OPENDOOR, p->wParam1);
+			delta_sync_object(p->wParam1, CMD_OPENDOOR, plr[pnum].plrlevel);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_CLOSEDOOR: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (currlevel == plr[pnum].plrlevel)
+				SyncOpObject(pnum, CMD_CLOSEDOOR, p->wParam1);
+			delta_sync_object(p->wParam1, CMD_CLOSEDOOR, plr[pnum].plrlevel);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_OPERATEOBJ: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (currlevel == plr[pnum].plrlevel)
+				SyncOpObject(pnum, CMD_OPERATEOBJ, p->wParam1);
+			delta_sync_object(p->wParam1, CMD_OPERATEOBJ, plr[pnum].plrlevel);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_PLROPOBJ: {
+		TCmdParam2 *p = (TCmdParam2 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (currlevel == plr[pnum].plrlevel)
+				SyncOpObject(p->wParam1, CMD_PLROPOBJ, p->wParam2);
+			delta_sync_object(p->wParam2, CMD_PLROPOBJ, plr[pnum].plrlevel);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_BREAKOBJ: {
+		TCmdParam2 *p = (TCmdParam2 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (currlevel == plr[pnum].plrlevel)
+				SyncBreakObj(p->wParam1, p->wParam2);
+			delta_sync_object(p->wParam2, CMD_BREAKOBJ, plr[pnum].plrlevel);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_CHANGEPLRITEMS: {
+		TCmdChItem *p = (TCmdChItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+#if VERSION >= 102
+			CheckInvSwap(pnum, p->bLoc, p->wIndx, p->wCI, p->dwSeed, p->bId);
+#else
+			CheckInvSwap(pnum, p->bLoc, p->wIndx, p->wCI, p->dwSeed);
+#endif
+
+		return sizeof(*p);
+	}
+	case CMD_DELPLRITEMS: {
+		TCmdDelItem *p = (TCmdDelItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+			inv_update_rem_item(pnum, p->bLoc);
+
+		return sizeof(*p);
+	}
+	case CMD_PLRLEVEL: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+			plr[pnum]._pLevel = p->wParam1;
+
+		return sizeof(*p);
+	}
+	case CMD_DROPITEM: {
+		TCmdPItem *p = (TCmdPItem *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else
+			delta_put_item(p, p->x, p->y, plr[pnum].plrlevel);
+
+		return sizeof(*p);
+	}
+	case CMD_ACK_PLRINFO:
+	case CMD_SEND_PLRINFO: {
+		TCmdPlrInfoHdr *p = (TCmdPlrInfoHdr *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, p->wBytes + sizeof(*p));
+		else
+			recv_plrinfo(pnum, p, p->bCmd == CMD_ACK_PLRINFO);
+
+		return p->wBytes + sizeof(*p);
+	}
+	case CMD_PLAYER_JOINLEVEL: {
+		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			plr[pnum]._pLvlChanging = FALSE;
+			if (plr[pnum]._pName[0] != 0 && !plr[pnum].plractive) {
+				plr[pnum].plractive = TRUE;
+				gbActivePlayers++;
+				EventPlrMsg("Player '%s' (level %d) just joined the game", plr[pnum]._pName, plr[pnum]._pLevel);
+			}
+
+			if (plr[pnum].plractive && myplr != pnum) {
+				plr[pnum]._px = p->x;
+				plr[pnum]._py = p->y;
+				plr[pnum].plrlevel = p->wParam1;
+				plr[pnum]._pGFXLoad = 0;
+				if (currlevel == plr[pnum].plrlevel) {
+					LoadPlrGFX(pnum, PFILE_STAND);
+					SyncInitPlr(pnum);
+					if ((plr[pnum]._pHitPoints >> 6) > 0)
+						StartStand(pnum, 0);
+					else {
+						plr[pnum]._pgfxnum = 0;
+						LoadPlrGFX(pnum, PFILE_DEATH);
+						plr[pnum]._pmode = PM_DEATH;
+						NewPlrAnim(pnum, plr[pnum]._pDAnim[DIR_S], plr[pnum]._pDFrames, 1, plr[pnum]._pDWidth);
+						plr[pnum]._pAnimFrame = plr[pnum]._pAnimLen - 1;
+						plr[pnum]._pVar8 = plr[pnum]._pAnimLen << 1;
+						dFlags[plr[pnum]._px][plr[pnum]._py] |= BFLAG_DEAD_PLAYER;
+					}
+
+					plr[pnum]._pvid = AddVision(plr[pnum]._px, plr[pnum]._py, plr[pnum]._pLightRad, pnum == myplr);
+					plr[pnum]._plid = -1;
+				}
+			}
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_ACTIVATEPORTAL: {
+		TCmdLocParam3 *p = (TCmdLocParam3 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			ActivatePortal(pnum, p->x, p->y, p->wParam1, p->wParam2, p->wParam3);
+			if (pnum != myplr) {
+				if (currlevel == 0)
+					AddInTownPortal(pnum);
+				else if (currlevel == plr[pnum].plrlevel) {
+					BOOL addPortal = TRUE;
+					for (int i = 0; i < nummissiles; i++) {
+						int mi = missileactive[i];
+						if (missile[mi]._mitype == MIS_TOWN && missile[mi]._misource == pnum) {
+							addPortal = FALSE;
+							// CODEFIX: break
+						}
+					}
+					if (addPortal)
+						AddWarpMissile(pnum, p->x, p->y);
+				} else
+					RemovePortalMissile(pnum);
+			}
+			delta_open_portal(pnum, p->x, p->y, p->wParam1, p->wParam2, p->wParam3);
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_DEACTIVATEPORTAL: {
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, pCmd, sizeof(*pCmd));
+		else {
+			if (PortalOnLevel(pnum))
+				RemovePortalMissile(pnum);
+			DeactivatePortal(pnum);
+			delta_close_portal(pnum);
+		}
+
+		return sizeof(*pCmd);
+	}
+	case CMD_RETOWN: {
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, pCmd, sizeof(*pCmd));
+		else {
+			if (pnum == myplr) {
+				deathflag = FALSE;
+				gamemenu_off();
+			}
+			RestartTownLvl(pnum);
+		}
+
+		return sizeof(*pCmd);
+	}
+	case CMD_SETSTR: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+			SetPlrStr(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_SETMAG: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+			SetPlrMag(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_SETDEX: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+			SetPlrDex(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_SETVIT: {
+		TCmdParam1 *p = (TCmdParam1 *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else if (pnum != myplr)
+			SetPlrVit(pnum, p->wParam1);
+
+		return sizeof(*p);
+	}
+	case CMD_STRING: {
+		return On_STRING2(pnum, pCmd);
+	}
+	case CMD_SYNCQUEST: {
+		TCmdQuest *p = (TCmdQuest *)pCmd;
+
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, p, sizeof(*p));
+		else {
+			if (pnum != myplr)
+				SetMultiQuest(p->q, p->qstate, p->qlog, p->qvar1);
+			sgbDeltaChanged = TRUE;
+		}
+
+		return sizeof(*p);
+	}
+	case CMD_ENDSHIELD: {
+		if (gbBufferMsgs != 1 && pnum != myplr && currlevel == plr[pnum].plrlevel) {
+			for (int i = 0; i < nummissiles; i++) {
+				int mi = missileactive[i];
+				if (missile[mi]._mitype == MIS_MANASHIELD && missile[mi]._misource == pnum) {
+					ClearMissileSpot(mi);
+					DeleteMissile(mi, i);
+				}
+			}
+		}
+
+		return sizeof(*pCmd);
+	}
+	case CMD_CHEAT_EXPERIENCE: {
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, pCmd, sizeof(*pCmd));
+		else if (plr[pnum]._pLevel < MAXCHARLEVEL - 1) {
+			plr[pnum]._pExperience = plr[pnum]._pNextExper;
+			NextPlrLevel(pnum);
+		}
+		return sizeof(*pCmd);
+	}
+	case CMD_CHEAT_SPELL_LEVEL: {
+		if (gbBufferMsgs == 1)
+			msg_send_packet(pnum, pCmd, sizeof(*pCmd));
+		else
+			plr[pnum]._pSplLvl[plr[pnum]._pRSpell]++;
+		return sizeof(*pCmd);
+	}
+	}
+
+	if (pCmd->bCmd < CMD_DLEVEL_0 || pCmd->bCmd > CMD_DLEVEL_END) {
+		app_fatal("Unknown PCMD %d (last cmd %d)\n", pCmd->bCmd, sbLastCmd);
+		return sizeof(*pCmd);
+	}
+
+	return On_DLEVEL(pnum, pCmd);
+}
+#else
 static DWORD On_SYNCDATA(TCmd *pCmd, int pnum)
 {
 	return sync_update(pnum, (const BYTE *)pCmd);
@@ -2641,8 +3788,10 @@ static DWORD On_DEBUG(TCmd *pCmd, int pnum)
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
 	sbLastCmd = pCmd->bCmd;
+#if defined(HELLFIRE) || VERSION >= 104
 	if (sgwPackPlrOffsetTbl[pnum] != 0 && sbLastCmd != CMD_ACK_PLRINFO && sbLastCmd != CMD_SEND_PLRINFO)
 		return 0;
+#endif
 
 	switch (pCmd->bCmd) {
 	case CMD_SYNCDATA:
@@ -2807,9 +3956,15 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	}
 
 	if (pCmd->bCmd < CMD_DLEVEL_0 || pCmd->bCmd > CMD_DLEVEL_END) {
+#if !defined(HELLFIRE) && VERSION < 104
+		app_fatal("Unknown PCMD %d (last cmd %d)\n", pCmd->bCmd, sbLastCmd);
+		return sizeof(*pCmd);
+#else
 		SNetDropPlayer(pnum, LEAVE_DROP);
 		return 0;
+#endif
 	}
 
 	return On_DLEVEL(pnum, pCmd);
 }
+#endif

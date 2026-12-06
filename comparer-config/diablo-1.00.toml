@@ -2278,6 +2278,11 @@ addr = 0x41E9F1
 size = 0xD24
 
 [[func]]
+name = "CheckInvSwap"
+addr = 0x41F735
+size = 0xA5
+
+[[func]]
 name = "CheckInvCut"
 addr = 0x41F7DA
 size = 0x3C1
