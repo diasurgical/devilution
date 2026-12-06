@@ -6213,7 +6213,7 @@ addr = 0x4406E9
 size = 0x4C
 
 [[func]]
-name = "palette_get_colour_cycling"
+name = "palette_get_color_cycling"
 addr = 0x440735
 size = 0x6
 
