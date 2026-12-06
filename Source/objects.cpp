@@ -1173,9 +1173,9 @@ void SetMapObjects(BYTE *pMap, int startx, int starty)
 	int fileload[56];
 
 	ClrAllObjects();
+	InitObjFlag = TRUE;
 	for (i = 0; i < 56; i++)
 		fileload[i] = FALSE;
-	InitObjFlag = TRUE;
 
 	for (i = 0; AllObjects[i].oload != -1; i++) {
 		if (AllObjects[i].oload == 1 && leveltype == AllObjects[i].olvltype)

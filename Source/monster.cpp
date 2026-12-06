@@ -6352,7 +6352,7 @@ BOOL PosOkMonst2(int i, int x, int y)
 				}
 			}
 		}
-		if (fire && (!(monster[i].mMagicRes & IMMUNE_FIRE) || monster[i].MType->mtype == MT_DIABLO))
+		if (fire && (!(monster[i].mMagicRes & IMMUNE_FIRE) || fire && monster[i].MType->mtype == MT_DIABLO))
 			ret = FALSE;
 	}
 #endif
@@ -6419,7 +6419,7 @@ BOOL PosOkMonst3(int i, int x, int y)
 				}
 			}
 		}
-		if (fire && (!(monster[i].mMagicRes & IMMUNE_FIRE) || monster[i].MType->mtype == MT_DIABLO))
+		if (fire && (!(monster[i].mMagicRes & IMMUNE_FIRE) || fire && monster[i].MType->mtype == MT_DIABLO))
 			ret = FALSE;
 	}
 #endif

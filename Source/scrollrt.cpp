@@ -189,8 +189,11 @@ static void scrollrt_draw_cursor_item()
 	dst = sgSaveBack;
 	src = &gpBuffer[SCREENXY(sgdwCursX, sgdwCursY)];
 
-	for (i = sgdwCursHgt; i != 0; i--, dst += sgdwCursWdt, src += BUFFER_WIDTH) {
+	i = sgdwCursHgt;
+	while (i--) {
 		memcpy(dst, src, sgdwCursWdt);
+		dst += sgdwCursWdt;
+		src += BUFFER_WIDTH;
 	}
 
 	mx++;

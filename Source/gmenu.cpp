@@ -115,23 +115,20 @@ static void gmenu_up_down(BOOL isDown)
 	}
 	sgbTracking = FALSE;
 	i = sgdwMenuItems;
-	if (sgdwMenuItems) {
-		while (i) {
-			i--;
-			if (isDown) {
-				sgpCurrItem++;
-				if (!sgpCurrItem->fnMenu)
-					sgpCurrItem = &sgpMenu[0];
-			} else {
-				if (sgpCurrItem == sgpMenu)
-					sgpCurrItem = &sgpMenu[sgdwMenuItems];
-				sgpCurrItem--;
-			}
-			if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
-				if (i)
-					PlaySFX(IS_TITLEMOV);
-				return;
-			}
+	while (i--) {
+		if (isDown) {
+			sgpCurrItem++;
+			if (!sgpCurrItem->fnMenu)
+				sgpCurrItem = &sgpMenu[0];
+		} else {
+			if (sgpCurrItem == sgpMenu)
+				sgpCurrItem = &sgpMenu[sgdwMenuItems];
+			sgpCurrItem--;
+		}
+		if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
+			if (i)
+				PlaySFX(IS_TITLEMOV);
+			return;
 		}
 	}
 }

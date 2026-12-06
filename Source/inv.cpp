@@ -2361,23 +2361,29 @@ BOOL CanPut(int x, int y)
 
 BOOL TryInvPut()
 {
-	int dir;
+	int dir, px, py;
 
 	if (numitems >= MAXITEMS)
 		return FALSE;
 
 	dir = GetDirection(plr[myplr]._px, plr[myplr]._py, cursmx, cursmy);
-	if (CanPut(plr[myplr]._px + offset_x[dir], plr[myplr]._py + offset_y[dir])) {
+	px = plr[myplr]._px + offset_x[dir];
+	py = plr[myplr]._py + offset_y[dir];
+	if (CanPut(px, py)) {
 		return TRUE;
 	}
 
 	dir = (dir - 1) & 7;
-	if (CanPut(plr[myplr]._px + offset_x[dir], plr[myplr]._py + offset_y[dir])) {
+	px = plr[myplr]._px + offset_x[dir];
+	py = plr[myplr]._py + offset_y[dir];
+	if (CanPut(px, py)) {
 		return TRUE;
 	}
 
 	dir = (dir + 2) & 7;
-	if (CanPut(plr[myplr]._px + offset_x[dir], plr[myplr]._py + offset_y[dir])) {
+	px = plr[myplr]._px + offset_x[dir];
+	py = plr[myplr]._py + offset_y[dir];
+	if (CanPut(px, py)) {
 		return TRUE;
 	}
 

@@ -10,7 +10,7 @@ size = 0xAE
 [[func]]
 name = "TraceErrorDD"
 addr = 0x4010AE
-size = 0x79A
+size = 0x6D5
 
 [[func]]
 name = "TraceErrorDS"
@@ -140,12 +140,12 @@ size = 0x276
 [[func]]
 name = "DrawAutomapTile"
 addr = 0x4021E8
-size = 0x7B1
+size = 0x781
 
 [[func]]
 name = "DrawAutomapPlr"
 addr = 0x402999
-size = 0x3D4
+size = 0x3B4
 
 [[func]]
 name = "GetAutomapType"
@@ -360,7 +360,7 @@ size = 0x36E
 [[func]]
 name = "CheckBtnUp"
 addr = 0x4051B9
-size = 0x1A2
+size = 0x182
 
 [[func]]
 name = "FreeControlPan"
@@ -895,7 +895,7 @@ size = 0x190
 [[func]]
 name = "drlg_l1_crypt_lavafloor"
 addr = 0x40C4AF
-size = 0x2E5
+size = 0x1BC
 
 [[func]]
 name = "DRLG_L1Shadows"
@@ -1205,7 +1205,7 @@ size = 0x18
 [[func]]
 name = "DoPatternCheck"
 addr = 0x41101D
-size = 0x191
+size = 0x16D
 
 [[func]]
 name = "DL2_FillVoids"
@@ -2110,7 +2110,7 @@ size = 0xB7
 [[func]]
 name = "fault_get_error_type"
 addr = 0x41AE2B
-size = 0x174
+size = 0x14C
 
 [[func]]
 name = "fault_set_filter"
@@ -2580,7 +2580,7 @@ size = 0x29
 [[func]]
 name = "ShowProgress"
 addr = 0x41DCA7
-size = 0x34E
+size = 0x326
 
 [[func]]
 name = "FreeInterface"
@@ -2590,7 +2590,7 @@ size = 0x12
 [[func]]
 name = "InitCutscene"
 addr = 0x41E007
-size = 0x2AF
+size = 0x287
 
 [[func]]
 name = "FreeInvGFX"
@@ -2645,7 +2645,7 @@ size = 0x3D
 [[func]]
 name = "CheckInvPaste"
 addr = 0x41F777
-size = 0xDC8
+size = 0xDA8
 
 [[func]]
 name = "CheckInvSwap"
@@ -3010,7 +3010,7 @@ size = 0x40
 [[func]]
 name = "SaveItemPower"
 addr = 0x42549B
-size = 0xD29
+size = 0xBB1
 
 [[func]]
 name = "GetItemPower"
@@ -3220,17 +3220,17 @@ size = 0x58
 [[func]]
 name = "OilItem"
 addr = 0x427D89
-size = 0x227
+size = 0x1FF
 
 [[func]]
 name = "PrintItemOil"
 addr = 0x427FB0
-size = 0x2C1
+size = 0x213
 
 [[func]]
 name = "PrintItemPower"
 addr = 0x428271
-size = 0x736
+size = 0x5BE
 
 [[func]]
 name = "DrawUTextBack"
@@ -3320,7 +3320,7 @@ size = 0x18F
 [[func]]
 name = "SpawnOnePremium"
 addr = 0x429EFA
-size = 0x283
+size = 0x24F
 
 [[func]]
 name = "WitchItemOk"
@@ -3355,7 +3355,7 @@ size = 0x75
 [[func]]
 name = "SpawnBoy"
 addr = 0x42A637
-size = 0x317
+size = 0x2E3
 
 [[func]]
 name = "HealerItemOk"
@@ -3805,7 +3805,7 @@ size = 0x1B4
 [[func]]
 name = "GetDamageAmt"
 addr = 0x42E17C
-size = 0x6E9
+size = 0x626
 
 [[func]]
 name = "CheckBlock"
@@ -3945,7 +3945,7 @@ size = 0x70
 [[func]]
 name = "missiles_jester"
 addr = 0x42FF67
-size = 0xC3
+size = 0x9B
 
 [[func]]
 name = "missiles_steal_pots"
@@ -4445,7 +4445,7 @@ size = 0x3E
 [[func]]
 name = "mi_immolation"
 addr = 0x4362B3
-size = 0x48D
+size = 0x46D
 
 [[func]]
 name = "MI_Lightctrl"
@@ -4560,7 +4560,7 @@ size = 0x181
 [[func]]
 name = "MoveMissilePos"
 addr = 0x437FF1
-size = 0xAF
+size = 0x8F
 
 [[func]]
 name = "mi_null_32"
@@ -4995,7 +4995,7 @@ size = 0x50
 [[func]]
 name = "M_WalkDir"
 addr = 0x43E9EE
-size = 0x15C
+size = 0x13C
 
 [[func]]
 name = "M_StartWalk"
@@ -5305,7 +5305,7 @@ size = 0x65
 [[func]]
 name = "ProcessMonsters"
 addr = 0x443125
-size = 0x3DA
+size = 0x392
 
 [[func]]
 name = "FreeMonsters"
@@ -5345,12 +5345,12 @@ size = 0x19B
 [[func]]
 name = "SyncMonsterAnim"
 addr = 0x443AF1
-size = 0x185
+size = 0x13D
 
 [[func]]
 name = "M_FallenFear"
 addr = 0x443C76
-size = 0x116
+size = 0xE6
 
 [[func]]
 name = "PrintMonstHistory"
@@ -5805,7 +5805,7 @@ size = 0x1F
 [[func]]
 name = "ParseCmd"
 addr = 0x446F23
-size = 0x4EF
+size = 0x37F
 
 [[func]]
 name = "DeltaImportObject"
@@ -6635,7 +6635,7 @@ size = 0x1FB
 [[func]]
 name = "AddObject"
 addr = 0x44D327
-size = 0x306
+size = 0x24E
 
 [[func]]
 name = "AddL1Door"
@@ -6885,7 +6885,7 @@ size = 0x18
 [[func]]
 name = "OperateObject"
 addr = 0x44FAF6
-size = 0x345
+size = 0x2C0
 
 [[func]]
 name = "OperateL1Door"
@@ -6960,7 +6960,7 @@ size = 0x166
 [[func]]
 name = "OperateShrine"
 addr = 0x450E23
-size = 0x191A
+size = 0x1892
 
 [[func]]
 name = "OperateSkelBook"
@@ -7100,7 +7100,7 @@ size = 0x92
 [[func]]
 name = "GetObjectStr"
 addr = 0x453C4D
-size = 0x358
+size = 0x293
 
 [[func]]
 name = "AddNakrulGate"
@@ -7815,7 +7815,7 @@ size = 0xC3
 [[func]]
 name = "CheckNewPath"
 addr = 0x45BE96
-size = 0xC04
+size = 0xB9C
 
 [[func]]
 name = "PlrDeathModeOK"
@@ -7830,7 +7830,7 @@ size = 0x228
 [[func]]
 name = "ProcessPlayers"
 addr = 0x45CD06
-size = 0x2C7
+size = 0x29B
 
 [[func]]
 name = "CheckCheatStats"
@@ -7850,7 +7850,7 @@ size = 0xBE
 [[func]]
 name = "MakePlrPath"
 addr = 0x45D153
-size = 0xDF
+size = 0xBF
 
 [[func]]
 name = "CheckPlrSpell"
@@ -7860,7 +7860,7 @@ size = 0x345
 [[func]]
 name = "SyncPlrAnim"
 addr = 0x45D577
-size = 0x163
+size = 0x133
 
 [[func]]
 name = "SyncInitPlrPos"
@@ -8245,7 +8245,7 @@ size = 0x11A
 [[func]]
 name = "DrawGame"
 addr = 0x466CFB
-size = 0x205
+size = 0x1E5
 
 [[func]]
 name = "scrollrt_draw_lower"
@@ -8315,7 +8315,7 @@ size = 0x158
 [[func]]
 name = "DrawZoom"
 addr = 0x4697B3
-size = 0x265
+size = 0x245
 
 [[func]]
 name = "ClearScreenBuffer"
@@ -8805,7 +8805,7 @@ size = 0x72
 [[func]]
 name = "StartStore"
 addr = 0x46E43F
-size = 0x1C1
+size = 0x165
 
 [[func]]
 name = "DrawSText"
@@ -8815,7 +8815,7 @@ size = 0xFC
 [[func]]
 name = "STextESC"
 addr = 0x46E6FC
-size = 0x135
+size = 0xD9
 
 [[func]]
 name = "STextUp"
@@ -9010,7 +9010,7 @@ size = 0x4E
 [[func]]
 name = "STextEnter"
 addr = 0x47039C
-size = 0x11F
+size = 0xC3
 
 [[func]]
 name = "CheckStoreBtn"
@@ -9100,7 +9100,7 @@ size = 0x80
 [[func]]
 name = "SpecialThemeFit"
 addr = 0x471127
-size = 0x13C
+size = 0xFC
 
 [[func]]
 name = "CheckThemeRoom"
@@ -9215,7 +9215,7 @@ size = 0x20
 [[func]]
 name = "CreateThemeRooms"
 addr = 0x472413
-size = 0x15F
+size = 0x11B
 
 [[func]]
 name = "tmsg_get"
@@ -9290,12 +9290,12 @@ size = 0x340
 [[func]]
 name = "T_DrawGame"
 addr = 0x473C39
-size = 0x1FC
+size = 0x1D8
 
 [[func]]
 name = "T_DrawZoom"
 addr = 0x473E35
-size = 0x263
+size = 0x23F
 
 [[func]]
 name = "T_DrawView"
@@ -9520,7 +9520,7 @@ size = 0xF
 [[func]]
 name = "ProcessTowners"
 addr = 0x4759D5
-size = 0x109
+size = 0xD5
 
 [[func]]
 name = "PlrHasItem"
