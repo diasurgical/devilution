@@ -2113,9 +2113,14 @@ addr = 0x41AE2B
 size = 0x174
 
 [[func]]
-name = "log_reset"
+name = "fault_set_filter"
 addr = 0x41AF9F
-size = 0x6C
+size = 0x5F
+
+[[func]]
+name = "fault_reset_filter"
+addr = 0x41AFFE
+size = 0xD
 
 [[func]]
 name = "gamemenu_on"

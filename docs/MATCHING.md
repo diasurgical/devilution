@@ -66,12 +66,13 @@ how to build with it, with or without Docker, and how to make a new bundle.
 `.github/workflows/vc6.yml`:
 
 - `build`: every version, artifacts uploaded.
-- `byte-exact`: the 1.09b release build against the retail exe. Fails if it isn't identical.
 - `accuracy`: the PDB build of each version against the retail exe, both disassembled by
   [devilution-comparer](https://github.com/diasurgical/devilution-comparer) `generate-full --no-mem-disp`
   with that version's `comparer-config/*.toml`. LINK 4.20/5.x put code at file offset 0x400, so the job pads
   our exe to look like a VC6 link. `.github/scripts/status.py` counts the functions that match with
-  addresses and jump/call targets masked; the score is in the job's summary.
+  addresses and jump/call targets masked; the score is in the job's summary. Once every function matches,
+  the job also builds the release exe with the byte-exact libraries and compares it with the retail exe,
+  and fails if it isn't identical.
 - `notify`: a Discord message per master push with every score and the milestones reached.
 
 ## Comparing locally

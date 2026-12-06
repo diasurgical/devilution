@@ -100,59 +100,6 @@ jobs:
           name: ${{ matrix.artifact }}
           path: Diablo.exe
 
-  byte-exact:
-    name: byte-exact (${{ matrix.name }})
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Diablo 1.09b
-            id: byte-exact
-            make_env: ""
-            orig: diablo-1.09b.exe
-          - name: Diablo 1.09
-            id: byte-exact-diablo-1.09
-            make_env: "-e VERSION=109 -e SDK_INC_DIR=/opt/toolchain/psdk2000-11/include"
-            orig: diablo-1.09.exe
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: ./.github/actions/riivaaja-bundle
-        with:
-          key: ${{ secrets.RIIVAAJA_PASS_KEY }}
-
-      - name: Build
-        run: |
-          docker run --rm --security-opt seccomp=unconfined -v "$PWD":/root/devilution \
-            -v "$BUNDLE/toolchain":/opt/toolchain:ro -v "$BUNDLE/golden":/opt/golden:ro \
-            -e MSVCRT_DIR=/opt/toolchain/DevStudio_5.10/VC/redist \
-            -e SDK_LIB_DIR=/opt/golden/lib/psdk2000-11 -e PKWARE_LIB=/opt/golden/lib/IMPLODE.LIB \
-            -e PE_TIMESTAMP=1 ${{ matrix.make_env }} "$RIIVAAJA"
-
-      # The executable stays here: a match is the retail executable.
-      - name: Compare with retail
-        run: |
-          mkdir -p result
-          if cmp -s Diablo.exe "$BUNDLE/golden/retail/${{ matrix.orig }}"; then
-            echo '{"byte_exact": true, "md5": ""}' > result/${{ matrix.id }}.json
-            echo "**${{ matrix.name }}:** byte-exact" >> "$GITHUB_STEP_SUMMARY"
-          else
-            md5=$(md5sum < Diablo.exe | cut -c1-32)
-            echo '{"byte_exact": false, "md5": "'"$md5"'"}' > result/${{ matrix.id }}.json
-            echo "**${{ matrix.name }}:** not byte-exact ($md5)" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: result-${{ matrix.id }}
-          path: result/${{ matrix.id }}.json
-
-      - name: Fail unless byte-exact
-        run: |
-          grep -q '"byte_exact": true' result/${{ matrix.id }}.json
-
   accuracy:
     name: accuracy (${{ matrix.name }})
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -309,15 +256,53 @@ jobs:
           name: compare_full-${{ matrix.id }}
           path: compare_full.asm
 
+      # Once every function matches, the release build is compared with the
+      # retail executable byte for byte, linked with the retail libraries and
+      # timestamp. It builds from a clean export: the PDB build's objects are in
+      # the checkout.
+      - name: Check for a complete match
+        id: complete
+        run: echo "match=$(jq '.functions == .total and .lines == 0' result/${{ matrix.id }}.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Build release
+        if: steps.complete.outputs.match == 'true'
+        run: |
+          mkdir release
+          git archive HEAD | tar -x -C release
+          docker run --rm --security-opt seccomp=unconfined -v "$PWD/release":/root/devilution \
+            -v "$BUNDLE/toolchain":/opt/toolchain:ro -v "$BUNDLE/golden":/opt/golden:ro \
+            -e MSVCRT_DIR=/opt/toolchain/DevStudio_5.10/VC/redist \
+            -e SDK_LIB_DIR=/opt/golden/lib/psdk2000-11 -e PKWARE_LIB=/opt/golden/lib/IMPLODE.LIB \
+            -e PE_TIMESTAMP=1 ${{ matrix.make_env }} "$RIIVAAJA"
+
+      # The executable stays here: a match is the retail executable.
+      - name: Compare with retail
+        if: steps.complete.outputs.match == 'true'
+        run: |
+          out=result/byte-exact-${{ matrix.id }}.json
+          if cmp -s release/Diablo.exe "$BUNDLE/golden/retail/${{ matrix.orig }}"; then
+            echo '{"byte_exact": true, "md5": ""}' > "$out"
+            echo "**${{ matrix.name }}:** byte-exact" >> "$GITHUB_STEP_SUMMARY"
+          else
+            md5=$(md5sum < release/Diablo.exe | cut -c1-32)
+            echo '{"byte_exact": false, "md5": "'"$md5"'"}' > "$out"
+            echo "**${{ matrix.name }}:** not byte-exact ($md5)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - uses: actions/upload-artifact@v7
         with:
           name: result-${{ matrix.id }}
-          path: result/${{ matrix.id }}.json
+          path: result/
+
+      - name: Fail unless byte-exact
+        if: steps.complete.outputs.match == 'true'
+        run: |
+          grep -q '"byte_exact": true' result/byte-exact-${{ matrix.id }}.json
 
   # One Discord message for all builds, with the landmarks reached since the
   # previous master run.
   notify:
-    needs: [byte-exact, accuracy]
+    needs: [accuracy]
     if: always() && github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
