@@ -1795,13 +1795,14 @@ void CheckInvScrn()
 void CheckItemStats(int pnum)
 {
 	PlayerStruct *p = &plr[pnum];
+	ItemStruct *h = &p->HoldItem;
 
-	p->HoldItem._iStatFlag = FALSE;
+	h->_iStatFlag = FALSE;
 
-	if (p->_pStrength >= p->HoldItem._iMinStr
-	    && p->_pMagic >= p->HoldItem._iMinMag
-	    && p->_pDexterity >= p->HoldItem._iMinDex) {
-		p->HoldItem._iStatFlag = TRUE;
+	if (p->_pStrength >= h->_iMinStr
+	    && p->_pMagic >= h->_iMinMag
+	    && p->_pDexterity >= h->_iMinDex) {
+		h->_iStatFlag = TRUE;
 	}
 }
 

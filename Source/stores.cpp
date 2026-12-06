@@ -803,8 +803,8 @@ static void AddStoreHoldRepair(ItemStruct *itm, int i)
 	ItemStruct *item;
 	int v;
 
-	item = &storehold[storenumh];
 	storehold[storenumh] = *itm;
+	item = &storehold[storenumh];
 	if (item->_iMagical != ITEM_QUALITY_NORMAL && item->_iIdentified)
 		item->_ivalue = 30 * item->_iIvalue / 100;
 	v = item->_ivalue * (100 * (item->_iMaxDur - item->_iDurability) / item->_iMaxDur) / 100;

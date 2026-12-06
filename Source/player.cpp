@@ -4180,6 +4180,8 @@ void ProcessPlayers()
 		app_fatal("ProcessPlayers: illegal player %d", myplr);
 	}
 
+	/// ASSERT: for (i = 0; i < NUM_INV_GRID_ELEM; i++) assert(plr[myplr].InvGrid[i] <= plr[myplr]._pNumInv);
+
 	if (plr[myplr].pLvlLoad > 0) {
 		plr[myplr].pLvlLoad--;
 	}
@@ -4214,7 +4216,9 @@ void ProcessPlayers()
 
 	for (pnum = 0; pnum < MAX_PLRS; pnum++) {
 		if (plr[pnum].plractive && currlevel == plr[pnum].plrlevel && (pnum == myplr || !plr[pnum]._pLvlChanging)) {
+#if defined(HELLFIRE) || VERSION >= 103
 			CheckCheatStats(pnum);
+#endif
 
 			if (!PlrDeathModeOK(pnum) && (plr[pnum]._pHitPoints >> 6) <= 0) {
 				SyncPlrKill(pnum, -1);

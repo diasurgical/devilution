@@ -679,6 +679,9 @@ void InitItems()
 		item[i]._ix = 0;
 		item[i]._iy = 0;
 		item[i]._iAnimFlag = FALSE;
+#if VERSION == 100
+		item[i]._iDelFlag = FALSE;
+#endif
 		item[i]._iSelFlag = 0;
 		item[i]._iIdentified = FALSE;
 		item[i]._iPostDraw = FALSE;
@@ -1255,7 +1258,12 @@ void CalcSelfItems(int pnum)
 	ma = 0;
 	da = 0;
 	pi = p->InvBody;
+#if VERSION < 105
+	i = NUM_INVLOC;
+	while (i--) {
+#else
 	for (i = 0; i < NUM_INVLOC; i++, pi++) {
+#endif
 		if (pi->_itype != ITYPE_NONE) {
 			pi->_iStatFlag = TRUE;
 			if (pi->_iIdentified) {
@@ -1264,11 +1272,19 @@ void CalcSelfItems(int pnum)
 				da += pi->_iPLDex;
 			}
 		}
+#if VERSION < 105
+		pi++;
+#endif
 	}
 	do {
 		changeflag = FALSE;
 		pi = p->InvBody;
+#if VERSION < 105
+		i = NUM_INVLOC;
+		while (i--) {
+#else
 		for (i = 0; i < NUM_INVLOC; i++, pi++) {
+#endif
 			if (pi->_itype != ITYPE_NONE && pi->_iStatFlag) {
 				sf = TRUE;
 				if (sa + p->_pBaseStr < pi->_iMinStr)
@@ -1287,6 +1303,9 @@ void CalcSelfItems(int pnum)
 					}
 				}
 			}
+#if VERSION < 105
+			pi++;
+#endif
 		}
 	} while (changeflag);
 }

@@ -2421,14 +2421,23 @@ void AddTeleport(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	missile[mi]._miDelFlag = TRUE;
 	for (i = 0; i < 6; i++) {
 		k = CrawlNum[i];
+#if VERSION < 105
+		pn = k + 1;
+#else
 		pn = k + 2;
+#endif
 #ifdef HELLFIRE
 		for (j = CrawlTable[k]; j > 0; j--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 		for (j = (BYTE)CrawlTable[k]; j > 0; j--) {
 #endif
+#if VERSION < 105
+			tx = dx + CrawlTable[pn];
+			ty = dy + CrawlTable[pn + 1];
+#else
 			tx = dx + CrawlTable[pn - 1];
 			ty = dy + CrawlTable[pn];
+#endif
 			if (0 < tx && tx < MAXDUNX && 0 < ty && ty < MAXDUNY) {
 				if ((nSolidTable[dPiece[tx][ty]] | dMonster[tx][ty] | dObject[tx][ty] | dPlayer[tx][ty]) == 0) {
 					missile[mi]._mix = tx;
@@ -2650,14 +2659,23 @@ void AddTown(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	if (currlevel != 0) {
 		missile[mi]._miDelFlag = TRUE;
 		for (j = 0; j < 6; j++) {
+#if VERSION < 105
+			k = CrawlNum[j] + 1;
+#else
 			k = CrawlNum[j] + 2;
+#endif
 #ifdef HELLFIRE
 			for (i = CrawlTable[CrawlNum[j]]; i > 0; i--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 			for (i = (BYTE)CrawlTable[CrawlNum[j]]; i > 0; i--) {
 #endif
+#if VERSION < 105
+				tx = dx + CrawlTable[k];
+				ty = dy + CrawlTable[k + 1];
+#else
 				tx = dx + CrawlTable[k - 1];
 				ty = dy + CrawlTable[k];
+#endif
 				if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
 					dp = dPiece[tx][ty];
 					if ((dObject[tx][ty] | nSolidTable[dp] | nMissileTable[dp] | dPlayer[tx][ty] | dMissile[tx][ty]) == 0) {
@@ -3235,14 +3253,23 @@ void AddFirewallC(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	missile[mi]._miDelFlag = TRUE;
 	for (i = 0; i < 6; i++) {
 		k = CrawlNum[i];
+#if VERSION < 105
+		pn = k + 1;
+#else
 		pn = k + 2;
+#endif
 #ifdef HELLFIRE
 		for (j = CrawlTable[k]; j > 0; j--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 		for (j = (BYTE)CrawlTable[k]; j > 0; j--) {
 #endif
+#if VERSION < 105
+			tx = dx + CrawlTable[pn];
+			ty = dy + CrawlTable[pn + 1];
+#else
 			tx = dx + CrawlTable[pn - 1];
 			ty = dy + CrawlTable[pn];
+#endif
 			if (0 < tx && tx < MAXDUNX && 0 < ty && ty < MAXDUNY) {
 				k = dPiece[tx][ty];
 				if (LineClear(sx, sy, tx, ty)) {

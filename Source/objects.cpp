@@ -3597,6 +3597,7 @@ void OperateShrine(int pnum, int i, int sType)
 				}
 			}
 			while (TRUE) {
+#if defined(HELLFIRE) || VERSION >= 105
 				cnt = 0;
 				for (j = 0; j < NUM_INVLOC; j++) {
 					if (plr[pnum].InvBody[j]._itype != ITYPE_NONE)
@@ -3608,6 +3609,7 @@ void OperateShrine(int pnum, int i, int sType)
 				}
 				if (cnt == 0)
 					break;
+#endif
 				r = random_(0, NUM_INVLOC);
 				if (plr[pnum].InvBody[r]._itype == ITYPE_NONE || plr[pnum].InvBody[r]._iMaxDur == DUR_INDESTRUCTIBLE || plr[pnum].InvBody[r]._iMaxDur == 0)
 					continue;
