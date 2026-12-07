@@ -97,9 +97,9 @@ void msg_send_drop_pkt(int pnum, int reason)
 {
 	TFakeDropPlr cmd;
 
-	cmd.dwReason = reason;
 	cmd.bCmd = FAKE_CMD_DROPID;
 	cmd.bPlr = pnum;
+	cmd.dwReason = reason;
 	msg_send_packet(pnum, &cmd, sizeof(cmd));
 }
 
@@ -158,10 +158,10 @@ BOOL msg_wait_resync()
 	BOOL success;
 
 	msg_get_next_packet();
-	sgbDeltaChunks = 0;
-	sgnCurrMegaPlayer = -1;
 	sgbRecvCmd = CMD_DLEVEL_END;
+	sgbDeltaChunks = 0;
 	gbBufferMsgs = 1;
+	sgnCurrMegaPlayer = -1;
 	sgdwOwnerWait = GetTickCount();
 	success = UiProgressDialog(ghMainWnd, "Waiting for game data...", 1, msg_wait_for_turns, 20);
 	gbBufferMsgs = 0;
@@ -1352,12 +1352,12 @@ static DWORD On_STRING2(int pnum, TCmd *pCmd)
 
 static void delta_open_portal(int pnum, BYTE x, BYTE y, BYTE bLevel, BYTE bLType, BYTE bSetLvl)
 {
-	sgbDeltaChanged = TRUE;
 	sgJunk.portal[pnum].x = x;
 	sgJunk.portal[pnum].y = y;
 	sgJunk.portal[pnum].level = bLevel;
 	sgJunk.portal[pnum].ltype = bLType;
 	sgJunk.portal[pnum].setlvl = bSetLvl;
+	sgbDeltaChanged = TRUE;
 }
 
 void delta_close_portal(int pnum)

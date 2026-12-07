@@ -3791,7 +3791,11 @@ void DoRecharge(int pnum, int cii)
 	} else {
 		pi = &p->InvList[cii - NUM_INVLOC];
 	}
+#if VERSION >= 102
 	if (pi->_itype == ITYPE_STAFF && pi->_iSpell != SPL_NULL) {
+#else
+	if (pi->_itype == ITYPE_STAFF) {
+#endif
 		r = spelldata[pi->_iSpell].sBookLvl;
 		r = random_(38, p->_pLevel / r) + 1;
 		RechargeItem(pi, r);

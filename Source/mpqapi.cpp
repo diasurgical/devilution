@@ -86,20 +86,24 @@ static BOOLEAN mpqapi_reg_store_modification_time(char *pbData, DWORD dwLen)
 	char *pbCurrentData;
 
 	pbCurrentData = pbData;
-	if (dwLen >= 8) {
-		i = dwLen >> 3;
-		do {
-			pbDataToXor = pbCurrentData;
-			pbCurrentData += 8;
-			mpqapi_xor_buf(pbDataToXor);
-			i--;
-		} while (i);
+	for (i = dwLen; i >= 8; i -= 8) {
+		pbDataToXor = pbCurrentData;
+		pbCurrentData += 8;
+		mpqapi_xor_buf(pbDataToXor);
 	}
 
+#if VERSION == 100
+#ifdef SPAWN
+	return SRegSaveData(gszProgKey, "Audio Playback ", 8, (BYTE *)pbData, dwLen);
+#else
+	return SRegSaveData(gszProgKey, "Video Player ", 8, (BYTE *)pbData, dwLen);
+#endif
+#else
 #ifdef SPAWN
 	return SRegSaveData(gszProgKey, "Audio Playback ", 0, (BYTE *)pbData, dwLen);
 #else
 	return SRegSaveData(gszProgKey, "Video Player ", 0, (BYTE *)pbData, dwLen);
+#endif
 #endif
 }
 

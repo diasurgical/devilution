@@ -2899,13 +2899,18 @@ typedef enum _cmd_id {
 	CMD_OPENHIVE,
 	CMD_OPENCRYPT,
 #endif
-#else
+#elif VERSION >= 107
 	CMD_NOVA,
 	CMD_SETSHIELD,
 	CMD_REMSHIELD,
 #endif
 	FAKE_CMD_SETID,
 	FAKE_CMD_DROPID,
+#if !defined(HELLFIRE) && VERSION < 107
+	CMD_NOVA,
+	CMD_SETSHIELD,
+	CMD_REMSHIELD,
+#endif
 	NUM_CMDS,
 } _cmd_id;
 

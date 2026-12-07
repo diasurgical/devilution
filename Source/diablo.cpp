@@ -1152,7 +1152,7 @@ static void RightMouseDown()
 		} else if (stextflag == STORE_NONE) {
 			if (spselflag) {
 				SetSpell();
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 			} else if ((!sbookflag || MouseX <= RIGHT_PANEL) && (MouseY >= SPANEL_HEIGHT || (!TryIconCurs() && (pcursinvitem == -1 || !UseInvItem(myplr, pcursinvitem))))) {
 #else
 			} else if (MouseY >= SPANEL_HEIGHT

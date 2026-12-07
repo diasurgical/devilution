@@ -108,28 +108,20 @@ static void FillMemFile(MEMFILE *pMemFile)
 	DWORD to_read;
 	WSetFilePointer(pMemFile->file, pMemFile->offset, NULL, FILE_BEGIN);
 	to_read = pMemFile->end - pMemFile->offset;
-	if (pMemFile->buf_len < to_read)
-		to_read = pMemFile->buf_len;
+	to_read = min(pMemFile->buf_len, to_read);
 	if (to_read)
 		WReadFile(pMemFile->file, pMemFile->buf, to_read);
-	pMemFile->dist = 0;
 	pMemFile->bytes_to_read = to_read;
+	pMemFile->dist = 0;
 }
 
 static void AllocateMemFile(HANDLE hsFile, MEMFILE *pMemFile, DWORD dwPos)
 {
-	DWORD length;
-
 	ZeroMemory(pMemFile, sizeof(*pMemFile));
 	pMemFile->end = WGetFileSize(hsFile, NULL);
-	length = 4096;
-	if (dwPos > length)
-		length = dwPos;
-	pMemFile->buf_len = length;
-	if (length >= pMemFile->end)
-		length = pMemFile->end;
-	pMemFile->buf_len = length;
-	pMemFile->buf = DiabloAllocPtr(length);
+	pMemFile->buf_len = max(dwPos, 4096);
+	pMemFile->buf_len = min(pMemFile->buf_len, pMemFile->end);
+	pMemFile->buf = DiabloAllocPtr(pMemFile->buf_len);
 	pMemFile->file = hsFile;
 }
 
@@ -144,9 +136,7 @@ static BOOL ReadMemFile(MEMFILE *pMemFile, void *lpBuf, size_t length)
 		size_t to_copy;
 		if (!pMemFile->bytes_to_read)
 			FillMemFile(pMemFile);
-		to_copy = pMemFile->bytes_to_read;
-		if (length < to_copy)
-			to_copy = length;
+		to_copy = min(length, pMemFile->bytes_to_read);
 		if (!to_copy)
 			return FALSE;
 		memcpy(lpBuf, &pMemFile->buf[pMemFile->dist], to_copy);

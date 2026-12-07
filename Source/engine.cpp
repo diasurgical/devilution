@@ -2569,6 +2569,41 @@ int GetDirection(int x1, int y1, int x2, int y2)
 	mx = x2 - x1;
 	my = y2 - y1;
 
+#if defined(HELLFIRE) || VERSION < 108
+	if (mx >= 0) {
+		if (my >= 0) {
+			md = DIR_S;
+			if (2 * mx < my)
+				md = DIR_SW;
+			if (2 * my < mx)
+				return DIR_SE;
+		} else {
+			my = -my;
+			md = DIR_E;
+			if (2 * mx < my)
+				md = DIR_NE;
+			if (2 * my < mx)
+				return DIR_SE;
+		}
+	} else {
+		if (my >= 0) {
+			ny = -mx;
+			md = DIR_W;
+			if (2 * ny < my)
+				md = DIR_SW;
+			if (2 * my < ny)
+				return DIR_NW;
+		} else {
+			ny = -mx;
+			my = -my;
+			md = DIR_N;
+			if (2 * ny < my)
+				md = DIR_NE;
+			if (2 * my < ny)
+				return DIR_NW;
+		}
+	}
+#else
 	if (mx >= 0) {
 		if (my >= 0) {
 			md = DIR_S;
@@ -2598,6 +2633,7 @@ int GetDirection(int x1, int y1, int x2, int y2)
 		if (2 * my < ny)
 			return DIR_NW;
 	}
+#endif
 
 	return md;
 }

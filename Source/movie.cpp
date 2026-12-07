@@ -63,6 +63,8 @@ LRESULT __stdcall MovieWndProc(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam
 {
 	switch (Msg) {
 	case WM_KEYDOWN:
+		movie_playing = FALSE;
+		break;
 	case WM_CHAR:
 	case WM_LBUTTONDOWN:
 	case WM_RBUTTONDOWN:

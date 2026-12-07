@@ -1363,8 +1363,8 @@ void NewMonsterAnim(int i, AnimStruct &anim, int md)
 	Monst->_mAnimFrame = 1;
 	Monst->_mAnimCnt = 0;
 	Monst->_mAnimDelay = anim.Rate;
-	Monst->_mFlags &= ~(MFLAG_LOCK_ANIMATION | MFLAG_ALLOW_SPECIAL);
 	Monst->_mdir = md;
+	Monst->_mFlags &= ~(MFLAG_LOCK_ANIMATION | MFLAG_ALLOW_SPECIAL);
 }
 
 BOOL M_Ranged(int i)
@@ -1524,7 +1524,8 @@ void M_CheckEFlag(int i)
 	}
 #endif
 
-	if (f | dSpecial[x][y])
+	f |= dSpecial[x][y];
+	if (f)
 		monster[i]._meflag = TRUE;
 	else {
 		monster[i]._meflag = FALSE;
@@ -3292,19 +3293,14 @@ void DoEnding()
 
 void PrepDoEnding()
 {
-	int newKillLevel, i;
-	DWORD *killLevel;
+	int i;
 
 	gbSoundOn = sgbSaveSoundOn;
 	gbRunGame = FALSE;
 	deathflag = FALSE;
 	cineflag = TRUE;
 
-	killLevel = &plr[myplr].pDiabloKillLevel;
-	newKillLevel = gnDifficulty + 1;
-	if (plr[myplr].pDiabloKillLevel > newKillLevel)
-		newKillLevel = plr[myplr].pDiabloKillLevel;
-	*killLevel = newKillLevel;
+	plr[myplr].pDiabloKillLevel = max(plr[myplr].pDiabloKillLevel, gnDifficulty + 1);
 
 	for (i = 0; i < MAX_PLRS; i++) {
 		plr[i]._pmode = PM_QUIT;

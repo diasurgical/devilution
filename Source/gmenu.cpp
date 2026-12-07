@@ -135,8 +135,6 @@ static void gmenu_up_down(BOOL isDown)
 
 void gmenu_set_items(TMenuItem *pItem, void (*gmFunc)(TMenuItem *))
 {
-	int i;
-
 	PauseMode = 0;
 	sgbTracking = FALSE;
 	sgpMenu = pItem;
@@ -147,7 +145,7 @@ void gmenu_set_items(TMenuItem *pItem, void (*gmFunc)(TMenuItem *))
 	}
 	sgdwMenuItems = 0;
 	if (sgpMenu) {
-		for (i = 0; sgpMenu[i].fnMenu; i++) {
+		for (pItem = sgpMenu; pItem->fnMenu; pItem++) {
 			sgdwMenuItems++;
 		}
 	}
@@ -175,8 +173,8 @@ static int gmenu_get_lfont(TMenuItem *pItem)
 
 	if (pItem->dwFlags & GMENU_SLIDER)
 		return 490;
-	text = pItem->pszStr;
 	i = 0;
+	text = pItem->pszStr;
 	while (*text) {
 		c = gbFontTransTbl[(BYTE)*text++];
 		i += lfontkern[lfontframe[c]] + 2;
@@ -357,12 +355,11 @@ BOOL gmenu_left_mouse(BOOL isDown)
 	int dummy;
 
 	if (!isDown) {
-		if (sgbTracking) {
-			sgbTracking = FALSE;
-			return TRUE;
-		} else {
+		if (!sgbTracking) {
 			return FALSE;
 		}
+		sgbTracking = FALSE;
+		return TRUE;
 	}
 
 	if (!sgpMenu) {

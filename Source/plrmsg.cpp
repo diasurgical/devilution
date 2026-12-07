@@ -31,7 +31,8 @@ char *ErrorPlrMsg(const char *pszMsg)
 {
 	char *result;
 	_plrmsg *pMsg = &plr_msgs[plr_msg_slot];
-	plr_msg_slot = (plr_msg_slot + 1) & (PMSG_COUNT - 1);
+	plr_msg_slot++;
+	plr_msg_slot &= PMSG_COUNT - 1;
 	pMsg->player = MAX_PLRS;
 	pMsg->time = GetTickCount();
 	result = strncpy(pMsg->str, pszMsg, sizeof(pMsg->str));
@@ -46,7 +47,8 @@ size_t __cdecl EventPlrMsg(const char *pszFmt, ...)
 
 	va_start(va, pszFmt);
 	pMsg = &plr_msgs[plr_msg_slot];
-	plr_msg_slot = (plr_msg_slot + 1) & (PMSG_COUNT - 1);
+	plr_msg_slot++;
+	plr_msg_slot &= PMSG_COUNT - 1;
 	pMsg->player = MAX_PLRS;
 	pMsg->time = GetTickCount();
 	vsprintf(pMsg->str, pszFmt, va);
@@ -57,7 +59,8 @@ size_t __cdecl EventPlrMsg(const char *pszFmt, ...)
 void SendPlrMsg(int pnum, const char *pszStr)
 {
 	_plrmsg *pMsg = &plr_msgs[plr_msg_slot];
-	plr_msg_slot = (plr_msg_slot + 1) & (PMSG_COUNT - 1);
+	plr_msg_slot++;
+	plr_msg_slot &= PMSG_COUNT - 1;
 	pMsg->player = pnum;
 	pMsg->time = GetTickCount();
 	strlen(plr[pnum]._pName); /* these are used in debug */

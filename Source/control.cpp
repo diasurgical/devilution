@@ -679,7 +679,8 @@ void ToggleSpell(int slot)
 		break;
 	}
 
-	if (spells & SPELLBIT(plr[myplr]._pSplHotKey[slot])) {
+	spells &= SPELLBIT(plr[myplr]._pSplHotKey[slot]);
+	if (spells) {
 		plr[myplr]._pRSpell = plr[myplr]._pSplHotKey[slot];
 		plr[myplr]._pRSplType = plr[myplr]._pSplTHotKey[slot];
 		force_redraw = 255;
@@ -2888,12 +2889,12 @@ void control_type_message()
 	}
 
 	talkflag = TRUE;
+	talkofs = PANEL_HEIGHT + 16;
 	sgszTalkMsg[0] = '\0';
 	tspin = 1;
 	for (i = 0; i < 3; i++) {
 		talkbtndown[i] = FALSE;
 	}
-	talkofs = PANEL_HEIGHT + 16;
 	force_redraw = 255;
 	sgbTalkSavePos = sgbNextTalkSave;
 }
@@ -2971,7 +2972,8 @@ static void control_up_down(int v)
 	int i;
 
 	for (i = 0; i < 8; i++) {
-		sgbTalkSavePos = (v + sgbTalkSavePos) & 7;
+		sgbTalkSavePos += v;
+		sgbTalkSavePos &= 7;
 		if (sgszTalkSaveMsg[sgbTalkSavePos][0]) {
 			strcpy(sgszTalkMsg, sgszTalkSaveMsg[sgbTalkSavePos]);
 			return;

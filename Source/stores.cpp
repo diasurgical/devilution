@@ -2467,7 +2467,7 @@ void S_BoyEnter()
 	if (boyitem._itype != ITYPE_NONE && stextsel == 18) {
 		if (plr[myplr]._pGold < 50) {
 			stextshold = STORE_BOY;
-			stextlhold = 18;
+			stextlhold = stextsel;
 			stextvhold = stextsval;
 			StartStore(STORE_NOMONEY);
 		} else {

@@ -120,14 +120,11 @@ static void init_run_office(char *dir)
 
 static HWND init_find_mom_parent()
 {
-	HWND i, handle;
+	HWND handle;
 	char ClassName[256];
 
-	for (i = GetForegroundWindow();; i = GetWindow(handle, GW_HWNDNEXT)) {
-		handle = i;
-		if (!i)
-			break;
-		GetClassName(i, ClassName, 255);
+	for (handle = GetForegroundWindow(); handle; handle = GetWindow(handle, GW_HWNDNEXT)) {
+		GetClassName(handle, ClassName, 255);
 		if (!_strcmpi(ClassName, "MOM Parent"))
 			break;
 	}
@@ -565,7 +562,11 @@ LRESULT __stdcall MainWndProc(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
 		SDrawRealizePalette();
 		return 1;
 	case WM_PALETTECHANGED:
+#if VERSION == 100
+		if (bActive && (HWND)wParam != hWnd)
+#else
 		if ((HWND)wParam != hWnd)
+#endif
 			SDrawRealizePalette();
 		break;
 	}

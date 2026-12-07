@@ -87,9 +87,10 @@ static void gamemenu_update_single(TMenuItem *pMenuItems)
 
 	gmenu_enable(&sgSingleMenu[3], gbValidSaveFile);
 
-	enable = FALSE;
 	if (plr[myplr]._pmode != PM_DEATH && !deathflag)
 		enable = TRUE;
+	else
+		enable = FALSE;
 
 	gmenu_enable(&sgSingleMenu[0], enable);
 }
