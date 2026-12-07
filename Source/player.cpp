@@ -3548,6 +3548,7 @@ BOOL PM_DoRangeAttack(int pnum)
 		app_fatal("PM_DoRangeAttack: illegal player %d", pnum);
 	}
 
+#if VERSION >= 107
 	origFrame = plr[pnum]._pAnimFrame;
 	if (plr[pnum]._pIFlags & ISPL_QUICKATTACK && origFrame == 1) {
 		plr[pnum]._pAnimFrame++;
@@ -3555,6 +3556,7 @@ BOOL PM_DoRangeAttack(int pnum)
 	if (plr[pnum]._pIFlags & ISPL_FASTATTACK && (origFrame == 1 || origFrame == 3)) {
 		plr[pnum]._pAnimFrame++;
 	}
+#endif
 
 	if (plr[pnum]._pAnimFrame == plr[pnum]._pAFNum) {
 		mistype = MIS_ARROW;

@@ -109,18 +109,14 @@ BOOL CheckSpell(int id, int sn, char st, BOOL manaonly)
 		return TRUE;
 #endif
 
-	result = TRUE;
-	if (!manaonly && pcurs != CURSOR_HAND) {
+	if (!manaonly && pcurs != CURSOR_HAND)
 		result = FALSE;
-	} else {
-		if (st != RSPLTYPE_SKILL) {
-			if (GetSpellLevel(id, sn) <= 0) {
-				result = FALSE;
-			} else {
-				result = plr[id]._pMana >= GetManaAmount(id, sn);
-			}
-		}
-	}
+	else if (st == RSPLTYPE_SKILL)
+		result = TRUE;
+	else if (GetSpellLevel(id, sn) <= 0)
+		result = FALSE;
+	else
+		result = plr[id]._pMana >= GetManaAmount(id, sn);
 
 	return result;
 }

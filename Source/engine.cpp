@@ -273,12 +273,14 @@ void CelClippedDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int Ce
 	DWORD *pFrameTable;
 	int nDataStart, nDataSize, nDataCap;
 
+#if VERSION >= 102
 	assert(gpBuffer);
 	if (gpBuffer == NULL)
 		return;
 	assert(pCelBuff != NULL);
 	if (pCelBuff == NULL)
 		return;
+#endif
 
 	pFrameTable = (DWORD *)pCelBuff;
 
@@ -319,12 +321,14 @@ void CelClippedBlit(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth, int CelSk
 	DWORD *pFrameTable;
 	int nDataStart, nDataSize, nDataCap;
 
+#if VERSION >= 102
 	assert(pCelBuff != NULL);
 	if (pCelBuff == NULL)
 		return;
 	assert(pBuff != NULL);
 	if (pBuff == NULL)
 		return;
+#endif
 
 	pFrameTable = (DWORD *)pCelBuff;
 
@@ -1111,12 +1115,14 @@ void CelClippedDrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, in
 	DWORD *pFrameTable;
 	int nDataStart, nDataSize, nDataCap;
 
+#if VERSION >= 102
 	assert(gpBuffer);
 	if (gpBuffer == NULL)
 		return;
 	assert(pCelBuff != NULL);
 	if (pCelBuff == NULL)
 		return;
+#endif
 
 	pFrameTable = (DWORD *)pCelBuff;
 
@@ -1157,12 +1163,14 @@ void CelClippedBlitSafe(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth, int C
 	DWORD *pFrameTable;
 	int nDataStart, nDataSize, nDataCap;
 
+#if VERSION >= 102
 	assert(pCelBuff != NULL);
 	if (pCelBuff == NULL)
 		return;
 	assert(pBuff != NULL);
 	if (pBuff == NULL)
 		return;
+#endif
 
 	pFrameTable = (DWORD *)pCelBuff;
 
@@ -1818,12 +1826,14 @@ void CelBlitWidth(BYTE *pBuff, int x, int y, int wdt, BYTE *pCelBuff, int nCel, 
 {
 	BYTE *pRLEBytes, *dst, *end;
 
+#if VERSION >= 102
 	assert(pCelBuff != NULL);
 	if (pCelBuff == NULL)
 		return;
 	assert(pBuff != NULL);
 	if (pBuff == NULL)
 		return;
+#endif
 
 #ifdef USE_ASM
 	__asm {

@@ -403,24 +403,41 @@ static BOOL ParseMPQHeader(_FILEHEADER *pHdr, DWORD *pdwNextFileStart)
 {
 	DWORD size;
 	DWORD NumberOfBytesRead;
+	BOOL fail;
 
 	size = GetFileSize(sghArchive, 0);
 	*pdwNextFileStart = size;
 
-	if (size == -1
-	    || size < sizeof(*pHdr)
-	    || !ReadFile(sghArchive, pHdr, sizeof(*pHdr), &NumberOfBytesRead, NULL)
-	    || NumberOfBytesRead != 104
-	    || pHdr->signature != '\x1AQPM'
-	    || pHdr->headersize != 32
-	    || pHdr->version > 0
-	    || pHdr->sectorsizeid != 3
-	    || pHdr->filesize != size
-	    || pHdr->hashoffset != 32872
-	    || pHdr->blockoffset != 104
-	    || pHdr->hashcount != INDEX_ENTRIES
-	    || pHdr->blockcount != INDEX_ENTRIES) {
+	if (size == -1)
+		fail = TRUE;
+	else if (size < sizeof(*pHdr))
+		fail = TRUE;
+	else if (!ReadFile(sghArchive, pHdr, sizeof(*pHdr), &NumberOfBytesRead, NULL))
+		fail = TRUE;
+	else if (NumberOfBytesRead != 104)
+		fail = TRUE;
+	else if (pHdr->signature != '\x1AQPM')
+		fail = TRUE;
+	else if (pHdr->headersize != 32)
+		fail = TRUE;
+	else if (pHdr->version > 0)
+		fail = TRUE;
+	else if (pHdr->sectorsizeid != 3)
+		fail = TRUE;
+	else if (pHdr->filesize != size)
+		fail = TRUE;
+	else if (pHdr->hashoffset != 32872)
+		fail = TRUE;
+	else if (pHdr->blockoffset != 104)
+		fail = TRUE;
+	else if (pHdr->hashcount != INDEX_ENTRIES)
+		fail = TRUE;
+	else if (pHdr->blockcount != INDEX_ENTRIES)
+		fail = TRUE;
+	else
+		fail = FALSE;
 
+	if (fail) {
 		if (SetFilePointer(sghArchive, 0, NULL, FILE_BEGIN) == -1)
 			return FALSE;
 		if (!SetEndOfFile(sghArchive))

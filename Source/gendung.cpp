@@ -306,7 +306,7 @@ void MakeSpeedCels()
 		}
 	}
 
-#if defined HELLFIRE && defined USE_ASM
+#if defined(USE_ASM) && (defined(HELLFIRE) || VERSION < 105)
 	__asm {
 		mov		ebx, pDungeonCels
 		mov		eax, [ebx]
