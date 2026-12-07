@@ -3523,6 +3523,7 @@ void LoadPreL2Dungeon(const char *sFileName, int vx, int vy)
 #ifndef SPAWN
 void CreateL2Dungeon(DWORD rseed, int entry)
 {
+#if VERSION >= 102
 	if (gbMaxPlayers == 1) {
 		if (currlevel == 7 && quests[Q_BLIND]._qactive == QUEST_NOTAVAIL) {
 			currlevel = 6;
@@ -3541,6 +3542,7 @@ void CreateL2Dungeon(DWORD rseed, int entry)
 			}
 		}
 	}
+#endif
 
 	SetRndSeed(rseed);
 

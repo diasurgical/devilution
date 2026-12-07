@@ -2241,19 +2241,19 @@ void CheckChrBtns()
 		for (i = 0; i < 4; i++) {
 			switch (i) {
 			case ATTRIB_STR:
-				if (plr[myplr]._pBaseStr >= MaxStats[pc][ATTRIB_STR])
+				if (plr[myplr]._pBaseStr >= MaxStats[pc][i])
 					continue;
 				break;
 			case ATTRIB_MAG:
-				if (plr[myplr]._pBaseMag >= MaxStats[pc][ATTRIB_MAG])
+				if (plr[myplr]._pBaseMag >= MaxStats[pc][i])
 					continue;
 				break;
 			case ATTRIB_DEX:
-				if (plr[myplr]._pBaseDex >= MaxStats[pc][ATTRIB_DEX])
+				if (plr[myplr]._pBaseDex >= MaxStats[pc][i])
 					continue;
 				break;
 			case ATTRIB_VIT:
-				if (plr[myplr]._pBaseVit >= MaxStats[pc][ATTRIB_VIT])
+				if (plr[myplr]._pBaseVit >= MaxStats[pc][i])
 					continue;
 				break;
 			default:

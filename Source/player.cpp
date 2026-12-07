@@ -3667,7 +3667,7 @@ BOOL PM_DoGotHit(int pnum)
 		app_fatal("PM_DoGotHit: illegal player %d", pnum);
 	}
 
-#if defined(HELLFIRE) || VERSION < 105
+#ifdef HELLFIRE
 	if (plr[pnum]._pIFlags & (ISPL_FASTRECOVER | ISPL_FASTERRECOVER | ISPL_FASTESTRECOVER)) {
 		frame = 3;
 		if (plr[pnum]._pIFlags & ISPL_FASTERRECOVER)
@@ -3680,7 +3680,9 @@ BOOL PM_DoGotHit(int pnum)
 		if (plr[pnum]._pVar8 > plr[pnum]._pHFrames)
 			plr[pnum]._pVar8 = plr[pnum]._pHFrames;
 	}
+#endif
 
+#if defined(HELLFIRE) || VERSION < 105
 	if (plr[pnum]._pVar8 == plr[pnum]._pHFrames) {
 #else
 	frame = plr[pnum]._pAnimFrame;
@@ -3705,7 +3707,7 @@ BOOL PM_DoGotHit(int pnum)
 		return TRUE;
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	plr[pnum]._pVar8++;
 #endif
 	return FALSE;
@@ -4307,7 +4309,7 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 	DWORD p;
 	char bv;
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	PosOK = FALSE;
 	if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY && !SolidLoc(x, y) && dPiece[x][y] != 0) {
 #else
@@ -4323,7 +4325,7 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 				p = -(dPlayer[x][y] + 1);
 			}
 			if (p != pnum
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 			    && p < MAX_PLRS
 #endif
 			    && plr[p]._pHitPoints != 0) {
@@ -4335,10 +4337,11 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 			if (currlevel == 0) {
 				return FALSE;
 			}
-			if (dMonster[x][y] <= 0) {
-				return FALSE;
-			}
-			if ((monster[dMonster[x][y] - 1]._mhitpoints >> 6) > 0) {
+			if (dMonster[x][y] > 0) {
+				if ((monster[dMonster[x][y] - 1]._mhitpoints >> 6) > 0) {
+					return FALSE;
+				}
+			} else {
 				return FALSE;
 			}
 		}
@@ -4354,7 +4357,7 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 			}
 		}
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 		PosOK = TRUE;
 	}
 

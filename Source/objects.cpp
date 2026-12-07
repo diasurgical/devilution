@@ -4461,7 +4461,7 @@ DIABOOL OperateFountains(int pnum, int i)
 				plr[pnum]._pHPBase = plr[pnum]._pMaxHPBase;
 			}
 			applied = TRUE;
-		} else
+		} else if (!deltaload)
 			PlaySfxLoc(LS_FOUNTAIN, object[i]._ox, object[i]._oy);
 		break;
 	case OBJ_PURIFYINGFTN:
@@ -4481,7 +4481,7 @@ DIABOOL OperateFountains(int pnum, int i)
 			}
 
 			applied = TRUE;
-		} else
+		} else if (!deltaload)
 			PlaySfxLoc(LS_FOUNTAIN, object[i]._ox, object[i]._oy);
 		break;
 	case OBJ_MURKYFTN:
@@ -4510,8 +4510,8 @@ DIABOOL OperateFountains(int pnum, int i)
 	case OBJ_TEARFTN:
 		if (object[i]._oSelFlag == 0)
 			break;
-		prev = -1;
 		add = -1;
+		prev = -1;
 		done = FALSE;
 		cnt = 0;
 		if (!deltaload)

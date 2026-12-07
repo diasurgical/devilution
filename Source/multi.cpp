@@ -246,7 +246,11 @@ static void multi_handle_turn_upper_bit(int pnum)
 	int i;
 
 	for (i = 0; i < MAX_PLRS; i++) {
+#if !defined(HELLFIRE) && VERSION < 103
+		if (player_state[i] == 1 && i != pnum)
+#else
 		if (player_state[i] & PS_CONNECTED && i != pnum)
+#endif
 			break;
 	}
 
@@ -363,6 +367,19 @@ void multi_net_ping()
 	sglTimeoutStart = GetTickCount();
 }
 
+#if !defined(HELLFIRE) && VERSION < 103
+static void multi_check_drop_player(BOOL bTimeout)
+{
+	int i, nState;
+
+	for (i = 0; i < MAX_PLRS; i++) {
+		nState = player_state[i];
+		if (nState != 0 && nState != 1 && (nState != SNET_PS_WAITING || bTimeout)) {
+			SNetDropPlayer(i, LEAVE_DROP);
+		}
+	}
+}
+#else
 static void multi_check_drop_player()
 {
 	int i;
@@ -373,12 +390,16 @@ static void multi_check_drop_player()
 		}
 	}
 }
+#endif
 
 static void multi_begin_timeout()
 {
 	int nState, nLowestActive, nLowestPlayer, i;
 	BYTE bGroupPlayers, bGroupCount;
 	int nTicks;
+#if !defined(HELLFIRE) && VERSION < 103
+	BOOL bTimeout;
+#endif
 
 	if (!sgbTimeout) {
 		return;
@@ -398,6 +419,31 @@ static void multi_begin_timeout()
 		return;
 	}
 
+#if !defined(HELLFIRE) && VERSION < 103
+	bTimeout = nTicks >= 15000;
+	nLowestActive = -1;
+	nLowestPlayer = -1;
+	bGroupPlayers = 0;
+	bGroupCount = 0;
+	for (i = 0; i < MAX_PLRS; i++) {
+		nState = player_state[i];
+		if (nState != 0) {
+			if (nLowestPlayer == -1) {
+				nLowestPlayer = i;
+			}
+			if (nState == SNET_PS_NOTRESPONDING) {
+				bGroupCount++;
+			} else if (nState == SNET_PS_WAITING && bTimeout) {
+				bGroupCount++;
+			} else {
+				bGroupPlayers++;
+				if (nLowestActive == -1) {
+					nLowestActive = i;
+				}
+			}
+		}
+	}
+#else
 	nLowestActive = -1;
 	nLowestPlayer = -1;
 	bGroupPlayers = 0;
@@ -418,6 +464,7 @@ static void multi_begin_timeout()
 			}
 		}
 	}
+#endif
 
 	/// ASSERT: assert(bGroupPlayers);
 	/// ASSERT: assert(nLowestActive != -1);
@@ -439,10 +486,18 @@ static void multi_begin_timeout()
 		if (nLowestPlayer != nLowestActive) {
 			gbGameDestroyed = TRUE;
 		} else if (nLowestActive == myplr) {
+#if !defined(HELLFIRE) && VERSION < 103
+			multi_check_drop_player(bTimeout);
+#else
 			multi_check_drop_player();
+#endif
 		}
 	} else if (nLowestActive == myplr) {
+#if !defined(HELLFIRE) && VERSION < 103
+		multi_check_drop_player(bTimeout);
+#else
 		multi_check_drop_player();
+#endif
 	}
 }
 

@@ -223,6 +223,19 @@ BOOL CheckThemeReqs(int t)
 
 	rv = TRUE;
 	switch (t) {
+#if !defined(HELLFIRE) && VERSION < 105
+	case THEME_SHRINE:
+	case THEME_LIBRARY:
+		if (leveltype == DTYPE_CAVES || leveltype == DTYPE_HELL) {
+			rv = FALSE;
+		}
+		break;
+	case THEME_SKELROOM:
+		if (leveltype == DTYPE_CAVES || leveltype == DTYPE_HELL) {
+			rv = FALSE;
+		}
+		break;
+#else
 	case THEME_SHRINE:
 	case THEME_SKELROOM:
 	case THEME_LIBRARY:
@@ -230,6 +243,7 @@ BOOL CheckThemeReqs(int t)
 			rv = FALSE;
 		}
 		break;
+#endif
 	case THEME_BLOODFOUNTAIN:
 		if (!bFountainFlag) {
 			rv = FALSE;
@@ -241,6 +255,9 @@ BOOL CheckThemeReqs(int t)
 		}
 		break;
 	case THEME_ARMORSTAND:
+#if !defined(HELLFIRE) && VERSION < 105
+	case THEME_WEAPONRACK:
+#endif
 		if (leveltype == DTYPE_CATHEDRAL) {
 			rv = FALSE;
 		}
@@ -260,11 +277,13 @@ BOOL CheckThemeReqs(int t)
 			rv = FALSE;
 		}
 		break;
+#if defined(HELLFIRE) || VERSION >= 105
 	case THEME_WEAPONRACK:
 		if (leveltype == DTYPE_CATHEDRAL) {
 			rv = FALSE;
 		}
 		break;
+#endif
 	}
 
 	return rv;
