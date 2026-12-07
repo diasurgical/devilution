@@ -45,7 +45,9 @@ static unsigned int __stdcall dthread_handler(void *data)
 
 			mem_free_dbg(pkt);
 
+#if VERSION >= 103
 			if (dwMilliseconds)
+#endif
 				Sleep(dwMilliseconds);
 		}
 	}

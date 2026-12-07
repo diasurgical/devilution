@@ -447,9 +447,7 @@ static DWORD GetPlrGFXSize(const char *szCel)
 					/// ASSERT: assert(hsFile);
 					dwSize = WGetFileSize(hsFile, NULL);
 					WCloseFile(hsFile);
-					if (dwMaxSize <= dwSize) {
-						dwMaxSize = dwSize;
-					}
+					dwMaxSize = max(dwMaxSize, dwSize);
 				}
 			}
 		}
@@ -1107,6 +1105,14 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 
 	// Prevent power leveling
 	if (gbMaxPlayers > 1) {
+#if !defined(HELLFIRE) && VERSION < 105
+		powerLvlCap = min(max(plr[pnum]._pLevel, 0), 50);
+		// cap to 1/20 of current levels xp
+		exp = min(ExpLvlsTbl[powerLvlCap] / 20, exp);
+		// cap to 200 * current level
+		expCap = 200 * powerLvlCap;
+		exp = min(expCap, exp);
+#else
 		powerLvlCap = plr[pnum]._pLevel < 0 ? 0 : plr[pnum]._pLevel;
 		if (powerLvlCap >= 50) {
 			powerLvlCap = 50;
@@ -1120,6 +1126,7 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 		if (exp >= expCap) {
 			exp = expCap;
 		}
+#endif
 	}
 
 	plr[pnum]._pExperience += exp;

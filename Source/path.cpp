@@ -57,8 +57,8 @@ int FindPath(BOOL (*PosOk)(int, int, int), int PosOkArg, int sx, int sy, int dx,
 	path_start = path_new_step();
 	path_start->g = 0;
 	path_start->h = path_get_h_cost(sx, sy, dx, dy);
-	path_start->x = sx;
 	path_start->f = path_start->h + path_start->g;
+	path_start->x = sx;
 	path_start->y = sy;
 	OPEN->NextNode = path_start;
 	// A* search until we find (dx,dy) or fail
@@ -82,7 +82,7 @@ int FindPath(BOOL (*PosOk)(int, int, int), int PosOkArg, int sx, int sy, int dx,
 		}
 		// ran out of nodes, abort!
 		if (!path_get_path(PosOk, PosOkArg, next_node, dx, dy))
-			return 0;
+			break;
 	}
 	// frontier is empty, no path!
 	return 0;

@@ -539,12 +539,20 @@ void DrawWarLord(int x, int y)
 	setpc_y = y;
 	for (j = y; j < y + rh; j++) {
 		for (i = x; i < x + rw; i++) {
+#if !defined(HELLFIRE) && VERSION < 105
+			if (*sp != 0) {
+				dungeon[i][j] = *sp;
+			} else {
+				dungeon[i][j] = 6;
+			}
+#else
 			if (*sp != 0) {
 				v = *sp;
 			} else {
 				v = 6;
 			}
 			dungeon[i][j] = v;
+#endif
 			sp += 2;
 		}
 	}
@@ -570,12 +578,20 @@ void DrawSChamber(int q, int x, int y)
 	setpc_y = y;
 	for (j = y; j < y + rh; j++) {
 		for (i = x; i < x + rw; i++) {
+#if !defined(HELLFIRE) && VERSION < 105
+			if (*sp != 0) {
+				dungeon[i][j] = *sp;
+			} else {
+				dungeon[i][j] = 3;
+			}
+#else
 			if (*sp != 0) {
 				v = *sp;
 			} else {
 				v = 3;
 			}
 			dungeon[i][j] = v;
+#endif
 			sp += 2;
 		}
 	}
@@ -871,7 +887,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 	int k, s, len, off;
 
 	s = SStringY[y];
-	off = x + nBuffWTbl[SStringY[y] + 44 + SCREEN_Y] + 32 + SCREEN_X;
+	off = x + nBuffWTbl[s + 44 + SCREEN_Y] + 32 + SCREEN_X;
 	len = strlen(str);
 	k = 0;
 	if (cjustflag) {
@@ -929,8 +945,9 @@ void StartQuestlog()
 	} else {
 		qtopline = 8;
 	}
-	qline = 22;
-	if (numqlines != 0)
+	if (numqlines == 0)
+		qline = 22;
+	else
 		qline = qtopline;
 	questlog = TRUE;
 	qspin = 1;

@@ -1104,8 +1104,10 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 			dam = plr[p]._pHitPoints / 3;
 		} else {
 			dam = mindam + random_(70, maxdam - mindam + 1);
-			if (missiledata[mtype].mType == 0)
-				dam += plr[pnum]._pIBonusDamMod + plr[pnum]._pDamageMod + dam * plr[pnum]._pIBonusDam / 100;
+			if (missiledata[mtype].mType == 0) {
+				dam += dam * plr[pnum]._pIBonusDam / 100;
+				dam += plr[pnum]._pIBonusDamMod + plr[pnum]._pDamageMod;
+			}
 			if (!shift)
 				dam <<= 6;
 		}
@@ -1145,6 +1147,7 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 #ifdef HELLFIRE
 				*blocked = true;
 #endif
+				return TRUE;
 			} else {
 				if (pnum == myplr)
 					NetSendCmdDamage(TRUE, p, dam);
@@ -4157,7 +4160,7 @@ void MI_Firewall(int i)
 	}
 	if (missile[i]._mimfnum != 0 && missile[i]._mirange != 0 && missile[i]._miAnimAdd != -1 && missile[i]._miVar2 < 12) {
 		if (missile[i]._miVar2 == 0)
-			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, ExpLight[0]);
+			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar2]);
 		ChangeLight(missile[i]._mlid, missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar2]);
 		missile[i]._miVar2++;
 	}
@@ -5140,7 +5143,7 @@ void MI_Firemove(int i)
 		}
 	} else {
 		if (missile[i]._miVar2 == 0)
-			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, ExpLight[0]);
+			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar2]);
 		ChangeLight(missile[i]._mlid, missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar2]);
 		missile[i]._miVar2++;
 	}
@@ -5295,7 +5298,7 @@ void MI_Weapexp(int i)
 	}
 	CheckMissileCol(i, mind, maxd, FALSE, missile[i]._mix, missile[i]._miy, FALSE);
 	if (missile[i]._miVar1 == 0) {
-		missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, 9);
+		missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar1]);
 	} else {
 		if (missile[i]._mirange != 0)
 			ChangeLight(missile[i]._mlid, missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar1]);
@@ -5323,8 +5326,8 @@ void MI_Misexp(int i)
 		AddUnLight(missile[i]._mlid);
 	} else {
 		if (missile[i]._miVar1 == 0)
-			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, 9);
-		else
+			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar1]);
+		else if (missile[i]._mirange != 0)
 			ChangeLight(missile[i]._mlid, missile[i]._mix, missile[i]._miy, ExpLight[missile[i]._miVar1]);
 		missile[i]._miVar1++;
 		PutMissile(i);
@@ -5452,14 +5455,14 @@ void MI_Rhino(int i)
 	GetMissilePos(i);
 	omx = missile[i]._mix;
 	omy = missile[i]._miy;
-	if (!PosOkMonst(monst, missile[i]._mix, missile[i]._miy) || (monster[monst]._mAi == AI_SNAKE && !PosOkMonst(monst, mix2, miy2))) {
+	if (!PosOkMonst(monst, omx, omy) || (monster[monst]._mAi == AI_SNAKE && !PosOkMonst(monst, mix2, miy2))) {
 		MissToMonst(i, mix, miy);
 		missile[i]._miDelFlag = TRUE;
 		return;
 	}
+	dMonster[omx][omy] = -1 - monst;
 	monster[monst]._mfutx = omx;
 	monster[monst]._moldx = omx;
-	dMonster[omx][omy] = -1 - monst;
 	monster[monst]._mx = omx;
 	monster[monst]._mfuty = omy;
 	monster[monst]._moldy = omy;

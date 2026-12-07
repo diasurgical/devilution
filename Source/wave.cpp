@@ -197,13 +197,13 @@ static BOOL ReadWaveFile(MEMFILE *pMemFile, WAVEFORMATEX *pwfx, CKINFO *chunk)
 	if (SeekMemFile(pMemFile, fmt.dwSize - sizeof(wf), FILE_CURRENT) == -1)
 		return FALSE;
 
-	pwfx->cbSize = 0;
 	pwfx->wFormatTag = wf.wf.wFormatTag;
 	pwfx->nChannels = wf.wf.nChannels;
 	pwfx->nSamplesPerSec = wf.wf.nSamplesPerSec;
 	pwfx->nAvgBytesPerSec = wf.wf.nAvgBytesPerSec;
 	pwfx->nBlockAlign = wf.wf.nBlockAlign;
 	pwfx->wBitsPerSample = wf.wBitsPerSample;
+	pwfx->cbSize = 0;
 	if (chunk == NULL)
 		return TRUE;
 	return ReadWaveSection(pMemFile, MAKEFOURCC('d', 'a', 't', 'a'), chunk);

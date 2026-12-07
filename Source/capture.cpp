@@ -119,9 +119,10 @@ static BOOL CapturePix(HANDLE hFile, WORD width, WORD height, WORD stride, BYTE 
 		pBufferEnd = CaptureEnc(pixels, pBuffer, width);
 		pixels += stride;
 		writeSize = pBufferEnd - pBuffer;
-		if (!(WriteFile(hFile, pBuffer, writeSize, &lpNumBytes, NULL) && lpNumBytes == writeSize)) {
+		if (!WriteFile(hFile, pBuffer, writeSize, &lpNumBytes, NULL))
 			return FALSE;
-		}
+		if (lpNumBytes != writeSize)
+			return FALSE;
 	}
 	mem_free_dbg(pBuffer);
 	return TRUE;

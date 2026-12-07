@@ -3316,7 +3316,9 @@ void PrepDoEnding()
 
 BOOL M_DoDeath(int i)
 {
+#if defined(HELLFIRE) || VERSION >= 105
 	int x, y;
+#endif
 
 	if ((DWORD)i >= MAXMONSTERS)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -3333,6 +3335,17 @@ BOOL M_DoDeath(int i)
 
 	monster[i]._mVar1++;
 	if (monster[i].MType->mtype == MT_DIABLO) {
+#if !defined(HELLFIRE) && VERSION < 105
+		if (monster[i]._mx - ViewX >= 0)
+			ViewX += monster[i]._mx - ViewX > 0;
+		else
+			ViewX--;
+
+		if (monster[i]._my - ViewY >= 0)
+			ViewY += monster[i]._my - ViewY > 0;
+		else
+			ViewY--;
+#else
 		x = monster[i]._mx - ViewX;
 		if (x < 0)
 			x = -1;
@@ -3347,6 +3360,7 @@ BOOL M_DoDeath(int i)
 			y = y > 0;
 		}
 		ViewY += y;
+#endif
 
 		if (monster[i]._mVar1 == 140)
 			PrepDoEnding();

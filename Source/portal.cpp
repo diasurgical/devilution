@@ -46,7 +46,11 @@ void AddWarpMissile(int i, int x, int y)
 		SetMissDir(mi, 1);
 
 		if (currlevel != 0)
+#if (defined(HELLFIRE) && HELLFIRE_VERSION < 101) || (!defined(HELLFIRE) && VERSION < 105)
+			missile[i]._mlid = AddLight(missile[i]._mix, missile[i]._miy, 15); // BUGFIX: should be `missile[mi]` (fixed)
+#else
 			missile[mi]._mlid = AddLight(missile[mi]._mix, missile[mi]._miy, 15);
+#endif
 
 		missiledata[MIS_TOWN].mlSFX = LS_SENTINEL;
 	}

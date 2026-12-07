@@ -2374,7 +2374,10 @@ void RedBack()
 {
 	int idx;
 
-	idx = light4flag ? 1536 : 4608;
+	if (light4flag)
+		idx = 1536;
+	else
+		idx = 4608;
 
 	assert(gpBuffer);
 
@@ -2984,32 +2987,26 @@ static void control_up_down(int v)
 BOOL control_presskeys(int vkey)
 {
 	int len;
-	BOOL ret;
 
-	if (gbMaxPlayers != 1) {
-		if (!talkflag) {
-			ret = FALSE;
-		} else {
-			if (vkey == VK_SPACE) {
-			} else if (vkey == VK_ESCAPE) {
-				control_reset_talk();
-			} else if (vkey == VK_RETURN) {
-				control_press_enter();
-			} else if (vkey == VK_BACK) {
-				len = strlen(sgszTalkMsg);
-				if (len > 0)
-					sgszTalkMsg[len - 1] = '\0';
-			} else if (vkey == VK_DOWN) {
-				control_up_down(1);
-			} else if (vkey == VK_UP) {
-				control_up_down(-1);
-			} else {
-				return FALSE;
-			}
-			ret = TRUE;
-		}
+	if (gbMaxPlayers == 1)
+		return FALSE;
+	if (!talkflag)
+		return FALSE;
+	if (vkey == VK_SPACE) {
+	} else if (vkey == VK_ESCAPE) {
+		control_reset_talk();
+	} else if (vkey == VK_RETURN) {
+		control_press_enter();
+	} else if (vkey == VK_BACK) {
+		len = strlen(sgszTalkMsg);
+		if (len > 0)
+			sgszTalkMsg[len - 1] = '\0';
+	} else if (vkey == VK_DOWN) {
+		control_up_down(1);
+	} else if (vkey == VK_UP) {
+		control_up_down(-1);
 	} else {
-		ret = FALSE;
+		return FALSE;
 	}
-	return ret;
+	return TRUE;
 }

@@ -20,6 +20,7 @@ void play_movie(const char *pszMovie, BOOL user_can_close)
 {
 	WNDPROC saveProc;
 	HANDLE video_stream;
+	MSG Msg;
 
 	if (!bActive) {
 		return;
@@ -34,23 +35,20 @@ void play_movie(const char *pszMovie, BOOL user_can_close)
 	effects_play_sound("Sfx\\Misc\\blank.wav");
 
 	SVidPlayBegin(pszMovie, 0, 0, 0, 0, loop_movie ? 0x100C0808 : 0x10280808, &video_stream);
-	if (video_stream) {
-		MSG Msg;
-		while (video_stream) {
-			if (!bActive || user_can_close && !movie_playing)
-				break;
-			while (PeekMessage(&Msg, NULL, 0, 0, PM_REMOVE)) {
-				if (Msg.message != WM_QUIT) {
-					TranslateMessage(&Msg);
-					DispatchMessage(&Msg);
-				}
+	while (video_stream) {
+		if (!bActive || user_can_close && !movie_playing)
+			break;
+		while (PeekMessage(&Msg, NULL, 0, 0, PM_REMOVE)) {
+			if (Msg.message != WM_QUIT) {
+				TranslateMessage(&Msg);
+				DispatchMessage(&Msg);
 			}
-			if (!SVidPlayContinue())
-				break;
 		}
-		if (video_stream)
-			SVidPlayEnd(video_stream);
+		if (!SVidPlayContinue())
+			break;
 	}
+	if (video_stream)
+		SVidPlayEnd(video_stream);
 	SetWindowProc(saveProc);
 	sound_disable_music(FALSE);
 }

@@ -562,6 +562,7 @@ static void DrawAutomapPlr()
 static WORD GetAutomapType(int x, int y, BOOL view)
 {
 	WORD rv;
+	WORD flags;
 
 	if (view && x == -1 && y >= 0 && y < DMAXY && automapview[0][y]) {
 		if (GetAutomapType(0, y, FALSE) & (MAPFLAG_DIRT << 8)) {
@@ -591,13 +592,10 @@ static WORD GetAutomapType(int x, int y, BOOL view)
 
 	rv = automaptype[(BYTE)dungeon[x][y]];
 	if (rv == 7) {
-#ifdef HELLFIRE
-		if ((BYTE)(GetAutomapType(x - 1, y, FALSE) >> 8) & MAPFLAG_HORZARCH) {
-			if ((BYTE)(GetAutomapType(x, y - 1, FALSE) >> 8) & MAPFLAG_VERTARCH) {
-#else
-		if ((GetAutomapType(x - 1, y, FALSE) >> 8) & MAPFLAG_HORZARCH) {
-			if ((GetAutomapType(x, y - 1, FALSE) >> 8) & MAPFLAG_VERTARCH) {
-#endif
+		flags = GetAutomapType(x - 1, y, FALSE) >> 8;
+		if (flags & MAPFLAG_HORZARCH) {
+			flags = GetAutomapType(x, y - 1, FALSE) >> 8;
+			if (flags & MAPFLAG_VERTARCH) {
 				rv = 1;
 			}
 		}

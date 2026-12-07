@@ -1248,9 +1248,9 @@ void SetupObject(int i, int x, int y, int ot)
 	int j;
 
 	object[i]._otype = ot;
-	ofi = AllObjects[ot].ofindex;
 	object[i]._ox = x;
 	object[i]._oy = y;
+	ofi = AllObjects[ot].ofindex;
 	j = 0;
 	while (ObjFileList[j] != ofi) {
 		j++;
@@ -1995,7 +1995,10 @@ void Obj_Door(int i)
 		dok = dok HFAND(dDead[dx][dy] == 0);
 		dok = dok HFAND(dPlayer[dx][dy] == 0);
 		object[i]._oSelFlag = 2;
-		object[i]._oVar4 = dok ? 1 : 2;
+		if (dok)
+			object[i]._oVar4 = 1;
+		else
+			object[i]._oVar4 = 2;
 		object[i]._oMissFlag = TRUE;
 	}
 }
@@ -2594,7 +2597,7 @@ void OperateL1RDoor(int pnum, int oi, DIABOOL sendflag)
 				if (dPiece[xp - 1][yp] == 396)
 					ObjSetMicro(xp - 1, yp, 411);
 				else
-					ObjSetMicro(xp - 1, yp, 50);
+					ObjSetMicro(xp - 1, yp, object[oi]._oVar2);
 			}
 #ifdef HELLFIRE
 		} else {
@@ -2702,7 +2705,7 @@ void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 				if (dPiece[xp][yp - 1] == 396)
 					ObjSetMicro(xp, yp - 1, 412);
 				else
-					ObjSetMicro(xp, yp - 1, 50);
+					ObjSetMicro(xp, yp - 1, object[oi]._oVar2);
 			}
 #ifdef HELLFIRE
 		} else {
@@ -3530,8 +3533,8 @@ void TryDisarm(int pnum, int i)
 		trapdisper = 2 * plr[pnum]._pDexterity - 5 * currlevel;
 		if (random_(154, 100) <= trapdisper) {
 			for (j = 0; j < nobjects; j++) {
-				checkflag = FALSE;
 				oi = objectactive[j];
+				checkflag = FALSE;
 				oti = object[oi]._otype;
 				if (oti == OBJ_TRAPL)
 					checkflag = TRUE;
@@ -5090,7 +5093,8 @@ void BreakObject(int pnum, int oi)
 		mind = plr[pnum]._pIMinDam;
 		maxd = plr[pnum]._pIMaxDam;
 		objdam = random_(163, maxd - mind + 1) + mind;
-		objdam += plr[pnum]._pIBonusDamMod + plr[pnum]._pDamageMod + objdam * plr[pnum]._pIBonusDam / 100;
+		objdam += objdam * plr[pnum]._pIBonusDam / 100;
+		objdam += plr[pnum]._pIBonusDamMod + plr[pnum]._pDamageMod;
 	} else {
 		objdam = 10;
 	}

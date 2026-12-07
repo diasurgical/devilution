@@ -1158,8 +1158,8 @@ void NetSendCmdExtra(TCmdGItem *p)
 #else
 	memcpy(&cmd, p, sizeof(cmd));
 #endif
-	cmd.dwTime = 0;
 	cmd.bCmd = CMD_ITEMEXTRA;
+	cmd.dwTime = 0;
 	NetSendHiPri((BYTE *)&cmd, sizeof(cmd));
 }
 
@@ -2978,7 +2978,11 @@ static DWORD On_DISARMXY(TCmd *pCmd, int pnum)
 			MakePlrPath(pnum, p->x, p->y, FALSE);
 		else
 			MakePlrPath(pnum, p->x, p->y, TRUE);
+#if VERSION == 103
+		plr[pnum].destAction = ACTION_OPERATE; // BUGFIX: should be ACTION_DISARM (fixed)
+#else
 		plr[pnum].destAction = ACTION_DISARM;
+#endif
 		plr[pnum].destParam1 = p->wParam1;
 	}
 

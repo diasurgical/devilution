@@ -257,11 +257,7 @@ static void pfile_encode_hero(const PkPlayerStruct *pPack)
 	char password[16] = PASSWORD_SINGLE;
 
 #if defined(HELLFIRE) || VERSION < 108
-#ifdef HELLFIRE
-	DWORD size = 161;
-#else
 	DWORD size = 16;
-#endif
 	if (gbMaxPlayers > 1)
 		GetComputerName(password, &size);
 #else

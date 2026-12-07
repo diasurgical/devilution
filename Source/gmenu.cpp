@@ -185,13 +185,13 @@ static int gmenu_get_lfont(TMenuItem *pItem)
 static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 {
 	DWORD w, x, nSteps, step, pos, t;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 108
 	t = y - 2;
 #endif
 	w = gmenu_get_lfont(pItem);
 	if (pItem->dwFlags & GMENU_SLIDER) {
 		x = 16 + w / 2 + SCREEN_X;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 108
 		CelDraw(x + PANEL_LEFT, y - 10, sgpBarCels, 1, 287);
 #else
 		CelDraw(x + PANEL_LEFT, t - 8, sgpBarCels, 1, 287);
@@ -201,7 +201,7 @@ static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 		if (nSteps < 2)
 			nSteps = 2;
 		pos = step * 256 / nSteps;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 108
 		gmenu_clear_buffer(x + 2 + PANEL_LEFT, y - 12, pos + 13, 28);
 #else
 		gmenu_clear_buffer(x + 2 + PANEL_LEFT, t - 10, pos + 13, 28);
@@ -219,9 +219,9 @@ static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 
 void gmenu_draw()
 {
+	TMenuItem *i;
 	int y;
 	DWORD ticks;
-	TMenuItem *i;
 
 	if (sgpMenu) {
 		if (sgfnMenuUpdateFcn)
@@ -240,12 +240,10 @@ void gmenu_draw()
 #endif
 		y = 160 + SCREEN_Y;
 		i = sgpMenu;
-		if (sgpMenu->fnMenu) {
-			while (i->fnMenu) {
-				gmenu_draw_menu_item(i, y);
-				i++;
-				y += 45;
-			}
+		while (i->fnMenu) {
+			gmenu_draw_menu_item(i, y);
+			y += 45;
+			i++;
 		}
 
 #ifndef HELLFIRE

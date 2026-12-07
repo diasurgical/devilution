@@ -121,7 +121,7 @@ void codec_encode(BYTE *pbSrcDst, DWORD size, int size_64, const char *pszPasswo
 	char tmp[SHA1HashSize];
 	char dst[SHA1HashSize];
 	DWORD chunk;
-	WORD last_chunk;
+	DWORD last_chunk;
 	CodecSignature *sig;
 
 	if (size_64 != codec_get_encoded_len(size))
@@ -148,9 +148,9 @@ void codec_encode(BYTE *pbSrcDst, DWORD size, int size_64, const char *pszPasswo
 	ZeroMemory(buf, sizeof(buf));
 	SHA1Result(0, tmp);
 	sig = (CodecSignature *)pbSrcDst;
-	sig->error = 0;
-	sig->unused = 0;
 	sig->checksum = *(DWORD *)&tmp[0];
+	sig->error = 0;
 	sig->last_chunk_size = last_chunk;
+	sig->unused = 0;
 	j_SHA1Clear();
 }

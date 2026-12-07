@@ -118,29 +118,28 @@ static void multi_copy_packet(TBuffer *buf, void *packet, BYTE size)
 	p[size] = 0;
 }
 
-static BYTE *multi_recv_packet(TBuffer *pBuf, BYTE *body, int *size)
+static BYTE *multi_recv_packet(TBuffer *pBuf, BYTE *body, DWORD *size)
 {
 	BYTE *src_ptr;
-	size_t chunk_size;
+	BYTE chunk_size;
 
-	if (pBuf->dwNextWriteOffset != 0) {
-		src_ptr = pBuf->bData;
-		while (TRUE) {
-			if (*src_ptr == 0)
-				break;
-			chunk_size = *src_ptr;
-			if (chunk_size > *size)
-				break;
-			src_ptr++;
-			memcpy(body, src_ptr, chunk_size);
-			body += chunk_size;
-			src_ptr += chunk_size;
-			*size -= chunk_size;
-		}
-		memmove(pBuf->bData, src_ptr, (pBuf->bData - src_ptr) + pBuf->dwNextWriteOffset + 1);
-		pBuf->dwNextWriteOffset += (pBuf->bData - src_ptr);
+	if (pBuf->dwNextWriteOffset == 0)
 		return body;
+	src_ptr = pBuf->bData;
+	while (TRUE) {
+		chunk_size = *src_ptr;
+		if (chunk_size == 0)
+			break;
+		if (chunk_size > *size)
+			break;
+		src_ptr++;
+		memcpy(body, src_ptr, chunk_size);
+		src_ptr += chunk_size;
+		body += chunk_size;
+		*size -= chunk_size;
 	}
+	memmove(pBuf->bData, src_ptr, (pBuf->bData - src_ptr) + pBuf->dwNextWriteOffset + 1);
+	pBuf->dwNextWriteOffset += (pBuf->bData - src_ptr);
 	return body;
 }
 
@@ -190,7 +189,7 @@ void NetSendHiPri(BYTE *pbMsg, BYTE bLen)
 	BYTE *lowpri_body;
 	DWORD len;
 	TPkt pkt;
-	int size;
+	DWORD size;
 
 	if (pbMsg && bLen) {
 		multi_copy_packet(&sgHiPriBuf, pbMsg, bLen);

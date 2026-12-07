@@ -90,9 +90,9 @@ BOOL nthread_recv_turns(BOOL *pfSendAsync)
 	if (!SNetReceiveTurns(0, MAX_PLRS, (char **)glpMsgTbl, gdwMsgLenTbl, (LPDWORD)player_state)) {
 		if (DERROR() != STORM_ERROR_NO_MESSAGES_WAITING)
 			nthread_terminate_game("SNetReceiveTurns");
-		sgbGotPacketOK = FALSE;
 		sgbSyncCountdown = 1;
 		sgbPacketCountdown = 1;
+		sgbGotPacketOK = FALSE;
 		return FALSE;
 	} else {
 		if (!sgbGotPacketOK) {
@@ -112,23 +112,20 @@ static unsigned int __stdcall nthread_handler(void *data)
 	int delta;
 	BOOL received;
 
-	if (sgbRunThread) {
-		while (1) {
-			sgCrit.Enter();
-			if (!sgbRunThread)
-				break;
-			nthread_send_and_recv_turn(0, 0);
-			if (nthread_recv_turns(&received))
-				delta = sglGameClock - GetTickCount();
-			else
-				delta = 50;
+	while (sgbRunThread) {
+		sgCrit.Enter();
+		if (!sgbRunThread) {
 			sgCrit.Leave();
-			if (delta > 0)
-				Sleep(delta);
-			if (!sgbRunThread)
-				return 0;
+			return 0;
 		}
+		nthread_send_and_recv_turn(0, 0);
+		if (nthread_recv_turns(&received))
+			delta = sglGameClock - GetTickCount();
+		else
+			delta = 50;
 		sgCrit.Leave();
+		if (delta > 0)
+			Sleep(delta);
 	}
 	return 0;
 }
@@ -141,7 +138,6 @@ void nthread_set_turn_upper_bit()
 void nthread_start(BOOL set_turn_upper_bit)
 {
 	const char *err, *err2;
-	DWORD largestMsgSize;
 	_SNETCAPS caps;
 
 	sglGameClock = GetTickCount();
@@ -157,18 +153,16 @@ void nthread_start(BOOL set_turn_upper_bit)
 		err = TraceLastError();
 		app_fatal("SNetGetProviderCaps:\n%s", err);
 	}
-	gdwTurnsInTransit = caps.defaultturnsintransit;
-	if (!caps.defaultturnsintransit)
+	if (caps.defaultturnsintransit)
+		gdwTurnsInTransit = caps.defaultturnsintransit;
+	else
 		gdwTurnsInTransit = 1;
 	if (caps.defaultturnssec <= 20 && caps.defaultturnssec)
 		gbGameLoopsPerPacket = 20 / caps.defaultturnssec;
 	else
 		gbGameLoopsPerPacket = 1;
-	largestMsgSize = 512;
-	if (caps.maxmessagesize < 0x200)
-		largestMsgSize = caps.maxmessagesize;
+	gdwLargestMsgSize = min(caps.maxmessagesize, 512);
 	gdwDeltaBytesSec = caps.bytessec >> 2;
-	gdwLargestMsgSize = largestMsgSize;
 	gdwNormalMsgSize = caps.bytessec * gbGameLoopsPerPacket / 20;
 	gdwNormalMsgSize *= 3;
 	gdwNormalMsgSize >>= 2;
@@ -179,8 +173,8 @@ void nthread_start(BOOL set_turn_upper_bit)
 		gdwNormalMsgSize *= 2;
 		gbGameLoopsPerPacket *= 2;
 	}
-	if (gdwNormalMsgSize > largestMsgSize)
-		gdwNormalMsgSize = largestMsgSize;
+	if (gdwNormalMsgSize > gdwLargestMsgSize)
+		gdwNormalMsgSize = gdwLargestMsgSize;
 	if (gbMaxPlayers > 1) {
 		sgbThreadIsRunning = FALSE;
 		sgCrit.Enter();

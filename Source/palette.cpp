@@ -64,9 +64,9 @@ static void ApplyGamma(PALETTEENTRY *dst, PALETTEENTRY *src, int n)
 	g = gamma_correction / 100.0;
 
 	for (i = 0; i < n; i++) {
-		dst->peRed = pow(src->peRed / 256.0, g) * 256.0;
-		dst->peGreen = pow(src->peGreen / 256.0, g) * 256.0;
-		dst->peBlue = pow(src->peBlue / 256.0, g) * 256.0;
+		dst->peRed = pow((DWORD)src->peRed / 256.0, g) * 256.0;
+		dst->peGreen = pow((DWORD)src->peGreen / 256.0, g) * 256.0;
+		dst->peBlue = pow((DWORD)src->peBlue / 256.0, g) * 256.0;
 		dst++;
 		src++;
 	}

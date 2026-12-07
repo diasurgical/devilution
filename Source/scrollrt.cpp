@@ -6,6 +6,18 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+// Line numbers of the error reports: SCROLLRT.CPP was 704 lines shorter above DoBlitScreen in 1.00,
+// 68 in 1.02-1.05, 52 in Hellfire
+#ifdef HELLFIRE
+#define SCRL_LINE(l) ((l) - 52)
+#elif VERSION == 100
+#define SCRL_LINE(l) ((l) - 704)
+#elif VERSION < 107
+#define SCRL_LINE(l) ((l) - 68)
+#else
+#define SCRL_LINE(l) (l)
+#endif
+
 /** unused */
 char sgszRegSig6[128] = "REGISTRATION_BLOCK";
 /**
@@ -2105,9 +2117,8 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
  */
 static void scrollrt_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, int sy)
 {
-	int i, lti_old;
 	BYTE *dst;
-	int cta_old, lpi_old;
+	int i, lti_old, cta_old, lpi_old;
 	MICROS *pMap;
 
 	lti_old = nLVal;
@@ -3158,7 +3169,7 @@ static void DoBlitScreen(DWORD dwX, DWORD dwY, DWORD dwWdt, DWORD dwHgt)
 		    && hDDVal != DDERR_WASSTILLDRAWING
 		    && hDDVal != DDERR_SURFACEBUSY
 		    && hDDVal != DD_OK) {
-			DDErrMsg(hDDVal, 3596, "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
+			DDErrMsg(hDDVal, SCRL_LINE(3596), "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
 		}
 	} else {
 		nSrcOff = SCREENXY(dwX, dwY);
@@ -3276,7 +3287,7 @@ static void DrawMain(int dwHgt, BOOL draw_desc, BOOL draw_hp, BOOL draw_mana, BO
 			return;
 		}
 		if (hDDVal != DD_OK) {
-			DDErrMsg(hDDVal, 3707, "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
+			DDErrMsg(hDDVal, SCRL_LINE(3707), "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
 		}
 	}
 
@@ -3318,7 +3329,7 @@ static void DrawMain(int dwHgt, BOOL draw_desc, BOOL draw_hp, BOOL draw_mana, BO
 	if (lpDDSBackBuf == NULL) {
 		hDDVal = lpDDSPrimary->Unlock(NULL);
 		if (hDDVal != DDERR_SURFACELOST && hDDVal != DD_OK) {
-			DDErrMsg(hDDVal, 3779, "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
+			DDErrMsg(hDDVal, SCRL_LINE(3779), "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
 		}
 	}
 

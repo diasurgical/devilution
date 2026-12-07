@@ -274,15 +274,15 @@ void DrawSSlider(int y1, int y2)
 	for (yd3 = yd1; yd3 < yd2; yd3 += 12) {
 		CelDraw(PANEL_X + 601, yd3, pSTextSlidCels, 14, 12);
 	}
+	yd3 = stextsel;
 	if (stextsel == 22)
 		yd3 = stextlhold;
-	else
-		yd3 = stextsel;
 	if (storenumh > 1)
 		yd3 = 1000 * (stextsval + ((yd3 - stextup) >> 2)) / (storenumh - 1) * (SStringY[y2] - SStringY[y1] - 24) / 1000;
 	else
 		yd3 = 0;
-	CelDraw(PANEL_X + 601, SStringY[y1 + 1] + 44 + SCREEN_Y + yd3, pSTextSlidCels, 13, 12);
+	yd3 += SStringY[y1 + 1] + 44 + SCREEN_Y;
+	CelDraw(PANEL_X + 601, yd3, pSTextSlidCels, 13, 12);
 }
 
 void DrawSTextHelp()
@@ -577,7 +577,7 @@ void S_ScrollSPBuy(int idx)
 			AddSTextVal(l, premiumitem[idx]._iIvalue);
 			PrintStoreItem(&premiumitem[idx], l + 1, iclr);
 			stextdown = l;
-		} else {
+		} else if (idx < SMITH_PREMIUM_ITEMS) {
 			l -= 4;
 		}
 		idx++;
