@@ -3700,10 +3700,10 @@ void CheckIdentify(int pnum, int cii)
 {
 	ItemStruct *pi;
 
-	if (cii >= NUM_INVLOC)
-		pi = &plr[pnum].InvList[cii - NUM_INVLOC];
-	else
+	if (cii < NUM_INVLOC)
 		pi = &plr[pnum].InvBody[cii];
+	else
+		pi = &plr[pnum].InvList[cii - NUM_INVLOC];
 
 	pi->_iIdentified = TRUE;
 	CalcPlrInv(pnum, TRUE);

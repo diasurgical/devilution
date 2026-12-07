@@ -151,6 +151,7 @@ BOOL TFit_SkelRoom(int t)
 {
 	int i;
 
+#if !defined(HELLFIRE) && VERSION < 105
 	if (leveltype != DTYPE_CATHEDRAL && leveltype != DTYPE_CATACOMBS) {
 		return FALSE;
 	}
@@ -161,6 +162,16 @@ BOOL TFit_SkelRoom(int t)
 			return TFit_Obj5(t);
 		}
 	}
+#else
+	if (leveltype == DTYPE_CATHEDRAL || leveltype == DTYPE_CATACOMBS) {
+		for (i = 0; i < nummtypes; i++) {
+			if (IsSkel(Monsters[i].mtype)) {
+				themeVar1 = i;
+				return TFit_Obj5(t);
+			}
+		}
+	}
+#endif
 
 	return FALSE;
 }
@@ -254,8 +265,18 @@ BOOL CheckThemeReqs(int t)
 			rv = FALSE;
 		}
 		break;
+	case THEME_MURKYFOUNTAIN:
+		if (!mFountainFlag) {
+			rv = FALSE;
+		}
+		break;
+	case THEME_TEARFOUNTAIN:
+		if (!tFountainFlag) {
+			rv = FALSE;
+		}
+		break;
 	case THEME_ARMORSTAND:
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 	case THEME_WEAPONRACK:
 #endif
 		if (leveltype == DTYPE_CATHEDRAL) {
@@ -267,17 +288,7 @@ BOOL CheckThemeReqs(int t)
 			rv = FALSE;
 		}
 		break;
-	case THEME_MURKYFOUNTAIN:
-		if (!mFountainFlag) {
-			rv = FALSE;
-		}
-		break;
-	case THEME_TEARFOUNTAIN:
-		if (!tFountainFlag) {
-			rv = FALSE;
-		}
-		break;
-#if defined(HELLFIRE) || VERSION >= 105
+#if defined(HELLFIRE) || VERSION >= 107
 	case THEME_WEAPONRACK:
 		if (leveltype == DTYPE_CATHEDRAL) {
 			rv = FALSE;

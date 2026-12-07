@@ -460,8 +460,10 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 		missile[i]._miyvel = (dyp * (v << 15)) / dr;
 #if !defined(HELLFIRE) && VERSION >= 105
 	} else {
-		missile[i]._mixvel = 0;
-		missile[i]._miyvel = 0;
+		dxp = 0;
+		dyp = 0;
+		missile[i]._mixvel = dxp;
+		missile[i]._miyvel = dyp;
 	}
 #endif
 }

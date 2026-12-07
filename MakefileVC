@@ -358,6 +358,10 @@ ifneq ($(HELLFIRE),1)
 # 1.09b: loadsave.obj has no function-level linking: /O1 without /Gy (its identical WLoad/ILoad were not folded)
 	$(CL) $(subst /O1,/Og /Os /Oy /Ob1 /Gs /Gf,$(CFLAGS)) /FoSource/ Source/loadsave.cpp
 endif
+ifeq ($(VERSION),105)
+# 1.05: engine.obj was compiled without auto-inlining (random_ calls GetRndSeed, the Cel functions their blitters)
+	$(CL) $(subst /Ob2,/Ob1,$(CFLAGS)) /FoSource/ Source/engine.cpp
+endif
 
 Source/render.obj: Source/render.cpp tools/render_asm.py
 	$(CL) $(CFLAGS) /FA /FaSource/render_cl.asm /FoSource/render_cl.obj Source/render.cpp

@@ -431,15 +431,6 @@ void SetSpellTrans(char t)
 			SpellTrans[PAL16_ORANGE - PAL16_BLUE + i] = i;
 		}
 		break;
-	case RSPLTYPE_SCROLL:
-		SpellTrans[PAL8_YELLOW] = PAL16_BEIGE + 1;
-		SpellTrans[PAL8_YELLOW + 1] = PAL16_BEIGE + 3;
-		SpellTrans[PAL8_YELLOW + 2] = PAL16_BEIGE + 5;
-		for (i = PAL16_BEIGE; i < PAL16_BEIGE + 16; i++) {
-			SpellTrans[PAL16_YELLOW - PAL16_BEIGE + i] = i;
-			SpellTrans[PAL16_ORANGE - PAL16_BEIGE + i] = i;
-		}
-		break;
 	case RSPLTYPE_CHARGES:
 		SpellTrans[PAL8_YELLOW] = PAL16_ORANGE + 1;
 		SpellTrans[PAL8_YELLOW + 1] = PAL16_ORANGE + 3;
@@ -447,6 +438,15 @@ void SetSpellTrans(char t)
 		for (i = PAL16_ORANGE; i < PAL16_ORANGE + 16; i++) {
 			SpellTrans[PAL16_BEIGE - PAL16_ORANGE + i] = i;
 			SpellTrans[PAL16_YELLOW - PAL16_ORANGE + i] = i;
+		}
+		break;
+	case RSPLTYPE_SCROLL:
+		SpellTrans[PAL8_YELLOW] = PAL16_BEIGE + 1;
+		SpellTrans[PAL8_YELLOW + 1] = PAL16_BEIGE + 3;
+		SpellTrans[PAL8_YELLOW + 2] = PAL16_BEIGE + 5;
+		for (i = PAL16_BEIGE; i < PAL16_BEIGE + 16; i++) {
+			SpellTrans[PAL16_YELLOW - PAL16_BEIGE + i] = i;
+			SpellTrans[PAL16_ORANGE - PAL16_BEIGE + i] = i;
 		}
 		break;
 	case RSPLTYPE_INVALID:

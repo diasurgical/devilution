@@ -1171,6 +1171,20 @@ void LoadDiabMonsts()
 {
 	BYTE *lpSetPiece;
 
+#if !defined(HELLFIRE) && VERSION == 105
+	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
+	SetMapMonsters(lpSetPiece, 2 * diabquad1x, 2 * diabquad1y);
+	MemFreeDbg(lpSetPiece);
+	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab2a.DUN", NULL);
+	SetMapMonsters(lpSetPiece, 2 * diabquad2x, 2 * diabquad2y);
+	MemFreeDbg(lpSetPiece);
+	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab3a.DUN", NULL);
+	SetMapMonsters(lpSetPiece, 2 * diabquad3x, 2 * diabquad3y);
+	MemFreeDbg(lpSetPiece);
+	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab4a.DUN", NULL);
+	SetMapMonsters(lpSetPiece, 2 * diabquad4x, 2 * diabquad4y);
+	MemFreeDbg(lpSetPiece);
+#else
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
 	SetMapMonsters(lpSetPiece, 2 * diabquad1x, 2 * diabquad1y);
 	mem_free_dbg(lpSetPiece);
@@ -1183,6 +1197,7 @@ void LoadDiabMonsts()
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab4a.DUN", NULL);
 	SetMapMonsters(lpSetPiece, 2 * diabquad4x, 2 * diabquad4y);
 	mem_free_dbg(lpSetPiece);
+#endif
 }
 
 void InitMonsters()
@@ -1690,6 +1705,7 @@ void M_StartAttack(int i)
 	monster[i]._moldy = monster[i]._my;
 	monster[i]._mdir = md;
 	M_CheckEFlag(i);
+	return; // 1.05 calls this instead of inlining it (VC5 /Ob2 size limit)
 }
 
 void M_StartRAttack(int i, int missile_type, int dam)

@@ -625,7 +625,7 @@ void DrawLTBanner(int x, int y)
 			sp += 2;
 		}
 	}
-	mem_free_dbg(setp);
+	MemFreeDbg(setp);
 }
 
 void DrawBlind(int x, int y)
@@ -650,7 +650,7 @@ void DrawBlind(int x, int y)
 			sp += 2;
 		}
 	}
-	mem_free_dbg(setp);
+	MemFreeDbg(setp);
 }
 
 void DrawBlood(int x, int y)
@@ -675,7 +675,7 @@ void DrawBlood(int x, int y)
 			sp += 2;
 		}
 	}
-	mem_free_dbg(setp);
+	MemFreeDbg(setp);
 }
 
 void DRLG_CheckQuests(int x, int y)
@@ -688,6 +688,12 @@ void DRLG_CheckQuests(int x, int y)
 			case Q_BUTCHER:
 				DrawButcher();
 				break;
+			case Q_SKELKING:
+				DrawSkelKing(i, x, y);
+				break;
+			case Q_SCHAMB:
+				DrawSChamber(i, x, y);
+				break;
 			case Q_LTBANNER:
 				DrawLTBanner(x, y);
 				break;
@@ -699,12 +705,6 @@ void DRLG_CheckQuests(int x, int y)
 				break;
 			case Q_WARLORD:
 				DrawWarLord(x, y);
-				break;
-			case Q_SKELKING:
-				DrawSkelKing(i, x, y);
-				break;
-			case Q_SCHAMB:
-				DrawSChamber(i, x, y);
 				break;
 			}
 		}

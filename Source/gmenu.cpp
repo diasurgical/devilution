@@ -286,6 +286,7 @@ BOOL gmenu_presskeys(int vkey)
 	if (!sgpMenu)
 		return FALSE;
 	switch (vkey) {
+#if defined(HELLFIRE) || VERSION != 105
 	case VK_RETURN:
 		if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
 			PlaySFX(IS_TITLEMOV);
@@ -296,6 +297,7 @@ BOOL gmenu_presskeys(int vkey)
 		PlaySFX(IS_TITLEMOV);
 		gmenu_set_items(NULL, NULL);
 		break;
+#endif
 	case VK_SPACE:
 		return FALSE;
 	case VK_LEFT:
@@ -310,6 +312,18 @@ BOOL gmenu_presskeys(int vkey)
 	case VK_DOWN:
 		gmenu_up_down(TRUE);
 		break;
+#if !defined(HELLFIRE) && VERSION == 105
+	case VK_RETURN:
+		if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
+			PlaySFX(IS_TITLEMOV);
+			sgpCurrItem->fnMenu(TRUE);
+		}
+		break;
+	case VK_ESCAPE:
+		PlaySFX(IS_TITLEMOV);
+		gmenu_set_items(NULL, NULL);
+		break;
+#endif
 	}
 	return TRUE;
 }

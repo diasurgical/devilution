@@ -931,9 +931,6 @@ void CheckTriggers()
 				return;
 			StartNewLvl(myplr, trigs[i]._tmsg, currlevel - 1);
 			break;
-		case WM_DIABRTNLVL:
-			StartNewLvl(myplr, trigs[i]._tmsg, ReturnLvl);
-			break;
 		case WM_DIABTOWNWARP:
 			if (gbMaxPlayers != 1) {
 				abort = FALSE;
@@ -998,6 +995,9 @@ void CheckTriggers()
 		case WM_DIABTWARPUP:
 			TWarpFrom = currlevel;
 			StartNewLvl(myplr, trigs[i]._tmsg, 0);
+			break;
+		case WM_DIABRTNLVL:
+			StartNewLvl(myplr, trigs[i]._tmsg, ReturnLvl);
 			break;
 		default:
 			app_fatal("Unknown trigger msg");

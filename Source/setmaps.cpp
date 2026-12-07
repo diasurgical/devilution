@@ -121,7 +121,7 @@ void DRLG_SetMapTrans(const char *sFileName)
 			d += 2;
 		}
 	}
-	mem_free_dbg(pLevelMap);
+	MemFreeDbg(pLevelMap);
 }
 
 /**

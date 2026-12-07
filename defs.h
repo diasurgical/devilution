@@ -338,6 +338,8 @@ typedef void (*_PVFV)(void);
 
 #if (_MSC_VER == 1200)
 #define __FINLINE __forceinline
+#elif !defined(HELLFIRE) && VERSION == 105
+#define __FINLINE __inline
 #else
 #define __FINLINE
 #endif
