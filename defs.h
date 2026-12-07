@@ -7,6 +7,9 @@
 #ifndef VERSION
 #define VERSION 109
 #endif
+#if defined(HELLFIRE) && !defined(HELLFIRE_VERSION)
+#define HELLFIRE_VERSION		101
+#endif
 
 #ifdef HELLFIRE
 #define DIABOOL					BOOLEAN
@@ -18,7 +21,7 @@
 #define APP_NAME				"Diablo"
 #endif
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 #define HFAND &&
 #else
 #define HFAND &
@@ -85,7 +88,11 @@
 #define MAXPORTAL				4
 #ifdef HELLFIRE
 #define MAXQUESTS				24
+#if HELLFIRE_VERSION >= 101
 #define MAXMULTIQUESTS			10
+#else
+#define MAXMULTIQUESTS			9
+#endif
 #else
 #define MAXQUESTS				16
 #define MAXMULTIQUESTS			4
@@ -122,13 +129,29 @@
 // todo: enums
 #ifdef HELLFIRE
 #define NUMLEVELS				25
+#if HELLFIRE_VERSION >= 101
 #define BOY_MAX_VALUE			200000
+#else
+#define BOY_MAX_VALUE			90000
+#endif
 #define WITCH_ITEMS				25
+#if HELLFIRE_VERSION >= 101
 #define WITCH_MAX_VALUE			200000
+#else
+#define WITCH_MAX_VALUE			140000
+#endif
 #define SMITH_ITEMS				25
 #define SMITH_PREMIUM_ITEMS		15
+#if HELLFIRE_VERSION >= 101
 #define SMITH_MAX_VALUE			200000
+#else
+#define SMITH_MAX_VALUE			140000
+#endif
+#if HELLFIRE_VERSION >= 101
 #define SMITH_MAX_PREMIUM_VALUE 200000
+#else
+#define SMITH_MAX_PREMIUM_VALUE 140000
+#endif
 #define STORE_LINES				104
 #else
 #define NUMLEVELS				17
@@ -161,10 +184,6 @@
 #define FILEBUFF				((256 * 1024) + 3)
 
 #define PMSG_COUNT				8
-
-#if defined(HELLFIRE) && !defined(HELLFIRE_VERSION)
-#define HELLFIRE_VERSION		101
-#endif
 
 // Diablo Retail Version Game ID
 #ifdef HELLFIRE

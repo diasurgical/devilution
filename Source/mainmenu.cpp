@@ -131,8 +131,12 @@ static BOOL mainmenu_single_player()
 		        gszHero,
 #ifdef HELLFIRE
 		        &gnDifficulty,
+#if HELLFIRE_VERSION >= 101
 		        UseBardTest,
 		        UseBarbarianTest)) {
+#else
+		        UseBardTest)) {
+#endif
 #else
 		        &gnDifficulty)) {
 #endif
@@ -169,8 +173,12 @@ static BOOL mainmenu_multi_player()
 		        &dlgresult,
 #ifdef HELLFIRE
 		        gszHero,
+#if HELLFIRE_VERSION >= 101
 		        UseBardTest,
 		        UseBarbarianTest)) {
+#else
+		        UseBardTest)) {
+#endif
 #else
 		        gszHero)) {
 #endif

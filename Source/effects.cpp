@@ -272,7 +272,7 @@ TSFX sgSFX[] = {
 #endif
 	{ 0,                         "Sfx\\Towners\\Cow1.wav",      NULL },
 	{ 0,                         "Sfx\\Towners\\Cow2.wav",      NULL },
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	{ 0,                         "Sfx\\Towners\\Cow7.wav",      NULL },
 	{ 0,                         "Sfx\\Towners\\Cow8.wav",      NULL },
 #endif
@@ -991,6 +991,111 @@ TSFX sgSFX[] = {
 	{ sfx_STREAM | sfx_MONK,     "Sfx\\Misc\\blank.wav",        NULL },
 	{ sfx_STREAM | sfx_MONK,     "Sfx\\Misc\\blank.wav",        NULL },
 #endif
+#if defined(HELLFIRE) && HELLFIRE_VERSION < 101
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue01.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue02.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue03.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue04.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue05.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue06.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue07.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue08.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue09.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue10.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue11.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue12.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue13.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue14.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue15.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue16.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue17.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue18.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue19.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue20.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue21.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue22.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue23.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue24.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue25.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue26.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue27.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue28.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue29.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue30.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue31.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue32.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue33.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue34.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue35.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue36.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue37.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue38.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue39.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue40.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue41.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue42.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue43.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue44.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue45.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue46.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue47.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue48.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue49.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue50.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue51.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue52.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue53.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue54.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue55.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue56.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue57.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue58.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue59.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue60.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue61.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue62.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue63.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue64.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue65.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue66.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue67.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue68.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue69.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue69b.wav",    NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue70.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue71.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue72.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue73.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue74.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue75.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue76.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue77.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue78.wav",     NULL },
+	{ sfx_ROGUE,                 "Sfx\\Rogue\\Rogue79.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue80.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue81.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue82.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue83.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue84.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue85.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue86.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue87.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue88.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue89.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue90.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue91.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue92.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue93.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue94.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue95.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue96.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue97.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue98.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue99.wav",     NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue100.wav",    NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue101.wav",    NULL },
+	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue102.wav",    NULL },
+#endif
 #ifndef SPAWN
 	{ sfx_STREAM,                "Sfx\\Narrator\\Nar01.wav",    NULL },
 	{ sfx_STREAM,                "Sfx\\Narrator\\Nar02.wav",    NULL },
@@ -1341,6 +1446,10 @@ static int RndSFX(int psfx)
 #ifdef HELLFIRE
 	else if (psfx == PS_MONK69)
 		nRand = 2;
+#if HELLFIRE_VERSION < 101
+	else if (psfx == PS_BARD69)
+		nRand = 2;
+#endif
 #endif
 	else if (psfx == PS_SWING)
 		nRand = 2;
@@ -1472,8 +1581,10 @@ void sound_init()
 		mask = sfx_MONK;
 	} else if (plr[myplr]._pClass == PC_BARD) {
 		mask = sfx_ROGUE;
+#if HELLFIRE_VERSION >= 101
 	} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 		mask = sfx_WARRIOR;
+#endif
 #endif
 	} else {
 		app_fatal("effects:1");

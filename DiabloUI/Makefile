@@ -57,6 +57,13 @@ hellfrui.lib: hellfrui.obj
 hellfrui.obj: hellfrui.cpp diabloui.h
 	$(CL) $(filter-out /YX /Gm,$(CFLAGS)) /Fo$@ $<
 
+# Hellfire 1.00's hellfrui.dll: the hero dialogs take no Barbarian flag
+hellfrui100.lib: hellfrui100.obj
+	$(VC5_LINK) $^ /nologo /dll /subsystem:windows /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /def:"hellfrui.def" /out:hellfrui100.dll
+
+hellfrui100.obj: hellfrui.cpp diabloui.h
+	$(CL) $(filter-out /YX /Gm,$(CFLAGS)) /D HELLFIRE_VERSION=100 /Fo$@ $<
+
 ../3rdParty/Storm/storm.lib:
 	make -C ../3rdParty/Storm
 
@@ -64,6 +71,6 @@ hellfrui.obj: hellfrui.cpp diabloui.h
 	$(CL) $(CFLAGS) /Fo$@ $<
 
 clean:
-	@$(RM) -v $(DIABLOUI_OBJS) diabloui.{exp,lib,dll} hellfrui.{obj,exp,lib,dll} vc50.{idb,pch,pdb}
+	@$(RM) -v $(DIABLOUI_OBJS) diabloui.{exp,lib,dll} hellfrui.{obj,exp,lib,dll} hellfrui100.{obj,exp,lib,dll} vc50.{idb,pch,pdb}
 
 .PHONY: clean all

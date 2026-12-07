@@ -1086,8 +1086,10 @@ void InitObjects()
 					sp_id = TEXT_HBLINDING;
 				} else if (plr[myplr]._pClass == PC_BARD) {
 					sp_id = TEXT_BBLINDING;
+#if HELLFIRE_VERSION >= 101
 				} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 					sp_id = TEXT_BLINDING;
+#endif
 #endif
 				}
 				quests[Q_BLIND]._qmsg = sp_id;
@@ -1109,8 +1111,10 @@ void InitObjects()
 					sp_id = TEXT_HBLOODY;
 				} else if (plr[myplr]._pClass == PC_BARD) {
 					sp_id = TEXT_BBLOODY;
+#if HELLFIRE_VERSION >= 101
 				} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 					sp_id = TEXT_BLOODY;
+#endif
 #endif
 				}
 				quests[Q_BLOOD]._qmsg = sp_id;
@@ -1136,8 +1140,10 @@ void InitObjects()
 					sp_id = TEXT_HBLOODWAR;
 				} else if (plr[myplr]._pClass == PC_BARD) {
 					sp_id = TEXT_BBLOODWAR;
+#if HELLFIRE_VERSION >= 101
 				} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 					sp_id = TEXT_BLOODWAR;
+#endif
 #endif
 				}
 				quests[Q_WARLORD]._qmsg = sp_id;
@@ -1687,8 +1693,10 @@ void AddCryptObject(int i, int a2)
 				object[i]._oVar2 = 326;
 			} else if (plr[myplr]._pClass == PC_BARD) {
 				object[i]._oVar2 = 335;
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				object[i]._oVar2 = 323;
+#endif
 			}
 			break;
 		case 7:
@@ -1702,8 +1710,10 @@ void AddCryptObject(int i, int a2)
 				object[i]._oVar2 = 327;
 			} else if (plr[myplr]._pClass == PC_BARD) {
 				object[i]._oVar2 = 336;
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				object[i]._oVar2 = 324;
+#endif
 			}
 			break;
 		case 8:
@@ -1717,8 +1727,10 @@ void AddCryptObject(int i, int a2)
 				object[i]._oVar2 = 328;
 			} else if (plr[myplr]._pClass == PC_BARD) {
 				object[i]._oVar2 = 337;
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				object[i]._oVar2 = 325;
+#endif
 			}
 			break;
 		}
@@ -2140,9 +2152,15 @@ void Obj_BCrossDamage(int i)
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySfxLoc(PS_MONK68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			PlaySfxLoc(PS_ROGUE68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
+#else
+			PlaySfxLoc(PS_BARD68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySfxLoc(PS_WARR68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
+#endif
 #endif
 #endif
 		}
@@ -2554,8 +2572,8 @@ void OperateL1RDoor(int pnum, int oi, DIABOOL sendflag)
 			PlaySfxLoc(IS_CRCLOS, xp, object[oi]._oy);
 	}
 	BOOLEAN dok = dMonster[xp][yp] == 0;
-	dok = dok && dItem[xp][yp] == 0;
-	dok = dok && dDead[xp][yp] == 0;
+	dok = dok HFAND(dItem[xp][yp] == 0);
+	dok = dok HFAND(dDead[xp][yp] == 0);
 	if (dok) {
 #else
 	if (!deltaload)
@@ -2662,8 +2680,8 @@ void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 			PlaySfxLoc(IS_CRCLOS, xp, object[oi]._oy);
 	}
 	BOOLEAN dok = dMonster[xp][yp] == 0;
-	dok = dok && dItem[xp][yp] == 0;
-	dok = dok && dDead[xp][yp] == 0;
+	dok = dok HFAND(dItem[xp][yp] == 0);
+	dok = dok HFAND(dDead[xp][yp] == 0);
 	if (dok) {
 #else
 	if (!deltaload)
@@ -3179,8 +3197,10 @@ void OperateSChambBk(int pnum, int i)
 			textdef = TEXT_HBONER;
 		} else if (plr[myplr]._pClass == PC_BARD) {
 			textdef = TEXT_BBONER;
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			textdef = TEXT_BONER;
+#endif
 #endif
 		}
 		quests[Q_SCHAMB]._qmsg = textdef;
@@ -3264,9 +3284,15 @@ void OperateMushPatch(int pnum, int i)
 			} else if (plr[myplr]._pClass == PC_MONK) {
 				PlaySFX(PS_MONK13);
 			} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 				PlaySFX(PS_ROGUE13);
+#else
+				PlaySFX(PS_BARD13);
+#endif
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				PlaySFX(PS_WARR13);
+#endif
 #endif
 #endif
 			}
@@ -3303,9 +3329,15 @@ void OperateInnSignChest(int pnum, int i)
 			} else if (plr[myplr]._pClass == PC_MONK) {
 				PlaySFX(PS_MONK24);
 			} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 				PlaySFX(PS_ROGUE24);
+#else
+				PlaySFX(PS_BARD24);
+#endif
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				PlaySFX(PS_WARR24);
+#endif
 #endif
 #endif
 			}
@@ -3355,12 +3387,18 @@ void OperateSlainHero(int pnum, int i, DIABOOL sendmsg)
 #ifndef SPAWN
 			} else if (plr[pnum]._pClass == PC_BARD) {
 				CreateMagicWeapon(object[i]._ox, object[i]._oy, ITYPE_SWORD, ICURS_BASTARD_SWORD, FALSE, TRUE);
+#if HELLFIRE_VERSION >= 101
 				PlaySfxLoc(PS_ROGUE9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
+#else
+				PlaySfxLoc(PS_BARD9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
 #endif
+#endif
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 				CreateMagicWeapon(object[i]._ox, object[i]._oy, ITYPE_AXE, ICURS_BATTLE_AXE, FALSE, TRUE);
 #ifndef SPAWN
 				PlaySfxLoc(PS_WARR9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
+#endif
 #endif
 #endif
 			}
@@ -4159,9 +4197,11 @@ void OperateShrine(int pnum, int i, int sType)
 		case PC_SORCERER:
 			ModifyPlrMag(myplr, 2);
 			break;
+#if HELLFIRE_VERSION >= 101
 		case PC_BARBARIAN:
 			ModifyPlrVit(myplr, 2);
 			break;
+#endif
 		case PC_MONK:
 			ModifyPlrStr(myplr, 1);
 			ModifyPlrDex(myplr, 1);

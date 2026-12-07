@@ -33,7 +33,9 @@ extern BOOLEAN UseTheoQuest;
 extern BOOLEAN UseCowFarmer;
 extern BOOLEAN UseNestArt;
 extern BOOLEAN UseBardTest;
+#if HELLFIRE_VERSION >= 101
 extern BOOLEAN UseBarbarianTest;
+#endif
 extern BOOLEAN UseMultiTest;
 #endif
 extern BYTE sgbMouseDown;

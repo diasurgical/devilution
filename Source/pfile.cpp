@@ -548,8 +548,10 @@ static char pfile_get_player_class(unsigned int player_class_nr)
 		pc_class = PC_MONK;
 	else if (player_class_nr == 4)
 		pc_class = PC_BARD;
+#if HELLFIRE_VERSION >= 101
 	else if (player_class_nr == 5)
 		pc_class = PC_BARBARIAN;
+#endif
 #endif
 	else
 		pc_class = PC_SORCERER;
@@ -568,8 +570,10 @@ static BYTE game_2_ui_class(const PlayerStruct *p)
 		uiclass = UI_MONK;
 	else if (p->_pClass == PC_BARD)
 		uiclass = UI_BARD;
+#if HELLFIRE_VERSION >= 101
 	else if (p->_pClass == PC_BARBARIAN)
 		uiclass = UI_BARBARIAN;
+#endif
 #endif
 	else
 		uiclass = UI_SORCERER;

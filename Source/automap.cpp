@@ -724,7 +724,7 @@ void DrawAutomap()
 		sy += AmLine32;
 	}
 	DrawAutomapPlr();
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if (AutoMapShowItems)
 		SearchAutomapItem();
 #endif

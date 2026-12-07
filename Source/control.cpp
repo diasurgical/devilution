@@ -1396,8 +1396,10 @@ void InitControlPan()
 		SpellPages[0][0] = SPL_SEARCH;
 	} else if (plr[myplr]._pClass == PC_BARD) {
 		SpellPages[0][0] = SPL_IDENTIFY;
+#if HELLFIRE_VERSION >= 101
 	} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 		SpellPages[0][0] = SPL_BLODBOIL;
+#endif
 #endif
 	}
 	pQLogCel = LoadFileInMem("Data\\Quest.CEL", NULL);
@@ -1881,7 +1883,7 @@ void DrawInfoBox()
 			infoclr = COL_GOLD;
 			strcpy(infostr, plr[pcursplr]._pName);
 			ClearPanel();
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 			sprintf(tempstr, "%s, Level : %i", ClassStrTbl[plr[pcursplr]._pClass], plr[pcursplr]._pLevel);
 #else
 			sprintf(tempstr, "Level : %i", plr[pcursplr]._pLevel);
@@ -1991,7 +1993,7 @@ void DrawChr()
 	CelDraw(SCREEN_X, 351 + SCREEN_Y, pChrPanel, 1, 320);
 	ADD_PlrStringXY(20, 32, 151, plr[myplr]._pName, COL_WHITE);
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	ADD_PlrStringXY(168, 32, 299, ClassStrTbl[plr[myplr]._pClass], COL_WHITE);
 #else
 	if (plr[myplr]._pClass == PC_WARRIOR) {
@@ -2001,6 +2003,12 @@ void DrawChr()
 		ADD_PlrStringXY(168, 32, 299, "Rogue", COL_WHITE);
 	} else if (plr[myplr]._pClass == PC_SORCERER) {
 		ADD_PlrStringXY(168, 32, 299, "Sorceror", COL_WHITE);
+#endif
+#ifdef HELLFIRE
+	} else if (plr[myplr]._pClass == PC_MONK) {
+		ADD_PlrStringXY(168, 32, 299, "Monk", COL_WHITE);
+	} else if (plr[myplr]._pClass == PC_BARD) {
+		ADD_PlrStringXY(168, 32, 299, "Bard", COL_WHITE);
 #endif
 	}
 #endif

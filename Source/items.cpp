@@ -835,7 +835,7 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 #endif
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if ((plr[p]._pSpellFlags & 2) == 2) {
 		sadd += 2 * plr[p]._pLevel;
 		dadd += plr[p]._pLevel + plr[p]._pLevel / 2;
@@ -916,12 +916,17 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 		}
 	} else if (plr[p]._pClass == PC_BARD) {
 		if (plr[p].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_SWORD || plr[p].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_SWORD)
+#if HELLFIRE_VERSION >= 101
 			plr[p]._pDamageMod = plr[p]._pLevel * (plr[p]._pStrength + plr[p]._pDexterity) / 150;
+#else
+			plr[p]._pDamageMod = plr[p]._pLevel * (plr[p]._pStrength + plr[p]._pDexterity) / 200;
+#endif
 		else if (plr[p].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_BOW || plr[p].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_BOW) {
 			plr[p]._pDamageMod = plr[p]._pLevel * (plr[p]._pStrength + plr[p]._pDexterity) / 250;
 		} else {
 			plr[p]._pDamageMod = plr[p]._pLevel * plr[p]._pStrength / 100;
 		}
+#if HELLFIRE_VERSION >= 101
 	} else if (plr[p]._pClass == PC_BARBARIAN) {
 
 		if (plr[p].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_AXE || plr[p].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_AXE) {
@@ -943,6 +948,7 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 			plr[p]._pDamageMod += plr[p]._pLevel * plr[p]._pVitality / 100;
 		}
 		plr[p]._pIAC += plr[p]._pLevel / 4;
+#endif
 	}
 #endif
 	else {
@@ -963,6 +969,7 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 	plr[p]._pIEnAc = enac;
 
 #ifdef HELLFIRE
+#if HELLFIRE_VERSION >= 101
 	if (plr[p]._pClass == PC_BARBARIAN) {
 		mr += plr[p]._pLevel;
 		fr += plr[p]._pLevel;
@@ -975,6 +982,7 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 		lr -= plr[p]._pLevel;
 	}
 #endif
+#endif
 
 	if (iflgs & ISPL_ALLRESZERO) {
 		// reset resistances to zero if the respective special effect is active
@@ -985,7 +993,7 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 
 	if (mr > MAXRESIST)
 		mr = MAXRESIST;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	else if (mr < 0)
 		mr = 0;
 #endif
@@ -993,7 +1001,7 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 
 	if (fr > MAXRESIST)
 		fr = MAXRESIST;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	else if (fr < 0)
 		fr = 0;
 #endif
@@ -1001,7 +1009,7 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 
 	if (lr > MAXRESIST)
 		lr = MAXRESIST;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	else if (lr < 0)
 		lr = 0;
 #endif
@@ -1010,11 +1018,13 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 	if (plr[p]._pClass == PC_WARRIOR) {
 		vadd <<= 1;
 	}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	else if (plr[p]._pClass == PC_BARBARIAN) {
 		vadd += vadd;
 		vadd += (vadd >> 2);
 	} else if (plr[p]._pClass == PC_ROGUE || plr[p]._pClass == PC_MONK || plr[p]._pClass == PC_BARD) {
+#elif defined(HELLFIRE)
+	if (plr[p]._pClass == PC_ROGUE || plr[p]._pClass == PC_MONK || plr[p]._pClass == PC_BARD) {
 #else
 	if (plr[p]._pClass == PC_ROGUE) {
 #endif
@@ -1025,14 +1035,16 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 	if (plr[p]._pClass == PC_SORCERER) {
 		madd <<= 1;
 	}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if (plr[p]._pClass == PC_ROGUE || plr[p]._pClass == PC_MONK) {
+#elif defined(HELLFIRE)
+	if (plr[p]._pClass == PC_ROGUE || plr[p]._pClass == PC_MONK || plr[p]._pClass == PC_BARD) {
 #else
 	if (plr[p]._pClass == PC_ROGUE) {
 #endif
 		madd += madd >> 1;
 	}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	else if (plr[p]._pClass == PC_BARD) {
 		madd += (madd >> 2) + (madd >> 1);
 	}
@@ -1184,12 +1196,12 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 		if (missile[mi]._mitype == MIS_MANASHIELD && missile[mi]._misource == p) {
 			missile[mi]._miVar1 = plr[p]._pHitPoints;
 			missile[mi]._miVar2 = plr[p]._pHPBase;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 			break;
 #endif
 		}
 	}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if (plr[p].InvBody[INVLOC_AMULET]._itype == ITYPE_NONE || plr[p].InvBody[INVLOC_AMULET].IDidx != IDI_AURIC) {
 		int half = MaxGold;
 		MaxGold = auricGold / 2;
@@ -1198,6 +1210,16 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 			StripTopGold(p);
 	} else {
 		MaxGold = auricGold;
+	}
+#elif defined(HELLFIRE)
+	if (plr[p].InvBody[INVLOC_AMULET]._itype != ITYPE_NONE && plr[p].InvBody[INVLOC_AMULET].IDidx == IDI_AURIC) {
+		MaxGold = GOLD_MAX_LIMIT * 2;
+	} else {
+		int half = MaxGold;
+		MaxGold = GOLD_MAX_LIMIT;
+
+		if (half != MaxGold)
+			StripTopGold(p);
 	}
 #endif
 
@@ -1611,6 +1633,7 @@ void CreatePlrItems(int p)
 		SetPlrHandItem(&plr[p].SpdList[1], IDI_HEAL);
 		GetPlrHandSeed(&plr[p].SpdList[1]);
 		break;
+#if HELLFIRE_VERSION >= 101
 	case PC_BARBARIAN:
 		SetPlrHandItem(&plr[p].InvBody[INVLOC_HAND_LEFT], 139); // TODO: add more enums to items
 		GetPlrHandSeed(&plr[p].InvBody[INVLOC_HAND_LEFT]);
@@ -1623,6 +1646,7 @@ void CreatePlrItems(int p)
 		SetPlrHandItem(&plr[p].SpdList[1], IDI_HEAL);
 		GetPlrHandSeed(&plr[p].SpdList[1]);
 		break;
+#endif
 #endif
 	}
 
@@ -2079,12 +2103,21 @@ void GetItemAttrs(int i, int idata, int lvl)
 
 	itemlevel = items_get_currlevel();
 	if (item[i]._itype == ITYPE_GOLD) {
+#if HELLFIRE_VERSION >= 101
 		if (gnDifficulty == DIFF_NORMAL)
 			rndv = 5 * itemlevel + random_(21, 10 * itemlevel);
 		else if (gnDifficulty == DIFF_NIGHTMARE)
 			rndv = 5 * (itemlevel + 16) + random_(21, 10 * (itemlevel + 16));
 		else if (gnDifficulty == DIFF_HELL)
 			rndv = 5 * (itemlevel + 32) + random_(21, 10 * (itemlevel + 32));
+#else
+		if (gnDifficulty == DIFF_NORMAL)
+			rndv = 5 * itemlevel + random_(21, 10 * itemlevel);
+		if (gnDifficulty == DIFF_NIGHTMARE)
+			rndv = 5 * (itemlevel + 16) + random_(21, 10 * (itemlevel + 16));
+		if (gnDifficulty == DIFF_HELL)
+			rndv = 5 * (itemlevel + 32) + random_(21, 10 * (itemlevel + 32));
+#endif
 #endif
 		if (leveltype == DTYPE_HELL)
 			rndv += rndv >> 3;
@@ -4131,7 +4164,7 @@ void PrintItemPower(char plidx, ItemStruct *x)
 	case IPL_SPLLVLADD:
 		if (x->_iSplLvlAdd == 1)
 			strcpy(tempstr, "spells are increased 1 level");
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		else if (x->_iSplLvlAdd > 1)
 			sprintf(tempstr, "spells are increased %i levels", x->_iSplLvlAdd);
 		else if (x->_iSplLvlAdd == -1)
@@ -4141,7 +4174,7 @@ void PrintItemPower(char plidx, ItemStruct *x)
 		if (x->_iSplLvlAdd < 1) // BUGFIX: should be `x->_iSplLvlAdd == -1`, not `x->_iSplLvlAdd < 1`.
 #endif
 			strcpy(tempstr, "spells are decreased 1 level");
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		else if (x->_iSplLvlAdd < -1)
 			sprintf(tempstr, "spells are decreased %i levels", -x->_iSplLvlAdd);
 		else if (x->_iSplLvlAdd == 0)
@@ -4703,8 +4736,10 @@ void UseItem(int p, int Mid, int spl)
 	case IMISC_FOOD:
 		j = plr[p]._pMaxHP >> 8;
 		l = ((j >> 1) + random_(39, j)) << 6;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (plr[p]._pClass == PC_WARRIOR || plr[p]._pClass == PC_BARBARIAN)
+#elif defined(HELLFIRE)
+		if (plr[p]._pClass == PC_WARRIOR)
 #else
 		if (plr[p]._pClass == PC_WARRIOR)
 #endif
@@ -4781,8 +4816,10 @@ void UseItem(int p, int Mid, int spl)
 	case IMISC_REJUV:
 		j = plr[p]._pMaxHP >> 8;
 		l = ((j >> 1) + random_(39, j)) << 6;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (plr[p]._pClass == PC_WARRIOR || plr[p]._pClass == PC_BARBARIAN)
+#elif defined(HELLFIRE)
+		if (plr[p]._pClass == PC_WARRIOR)
 #else
 		if (plr[p]._pClass == PC_WARRIOR)
 #endif
@@ -5288,7 +5325,7 @@ BOOL WitchItemOk(int i)
 	BOOL rv;
 
 	rv = FALSE;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if (AllItemsList[i].itype == ITYPE_MISC || AllItemsList[i].itype == ITYPE_STAFF)
 		rv = TRUE;
 	if (AllItemsList[i].iMiscId == IMISC_MANA || AllItemsList[i].iMiscId == IMISC_FULLMANA)
@@ -5316,6 +5353,10 @@ BOOL WitchItemOk(int i)
 		rv = FALSE;
 	if (AllItemsList[i].iMiscId == IMISC_HEAL)
 		rv = FALSE;
+#ifdef HELLFIRE
+	if (AllItemsList[i].iMiscId > IMISC_OILFIRST && AllItemsList[i].iMiscId < IMISC_OILLAST)
+		rv = FALSE;
+#endif
 	if (AllItemsList[i].iSpell == SPL_RESURRECT && gbMaxPlayers == 1)
 		rv = FALSE;
 	if (AllItemsList[i].iSpell == SPL_HEALOTHER && gbMaxPlayers == 1)
@@ -5392,7 +5433,7 @@ void SpawnWitch(int lvl)
 	int idata, maxlvl;
 
 	j = 3;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	iCnt = random_(51, WITCH_ITEMS - 10) + 10;
 	int books = random_(3, 4);
 #endif
@@ -5410,7 +5451,7 @@ void SpawnWitch(int lvl)
 	witchitem[2]._iCreateInfo = lvl;
 	witchitem[2]._iStatFlag = TRUE;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	int bCnt;
 	for (i = 114, bCnt = 0; i <= 117 && bCnt < books; ++i) {
 		if (WitchItemOk(i)
@@ -5429,6 +5470,23 @@ void SpawnWitch(int lvl)
 			bCnt++;
 		}
 	}
+#elif defined(HELLFIRE)
+	for (i = 0; AllItemsList[i].iLoc != ILOC_INVALID; i++) {
+		if (AllItemsList[i].iMiscId == IMISC_BOOK
+		    && AllItemsList[i].iRnd != IDROP_NEVER
+		    && WitchItemOk(i)
+		    && lvl >= AllItemsList[i].iMinMLvl
+		    && random_(3, 2) == 0) {
+			GetItemAttrs(0, i, lvl);
+			witchitem[j] = item[0];
+			witchitem[j]._iCreateInfo = lvl | CF_WITCH;
+			witchitem[j]._iIdentified = TRUE;
+			WitchBookLevel(j);
+			witchitem[j]._iStatFlag = StoreStatOk(&witchitem[j]);
+			j++;
+		}
+	}
+	iCnt = random_(51, WITCH_ITEMS - 10) + 10;
 #else
 	iCnt = random_(51, 8) + 10;
 #endif
@@ -5563,7 +5621,11 @@ void SpawnBoy(int lvl)
 
 			count++;
 
+#if HELLFIRE_VERSION >= 101
 			if (count < 200) {
+#else
+			if (count < 150) {
+#endif
 				switch (pc) {
 				case PC_WARRIOR:
 					if (itemType == ITYPE_BOW || itemType == ITYPE_STAFF)
@@ -5585,10 +5647,12 @@ void SpawnBoy(int lvl)
 					if (itemType == ITYPE_AXE || itemType == ITYPE_MACE || itemType == ITYPE_STAFF)
 						ivalue = INT_MAX;
 					break;
+#if HELLFIRE_VERSION >= 101
 				case PC_BARBARIAN:
 					if (itemType == ITYPE_BOW || itemType == ITYPE_STAFF)
 						ivalue = INT_MAX;
 					break;
+#endif
 				}
 			}
 		} while ((item[0]._iIvalue > BOY_MAX_VALUE
@@ -5831,7 +5895,7 @@ void RecreateWitchItem(int ii, int idx, int lvl, int iseed)
 	if (idx == IDI_MANA || idx == IDI_FULLMANA || idx == IDI_PORTAL) {
 		GetItemAttrs(ii, idx, lvl);
 	} else {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (idx >= 114 && idx <= 117) {
 			SetRndSeed(iseed);
 			volatile int hi_predelnik = random_(0, 1);
@@ -5850,7 +5914,9 @@ void RecreateWitchItem(int ii, int idx, int lvl, int iseed)
 			if (iblvl != -1)
 #ifdef HELLFIRE
 				GetItemBonus(ii, itype, iblvl >> 1, iblvl, TRUE, TRUE);
+#if HELLFIRE_VERSION >= 101
 		}
+#endif
 #else
 			GetItemBonus(ii, itype, iblvl >> 1, iblvl, TRUE);
 #endif

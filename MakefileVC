@@ -90,7 +90,9 @@ ifneq ($(filter 100 102 103 104,$(VERSION)),)
 	VC42_BUILD = 1
 endif
 
-ifeq ($(HELLFIRE),1)
+ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
+	UI_LIB = DiabloUI/hellfrui100.lib
+else ifeq ($(HELLFIRE),1)
 	UI_LIB = DiabloUI/hellfrui.lib
 else ifeq ($(VC42_BUILD),1)
 	UI_LIB = vc42lib/diabloui.lib
@@ -337,6 +339,9 @@ DiabloUI/diabloui.lib:
 
 DiabloUI/hellfrui.lib: DiabloUI/hellfrui.cpp DiabloUI/hellfrui.def DiabloUI/diabloui.h
 	make -C DiabloUI hellfrui.lib
+
+DiabloUI/hellfrui100.lib: DiabloUI/hellfrui.cpp DiabloUI/hellfrui.def DiabloUI/diabloui.h
+	make -C DiabloUI hellfrui100.lib
 
 3rdParty/Storm/storm.lib:
 	make -C 3rdParty/Storm

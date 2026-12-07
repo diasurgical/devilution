@@ -40,7 +40,7 @@ BOOL TryInvPut();
 void DrawInvMsg(const char *msg);
 int InvPutItem(int pnum, int x, int y);
 int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, int Id, int dur, int mdur, int ch, int mch, int ivalue, DWORD ibuff
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
     ,
     int to_hit, int max_dam, int min_str, int min_mag, int min_dex, int ac
 #endif

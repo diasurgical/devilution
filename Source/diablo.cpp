@@ -54,7 +54,9 @@ BOOLEAN UseTheoQuest = 0;
 BOOLEAN UseCowFarmer = 0;
 BOOLEAN UseNestArt = 0;
 BOOLEAN UseBardTest = 0;
+#if HELLFIRE_VERSION >= 101
 BOOLEAN UseBarbarianTest = 0;
+#endif
 BOOLEAN UseMultiTest = 0;
 #endif
 int debugmonsttypes = 0;
@@ -188,12 +190,14 @@ static void diablo_parse_flags(char *args)
 			args += strlen(mt);
 			continue;
 		}
+#if HELLFIRE_VERSION >= 101
 		char bb[] = "Barbariantest";
 		if (_strnicmp(bb, args, strlen(bb)) == 0) {
 			UseBarbarianTest = TRUE;
 			args += strlen(bb);
 			continue;
 		}
+#endif
 #endif
 		c = tolower(*args);
 		args++;

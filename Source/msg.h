@@ -39,7 +39,7 @@ void NetSendCmdChItem(BOOL bHiPri, BYTE bLoc);
 void NetSendCmdDelItem(BOOL bHiPri, BYTE bLoc);
 void NetSendCmdDItem(BOOL bHiPri, int ii);
 void NetSendCmdDamage(BOOL bHiPri, BYTE bPlr, DWORD dwDam);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 void NetSendCmdMonDmg(BOOL bHiPri, WORD bMon, DWORD dwDam);
 #endif
 void NetSendCmdString(int pmask, const char *pszStr);

@@ -81,7 +81,11 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	for (i = 0; i <= 36; i++) // Should be MAX_SPELLS-1 but set to 36 to make save games compatible
 		pPack->pSplLvl[i] = pPlayer->_pSplLvl[i];
 	char *p = pPack->pSplLvl2;
+#if HELLFIRE_VERSION >= 101
 	for (i = 37; i < 47; i++)
+#else
+	for (i = 37; i < MAX_SPELLS; i++)
+#endif
 		p[i - 37] = pPlayer->_pSplLvl[i];
 #else
 	for (i = 0; i < MAX_SPELLS; i++)
@@ -135,7 +139,9 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	}
 
 #ifdef HELLFIRE
+#if HELLFIRE_VERSION >= 101
 	pPack->wReflections = pPlayer->wReflections;
+#endif
 	pPack->pDiabloKillLevel = pPlayer->pDiabloKillLevel;
 	pPack->pDifficulty = pPlayer->pDifficulty;
 	pPack->pDamAcFlags = pPlayer->pDamAcFlags;
@@ -258,7 +264,11 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	for (i = 0; i <= 36; i++) // Should be MAX_SPELLS-1 but set to 36 to make save games compatible
 		pPlayer->_pSplLvl[i] = pPack->pSplLvl[i];
 	char *p = pPack->pSplLvl2;
+#if HELLFIRE_VERSION >= 101
 	for (i = 37; i < 47; i++)
+#else
+	for (i = 37; i < MAX_SPELLS; i++)
+#endif
 		pPlayer->_pSplLvl[i] = p[i - 37];
 #else
 	for (i = 0; i < MAX_SPELLS; i++)
@@ -321,7 +331,7 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	}
 
 	CalcPlrInv(pnum, FALSE);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	pPlayer->wReflections = pPack->wReflections;
 #endif
 	pPlayer->pTownWarps = 0;

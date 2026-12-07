@@ -314,9 +314,15 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK82;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE82;
+#else
+			sfxdnum = PS_BARD82;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR82;
+#endif
 		}
 #endif
 		if (sendmsg)
@@ -336,9 +342,15 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK80;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE80;
+#else
+			sfxdnum = PS_BARD80;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR80;
+#endif
 		}
 #endif
 		if (sendmsg)
@@ -357,9 +369,15 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK61;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE61;
+#else
+			sfxdnum = PS_BARD61;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR61;
+#endif
 		}
 #endif
 	} else if (monster[m].mName == UniqMonst[UMT_ZHAR].mName) { //"Zhar the Mad"
@@ -376,9 +394,15 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK62;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE62;
+#else
+			sfxdnum = PS_BARD62;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR62;
+#endif
 		}
 #endif
 	} else if (monster[m].mName == UniqMonst[UMT_LAZURUS].mName && gbMaxPlayers != 1) { //"Arch-Bishop Lazarus"
@@ -408,9 +432,15 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK83;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE83;
+#else
+			sfxdnum = PS_BARD83;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR83;
+#endif
 		}
 #endif
 		if (sendmsg) {
@@ -436,9 +466,15 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK83;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE83;
+#else
+			sfxdnum = PS_BARD83;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR83;
+#endif
 		}
 #endif
 	} else if (monster[m].mName == UniqMonst[UMT_WARLORD].mName) { //"Warlord of Blood"
@@ -455,9 +491,15 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK94;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE94;
+#else
+			sfxdnum = PS_BARD94;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR94;
+#endif
 		}
 #endif
 	}

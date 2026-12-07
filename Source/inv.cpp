@@ -132,8 +132,10 @@ void InitInv()
 #endif
 	} else if (plr[myplr]._pClass == PC_BARD) {
 		pInvCels = LoadFileInMem("Data\\Inv\\Inv_rog.CEL", NULL);
+#if HELLFIRE_VERSION >= 101
 	} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 		pInvCels = LoadFileInMem("Data\\Inv\\Inv.CEL", NULL);
+#endif
 #endif
 	}
 
@@ -455,7 +457,7 @@ void DrawInv()
 		}
 
 		if (plr[myplr].InvBody[INVLOC_HAND_LEFT]._iLoc == ILOC_TWOHAND) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 			if (plr[myplr]._pClass != PC_BARBARIAN
 			    || plr[myplr].InvBody[INVLOC_HAND_LEFT]._itype != ITYPE_SWORD
 			        && plr[myplr].InvBody[INVLOC_HAND_LEFT]._itype != ITYPE_MACE) {
@@ -478,7 +480,7 @@ void DrawInv()
 #endif
 
 				nTrans = FALSE;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 			}
 #endif
 		}
@@ -879,7 +881,9 @@ BOOL GoldAutoPlace(int pnum)
 				plr[pnum]._pGold = CalculateGold(pnum);
 				done = TRUE;
 #ifdef HELLFIRE
+#if HELLFIRE_VERSION >= 101
 				plr[pnum].HoldItem._ivalue = 0;
+#endif
 			} else {
 				int max_gold = MaxGold;
 				if (plr[pnum].InvList[i]._ivalue < max_gold) {
@@ -887,12 +891,14 @@ BOOL GoldAutoPlace(int pnum)
 					plr[pnum].InvList[i]._ivalue = max_gold;
 					plr[pnum].InvList[i]._iCurs = ICURS_GOLD_LARGE;
 					plr[pnum].HoldItem._ivalue -= gold;
+#if HELLFIRE_VERSION >= 101
 					if (plr[pnum].HoldItem._ivalue < 0) {
 						plr[pnum].HoldItem._ivalue = 0;
 						done = TRUE;
 					}
 					GetPlrHandSeed(&plr[pnum].HoldItem);
 					control_set_gold_curs(pnum);
+#endif
 					plr[pnum]._pGold = CalculateGold(pnum);
 				}
 #endif
@@ -942,10 +948,14 @@ BOOL GoldAutoPlace(int pnum)
 					GetPlrHandSeed(&plr[pnum].HoldItem);
 					plr[pnum].InvList[ii]._ivalue = MaxGold;
 				} else {
+#if HELLFIRE_VERSION >= 101
 					plr[pnum].HoldItem._ivalue = 0;
+#endif
 					done = TRUE;
 					plr[pnum]._pGold = CalculateGold(pnum);
+#if HELLFIRE_VERSION >= 101
 					SetCursor_(CURSOR_HAND);
+#endif
 				}
 #else
 				plr[pnum]._pGold = CalculateGold(pnum);
@@ -964,7 +974,7 @@ BOOL WeaponAutoPlace(int pnum)
 		return FALSE;
 #endif
 	if (plr[pnum].HoldItem._iLoc != ILOC_TWOHAND
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	    || (plr[pnum]._pClass == PC_BARBARIAN && (plr[pnum].HoldItem._itype == ITYPE_SWORD || plr[pnum].HoldItem._itype == ITYPE_MACE))
 #endif
 	) {
@@ -1058,7 +1068,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 	if (plr[pnum].HoldItem._iLoc == il)
 		done = TRUE;
 	if (il == ILOC_ONEHAND && plr[pnum].HoldItem._iLoc == ILOC_TWOHAND) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (plr[pnum]._pClass == PC_BARBARIAN
 		    && (plr[pnum].HoldItem._itype == ITYPE_SWORD || plr[pnum].HoldItem._itype == ITYPE_MACE))
 			il = ILOC_ONEHAND;
@@ -1146,10 +1156,16 @@ void CheckInvPaste(int pnum, int mx, int my)
 			PlaySFX(PS_MONK13);
 #ifndef SPAWN
 		else if (plr[pnum]._pClass == PC_BARD)
+#if HELLFIRE_VERSION >= 101
 			PlaySFX(PS_ROGUE13);
+#else
+			PlaySFX(PS_BARD13);
 #endif
+#endif
+#if HELLFIRE_VERSION >= 101
 		else if (plr[pnum]._pClass == PC_BARBARIAN)
 			PlaySFX(PS_MAGE13);
+#endif
 #endif
 	}
 
@@ -1223,7 +1239,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 		}
 		if (plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_NONE) {
 			if ((plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_NONE || plr[pnum].InvBody[INVLOC_HAND_LEFT]._iLoc != ILOC_TWOHAND)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 			    || (plr[pnum]._pClass == PC_BARBARIAN && (plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_SWORD || plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_MACE))
 #endif
 			) {
@@ -1842,9 +1858,15 @@ void CheckQuestItem(int pnum)
 		else if (plr[pnum]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK95;
 		} else if (plr[pnum]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE95;
+#else
+			sfxdnum = PS_BARD95;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR95;
+#endif
 		}
 #endif
 #endif
@@ -1869,9 +1891,15 @@ void CheckQuestItem(int pnum)
 			else if (plr[myplr]._pClass == PC_MONK) {
 				sfxdnum = PS_MONK89;
 			} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 				sfxdnum = PS_ROGUE89;
+#else
+				sfxdnum = PS_BARD89;
+#endif
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				sfxdnum = PS_WARR89;
+#endif
 			}
 #endif
 		}
@@ -1891,9 +1919,15 @@ void CheckQuestItem(int pnum)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK88;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE88;
+#else
+			sfxdnum = PS_BARD88;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR88;
+#endif
 		}
 #endif
 	}
@@ -1917,9 +1951,15 @@ void CheckQuestItem(int pnum)
 			else if (plr[myplr]._pClass == PC_MONK) {
 				sfxdnum = PS_MONK87;
 			} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 				sfxdnum = PS_ROGUE87;
+#else
+				sfxdnum = PS_BARD87;
+#endif
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				sfxdnum = PS_WARR87;
+#endif
 			}
 #endif
 		}
@@ -1939,9 +1979,15 @@ void CheckQuestItem(int pnum)
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK91;
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE91;
+#else
+			sfxdnum = PS_BARD91;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR91;
+#endif
 #endif
 		}
 #endif
@@ -1964,10 +2010,16 @@ void CheckQuestItem(int pnum)
 			sfxdnum = PS_MONK79;
 #ifndef SPAWN
 		} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE79;
+#else
+			sfxdnum = PS_BARD79;
 #endif
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR79;
+#endif
 		}
 	}
 	if (plr[pnum].HoldItem.IDidx == IDI_NOTE1 || plr[pnum].HoldItem.IDidx == IDI_NOTE2 || plr[pnum].HoldItem.IDidx == IDI_NOTE3) {
@@ -1996,10 +2048,16 @@ void CheckQuestItem(int pnum)
 				sfxdnum = PS_MONK46;
 #ifndef SPAWN
 			} else if (plr[myplr]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 				sfxdnum = PS_ROGUE46;
+#else
+				sfxdnum = PS_BARD46;
 #endif
+#endif
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				sfxdnum = PS_WARR46;
+#endif
 			}
 			switch (idx) {
 			case IDI_NOTE1:
@@ -2047,7 +2105,7 @@ void InvGetItem(int pnum, int ii)
 	if (dItem[item[ii]._ix][item[ii]._iy] != 0) {
 		if (myplr == pnum && pcurs >= CURSOR_FIRSTITEM)
 			NetSendCmdPItem(TRUE, CMD_SYNCPUTITEM, plr[myplr]._px, plr[myplr]._py);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (item[ii]._iUid != 0)
 #endif
 			item[ii]._iCreateInfo &= ~CF_PREGEN;
@@ -2110,7 +2168,7 @@ void AutoGetItem(int pnum, int ii)
 			return;
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if (item[ii]._iUid != 0)
 #endif
 		item[ii]._iCreateInfo &= ~CF_PREGEN;
@@ -2252,10 +2310,16 @@ void AutoGetItem(int pnum, int ii)
 				PlaySFX(random_(0, 3) + PS_MONK14);
 #ifndef SPAWN
 			} else if (plr[pnum]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 				PlaySFX(random_(0, 3) + PS_ROGUE14);
+#else
+				PlaySFX(random_(0, 3) + PS_BARD14);
 #endif
+#endif
+#if HELLFIRE_VERSION >= 101
 			} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 				PlaySFX(random_(0, 3) + PS_WARR14);
+#endif
 #endif
 			}
 		}
@@ -2263,7 +2327,7 @@ void AutoGetItem(int pnum, int ii)
 		RespawnItem(ii, TRUE);
 		NetSendCmdPItem(TRUE, CMD_RESPAWNITEM, item[ii]._ix, item[ii]._iy);
 		plr[pnum].HoldItem._itype = ITYPE_NONE;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		NewCursor(CURSOR_HAND);
 #endif
 	}
@@ -2331,7 +2395,7 @@ void SyncGetItem(int x, int y, int idx, WORD ci, int iseed)
 #if VERSION >= 102
 				FindGetItem(idx, ci, iseed);
 #endif
-#if !defined(HELLFIRE) && VERSION >= 102
+#if (!defined(HELLFIRE) || HELLFIRE_VERSION < 101) && VERSION >= 102
 				/// ASSERT: assert(FindGetItem(idx,ci,iseed) == -1);
 				FindGetItem(idx, ci, iseed); /* todo: replace with above */
 #endif
@@ -2480,20 +2544,33 @@ int InvPutItem(int pnum, int x, int y)
 		yp = cursmy;
 		xp = cursmx;
 		if (plr[pnum].HoldItem._iCurs == ICURS_RUNE_BOMB && xp >= 79 && xp <= 82 && yp >= 61 && yp <= 64) {
+#if HELLFIRE_VERSION >= 101
 			NetSendCmdLocParam2(0, CMD_OPENHIVE, plr[pnum]._px, plr[pnum]._py, xx, yy);
 			quests[Q_FARMER]._qactive = QUEST_DONE;
 			if (gbMaxPlayers != 1) {
 				NetSendCmdQuest(TRUE, Q_FARMER);
 				return -1;
 			}
+#else
+			AddMissile(plr[pnum]._px, plr[pnum]._py, xx, yy, 0, MIS_HIVEEXP2, TARGET_MONSTERS, pnum, 0, 0);
+			TownOpenHive();
+			quests[Q_FARMER]._qactive = QUEST_DONE;
+#endif
 			return -1;
 		}
 		if (plr[pnum].HoldItem.IDidx == IDI_MAPOFDOOM && xp >= 35 && xp <= 38 && yp >= 20 && yp <= 24) {
+#if HELLFIRE_VERSION >= 101
 			NetSendCmd(FALSE, CMD_OPENCRYPT);
 			quests[Q_GRAVE]._qactive = QUEST_DONE;
 			if (gbMaxPlayers != 1) {
 				NetSendCmdQuest(TRUE, Q_GRAVE);
 			}
+#else
+			PlaySFX(IS_SARC);
+			quests[Q_GRAVE]._qactive = QUEST_DONE;
+			TownOpenGrave();
+			InitTownTriggers();
+#endif
 			return -1;
 		}
 	}
@@ -2524,7 +2601,7 @@ int InvPutItem(int pnum, int x, int y)
 }
 
 int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, int Id, int dur, int mdur, int ch, int mch, int ivalue, DWORD ibuff
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
     ,
     int to_hit, int max_dam, int min_str, int min_mag, int min_dex, int ac
 #endif
@@ -2603,7 +2680,7 @@ int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, in
 		item[ii]._iMaxDur = mdur;
 		item[ii]._iCharges = ch;
 		item[ii]._iMaxCharges = mch;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		item[ii]._iPLToHit = to_hit;
 		item[ii]._iMaxDam = max_dam;
 		item[ii]._iMinStr = min_str;
@@ -2669,7 +2746,7 @@ char CheckInvHLight()
 		pi = &p->InvBody[rv];
 	} else if (r >= SLOTXY_HAND_RIGHT_FIRST && r <= SLOTXY_HAND_RIGHT_LAST) {
 		pi = &p->InvBody[INVLOC_HAND_LEFT];
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (pi->_itype == ITYPE_NONE || pi->_iLoc != ILOC_TWOHAND
 		    || (p->_pClass == PC_BARBARIAN && (p->InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_SWORD || p->InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_MACE))) {
 #else
@@ -2862,9 +2939,15 @@ BOOL UseInvItem(int pnum, int cii)
 		else if (plr[pnum]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK95;
 		} else if (plr[pnum]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE95;
+#else
+			sfxdnum = PS_BARD95;
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR95;
+#endif
 		}
 #endif
 #endif
@@ -2885,10 +2968,16 @@ BOOL UseInvItem(int pnum, int cii)
 			sfxdnum = PS_MONK29;
 #ifndef SPAWN
 		} else if (plr[pnum]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			sfxdnum = PS_ROGUE29;
+#else
+			sfxdnum = PS_BARD29;
 #endif
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR29;
+#endif
 #endif
 		}
 		return TRUE;
@@ -2911,10 +3000,16 @@ BOOL UseInvItem(int pnum, int cii)
 			PlaySFX(PS_MONK13);
 #ifndef SPAWN
 		} else if (plr[pnum]._pClass == PC_BARD) {
+#if HELLFIRE_VERSION >= 101
 			PlaySFX(PS_ROGUE13);
+#else
+			PlaySFX(PS_BARD13);
 #endif
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 			PlaySFX(PS_WARR13);
+#endif
 #endif
 		}
 		return TRUE;

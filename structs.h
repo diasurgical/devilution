@@ -551,7 +551,7 @@ typedef struct CMonster {
 	TSnd *Snds[4][2];
 	int width;
 	int width2;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	int mMinHP;
 	int mMaxHP;
 #else
@@ -838,7 +838,7 @@ typedef struct TCmdGItem {
 	WORD wValue;
 	DWORD dwBuff;
 	int dwTime;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	WORD wToHit;
 	WORD wMaxDam;
 	BYTE bMinStr;
@@ -862,7 +862,7 @@ typedef struct TCmdPItem {
 	BYTE bMCh;
 	WORD wValue;
 	DWORD dwBuff;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	WORD wToHit;
 	WORD wMaxDam;
 	BYTE bMinStr;
@@ -894,7 +894,7 @@ typedef struct TCmdDamage {
 	DWORD dwDam;
 } TCmdDamage;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 typedef struct TCmdMonDamage {
 	BYTE bCmd;
 	WORD wMon;
@@ -950,7 +950,7 @@ typedef struct TSyncHeader {
 #if defined(HELLFIRE) || VERSION >= 102
 	BYTE bPInvId;
 #endif
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	WORD wToHit;
 	WORD wMaxDam;
 	BYTE bMinStr;
@@ -1158,7 +1158,11 @@ typedef struct TownerStruct {
 	int _tbtcnt;
 	int _tSelFlag;
 	BOOL _tMsgSaid;
+#if defined(HELLFIRE) && HELLFIRE_VERSION < 101
+	TNQ qsts[16];
+#else
 	TNQ qsts[MAXQUESTS];
+#endif
 	int _tSeed;
 	int _tVar1;
 	int _tVar2;

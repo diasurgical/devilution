@@ -913,10 +913,17 @@ else if (t == GetActiveTowner(TOWN_DEADGUY))
 #ifdef HELLFIRE
 		} else if (plr[p]._pClass == PC_MONK && !effect_is_playing(PS_MONK8)) {
 			PlaySFX(PS_MONK8);
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[p]._pClass == PC_BARD && !effect_is_playing(PS_ROGUE8)) {
 			PlaySFX(PS_ROGUE8);
+#else
+		} else if (plr[p]._pClass == PC_BARD && !effect_is_playing(PS_BARD8)) {
+			PlaySFX(PS_BARD8);
+#endif
+#if HELLFIRE_VERSION >= 101
 		} else if (plr[p]._pClass == PC_BARBARIAN && !effect_is_playing(PS_WARR8)) {
 			PlaySFX(PS_WARR8);
+#endif
 #endif
 		}
 #endif
@@ -1296,9 +1303,11 @@ else if (towner[t]._ttype == TOWN_FARMER)
 			else
 				PlaySFX(alltext[qt].sfxnr);
 		}
+#if HELLFIRE_VERSION >= 101
 		if (gbMaxPlayers != 1) {
 			NetSendCmdQuest(TRUE, Q_FARMER);
 		}
+#endif
 	}
 }
 else if (towner[t]._ttype == TOWN_COWFARM)
@@ -1382,9 +1391,11 @@ else if (towner[t]._ttype == TOWN_COWFARM)
 			else
 				PlaySFX(alltext[qt].sfxnr);
 		}
+#if HELLFIRE_VERSION >= 101
 		if (gbMaxPlayers != 1) {
 			NetSendCmdQuest(TRUE, Q_JERSEY);
 		}
+#endif
 	}
 }
 else if (towner[t]._ttype == TOWN_GIRL)
@@ -1437,9 +1448,11 @@ else if (towner[t]._ttype == TOWN_GIRL)
 				PlaySFX(alltext[qt].sfxnr);
 			}
 		}
+#if HELLFIRE_VERSION >= 101
 		if (gbMaxPlayers != 1) {
 			NetSendCmdQuest(TRUE, Q_GIRL);
 		}
+#endif
 	}
 #endif
 }

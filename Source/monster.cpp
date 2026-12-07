@@ -594,9 +594,9 @@ void InitMonster(int i, int rd, int mtype, int x, int y)
 	}
 
 	if (gnDifficulty == DIFF_NIGHTMARE) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		monster[i]._mmaxhp = 3 * monster[i]._mmaxhp + ((gbMaxPlayers != 1 ? 100 : 50) << 6);
-#elif VERSION < 107
+#elif defined(HELLFIRE) || VERSION < 107
 		monster[i]._mmaxhp = 3 * monster[i]._mmaxhp + 100;
 #else
 		monster[i]._mmaxhp = 3 * monster[i]._mmaxhp + 64;
@@ -613,13 +613,13 @@ void InitMonster(int i, int rd, int mtype, int x, int y)
 		monster[i].mArmorClass += 50;
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	else
 #endif
 	    if (gnDifficulty == DIFF_HELL) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		monster[i]._mmaxhp = 4 * monster[i]._mmaxhp + ((gbMaxPlayers != 1 ? 200 : 100) << 6);
-#elif VERSION < 107
+#elif defined(HELLFIRE) || VERSION < 107
 		monster[i]._mmaxhp = 4 * monster[i]._mmaxhp + 200;
 #else
 		monster[i]._mmaxhp = 4 * monster[i]._mmaxhp + 192;
@@ -907,9 +907,9 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 		Monst->_mgoal = MGOAL_INQUIRING;
 
 	if (gnDifficulty == DIFF_NIGHTMARE) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		Monst->_mmaxhp = 3 * Monst->_mmaxhp + ((gbMaxPlayers != 1 ? 100 : 50) << 6);
-#elif VERSION < 107
+#elif defined(HELLFIRE) || VERSION < 107
 		Monst->_mmaxhp = 3 * Monst->_mmaxhp + 100;
 #else
 		Monst->_mmaxhp = 3 * Monst->_mmaxhp + 64;
@@ -923,14 +923,14 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 		Monst->mMaxDamage2 = 2 * (Monst->mMaxDamage2 + 2);
 	}
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	else if (gnDifficulty == DIFF_HELL) {
 #else
 	if (gnDifficulty == DIFF_HELL) {
 #endif
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		Monst->_mmaxhp = 4 * Monst->_mmaxhp + ((gbMaxPlayers != 1 ? 200 : 100) << 6);
-#elif VERSION < 107
+#elif defined(HELLFIRE) || VERSION < 107
 		Monst->_mmaxhp = 4 * Monst->_mmaxhp + 200;
 #else
 		Monst->_mmaxhp = 4 * Monst->_mmaxhp + 192;
@@ -1819,7 +1819,7 @@ void M_StartHit(int i, int pnum, int dam)
 		monster[i].mWhoHit |= 1 << pnum;
 	if (pnum == myplr) {
 		delta_monster_hp(i, monster[i]._mhitpoints, currlevel);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		NetSendCmdMonDmg(FALSE, i, dam);
 #else
 		NetSendCmdParam2(FALSE, CMD_MONSTDAMAGE, i, dam);
@@ -1959,7 +1959,7 @@ void SpawnLoot(int i, BOOL sendmsg)
 void M2MStartHit(int mid, int i, int dam)
 {
 	if ((DWORD)mid >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("Invalid monster %d getting hit by monster", mid);
@@ -1967,7 +1967,7 @@ void M2MStartHit(int mid, int i, int dam)
 	}
 
 	if (monster[mid].MType == NULL) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("Monster %d \"%s\" getting hit by monster: MType NULL", mid, monster[mid].mName);
@@ -1978,7 +1978,7 @@ void M2MStartHit(int mid, int i, int dam)
 		monster[i].mWhoHit |= 1 << i; // BUGFIX Should be monster[mid].mWhoHit
 
 	delta_monster_hp(mid, monster[mid]._mhitpoints, currlevel);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	NetSendCmdMonDmg(FALSE, mid, dam);
 #else
 	NetSendCmdParam2(FALSE, CMD_MONSTDAMAGE, mid, dam);
@@ -2030,14 +2030,14 @@ void MonstStartKill(int i, int pnum, BOOL sendmsg)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MonstStartKill: Invalid monster %d", i);
 #endif
 	}
 	if (monster[i].MType == NULL) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MonstStartKill: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2103,13 +2103,13 @@ void M2MStartKill(int i, int mid)
 	int md;
 
 	if ((DWORD)i >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M2MStartKill: Invalid monster (attacker) %d", i);
 #endif
 	}
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if ((DWORD)mid >= MAXMONSTERS) {
 		return;
 #else
@@ -2118,7 +2118,7 @@ void M2MStartKill(int i, int mid)
 #endif
 	}
 	if (monster[i].MType == NULL) /// BUGFIX: should check `mid`
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M2MStartKill: Monster %d \"%s\" MType NULL", mid, monster[mid].mName);
@@ -2185,7 +2185,7 @@ void M2MStartKill(int i, int mid)
 void M_StartKill(int i, int pnum)
 {
 	if ((DWORD)i >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_StartKill: Invalid monster %d", i);
@@ -2207,7 +2207,7 @@ void M_StartKill(int i, int pnum)
 void M_SyncStartKill(int i, int x, int y, int pnum)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_SyncStartKill: Invalid monster %d", i);
@@ -2238,13 +2238,13 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 void M_StartFadein(int i, int md, BOOL backwards)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_StartFadein: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_StartFadein: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2270,13 +2270,13 @@ void M_StartFadein(int i, int md, BOOL backwards)
 void M_StartFadeout(int i, int md, BOOL backwards)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_StartFadeout: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_StartFadeout: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2303,13 +2303,13 @@ void M_StartHeal(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_StartHeal: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_StartHeal: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2328,7 +2328,7 @@ void M_ChangeLightOffset(int monst)
 	int lx, ly, _mxoff, _myoff, sign;
 
 	if ((DWORD)monst >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_ChangeLightOffset: Invalid monster %d", monst);
@@ -2364,13 +2364,13 @@ BOOL M_DoStand(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoStand: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoStand: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2395,13 +2395,13 @@ BOOL M_DoWalk(int i)
 	BOOL rv;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoWalk: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoWalk: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2450,13 +2450,13 @@ BOOL M_DoWalk2(int i)
 	BOOL rv;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoWalk2: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoWalk2: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2501,13 +2501,13 @@ BOOL M_DoWalk3(int i)
 	BOOL rv;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoWalk3: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoWalk3: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2556,14 +2556,14 @@ void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 	BOOL ret;
 
 	if ((DWORD)mid >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_TryM2MHit: Invalid monster %d", mid);
 #endif
 	}
 	if (monster[mid].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_TryM2MHit: Monster %d \"%s\" MType NULL", mid, monster[mid].mName);
@@ -2599,13 +2599,13 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 	int dir, misnum, blk, cur_ms_num, dam, blkper, dx, newx, mdam, new_hp, j, dy, hit, newy, ms_num, ac, hper;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_TryH2HHit: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_TryH2HHit: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -2795,20 +2795,20 @@ BOOL M_DoAttack(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoAttack: Invalid monster %d", i);
 #endif
 
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoAttack: Monster %d \"%s\" MType NULL", i, monster[i].mName);
 #endif
 	if (monster[i].MType == NULL) // BUGFIX: should check MData
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoAttack: Monster %d \"%s\" MData NULL", i, monster[i].mName);
@@ -2843,19 +2843,19 @@ BOOL M_DoRAttack(int i)
 	int multimissiles, mi;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoRAttack: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoRAttack: Monster %d \"%s\" MType NULL", i, monster[i].mName);
 #endif
 	if (monster[i].MType == NULL) // BUGFIX: should check MData
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoRAttack: Monster %d \"%s\" MData NULL", i, monster[i].mName);
@@ -2900,19 +2900,19 @@ BOOL M_DoRAttack(int i)
 BOOL M_DoRSpAttack(int i)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoRSpAttack: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoRSpAttack: Monster %d \"%s\" MType NULL", i, monster[i].mName);
 #endif
 	if (monster[i].MType == NULL) // BUGFIX: should check MData
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoRSpAttack: Monster %d \"%s\" MData NULL", i, monster[i].mName);
@@ -2960,19 +2960,19 @@ BOOL M_DoRSpAttack(int i)
 BOOL M_DoSAttack(int i)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoSAttack: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoSAttack: Monster %d \"%s\" MType NULL", i, monster[i].mName);
 #endif
 	if (monster[i].MType == NULL) // BUGFIX: should check MData
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoSAttack: Monster %d \"%s\" MData NULL", i, monster[i].mName);
@@ -2992,7 +2992,7 @@ BOOL M_DoSAttack(int i)
 BOOL M_DoFadein(int i)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoFadein: Invalid monster %d", i);
@@ -3014,7 +3014,7 @@ BOOL M_DoFadeout(int i)
 	int mt;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoFadeout: Invalid monster %d", i);
@@ -3043,7 +3043,7 @@ BOOL M_DoHeal(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoHeal: Invalid monster %d", i);
@@ -3077,7 +3077,7 @@ BOOL M_DoTalk(int i)
 	int tren;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoTalk: Invalid monster %d", i);
@@ -3151,7 +3151,7 @@ void M_Teleport(int i)
 	int k, j, x, y, _mx, _my, rx, ry;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_Teleport: Invalid monster %d", i);
@@ -3195,14 +3195,14 @@ void M_Teleport(int i)
 BOOL M_DoGotHit(int i)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoGotHit: Invalid monster %d", i);
 #endif
 
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoGotHit: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -3221,7 +3221,7 @@ void M_UpdateLeader(int i)
 	int ma, j;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_UpdateLeader: Invalid monster %d", i);
@@ -3254,8 +3254,10 @@ void DoEnding()
 	}
 
 #ifndef SPAWN
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_BARBARIAN) {
+#elif defined(HELLFIRE)
+	if (plr[myplr]._pClass == PC_WARRIOR) {
 #else
 	if (plr[myplr]._pClass == PC_WARRIOR) {
 #endif
@@ -3321,13 +3323,13 @@ BOOL M_DoDeath(int i)
 	int x, y;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoDeath: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoDeath: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -3369,13 +3371,13 @@ BOOL M_DoDeath(int i)
 BOOL M_DoSpStand(int i)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoSpStand: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoSpStand: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -3397,13 +3399,13 @@ BOOL M_DoDelay(int i)
 	int oFrame;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoDelay: Invalid monster %d", i);
 #endif
 	if (monster[i].MType == NULL)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoDelay: Monster %d \"%s\" MType NULL", i, monster[i].mName);
@@ -3428,7 +3430,7 @@ BOOL M_DoDelay(int i)
 BOOL M_DoStone(int i)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_DoStone: Invalid monster %d", i);
@@ -3447,7 +3449,7 @@ void M_WalkDir(int i, int md)
 	int mwi;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("M_WalkDir: Invalid monster %d", i);
@@ -3488,7 +3490,7 @@ void GroupUnity(int i)
 	BOOL clear;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("GroupUnity: Invalid monster %d", i);
@@ -3576,7 +3578,7 @@ BOOL M_PathWalk(int i)
 	(int, int, int);
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("M_PathWalk: Invalid monster %d", i);
@@ -3658,7 +3660,7 @@ void MAI_Zombie(int i)
 	int my, mx, md, v;
 
 	if ((DWORD)i >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Zombie: Invalid monster %d", i);
@@ -3706,7 +3708,7 @@ void MAI_SkelSd(int i)
 	int mx, my, x, y, md;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_SkelSd: Invalid monster %d", i);
@@ -3747,7 +3749,7 @@ BOOL MAI_Path(int i)
 	BOOL clear;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("MAI_Path: Invalid monster %d", i);
@@ -3796,7 +3798,7 @@ void MAI_Snake(int i)
 	int tmp;
 
 	if ((DWORD)i >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Snake: Invalid monster %d", i);
@@ -3921,7 +3923,7 @@ void MAI_Bat(int i)
 	int fx, fy, xd, yd;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Bat: Invalid monster %d", i);
@@ -3990,7 +3992,7 @@ void MAI_SkelBow(int i)
 
 	walking = FALSE;
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_SkelBow: Invalid monster %d", i);
@@ -4036,7 +4038,7 @@ void MAI_Fat(int i)
 	int mx, my, md, v;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Fat: Invalid monster %d", i);
@@ -4076,7 +4078,7 @@ void MAI_Sneak(int i)
 	int dist, v;
 
 	if ((DWORD)i >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Sneak: Invalid monster %d", i);
@@ -4153,7 +4155,7 @@ void MAI_Fireman(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Fireman: Invalid monster %d", i);
@@ -4228,7 +4230,7 @@ void MAI_Fallen(int i)
 	int m, ypos, x;
 
 	if ((DWORD)i >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Fallen: Invalid monster %d", i);
@@ -4301,7 +4303,7 @@ void MAI_Cleaver(int i)
 	int x, y, mx, md, my;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Cleaver: Invalid monster %d", i);
@@ -4336,7 +4338,7 @@ void MAI_Round(int i, BOOL special)
 	int mx, fx, md, dist;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Round: Invalid monster %d", i);
@@ -4403,7 +4405,7 @@ void MAI_Ranged(int i, int missile_type, BOOL special)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Ranged: Invalid monster %d", i);
@@ -4504,7 +4506,7 @@ void MAI_Scav(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Scav: Invalid monster %d", i);
@@ -4623,7 +4625,7 @@ void MAI_Garg(int i)
 	int mx, my, dx, dy, md;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Garg: Invalid monster %d", i);
@@ -4671,7 +4673,7 @@ void MAI_RoundRanged(int i, int missile_type, BOOL checkdoors, int dam, int less
 	int md, dist, v;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_RoundRanged: Invalid monster %d", i);
@@ -4766,7 +4768,7 @@ void MAI_RR2(int i, int mistype, int dam)
 	int dist, v, md;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_RR2: Invalid monster %d", i);
@@ -4851,7 +4853,7 @@ void MAI_Golum(int i)
 	BOOL have_enemy, ok;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Golum: Invalid monster %d", i);
@@ -4977,7 +4979,7 @@ void MAI_SkelKing(int i)
 	int dist, v, md;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_SkelKing: Invalid monster %d", i);
@@ -5049,7 +5051,7 @@ void MAI_Rhino(int i)
 	int v, dist, md;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Rhino: Invalid monster %d", i);
@@ -5195,7 +5197,7 @@ void MAI_Counselor(int i)
 	int dist, fx, mx, fy, my, md, v;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Counselor: Invalid monster %d", i);
@@ -5270,7 +5272,7 @@ void MAI_Garbud(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Garbud: Invalid monster %d", i);
@@ -5321,7 +5323,7 @@ void MAI_Zhar(int i)
 	int md;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Zhar: Invalid monster %d", i);
@@ -5384,7 +5386,7 @@ void MAI_SnotSpil(int i)
 	int md;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_SnotSpil: Invalid monster %d", i);
@@ -5450,7 +5452,7 @@ void MAI_Lazurus(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Lazurus: Invalid monster %d", i);
@@ -5519,7 +5521,7 @@ void MAI_Lazhelp(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Lazhelp: Invalid monster %d", i);
@@ -5568,7 +5570,7 @@ void MAI_Lachdanan(int i)
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Lachdanan: Invalid monster %d", i);
@@ -5621,7 +5623,7 @@ void MAI_Warlord(int i)
 	int mx, my, md;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MAI_Warlord: Invalid monster %d", i);
@@ -5737,33 +5739,47 @@ void ProcessMonsters()
 			}
 			if (Monst->MType->mtype == MT_DEFILER)
 				PlaySFX(USFX_DEFILER8);
+#if HELLFIRE_VERSION >= 101
 			M_Enemy(mi);
+#endif
 #endif
 		}
 #endif
 		if (Monst->_mFlags & MFLAG_TARGETS_MONSTER) {
+#if defined(HELLFIRE) && HELLFIRE_VERSION < 101
+			if ((DWORD)Monst->_menemy >= MAXMONSTERS) {
+				app_fatal("Illegal enemy monster %d for monster \"%s\"", Monst->_menemy, Monst->mName);
+			}
+#else
 			_menemy = Monst->_menemy;
 			if ((DWORD)_menemy >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 				return;
 #else
 				app_fatal("Illegal enemy monster %d for monster \"%s\"", _menemy, Monst->mName);
 #endif
 			}
+#endif
 			// BUGFIX: enemy target may be dead at time of access, thus reading garbage data from `monster[Monst->_menemy]._mfutx`.
 			Monst->_lastx = monster[Monst->_menemy]._mfutx;
 			Monst->_menemyx = Monst->_lastx;
 			Monst->_lasty = monster[Monst->_menemy]._mfuty;
 			Monst->_menemyy = Monst->_lasty;
 		} else {
+#if defined(HELLFIRE) && HELLFIRE_VERSION < 101
+			if ((DWORD)Monst->_menemy >= MAX_PLRS) {
+				app_fatal("Illegal enemy player %d for monster \"%s\"", Monst->_menemy, Monst->mName);
+			}
+#else
 			_menemy = Monst->_menemy;
 			if ((DWORD)_menemy >= MAX_PLRS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 				return;
 #else
 				app_fatal("Illegal enemy player %d for monster \"%s\"", _menemy, Monst->mName);
 #endif
 			}
+#endif
 			Monst->_menemyx = plr[Monst->_menemy]._pfutx;
 			Monst->_menemyy = plr[Monst->_menemy]._pfuty;
 			if (dFlags[mx][my] & BFLAG_VISIBLE) {
@@ -5775,11 +5791,17 @@ void ProcessMonsters()
 			}
 		}
 		do {
+#if defined(HELLFIRE) && HELLFIRE_VERSION < 101
+			if (!(Monst->_mFlags & MFLAG_SEARCH) || !MAI_Path(mi)) {
+				AiProc[Monst->_mAi](mi);
+			}
+#else
 			if (!(Monst->_mFlags & MFLAG_SEARCH)) {
 				AiProc[Monst->_mAi](mi);
 			} else if (!MAI_Path(mi)) {
 				AiProc[Monst->_mAi](mi);
 			}
+#endif
 			switch (Monst->_mmode) {
 			case MM_STAND:
 				raflag = M_DoStand(mi);
@@ -5886,7 +5908,7 @@ BOOL DirOK(int i, int mdir)
 	int mcount, mi;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("DirOK: Invalid monster %d", i);
@@ -6115,7 +6137,7 @@ void SyncMonsterAnim(int i)
 {
 	int _mdir;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if ((DWORD)i >= MAXMONSTERS || i < 0)
 		return;
 #else
@@ -6305,13 +6327,22 @@ void PrintMonstHistory(int mt)
 			minHP = 1;
 		if (maxHP < 1)
 			maxHP = 1;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (gnDifficulty == DIFF_NIGHTMARE) {
 			minHP = 3 * minHP + (gbMaxPlayers == 1 ? 50 : 100);
 			maxHP = 3 * maxHP + (gbMaxPlayers == 1 ? 50 : 100);
 		} else if (gnDifficulty == DIFF_HELL) {
 			minHP = 4 * minHP + (gbMaxPlayers == 1 ? 100 : 200);
 			maxHP = 4 * maxHP + (gbMaxPlayers == 1 ? 100 : 200);
+		}
+#elif defined(HELLFIRE)
+		if (gnDifficulty == DIFF_NIGHTMARE) {
+			minHP = 3 * minHP + 100;
+			maxHP = 3 * maxHP + 100;
+		}
+		if (gnDifficulty == DIFF_HELL) {
+			minHP = 4 * minHP + 200;
+			maxHP = 4 * maxHP + 200;
 		}
 #else
 		if (gnDifficulty == DIFF_NIGHTMARE) {
@@ -6398,7 +6429,7 @@ void MissToMonst(int i, int x, int y)
 	int oldy;
 
 	if ((DWORD)i >= MAXMISSILES)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MissToMonst: Invalid missile %d", i);
@@ -6408,7 +6439,7 @@ void MissToMonst(int i, int x, int y)
 	m = Miss->_misource;
 
 	if ((DWORD)m >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("MissToMonst: Invalid monster %d", m);
@@ -6544,6 +6575,7 @@ BOOLEAN monster_posok(int i, int x, int y)
 		} else {
 			for (j = 0; j < nummissiles; j++) {
 				mi = missileactive[j];
+#if HELLFIRE_VERSION >= 101
 				if (missile[mi]._mix == x && missile[mi]._miy == y) {
 					if (missile[mi]._mitype == MIS_FIREWALL) {
 						fire = TRUE;
@@ -6554,6 +6586,17 @@ BOOLEAN monster_posok(int i, int x, int y)
 						break;
 					}
 				}
+#else
+				// BUGFIX: check that the missile is at x, y
+				if (missile[mi]._mitype == MIS_FIREWALL) {
+					fire = TRUE;
+					break;
+				}
+				if (missile[j]._mitype == MIS_LIGHTWALL) { // BUGFIX: Change 'j' to 'mi'
+					lightning = TRUE;
+					break;
+				}
+#endif
 			}
 		}
 		if ((fire && !(monster[i].mMagicRes & IMMUNE_FIRE)) || (fire && monster[i].MType->mtype == MT_DIABLO))
@@ -6822,7 +6865,7 @@ void TalktoMonster(int i)
 	int itm;
 
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("TalktoMonster: Invalid monster %d", i);
@@ -6851,7 +6894,7 @@ void TalktoMonster(int i)
 void SpawnGolum(int i, int x, int y, int mi)
 {
 	if ((DWORD)i >= MAXMONSTERS)
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
 #else
 		app_fatal("SpawnGolum: Invalid monster %d", i);
@@ -6888,7 +6931,7 @@ void SpawnGolum(int i, int x, int y, int mi)
 BOOL CanTalkToMonst(int m)
 {
 	if ((DWORD)m >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("CanTalkToMonst: Invalid monster %d", m);
@@ -6905,7 +6948,7 @@ BOOL CanTalkToMonst(int m)
 BOOL CheckMonsterHit(int m, BOOL &ret)
 {
 	if ((DWORD)m >= MAXMONSTERS) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return FALSE;
 #else
 		app_fatal("CheckMonsterHit: Invalid monster %d", m);

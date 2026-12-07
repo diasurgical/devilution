@@ -50,7 +50,9 @@ int GetManaAmount(int id, int sn)
 
 #ifdef HELLFIRE
 	if (plr[id]._pClass == PC_SORCERER) {
+#if HELLFIRE_VERSION >= 101
 		ma >>= 1;
+#endif
 	} else if (plr[id]._pClass == PC_ROGUE || plr[id]._pClass == PC_MONK || plr[id]._pClass == PC_BARD) {
 		ma -= ma >> 2;
 	}
@@ -283,7 +285,11 @@ void DoHealOther(int pnum, int rid)
 		}
 
 #ifdef HELLFIRE
+#if HELLFIRE_VERSION >= 101
 		if (plr[pnum]._pClass == PC_WARRIOR || plr[pnum]._pClass == PC_BARBARIAN) {
+#else
+		if (plr[pnum]._pClass == PC_WARRIOR) {
+#endif
 			hp <<= 1;
 		} else if (plr[pnum]._pClass == PC_ROGUE || plr[pnum]._pClass == PC_BARD) {
 			hp += hp >> 1;
