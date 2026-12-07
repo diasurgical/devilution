@@ -524,7 +524,7 @@ void HoldThemeRooms()
 void PlaceThemeMonsts(int t, int f)
 {
 	int xp, yp;
-#if defined(HELLFIRE) || VERSION == 100
+#ifdef HELLFIRE
 	int scattertypes[138];
 #else
 	int scattertypes[111];

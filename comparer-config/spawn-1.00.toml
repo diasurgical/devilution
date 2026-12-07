@@ -958,6 +958,11 @@ addr = 0x40B6D2
 size = 0x59
 
 [[func]]
+name = "ui_sound_init"
+addr = 0x40B72B
+size = 0xA
+
+[[func]]
 name = "effects_play_sound"
 addr = 0x40B735
 size = 0x63
@@ -1183,9 +1188,19 @@ addr = 0x40D4B4
 size = 0xBC
 
 [[func]]
+name = "Cl2DrawLightTbl"
+addr = 0x40D570
+size = 0xA7
+
+[[func]]
 name = "Cl2BlitLight"
 addr = 0x40D617
 size = 0xA5
+
+[[func]]
+name = "Cl2DrawLight"
+addr = 0x40D6BC
+size = 0x90
 
 [[func]]
 name = "Cl2DrawSafe"
@@ -1208,9 +1223,19 @@ addr = 0x40D8D5
 size = 0xD0
 
 [[func]]
+name = "Cl2DrawLightTblSafe"
+addr = 0x40D9A5
+size = 0xA7
+
+[[func]]
 name = "Cl2BlitLightSafe"
 addr = 0x40DA4C
 size = 0xBD
+
+[[func]]
+name = "Cl2DrawLightSafe"
+addr = 0x40DB09
+size = 0x92
 
 [[func]]
 name = "PlayInGameMovie"
@@ -1313,6 +1338,21 @@ addr = 0x40ECFE
 size = 0x45
 
 [[func]]
+name = "RightMouseDown"
+addr = 0x40ED43
+size = 0xFC
+
+[[func]]
+name = "j_gmenu_on_mouse_move"
+addr = 0x40EE3F
+size = 0x5
+
+[[func]]
+name = "PressSysKey"
+addr = 0x40EE44
+size = 0x2A
+
+[[func]]
 name = "diablo_hotkey_msg"
 addr = 0x40EE6E
 size = 0xA6
@@ -1331,6 +1371,11 @@ size = 0x4BB
 name = "diablo_pause_game"
 addr = 0x40F3DA
 size = 0x3B
+
+[[func]]
+name = "PressChar"
+addr = 0x40F415
+size = 0x4AC
 
 [[func]]
 name = "LoadLvlGFX"
@@ -1436,6 +1481,11 @@ size = 0x23
 name = "RemovePortalMissile"
 addr = 0x410548
 size = 0x7B
+
+[[func]]
+name = "SetCurrentPortal"
+addr = 0x4105C3
+size = 0x7
 
 [[func]]
 name = "GetPortalLevel"
@@ -1563,6 +1613,16 @@ addr = 0x4114AD
 size = 0x60
 
 [[func]]
+name = "multi_parse_turn"
+addr = 0x41150D
+size = 0x4C
+
+[[func]]
+name = "multi_handle_turn_upper_bit"
+addr = 0x411559
+size = 0x33
+
+[[func]]
 name = "multi_player_left"
 addr = 0x41158C
 size = 0x13
@@ -1673,6 +1733,11 @@ addr = 0x41231E
 size = 0x53
 
 [[func]]
+name = "recv_plrinfo"
+addr = 0x412371
+size = 0x192
+
+[[func]]
 name = "TriggerBreak"
 addr = 0x412503
 size = 0x1
@@ -1758,6 +1823,11 @@ addr = 0x4132D6
 size = 0x40
 
 [[func]]
+name = "InsertCDDlg"
+addr = 0x413316
+size = 0x41
+
+[[func]]
 name = "GetManaAmount"
 addr = 0x413357
 size = 0xF4
@@ -1776,6 +1846,11 @@ size = 0x5B
 name = "CastSpell"
 addr = 0x4134FA
 size = 0x10C
+
+[[func]]
+name = "DoResurrect"
+addr = 0x413606
+size = 0x110
 
 [[func]]
 name = "DoHealOther"
@@ -1818,6 +1893,16 @@ addr = 0x414459
 size = 0x19B
 
 [[func]]
+name = "GoldAutoPlace"
+addr = 0x4145F4
+size = 0x1E4
+
+[[func]]
+name = "WeaponAutoPlace"
+addr = 0x4147D8
+size = 0xD0
+
+[[func]]
 name = "SwapItem"
 addr = 0x4148A8
 size = 0x40
@@ -1826,6 +1911,11 @@ size = 0x40
 name = "CheckInvPaste"
 addr = 0x4148E8
 size = 0xD12
+
+[[func]]
+name = "CheckInvSwap"
+addr = 0x41561A
+size = 0xA5
 
 [[func]]
 name = "CheckInvCut"
@@ -1873,9 +1963,24 @@ addr = 0x415D16
 size = 0x7B
 
 [[func]]
+name = "InvGetItem"
+addr = 0x415D91
+size = 0xF4
+
+[[func]]
+name = "AutoGetItem"
+addr = 0x415E85
+size = 0x45F
+
+[[func]]
 name = "FindGetItem"
 addr = 0x4162E4
 size = 0x52
+
+[[func]]
+name = "SyncGetItem"
+addr = 0x416336
+size = 0xA0
 
 [[func]]
 name = "CanPut"
@@ -1888,6 +1993,16 @@ addr = 0x4164D0
 size = 0x105
 
 [[func]]
+name = "InvPutItem"
+addr = 0x4165D5
+size = 0x229
+
+[[func]]
+name = "SyncPutItem"
+addr = 0x4167FE
+size = 0x2B7
+
+[[func]]
 name = "CheckInvHLight"
 addr = 0x416AB5
 size = 0x20B
@@ -1898,6 +2013,11 @@ addr = 0x416CC0
 size = 0x99
 
 [[func]]
+name = "UseScroll"
+addr = 0x416D59
+size = 0xC5
+
+[[func]]
 name = "UseStaffCharge"
 addr = 0x416E1E
 size = 0x3D
@@ -1906,6 +2026,16 @@ size = 0x3D
 name = "UseStaff"
 addr = 0x416E5B
 size = 0x45
+
+[[func]]
+name = "StartGoldDrop"
+addr = 0x416EA0
+size = 0x63
+
+[[func]]
+name = "UseInvItem"
+addr = 0x416F03
+size = 0x217
 
 [[func]]
 name = "DoTelekinesis"
@@ -2243,9 +2373,19 @@ addr = 0x41B340
 size = 0xDD
 
 [[func]]
+name = "RespawnItem"
+addr = 0x41B41D
+size = 0xCD
+
+[[func]]
 name = "DeleteItem"
 addr = 0x41B4EA
 size = 0x36
+
+[[func]]
+name = "ItemDoppel"
+addr = 0x41B520
+size = 0x70
 
 [[func]]
 name = "ProcessItems"
@@ -2336,6 +2476,11 @@ size = 0x24A
 name = "PrintItemDur"
 addr = 0x41C896
 size = 0x235
+
+[[func]]
+name = "UseItem"
+addr = 0x41CACB
+size = 0x4E5
 
 [[func]]
 name = "StoreStatOk"
@@ -2688,9 +2833,34 @@ addr = 0x420681
 size = 0x11A
 
 [[func]]
+name = "RespawnDeadItem"
+addr = 0x42079B
+size = 0x8D
+
+[[func]]
+name = "StartPlayerKill"
+addr = 0x420828
+size = 0x31A
+
+[[func]]
+name = "PlrDeadItem"
+addr = 0x420B42
+size = 0xFB
+
+[[func]]
+name = "DropHalfPlayersGold"
+addr = 0x420C3D
+size = 0x421
+
+[[func]]
 name = "SyncPlrKill"
 addr = 0x42105E
 size = 0x6F
+
+[[func]]
+name = "j_StartPlayerKill"
+addr = 0x4210CD
+size = 0x5
 
 [[func]]
 name = "RemovePlrMissiles"
@@ -2706,6 +2876,11 @@ size = 0xA6
 name = "StartNewLvl"
 addr = 0x4212BD
 size = 0x110
+
+[[func]]
+name = "RestartTownLvl"
+addr = 0x4213CD
+size = 0x90
 
 [[func]]
 name = "StartWarpLvl"
@@ -2808,6 +2983,11 @@ addr = 0x42362C
 size = 0x51
 
 [[func]]
+name = "ValidatePlayer"
+addr = 0x42367D
+size = 0x13C
+
+[[func]]
 name = "ProcessPlayers"
 addr = 0x4237B9
 size = 0x1E5
@@ -2826,6 +3006,11 @@ size = 0xD3
 name = "MakePlrPath"
 addr = 0x423ACE
 size = 0xB3
+
+[[func]]
+name = "CheckPlrSpell"
+addr = 0x423BA1
+size = 0x237
 
 [[func]]
 name = "SyncPlrAnim"
@@ -2873,9 +3058,19 @@ addr = 0x4243BC
 size = 0x50
 
 [[func]]
+name = "SetPlrStr"
+addr = 0x42440C
+size = 0x7D
+
+[[func]]
 name = "SetPlrMag"
 addr = 0x424489
 size = 0x50
+
+[[func]]
+name = "SetPlrDex"
+addr = 0x4244D9
+size = 0x7D
 
 [[func]]
 name = "SetPlrVit"
@@ -3046,6 +3241,16 @@ size = 0x6A
 name = "SyncPlrInv"
 addr = 0x425511
 size = 0x1EC
+
+[[func]]
+name = "sync_update"
+addr = 0x4256FD
+size = 0x78
+
+[[func]]
+name = "sync_monster"
+addr = 0x425775
+size = 0x219
 
 [[func]]
 name = "sync_init"
@@ -3713,6 +3918,11 @@ addr = 0x42EE57
 size = 0xDE
 
 [[func]]
+name = "SpawnGolum"
+addr = 0x42EF35
+size = 0x12A
+
+[[func]]
 name = "CanTalkToMonst"
 addr = 0x42F05F
 size = 0x39
@@ -3856,6 +4066,11 @@ size = 0x48
 name = "mainmenu_refresh_music"
 addr = 0x43029A
 size = 0xB
+
+[[func]]
+name = "mainmenu_loop"
+addr = 0x4302A5
+size = 0x8E
 
 [[func]]
 name = "mainmenu_single_player"
@@ -6933,6 +7148,21 @@ addr = 0x44E3F7
 size = 0x188
 
 [[func]]
+name = "NetSendCmdGItem2"
+addr = 0x44E57F
+size = 0x74
+
+[[func]]
+name = "NetSendCmdReq2"
+addr = 0x44E5F3
+size = 0x62
+
+[[func]]
+name = "NetSendCmdExtra"
+addr = 0x44E655
+size = 0x31
+
+[[func]]
 name = "NetSendCmdPItem"
 addr = 0x44E686
 size = 0x16E
@@ -6973,6 +7203,11 @@ addr = 0x44EA6D
 size = 0x1A8F
 
 [[func]]
+name = "On_DLEVEL"
+addr = 0x450664
+size = 0xE0
+
+[[func]]
 name = "DeltaImportData"
 addr = 0x450744
 size = 0x8C
@@ -7003,9 +7238,19 @@ addr = 0x450915
 size = 0x25
 
 [[func]]
+name = "delta_get_item"
+addr = 0x45093A
+size = 0x103
+
+[[func]]
 name = "delta_put_item"
 addr = 0x450A3D
 size = 0xB4
+
+[[func]]
+name = "i_own_level"
+addr = 0x450AF1
+size = 0x44
 
 [[func]]
 name = "On_STRING2"
@@ -7666,6 +7911,11 @@ size = 0x157
 name = "DrawAndBlit"
 addr = 0x4582CF
 size = 0x136
+
+[[func]]
+name = "SaveGamma"
+addr = 0x458405
+size = 0x18
 
 [[func]]
 name = "palette_init"

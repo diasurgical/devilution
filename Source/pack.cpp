@@ -297,7 +297,9 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 		pPlayer->InvGrid[i] = pPack->InvGrid[i];
 
 	pPlayer->_pNumInv = pPack->_pNumInv;
+#if VERSION >= 102
 	VerifyGoldSeeds(pPlayer);
+#endif
 
 	pki = &pPack->SpdList[0];
 	pi = &pPlayer->SpdList[0];

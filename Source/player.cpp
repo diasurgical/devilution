@@ -1141,7 +1141,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 		} else {
 			plr[pnum]._pwtype = WT_MELEE;
 		}
-#if !defined(HELLFIRE) && VERSION != 100
+#if !defined(HELLFIRE) && VERSION >= 105
 		plr[pnum].pManaShield = FALSE;
 #endif
 	}
@@ -1332,7 +1332,13 @@ BOOL PlrDirOK(int pnum, int dir)
 	px = plr[pnum]._px + offset_x[dir];
 	py = plr[pnum]._py + offset_y[dir];
 
-	if (px < 0 || !dPiece[px][py] || !PosOkPlayer(pnum, px, py)) {
+	if (px < 0) {
+		return FALSE;
+	}
+	if (!dPiece[px][py]) {
+		return FALSE;
+	}
+	if (!PosOkPlayer(pnum, px, py)) {
 		return FALSE;
 	}
 
@@ -1996,10 +2002,12 @@ void RespawnDeadItem(ItemStruct *itm, int x, int y)
 		return;
 	}
 
+#if VERSION >= 102
 	if (FindGetItem(itm->IDidx, itm->_iCreateInfo, itm->_iSeed) >= 0) {
 		DrawInvMsg("A duplicate item has been detected.  Destroying duplicate...");
 		SyncGetItem(x, y, itm->IDidx, itm->_iCreateInfo, itm->_iSeed);
 	}
+#endif
 
 	ii = itemavail[0];
 	dItem[x][y] = ii + 1;
@@ -2058,7 +2066,11 @@ void StartPlayerKill(int pnum, int earflag)
 	ItemStruct *pi;
 
 	p = &plr[pnum];
+#if !defined(HELLFIRE) && VERSION < 107
+	if (p->_pHitPoints == 0 && p->_pmode == PM_DEATH) {
+#else
 	if (p->_pHitPoints <= 0 && p->_pmode == PM_DEATH) {
+#endif
 		return;
 	}
 
@@ -2108,16 +2120,25 @@ void StartPlayerKill(int pnum, int earflag)
 
 	NewPlrAnim(pnum, p->_pDAnim[p->_pdir], p->_pDFrames, 1, p->_pDWidth);
 
-	p->_pBlockFlag = FALSE;
 	p->_pmode = PM_DEATH;
+	p->_pBlockFlag = FALSE;
 	p->_pInvincible = TRUE;
 	SetPlayerHitPoints(pnum, 0);
 	p->_pVar8 = 1;
 
 	if (pnum != myplr && !earflag && !diablolevel) {
+#if !defined(HELLFIRE) && VERSION < 105
+		pi = p->InvBody;
+		i = NUM_INVLOC;
+		while (i--) {
+			pi->_itype = ITYPE_NONE;
+			pi++;
+		}
+#else
 		for (i = 0; i < NUM_INVLOC; i++) {
 			p->InvBody[i]._itype = ITYPE_NONE;
 		}
+#endif
 		CalcPlrInv(pnum, FALSE);
 	}
 
@@ -2180,7 +2201,7 @@ void StartPlayerKill(int pnum, int earflag)
 			}
 		}
 	}
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 108
 	SetPlayerHitPoints(pnum, 0);
 #endif
 }
@@ -3276,7 +3297,7 @@ BOOL PM_DoAttack(int pnum)
 			if (plr[pnum]._pIFlags & ISPL_FIREDAM) {
 				AddMissile(dx, dy, 1, 0, 0, MIS_WEAPEXP, TARGET_MONSTERS, pnum, 0, 0);
 			}
-#if defined(HELLFIRE) || (VERSION >= 104 && VERSION < 105)
+#ifdef HELLFIRE
 			else
 #endif
 			    if (plr[pnum]._pIFlags & ISPL_LIGHTDAM) {
@@ -4502,6 +4523,18 @@ void CheckPlrSpell()
 	}
 
 	if (addflag) {
+#if !defined(HELLFIRE) && VERSION < 105
+		if (plr[myplr]._pRSpell == SPL_FIREWALL) {
+			sd = GetDirection(plr[myplr]._px, plr[myplr]._py, cursmx, cursmy);
+			NetSendCmdLocParam3(TRUE, CMD_SPELLXYD, cursmx, cursmy, plr[myplr]._pRSpell, sd, GetSpellLevel(myplr, plr[myplr]._pRSpell));
+		} else if (pcursmonst != -1) {
+			NetSendCmdParam3(TRUE, CMD_SPELLID, pcursmonst, plr[myplr]._pRSpell, GetSpellLevel(myplr, plr[myplr]._pRSpell));
+		} else if (pcursplr != -1) {
+			NetSendCmdParam3(TRUE, CMD_SPELLPID, pcursplr, plr[myplr]._pRSpell, GetSpellLevel(myplr, plr[myplr]._pRSpell));
+		} else {
+			NetSendCmdLocParam2(TRUE, CMD_SPELLXY, cursmx, cursmy, plr[myplr]._pRSpell, GetSpellLevel(myplr, plr[myplr]._pRSpell));
+		}
+#else
 		if (plr[myplr]._pRSpell == SPL_FIREWALL
 #ifdef HELLFIRE
 		    || plr[myplr]._pRSpell == SPL_LIGHTWALL
@@ -4520,6 +4553,7 @@ void CheckPlrSpell()
 			sl = GetSpellLevel(myplr, plr[myplr]._pRSpell);
 			NetSendCmdLocParam2(TRUE, CMD_SPELLXY, cursmx, cursmy, plr[myplr]._pRSpell, sl);
 		}
+#endif
 		return;
 	}
 
@@ -4557,11 +4591,23 @@ void SyncPlrAnim(int pnum)
 	case PM_STAND:
 		plr[pnum]._pAnimData = plr[pnum]._pNAnim[dir];
 		break;
+#if !defined(HELLFIRE) && VERSION < 105
+	case PM_WALK:
+		plr[pnum]._pAnimData = plr[pnum]._pWAnim[dir];
+		break;
+	case PM_WALK2:
+		plr[pnum]._pAnimData = plr[pnum]._pWAnim[dir];
+		break;
+	case PM_WALK3:
+		plr[pnum]._pAnimData = plr[pnum]._pWAnim[dir];
+		break;
+#else
 	case PM_WALK:
 	case PM_WALK2:
 	case PM_WALK3:
 		plr[pnum]._pAnimData = plr[pnum]._pWAnim[dir];
 		break;
+#endif
 	case PM_ATTACK:
 		plr[pnum]._pAnimData = plr[pnum]._pAAnim[dir];
 		break;
@@ -4574,8 +4620,10 @@ void SyncPlrAnim(int pnum)
 	case PM_SPELL:
 		if (pnum == myplr)
 			sType = spelldata[plr[pnum]._pSpell].sType;
+#if VERSION >= 102
 		else
 			sType = STYPE_FIRE;
+#endif
 		if (sType == STYPE_FIRE)
 			plr[pnum]._pAnimData = plr[pnum]._pFAnim[dir];
 		if (sType == STYPE_LIGHTNING)
@@ -4604,7 +4652,11 @@ void SyncPlrAnim(int pnum)
 void SyncInitPlrPos(int pnum)
 {
 	int x, y, xx, yy, range;
+#if !defined(HELLFIRE) && VERSION < 105
+	int i;
+#else
 	DWORD i;
+#endif
 	BOOL posOk;
 
 	plr[pnum]._ptargx = plr[pnum]._px;
@@ -4615,8 +4667,13 @@ void SyncInitPlrPos(int pnum)
 	}
 
 	for (i = 0; i < 8; i++) {
+#if !defined(HELLFIRE) && VERSION < 105
+		y = plr[pnum]._py + plryoff2[i];
+		x = plr[pnum]._px + plrxoff2[i];
+#else
 		x = plr[pnum]._px + plrxoff2[i];
 		y = plr[pnum]._py + plryoff2[i];
+#endif
 		if (PosOkPlayer(pnum, x, y)) {
 			break;
 		}

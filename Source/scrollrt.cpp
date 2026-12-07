@@ -1204,7 +1204,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 				CelDrawLightSafe(px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, 8);
 #else
 				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
-#if defined(HELLFIRE) || VERSION < 105
+#ifdef HELLFIRE
 				if (bItem > MAXITEMS || bItem < 0)
 #else
 				if ((BYTE)bItem > MAXITEMS)
@@ -1755,7 +1755,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 				CelDrawLightSafe(px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, CelSkip, 8);
 #else
 				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
-#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
+#ifdef HELLFIRE
 				if (bItem > MAXITEMS || bItem < 0)
 #else
 				if ((BYTE)bItem > MAXITEMS)

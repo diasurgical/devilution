@@ -139,7 +139,9 @@ static void SyncPlrInv(TSyncHeader *pHdr)
 		pHdr->wPInvIndx = pItem->IDidx;
 		pHdr->wPInvCI = pItem->_iCreateInfo;
 		pHdr->dwPInvSeed = pItem->_iSeed;
+#if defined(HELLFIRE) || VERSION >= 102
 		pHdr->bPInvId = pItem->_iIdentified;
+#endif
 	} else {
 		pHdr->bPInvLoc = -1;
 	}

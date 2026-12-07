@@ -1327,8 +1327,8 @@ static BOOL ItemMinStats(PlayerStruct *p, ItemStruct *x)
 void CalcPlrItemMin(int pnum)
 {
 	PlayerStruct *p;
-	ItemStruct *pi;
 	int i;
+	ItemStruct *pi;
 
 	p = &plr[pnum];
 	pi = p->InvList;
@@ -1340,12 +1340,22 @@ void CalcPlrItemMin(int pnum)
 	}
 
 	pi = p->SpdList;
+#if !defined(HELLFIRE) && VERSION < 105
+	i = MAXBELTITEMS;
+	while (i--) {
+		if (pi->_itype != ITYPE_NONE) {
+			pi->_iStatFlag = ItemMinStats(p, pi);
+		}
+		pi++;
+	}
+#else
 	for (i = MAXBELTITEMS; i != 0; i--) {
 		if (pi->_itype != ITYPE_NONE) {
 			pi->_iStatFlag = ItemMinStats(p, pi);
 		}
 		pi++;
 	}
+#endif
 }
 
 void CalcPlrBookVals(int p)
@@ -2222,7 +2232,7 @@ void SaveItemPower(int i, int power, int param1, int param2, int minval, int max
 		break;
 	case IPL_LIGHTDAM:
 		item[i]._iFlags |= ISPL_LIGHTDAM;
-#if defined(HELLFIRE) || VERSION == 100
+#ifdef HELLFIRE
 		item[i]._iFlags &= ~ISPL_FIREDAM;
 #endif
 		item[i]._iLMinDam = param1;
@@ -2391,6 +2401,7 @@ void SaveItemPower(int i, int power, int param1, int param2, int minval, int max
 			item[i]._iFlags |= ISPL_STEALLIFE_5;
 		drawhpflag = TRUE;
 		break;
+#if defined(HELLFIRE) || VERSION >= 107
 	case IPL_TARGAC:
 #ifdef HELLFIRE
 		item[i]._iPLEnAc = param1;
@@ -2398,6 +2409,7 @@ void SaveItemPower(int i, int power, int param1, int param2, int minval, int max
 		item[i]._iPLEnAc += r;
 #endif
 		break;
+#endif
 	case IPL_FASTATTACK:
 		if (param1 == 1)
 			item[i]._iFlags |= ISPL_QUICKATTACK;
@@ -2691,6 +2703,9 @@ void SetupItem(int i)
 	it = ItemCAnimTbl[item[i]._iCurs];
 	item[i]._iAnimData = itemanims[it];
 	item[i]._iAnimLen = ItemAnimLs[it];
+#if VERSION == 100
+	item[i]._iDelFlag = FALSE;
+#endif
 	item[i]._iAnimWidth = 96;
 	item[i]._iAnimWidth2 = 16;
 	item[i]._iIdentified = FALSE;
@@ -3512,6 +3527,9 @@ void RespawnItem(int i, BOOL FlipFlag)
 	it = ItemCAnimTbl[item[i]._iCurs];
 	item[i]._iAnimData = itemanims[it];
 	item[i]._iAnimLen = ItemAnimLs[it];
+#if VERSION == 100
+	item[i]._iDelFlag = FALSE;
+#endif
 	item[i]._iAnimWidth = 96;
 	item[i]._iAnimWidth2 = 16;
 	item[i]._iPostDraw = FALSE;
@@ -3553,6 +3571,10 @@ void ItemDoppel()
 		for (idoppelx = 16; idoppelx < 96; idoppelx++) {
 			if (dItem[idoppelx][idoppely]) {
 				i = &item[dItem[idoppelx][idoppely] - 1];
+#if VERSION == 100
+				if (i->_iDelFlag)
+					dItem[idoppelx][idoppely] = 0;
+#endif
 				if (i->_ix != idoppelx || i->_iy != idoppely)
 					dItem[idoppelx][idoppely] = 0;
 			}
@@ -4814,7 +4836,7 @@ void UseItem(int p, int Mid, int spl)
 			plr[p].destAction = ACTION_SPELL;
 			plr[p].destParam1 = cursmx;
 			plr[p].destParam2 = cursmy;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 107
 			if (p == myplr && spl == SPL_NOVA)
 				NetSendCmdLoc(TRUE, CMD_NOVA, cursmx, cursmy);
 #endif

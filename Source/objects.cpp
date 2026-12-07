@@ -3037,21 +3037,25 @@ void OperateBook(int pnum, int i)
 	if (object[i]._oSelFlag == 0)
 		return;
 	if (setlevel && setlvlnum == SL_VILEBETRAYER) {
-		do_add_missile = FALSE;
 		missile_added = FALSE;
+		do_add_missile = FALSE;
 		for (j = 0; j < nobjects; j++) {
 			oi = objectactive[j];
 			otype = object[oi]._otype;
 			if (otype == OBJ_MCIRCLE2 && object[oi]._oVar6 == 1) {
 				dx = 27;
 				dy = 29;
+#if VERSION >= 102
 				object[oi]._oVar6 = 4;
+#endif
 				do_add_missile = TRUE;
 			}
 			if (otype == OBJ_MCIRCLE2 && object[oi]._oVar6 == 2) {
 				dx = 43;
 				dy = 29;
+#if VERSION >= 102
 				object[oi]._oVar6 = 4;
+#endif
 				do_add_missile = TRUE;
 			}
 			if (do_add_missile) {
@@ -3070,7 +3074,12 @@ void OperateBook(int pnum, int i)
 		return;
 
 	if (setlvlnum == SL_BONECHAMB) {
+#if !defined(HELLFIRE) && VERSION < 105
+		otype = SPL_GUARDIAN; // spell number in a local, 1.00 shifts at run time
+		plr[myplr]._pMemSpells |= SPELLBIT(otype);
+#else
 		plr[myplr]._pMemSpells |= SPELLBIT(SPL_GUARDIAN);
+#endif
 		if (plr[pnum]._pSplLvl[SPL_GUARDIAN] < MAX_SPELL_LEVEL) // BUGFIX: should use plr[myplr] or plr[pnum] consistently, not mix and match. If another connected peer interacts with the Ancient Tome (then pnum!=myplr), and they have Guardian spell level < 15, while the local player has Guardian spell level = 15; then the sanity check is skipped, and the local player gets Guardian spell level 16.
 			plr[myplr]._pSplLvl[SPL_GUARDIAN]++;
 		quests[Q_SCHAMB]._qactive = QUEST_DONE;
@@ -3944,7 +3953,12 @@ void OperateShrine(int pnum, int i, int sType)
 	case SHRINE_SACRED:
 		if (deltaload || pnum != myplr)
 			return;
+#if !defined(HELLFIRE) && VERSION < 105
+		r = SPL_CBOLT; // spell number in a local, 1.00 shifts at run time
+		plr[pnum]._pMemSpells |= SPELLBIT(r);
+#else
 		plr[pnum]._pMemSpells |= SPELLBIT(SPL_CBOLT);
+#endif
 		if (plr[pnum]._pSplLvl[SPL_CBOLT] < MAX_SPELL_LEVEL)
 			plr[pnum]._pSplLvl[SPL_CBOLT]++;
 		if (plr[pnum]._pSplLvl[SPL_CBOLT] < MAX_SPELL_LEVEL)
@@ -4047,7 +4061,12 @@ void OperateShrine(int pnum, int i, int sType)
 			return;
 		if (pnum != myplr)
 			return;
+#if !defined(HELLFIRE) && VERSION < 105
+		r = SPL_HBOLT; // spell number in a local, 1.00 shifts at run time
+		plr[pnum]._pMemSpells |= SPELLBIT(r);
+#else
 		plr[pnum]._pMemSpells |= SPELLBIT(SPL_HBOLT);
+#endif
 		if (plr[pnum]._pSplLvl[SPL_HBOLT] < MAX_SPELL_LEVEL)
 			plr[pnum]._pSplLvl[SPL_HBOLT]++;
 		if (plr[pnum]._pSplLvl[SPL_HBOLT] < MAX_SPELL_LEVEL)

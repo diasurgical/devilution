@@ -18,6 +18,11 @@ addr = 0x40108A
 size = 0x4D
 
 [[func]]
+name = "SendPlrMsg"
+addr = 0x4010D7
+size = 0x81
+
+[[func]]
 name = "ClearPlrMsg"
 addr = 0x401158
 size = 0x30
@@ -1058,6 +1063,11 @@ addr = 0x40DC0D
 size = 0x1F70
 
 [[func]]
+name = "On_DLEVEL"
+addr = 0x40FCE5
+size = 0xE0
+
+[[func]]
 name = "DeltaImportData"
 addr = 0x40FDC5
 size = 0x8C
@@ -1101,6 +1111,11 @@ size = 0xB4
 name = "i_own_level"
 addr = 0x410171
 size = 0x45
+
+[[func]]
+name = "On_STRING2"
+addr = 0x4101B6
+size = 0x2C
 
 [[func]]
 name = "delta_open_portal"
@@ -1716,6 +1731,11 @@ size = 0x4B
 name = "StartGoldDrop"
 addr = 0x418C7C
 size = 0x7C
+
+[[func]]
+name = "UseInvItem"
+addr = 0x418CF8
+size = 0x2AD
 
 [[func]]
 name = "DoTelekinesis"
@@ -3218,6 +3238,11 @@ addr = 0x42800F
 size = 0x53
 
 [[func]]
+name = "recv_plrinfo"
+addr = 0x428062
+size = 0x1C1
+
+[[func]]
 name = "mainmenu_refresh_music"
 addr = 0x428223
 size = 0x33
@@ -3878,6 +3903,11 @@ addr = 0x430E95
 size = 0x235
 
 [[func]]
+name = "UseItem"
+addr = 0x4310CA
+size = 0x635
+
+[[func]]
 name = "StoreStatOk"
 addr = 0x43176E
 size = 0x4D
@@ -4336,6 +4366,11 @@ size = 0xD2
 name = "RedPalette"
 addr = 0x434FB1
 size = 0x51
+
+[[func]]
+name = "SaveGamma"
+addr = 0x435002
+size = 0x18
 
 [[func]]
 name = "palette_init"
@@ -4798,6 +4833,11 @@ addr = 0x439BEF
 size = 0x9E
 
 [[func]]
+name = "j_StartPlayerKill"
+addr = 0x439C8D
+size = 0x5
+
+[[func]]
 name = "RemovePlrMissiles"
 addr = 0x439C92
 size = 0x145
@@ -4816,6 +4856,11 @@ size = 0x13C
 name = "RestartTownLvl"
 addr = 0x439FD8
 size = 0xB4
+
+[[func]]
+name = "StartWarpLvl"
+addr = 0x43A08C
+size = 0x83
 
 [[func]]
 name = "PM_DoStand"
@@ -4913,6 +4958,11 @@ addr = 0x43C509
 size = 0x53
 
 [[func]]
+name = "ValidatePlayer"
+addr = 0x43C55C
+size = 0x227
+
+[[func]]
 name = "ProcessPlayers"
 addr = 0x43C783
 size = 0x253
@@ -4931,6 +4981,11 @@ size = 0xD9
 name = "MakePlrPath"
 addr = 0x43CB0F
 size = 0xC6
+
+[[func]]
+name = "CheckPlrSpell"
+addr = 0x43CBF5
+size = 0x2BF
 
 [[func]]
 name = "SyncPlrAnim"
@@ -6488,6 +6543,11 @@ addr = 0x44EC64
 size = 0x59
 
 [[func]]
+name = "ui_sound_init"
+addr = 0x44ECBD
+size = 0xA
+
+[[func]]
 name = "effects_play_sound"
 addr = 0x44ECC7
 size = 0x63
@@ -7188,6 +7248,21 @@ addr = 0x4589BE
 size = 0x45
 
 [[func]]
+name = "RightMouseDown"
+addr = 0x458A03
+size = 0x106
+
+[[func]]
+name = "j_gmenu_on_mouse_move"
+addr = 0x458B09
+size = 0x5
+
+[[func]]
+name = "PressSysKey"
+addr = 0x458B0E
+size = 0x2A
+
+[[func]]
 name = "diablo_hotkey_msg"
 addr = 0x458B38
 size = 0xA6
@@ -7206,6 +7281,11 @@ size = 0x4BB
 name = "diablo_pause_game"
 addr = 0x4590A4
 size = 0x3B
+
+[[func]]
+name = "PressChar"
+addr = 0x4590DF
+size = 0x528
 
 [[func]]
 name = "LoadLvlGFX"
@@ -7336,6 +7416,11 @@ size = 0x23
 name = "RemovePortalMissile"
 addr = 0x45A6C5
 size = 0x7B
+
+[[func]]
+name = "SetCurrentPortal"
+addr = 0x45A740
+size = 0x7
 
 [[func]]
 name = "GetPortalLevel"

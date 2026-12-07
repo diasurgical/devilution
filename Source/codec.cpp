@@ -29,11 +29,20 @@ static void codec_init_key(int unused, const char *pszPassword)
 
 	srand(0x7058);
 
+#if !defined(HELLFIRE) && VERSION < 105
+	keyInit = key;
+	i = sizeof(key);
+	while (i--) {
+		*keyInit = rand();
+		keyInit++;
+	}
+#else
 	keyInit = key;
 	for (i = 0; i < sizeof(key); i++) {
 		*keyInit = rand();
 		keyInit++;
 	}
+#endif
 	ch = 0;
 	for (i = 0; i < 64; i++) {
 		if (!pszPassword[ch])

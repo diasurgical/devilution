@@ -35,11 +35,20 @@ static void mpqapi_xor_buf(char *pbData)
 	mask = 0xF0761AB;
 	pbCurrentData = pbData;
 
+#if !defined(HELLFIRE) && VERSION < 105
+	i = 8;
+	while (i--) {
+		*pbCurrentData ^= mask;
+		pbCurrentData++;
+		mask = _rotl(mask, 1);
+	}
+#else
 	for (i = 0; i < 8; i++) {
 		*pbCurrentData ^= mask;
 		pbCurrentData++;
 		mask = _rotl(mask, 1);
 	}
+#endif
 }
 
 static BOOL mpqapi_reg_load_modification_time(char *dst, int size)
@@ -690,6 +699,24 @@ on_error:
 
 BOOL mpqapi_flush_and_close(const char *pszArchive, BOOL bFree, DWORD dwChar)
 {
+#if !defined(HELLFIRE) && VERSION < 105
+	BOOL ret;
+
+	if (sghArchive == INVALID_HANDLE_VALUE)
+		ret = TRUE;
+	else if (!save_archive_modified)
+		ret = TRUE;
+	else if (!mpqapi_can_seek())
+		ret = FALSE;
+	else if (!WriteMPQHeader())
+		ret = FALSE;
+	else if (!mpqapi_write_block_table())
+		ret = FALSE;
+	else if (mpqapi_write_hash_table())
+		ret = TRUE;
+	else
+		ret = FALSE;
+#else
 	BOOL ret = FALSE;
 	if (sghArchive == INVALID_HANDLE_VALUE)
 		ret = TRUE;
@@ -704,6 +731,7 @@ BOOL mpqapi_flush_and_close(const char *pszArchive, BOOL bFree, DWORD dwChar)
 				ret = FALSE;
 		}
 	}
+#endif
 	CloseMPQ(pszArchive, bFree, dwChar);
 	return ret;
 }

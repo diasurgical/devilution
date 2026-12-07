@@ -108,7 +108,7 @@ static int msg_wait_for_turns()
 	BOOL received;
 	DWORD turns;
 
-#if VERSION < 104
+#if VERSION < 103
 	multi_process_network_packets();
 #endif
 	if (sgbDeltaChunks == 0) {
@@ -119,7 +119,7 @@ static int msg_wait_for_turns()
 			return 0;
 		sgbDeltaChunks++;
 	}
-#if VERSION < 104
+#if VERSION < 103
 	nthread_send_and_recv_turn(0, 0);
 	nthread_recv_turns(&received);
 #else
@@ -422,10 +422,16 @@ static DWORD On_DLEVEL(int pnum, TCmd *pCmd)
 	TCmdPlrInfoHdr *p = (TCmdPlrInfoHdr *)pCmd;
 
 	if (gbDeltaSender != pnum) {
+#if !defined(HELLFIRE) && VERSION < 103
+		if (p->bCmd == CMD_DLEVEL_0 && p->wOffset == 0) {
+#elif !defined(HELLFIRE) && VERSION < 108
+		if (p->bCmd == CMD_DLEVEL_END || p->bCmd == CMD_DLEVEL_0 && p->wOffset == 0) {
+#else
 		if (p->bCmd == CMD_DLEVEL_END) {
 			gbDeltaSender = pnum;
 			sgbRecvCmd = CMD_DLEVEL_END;
 		} else if (p->bCmd == CMD_DLEVEL_0 && p->wOffset == 0) {
+#endif
 			gbDeltaSender = pnum;
 			sgbRecvCmd = CMD_DLEVEL_END;
 		} else {
@@ -620,7 +626,11 @@ static BOOL delta_get_item(TCmdGItem *pI, BYTE bLevel)
 			pD->bMinDex = pI->bMinDex;
 			pD->bAC = pI->bAC;
 #endif
+#if !defined(HELLFIRE) && VERSION < 105
+			return TRUE;
+#else
 			break;
+#endif
 		}
 	}
 	return TRUE;
@@ -3698,7 +3708,7 @@ static DWORD On_CHEAT_SPELL_LEVEL(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 107
 static DWORD On_NOVA(TCmd *pCmd, int pnum)
 {
 	TCmdLoc *p = (TCmdLoc *)pCmd;
@@ -3731,7 +3741,7 @@ static DWORD On_REMSHIELD(TCmd *pCmd, int pnum)
 
 	return sizeof(*pCmd);
 }
-#else
+#elif defined(HELLFIRE)
 static DWORD On_REFLECT(TCmd *pCmd, int pnum)
 {
 	if (gbBufferMsgs != 1 && pnum != myplr && currlevel == plr[pnum].plrlevel) {
@@ -3936,14 +3946,14 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 		return On_CHEAT_EXPERIENCE(pCmd, pnum);
 	case CMD_CHEAT_SPELL_LEVEL:
 		return On_CHEAT_SPELL_LEVEL(pCmd, pnum);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 107
 	case CMD_NOVA:
 		return On_NOVA(pCmd, pnum);
 	case CMD_SETSHIELD:
 		return On_SETSHIELD(pCmd, pnum);
 	case CMD_REMSHIELD:
 		return On_REMSHIELD(pCmd, pnum);
-#else
+#elif defined(HELLFIRE)
 	case CMD_REFLECT:
 		return On_REFLECT(pCmd, pnum);
 	case CMD_NAKRUL:

@@ -422,7 +422,7 @@ int GetDirection16(int x1, int y1, int x2, int y2)
 
 void DeleteMissile(int mi, int i)
 {
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 	int src;
 
 	if (missile[mi]._mitype == MIS_MANASHIELD) {
@@ -442,7 +442,7 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 {
 	double dxp, dyp, dr;
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	if (dx != sx || dy != sy) {
 #endif
 		dxp = (dx + sy - sx - dy) << 21;
@@ -450,7 +450,7 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 		dr = sqrt(dxp * dxp + dyp * dyp);
 		missile[i]._mixvel = (dxp * (v << 16)) / dr;
 		missile[i]._miyvel = (dyp * (v << 15)) / dr;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 	} else {
 		missile[i]._mixvel = 0;
 		missile[i]._miyvel = 0;
@@ -2478,13 +2478,18 @@ void AddFirewall(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 {
 	int i;
 
-#if defined(HELLFIRE) || VERSION == 100
+#ifdef HELLFIRE
 	missile[mi]._midam = (random_(53, 10) + random_(53, 10) + 2 + (id > 0) ? plr[id]._pLevel : currlevel); // BUGFIX: missing parenthesis around ternary
-#else
-	missile[mi]._midam = (random_(53, 10) + random_(53, 10) + 2 + plr[id]._pLevel);
-#endif
 	missile[mi]._midam <<= 4;
 	missile[mi]._midam >>= 1;
+#elif VERSION < 105
+	missile[mi]._midam = (random_(53, 10) + random_(53, 10) + 2 + plr[id]._pLevel) << 4;
+	missile[mi]._midam >>= 1;
+#else
+	missile[mi]._midam = (random_(53, 10) + random_(53, 10) + 2 + plr[id]._pLevel);
+	missile[mi]._midam <<= 4;
+	missile[mi]._midam >>= 1;
+#endif
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
 #ifdef HELLFIRE
 	i = missile[mi]._mispllvl;
@@ -2774,7 +2779,7 @@ void AddManashield(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 	missile[mi]._miVar8 = -1;
 	if (mienemy == TARGET_MONSTERS)
 		UseMana(id, SPL_MANASHIELD);
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 	if (id == myplr)
 		NetSendCmd(TRUE, CMD_SETSHIELD);
 	plr[id].pManaShield = TRUE;
@@ -3645,7 +3650,7 @@ int AddMissile(int sx, int sy, int dx, int dy, int midir, int mitype, char micas
 #endif
 		return -1;
 
-#if !defined(HELLFIRE) && VERSION != 100
+#if !defined(HELLFIRE) && VERSION >= 107
 	if (mitype == MIS_MANASHIELD && plr[id].pManaShield == TRUE) {
 		if (currlevel != plr[id].plrlevel)
 			return -1;
@@ -3664,7 +3669,7 @@ int AddMissile(int sx, int sy, int dx, int dy, int midir, int mitype, char micas
 	missileactive[nummissiles] = mi;
 	nummissiles++;
 
-#if defined(HELLFIRE) || (VERSION >= 103 && VERSION < 105)
+#ifdef HELLFIRE
 	memset(&missile[mi], 0, sizeof(*missile));
 #endif
 
@@ -3753,15 +3758,24 @@ void MI_Golem(int i)
 	if (monster[src]._mx == 1 && monster[src]._my == 0) {
 		for (l = 0; l < 6; l++) {
 			k = CrawlNum[l];
+#if VERSION < 105
+			tid = k + 1;
+#else
 			tid = k + 2;
+#endif
 #ifdef HELLFIRE
 			for (m = CrawlTable[k]; m > 0; m--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 			for (m = (BYTE)CrawlTable[k]; m > 0; m--) {
 #endif
+#if VERSION < 105
+				tx = missile[i]._miVar4 + CrawlTable[tid];
+				ty = missile[i]._miVar5 + CrawlTable[tid + 1];
+#else
 				ct = &CrawlTable[tid];
 				tx = missile[i]._miVar4 + *(ct - 1);
 				ty = missile[i]._miVar5 + *ct;
+#endif
 				if (0 < tx && tx < MAXDUNX && 0 < ty && ty < MAXDUNY) {
 					dp = dPiece[tx][ty];
 					if (LineClear(missile[i]._miVar1, missile[i]._miVar2, tx, ty)) {

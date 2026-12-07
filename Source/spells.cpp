@@ -26,7 +26,11 @@ int GetManaAmount(int id, int sn)
 		adj >>= 1;
 	}
 	if (sn == SPL_RESURRECT && sl > 0) {
+#if !defined(HELLFIRE) && VERSION < 105
+		adj = sl * (spelldata[sn].sManaCost / 8);
+#else
 		adj = sl * (spelldata[SPL_RESURRECT].sManaCost / 8);
+#endif
 	}
 
 	if (spelldata[sn].sManaCost == 255) {

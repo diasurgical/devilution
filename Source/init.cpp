@@ -10,7 +10,29 @@
 const char gszAppName[] = GAME_NAME;
 static const char szScreenSaveActive[] = "ScreenSaveActive";
 char gszVersionNumber[MAX_PATH] = "internal version unknown";
+#ifdef HELLFIRE
+#if HELLFIRE_VERSION == 100
+char gszProductName[MAX_PATH] = "Hellfire v1.00";
+#else
+char gszProductName[MAX_PATH] = "Hellfire v1.01";
+#endif
+#elif VERSION == 100
+char gszProductName[MAX_PATH] = "Diablo v1.00";
+#elif VERSION == 102
+char gszProductName[MAX_PATH] = "Diablo v1.02";
+#elif VERSION == 103
+char gszProductName[MAX_PATH] = "Diablo v1.03";
+#elif VERSION == 104
+char gszProductName[MAX_PATH] = "Diablo v1.04";
+#elif VERSION == 105
+char gszProductName[MAX_PATH] = "Diablo v1.05";
+#elif VERSION == 107
+char gszProductName[MAX_PATH] = "Diablo v1.07";
+#elif VERSION == 108
+char gszProductName[MAX_PATH] = "Diablo v1.08";
+#else
 char gszProductName[MAX_PATH] = "Diablo v1.09";
+#endif
 _SNETVERSIONDATA gVersion;
 /** True if the game is the current active window */
 int bActive;

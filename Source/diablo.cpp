@@ -405,7 +405,7 @@ static void game_loop_tick(BOOL bStartup);
 
 static void run_game_loop(unsigned int uMsg)
 {
-#if VERSION > 100
+#if VERSION > 102
 	BOOL bLoop;
 #endif
 	WNDPROC saveProc;
@@ -444,6 +444,9 @@ static void run_game_loop(unsigned int uMsg)
 #else
 	saveProc = SetWindowProc(GM_Game);
 	control_update_life_mana();
+#if VERSION < 103
+	nthread_ignore_mutex(FALSE);
+#endif
 	run_delta_info();
 	gbRunGame = TRUE;
 	gbProcessPlayers = TRUE;
@@ -453,11 +456,43 @@ static void run_game_loop(unsigned int uMsg)
 	PaletteFadeIn(8);
 	force_redraw = 255;
 	gbGameLoopStartup = TRUE;
+#if VERSION >= 103
 	nthread_ignore_mutex(FALSE);
+#endif
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 	protect_plr(TRUE);
 #endif
 
+#if VERSION < 103
+	while (gbRunGame) {
+		diablo_color_cyc_logic();
+		if (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
+			SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
+			protect_plr(FALSE);
+			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
+				if (msg.message == WM_QUIT) {
+					gbRunGameResult = FALSE;
+					gbRunGame = FALSE;
+					break;
+				}
+				TranslateMessage(&msg);
+				DispatchMessage(&msg);
+			}
+			protect_plr(TRUE);
+			SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_NORMAL);
+			if (!gbRunGame)
+				break;
+		}
+		if (!nthread_has_500ms_passed(FALSE))
+			continue;
+		protect_plr(FALSE);
+		multi_process_network_packets();
+		game_loop(gbGameLoopStartup);
+		gbGameLoopStartup = FALSE;
+		DrawAndBlit();
+		protect_plr(TRUE);
+	}
+#else
 	while (gbRunGame) {
 		diablo_color_cyc_logic();
 		if (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
@@ -503,6 +538,7 @@ static void run_game_loop(unsigned int uMsg)
 		protect_plr(TRUE);
 #endif
 	}
+#endif
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 	protect_plr(FALSE);
 #endif
@@ -1176,8 +1212,15 @@ static void diablo_hotkey_msg(DWORD dwMsg)
 
 static BOOL PressSysKey(int wParam)
 {
+#if !defined(HELLFIRE) && VERSION < 105
+	if (gmenu_is_active())
+		return FALSE;
+	if (wParam != VK_F10)
+		return FALSE;
+#else
 	if (gmenu_is_active() || wParam != VK_F10)
 		return FALSE;
+#endif
 	diablo_hotkey_msg(1);
 	return TRUE;
 }

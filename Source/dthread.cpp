@@ -70,9 +70,11 @@ void dthread_send_delta(int pnum, char cmd, void *pbSrc, int dwLen)
 	TMegaPkt *pkt;
 	TMegaPkt *p;
 
+#if defined(HELLFIRE) || VERSION >= 103
 	if (gbMaxPlayers == 1) {
 		return;
 	}
+#endif
 
 	pkt = (TMegaPkt *)DiabloAllocPtr(dwLen + 20);
 	pkt->pNext = NULL;

@@ -1163,15 +1163,25 @@ static void stream_update()
 
 static void sfx_stop()
 {
-	int i;
 	TSFX *snd;
+	int i;
 
+#if !defined(HELLFIRE) && VERSION < 105
+	snd = &sgSFX[0];
+	i = sizeof(sgSFX) / sizeof(TSFX);
+	while (i--) {
+		if (snd->pSnd)
+			snd_stop_snd(snd->pSnd);
+		snd++;
+	}
+#else
 	snd = &sgSFX[0];
 	for (i = 0; i < sizeof(sgSFX) / sizeof(TSFX); i++) {
 		if (snd->pSnd)
 			snd_stop_snd(snd->pSnd);
 		snd++;
 	}
+#endif
 }
 
 void InitMonsterSND(int monst)

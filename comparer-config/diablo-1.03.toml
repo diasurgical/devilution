@@ -503,6 +503,21 @@ addr = 0x4050D4
 size = 0x45
 
 [[func]]
+name = "RightMouseDown"
+addr = 0x405119
+size = 0x106
+
+[[func]]
+name = "j_gmenu_on_mouse_move"
+addr = 0x40521F
+size = 0x5
+
+[[func]]
+name = "PressSysKey"
+addr = 0x405224
+size = 0x2A
+
+[[func]]
 name = "diablo_hotkey_msg"
 addr = 0x40524E
 size = 0xA6
@@ -521,6 +536,11 @@ size = 0x4BB
 name = "diablo_pause_game"
 addr = 0x4057BA
 size = 0x3B
+
+[[func]]
+name = "PressChar"
+addr = 0x4057F5
+size = 0x528
 
 [[func]]
 name = "LoadLvlGFX"
@@ -2158,6 +2178,11 @@ addr = 0x41CB8C
 size = 0xC7
 
 [[func]]
+name = "CheckPlrSpell"
+addr = 0x41CC73
+size = 0x2BF
+
+[[func]]
 name = "SyncPlrAnim"
 addr = 0x41CF32
 size = 0x1A9
@@ -2536,6 +2561,11 @@ size = 0x4B
 name = "StartGoldDrop"
 addr = 0x4231E7
 size = 0x7C
+
+[[func]]
+name = "UseInvItem"
+addr = 0x423263
+size = 0x2AD
 
 [[func]]
 name = "DoTelekinesis"
@@ -4361,6 +4391,11 @@ size = 0x56
 name = "priv_sound_init"
 addr = 0x4369BE
 size = 0x59
+
+[[func]]
+name = "ui_sound_init"
+addr = 0x436A17
+size = 0xA
 
 [[func]]
 name = "effects_play_sound"
@@ -6893,6 +6928,11 @@ addr = 0x4519B2
 size = 0xC
 
 [[func]]
+name = "SaveGamma"
+addr = 0x4519BE
+size = 0x18
+
+[[func]]
 name = "palette_init"
 addr = 0x4519D6
 size = 0x85
@@ -8726,6 +8766,11 @@ size = 0x24A
 name = "PrintItemDur"
 addr = 0x464FE3
 size = 0x235
+
+[[func]]
+name = "UseItem"
+addr = 0x465218
+size = 0x635
 
 [[func]]
 name = "StoreStatOk"

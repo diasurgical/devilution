@@ -721,7 +721,7 @@ void S_StartSSell()
 		storehold[i]._itype = ITYPE_NONE;
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#if defined(HELLFIRE) || VERSION < 105
+#ifdef HELLFIRE
 		if (storenumh >= 48)
 			break;
 #endif
@@ -1021,7 +1021,7 @@ void S_StartWSell()
 	}
 
 	for (i = 0; i < MAXBELTITEMS; i++) {
-#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
+#ifdef HELLFIRE
 		if (storenumh >= 48)
 			break;
 #endif
@@ -1103,7 +1103,7 @@ void S_StartWRecharge()
 		storehold[i]._itype = ITYPE_NONE;
 	}
 
-#if defined(HELLFIRE) || (VERSION >= 103 && VERSION < 105)
+#ifdef HELLFIRE
 	if ((plr[myplr].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_STAFF || plr[myplr].InvBody[INVLOC_HAND_LEFT]._iMiscId == IMISC_UNIQUE)
 #else
 	if (plr[myplr].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_STAFF
@@ -1435,7 +1435,7 @@ void S_StartSIdentify()
 	}
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#if defined(HELLFIRE) || (VERSION >= 102 && VERSION < 105)
+#ifdef HELLFIRE
 		if (storenumh >= 48)
 			break;
 #endif
@@ -2016,6 +2016,14 @@ void SmithBuyItem()
 		plr[myplr].HoldItem._iIdentified = FALSE;
 	StoreAutoPlace();
 	idx = stextvhold + ((stextlhold - stextup) >> 2);
+#if !defined(HELLFIRE) && VERSION < 105
+	if (idx != SMITH_ITEMS - 1) {
+		for (; smithitem[idx + 1]._itype != ITYPE_NONE; idx++) {
+			smithitem[idx] = smithitem[idx + 1];
+		}
+	}
+	smithitem[idx]._itype = ITYPE_NONE;
+#else
 	if (idx == SMITH_ITEMS - 1) {
 		smithitem[SMITH_ITEMS - 1]._itype = ITYPE_NONE;
 	} else {
@@ -2024,6 +2032,7 @@ void SmithBuyItem()
 		}
 		smithitem[idx]._itype = ITYPE_NONE;
 	}
+#endif
 	CalcPlrInv(myplr, TRUE);
 }
 
@@ -2331,6 +2340,14 @@ void WitchBuyItem()
 	StoreAutoPlace();
 
 	if (idx >= 3) {
+#if !defined(HELLFIRE) && VERSION < 105
+		if (idx != WITCH_ITEMS - 1) {
+			for (; witchitem[idx + 1]._itype != ITYPE_NONE; idx++) {
+				witchitem[idx] = witchitem[idx + 1];
+			}
+		}
+		witchitem[idx]._itype = ITYPE_NONE;
+#else
 		if (idx == WITCH_ITEMS - 1) {
 			witchitem[WITCH_ITEMS - 1]._itype = ITYPE_NONE;
 		} else {
@@ -2339,6 +2356,7 @@ void WitchBuyItem()
 			}
 			witchitem[idx]._itype = ITYPE_NONE;
 		}
+#endif
 	}
 
 	CalcPlrInv(myplr, TRUE);
@@ -2496,6 +2514,14 @@ void HealerBuyItem()
 			return;
 	}
 	idx = stextvhold + ((stextlhold - stextup) >> 2);
+#if !defined(HELLFIRE) && VERSION < 105
+	if (idx != 19) {
+		for (; healitem[idx + 1]._itype != ITYPE_NONE; idx++) {
+			healitem[idx] = healitem[idx + 1];
+		}
+	}
+	healitem[idx]._itype = ITYPE_NONE;
+#else
 	if (idx == 19) {
 		healitem[19]._itype = ITYPE_NONE;
 	} else {
@@ -2504,6 +2530,7 @@ void HealerBuyItem()
 		}
 		healitem[idx]._itype = ITYPE_NONE;
 	}
+#endif
 	CalcPlrInv(myplr, TRUE);
 }
 
@@ -2513,11 +2540,19 @@ void S_BBuyEnter()
 	int i;
 
 	if (stextsel == 10) {
+#if !defined(HELLFIRE) && VERSION < 105
+		stextlhold = stextsel;
+		stextshold = STORE_BBOY;
+		stextvhold = stextsval;
+#else
 		stextshold = STORE_BBOY;
 		stextvhold = stextsval;
 		stextlhold = 10;
-#if defined(HELLFIRE) || (VERSION >= 104 && VERSION < 105)
+#endif
+#ifdef HELLFIRE
 		if (plr[myplr]._pGold < boyitem._iIvalue - (boyitem._iIvalue >> 2)) {
+#elif VERSION < 103
+		if (plr[myplr]._pGold < boyitem._iIvalue) {
 #else
 		if (plr[myplr]._pGold < boyitem._iIvalue + (boyitem._iIvalue >> 1)) {
 #endif

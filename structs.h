@@ -947,7 +947,9 @@ typedef struct TSyncHeader {
 	WORD wPInvIndx;
 	WORD wPInvCI;
 	DWORD dwPInvSeed;
+#if defined(HELLFIRE) || VERSION >= 102
 	BYTE bPInvId;
+#endif
 #ifdef HELLFIRE
 	WORD wToHit;
 	WORD wMaxDam;

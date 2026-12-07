@@ -2492,6 +2492,11 @@ addr = 0x437460
 size = 0x40
 
 [[func]]
+name = "GetMissileVel"
+addr = 0x4374A0
+size = 0xC7
+
+[[func]]
 name = "PutMissile"
 addr = 0x437570
 size = 0x90

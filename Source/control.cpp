@@ -2588,7 +2588,11 @@ void CheckSBook()
 			if (plr[myplr]._pISpells & SPELLBIT(sn)) {
 				st = RSPLTYPE_CHARGES;
 			}
+#if !defined(HELLFIRE) && VERSION < 105
+			if (plr[myplr]._pAblSpells & (1 << (sn - 1))) {
+#else
 			if (plr[myplr]._pAblSpells & SPELLBIT(sn)) {
+#endif
 				st = RSPLTYPE_SKILL;
 			}
 			plr[myplr]._pRSpell = sn;
@@ -2756,9 +2760,8 @@ void DrawTalkPan()
 		return;
 
 	DrawPanelBox(175, talkofs + 20, 294, 5, PANEL_X + 175, PANEL_Y + 4);
-	off = 0;
-	for (i = 293; i > 283; off++, i--) {
-		DrawPanelBox((off >> 1) + 175, talkofs + off + 25, i, 1, (off >> 1) + PANEL_X + 175, off + PANEL_Y + 9);
+	for (off = 0; off < 10; off++) {
+		DrawPanelBox((off >> 1) + 175, talkofs + off + 25, 293 - off, 1, (off >> 1) + PANEL_X + 175, off + PANEL_Y + 9);
 	}
 	DrawPanelBox(185, talkofs + 35, 274, 30, PANEL_X + 185, PANEL_Y + 19);
 	DrawPanelBox(180, talkofs + 65, 284, 5, PANEL_X + 180, PANEL_Y + 49);

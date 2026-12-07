@@ -126,11 +126,11 @@ static void PrintPlrMsg(DWORD x, DWORD y, DWORD width, const char *str, BYTE col
 
 void DrawPlrMsg()
 {
-	int i;
 	DWORD x = 10 + SCREEN_X;
 	DWORD y = 70 + SCREEN_Y;
 	DWORD width = SCREEN_WIDTH - 20;
 	_plrmsg *pMsg;
+	int i;
 
 	if (chrflag || questlog) {
 		if (invflag || sbookflag)
@@ -141,7 +141,12 @@ void DrawPlrMsg()
 		width -= SPANEL_WIDTH;
 
 	pMsg = plr_msgs;
+#if !defined(HELLFIRE) && VERSION < 105
+	i = PMSG_COUNT;
+	while (i--) {
+#else
 	for (i = 0; i < PMSG_COUNT; i++) {
+#endif
 		if (pMsg->str[0])
 			PrintPlrMsg(x, y, width, pMsg->str, text_color_from_player_num[pMsg->player]);
 		pMsg++;
