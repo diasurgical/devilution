@@ -4024,12 +4024,12 @@ void MI_Firebolt(int i)
 			missile[i]._mityoff = omy;
 			GetMissilePos(i);
 			switch (missile[i]._mitype) {
+			case MIS_FLARE:
+				AddMissile(missile[i]._mix, missile[i]._miy, i, 0, missile[i]._mimfnum, MIS_MISEXP2, missile[i]._micaster, missile[i]._misource, 0, 0);
+				break;
 			case MIS_FIREBOLT:
 			case MIS_MAGMABALL:
 				AddMissile(missile[i]._mix, missile[i]._miy, i, 0, missile[i]._mimfnum, MIS_MISEXP, missile[i]._micaster, missile[i]._misource, 0, 0);
-				break;
-			case MIS_FLARE:
-				AddMissile(missile[i]._mix, missile[i]._miy, i, 0, missile[i]._mimfnum, MIS_MISEXP2, missile[i]._micaster, missile[i]._misource, 0, 0);
 				break;
 			case MIS_ACID:
 				AddMissile(missile[i]._mix, missile[i]._miy, i, 0, missile[i]._mimfnum, MIS_MISEXP3, missile[i]._micaster, missile[i]._misource, 0, 0);
@@ -5161,7 +5161,7 @@ void MI_Guardian(int i)
 
 	/// ASSERT: assert((DWORD)i < MAXMISSILES);
 
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 	sx1 = 0;
 	sy1 = 0;
 #endif
@@ -5394,7 +5394,7 @@ void MI_Stone(int i)
 	missile[i]._mirange--;
 	m = missile[i]._miVar2;
 	if (monster[m]._mhitpoints == 0 && missile[i]._miAnimType != MFILE_SHATTER1) {
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 		missile[i]._mimfnum = 0;
 		missile[i]._miDrawFlag = TRUE;
 #endif

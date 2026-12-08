@@ -793,6 +793,17 @@ void AddDiabObjs()
 {
 	BYTE *lpSetPiece;
 
+#if !defined(HELLFIRE) && VERSION == 105
+	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
+	LoadMapObjects(lpSetPiece, 2 * diabquad1x, 2 * diabquad1y, diabquad2x, diabquad2y, 11, 12, 1);
+	MemFreeDbg(lpSetPiece);
+	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab2a.DUN", NULL);
+	LoadMapObjects(lpSetPiece, 2 * diabquad2x, 2 * diabquad2y, diabquad3x, diabquad3y, 11, 11, 2);
+	MemFreeDbg(lpSetPiece);
+	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab3a.DUN", NULL);
+	LoadMapObjects(lpSetPiece, 2 * diabquad3x, 2 * diabquad3y, diabquad4x, diabquad4y, 9, 9, 3);
+	MemFreeDbg(lpSetPiece);
+#else
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
 	LoadMapObjects(lpSetPiece, 2 * diabquad1x, 2 * diabquad1y, diabquad2x, diabquad2y, 11, 12, 1);
 	mem_free_dbg(lpSetPiece);
@@ -802,6 +813,7 @@ void AddDiabObjs()
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab3a.DUN", NULL);
 	LoadMapObjects(lpSetPiece, 2 * diabquad3x, 2 * diabquad3y, diabquad4x, diabquad4y, 9, 9, 3);
 	mem_free_dbg(lpSetPiece);
+#endif
 }
 
 #ifdef HELLFIRE
@@ -2081,15 +2093,6 @@ void Obj_Trap(int i)
 	if (object[i]._oVar4 == 0) {
 		oti = dObject[object[i]._oVar1][object[i]._oVar2] - 1;
 		switch (object[oti]._otype) {
-		case OBJ_L1LDOOR:
-		case OBJ_L1RDOOR:
-		case OBJ_L2LDOOR:
-		case OBJ_L2RDOOR:
-		case OBJ_L3LDOOR:
-		case OBJ_L3RDOOR:
-			if (object[oti]._oVar4 != 0)
-				otrig = TRUE;
-			break;
 		case OBJ_LEVER:
 		case OBJ_CHEST1:
 		case OBJ_CHEST2:
@@ -2097,6 +2100,15 @@ void Obj_Trap(int i)
 		case OBJ_SWITCHSKL:
 		case OBJ_SARC:
 			if (object[oti]._oSelFlag == 0)
+				otrig = TRUE;
+			break;
+		case OBJ_L1LDOOR:
+		case OBJ_L1RDOOR:
+		case OBJ_L2LDOOR:
+		case OBJ_L2RDOOR:
+		case OBJ_L3LDOOR:
+		case OBJ_L3RDOOR:
+			if (object[oti]._oVar4 != 0)
 				otrig = TRUE;
 			break;
 		}
@@ -3545,7 +3557,7 @@ void TryDisarm(int pnum, int i)
 					object[i]._oTrapFlag = FALSE;
 				}
 			}
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 			oti = object[i]._otype;
 			if (oti >= OBJ_TCHEST1 && oti <= OBJ_TCHEST3)
 				object[i]._oTrapFlag = FALSE;
@@ -3704,6 +3716,13 @@ void OperateShrine(int pnum, int i, int sType)
 		}
 		for (j = 0; j < plr[pnum]._pNumInv; j++) {
 			switch (plr[pnum].InvList[j]._itype) {
+			case ITYPE_SHIELD:
+			case ITYPE_HELM:
+			case ITYPE_LARMOR:
+			case ITYPE_MARMOR:
+			case ITYPE_HARMOR:
+				plr[pnum].InvList[j]._iAC += 2;
+				break;
 			case ITYPE_SWORD:
 			case ITYPE_AXE:
 			case ITYPE_BOW:
@@ -3712,13 +3731,6 @@ void OperateShrine(int pnum, int i, int sType)
 				plr[pnum].InvList[j]._iMaxDam--;
 				if (plr[pnum].InvList[j]._iMaxDam < plr[pnum].InvList[j]._iMinDam)
 					plr[pnum].InvList[j]._iMaxDam = plr[pnum].InvList[j]._iMinDam;
-				break;
-			case ITYPE_SHIELD:
-			case ITYPE_HELM:
-			case ITYPE_LARMOR:
-			case ITYPE_MARMOR:
-			case ITYPE_HARMOR:
-				plr[pnum].InvList[j]._iAC += 2;
 				break;
 			}
 		}

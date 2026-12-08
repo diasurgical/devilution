@@ -1119,15 +1119,15 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 	case ITYPE_SWORD:
 		g = ANIM_ID_SWORD;
 		break;
-	case ITYPE_AXE:
-		g = ANIM_ID_AXE;
+	case ITYPE_MACE:
+		g = ANIM_ID_MACE;
 		break;
 	case ITYPE_BOW:
 		plr[p]._pwtype = WT_RANGED;
 		g = ANIM_ID_BOW;
 		break;
-	case ITYPE_MACE:
-		g = ANIM_ID_MACE;
+	case ITYPE_AXE:
+		g = ANIM_ID_AXE;
 		break;
 	case ITYPE_STAFF:
 		g = ANIM_ID_STAFF;
@@ -4817,6 +4817,20 @@ void UseItem(int p, int Mid, int spl)
 		drawhpflag = TRUE;
 #endif
 		break;
+	case IMISC_BOOK:
+		plr[p]._pMemSpells |= SPELLBIT(spl);
+		if (plr[p]._pSplLvl[spl] < MAX_SPELL_LEVEL)
+			plr[p]._pSplLvl[spl]++;
+		plr[p]._pMana += spelldata[spl].sManaCost << 6;
+		if (plr[p]._pMana > plr[p]._pMaxMana)
+			plr[p]._pMana = plr[p]._pMaxMana;
+		plr[p]._pManaBase += spelldata[spl].sManaCost << 6;
+		if (plr[p]._pManaBase > plr[p]._pMaxManaBase)
+			plr[p]._pManaBase = plr[p]._pMaxManaBase;
+		if (p == myplr)
+			CalcPlrBookVals(p);
+		drawmanaflag = TRUE;
+		break;
 	case IMISC_REJUV:
 		j = plr[p]._pMaxHP >> 8;
 		l = ((j >> 1) + random_(39, j)) << 6;
@@ -4898,20 +4912,6 @@ void UseItem(int p, int Mid, int spl)
 			plr[p].destParam1 = cursmx;
 			plr[p].destParam2 = cursmy;
 		}
-		break;
-	case IMISC_BOOK:
-		plr[p]._pMemSpells |= SPELLBIT(spl);
-		if (plr[p]._pSplLvl[spl] < MAX_SPELL_LEVEL)
-			plr[p]._pSplLvl[spl]++;
-		plr[p]._pMana += spelldata[spl].sManaCost << 6;
-		if (plr[p]._pMana > plr[p]._pMaxMana)
-			plr[p]._pMana = plr[p]._pMaxMana;
-		plr[p]._pManaBase += spelldata[spl].sManaCost << 6;
-		if (plr[p]._pManaBase > plr[p]._pMaxManaBase)
-			plr[p]._pManaBase = plr[p]._pMaxManaBase;
-		if (p == myplr)
-			CalcPlrBookVals(p);
-		drawmanaflag = TRUE;
 		break;
 	case IMISC_MAPOFDOOM:
 		doom_init();

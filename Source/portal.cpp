@@ -66,12 +66,10 @@ void SyncPortals()
 		if (currlevel == 0)
 			AddWarpMissile(i, WarpDropX[i], WarpDropY[i]);
 		else {
-			int lvl;
-			if (!setlevel)
-				lvl = currlevel;
-			else
-				lvl = setlvlnum;
-			if (portal[i].level == lvl)
+			if (!setlevel) {
+				if (portal[i].level == currlevel)
+					AddWarpMissile(i, portal[i].x, portal[i].y);
+			} else if (portal[i].level == setlvlnum)
 				AddWarpMissile(i, portal[i].x, portal[i].y);
 		}
 	}

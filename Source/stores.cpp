@@ -2622,6 +2622,9 @@ void S_ConfirmEnter()
 		case STORE_SBUY:
 			SmithBuyItem();
 			break;
+		case STORE_SPBUY:
+			SmithBuyPItem();
+			break;
 		case STORE_SSELL:
 		case STORE_WSELL:
 			StoreSellItem();
@@ -2645,9 +2648,6 @@ void S_ConfirmEnter()
 			StoryIdItem();
 			StartStore(STORE_IDSHOW);
 			return;
-		case STORE_SPBUY:
-			SmithBuyPItem();
-			break;
 		}
 		StartStore(stextshold);
 	} else {

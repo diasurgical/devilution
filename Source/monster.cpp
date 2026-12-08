@@ -1756,6 +1756,7 @@ void M_StartSpAttack(int i)
 	monster[i]._moldy = monster[i]._my;
 	monster[i]._mdir = md;
 	M_CheckEFlag(i);
+	return; // 1.05 calls this instead of inlining it (VC5 /Ob2 size limit)
 }
 
 void M_StartEat(int i)
@@ -2239,7 +2240,7 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 			monster[i]._moldy = y;
 		}
 
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 		MonstStartKill(i, pnum, FALSE);
 #else
 		if (monster[i]._mmode == MM_STONE) {
@@ -4188,7 +4189,7 @@ void MAI_Fireman(int i)
 #endif
 
 	Monst = &monster[i];
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 	if (Monst->_mmode != MM_STAND || Monst->_msquelch == 0)
 		return;
 
@@ -4676,7 +4677,7 @@ void MAI_Garg(int i)
 	}
 
 	if (Monst->_mhitpoints < (Monst->_mmaxhp >> 1))
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 		if (!(Monst->_mFlags & MFLAG_NOHEAL))
 #endif
 			Monst->_mgoal = MGOAL_RETREAT;

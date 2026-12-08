@@ -594,7 +594,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos + y;
 				temp_y = nYPos - x;
 				v = LightLvls[nRadius][radius_block];
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])
@@ -675,8 +675,7 @@ void DoUnVision(int nXPos, int nYPos, int nRadius)
 {
 	int i, j, x1, y1, x2, y2;
 
-	nRadius++;
-	y1 = nYPos - nRadius;
+	y1 = nYPos - ++nRadius;
 	y2 = nYPos + nRadius;
 	x1 = nXPos - nRadius;
 	x2 = nXPos + nRadius;

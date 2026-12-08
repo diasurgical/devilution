@@ -235,12 +235,12 @@ void DoResurrect(int pnum, int rid)
 		ClrPlrPath(rid);
 		plr[rid].destAction = ACTION_NONE;
 		plr[rid]._pInvincible = FALSE;
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 		PlacePlayer(rid);
 #endif
 
 		hp = 10 << 6;
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 		if (plr[rid]._pMaxHPBase < (10 << 6)) {
 			hp = plr[rid]._pMaxHPBase;
 		}

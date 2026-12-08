@@ -340,6 +340,14 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 			pData = p->_pHData;
 			pAnim = (BYTE *)p->_pHAnim;
 			break;
+		case PFILE_DEATH:
+			if (p->_pgfxnum & 0xF) {
+				continue;
+			}
+			szCel = "DT";
+			pData = p->_pDData;
+			pAnim = (BYTE *)p->_pDAnim;
+			break;
 		case PFILE_LIGHTNING:
 			if (leveltype == DTYPE_TOWN) {
 				continue;
@@ -363,14 +371,6 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 			szCel = "QM";
 			pData = p->_pTData;
 			pAnim = (BYTE *)p->_pTAnim;
-			break;
-		case PFILE_DEATH:
-			if (p->_pgfxnum & 0xF) {
-				continue;
-			}
-			szCel = "DT";
-			pData = p->_pDData;
-			pAnim = (BYTE *)p->_pDAnim;
 			break;
 		case PFILE_BLOCK:
 			if (leveltype == DTYPE_TOWN) {
@@ -1192,7 +1192,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 		} else {
 			plr[pnum]._pwtype = WT_MELEE;
 		}
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 		plr[pnum].pManaShield = FALSE;
 #endif
 	}
@@ -4781,7 +4781,7 @@ void SyncInitPlrPos(int pnum)
 		}
 	}
 
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 	plr[pnum]._px += plrxoff2[i];
 	plr[pnum]._py += plryoff2[i];
 	dPlayer[plr[pnum]._px][plr[pnum]._py] = pnum + 1;
