@@ -599,7 +599,7 @@ void multi_process_network_packets()
 			// ASSERT: gbBufferMsgs != BUFFER_PROCESS (2)
 			plr[dwID]._pHitPoints = pkt->php;
 			plr[dwID]._pMaxHP = pkt->pmhp;
-#if !defined(HELLFIRE) && VERSION < 105
+#if defined(HELLFIRE) || VERSION < 105
 			plr[dwID]._pBaseStr = pkt->bstr;
 			plr[dwID]._pBaseMag = pkt->bmag;
 			plr[dwID]._pBaseDex = pkt->bdex;

@@ -43,6 +43,13 @@
 #endif
 
 #include "defs.h"
+#ifdef HELLFIRE
+#ifdef __cplusplus
+extern "C" int myplr;
+#else
+extern int myplr;
+#endif
+#endif
 #include "enums.h"
 #include "structs.h"
 

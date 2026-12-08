@@ -558,10 +558,7 @@ static void FreeDlg()
  * @param pszFmt Optional error message.
  * @param ... (see printf)
  */
-#ifdef HELLFIRE
-__declspec(naked)
-#endif
-    void __cdecl app_fatal(const char *pszFmt, ...)
+void __cdecl app_fatal(const char *pszFmt, ...)
 {
 	va_list va;
 

@@ -8917,6 +8917,61 @@ addr = 0x468198
 size = 0x5
 
 [[func]]
+name = "fault_init_filter"
+addr = 0x4681A7
+size = 0xA
+
+[[func]]
+name = "fault_cleanup_filter_atexit"
+addr = 0x4681B1
+size = 0xE
+
+[[func]]
+name = "fault_cleanup_filter"
+addr = 0x4681BF
+size = 0xA
+
+[[func]]
+name = "TopLevelExceptionFilter"
+addr = 0x4681C9
+size = 0xD2
+
+[[func]]
+name = "fault_write_log"
+addr = 0x46829B
+size = 0x138
+
+[[func]]
+name = "fault_printf"
+addr = 0x4683D3
+size = 0x39
+
+[[func]]
+name = "fault_unknown_module"
+addr = 0x46840C
+size = 0x97
+
+[[func]]
+name = "fault_call_stack"
+addr = 0x4684A3
+size = 0xC9
+
+[[func]]
+name = "fault_get_error_type"
+addr = 0x46856C
+size = 0x162
+
+[[func]]
+name = "fault_set_filter"
+addr = 0x4686F6
+size = 0x65
+
+[[func]]
+name = "fault_reset_filter"
+addr = 0x46875B
+size = 0xD
+
+[[func]]
 name = "DRLG_LoadL4SP"
 addr = 0x468768
 size = 0x61

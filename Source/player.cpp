@@ -464,6 +464,11 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x1)) { //STAND
 		sgnGfxFlag |= 0x1;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			plr_sframe_size = 0x35E28;
+		} else
+#endif
 		if (GetPlrGFXSize("AS") > GetPlrGFXSize("ST")) {
 			plr_sframe_size = GetPlrGFXSize("AS"); //DUNGEON
 		} else {
@@ -474,6 +479,11 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x2)) { //WALK
 		sgnGfxFlag |= 0x2;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			sgnWFrame = 0x16EB9;
+		} else
+#endif
 		if (GetPlrGFXSize("AW") > GetPlrGFXSize("WL")) {
 			sgnWFrame = GetPlrGFXSize("AW"); //DUNGEON
 		} else {
@@ -484,42 +494,77 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x4)) { //ATTACK
 		sgnGfxFlag |= 0x4;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			plr_aframe_size = 0x40047;
+		} else
+#endif
 		plr_aframe_size = GetPlrGFXSize("AT");
 	}
 	plr[pnum]._pAData = DiabloAllocPtr(plr_aframe_size);
 
 	if (!(sgnGfxFlag & 0x8)) { //HIT
 		sgnGfxFlag |= 0x8;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			plr_hframe_size = 0x16484;
+		} else
+#endif
 		plr_hframe_size = GetPlrGFXSize("HT");
 	}
 	plr[pnum]._pHData = DiabloAllocPtr(plr_hframe_size);
 
 	if (!(sgnGfxFlag & 0x10)) { //LIGHTNING
 		sgnGfxFlag |= 0x10;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			sgnLFrame = 0x4AD88;
+		} else
+#endif
 		sgnLFrame = GetPlrGFXSize("LM");
 	}
 	plr[pnum]._pLData = DiabloAllocPtr(sgnLFrame);
 
 	if (!(sgnGfxFlag & 0x20)) { //FIRE
 		sgnGfxFlag |= 0x20;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			plr_fframe_size = 0x67AED;
+		} else
+#endif
 		plr_fframe_size = GetPlrGFXSize("FM");
 	}
 	plr[pnum]._pFData = DiabloAllocPtr(plr_fframe_size);
 
 	if (!(sgnGfxFlag & 0x40)) { //MAGIC
 		sgnGfxFlag |= 0x40;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			plr_qframe_size = 0x92F55;
+		} else
+#endif
 		plr_qframe_size = GetPlrGFXSize("QM");
 	}
 	plr[pnum]._pTData = DiabloAllocPtr(plr_qframe_size);
 
 	if (!(sgnGfxFlag & 0x80)) { //DEATH
 		sgnGfxFlag |= 0x80;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			plr_dframe_size = 0x3A8A6;
+		} else
+#endif
 		plr_dframe_size = GetPlrGFXSize("DT");
 	}
 	plr[pnum]._pDData = DiabloAllocPtr(plr_dframe_size);
 
 	if (!(plr_gfx_bflag & 0x1)) { //BLOCK
 		plr_gfx_bflag |= 0x1;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+			plr_bframe_size = 0x10FE3;
+		} else
+#endif
 		plr_bframe_size = GetPlrGFXSize("BL");
 	}
 	plr[pnum]._pBData = DiabloAllocPtr(plr_bframe_size);

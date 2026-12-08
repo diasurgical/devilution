@@ -6203,6 +6203,61 @@ addr = 0x44C6D5
 size = 0x24
 
 [[func]]
+name = "fault_init_filter"
+addr = 0x44C703
+size = 0xA
+
+[[func]]
+name = "fault_cleanup_filter_atexit"
+addr = 0x44C70D
+size = 0xE
+
+[[func]]
+name = "fault_cleanup_filter"
+addr = 0x44C71B
+size = 0xA
+
+[[func]]
+name = "TopLevelExceptionFilter"
+addr = 0x44C725
+size = 0xD2
+
+[[func]]
+name = "fault_write_log"
+addr = 0x44C7F7
+size = 0x138
+
+[[func]]
+name = "fault_printf"
+addr = 0x44C92F
+size = 0x39
+
+[[func]]
+name = "fault_unknown_module"
+addr = 0x44C968
+size = 0x97
+
+[[func]]
+name = "fault_call_stack"
+addr = 0x44C9FF
+size = 0xC9
+
+[[func]]
+name = "fault_get_error_type"
+addr = 0x44CAC8
+size = 0x162
+
+[[func]]
+name = "fault_set_filter"
+addr = 0x44CC52
+size = 0x65
+
+[[func]]
+name = "fault_reset_filter"
+addr = 0x44CCB7
+size = 0xD
+
+[[func]]
 name = "msg_send_drop_pkt"
 addr = 0x44CCC4
 size = 0x1E

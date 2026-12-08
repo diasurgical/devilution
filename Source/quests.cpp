@@ -777,6 +777,7 @@ void ResyncMPQuests()
 		quests[Q_GRAVE]._qactive = QUEST_ACTIVE;
 		NetSendCmdQuest(TRUE, Q_GRAVE);
 	}
+#if HELLFIRE_VERSION >= 101
 	if (quests[Q_DEFILER]._qactive == QUEST_INIT && currlevel == quests[Q_DEFILER]._qlevel - 1) {
 		quests[Q_DEFILER]._qactive = QUEST_ACTIVE;
 		NetSendCmdQuest(TRUE, Q_DEFILER);
@@ -789,6 +790,7 @@ void ResyncMPQuests()
 		quests[Q_JERSEY]._qactive = QUEST_ACTIVE;
 		NetSendCmdQuest(TRUE, Q_JERSEY);
 	}
+#endif
 #endif
 #endif
 }

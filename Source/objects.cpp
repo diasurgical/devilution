@@ -1188,7 +1188,11 @@ void SetMapObjects(BYTE *pMap, int startx, int starty)
 	char filestr[32];
 	int rh;
 	BYTE *h, *lm;
+#ifdef HELLFIRE
+	BOOLEAN fileload[56];
+#else
 	int fileload[56];
+#endif
 
 	ClrAllObjects();
 	InitObjFlag = TRUE;
@@ -1594,12 +1598,21 @@ void AddStoryBook(int i)
 	SetRndSeed(glSeedTbl[16]);
 
 	object[i]._oVar1 = random_(0, 3);
+#ifdef HELLFIRE
+	if (currlevel == 4)
+		object[i]._oVar2 = StoryText[object[i]._oVar1][0];
+	else if (currlevel == 8)
+		object[i]._oVar2 = StoryText[object[i]._oVar1][1];
+	else if (currlevel == 12)
+		object[i]._oVar2 = StoryText[object[i]._oVar1][2];
+#else
 	if (currlevel == 4)
 		object[i]._oVar2 = StoryText[object[i]._oVar1][0];
 	if (currlevel == 8)
 		object[i]._oVar2 = StoryText[object[i]._oVar1][1];
 	if (currlevel == 12)
 		object[i]._oVar2 = StoryText[object[i]._oVar1][2];
+#endif
 	object[i]._oVar3 = (currlevel >> 2) + 3 * object[i]._oVar1 - 1;
 	object[i]._oAnimFrame = 5 - 2 * object[i]._oVar1;
 	object[i]._oVar4 = object[i]._oAnimFrame + 1;

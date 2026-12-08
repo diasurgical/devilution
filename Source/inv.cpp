@@ -1340,7 +1340,11 @@ void CheckInvPaste(int pnum, int mx, int my)
 				il = plr[pnum].InvGrid[yy + xx];
 				il--;
 				gt = plr[pnum].InvList[il]._ivalue + plr[pnum].HoldItem._ivalue;
+#ifdef HELLFIRE
+				if (gt <= MaxGold) {
+#else
 				if (gt <= GOLD_MAX_LIMIT) {
+#endif
 					plr[pnum].InvList[il]._ivalue += plr[pnum].HoldItem._ivalue;
 					plr[pnum]._pGold += plr[pnum].HoldItem._ivalue;
 					if (gt >= GOLD_MEDIUM_LIMIT)
@@ -1350,10 +1354,18 @@ void CheckInvPaste(int pnum, int mx, int my)
 					else
 						plr[pnum].InvList[il]._iCurs = ICURS_GOLD_MEDIUM;
 				} else {
+#ifdef HELLFIRE
+					ig = MaxGold - plr[pnum].InvList[il]._ivalue;
+#else
 					ig = GOLD_MAX_LIMIT - plr[pnum].InvList[il]._ivalue;
+#endif
 					plr[pnum]._pGold += ig;
 					plr[pnum].HoldItem._ivalue -= ig;
+#ifdef HELLFIRE
+					plr[pnum].InvList[il]._ivalue = MaxGold;
+#else
 					plr[pnum].InvList[il]._ivalue = GOLD_MAX_LIMIT;
+#endif
 					plr[pnum].InvList[il]._iCurs = ICURS_GOLD_LARGE;
 					// BUGFIX: incorrect values here are leftover from beta
 					if (plr[pnum].HoldItem._ivalue >= GOLD_MEDIUM_LIMIT)
@@ -1369,7 +1381,11 @@ void CheckInvPaste(int pnum, int mx, int my)
 				plr[pnum]._pNumInv++;
 				plr[pnum].InvGrid[yy + xx] = plr[pnum]._pNumInv;
 				plr[pnum]._pGold += plr[pnum].HoldItem._ivalue;
+#ifdef HELLFIRE
+				if (plr[pnum].HoldItem._ivalue <= MaxGold) {
+#else
 				if (plr[pnum].HoldItem._ivalue <= GOLD_MAX_LIMIT) {
+#endif
 					if (plr[pnum].HoldItem._ivalue >= GOLD_MEDIUM_LIMIT)
 						plr[pnum].InvList[il]._iCurs = ICURS_GOLD_LARGE;
 					else if (plr[pnum].HoldItem._ivalue <= GOLD_SMALL_LIMIT)
@@ -1378,7 +1394,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 						plr[pnum].InvList[il]._iCurs = ICURS_GOLD_MEDIUM;
 #ifdef HELLFIRE
 				} else {
-					plr[pnum].InvList[ii]._iCurs = ICURS_GOLD_LARGE;
+					plr[pnum].InvList[il]._iCurs = ICURS_GOLD_LARGE;
 #endif
 				}
 			}
@@ -1426,7 +1442,11 @@ void CheckInvPaste(int pnum, int mx, int my)
 			if (plr[pnum].SpdList[ii]._itype != ITYPE_NONE) {
 				if (plr[pnum].SpdList[ii]._itype == ITYPE_GOLD) {
 					i = plr[pnum].HoldItem._ivalue + plr[pnum].SpdList[ii]._ivalue;
+#ifdef HELLFIRE
+					if (i <= MaxGold) {
+#else
 					if (i <= GOLD_MAX_LIMIT) {
+#endif
 						plr[pnum].SpdList[ii]._ivalue += plr[pnum].HoldItem._ivalue;
 						plr[pnum]._pGold += plr[pnum].HoldItem._ivalue;
 						if (i >= GOLD_MEDIUM_LIMIT)
@@ -1436,10 +1456,18 @@ void CheckInvPaste(int pnum, int mx, int my)
 						else
 							plr[pnum].SpdList[ii]._iCurs = ICURS_GOLD_MEDIUM;
 					} else {
+#ifdef HELLFIRE
+						i = MaxGold - plr[pnum].SpdList[ii]._ivalue;
+#else
 						i = GOLD_MAX_LIMIT - plr[pnum].SpdList[ii]._ivalue;
+#endif
 						plr[pnum]._pGold += i;
 						plr[pnum].HoldItem._ivalue -= i;
+#ifdef HELLFIRE
+						plr[pnum].SpdList[ii]._ivalue = MaxGold;
+#else
 						plr[pnum].SpdList[ii]._ivalue = GOLD_MAX_LIMIT;
+#endif
 						plr[pnum].SpdList[ii]._iCurs = ICURS_GOLD_LARGE;
 
 						// BUGFIX: incorrect values here are leftover from beta
@@ -1608,9 +1636,10 @@ void CheckInvCut(int pnum, int mx, int my)
 		ig = r - SLOTXY_INV_FIRST;
 		ii = plr[pnum].InvGrid[ig];
 		if (ii != 0) {
-			iv = ii;
 			if (ii <= 0) {
 				iv = -ii;
+			} else {
+				iv = ii;
 			}
 
 			for (i = 0; i < NUM_INV_GRID_ELEM; i++) {

@@ -25,7 +25,7 @@ size = 0xD
 [[func]]
 name = "app_fatal"
 addr = 0x401965
-size = 0x32
+size = 0x33
 
 [[func]]
 name = "MsgBox"
@@ -2103,17 +2103,27 @@ addr = 0x41AD0A
 size = 0xA
 
 [[func]]
-name = "log_create"
+name = "fault_cleanup_filter_atexit"
+addr = 0x41AD14
+size = 0xC
+
+[[func]]
+name = "fault_cleanup_filter"
+addr = 0x41AD20
+size = 0xA
+
+[[func]]
+name = "TopLevelExceptionFilter"
 addr = 0x41AD2A
 size = 0xBF
 
 [[func]]
-name = "TopLevelExceptionFilter"
+name = "fault_write_log"
 addr = 0x41ADE9
 size = 0x134
 
 [[func]]
-name = "log_printf"
+name = "fault_printf"
 addr = 0x41AF1D
 size = 0x36
 
@@ -3158,7 +3168,7 @@ addr = 0x427CEE
 size = 0xD8
 
 [[func]]
-name = "SpawnItem"
+name = "SpawnRewardItem"
 addr = 0x427DC6
 size = 0x9B
 
@@ -6283,7 +6293,7 @@ addr = 0x44A1E8
 size = 0x87
 
 [[func]]
-name = "On_ENDREFLECT"
+name = "On_REFLECT"
 addr = 0x44A26F
 size = 0x87
 

@@ -1265,12 +1265,7 @@ size = 0x91
 [[func]]
 name = "mpqapi_can_seek"
 addr = 0x411033
-size = 0x20
-
-[[func]]
-name = "fault_reset_filter"
-addr = 0x411053
-size = 0xD
+size = 0x2D
 
 [[func]]
 name = "FillSolidBlockTbls"

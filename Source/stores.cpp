@@ -1954,7 +1954,11 @@ void TakePlrsMoney(int cost)
 
 	plr[myplr]._pGold = CalculateGold(myplr) - cost;
 	for (i = 0; i < MAXBELTITEMS && cost > 0; i++) {
+#ifdef HELLFIRE
+		if (plr[myplr].SpdList[i]._itype == ITYPE_GOLD && plr[myplr].SpdList[i]._ivalue != MaxGold) {
+#else
 		if (plr[myplr].SpdList[i]._itype == ITYPE_GOLD && plr[myplr].SpdList[i]._ivalue != GOLD_MAX_LIMIT) {
+#endif
 			if (cost < plr[myplr].SpdList[i]._ivalue) {
 				plr[myplr].SpdList[i]._ivalue -= cost;
 				SetSpdbarGoldCurs(myplr, i);
@@ -1984,7 +1988,11 @@ void TakePlrsMoney(int cost)
 	force_redraw = 255;
 	if (cost > 0) {
 		for (i = 0; i < plr[myplr]._pNumInv && cost > 0; i++) {
+#ifdef HELLFIRE
+			if (plr[myplr].InvList[i]._itype == ITYPE_GOLD && plr[myplr].InvList[i]._ivalue != MaxGold) {
+#else
 			if (plr[myplr].InvList[i]._itype == ITYPE_GOLD && plr[myplr].InvList[i]._ivalue != GOLD_MAX_LIMIT) {
+#endif
 				if (cost < plr[myplr].InvList[i]._ivalue) {
 					plr[myplr].InvList[i]._ivalue -= cost;
 					SetGoldCurs(myplr, i);
@@ -2145,8 +2153,13 @@ BOOL StoreGoldFit(int idx)
 	int i, numsqrs, sz, cost;
 
 	cost = storehold[idx]._iIvalue;
+#ifdef HELLFIRE
+	sz = cost / MaxGold;
+	if (cost % MaxGold != 0)
+#else
 	sz = cost / GOLD_MAX_LIMIT;
 	if (cost % GOLD_MAX_LIMIT != 0)
+#endif
 		sz++;
 
 	SetCursor_(storehold[idx]._iCurs + CURSOR_FIRSTITEM);
@@ -2162,16 +2175,30 @@ BOOL StoreGoldFit(int idx)
 	}
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
+#ifdef HELLFIRE
+		if (plr[myplr].InvList[i]._itype == ITYPE_GOLD && plr[myplr].InvList[i]._ivalue != MaxGold) {
+			if (cost + plr[myplr].InvList[i]._ivalue <= MaxGold)
+#else
 		if (plr[myplr].InvList[i]._itype == ITYPE_GOLD && plr[myplr].InvList[i]._ivalue != GOLD_MAX_LIMIT) {
 			if (cost + plr[myplr].InvList[i]._ivalue <= GOLD_MAX_LIMIT)
+#endif
 				cost = 0;
 			else
+#ifdef HELLFIRE
+				cost -= MaxGold - plr[myplr].InvList[i]._ivalue;
+#else
 				cost -= GOLD_MAX_LIMIT - plr[myplr].InvList[i]._ivalue;
+#endif
 		}
 	}
 
+#ifdef HELLFIRE
+	sz = cost / MaxGold;
+	if (cost % MaxGold)
+#else
 	sz = cost / GOLD_MAX_LIMIT;
 	if (cost % GOLD_MAX_LIMIT)
+#endif
 		sz++;
 
 	return numsqrs >= sz;
@@ -2222,22 +2249,38 @@ void StoreSellItem()
 	}
 	plr[myplr]._pGold += cost;
 	for (i = 0; i < plr[myplr]._pNumInv && cost > 0; i++) {
+#ifdef HELLFIRE
+		if (plr[myplr].InvList[i]._itype == ITYPE_GOLD && plr[myplr].InvList[i]._ivalue != MaxGold) {
+			if (cost + plr[myplr].InvList[i]._ivalue <= MaxGold) {
+#else
 		if (plr[myplr].InvList[i]._itype == ITYPE_GOLD && plr[myplr].InvList[i]._ivalue != GOLD_MAX_LIMIT) {
 			if (cost + plr[myplr].InvList[i]._ivalue <= GOLD_MAX_LIMIT) {
+#endif
 				plr[myplr].InvList[i]._ivalue += cost;
 				SetGoldCurs(myplr, i);
 				cost = 0;
 			} else {
+#ifdef HELLFIRE
+				cost -= MaxGold - plr[myplr].InvList[i]._ivalue;
+				plr[myplr].InvList[i]._ivalue = MaxGold;
+#else
 				cost -= GOLD_MAX_LIMIT - plr[myplr].InvList[i]._ivalue;
 				plr[myplr].InvList[i]._ivalue = GOLD_MAX_LIMIT;
+#endif
 				SetGoldCurs(myplr, i);
 			}
 		}
 	}
 	if (cost > 0) {
+#ifdef HELLFIRE
+		while (cost > MaxGold) {
+			PlaceStoreGold(MaxGold);
+			cost -= MaxGold;
+#else
 		while (cost > GOLD_MAX_LIMIT) {
 			PlaceStoreGold(GOLD_MAX_LIMIT);
 			cost -= GOLD_MAX_LIMIT;
+#endif
 		}
 		PlaceStoreGold(cost);
 	}

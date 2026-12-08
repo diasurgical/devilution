@@ -5,6 +5,7 @@
  */
 #include "all.h"
 
+#if defined(HELLFIRE) || VERSION >= 103
 static const char szUnknown[] = "*unknown*";
 
 typedef struct STACK_FRAME {
@@ -14,6 +15,10 @@ typedef struct STACK_FRAME {
 
 int fault_unused = 0;
 LPTOP_LEVEL_EXCEPTION_FILTER lpTopLevelExceptionFilter = { 0 };
+#if defined(HELLFIRE) || VERSION < 105
+static char sgszLogFileName[MAX_PATH];
+static char sgszExceptionName[512];
+#endif
 
 static void *fault_set_filter(void *unused);
 static LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused);
@@ -46,6 +51,213 @@ fault_c_init(void)
 SEG_ALLOCATE(SEGMENT_C_INIT)
 _PVFV exception_c_init_funcs[] = { &fault_c_init };
 
+#if defined(HELLFIRE) || VERSION < 105
+static void __cdecl fault_printf(HANDLE hFile, const char *pszFmt, ...)
+{
+	char Buffer[1024];
+	DWORD NumberOfBytesWritten, nNumberOfBytesToWrite;
+	va_list va;
+
+	va_start(va, pszFmt);
+	nNumberOfBytesToWrite = wvsprintf(Buffer, pszFmt, va);
+	WriteFile(hFile, Buffer, nNumberOfBytesToWrite, &NumberOfBytesWritten, NULL);
+	va_end(va);
+}
+
+static BOOL fault_unknown_module(LPCVOID lpAddress, LPSTR lpModuleName, int iMaxLength, int *sectionNum, int *sectionOffset)
+{
+	MEMORY_BASIC_INFORMATION memInfo;
+	PIMAGE_DOS_HEADER dosHeader;
+	PIMAGE_NT_HEADERS ntHeader;
+	PIMAGE_SECTION_HEADER section;
+	DWORD moduleOffset, sectionAddress, sectionEnd;
+	DWORD i;
+
+	if (!VirtualQuery(lpAddress, &memInfo, sizeof(memInfo)))
+		return FALSE;
+
+	dosHeader = (PIMAGE_DOS_HEADER)memInfo.AllocationBase;
+	if (!GetModuleFileName((HMODULE)dosHeader, lpModuleName, iMaxLength))
+		return FALSE;
+
+	ntHeader = (PIMAGE_NT_HEADERS)((DWORD)dosHeader + dosHeader->e_lfanew);
+	section = IMAGE_FIRST_SECTION(ntHeader);
+	moduleOffset = (BYTE *)lpAddress - (BYTE *)dosHeader;
+	for (i = 0; i < ntHeader->FileHeader.NumberOfSections; i++, section++) {
+		sectionAddress = section->VirtualAddress;
+		sectionEnd = sectionAddress + max(section->SizeOfRawData, section->Misc.VirtualSize);
+		if (moduleOffset >= sectionAddress && moduleOffset <= sectionEnd) {
+			*sectionNum = i + 1;
+			*sectionOffset = moduleOffset - sectionAddress;
+			return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+
+static void fault_call_stack(HANDLE hFile, PCONTEXT ctx)
+{
+	STACK_FRAME *stackFrame, *oldStackFrame;
+	void *instr;
+
+	fault_printf(hFile, "\r\nCall stack:\r\n");
+	fault_printf(hFile, "Address\tFrame\t Logical addr\tModule\r\n");
+	instr = (void *)ctx->Eip;
+	stackFrame = (STACK_FRAME *)ctx->Ebp;
+	while (TRUE) {
+		char szModuleName[MAX_PATH] = "";
+		int sectionNumber = 0;
+		int sectionOffset = 0;
+		fault_unknown_module(instr, szModuleName, MAX_PATH, &sectionNumber, &sectionOffset);
+		fault_printf(hFile, "%08X\t%08X\t%04X:%08X %s\r\n", instr, stackFrame, sectionNumber, sectionOffset, szModuleName);
+
+		instr = stackFrame->pCallRet;
+		oldStackFrame = stackFrame;
+		stackFrame = stackFrame->pNext;
+
+		if ((DWORD)stackFrame % 4 != 0)
+			break;
+		if (stackFrame <= oldStackFrame)
+			break;
+		if (IsBadWritePtr(stackFrame, 8))
+			break;
+	}
+}
+
+static const char *fault_get_error_type(DWORD dwMessageId)
+{
+	switch (dwMessageId) {
+	case EXCEPTION_STACK_OVERFLOW:
+		return "STACK_OVERFLOW";
+	case EXCEPTION_FLT_DIVIDE_BY_ZERO:
+		return "FLT_DIVIDE_BY_ZERO";
+	case EXCEPTION_FLT_INEXACT_RESULT:
+		return "FLT_INEXACT_RESULT";
+	case EXCEPTION_FLT_INVALID_OPERATION:
+		return "FLT_INVALID_OPERATION";
+	case EXCEPTION_FLT_OVERFLOW:
+		return "FLT_OVERFLOW";
+	case EXCEPTION_FLT_STACK_CHECK:
+		return "FLT_STACK_CHECK";
+	case EXCEPTION_FLT_UNDERFLOW:
+		return "FLT_UNDERFLOW";
+	case EXCEPTION_INT_DIVIDE_BY_ZERO:
+		return "INT_DIVIDE_BY_ZERO";
+	case EXCEPTION_INT_OVERFLOW:
+		return "INT_OVERFLOW";
+	case EXCEPTION_PRIV_INSTRUCTION:
+		return "PRIV_INSTRUCTION";
+	case EXCEPTION_FLT_DENORMAL_OPERAND:
+		return "FLT_DENORMAL_OPERAND";
+	case EXCEPTION_INVALID_HANDLE:
+		return "INVALID_HANDLE";
+	case EXCEPTION_ILLEGAL_INSTRUCTION:
+		return "ILLEGAL_INSTRUCTION";
+	case EXCEPTION_NONCONTINUABLE_EXCEPTION:
+		return "NONCONTINUABLE_EXCEPTION";
+	case EXCEPTION_INVALID_DISPOSITION:
+		return "INVALID_DISPOSITION";
+	case EXCEPTION_ARRAY_BOUNDS_EXCEEDED:
+		return "ARRAY_BOUNDS_EXCEEDED";
+	case EXCEPTION_IN_PAGE_ERROR:
+		return "IN_PAGE_ERROR";
+	case EXCEPTION_GUARD_PAGE:
+		return "GUARD_PAGE";
+	case EXCEPTION_DATATYPE_MISALIGNMENT:
+		return "DATATYPE_MISALIGNMENT";
+	case EXCEPTION_BREAKPOINT:
+		return "BREAKPOINT";
+	case EXCEPTION_SINGLE_STEP:
+		return "SINGLE_STEP";
+	case EXCEPTION_ACCESS_VIOLATION:
+		return "ACCESS_VIOLATION";
+	}
+
+	FormatMessage(FORMAT_MESSAGE_FROM_HMODULE | FORMAT_MESSAGE_IGNORE_INSERTS, GetModuleHandle("NTDLL.DLL"), dwMessageId, 0, sgszExceptionName, sizeof(sgszExceptionName), NULL);
+	return sgszExceptionName;
+}
+
+static void fault_write_log(HANDLE hFile, PEXCEPTION_POINTERS ExceptionInfo)
+{
+	PEXCEPTION_RECORD xcpt;
+	char szModuleName[MAX_PATH];
+	int sectionNumber, sectionOffset;
+	PCONTEXT ctx;
+
+	xcpt = ExceptionInfo->ExceptionRecord;
+	fault_printf(hFile, "Exception code: %08X %s\r\n", xcpt->ExceptionCode, fault_get_error_type(xcpt->ExceptionCode));
+
+	fault_unknown_module(xcpt->ExceptionAddress, szModuleName, MAX_PATH, &sectionNumber, &sectionOffset);
+	fault_printf(hFile, "Fault address:\t%08X %02X:%08X %s\r\n", xcpt->ExceptionAddress, sectionNumber, sectionOffset, szModuleName);
+
+	ctx = ExceptionInfo->ContextRecord;
+
+	fault_printf(hFile, "\r\nRegisters:\r\n");
+	fault_printf(
+	    hFile,
+	    "EAX:%08X\r\nEBX:%08X\r\nECX:%08X\r\nEDX:%08X\r\nESI:%08X\r\nEDI:%08X\r\n",
+	    ctx->Eax,
+	    ctx->Ebx,
+	    ctx->Ecx,
+	    ctx->Edx,
+	    ctx->Esi,
+	    ctx->Edi);
+	fault_printf(hFile, "CS:EIP:%04X:%08X\r\n", ctx->SegCs, ctx->Eip);
+	fault_printf(hFile, "SS:ESP:%04X:%08X\tEBP:%08X\r\n", ctx->SegSs, ctx->Esp, ctx->Ebp);
+	fault_printf(hFile, "DS:%04X\tES:%04X\tFS:%04X\tGS:%04X\r\n", ctx->SegDs, ctx->SegEs, ctx->SegFs, ctx->SegGs);
+
+	fault_printf(hFile, "Flags:%08X\r\n", ctx->EFlags);
+	fault_call_stack(hFile, ctx);
+
+	fault_printf(hFile, "\r\n");
+}
+
+LONG __stdcall TopLevelExceptionFilter(PEXCEPTION_POINTERS ExceptionInfo)
+{
+	HANDLE hFile;
+	char *pszName;
+	int i;
+
+	for (i = 0; i < 2; i++) {
+		hFile = CreateFile(sgszLogFileName, GENERIC_WRITE, 0, NULL, OPEN_ALWAYS, FILE_FLAG_WRITE_THROUGH, NULL);
+		if (hFile != INVALID_HANDLE_VALUE)
+			break;
+		pszName = strrchr(sgszLogFileName, '\\');
+		if (pszName == NULL)
+			break;
+		char szPath[MAX_PATH] = "c:\\";
+		strcat(szPath, pszName);
+		strcpy(sgszLogFileName, szPath);
+	}
+
+	if (hFile != INVALID_HANDLE_VALUE) {
+		SetFilePointer(hFile, 0, NULL, FILE_END);
+		fault_write_log(hFile, ExceptionInfo);
+		CloseHandle(hFile);
+	}
+
+	if (lpTopLevelExceptionFilter)
+		return lpTopLevelExceptionFilter(ExceptionInfo);
+	return EXCEPTION_CONTINUE_SEARCH;
+}
+
+static void *fault_set_filter(void *unused)
+{
+	char *pszExt;
+
+	lpTopLevelExceptionFilter = SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER)TopLevelExceptionFilter);
+	GetModuleFileName(NULL, sgszLogFileName, sizeof(sgszLogFileName));
+	pszExt = strrchr(sgszLogFileName, '.');
+	if (pszExt != NULL) {
+		pszExt++;
+		if (strlen(pszExt) >= 3)
+			strcpy(pszExt, "ERR");
+	}
+	DeleteFile(sgszLogFileName);
+	return unused;
+}
+#else
 static void fault_hex_format(BYTE *ptr, DWORD numBytes)
 {
 	DWORD i, bytesRead;
@@ -304,6 +516,8 @@ static void *fault_set_filter(void *unused)
 	return unused;
 }
 
+#endif
+
 static LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused)
 {
 	return SetUnhandledExceptionFilter(lpTopLevelExceptionFilter);
@@ -313,3 +527,4 @@ LPTOP_LEVEL_EXCEPTION_FILTER fault_get_filter()
 {
 	return lpTopLevelExceptionFilter;
 }
+#endif

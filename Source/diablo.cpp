@@ -666,12 +666,14 @@ static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 	return EXCEPTION_CONTINUE_SEARCH;
 }
 #elif defined(HELLFIRE) || VERSION < 105
+static LPTOP_LEVEL_EXCEPTION_FILTER sgPrevExceptionFilter;
+
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 {
 	dx_cleanup();
 	init_cleanup(FALSE);
-	if (lpTopLevelExceptionFilter)
-		return lpTopLevelExceptionFilter(pExc);
+	if (sgPrevExceptionFilter)
+		return sgPrevExceptionFilter(pExc);
 
 	return EXCEPTION_CONTINUE_SEARCH;
 }
@@ -739,14 +741,22 @@ static void diablo_reload_process(HINSTANCE hInstance)
 	}
 
 	GetSystemInfo(&sinf);
+#ifdef HELLFIRE
+	if (sinf.dwPageSize < 4096) {
+		dwSize = 4096;
+	} else {
+		dwSize = sinf.dwPageSize;
+	}
+#else
 	dwSize = sinf.dwPageSize;
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION < 105
 	if (dwSize <= 4096) {
 #else
 	if (dwSize < 4096) {
 #endif
 		dwSize = 4096;
 	}
+#endif
 
 	hMap = CreateFileMapping(INVALID_HANDLE_VALUE, NULL, SEC_COMMIT | PAGE_READWRITE, 0, dwSize, szReload);
 	bNoExist = GetLastError() != ERROR_ALREADY_EXISTS;
@@ -857,7 +867,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	DeleteFile(szCrashLog);
 	SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
 #else
-	lpTopLevelExceptionFilter = SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
+	sgPrevExceptionFilter = SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
 #endif
 #else
 	fault_get_filter();

@@ -6,6 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+#if !defined(HELLFIRE) && VERSION >= 105
 static CCritSect sgMemCrit;
 /** Has the log file not yet been created. */
 BOOL log_not_created = TRUE;
@@ -16,13 +17,11 @@ char log_buffer[388] = { 0 };
 LPCVOID lpAddress = { 0 };
 DWORD nNumberOfBytesToWrite = 0;
 
-#ifndef HELLFIRE
 /** unused */
 void __cdecl log_vprintf_unused(char *msg, const char *pszFmt, va_list va)
 {
 	_vsnprintf(msg, 0x200, pszFmt, va);
 }
-#endif
 
 /* data */
 
@@ -128,16 +127,6 @@ void __cdecl log_flush(BOOL force_close)
 
 void __cdecl log_printf(const char *pszFmt, ...)
 {
-#ifdef HELLFIRE
-	CHAR Buffer[1024];
-	DWORD NumberOfBytesWritten, nNumberOfBytesToWrite;
-	va_list va;
-
-	va_start(va, pszFmt);
-	nNumberOfBytesToWrite = wvsprintf(Buffer, va_arg(va, const CHAR *), va);
-	WriteFile((HANDLE)pszFmt, Buffer, nNumberOfBytesToWrite, &NumberOfBytesWritten, 0);
-	va_end(va);
-#else
 	size_t size;
 	char *pBuffer;
 	char msg[512];
@@ -164,7 +153,6 @@ void __cdecl log_printf(const char *pszFmt, ...)
 		nNumberOfBytesToWrite += size;
 	}
 	sgMemCrit.Leave();
-#endif
 }
 
 void log_dump_computer_info()
@@ -200,3 +188,4 @@ void log_dump_computer_info()
 	    SystemTime.wSecond,
 	    log_buffer);
 }
+#endif

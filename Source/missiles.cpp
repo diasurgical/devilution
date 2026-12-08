@@ -1763,7 +1763,9 @@ void missiles_jester(int mi, int sx, int sy, int dx, int dy, int midir, char mie
 void missiles_steal_pots(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i, l, k, j, tx, ty, si, ii, pnum;
+#if HELLFIRE_VERSION >= 101
 	BOOL hasPlayedSFX;
+#endif
 
 	missile[mi]._misource = id;
 	for (i = 0; i < 3; i++) {
@@ -1777,7 +1779,9 @@ void missiles_steal_pots(int mi, int sx, int sy, int dx, int dy, int midir, char
 				if (pnum) {
 					pnum = pnum > 0 ? pnum - 1 : -(pnum + 1);
 
+#if HELLFIRE_VERSION >= 101
 					hasPlayedSFX = FALSE;
+#endif
 					for (si = 0; si < MAXBELTITEMS; si++) {
 						ii = -1;
 						if (plr[pnum].SpdList[si]._itype == ITYPE_MISC) {
@@ -1825,10 +1829,12 @@ void missiles_steal_pots(int mi, int sx, int sy, int dx, int dy, int midir, char
 							plr[pnum].HoldItem._iStatFlag = TRUE;
 							plr[pnum].SpdList[si] = plr[pnum].HoldItem;
 						}
+#if HELLFIRE_VERSION >= 101
 						if (!hasPlayedSFX) {
 							PlaySfxLoc(IS_POPPOP2, tx, ty);
 							hasPlayedSFX = TRUE;
 						}
+#endif
 					}
 					force_redraw = 255;
 				}

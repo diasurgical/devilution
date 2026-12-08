@@ -5490,12 +5490,7 @@ size = 0x91
 [[func]]
 name = "mpqapi_can_seek"
 addr = 0x43EC43
-size = 0x20
-
-[[func]]
-name = "fault_reset_filter"
-addr = 0x43EC63
-size = 0xD
+size = 0x2D
 
 [[func]]
 name = "DrawSpellCel"

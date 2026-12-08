@@ -5152,7 +5152,11 @@ void MAI_HorkDemon(int i)
 	int fx, fy, mx, my, md, v, dist;
 
 	if ((DWORD)i >= MAXMONSTERS) {
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		return;
+#else
+		app_fatal("MAI_HorkDemon: Invalid monster %d", i);
+#endif
 	}
 
 	Monst = &monster[i];

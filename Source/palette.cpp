@@ -46,12 +46,22 @@ static void palette_update()
 	int max_entries;
 
 	if (lpDDPal) {
+#ifdef HELLFIRE
+		if (!fullscreen) {
+			nentries = gdwPalEntries;
+			max_entries = 2 * (128 - gdwPalEntries);
+		} else {
+			nentries = 0;
+			max_entries = 256;
+		}
+#else
 		nentries = 0;
 		max_entries = 256;
 		if (!fullscreen) {
 			nentries = gdwPalEntries;
 			max_entries = 2 * (128 - gdwPalEntries);
 		}
+#endif
 		SDrawUpdatePalette(nentries, max_entries, &sgCurr[nentries], 0);
 	}
 }

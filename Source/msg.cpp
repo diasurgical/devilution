@@ -3656,23 +3656,6 @@ static DWORD On_SYNCQUEST(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-#ifdef HELLFIRE
-static DWORD On_ENDREFLECT(TCmd *pCmd, int pnum)
-{
-	if (gbBufferMsgs != 1 && pnum != myplr && currlevel == plr[pnum].plrlevel) {
-		for (int i = 0; i < nummissiles; i++) {
-			int mi = missileactive[i];
-			if (missile[mi]._mitype == MIS_REFLECT && missile[mi]._misource == pnum) {
-				ClearMissileSpot(mi);
-				DeleteMissile(mi, i);
-			}
-		}
-	}
-
-	return sizeof(*pCmd);
-}
-#endif
-
 static DWORD On_ENDSHIELD(TCmd *pCmd, int pnum)
 {
 	if (gbBufferMsgs != 1 && pnum != myplr && currlevel == plr[pnum].plrlevel) {
