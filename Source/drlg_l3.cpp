@@ -4,6 +4,17 @@
  * Implementation of the caves level generation algorithms.
  */
 #include "all.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(drlg_l3, 0, 0, 6, 8)
+#elif VERSION == 104
+PAD_NAMES(drlg_l3, 0, 1, 9, 0)
+#elif VERSION == 103
+PAD_NAMES(drlg_l3, 0, 1, 9, 0)
+#elif VERSION == 102
+PAD_NAMES(drlg_l3, 0, 1, 9, 0)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3, 0, 0, 8, 8)
+#endif
 
 /** unused */
 char sgszRegSig4[128] = "REGISTRATION_BLOCK";

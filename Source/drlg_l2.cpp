@@ -4,6 +4,15 @@
  * Implementation of the catacombs level generation algorithms.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(drlg_l2, 0, 0, 6, 5)
+#elif VERSION == 103
+PAD_NAMES(drlg_l2, 0, 0, 6, 5)
+#elif VERSION == 102
+PAD_NAMES(drlg_l2, 0, 0, 6, 5)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2, 0, 0, 5, c)
+#endif
 
 /** unused */
 char sgszRegSig3[128] = "REGISTRATION_BLOCK";

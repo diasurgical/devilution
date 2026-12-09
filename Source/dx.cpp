@@ -5,6 +5,11 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
+#if VERSION == 104
+PAD_NAMES(dx, 0, 0, 0, 1)
+#elif VERSION == 103
+PAD_NAMES(dx, 0, 0, 0, 1)
+#endif
 
 // Line numbers of the error reports: 1.00's dx.cpp was 4 lines shorter above dx_create_back_buffer's
 // GetPixelFormat and 13 lines shorter from the end of dx_init on

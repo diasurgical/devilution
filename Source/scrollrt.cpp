@@ -5,6 +5,17 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
+#if VERSION == 104
+PAD_NAMES(scrollrt, 0, 0, 6, 5)
+#elif VERSION == 103
+PAD_NAMES(scrollrt, 0, 0, 1, 0)
+#elif VERSION == 102
+PAD_NAMES(scrollrt, 0, 0, b, 0)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt, 0, a, 1, f)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt, 0, 0, 0, 1)
+#endif
 
 // Line numbers of the error reports: SCROLLRT.CPP was 704 lines shorter above DoBlitScreen in 1.00,
 // 68 in 1.02-1.05, 52 in Hellfire

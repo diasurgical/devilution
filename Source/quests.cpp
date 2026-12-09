@@ -4,6 +4,17 @@
  * Implementation of functionality for handling quests.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(quests, 0, 0, 5, 0)
+#elif VERSION == 103
+PAD_NAMES(quests, 0, 0, 5, 0)
+#elif VERSION == 102
+PAD_NAMES(quests, 0, 0, 5, 0)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests, 0, 0, 8, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests, 0, 1, 4, 9)
+#endif
 
 /** Contains the data related to each quest_id. */
 QuestData questlist[MAXQUESTS] = {

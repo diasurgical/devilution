@@ -349,3 +349,28 @@ typedef void (*_PVFV)(void);
 #else
 #define SwapLE32(value) (value << 24 | (value & 0xFF00) << 8 | (value & 0xFF0000) >> 8 | value >> 24);
 #endif
+
+// PAD_NAMES(id, a, b, c, d) declares 0xabcd unused prototypes. VC4.2 and VC5 generate different code for the same
+// function depending on its symbol keys, which are numbered in declaration order, so a .cpp that needs it puts
+// one right after its includes to stand in for declarations the original build had and ours lacks.
+#define PAD_1(p) void p();
+#define PAD_16(p) PAD_1(p##0) PAD_1(p##1) PAD_1(p##2) PAD_1(p##3) PAD_1(p##4) PAD_1(p##5) PAD_1(p##6) PAD_1(p##7) PAD_1(p##8) PAD_1(p##9) PAD_1(p##a) PAD_1(p##b) PAD_1(p##c) PAD_1(p##d) PAD_1(p##e) PAD_1(p##f)
+#define PAD_256(p) PAD_16(p##0) PAD_16(p##1) PAD_16(p##2) PAD_16(p##3) PAD_16(p##4) PAD_16(p##5) PAD_16(p##6) PAD_16(p##7) PAD_16(p##8) PAD_16(p##9) PAD_16(p##a) PAD_16(p##b) PAD_16(p##c) PAD_16(p##d) PAD_16(p##e) PAD_16(p##f)
+#define PAD_4096(p) PAD_256(p##0) PAD_256(p##1) PAD_256(p##2) PAD_256(p##3) PAD_256(p##4) PAD_256(p##5) PAD_256(p##6) PAD_256(p##7) PAD_256(p##8) PAD_256(p##9) PAD_256(p##a) PAD_256(p##b) PAD_256(p##c) PAD_256(p##d) PAD_256(p##e) PAD_256(p##f)
+#define PAD_D0(p, f)
+#define PAD_D1(p, f) f(p##0)
+#define PAD_D2(p, f) PAD_D1(p, f) f(p##1)
+#define PAD_D3(p, f) PAD_D2(p, f) f(p##2)
+#define PAD_D4(p, f) PAD_D3(p, f) f(p##3)
+#define PAD_D5(p, f) PAD_D4(p, f) f(p##4)
+#define PAD_D6(p, f) PAD_D5(p, f) f(p##5)
+#define PAD_D7(p, f) PAD_D6(p, f) f(p##6)
+#define PAD_D8(p, f) PAD_D7(p, f) f(p##7)
+#define PAD_D9(p, f) PAD_D8(p, f) f(p##8)
+#define PAD_Da(p, f) PAD_D9(p, f) f(p##9)
+#define PAD_Db(p, f) PAD_Da(p, f) f(p##a)
+#define PAD_Dc(p, f) PAD_Db(p, f) f(p##b)
+#define PAD_Dd(p, f) PAD_Dc(p, f) f(p##c)
+#define PAD_De(p, f) PAD_Dd(p, f) f(p##d)
+#define PAD_Df(p, f) PAD_De(p, f) f(p##e)
+#define PAD_NAMES(id, a, b, c, d) PAD_D##a(zz##id##_w, PAD_4096) PAD_D##b(zz##id##_x, PAD_256) PAD_D##c(zz##id##_y, PAD_16) PAD_D##d(zz##id##_z, PAD_1)

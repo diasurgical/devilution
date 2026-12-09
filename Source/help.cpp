@@ -4,6 +4,15 @@
  * Implementation of the in-game help text.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(help, 0, 0, 1, b)
+#elif VERSION == 103
+PAD_NAMES(help, 0, 0, 1, b)
+#elif VERSION == 102
+PAD_NAMES(help, 0, 0, 1, b)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(help, 0, 0, 1, 2)
+#endif
 
 int help_select_line = 0;
 int unused_help = 0;

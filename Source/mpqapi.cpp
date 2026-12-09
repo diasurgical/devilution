@@ -5,6 +5,17 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
+#if VERSION == 104
+PAD_NAMES(mpqapi, 0, 0, 1, 6)
+#elif VERSION == 103
+PAD_NAMES(mpqapi, 0, 0, 3, c)
+#elif VERSION == 102
+PAD_NAMES(mpqapi, 0, 0, 0, d)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi, 0, 1, 2, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi, 0, 0, 0, 4)
+#endif
 
 char gszProgKey[] = APP_NAME;
 static DWORD sgdwMpqOffset = 0;

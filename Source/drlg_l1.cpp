@@ -4,6 +4,17 @@
  * Implementation of the cathedral level generation algorithms.
  */
 #include "all.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(drlg_l1, 0, 0, 3, 2)
+#elif VERSION == 104
+PAD_NAMES(drlg_l1, 0, a, 1, c)
+#elif VERSION == 103
+PAD_NAMES(drlg_l1, 0, a, 1, c)
+#elif VERSION == 102
+PAD_NAMES(drlg_l1, 0, a, 1, c)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1, 0, 0, 1, 0)
+#endif
 
 extern const BYTE BSTYPES[206];
 

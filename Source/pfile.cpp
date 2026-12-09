@@ -6,6 +6,17 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(pfile, 0, 0, 1, 3)
+#elif VERSION == 104
+PAD_NAMES(pfile, 0, 0, 0, 5)
+#elif VERSION == 103
+PAD_NAMES(pfile, 0, 0, 0, e)
+#elif VERSION == 102
+PAD_NAMES(pfile, 0, 0, 1, 6)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(pfile, 0, 0, 0, f)
+#endif
 
 static const char szGameName[] = "game";
 static const char szHeroName[] = "hero";

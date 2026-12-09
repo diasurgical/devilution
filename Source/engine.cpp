@@ -12,6 +12,21 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(engine, 0, 0, 0, e)
+#elif VERSION == 105
+PAD_NAMES(engine, 0, 0, 0, d)
+#elif VERSION == 104
+PAD_NAMES(engine, 0, 2, 4, 0)
+#elif VERSION == 103
+PAD_NAMES(engine, 0, 0, 1, 0)
+#elif VERSION == 102
+PAD_NAMES(engine, 0, 0, 0, 8)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine, 0, 0, 3, 1)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine, 0, 0, 0, 3)
+#endif
 
 /** unused */
 char sgszRegSig1[128] = "REGISTRATION_BLOCK";

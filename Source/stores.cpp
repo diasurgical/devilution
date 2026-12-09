@@ -4,6 +4,19 @@
  * Implementation of functionality for stores and towner dialogs.
  */
 #include "all.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(stores, 0, 0, 3, 0)
+#elif VERSION == 104
+PAD_NAMES(stores, 0, 0, 3, 8)
+#elif VERSION == 103
+PAD_NAMES(stores, 0, 0, 3, 8)
+#elif VERSION == 102
+PAD_NAMES(stores, 0, 0, 3, 8)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores, 0, 8, 2, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores, 0, 0, e, 0)
+#endif
 
 extern int stextsel;
 

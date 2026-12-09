@@ -6,6 +6,19 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
+#if VERSION == 107
+PAD_NAMES(multi, 0, 0, 9, a)
+#elif VERSION == 104
+PAD_NAMES(multi, 0, 1, 5, 0)
+#elif VERSION == 103
+PAD_NAMES(multi, 0, 1, 8, 8)
+#elif VERSION == 102
+PAD_NAMES(multi, 0, 0, 8, 8)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(multi, 0, 1, 7, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(multi, 0, 0, 2, 0)
+#endif
 
 /**
  * Specifies the maximum number of players in a game, where 1

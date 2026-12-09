@@ -5,6 +5,23 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(pack, 0, 3, 4, 4)
+#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(pack, 0, 2, f, e)
+#elif VERSION == 107
+PAD_NAMES(pack, 0, 1, 5, b)
+#elif VERSION == 105
+PAD_NAMES(pack, 0, 0, 5, c)
+#elif VERSION == 104
+PAD_NAMES(pack, 0, 0, 0, 9)
+#elif VERSION == 103
+PAD_NAMES(pack, 0, 0, 9, 0)
+#elif VERSION == 102
+PAD_NAMES(pack, 0, 0, 1, 1)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pack, 0, 0, 4, 8)
+#endif
 
 #ifndef HELLFIRE
 static

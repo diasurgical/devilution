@@ -4,6 +4,17 @@
  * Implementation of the character and main control panels
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(control, 1, 4, 5, 2)
+#elif VERSION == 103
+PAD_NAMES(control, 0, 3, 2, f)
+#elif VERSION == 102
+PAD_NAMES(control, 0, 3, 2, f)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control, 0, 0, e, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(control, 0, 0, 1, 8)
+#endif
 
 /** unused */
 char sgszRegSig5[128] = "REGISTRATION_BLOCK";

@@ -4,6 +4,23 @@
  * Implementation of item functionality.
  */
 #include "../types.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(items, 0, 0, 2, 8)
+#elif VERSION == 107
+PAD_NAMES(items, 0, 0, 1, 3)
+#elif VERSION == 105
+PAD_NAMES(items, 0, 0, 0, 7)
+#elif VERSION == 104
+PAD_NAMES(items, 1, c, b, 0)
+#elif VERSION == 103
+PAD_NAMES(items, 1, c, b, 0)
+#elif VERSION == 102
+PAD_NAMES(items, 1, c, b, 0)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items, 0, 0, b, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(items, 0, 1, 8, 0)
+#endif
 #ifdef __cplusplus
 extern "C" {
 #endif

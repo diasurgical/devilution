@@ -4,6 +4,11 @@
  * Implementation of functionality for casting player spells.
  */
 #include "all.h"
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(spells, 0, 0, 0, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(spells, 0, 0, 0, 8)
+#endif
 
 int GetManaAmount(int id, int sn)
 {

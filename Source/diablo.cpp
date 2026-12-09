@@ -6,6 +6,17 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
+#if VERSION == 104
+PAD_NAMES(diablo, 0, 0, 1, c)
+#elif VERSION == 103
+PAD_NAMES(diablo, 0, 0, a, 6)
+#elif VERSION == 102
+PAD_NAMES(diablo, 0, 0, 1, c)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo, 0, 0, 0, 6)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo, 0, 0, 0, 3)
+#endif
 
 /** unused */
 char sgszTblSig[128] = "REGISTRATION_TABLE";

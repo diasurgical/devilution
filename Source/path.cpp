@@ -4,6 +4,15 @@
  * Implementation of the path finding algorithms.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(path, 0, 0, 0, 1)
+#elif VERSION == 103
+PAD_NAMES(path, 0, 0, 0, 1)
+#elif VERSION == 102
+PAD_NAMES(path, 0, 0, 0, 1)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(path, 0, 0, 0, f)
+#endif
 
 /**
  * each step direction is assigned a number like this:

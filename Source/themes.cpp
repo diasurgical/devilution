@@ -4,6 +4,19 @@
  * Implementation of the theme room placing algorithms.
  */
 #include "all.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(themes, 0, 1, 0, 0)
+#elif VERSION == 104
+PAD_NAMES(themes, 0, 4, c, 3)
+#elif VERSION == 103
+PAD_NAMES(themes, 0, 4, c, 3)
+#elif VERSION == 102
+PAD_NAMES(themes, 0, 4, c, 3)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes, 0, 0, 1, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes, 0, 2, 8, 8)
+#endif
 
 /** Specifies the set of special theme IDs from which one will be selected at random. */
 int ThemeGood[4] = { THEME_GOATSHRINE, THEME_SHRINE, THEME_SKELROOM, THEME_LIBRARY };

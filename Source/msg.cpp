@@ -6,6 +6,23 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(msg, 0, f, 2, c)
+#elif VERSION == 107
+PAD_NAMES(msg, 0, 2, c, a)
+#elif VERSION == 105
+PAD_NAMES(msg, 0, b, 3, 8)
+#elif VERSION == 104
+PAD_NAMES(msg, 0, 0, 0, 1)
+#elif VERSION == 103
+PAD_NAMES(msg, 0, 0, 0, 8)
+#elif VERSION == 102
+PAD_NAMES(msg, 0, 0, b, d)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg, 0, 1, 5, d)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg, 0, 0, 0, 4)
+#endif
 
 static DWORD sgdwOwnerWait;
 static DWORD sgdwRecvOffset = 0;

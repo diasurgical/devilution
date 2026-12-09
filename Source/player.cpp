@@ -5,6 +5,23 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(player, 0, 0, 0, 1)
+#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(player, 0, 0, 6, 1)
+#elif VERSION == 107
+PAD_NAMES(player, 0, 0, 8, 8)
+#elif VERSION == 104
+PAD_NAMES(player, 0, 0, 0, 1)
+#elif VERSION == 103
+PAD_NAMES(player, 0, 0, 9, 0)
+#elif VERSION == 102
+PAD_NAMES(player, 0, 0, 9, a)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player, 0, 2, 9, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(player, 0, c, 9, 8)
+#endif
 
 /** Specifies the X-coordinate delta from the player start location in Tristram. */
 int plrxoff[9] = { 0, 2, 0, 2, 1, 0, 1, 2, 1 };

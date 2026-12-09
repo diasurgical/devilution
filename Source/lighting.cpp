@@ -4,6 +4,17 @@
  * Implementation of light and vision.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(lighting, 0, 0, 4, 8)
+#elif VERSION == 103
+PAD_NAMES(lighting, 0, 0, 4, 8)
+#elif VERSION == 102
+PAD_NAMES(lighting, 0, 0, 4, 8)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting, 0, 9, 8, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting, 0, a, f, 8)
+#endif
 
 /**
  * CrawlTable specifies X- and Y-coordinate deltas from a missile target coordinate.

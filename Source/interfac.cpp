@@ -5,6 +5,11 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
+#if VERSION == 104
+PAD_NAMES(interfac, 0, 0, 0, 7)
+#elif VERSION == 103
+PAD_NAMES(interfac, 0, 0, 0, 7)
+#endif
 
 static BYTE *sgpBackCel;
 static int sgdwProgress;

@@ -4,6 +4,17 @@
  * Implementation of functionality for rendering the town, towners and calling other render routines.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(town, 0, 5, a, 9)
+#elif VERSION == 103
+PAD_NAMES(town, 0, 5, a, 9)
+#elif VERSION == 102
+PAD_NAMES(town, 0, 5, a, 9)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(town, 0, 0, 8, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(town, 0, 1, c, 5)
+#endif
 
 /**
  * @brief Render a black tile

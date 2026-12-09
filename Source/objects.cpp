@@ -4,6 +4,23 @@
  * Implementation of object functionality, interaction, spawning, loading, etc.
  */
 #include "all.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(objects, 0, 0, 0, 4)
+#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(objects, 0, 0, e, c)
+#elif VERSION == 105
+PAD_NAMES(objects, 0, 2, 1, 6)
+#elif VERSION == 104
+PAD_NAMES(objects, 0, 1, 8, 8)
+#elif VERSION == 103
+PAD_NAMES(objects, 0, 1, 8, 8)
+#elif VERSION == 102
+PAD_NAMES(objects, 0, 1, 8, 8)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects, 0, 0, 1, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects, 0, 1, 0, 2)
+#endif
 
 /** Specifies the X-coordinate delta between barrels. */
 int bxadd[8] = { -1, 0, 1, -1, 1, -1, 0, 1 };

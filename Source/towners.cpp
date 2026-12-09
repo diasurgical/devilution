@@ -4,6 +4,17 @@
  * Implementation of functionality for loading and spawning towners.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(towners, 0, 0, 3, c)
+#elif VERSION == 103
+PAD_NAMES(towners, 0, 0, 3, c)
+#elif VERSION == 102
+PAD_NAMES(towners, 0, 0, 3, c)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(towners, 0, 0, 2, 1)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(towners, 0, 0, 1, 4)
+#endif
 
 /** Specifies the animation frame sequence of a given NPC. */
 char AnimOrder[6][148] = {

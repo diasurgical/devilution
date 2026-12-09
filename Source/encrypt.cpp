@@ -5,6 +5,13 @@
  */
 #include "all.h"
 #include "../3rdParty/PKWare/pkware.h"
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(encrypt, 7, 0, 0, 0)
+#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(encrypt, 7, 0, 0, 0)
+#elif VERSION == 105
+PAD_NAMES(encrypt, 7, 2, 0, 0)
+#endif
 
 DWORD hashtable[5][256] = { 0 };
 

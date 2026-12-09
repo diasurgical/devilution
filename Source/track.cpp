@@ -5,6 +5,11 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
+#if VERSION == 102
+PAD_NAMES(track, 0, 0, 0, 2)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(track, 0, 0, 0, 2)
+#endif
 
 static BYTE sgbTrackMode;
 static DWORD sgdwLastWalk = 0;

@@ -4,6 +4,15 @@
  * Implementation of player inventory.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(inv, 0, 6, f, 0)
+#elif VERSION == 103
+PAD_NAMES(inv, 0, 6, f, 0)
+#elif VERSION == 102
+PAD_NAMES(inv, 0, 6, f, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv, 0, 5, a, 0)
+#endif
 
 /** Specifies the starting inventory slots for placement of 2x2 items. */
 int AP2x2Tbl[10] = { 8, 28, 6, 26, 4, 24, 2, 22, 0, 20 };
