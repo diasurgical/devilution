@@ -743,6 +743,9 @@ void DrawInvBelt()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_AutoPlace, 0, 0, 5, a)
+#endif
 BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 {
 	int j, i, xx, yy;
@@ -1846,6 +1849,9 @@ void CheckInvScrn()
 	}
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_CheckItemStats, 0, 0, 5, e)
+#endif
 void CheckItemStats(int pnum)
 {
 	PlayerStruct *p = &plr[pnum];
@@ -2371,6 +2377,9 @@ void AutoGetItem(int pnum, int ii)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_FindGetItem, 0, 0, 8, a)
+#endif
 int FindGetItem(int idx, WORD ci, int iseed)
 {
 	int i, ii;
@@ -2393,6 +2402,13 @@ int FindGetItem(int idx, WORD ci, int iseed)
 	return ii;
 }
 
+#if VERSION == 104
+PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
+#elif VERSION == 103
+PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
+#elif VERSION == 102
+PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
+#endif
 void SyncGetItem(int x, int y, int idx, WORD ci, int iseed)
 {
 	int i, ii;
@@ -2526,6 +2542,9 @@ void DrawInvMsg(const char *msg)
 	}
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_InvPutItem, 1, f, e, 8)
+#endif
 int InvPutItem(int pnum, int x, int y)
 {
 	int d, xp, l, yy, j, ii, yp, xx, i;
@@ -2743,6 +2762,13 @@ int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, in
 	return ii;
 }
 
+#if VERSION == 104
+PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
+#elif VERSION == 103
+PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
+#elif VERSION == 102
+PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
+#endif
 char CheckInvHLight()
 {
 	int r, ii, nGold;

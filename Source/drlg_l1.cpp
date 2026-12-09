@@ -1245,6 +1245,17 @@ void DRLG_Init_Globals()
 	FillMemory(dLight, sizeof(dLight), c);
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, d, 0)
+#elif VERSION == 103
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, d, 0)
+#elif VERSION == 102
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, d, 0)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, 0, e, f)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, 0, 9, 0)
+#endif
 static void DRLG_InitL1Vals()
 {
 	int i, j, pc;
@@ -1494,6 +1505,15 @@ static void L5roomGen(int x, int y, int w, int h, int dir)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
+#elif VERSION == 103
+PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
+#elif VERSION == 102
+PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_L5firstRoom, 0, 6, 0, 8)
+#endif
 static void L5firstRoom()
 {
 	int ys, y, ye, xs, xe, x;
@@ -1583,6 +1603,9 @@ static void L5firstRoom()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_L5GetArea, 0, 7, e, 9)
+#endif
 static int L5GetArea()
 {
 	int i, j;

@@ -241,6 +241,9 @@ void multi_send_msg_packet(int pmask, BYTE *src, BYTE len)
 	}
 }
 
+#if VERSION == 102
+PAD_NAMES(multi_multi_mon_seeds, 0, 0, 0, a)
+#endif
 static void multi_mon_seeds()
 {
 	int i;
@@ -288,6 +291,9 @@ static void multi_parse_turn(int pnum, int turn)
 	}
 }
 
+#if VERSION == 102
+PAD_NAMES(multi_multi_msg_countdown, 0, 0, 1, 1)
+#endif
 void multi_msg_countdown()
 {
 	int i;

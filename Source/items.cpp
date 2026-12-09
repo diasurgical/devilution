@@ -1491,6 +1491,9 @@ void GetPlrHandSeed(ItemStruct *h)
 	h->_iSeed = GetRndSeed();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_GetGoldSeed, 0, 7, 6, c)
+#endif
 void GetGoldSeed(int pnum, ItemStruct *h)
 {
 	int i, ii, s;
@@ -1732,6 +1735,13 @@ BOOL ItemSpaceOk(int i, int j)
 	return !nSolidTable[dPiece[i][j]];
 }
 
+#if VERSION == 104
+PAD_NAMES(items_GetItemSpace, 0, 0, a, f)
+#elif VERSION == 103
+PAD_NAMES(items_GetItemSpace, 0, 0, a, f)
+#elif VERSION == 102
+PAD_NAMES(items_GetItemSpace, 0, 0, a, f)
+#endif
 BOOL GetItemSpace(int x, int y, char inum)
 {
 	int i, j, rs;
@@ -3005,6 +3015,9 @@ void GetUniqueItem(int i, int uid)
 	item[i]._iCreateInfo |= CF_UNIQUE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_SpawnUnique, 1, e, 6, 4)
+#endif
 void SpawnUnique(int uid, int x, int y)
 {
 	int ii, itype;
@@ -3496,6 +3509,15 @@ void SpawnQuestItem(int itemid, int x, int y, int randarea, int selflag)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(items_SpawnRock, 0, 0, 2, f)
+#elif VERSION == 103
+PAD_NAMES(items_SpawnRock, 0, 0, 2, f)
+#elif VERSION == 102
+PAD_NAMES(items_SpawnRock, 0, 0, 2, f)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_SpawnRock, 0, 3, e, f)
+#endif
 void SpawnRock()
 {
 	int i, ii;
@@ -4469,6 +4491,9 @@ void DrawUTextBack()
 #include "asm_trans_rect.inc"
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_PrintUString, 0, 0, 4, d)
+#endif
 void PrintUString(int x, int y, BOOL cjustflag, const char *str, int col)
 {
 	int len, width, off, i, k;
@@ -5003,12 +5028,21 @@ BOOL StoreStatOk(ItemStruct *h)
 	BOOL sf;
 
 	sf = TRUE;
+#ifdef HELLFIRE
+	if (plr[myplr]._pStrength < h->_iMinStr)
+		sf = FALSE;
+	else if (plr[myplr]._pMagic < h->_iMinMag)
+		sf = FALSE;
+	else if (plr[myplr]._pDexterity < h->_iMinDex)
+		sf = FALSE;
+#else
 	if (plr[myplr]._pStrength < h->_iMinStr)
 		sf = FALSE;
 	if (plr[myplr]._pMagic < h->_iMinMag)
 		sf = FALSE;
 	if (plr[myplr]._pDexterity < h->_iMinDex)
 		sf = FALSE;
+#endif
 
 	return sf;
 }
@@ -5290,6 +5324,9 @@ void SpawnOnePremium(int i, int plvl)
 	item[0] = holditem;
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(items_SpawnPremium, 0, 0, 3, 8)
+#endif
 #ifdef HELLFIRE
 void SpawnPremium(int pnum)
 #else

@@ -465,6 +465,9 @@ void DeleteMissile(int mi, int i)
 		missileactive[i] = missileactive[nummissiles];
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_GetMissileVel, 0, 9, e, c)
+#endif
 void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 {
 	double dxp, dyp, dr;
@@ -507,6 +510,9 @@ void PutMissile(int i)
 	}
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(missiles_GetMissilePos, 0, 0, 2, 2)
+#endif
 void GetMissilePos(int i)
 {
 	int mx, my, dx, dy, lx, ly;
@@ -536,6 +542,13 @@ void GetMissilePos(int i)
 	ChangeLightOff(missile[i]._mlid, lx - (dx << 3), ly - (dy << 3));
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(missiles_MoveMissilePos, 0, 1, 5, 7)
+#elif VERSION == 107
+PAD_NAMES(missiles_MoveMissilePos, 0, 0, 7, 1)
+#elif VERSION == 105
+PAD_NAMES(missiles_MoveMissilePos, 0, 0, 0, 1)
+#endif
 void MoveMissilePos(int i)
 {
 	int dx, dy, x, y;
@@ -1394,6 +1407,13 @@ void SetMissDir(int mi, int dir)
 	SetMissAnim(mi, missile[mi]._miAnimType);
 }
 
+#if VERSION == 104
+PAD_NAMES(missiles_LoadMissileGFX, 1, a, 2, 8)
+#elif VERSION == 103
+PAD_NAMES(missiles_LoadMissileGFX, 1, a, 2, 8)
+#elif VERSION == 102
+PAD_NAMES(missiles_LoadMissileGFX, 1, a, 2, 8)
+#endif
 void LoadMissileGFX(BYTE mi)
 {
 	char pszName[256];
@@ -2959,6 +2979,9 @@ void miss_null_13(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	missile[mi]._mirange = missile[mi]._miAnimLen;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddRhino, 1, e, f, 8)
+#endif
 void AddRhino(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	AnimStruct *anim;
@@ -3178,6 +3201,13 @@ void AddGolem(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	UseMana(id, SPL_GOLEM);
 }
 
+#if VERSION == 104
+PAD_NAMES(missiles_AddEtherealize, 0, 0, 2, c)
+#elif VERSION == 103
+PAD_NAMES(missiles_AddEtherealize, 0, 0, 2, c)
+#elif VERSION == 102
+PAD_NAMES(missiles_AddEtherealize, 0, 0, 2, c)
+#endif
 void AddEtherealize(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
@@ -3477,6 +3507,9 @@ void AddRepair(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddRecharge, 0, 0, 7, 0)
+#endif
 void AddRecharge(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	missile[mi]._miDelFlag = TRUE;
@@ -3868,6 +3901,9 @@ void MI_SetManashield(int i)
 	ManashieldFlag = TRUE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MI_LArrow, 0, 0, a, a)
+#endif
 void MI_LArrow(int i)
 {
 	int p, mind, maxd, rst;

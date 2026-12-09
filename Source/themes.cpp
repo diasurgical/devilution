@@ -223,6 +223,13 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 	return TRUE;
 }
 
+#if VERSION == 104
+PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
+#elif VERSION == 103
+PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
+#elif VERSION == 102
+PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
+#endif
 BOOL TFit_Obj3(int t)
 {
 	int xp, yp;
@@ -574,6 +581,11 @@ void PlaceThemeMonsts(int t, int f)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_Theme_Barrel, 0, 0, 8, f)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_Theme_Barrel, 0, 2, 3, 0)
+#endif
 /**
  * Theme_Barrel initializes the barrel theme.
  *

@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster, 0, 2, 3, 8)
+PAD_NAMES(monster, 0, 2, 3, e)
 #elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
 PAD_NAMES(monster, 0, 0, 1, 1)
 #elif VERSION == 107
@@ -1599,6 +1599,9 @@ void M_StartDelay(int i, int len)
 	}
 }
 
+#if VERSION == 103
+PAD_NAMES(monster_M_StartSpStand, 1, 8, c, 8)
+#endif
 void M_StartSpStand(int i, int md)
 {
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_SPECIAL], md);
@@ -1762,6 +1765,9 @@ void M_StartRSpAttack(int i, int missile_type, int dam)
 	M_CheckEFlag(i);
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_M_StartSpAttack, 0, 6, f, 0)
+#endif
 void M_StartSpAttack(int i)
 {
 	int md = M_GetDir(i);
@@ -2588,6 +2594,9 @@ BOOL M_DoWalk3(int i)
 	return rv;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_TryM2MHit, 0, 0, 1, 8)
+#endif
 void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 {
 	BOOL ret;
@@ -2875,6 +2884,13 @@ BOOL M_DoAttack(int i)
 	return FALSE;
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_M_DoRAttack, 1, 7, 2, 8)
+#elif VERSION == 103
+PAD_NAMES(monster_M_DoRAttack, 0, 1, 8, 8)
+#elif VERSION == 102
+PAD_NAMES(monster_M_DoRAttack, 0, 1, 4, 9)
+#endif
 BOOL M_DoRAttack(int i)
 {
 	int multimissiles, mi;
@@ -3414,6 +3430,9 @@ BOOL M_DoDeath(int i)
 	return FALSE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_DoSpStand, 0, 5, 5, 0)
+#endif
 BOOL M_DoSpStand(int i)
 {
 	if ((DWORD)i >= MAXMONSTERS)
@@ -4665,6 +4684,9 @@ void MAI_Scav(int i)
 		MAI_SkelSd(i);
 }
 
+#if VERSION == 102
+PAD_NAMES(monster_MAI_Garg, 0, 8, d, 0)
+#endif
 void MAI_Garg(int i)
 {
 	MonsterStruct *Monst;
@@ -4711,6 +4733,9 @@ void MAI_Garg(int i)
 	MAI_Round(i, FALSE);
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 1, d)
+#endif
 void MAI_RoundRanged(int i, int missile_type, BOOL checkdoors, int dam, int lessmissiles)
 {
 	MonsterStruct *Monst;
@@ -5018,6 +5043,9 @@ void MAI_Golum(int i)
 		M_WalkDir(i, md);
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_MAI_SkelKing, 0, 0, 0, 5)
+#endif
 void MAI_SkelKing(int i)
 {
 	MonsterStruct *Monst;
@@ -5090,6 +5118,13 @@ void MAI_SkelKing(int i)
 	}
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 2)
+#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 6)
+#elif VERSION == 107
+PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 1)
+#endif
 void MAI_Rhino(int i)
 {
 	MonsterStruct *Monst;
@@ -5366,6 +5401,11 @@ void MAI_Garbud(int i)
 		Monst->_mAnimData = Monst->MType->Anims[MA_STAND].Data[md];
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_MAI_Zhar, 0, 0, 0, 1)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_Zhar, 0, 0, 0, 2)
+#endif
 void MAI_Zhar(int i)
 {
 	int mx, my;
@@ -6020,6 +6060,9 @@ BOOL CheckNoSolid(int x, int y)
 	return !nSolidTable[dPiece[x][y]];
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_LineClearF, 0, 0, 0, 3)
+#endif
 BOOL LineClearF(BOOL (*Clear)(int, int), int x1, int y1, int x2, int y2)
 {
 	int xorg, yorg;
@@ -6106,6 +6149,9 @@ BOOL LineClear(int x1, int y1, int x2, int y2)
 	return LineClearF(PosOkMissile, x1, y1, x2, y2);
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_LineClearF1, 0, 1, 2, 8)
+#endif
 BOOL LineClearF1(BOOL (*Clear)(int, int, int), int monst, int x1, int y1, int x2, int y2)
 {
 	int yorg, dx, tmp, d, dincD, dincH, xorg, dy, xincD, yincD;

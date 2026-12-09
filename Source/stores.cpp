@@ -1587,6 +1587,9 @@ void S_StartDrunk()
 	storenumh = 20;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_StartStore, 0, 0, d, e)
+#endif
 void StartStore(char s)
 {
 	char t;
@@ -1961,6 +1964,15 @@ void SetSpdbarGoldCurs(int pnum, int i)
 		plr[pnum].SpdList[i]._iCurs = ICURS_GOLD_MEDIUM;
 }
 
+#if VERSION == 104
+PAD_NAMES(stores_TakePlrsMoney, 0, 0, 4, a)
+#elif VERSION == 103
+PAD_NAMES(stores_TakePlrsMoney, 0, 0, 4, a)
+#elif VERSION == 102
+PAD_NAMES(stores_TakePlrsMoney, 0, 0, 4, a)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_TakePlrsMoney, 0, 3, 8, 0)
+#endif
 void TakePlrsMoney(int cost)
 {
 	int i;
@@ -2299,6 +2311,9 @@ void StoreSellItem()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_S_SSellEnter, 0, 0, e, 0)
+#endif
 void S_SSellEnter()
 {
 	int idx;

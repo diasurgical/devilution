@@ -556,6 +556,9 @@ void InitRndBarrels()
 	}
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_AddL1Objs, 1, 4, 8, 6)
+#endif
 void AddL1Objs(int x1, int y1, int x2, int y2)
 {
 	int pn, i, j;
@@ -663,6 +666,13 @@ DIABOOL WallTrapLocOk(int xp, int yp)
 		return FALSE;
 }
 
+#if VERSION == 104
+PAD_NAMES(objects_AddObjTraps, 0, 7, a, 5)
+#elif VERSION == 103
+PAD_NAMES(objects_AddObjTraps, 0, 3, 6, 8)
+#elif VERSION == 102
+PAD_NAMES(objects_AddObjTraps, 0, 3, 6, 8)
+#endif
 void AddObjTraps()
 {
 	char oi_trap, oi;
@@ -909,6 +919,9 @@ void AddNakrulBook(int a1, int a2, int a3)
 }
 #endif
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_AddStoryBooks, 0, 0, 0, f)
+#endif
 void AddStoryBooks()
 {
 	int xp, yp, xx, yy;
@@ -1794,6 +1807,9 @@ void AddCryptObject(int i, int a2)
 }
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_AddObject, 1, 0, f, 1)
+#endif
 void AddObject(int ot, int ox, int oy)
 {
 	int oi;
@@ -2051,6 +2067,9 @@ void Obj_Sarc(int i)
 		object[i]._oAnimFlag = 0;
 }
 
+#if VERSION == 104
+PAD_NAMES(objects_ActivateTrapLine, 0, 8, d, 0)
+#endif
 void ActivateTrapLine(int ttype, int tid)
 {
 	int i, oi;
@@ -3563,6 +3582,9 @@ void OperatePedistal(int pnum, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_TryDisarm, 0, 8, 0, f)
+#endif
 void TryDisarm(int pnum, int i)
 {
 	int j, oi, trapdisper;

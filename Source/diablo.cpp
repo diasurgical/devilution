@@ -2478,6 +2478,9 @@ void diablo_color_cyc_logic()
 	}
 }
 
+#if VERSION == 103
+PAD_NAMES(diablo_get_plr_mem, 0, 0, 0, 5)
+#endif
 #if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 static PlayerStruct *get_plr_mem(PlayerStruct *p)
 {
@@ -2536,6 +2539,9 @@ static void punish_cheater()
 	scrollrt_draw_game_screen(TRUE);
 }
 
+#if VERSION == 103
+PAD_NAMES(diablo_crypt_plr, 0, 0, 0, 4)
+#endif
 static void crypt_plr(void (*crypt)(DWORD *, DWORD, DWORD))
 {
 	DWORD *p;

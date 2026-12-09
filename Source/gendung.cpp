@@ -704,6 +704,13 @@ void DRLG_InitTrans()
 	TransVal = 1;
 }
 
+#if VERSION == 104
+PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 0)
+#elif VERSION == 103
+PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 0)
+#elif VERSION == 102
+PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 0)
+#endif
 void DRLG_MRectTrans(int x1, int y1, int x2, int y2)
 {
 	int i, j;

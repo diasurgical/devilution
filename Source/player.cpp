@@ -1469,6 +1469,9 @@ BOOL PlrDirOK(int pnum, int dir)
 	return isOk;
 }
 
+#if VERSION == 103
+PAD_NAMES(player_PlrClrTrans, 0, 0, 4, 8)
+#endif
 void PlrClrTrans(int x, int y)
 {
 	int j, i;
@@ -2004,6 +2007,9 @@ void StartSpell(int pnum, int d, int cx, int cy)
 	plr[pnum]._pVar8 = 1;
 }
 
+#if VERSION == 104
+PAD_NAMES(player_FixPlrWalkTags, 0, 0, 0, 7)
+#endif
 void FixPlrWalkTags(int pnum)
 {
 	int pp, pn;
@@ -2142,6 +2148,9 @@ void RespawnDeadItem(ItemStruct *itm, int x, int y)
 	itm->_itype = ITYPE_NONE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_PlrDeadItem, 0, 3, c, 8)
+#endif
 static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 {
 	int x, y, i, k, j;
@@ -2743,6 +2752,9 @@ BOOL PM_DoWalk(int pnum)
 	return rv;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_PM_DoWalk2, 0, 0, 4, 8)
+#endif
 /**
  * @brief Movement towards SW, S, and SE
  */
@@ -3512,6 +3524,9 @@ BOOL PM_DoAttack(int pnum)
 	}
 }
 
+#if VERSION == 103
+PAD_NAMES(player_PM_DoRangeAttack, 0, 2, 6, f)
+#endif
 BOOL PM_DoRangeAttack(int pnum)
 {
 #ifdef HELLFIRE
@@ -4470,6 +4485,9 @@ void ClrPlrPath(int pnum)
 	FillMemory(plr[pnum].walkpath, sizeof(plr[pnum].walkpath), WALK_NONE);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_PosOkPlayer, 0, 5, 0, 0)
+#endif
 BOOL PosOkPlayer(int pnum, int x, int y)
 {
 	BOOL PosOK;

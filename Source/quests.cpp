@@ -613,6 +613,13 @@ void DrawSChamber(int q, int x, int y)
 	mem_free_dbg(setp);
 }
 
+#if VERSION == 104
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
+#elif VERSION == 103
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
+#elif VERSION == 102
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
+#endif
 void DrawLTBanner(int x, int y)
 {
 	int rw, rh;
@@ -664,6 +671,9 @@ void DrawBlind(int x, int y)
 	MemFreeDbg(setp);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_DrawBlood, 0, 0, 2, 8)
+#endif
 void DrawBlood(int x, int y)
 {
 	int rw, i, rh, j;
@@ -689,6 +699,13 @@ void DrawBlood(int x, int y)
 	MemFreeDbg(setp);
 }
 
+#if VERSION == 104
+PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
+#elif VERSION == 103
+PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
+#elif VERSION == 102
+PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
+#endif
 void DRLG_CheckQuests(int x, int y)
 {
 	int i;
@@ -893,6 +910,9 @@ void ResyncQuests()
 #endif
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_PrintQLString, 0, 0, b, d)
+#endif
 void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 {
 	int width, i;

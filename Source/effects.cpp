@@ -1352,6 +1352,9 @@ void FreeMonsterSnd()
 	}
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(effects_calc_snd_position, 0, 0, 0, 2)
+#endif
 static BOOL calc_snd_position(int x, int y, int *plVolume, int *plPan)
 {
 	int pan, volume;

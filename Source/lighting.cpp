@@ -1182,6 +1182,17 @@ void ChangeLight(int i, int x, int y, int r)
 	dolighting = TRUE;
 }
 
+#if VERSION == 104
+PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
+#elif VERSION == 103
+PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
+#elif VERSION == 102
+PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_ProcessLightList, 0, 0, 3, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_ProcessLightList, 0, 0, 1, 9)
+#endif
 void ProcessLightList()
 {
 	int i, j;
@@ -1278,6 +1289,9 @@ void ChangeVisionRadius(int id, int r)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_ChangeVisionXY, 0, 0, 1, 4)
+#endif
 void ChangeVisionXY(int id, int x, int y)
 {
 	int i;
@@ -1295,6 +1309,9 @@ void ChangeVisionXY(int id, int x, int y)
 	}
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_ProcessVisionList, 0, 0, 1, 3)
+#endif
 void ProcessVisionList()
 {
 	int i;

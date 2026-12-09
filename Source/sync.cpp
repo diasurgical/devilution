@@ -75,6 +75,9 @@ static BOOL sync_monster_active(TSyncMonster *p)
 	return TRUE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(sync_sync_monster_active2, 0, 0, 0, 7)
+#endif
 static BOOL sync_monster_active2(TSyncMonster *p)
 {
 	int i, m, ndx;
@@ -103,6 +106,9 @@ static BOOL sync_monster_active2(TSyncMonster *p)
 	return TRUE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(sync_SyncPlrInv, 0, 2, 4, 8)
+#endif
 static void SyncPlrInv(TSyncHeader *pHdr)
 {
 	int ii;

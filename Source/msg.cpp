@@ -231,6 +231,9 @@ static BYTE *DeltaExportItem(BYTE *dst, TCmdPItem *src)
 	return dst;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_DeltaImportItem, 0, 0, 0, c)
+#endif
 static BYTE *DeltaImportItem(BYTE *src, TCmdPItem *dst)
 {
 	for (int i = 0; i < MAXITEMS; i++, dst++) {
@@ -334,6 +337,9 @@ static BYTE *DeltaExportJunk(BYTE *dst)
 	return dst;
 }
 
+#if VERSION == 102
+PAD_NAMES(msg_DeltaImportJunk, 0, 0, 6, 2)
+#endif
 static void DeltaImportJunk(BYTE *src)
 {
 	int i, q;
@@ -385,6 +391,9 @@ static int msg_comp_level(BYTE *buffer, BYTE *end)
 	return pkSize + 1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_DeltaExportData, 1, c, a, 4)
+#endif
 // DeltaSendAllLevels
 void DeltaExportData(int pnum)
 {
@@ -551,6 +560,9 @@ void delta_sync_golem(TCmdGolem *pG, int pnum, BYTE bLevel)
 	pD->_mhitpoints = pG->_mhitpoints;
 }
 
+#if VERSION == 103
+PAD_NAMES(msg_delta_leave_sync, 0, 0, 7, 7)
+#endif
 void delta_leave_sync(BYTE bLevel)
 {
 	if (gbMaxPlayers == 1)
@@ -747,6 +759,9 @@ void DeltaAddItem(int ii)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 4, 0)
+#endif
 void DeltaSaveLevel()
 {
 	if (gbMaxPlayers == 1)

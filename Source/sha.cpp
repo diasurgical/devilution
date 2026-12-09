@@ -31,6 +31,9 @@ static void SHA1Init(SHA1Context *context)
 #pragma optimize("g", off)
 #endif
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(sha_SHA1ProcessMessageBlock, 0, 0, 7, 8)
+#endif
 static void SHA1ProcessMessageBlock(SHA1Context *context)
 {
 	int i, temp;

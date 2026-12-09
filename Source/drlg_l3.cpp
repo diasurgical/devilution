@@ -1985,6 +1985,15 @@ void FenceDoorFix()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
+#elif VERSION == 103
+PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
+#elif VERSION == 102
+PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 4, 8)
+#endif
 static void DRLG_L3Wood()
 {
 	int i, j, x, y, xx, yy, rt, rp, x1, y1, x2, y2;

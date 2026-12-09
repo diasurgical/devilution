@@ -667,6 +667,9 @@ void SetSpeedSpell(int slot)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_ToggleSpell, 0, 5, b, b)
+#endif
 void ToggleSpell(int slot)
 {
 	unsigned __int64 spells;
@@ -1429,6 +1432,9 @@ void DrawCtrlPan()
 	DrawInfoBox();
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_DrawCtrlBtns, 0, 0, a, 9)
+#endif
 /**
  * Draws the control panel buttons in their current state. If the button is in the default
  * state draw it from the panel cel(extract its sub-rect). Else draw it from the buttons cel.
@@ -1509,6 +1515,9 @@ void DoSpeedBook()
 	SetCursorPos(X, Y);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_DoPanBtn, 1, a, d, 1)
+#endif
 /**
  * Checks if the mouse cursor is within any of the panel buttons and flag it if so.
  */
@@ -1819,6 +1828,9 @@ static void CPrintString(int y, const char *str, BOOL center, int lines)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(control_PrintInfo, 0, 1, d, 6)
+#endif
 static void PrintInfo()
 {
 	int yo, lo, i;
@@ -1943,6 +1955,9 @@ static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char co
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(control_PrintGameStr, 1, f, a, b)
+#endif
 void PrintGameStr(int x, int y, const char *str, int color)
 {
 	BYTE c;
@@ -2460,6 +2475,11 @@ void RedBack()
 #endif
 }
 
+#if VERSION == 103
+PAD_NAMES(control_PrintSBookStr, 0, 0, 5, e)
+#elif VERSION == 102
+PAD_NAMES(control_PrintSBookStr, 0, 0, 5, e)
+#endif
 static void PrintSBookStr(int x, int y, BOOL cjustflag, const char *pszStr, char col)
 {
 	BYTE c;

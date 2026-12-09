@@ -2964,6 +2964,15 @@ static void DRLG_L2Pass3()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
+#elif VERSION == 103
+PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
+#elif VERSION == 102
+PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
+#endif
 static void DRLG_L2FTVR(int i, int j, int x, int y, int d)
 {
 	if (dTransVal[x][y] != 0 || dungeon[i][j] != 3) {
@@ -3159,6 +3168,15 @@ void L2LockoutFix()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
+#elif VERSION == 103
+PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
+#elif VERSION == 102
+PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
+#endif
 void L2DoorFix()
 {
 	int i, j;

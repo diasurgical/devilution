@@ -617,6 +617,9 @@ static void DrawClippedMonster(int x, int y, int mx, int my, int m, int CelSkip,
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_DrawPlayer, 0, 5, e, 0)
+#endif
 /**
  * @brief Render a player sprite
  * @param pnum Player id
@@ -912,6 +915,9 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_DrawObject, 0, 4, f, 0)
+#endif
 /**
  * @brief Render an object sprite
  * @param x dPiece coordinate
@@ -993,6 +999,9 @@ static void DrawObject(int x, int y, int ox, int oy, BOOL pre, int CelSkip, int 
 	}
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_DrawClippedObject, 0, 0, 2, 7)
+#endif
 /**
  * @brief Render an object sprite, check for overdraw on lower screen
  * @param x dPiece coordinate
@@ -1066,6 +1075,9 @@ static void DrawClippedObject(int x, int y, int ox, int oy, BOOL pre, int CelSki
 
 static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, int dy, BOOL eflag);
 
+#if VERSION == 103
+PAD_NAMES(scrollrt_scrollrt_draw_clipped_e_flag, 0, 0, 7, e)
+#endif
 /**
  * This variant checks for of screen element on the lower screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -1443,6 +1455,9 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 	}
 }
 
+#if VERSION == 103
+PAD_NAMES(scrollrt_scrollrt_draw_lower, 0, 0, 3, 9)
+#endif
 /**
  * @brief Render a row of tiles
  * @param x dPiece coordinate
@@ -2114,6 +2129,9 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 
 static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelCap, int dx, int dy, BOOL eflag);
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_scrollrt_draw_e_flag, 0, 0, 9, a)
+#endif
 /**
  * This variant checks for of screen element on the upper screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls

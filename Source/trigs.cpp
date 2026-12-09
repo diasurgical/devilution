@@ -260,6 +260,9 @@ void InitL2Triggers()
 	trigflag = FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(trigs_InitL3Triggers, 0, 0, b, 0)
+#endif
 void InitL3Triggers()
 {
 	int i, j;
