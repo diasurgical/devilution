@@ -20,7 +20,13 @@ static char sgszLogFileName[MAX_PATH];
 static char sgszExceptionName[512];
 #endif
 
-static void *fault_set_filter(void *unused);
+#ifndef _MSC_VER
+#include <new>
+#endif
+
+struct FaultFilter {
+	FaultFilter();
+};
 static LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused);
 
 static LPTOP_LEVEL_EXCEPTION_FILTER __cdecl fault_cleanup_filter()
@@ -30,7 +36,11 @@ static LPTOP_LEVEL_EXCEPTION_FILTER __cdecl fault_cleanup_filter()
 
 static void fault_init_filter()
 {
-	fault_set_filter(&fault_unused);
+#ifdef _MSC_VER
+	((FaultFilter *)&fault_unused)->FaultFilter::FaultFilter();
+#else
+	new (&fault_unused) FaultFilter;
+#endif
 }
 
 static void fault_cleanup_filter_atexit()
@@ -242,7 +252,7 @@ LONG __stdcall TopLevelExceptionFilter(PEXCEPTION_POINTERS ExceptionInfo)
 	return EXCEPTION_CONTINUE_SEARCH;
 }
 
-static void *fault_set_filter(void *unused)
+FaultFilter::FaultFilter()
 {
 	char *pszExt;
 
@@ -255,7 +265,6 @@ static void *fault_set_filter(void *unused)
 			strcpy(pszExt, "ERR");
 	}
 	DeleteFile(sgszLogFileName);
-	return unused;
 }
 #else
 static void fault_hex_format(BYTE *ptr, DWORD numBytes)
@@ -510,10 +519,9 @@ LONG __stdcall TopLevelExceptionFilter(PEXCEPTION_POINTERS ExceptionInfo)
 	return EXCEPTION_CONTINUE_SEARCH;
 }
 
-static void *fault_set_filter(void *unused)
+FaultFilter::FaultFilter()
 {
 	lpTopLevelExceptionFilter = SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER)TopLevelExceptionFilter);
-	return unused;
 }
 
 #endif

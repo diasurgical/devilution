@@ -307,7 +307,7 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 
 	p = &plr[pnum];
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-	if ((p->_pClass != PC_BARD || hfbard_mpq == NULL) && (p->_pClass != PC_BARBARIAN || hfbarb_mpq == NULL)) {
+	if ((p->_pClass == PC_BARD && hfbard_mpq == NULL) || (p->_pClass == PC_BARBARIAN && hfbarb_mpq == NULL)) {
 #endif
 		sprintf(prefix, "%c%c%c", CharChar[p->_pClass], ArmourChar[p->_pgfxnum >> 4], WepChar[p->_pgfxnum & 0xF]);
 		cs = ClassStrTbl[p->_pClass];
@@ -1160,7 +1160,7 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 	}
 
 	// Adjust xp based on difference in level between player and monster
-	exp *= 1 + ((double)lvl - plr[pnum]._pLevel) / 10;
+	exp = exp + exp * (((double)lvl - plr[pnum]._pLevel) / 10);
 	if (exp < 0) {
 		exp = 0;
 	}

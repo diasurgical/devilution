@@ -246,8 +246,13 @@ PAD_NAMES(multi_multi_mon_seeds, 0, 0, 0, a)
 #endif
 static void multi_mon_seeds()
 {
-	int i;
+#if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 108)
 	DWORD l;
+#endif
+	int i;
+#if !defined(HELLFIRE) && (VERSION < 105 || VERSION >= 108)
+	DWORD l;
+#endif
 
 	sgdwGameLoops++;
 	l = _rotr(sgdwGameLoops, 8);
@@ -278,16 +283,14 @@ static void multi_handle_turn_upper_bit(int pnum)
 
 static void multi_parse_turn(int pnum, int turn)
 {
-	DWORD absTurns;
-
 	if (turn >> 31)
 		multi_handle_turn_upper_bit(pnum);
-	absTurns = turn & 0x7FFFFFFF;
-	if (sgnTurnCnt < gdwTurnsInTransit + absTurns) {
-		if (absTurns >= 0x7FFFFFFF)
-			absTurns &= 0xFFFF;
-		sgnTurnCnt = absTurns + gdwTurnsInTransit;
-		sgdwGameLoops = 4 * absTurns * gbGameLoopsPerPacket;
+	turn &= 0x7FFFFFFF;
+	if (sgnTurnCnt < gdwTurnsInTransit + turn) {
+		if ((DWORD)turn >= 0x7FFFFFFF)
+			turn &= 0xFFFF;
+		sgnTurnCnt = turn + gdwTurnsInTransit;
+		sgdwGameLoops = 4 * turn * gbGameLoopsPerPacket;
 	}
 }
 
@@ -1065,7 +1068,9 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		} else {
 			if (gbSelectProvider) {
 				first = TRUE;
-				while (!UiSelectProvider(0, &ProgramData, &plrdata, &UiData, &gVersion, &type)) {
+				while (1) {
+					if (UiSelectProvider(0, &ProgramData, &plrdata, &UiData, &gVersion, &type))
+						break;
 					if (!first)
 						return FALSE;
 					if (DERROR() != STORM_ERROR_REQUIRES_UPGRADE)

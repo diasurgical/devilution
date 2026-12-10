@@ -2143,7 +2143,7 @@ addr = 0x41B099
 size = 0x14C
 
 [[func]]
-name = "fault_set_filter"
+name = "FaultFilter::FaultFilter"
 addr = 0x41B20D
 size = 0x5F
 

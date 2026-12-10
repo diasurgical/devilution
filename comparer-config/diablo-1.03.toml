@@ -6248,7 +6248,7 @@ addr = 0x44CAC8
 size = 0x162
 
 [[func]]
-name = "fault_set_filter"
+name = "FaultFilter::FaultFilter"
 addr = 0x44CC52
 size = 0x65
 

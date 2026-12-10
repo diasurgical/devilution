@@ -1952,7 +1952,7 @@ addr = 0x418E03
 size = 0x184
 
 [[func]]
-name = "fault_set_filter"
+name = "FaultFilter::FaultFilter"
 addr = 0x418FAF
 size = 0x17
 

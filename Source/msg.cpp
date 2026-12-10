@@ -777,9 +777,15 @@ void DeltaSaveLevel()
 
 void DeltaLoadLevel()
 {
+#if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 108)
+	int ot, xx;
+	BOOL done;
+	int y, j, ii, i, k, x, yy, l;
+#else
 	int ot, xx, l;
 	BOOL done;
 	int y, j, ii, i, k, x, yy;
+#endif
 
 	if (gbMaxPlayers == 1)
 		return;

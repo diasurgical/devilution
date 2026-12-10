@@ -3065,8 +3065,10 @@ void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 {
 	int dpx, dpy;
 
-	dpx = abs(object[i]._ox - plr[pnum]._px);
-	dpy = abs(object[i]._oy - plr[pnum]._py);
+	dpx = object[i]._ox - plr[pnum]._px;
+	dpx = abs(dpx);
+	dpy = object[i]._oy - plr[pnum]._py;
+	dpy = abs(dpy);
 	if (dpx == 1 && dpy <= 1 && object[i]._otype == OBJ_L1LDOOR)
 		OperateL1LDoor(pnum, i, sendflag);
 	if (dpx <= 1 && dpy == 1 && object[i]._otype == OBJ_L1RDOOR)
@@ -4755,7 +4757,7 @@ void OperateLazStand(int pnum, int i)
 
 void OperateObject(int pnum, int i, BOOL TeleFlag)
 {
-	BOOL sendmsg;
+	DIABOOL sendmsg;
 
 	if (pnum == myplr)
 		sendmsg = TRUE;

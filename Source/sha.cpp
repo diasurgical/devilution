@@ -36,13 +36,24 @@ PAD_NAMES(sha_SHA1ProcessMessageBlock, 0, 0, 7, 8)
 #endif
 static void SHA1ProcessMessageBlock(SHA1Context *context)
 {
+#if defined(HELLFIRE) || VERSION >= 105
+	int A, B, C, D, E;
+	int *buf;
+	int i;
+	int unused;
+	int temp;
+	int W[80];
+
+	buf = (int *)context->buffer;
+#else
 	int i, temp;
 	int W[80];
 	int A, B, C, D, E;
 
-	DWORD *buf = (DWORD *)context->buffer;
+	int *buf = (int *)context->buffer;
+#endif
 	for (i = 0; i < 16; i++)
-		W[i] = buf[i];
+		W[i] = *buf++;
 
 	for (i = 16; i < 80; i++) {
 		W[i] = W[i - 16] ^ W[i - 14] ^ W[i - 8] ^ W[i - 3];
@@ -95,6 +106,9 @@ static void SHA1ProcessMessageBlock(SHA1Context *context)
 	context->state[2] += C;
 	context->state[3] += D;
 	context->state[4] += E;
+
+	for (i = 0; i < 80; i++)
+		W[i] = 0;
 }
 
 #if (_MSC_VER >= 1930) && NDEBUG

@@ -212,8 +212,10 @@ void CelBlit(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 {
 	int nDataSize;
-#if VERSION == 100
+#if VERSION < 105
 	DWORD *pFrameTable, nCellStart;
+#elif defined(HELLFIRE) || VERSION < 108
+	DWORD *pFrameTable;
 #endif
 	BYTE *pRLEBytes;
 
@@ -226,11 +228,15 @@ void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 		return;
 #endif
 
-#if VERSION == 100
+#if VERSION < 105
 	pFrameTable = (DWORD *)pCelBuff;
 	nCellStart = pFrameTable[nCel];
 	nDataSize = pFrameTable[nCel + 1] - nCellStart;
 	pRLEBytes = pCelBuff + nCellStart;
+#elif defined(HELLFIRE) || VERSION < 108
+	pFrameTable = (DWORD *)pCelBuff;
+	nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
+	pRLEBytes = pCelBuff + pFrameTable[nCel];
 #else
 	pRLEBytes = CelGetFrame(pCelBuff, nCel, &nDataSize);
 #endif
@@ -247,8 +253,10 @@ void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 void CelBlitFrame(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth)
 {
 	int nDataSize;
-#if VERSION == 100
+#if VERSION < 105
 	DWORD *pFrameTable, nCellStart;
+#elif defined(HELLFIRE) || VERSION < 108
+	DWORD *pFrameTable;
 #endif
 	BYTE *pRLEBytes;
 
@@ -261,11 +269,15 @@ void CelBlitFrame(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth)
 		return;
 #endif
 
-#if VERSION == 100
+#if VERSION < 105
 	pFrameTable = (DWORD *)pCelBuff;
 	nCellStart = pFrameTable[nCel];
 	nDataSize = pFrameTable[nCel + 1] - nCellStart;
 	pRLEBytes = pCelBuff + nCellStart;
+#elif defined(HELLFIRE) || VERSION < 108
+	pFrameTable = (DWORD *)pCelBuff;
+	nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
+	pRLEBytes = pCelBuff + pFrameTable[nCel];
 #else
 	pRLEBytes = CelGetFrame(pCelBuff, nCel, &nDataSize);
 #endif
@@ -734,8 +746,10 @@ void CelBlitLightTrans(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWid
 void CelDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 {
 	int nDataSize;
-#if VERSION == 100
+#if VERSION < 105
 	DWORD *pFrameTable, nCellStart;
+#elif defined(HELLFIRE) || VERSION < 108
+	DWORD *pFrameTable;
 #endif
 	BYTE *pDecodeTo, *pRLEBytes;
 
@@ -748,11 +762,15 @@ void CelDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 		return;
 #endif
 
-#if VERSION == 100
+#if VERSION < 105
 	pFrameTable = (DWORD *)pCelBuff;
 	nCellStart = pFrameTable[nCel];
 	nDataSize = pFrameTable[nCel + 1] - nCellStart;
 	pRLEBytes = pCelBuff + nCellStart;
+#elif defined(HELLFIRE) || VERSION < 108
+	pFrameTable = (DWORD *)pCelBuff;
+	nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
+	pRLEBytes = pCelBuff + pFrameTable[nCel];
 #else
 	pRLEBytes = CelGetFrame(pCelBuff, nCel, &nDataSize);
 #endif

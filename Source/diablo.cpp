@@ -728,7 +728,7 @@ __inline
 #endif
 static void diablo_reload_process(HINSTANCE hInstance)
 {
-	DWORD dwSize, dwProcessId;
+	DWORD dwSize;
 	BOOL bNoExist;
 	char *s;
 	long *plMap;
@@ -813,6 +813,8 @@ static void diablo_reload_process(HINSTANCE hInstance)
 			hWnd = hPrev;
 		}
 		do {
+			DWORD dwProcessId;
+
 			GetWindowThreadProcessId(hWnd, &dwProcessId);
 			if (dwProcessId == plMap[1]) {
 				SetForegroundWindow(hWnd);

@@ -3,6 +3,9 @@
  *
  * Implementation of functionality for syncing game state with other players.
  */
+#ifdef HELLFIRE
+static int sgnSyncPInv;
+#endif
 #include "all.h"
 #if VERSION == 104
 PAD_NAMES(sync, 0, 0, 5, 0)
@@ -22,7 +25,9 @@ static int sgnLRUScan;
 static int sgnSyncItem = 0;
 /** unused */
 int sgnSyncObj = 0;
+#ifndef HELLFIRE
 static int sgnSyncPInv = 0;
+#endif
 
 static void sync_one_monster()
 {

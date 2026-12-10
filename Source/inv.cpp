@@ -1646,8 +1646,8 @@ void CheckInvCut(int pnum, int mx, int my)
 
 	if (r >= SLOTXY_INV_FIRST && r <= SLOTXY_INV_LAST) {
 		ig = r - SLOTXY_INV_FIRST;
-		ii = plr[pnum].InvGrid[ig];
-		if (ii != 0) {
+		if (plr[pnum].InvGrid[ig] != 0) {
+			ii = plr[pnum].InvGrid[ig];
 			if (ii <= 0) {
 				iv = -ii;
 			} else {
