@@ -7,7 +7,8 @@
 #include <winuser.h>
 #include <winsock.h>
 #include <ddraw.h>
-// VC4.2 (Diablo 1.00-1.04) cannot parse its own <limits>; only Hellfire uses it
+// VC4.2 (Diablo 1.00-1.04) cannot parse its own <limits>. Nothing uses it now, but the pads are tuned to
+// the names it declares
 #if !defined(_MSC_VER) || _MSC_VER >= 1100
 #include <limits>
 #endif
@@ -56,9 +57,7 @@ typedef struct _WSIZE
 } WSIZE, *PWSIZE;
 
 #ifdef __cplusplus
-#ifdef HELLFIRE
-static float infinity = std::numeric_limits<float>::infinity();
-#else
+#ifndef HELLFIRE
 static const unsigned long infinity_bits = 0x7F800000;
 static float sginfinity = *(const float *)&infinity_bits;
 #endif

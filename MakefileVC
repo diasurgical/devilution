@@ -93,7 +93,7 @@ endif
 ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
 	UI_LIB = DiabloUI/hellfrui100.lib
 else ifeq ($(HELLFIRE),1)
-	UI_LIB = DiabloUI/hellfrui.lib
+	UI_LIB = vc42lib/hellfire/hellfrui.lib
 else ifeq ($(VC42_BUILD),1)
 	UI_LIB = vc42lib/diabloui.lib
 else
@@ -252,10 +252,16 @@ PKWARE_DEP = 3rdParty/PKWare/pkware.lib
 endif
 
 # The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
-# into the header (offset 0xE8 = e_lfanew + 8; 1.09/1.09b only): 1.09b 2001-05-18 23:10:56 UTC, Spawn 1.09b
-# 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54.
+# into the header (e_lfanew + 8; 1.09/1.09b and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn 1.09b
+# 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
+# 1997-11-14 00:50:19.
 ifneq ($(PE_TIMESTAMP),)
-ifeq ($(VERSION)$(SPAWN),109b)
+ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1101)
+STAMP = \213\301\303\064
+else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
+STAMP = \113\240\153\064
+else ifeq ($(HELLFIRE),1)
+else ifeq ($(VERSION)$(SPAWN),109b)
 STAMP = \000\254\005\073
 else ifeq ($(VERSION)$(SPAWN),109b1)
 STAMP = \152\254\005\073
@@ -265,7 +271,7 @@ else ifeq ($(VERSION)$(SPAWN),1091)
 STAMP = \336\211\374\072
 endif
 ifneq ($(STAMP),)
-STAMP_CMD = printf '$(STAMP)' | dd of=$@ bs=1 seek=232 conv=notrunc 2>/dev/null
+STAMP_CMD = printf '$(STAMP)' | dd of=$@ bs=1 seek=$$(($$(od -An -tu4 -j60 -N4 $@) + 8)) conv=notrunc 2>/dev/null
 endif
 endif
 
@@ -281,18 +287,17 @@ OBJS=$(DIABLO_SRC:.cpp=.obj)
 CC_SRC=$(DIABLO_SRC)
 
 # 1.09b's renderer was an assembler object (Rich header: one converted OMF object next to the 72 compiled
-# ones), linked after the resources. The release build makes it from render.cpp: tools/render_asm.py turns
-# the compiler's listings into MASM input. The PDB build keeps the compiled render.cpp (for its symbols), and
-# so does the release build where $(PYTHON) is not available.
+# ones), linked after the resources; Hellfire 1.01's too (Cvtomf510 x1), linked in name order. The release
+# build makes it from render.cpp: tools/render_asm.py turns the compiler's listings into MASM input. The PDB
+# build keeps the compiled render.cpp (for its symbols), and so does the release build where $(PYTHON) is
+# not available.
 PYTHON ?= python3
-ifneq ($(HELLFIRE),1)
 ifneq ($(MAKE_BUILD),pdb)
 # (the redirection makes make run it through the shell: make 4.2 executes simple commands directly, and
 # command is a shell builtin)
 ifneq ($(shell command -v $(PYTHON) 2>/dev/null),)
 CC_SRC=$(filter-out Source/render.cpp, $(DIABLO_SRC))
 RENDER_ASM=1
-endif
 endif
 endif
 
@@ -305,7 +310,7 @@ else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
 STORM_LIB = vc50lib/storm.lib
 else ifeq ($(HELLFIRE),1)
 # Hellfire imports storm.dll in lower case
-STORM_LIB = vc5lib/storm.lib
+STORM_LIB = vc42lib/hellfire/storm.lib
 else
 STORM_LIB = 3rdParty/Storm/storm.lib
 endif
@@ -313,8 +318,9 @@ endif
 SYS_LIBS = libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib
 ifeq ($(HELLFIRE),1)
 # Hellfire links the objects in name order (render.obj among them) and its own libraries after the system
-# ones: that order gives retail's import directory and puts Storm's thunks last
-LINK_INPUTS = $(sort $(OBJS)) diablo.res $(SYS_LIBS) $(UI_LIB) $(PKWARE) $(STORM_LIB)
+# ones: that order gives retail's import directory and puts Storm's thunks last. The resources come first
+# (the Rich header lists Cvtres before Cvtomf).
+LINK_INPUTS = diablo.res $(sort $(OBJS)) $(SYS_LIBS) $(UI_LIB) $(PKWARE) $(STORM_LIB)
 else
 LINK_INPUTS = $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) $(UI_LIB) $(STORM_LIB) $(SYS_LIBS) $(PKWARE)
 endif
@@ -341,6 +347,16 @@ vc50lib/storm.lib vc5lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Sto
 	sed 's/^LIBRARY *"Storm"/LIBRARY "storm"/' 3rdParty/Storm/Source/storm.def >$(@D)/storm.def
 	$(CL5) /nologo /c /O1 /MT /D "WIN32_LEAN_AND_MEAN" /I $(VC5_INC_DIR) /Fo$(@D)/storm.obj 3rdParty/Storm/Source/storm.cpp
 	$(VC5_LINK) $(@D)/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /def:$(@D)/storm.def /out:$(@D)/storm.dll
+
+# Hellfire 1.01's import libraries have no Rich IDs (retail's Rich header counts only the resources and the
+# renderer): LIB 4.20 makes them from the objects of the DLL stubs
+vc42lib/hellfire/storm.lib: vc5lib/storm.lib
+	mkdir -p $(@D)
+	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:vc5lib/storm.def /out:$@ vc5lib/storm.obj
+
+vc42lib/hellfire/hellfrui.lib: DiabloUI/hellfrui.lib
+	mkdir -p $(@D)
+	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:DiabloUI/hellfrui.def /out:$@ DiabloUI/hellfrui.obj
 
 # (1.00-1.04's diabloui.dll: UiSelHeroMultDialog takes 6 arguments there)
 vc42lib/diabloui.lib: DiabloUI/diabloui_old.cpp DiabloUI/diabloui_old.def DiabloUI/diabloui.h
@@ -391,8 +407,13 @@ Source/render.obj: Source/render.cpp tools/render_asm.py
 %.obj: %.cpp
 	$(CL) $(CFLAGS) /Fo$@ $<
 
+ifeq ($(HELLFIRE),1)
+diablo.res: Hellfire.rc
+	$(RC) /i $(RC_INC_DIR) /d "HELLFIRE_VERSION=$(HELLFIRE_VERSION)" /l 0x409 /fo $@ $<
+else
 diablo.res: Diablo.rc
 	$(RC) /i $(RC_INC_DIR) /d "VERSION_$(VERSION)" /l 0x409 /fo $@ $<
+endif
 
 clean:
 	@$(RM) -v $(OBJS) Source/render_cl.* Source/render_ml.asm vc60.idb vc60.pdb Diablo.pdb Diablo.pch vc50.idb vc50.pdb hellfire.pdb

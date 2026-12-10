@@ -7,7 +7,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(msg, 0, f, 2, c)
+PAD_NAMES(msg, 0, f, 3, 6)
 #elif VERSION == 107
 PAD_NAMES(msg, 0, 2, c, a)
 #elif VERSION == 105
@@ -1134,6 +1134,9 @@ void NetSendCmdGItem(BOOL bHiPri, BYTE bCmd, BYTE mast, BYTE pnum, BYTE ii)
 		NetSendLoPri((BYTE *)&cmd, sizeof(cmd));
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void NetSendCmdGItem2(BOOL usonly, BYTE bCmd, BYTE mast, BYTE pnum, TCmdGItem *p)
 {
 	TCmdGItem cmd;
@@ -3709,6 +3712,23 @@ static DWORD On_ENDSHIELD(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 
+#ifdef HELLFIRE
+static DWORD On_REFLECT(TCmd *pCmd, int pnum)
+{
+	if (gbBufferMsgs != 1 && pnum != myplr && currlevel == plr[pnum].plrlevel) {
+		for (int i = 0; i < nummissiles; i++) {
+			int mx = missileactive[i];
+			if (missile[mx]._mitype == MIS_REFLECT && missile[mx]._misource == pnum) {
+				ClearMissileSpot(mx);
+				DeleteMissile(mx, i);
+			}
+		}
+	}
+
+	return sizeof(*pCmd);
+}
+#endif
+
 static DWORD On_CHEAT_EXPERIENCE(TCmd *pCmd, int pnum)
 {
 #ifdef _DEBUG
@@ -3767,21 +3787,6 @@ static DWORD On_REMSHIELD(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 #elif defined(HELLFIRE)
-static DWORD On_REFLECT(TCmd *pCmd, int pnum)
-{
-	if (gbBufferMsgs != 1 && pnum != myplr && currlevel == plr[pnum].plrlevel) {
-		for (int i = 0; i < nummissiles; i++) {
-			int mx = missileactive[i];
-			if (missile[mx]._mitype == MIS_REFLECT && missile[mx]._misource == pnum) {
-				ClearMissileSpot(mx);
-				DeleteMissile(mx, i);
-			}
-		}
-	}
-
-	return sizeof(*pCmd);
-}
-
 static DWORD On_NAKRUL(TCmd *pCmd, int pnum)
 {
 	if (gbBufferMsgs != 1) {

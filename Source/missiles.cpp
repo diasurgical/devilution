@@ -37,7 +37,7 @@ ChainStruct chain[MAXMISSILES] = { 0 };
 BOOL MissilePreFlag = 0;
 int numchains = 0;
 #ifdef HELLFIRE
-int CrawlNum[19] = { 0, 3, 12, 45, 94, 159, 240, 337, 450, 579, 724, 885, 1062, 1255, 1464, 1689, 1930, 2187, 2460 };
+const int CrawlNum[19] = { 0, 3, 12, 45, 94, 159, 240, 337, 450, 579, 724, 885, 1062, 1255, 1464, 1689, 1930, 2187, 2460 };
 #endif
 
 void GetDamageAmt(int i, int *mind, int *maxd)

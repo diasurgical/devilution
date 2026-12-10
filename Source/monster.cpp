@@ -6,9 +6,9 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster, 0, 2, 3, e)
+PAD_NAMES(monster, 0, 2, 4, 8)
 #elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(monster, 0, 0, 1, 1)
+PAD_NAMES(monster, 0, 1, f, b)
 #elif VERSION == 107
 PAD_NAMES(monster, 0, 1, 5, c)
 #elif VERSION == 105
@@ -135,8 +135,8 @@ BYTE mleveltypes[NUMLEVELS][MAX_LVLMTYPES];
 //   };
 
 #ifdef HELLFIRE
-int HorkXAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 }; // CODEFIX: same values as offset_x, remove it and use offset_x instead
-int HorkYAdd[8] = { 1, 1, 1, 0, -1, -1, -1, 0 }; // CODEFIX: same values as offset_y, remove it and use offset_y instead
+const int HorkXAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 }; // CODEFIX: same values as offset_x, remove it and use offset_x instead
+const int HorkYAdd[8] = { 1, 1, 1, 0, -1, -1, -1, 0 }; // CODEFIX: same values as offset_y, remove it and use offset_y instead
 #endif
 
 /** Maps from monster AI ID to monster AI function. */
@@ -5208,7 +5208,7 @@ void MAI_SkelKing(int i)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 2)
 #elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 6)
+PAD_NAMES(monster_MAI_Rhino, 0, 0, 2, 6)
 #elif VERSION == 107
 PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 1)
 #endif
@@ -6237,7 +6237,7 @@ BOOL LineClear(int x1, int y1, int x2, int y2)
 }
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_LineClearF1, 0, 1, 2, 8)
+PAD_NAMES(monster_LineClearF1, 0, 0, 2, 8)
 #endif
 BOOL LineClearF1(BOOL (*Clear)(int, int, int), int monst, int x1, int y1, int x2, int y2)
 {

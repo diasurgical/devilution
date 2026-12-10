@@ -797,14 +797,25 @@ void DirErrorDlg(const char *error)
 }
 #endif
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) || HELLFIRE_VERSION == 101
 /*
  * unused: stand-ins for code of the original build. LINK sorts the COMDATs for
  * /OPT:ICF by size with an unstable qsort, so the count and sizes of these
- * (100 bytes; Diablo: 80, 100, 23, 8, 8, 55) pick the copy of each set of
- * identical functions that survives.
+ * (100 bytes; Diablo: 80, 100, 23, 8, 8, 55; Hellfire 1.01: 50, 135, 26, 165,
+ * 206, 107, 214, 67, 98) pick the copy of each set of identical functions that
+ * survives.
  */
-#ifdef SPAWN
+#ifdef HELLFIRE
+extern "C" int zzdummy0(int a) { int x = a; x -= a << 3; x ^= x >> 11; x ^= 0x1f5971d9; x += 0x368b08a9; x ^= 0x541d8883; x -= a << 1; x = x * 0x68; x ^= x >> 21; return x; }
+extern "C" int zzdummy1(int a) { int x = a; x = x * 0x4; x ^= 0x53; x ^= x >> 19; x ^= 0x5b03dd; x = x * 0x33aa4ec3 + a; x ^= x >> 2; x = x * 0x1cad86a1; x -= a << 13; x ^= x >> 5; x = x * 0x751541d9; x ^= x >> 7; x ^= x >> 5; x ^= x >> 12; x ^= 0x660107c1; x += 0x5595211b; x += 0x4f0348f; x ^= x >> 29; x ^= x >> 2; x ^= 0x1aeb280d; x -= a << 21; x ^= 0x1f; x += 0x4e; x ^= x >> 18; return x; }
+extern "C" int zzdummy2(int a) { int x = a; x ^= x >> 27; x += 0x3a4d5d45; x -= a << 8; x ^= x >> 10; return x; }
+extern "C" int zzdummy3(int a) { int x = a; x ^= x >> 30; x = x * 0x5 + a; x ^= x >> 15; x ^= 0x1b2940b5; x ^= x >> 4; x ^= x >> 4; x = x * 0x4dd37287; x -= a << 9; x ^= x >> 25; x += 0x4b3af95f; x = x * 0x49; x = x * 0x1d + a; x = x * 0x51e5ad27; x ^= x >> 21; x ^= x >> 1; x += 0x655cbdb9; x ^= x >> 8; x ^= x >> 26; x -= a << 14; x ^= x >> 6; x += 0x59; x ^= 0x64; x ^= x >> 16; x ^= x >> 9; x += 0x75; x += 0x35; x -= a << 13; x ^= x >> 20; return x; }
+extern "C" int zzdummy4(int a) { int x = a; x -= a << 18; x ^= x >> 15; x = x * 0x75 + a; x = x * 0x6 + a; x -= a << 3; x ^= x >> 24; x = x * 0x4a + a; x = x * 0x75; x = x * 0x7e3bb089; x ^= x >> 11; x = x * 0x2f; x -= a << 14; x = x * 0x3407d415; x -= a << 25; x = x * 0x20; x -= a << 29; x += 0x77711877; x ^= 0x1325fba7; x = x * 0x49; x = x * 0x22 + a; x = x * 0xe + a; x ^= 0x19; x += 0x4c730867; x -= a << 25; x = x * 0x4d + a; x ^= x >> 28; x = x * 0x2e; x -= a << 14; x = x * 0x4a; x ^= x >> 27; x ^= x >> 15; x += 0x68548e0d; x ^= x >> 23; x -= a << 2; x += 0x66; x -= a << 11; return x; }
+extern "C" int zzdummy5(int a) { int x = a; x -= a << 14; x = x * 0x1e3f0083 + a; x ^= 0x283cb37; x ^= x >> 19; x = x * 0x2412958f + a; x = x * 0x592fafd5; x ^= x >> 14; x = x * 0x5d85b2ed; x ^= 0x72288c8b; x ^= x >> 18; x -= a << 14; x ^= x >> 3; x ^= x >> 4; x = x * 0x44; x = x * 0x24a6b47b + a; return x; }
+extern "C" int zzdummy6(int a) { int x = a; x = x * 0x7e824bb3; x ^= 0x65; x = x * 0x53c0d181; x -= a << 10; x -= a << 5; x ^= 0x35; x = x * 0x3fe7f8bb; x ^= x >> 15; x -= a << 24; x += 0xa; x ^= x >> 22; x = x * 0x2b; x += 0x39; x -= a << 27; x -= a << 10; x = x * 0x5033ec01 + a; x -= a << 14; x ^= 0x6a; x -= a << 4; x += 0x38; x ^= x >> 22; x = x * 0x4fa0126d; x ^= x >> 5; x ^= 0x18; x = x * 0x3c + a; x = x * 0x427fa50b + a; x ^= 0x4b32a2fb; x -= a << 2; x = x * 0x33 + a; x ^= x >> 19; x -= a << 24; x = x * 0x76f0f0d3 + a; x ^= x >> 24; x -= a << 22; x -= a << 13; return x; }
+extern "C" int zzdummy7(int a) { int x = a; x ^= x >> 16; x ^= 0x18; x -= a << 10; x -= a << 15; x -= a << 12; x += 0x20e7996d; x ^= x >> 13; x ^= x >> 12; x ^= x >> 17; x -= a << 17; return x; }
+extern "C" int zzdummy8(int a) { int x = a; x ^= x >> 13; x ^= 0x6a; x ^= x >> 15; x -= a << 7; x -= a << 1; x ^= x >> 29; x -= a << 22; x = x * 0x6c + a; x -= a << 30; x += 0x337f22b3; x ^= x >> 25; x ^= x >> 29; x = x * 0x4e; x = x * 0x21 + a; x ^= x >> 22; x += 0x37791da7; return x; }
+#elif defined(SPAWN)
 extern "C" int zzdummy6(int a) { int x = a; x ^= 0x70d4f9b1; x -= a << 26; x += 0x1f41a57f; x ^= x >> 28; x = x * 0x70; x -= a << 8; x ^= x >> 26; x = x * 0x70523769 + a; x -= a << 10; x ^= 0x1f9a9d69; x -= a << 28; x ^= x >> 2; x += 0x4b; x = x * 0x29; x += 0x6d; x -= a << 8; x = x * 0x584cbe01; return x; }
 #else
 extern "C" int zzdummy0(int a) { int x = a; x = x * 0x46 + a; x -= a << 5; x ^= x >> 30; x ^= 0x50e63c05; x ^= 0x38; x ^= x >> 21; x -= a << 23; x -= a << 30; x = x * 0x7e7418cf; x -= a << 4; x ^= x >> 8; x = x * 0x63fc8bd + a; x -= a << 12; return x; }

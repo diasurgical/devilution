@@ -12,9 +12,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(engine, 0, 0, 0, e)
-#elif VERSION == 105
+#if VERSION == 105
 PAD_NAMES(engine, 0, 0, 0, d)
 #elif VERSION == 104
 PAD_NAMES(engine, 0, 2, 4, 0)

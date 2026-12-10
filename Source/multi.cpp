@@ -6,7 +6,9 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if VERSION == 107
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(multi, 0, 0, 0, 8)
+#elif VERSION == 107
 PAD_NAMES(multi, 0, 0, 9, a)
 #elif VERSION == 104
 PAD_NAMES(multi, 0, 1, 5, 0)

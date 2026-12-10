@@ -5,7 +5,9 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 104
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(effects, 0, 0, 0, 1)
+#elif VERSION == 104
 PAD_NAMES(effects, 0, 2, 2, 0)
 #elif VERSION == 103
 PAD_NAMES(effects, 0, 0, 8, 5)
@@ -1352,9 +1354,6 @@ void FreeMonsterSnd()
 	}
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(effects_calc_snd_position, 0, 0, 0, 2)
-#endif
 static BOOL calc_snd_position(int x, int y, int *plVolume, int *plPan)
 {
 	int pan, volume;

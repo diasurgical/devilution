@@ -23,11 +23,23 @@ PAD_NAMES(objects, 0, 1, 0, 2)
 #endif
 
 /** Specifies the X-coordinate delta between barrels. */
+#ifdef HELLFIRE
+const int bxadd[8] = { -1, 0, 1, -1, 1, -1, 0, 1 };
+#else
 int bxadd[8] = { -1, 0, 1, -1, 1, -1, 0, 1 };
+#endif
 /** Specifies the Y-coordinate delta between barrels. */
+#ifdef HELLFIRE
+const int byadd[8] = { -1, -1, -1, 0, 0, 1, 1, 1 };
+#else
 int byadd[8] = { -1, -1, -1, 0, 0, 1, 1, 1 };
+#endif
 /** Maps from shrine_id to shrine name. */
+#ifdef HELLFIRE
+const char *const shrinestrs[NUM_SHRINETYPE] = {
+#else
 const char *shrinestrs[NUM_SHRINETYPE] = {
+#endif
 	"Mysterious",
 	"Hidden",
 	"Gloomy",
@@ -66,7 +78,11 @@ const char *shrinestrs[NUM_SHRINETYPE] = {
 #endif
 };
 /** Specifies the minimum dungeon level on which each shrine will appear. */
+#ifdef HELLFIRE
+const char shrinemin[NUM_SHRINETYPE] = {
+#else
 char shrinemin[NUM_SHRINETYPE] = {
+#endif
 	1, // Mysterious
 	1, // Hidden
 	1, // Gloomy
@@ -105,7 +121,11 @@ char shrinemin[NUM_SHRINETYPE] = {
 #endif
 };
 /** Specifies the maximum dungeon level on which each shrine will appear. */
+#ifdef HELLFIRE
+const char shrinemax[NUM_SHRINETYPE] = {
+#else
 char shrinemax[NUM_SHRINETYPE] = {
+#endif
 	MAX_LVLS, // Mysterious
 	MAX_LVLS, // Hidden
 	MAX_LVLS, // Gloomy
@@ -143,7 +163,11 @@ char shrinemax[NUM_SHRINETYPE] = {
 	MAX_LVLS, // Murphy's
 #endif
 };
+#ifdef HELLFIRE
+const BYTE shrineavail[NUM_SHRINETYPE] = {
+#else
 BYTE shrineavail[NUM_SHRINETYPE] = {
+#endif
 	SHRINETYPE_ANY,    // SHRINE_MYSTERIOUS
 	SHRINETYPE_ANY,    // SHRINE_HIDDEN
 	SHRINETYPE_SINGLE, // SHRINE_GLOOMY
@@ -194,7 +218,11 @@ int dword_6DE0E0 = 0;
 int nobjects = 0;
 int leverid = 0;
 /** Maps from book_id to book name. */
+#ifdef HELLFIRE
+const char *const StoryBookName[] = {
+#else
 const char *StoryBookName[] = {
+#endif
 	"The Great Conflict",
 	"The Wages of Sin are War",
 	"The Tale of the Horadrim",
@@ -225,7 +253,11 @@ ObjectStruct object[MAXOBJECTS] = { 0 };
 
 BOOL InitObjFlag = 0;
 /** Specifies the speech IDs of each dungeon type narrator book, for each player class. */
+#ifdef HELLFIRE
+const int StoryText[3][3] = {
+#else
 int StoryText[3][3] = {
+#endif
 	{ TEXT_BOOK11, TEXT_BOOK12, TEXT_BOOK13 },
 	{ TEXT_BOOK21, TEXT_BOOK22, TEXT_BOOK23 },
 	{ TEXT_BOOK31, TEXT_BOOK32, TEXT_BOOK33 }

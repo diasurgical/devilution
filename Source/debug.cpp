@@ -30,8 +30,13 @@ int level_seeds[NUMLEVELS] = { 0 };
 #endif
 int seed_table[DEBUGSEEDS] = { 0 };
 BYTE *pSquareCel = NULL;
+#ifdef HELLFIRE
+char dMonsDbg[NUMLEVELS + 1][MAXDUNX][MAXDUNY] = { 0 };
+char dFlagDbg[NUMLEVELS + 1][MAXDUNX][MAXDUNY] = { 0 };
+#else
 char dMonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] = { 0 };
 char dFlagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] = { 0 };
+#endif
 
 void LoadDebugGFX()
 {

@@ -5,7 +5,7 @@
  */
 #include "../types.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(items, 0, 0, 2, 8)
+PAD_NAMES(items, 0, 0, 2, 9)
 #elif VERSION == 107
 PAD_NAMES(items, 0, 0, 1, 3)
 #elif VERSION == 105
@@ -370,9 +370,6 @@ CornerStoneStruct CornerStone;
 #endif
 int itemactive[MAXITEMS];
 int itemavail[MAXITEMS];
-#ifdef HELLFIRE
-int auricGold = GOLD_MAX_LIMIT * 2;
-#endif
 /** unused */
 int tem;
 ItemGetRecordStruct itemgets[MAXITEMS];
@@ -561,6 +558,10 @@ int get_axe_max_value(int i)
 
 	return res;
 }
+
+#ifdef HELLFIRE
+int auricGold = MaxGold * 2;
+#endif
 
 int items_get_currlevel()
 {

@@ -6,13 +6,11 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(player, 0, 0, 0, 0)
+PAD_NAMES(player, 0, 0, 0, a)
 #elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(player, 0, 0, 6, 1)
+PAD_NAMES(player, 0, 0, 6, b)
 #elif VERSION == 107
 PAD_NAMES(player, 0, 0, 8, 8)
-#elif VERSION == 104
-PAD_NAMES(player, 0, 0, 0, 0)
 #elif VERSION == 103
 PAD_NAMES(player, 0, 0, 9, 0)
 #elif VERSION == 102

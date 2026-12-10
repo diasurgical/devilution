@@ -6,7 +6,9 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(sound, 0, 0, 3, d)
+PAD_NAMES(sound, 0, 0, 4, 7)
+#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(sound, 0, 0, 0, 1)
 #elif VERSION == 104
 PAD_NAMES(sound, 0, 0, 0, 3)
 #elif VERSION == 103
