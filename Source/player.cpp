@@ -6,17 +6,17 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(player, 0, 0, 0, 1)
+PAD_NAMES(player, 0, 0, 0, 0)
 #elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
 PAD_NAMES(player, 0, 0, 6, 1)
 #elif VERSION == 107
 PAD_NAMES(player, 0, 0, 8, 8)
 #elif VERSION == 104
-PAD_NAMES(player, 0, 0, 0, 1)
+PAD_NAMES(player, 0, 0, 0, 0)
 #elif VERSION == 103
 PAD_NAMES(player, 0, 0, 9, 0)
 #elif VERSION == 102
-PAD_NAMES(player, 0, 0, 9, a)
+PAD_NAMES(player, 0, 0, 9, 9)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player, 0, 2, 9, 8)
 #elif defined(SPAWN) && VERSION == 100
@@ -137,7 +137,11 @@ int ToBlkTbl[NUM_CLASSES] = {
 #endif
 #endif
 };
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+const char *ClassStrTbl[NUM_CLASSES] = {
+#else
 const char *ClassStrTblOld[] = {
+#endif
 	"Warrior",
 	"Rogue",
 	"Sorceror",
@@ -222,6 +226,7 @@ int ExpLvlsTbl[MAXCHARLEVEL] = {
 static const char ArmourChar[4] = { 'L', 'M', 'H', 0 };
 /** Maps from weapon animation to letter used in graphic files. */
 const char WepChar[10] = { 'N', 'U', 'S', 'D', 'B', 'A', 'M', 'H', 'T', 0 };
+#if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
 const char *ClassStrTbl[NUM_CLASSES] = {
 	"Warrior",
 	"Rogue",
@@ -229,11 +234,9 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 #ifdef HELLFIRE
 	"Monk",
 	"Rogue",
-#if HELLFIRE_VERSION >= 101
-	"Warrior",
-#endif
 #endif
 };
+#endif
 static int sgnLFrame;
 static int sgnWFrame;
 static BYTE sgnGfxFlag;
@@ -256,6 +259,18 @@ static int plr_dframe_size = 0;
 /** Unused local of PM_ChangeLightOff, originally for computing light radius. */
 BYTE fix[9] = { 0, 0, 3, 3, 3, 6, 6, 6, 8 };
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+/** Maps from player class to letter used in graphic files (hfbard.mpq and hfbarb.mpq). */
+const char CharCharHF[] = {
+	'W',
+	'R',
+	'S',
+	'M',
+	'B',
+	'C',
+	0
+};
+#endif
 /** Maps from player class to letter used in graphic files. */
 const char CharChar[] = {
 	'W',
@@ -266,19 +281,30 @@ const char CharChar[] = {
 	'R',
 #if HELLFIRE_VERSION >= 101
 	'W',
-	0
-};
-const char CharCharHF[] = {
-	'W',
-	'R',
-	'S',
-	'M',
-	'B',
-	'C',
 #endif
 #endif
 	0
 };
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+/** Maps from player class to the directory of its graphic files (hfbard.mpq and hfbarb.mpq). */
+const char *const ClassStrTblOld[NUM_CLASSES] = {
+	"Warrior",
+	"Rogue",
+	"Sorceror",
+	"Monk",
+	"Bard",
+	"Barbarian",
+};
+/** Maps from player class to the directory of its graphic files. */
+const char *const ClassDirTbl[NUM_CLASSES] = {
+	"Warrior",
+	"Rogue",
+	"Sorceror",
+	"Monk",
+	"Rogue",
+	"Warrior",
+};
+#endif
 
 /* data */
 
@@ -310,7 +336,11 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 	if ((p->_pClass == PC_BARD && hfbard_mpq == NULL) || (p->_pClass == PC_BARBARIAN && hfbarb_mpq == NULL)) {
 #endif
 		sprintf(prefix, "%c%c%c", CharChar[p->_pClass], ArmourChar[p->_pgfxnum >> 4], WepChar[p->_pgfxnum & 0xF]);
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+		cs = ClassDirTbl[p->_pClass];
+#else
 		cs = ClassStrTbl[p->_pClass];
+#endif
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	} else {
 		sprintf(prefix, "%c%c%c", CharCharHF[p->_pClass], ArmourChar[p->_pgfxnum >> 4], WepChar[p->_pgfxnum & 0xF]);
@@ -453,7 +483,11 @@ static DWORD GetPlrGFXSize(const char *szCel)
 				if ((c == PC_BARD && hfbard_mpq == NULL) || (c == PC_BARBARIAN && hfbarb_mpq == NULL)) {
 #endif
 					sprintf(Type, "%c%c%c", CharChar[c], *a, *w);
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+					sprintf(pszName, "PlrGFX\\%s\\%s\\%s%s.CL2", ClassDirTbl[c], Type, Type, szCel);
+#else
 					sprintf(pszName, "PlrGFX\\%s\\%s\\%s%s.CL2", ClassStrTbl[c], Type, Type, szCel);
+#endif
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 				} else {
 					sprintf(Type, "%c%c%c", CharCharHF[c], *a, *w);
@@ -1059,17 +1093,14 @@ void CreatePlayer(int pnum, char c)
 #if VERSION >= 102
 int CalcStatDiff(int pnum)
 {
-	int c;
+	int c, diff;
 
 	c = plr[pnum]._pClass;
-	return MaxStats[c][ATTRIB_STR]
-	    - plr[pnum]._pBaseStr
-	    + MaxStats[c][ATTRIB_MAG]
-	    - plr[pnum]._pBaseMag
-	    + MaxStats[c][ATTRIB_DEX]
-	    - plr[pnum]._pBaseDex
-	    + MaxStats[c][ATTRIB_VIT]
-	    - plr[pnum]._pBaseVit;
+	diff = MaxStats[c][ATTRIB_STR] - plr[pnum]._pBaseStr;
+	diff += MaxStats[c][ATTRIB_MAG] - plr[pnum]._pBaseMag;
+	diff += MaxStats[c][ATTRIB_DEX] - plr[pnum]._pBaseDex;
+	diff += MaxStats[c][ATTRIB_VIT] - plr[pnum]._pBaseVit;
+	return diff;
 }
 #endif
 

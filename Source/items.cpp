@@ -65,6 +65,35 @@ extern "C" {
 #include "../3rdParty/Storm/Source/storm.h"
 #endif
 
+#ifdef HELLFIRE
+int MaxGold = GOLD_MAX_LIMIT;
+int OilLevels[] = { 1, 10, 1, 10, 4, 1, 5, 17, 1, 10 };
+int OilValues[] = { 500, 2500, 500, 2500, 1500, 100, 2500, 15000, 500, 2500 };
+int OilMagic[] = {
+	IMISC_OILACC,
+	IMISC_OILMAST,
+	IMISC_OILSHARP,
+	IMISC_OILDEATH,
+	IMISC_OILSKILL,
+	IMISC_OILBSMTH,
+	IMISC_OILFORT,
+	IMISC_OILPERM,
+	IMISC_OILHARD,
+	IMISC_OILIMP,
+};
+char OilNames[10][25] = {
+	"Oil of Accuracy",
+	"Oil of Mastery",
+	"Oil of Sharpness",
+	"Oil of Death",
+	"Oil of Skill",
+	"Blacksmith Oil",
+	"Oil of Fortitude",
+	"Oil of Permanence",
+	"Oil of Hardening",
+	"Oil of Imperviousness"
+};
+#endif
 /** Maps from item_cursor_graphic to in-memory item type. */
 BYTE ItemCAnimTbl[] = {
 #ifndef HELLFIRE
@@ -303,6 +332,9 @@ int ItemInvSnds[] = {
 	IS_ILARM,
 #endif
 };
+#ifdef HELLFIRE
+char *CornerStoneRegKey = "SItem";
+#endif
 /** Specifies the current Y-coordinate used for validation of items on ground. */
 int idoppely = 16;
 /** Maps from Griswold premium item number to a quality level delta as added to the base quality level. */
@@ -344,42 +376,10 @@ int auricGold = GOLD_MAX_LIMIT * 2;
 /** unused */
 int tem;
 ItemGetRecordStruct itemgets[MAXITEMS];
-#ifdef HELLFIRE
-int OilLevels[] = { 1, 10, 1, 10, 4, 1, 5, 17, 1, 10 };
-int OilValues[] = { 500, 2500, 500, 2500, 1500, 100, 2500, 15000, 500, 2500 };
-int OilMagic[] = {
-	IMISC_OILACC,
-	IMISC_OILMAST,
-	IMISC_OILSHARP,
-	IMISC_OILDEATH,
-	IMISC_OILSKILL,
-	IMISC_OILBSMTH,
-	IMISC_OILFORT,
-	IMISC_OILPERM,
-	IMISC_OILHARD,
-	IMISC_OILIMP,
-};
-char OilNames[10][25] = {
-	"Oil of Accuracy",
-	"Oil of Mastery",
-	"Oil of Sharpness",
-	"Oil of Death",
-	"Oil of Skill",
-	"Blacksmith Oil",
-	"Oil of Fortitude",
-	"Oil of Permanence",
-	"Oil of Hardening",
-	"Oil of Imperviousness"
-};
-int MaxGold = GOLD_MAX_LIMIT;
-#endif
 BOOL UniqueItemFlag[128];
 ItemStruct curruitem;
 BOOL itemhold[3][3];
 BYTE *itemanims[ITEMTYPES];
-#ifdef HELLFIRE
-char *CornerStoneRegKey = "SItem";
-#endif
 int numitems = 0;
 int gnNumGetRecords = 0;
 

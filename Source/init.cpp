@@ -13,6 +13,9 @@ PAD_NAMES(init, 0, 0, 0, 1)
 #endif
 
 const char gszAppName[] = GAME_NAME;
+#ifdef HELLFIRE
+static const char gszClassName[] = "DIABLO";
+#endif
 static const char szScreenSaveActive[] = "ScreenSaveActive";
 char gszVersionNumber[MAX_PATH] = "internal version unknown";
 #ifdef HELLFIRE
@@ -480,7 +483,7 @@ void init_create_window(int nCmdShow)
 	wcex.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
 	wcex.lpszMenuName = gszAppName;
 #ifdef HELLFIRE
-	wcex.lpszClassName = "DIABLO";
+	wcex.lpszClassName = gszClassName;
 #else
 	wcex.lpszClassName = gszAppName;
 #endif
@@ -496,7 +499,7 @@ void init_create_window(int nCmdShow)
 	else
 		nHeight = GetSystemMetrics(SM_CYSCREEN);
 #ifdef HELLFIRE
-	hWnd = CreateWindowEx(0, "DIABLO", gszAppName, WS_POPUP, 0, 0, nWidth, nHeight, NULL, NULL, ghInst, NULL);
+	hWnd = CreateWindowEx(0, gszClassName, gszAppName, WS_POPUP, 0, 0, nWidth, nHeight, NULL, NULL, ghInst, NULL);
 #else
 	hWnd = CreateWindowEx(0, gszAppName, gszAppName, WS_POPUP, 0, 0, nWidth, nHeight, NULL, NULL, ghInst, NULL);
 #endif

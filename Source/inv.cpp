@@ -2123,7 +2123,7 @@ void CheckQuestItem(int pnum)
 				RemoveInvItem(pnum, n2);
 				break;
 			}
-			item_num = itemactive[0];
+			item_num = itemavail[0];
 			tmp = item[item_num];
 			GetItemAttrs(item_num, IDI_FULLNOTE, 16);
 			SetupItem(item_num);
