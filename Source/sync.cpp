@@ -12,7 +12,7 @@ PAD_NAMES(sync, 0, 0, 5, 0)
 #elif VERSION == 103
 PAD_NAMES(sync, 0, 0, 5, 0)
 #elif VERSION == 102
-PAD_NAMES(sync, 0, 0, 5, 0)
+PAD_NAMES(sync, 0, 0, 5, 1)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(sync, 0, 0, 2, 7)
 #elif defined(SPAWN) && VERSION == 100

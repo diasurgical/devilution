@@ -5549,7 +5549,11 @@ void SpawnWitch(int lvl)
 	iCnt = random_(51, 8) + 10;
 #endif
 
+#ifdef HELLFIRE
 	for (i = j; i < iCnt; i++) {
+#else
+	for (i = 3; i < iCnt; i++) {
+#endif
 		do {
 			item[0]._iSeed = GetRndSeed();
 			SetRndSeed(item[0]._iSeed);

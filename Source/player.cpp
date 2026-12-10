@@ -3526,6 +3526,8 @@ BOOL PM_DoAttack(int pnum)
 
 #if VERSION == 103
 PAD_NAMES(player_PM_DoRangeAttack, 0, 2, 6, f)
+#elif VERSION == 102
+PAD_NAMES(player_PM_DoRangeAttack, 0, 0, b, 0)
 #endif
 BOOL PM_DoRangeAttack(int pnum)
 {

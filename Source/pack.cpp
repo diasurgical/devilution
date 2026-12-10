@@ -270,7 +270,7 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pPlayer->_pMaxHPBase = pPack->pMaxHPBase;
 	pPlayer->_pHPBase = pPack->pHPBase;
 	if (!killok)
-		if ((int)(pPlayer->_pHPBase & 0xFFFFFFC0) < 64)
+		if ((pPlayer->_pHPBase >> 6) < 1)
 			pPlayer->_pHPBase = 64;
 
 	pPlayer->_pMaxManaBase = pPack->pMaxManaBase;

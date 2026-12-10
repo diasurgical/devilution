@@ -11,7 +11,7 @@ PAD_NAMES(themes, 0, 4, c, 3)
 #elif VERSION == 103
 PAD_NAMES(themes, 0, 4, c, 3)
 #elif VERSION == 102
-PAD_NAMES(themes, 0, 4, c, 3)
+PAD_NAMES(themes, 0, 0, e, 3)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(themes, 0, 0, 1, 8)
 #elif defined(SPAWN) && VERSION == 100
@@ -228,7 +228,7 @@ PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
 #elif VERSION == 103
 PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
 #elif VERSION == 102
-PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
+PAD_NAMES(themes_TFit_Obj3, 0, 2, 8, 9)
 #endif
 BOOL TFit_Obj3(int t)
 {
@@ -831,6 +831,9 @@ void Theme_Library(int t)
 	}
 }
 
+#if VERSION == 102
+PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 2)
+#endif
 /**
  * Theme_Torture initializes the torture theme.
  *

@@ -2069,6 +2069,8 @@ void Obj_Sarc(int i)
 
 #if VERSION == 104
 PAD_NAMES(objects_ActivateTrapLine, 0, 8, d, 0)
+#elif VERSION == 102
+PAD_NAMES(objects_ActivateTrapLine, 0, 1, 0, 1)
 #endif
 void ActivateTrapLine(int ttype, int tid)
 {
@@ -3039,6 +3041,9 @@ void ObjChangeMap(int x1, int y1, int x2, int y2)
 	}
 }
 
+#if VERSION == 102
+PAD_NAMES(objects_ObjChangeMapResync, 0, 0, 4, 0)
+#endif
 void ObjChangeMapResync(int x1, int y1, int x2, int y2)
 {
 	int i, j;
@@ -3075,6 +3080,9 @@ void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 		OperateL1RDoor(pnum, i, sendflag);
 }
 
+#if VERSION == 102
+PAD_NAMES(objects_OperateLever, 0, 0, d, e)
+#endif
 void OperateLever(int pnum, int i)
 {
 	int j, oi;
@@ -5034,6 +5042,9 @@ void SyncOpObject(int pnum, int cmd, int i)
 	}
 }
 
+#if VERSION == 102
+PAD_NAMES(objects_BreakCrux, 0, 0, 1, e)
+#endif
 void BreakCrux(int i)
 {
 	int j, oi;

@@ -73,11 +73,19 @@ void InitAutomapOnce()
 {
 	automapflag = FALSE;
 	AutoMapScale = 50;
+#if defined(HELLFIRE) || VERSION < 109
+	AmLine64 = (AutoMapScale << 6) / 100;
+	AmLine32 = AmLine64 >> 1;
+	AmLine16 = AmLine32 >> 1;
+	AmLine8 = AmLine16 >> 1;
+	AmLine4 = AmLine8 >> 1;
+#else
 	AmLine64 = 32;
 	AmLine32 = 16;
 	AmLine16 = 8;
 	AmLine8 = 4;
 	AmLine4 = 2;
+#endif
 }
 
 /**

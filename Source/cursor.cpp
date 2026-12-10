@@ -142,8 +142,8 @@ void SetICursor(int i)
 void SetCursor_(int i)
 {
 	pcurs = i;
-	cursW = InvItemWidth[i];
-	cursH = InvItemHeight[i];
+	cursW = InvItemWidth[pcurs];
+	cursH = InvItemHeight[pcurs];
 	SetICursor(i);
 }
 
