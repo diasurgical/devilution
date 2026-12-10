@@ -185,6 +185,9 @@ void (*AiProc[])(int i) = {
 #endif
 };
 
+#ifdef HELLFIRE
+static
+#endif
 void InitMonsterTRN(int monst, BOOL special)
 {
 	BYTE *f;
@@ -521,6 +524,9 @@ void InitMonsterGFX(int monst)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void ClearMVars(int i)
 {
 	monster[i]._mVar1 = 0;
@@ -736,6 +742,9 @@ void monster_some_crypt()
 }
 
 #endif
+#ifdef HELLFIRE
+static
+#endif
 void PlaceMonster(int i, int mtype, int x, int y)
 {
 	int rd;
@@ -758,6 +767,9 @@ void PlaceMonster(int i, int mtype, int x, int y)
 	InitMonster(i, rd, mtype, x, y);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 {
 	int xp, yp, x, y, i;
@@ -1021,6 +1033,9 @@ static void PlaceUniques()
 }
 
 #ifndef SPAWN
+#ifdef HELLFIRE
+static
+#endif
 void PlaceQuestMonsters()
 {
 	int skeltype;
@@ -1114,6 +1129,9 @@ void PlaceQuestMonsters()
 }
 #endif
 
+#ifdef HELLFIRE
+static
+#endif
 void PlaceGroup(int mtype, int num, int leaderf, int leader)
 {
 	int placed, try1, try2, j;
@@ -1389,6 +1407,9 @@ void AddDoppelganger(int i)
 }
 #endif
 
+#ifdef HELLFIRE
+static
+#endif
 void NewMonsterAnim(int i, AnimStruct &anim, int md)
 {
 	MonsterStruct *Monst = &monster[i];
@@ -1527,11 +1548,17 @@ void M_Enemy(int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 int M_GetDir(int i)
 {
 	return GetDirection(monster[i]._mx, monster[i]._my, monster[i]._menemyx, monster[i]._menemyy);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_CheckEFlag(int i)
 {
 	int f, j;
@@ -1587,6 +1614,9 @@ void M_StartStand(int i, int md)
 	M_Enemy(i);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartDelay(int i, int len)
 {
 	if (len <= 0) {
@@ -1602,6 +1632,9 @@ void M_StartDelay(int i, int len)
 #if VERSION == 103
 PAD_NAMES(monster_M_StartSpStand, 1, 8, c, 8)
 #endif
+#ifdef HELLFIRE
+static
+#endif
 void M_StartSpStand(int i, int md)
 {
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_SPECIAL], md);
@@ -1616,6 +1649,9 @@ void M_StartSpStand(int i, int md)
 	M_CheckEFlag(i);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartWalk(int i, int xvel, int yvel, int xadd, int yadd, int EndDir)
 {
 	int fx = xadd + monster[i]._mx;
@@ -1640,6 +1676,9 @@ void M_StartWalk(int i, int xvel, int yvel, int xadd, int yadd, int EndDir)
 	M_CheckEFlag(i);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartWalk2(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int yadd, int EndDir)
 {
 	int fx = xadd + monster[i]._mx;
@@ -1675,6 +1714,9 @@ void M_StartWalk2(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int y
 	M_CheckEFlag(i);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartWalk3(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int yadd, int mapx, int mapy, int EndDir)
 {
 	int fx = xadd + monster[i]._mx;
@@ -1714,6 +1756,9 @@ void M_StartWalk3(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int y
 	M_CheckEFlag(i);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartAttack(int i)
 {
 	int md = M_GetDir(i);
@@ -1730,6 +1775,9 @@ void M_StartAttack(int i)
 	return; // 1.05 calls this instead of inlining it (VC5 /Ob2 size limit)
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartRAttack(int i, int missile_type, int dam)
 {
 	int md = M_GetDir(i);
@@ -1747,6 +1795,9 @@ void M_StartRAttack(int i, int missile_type, int dam)
 	M_CheckEFlag(i);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartRSpAttack(int i, int missile_type, int dam)
 {
 	int md = M_GetDir(i);
@@ -1768,6 +1819,9 @@ void M_StartRSpAttack(int i, int missile_type, int dam)
 #if VERSION == 104
 PAD_NAMES(monster_M_StartSpAttack, 0, 6, f, 0)
 #endif
+#ifdef HELLFIRE
+static
+#endif
 void M_StartSpAttack(int i)
 {
 	int md = M_GetDir(i);
@@ -1784,6 +1838,9 @@ void M_StartSpAttack(int i)
 	return; // 1.05 calls this instead of inlining it (VC5 /Ob2 size limit)
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartEat(int i)
 {
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_SPECIAL], monster[i]._mdir);
@@ -1908,6 +1965,9 @@ void M_StartHit(int i, int pnum, int dam)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_DiabloDeath(int i, BOOL sendmsg)
 {
 	MonsterStruct *Monst;
@@ -1961,6 +2021,9 @@ void M_DiabloDeath(int i, BOOL sendmsg)
 }
 
 #ifdef HELLFIRE
+#ifdef HELLFIRE
+static
+#endif
 void SpawnLoot(int i, BOOL sendmsg)
 {
 	int nSFX;
@@ -1999,6 +2062,9 @@ void SpawnLoot(int i, BOOL sendmsg)
 }
 #endif
 
+#ifdef HELLFIRE
+static
+#endif
 void M2MStartHit(int mid, int i, int dam)
 {
 	if ((DWORD)mid >= MAXMONSTERS) {
@@ -2067,6 +2133,9 @@ void M2MStartHit(int mid, int i, int dam)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void MonstStartKill(int i, int pnum, BOOL sendmsg)
 {
 	int md;
@@ -2141,6 +2210,9 @@ void MonstStartKill(int i, int pnum, BOOL sendmsg)
 		AddMissile(Monst->_mx, Monst->_my, 0, 0, 0, MIS_ACIDPUD, TARGET_PLAYERS, i, Monst->_mint + 1, 0);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M2MStartKill(int i, int mid)
 {
 	int md;
@@ -2278,6 +2350,9 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartFadein(int i, int md, BOOL backwards)
 {
 	if ((DWORD)i >= MAXMONSTERS)
@@ -2310,6 +2385,9 @@ void M_StartFadein(int i, int md, BOOL backwards)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartFadeout(int i, int md, BOOL backwards)
 {
 	if ((DWORD)i >= MAXMONSTERS)
@@ -2341,6 +2419,9 @@ void M_StartFadeout(int i, int md, BOOL backwards)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_StartHeal(int i)
 {
 	MonsterStruct *Monst;
@@ -2366,6 +2447,9 @@ void M_StartHeal(int i)
 	Monst->_mVar1 = Monst->_mmaxhp / (16 * (random_(97, 5) + 4));
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_ChangeLightOffset(int monst)
 {
 	int lx, ly, _mxoff, _myoff, sign;
@@ -2640,6 +2724,9 @@ void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 {
 	int dir, misnum, blk, cur_ms_num, dam, blkper, dx, newx, mdam, new_hp, j, dy, hit, newy, ms_num, ac, hper;

@@ -336,6 +336,9 @@ int GetSpellLevel(int id, int sn)
 	return result;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 int GetDirection8(int x1, int y1, int x2, int y2)
 {
 	BYTE Dirs[16][16] = {
@@ -381,6 +384,9 @@ int GetDirection8(int x1, int y1, int x2, int y2)
 	return md;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 int GetDirection16(int x1, int y1, int x2, int y2)
 {
 	BYTE Dirs[16][16] = {
@@ -468,6 +474,9 @@ void DeleteMissile(int mi, int i)
 #if defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles_GetMissileVel, 0, 9, e, c)
 #endif
+#ifdef HELLFIRE
+static
+#endif
 void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 {
 	double dxp, dyp, dr;
@@ -490,6 +499,9 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 #endif
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void PutMissile(int i)
 {
 	int x, y;
@@ -512,6 +524,9 @@ void PutMissile(int i)
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(missiles_GetMissilePos, 0, 0, 2, 2)
+#endif
+#ifdef HELLFIRE
+static
 #endif
 void GetMissilePos(int i)
 {
@@ -548,6 +563,9 @@ PAD_NAMES(missiles_MoveMissilePos, 0, 1, 5, 7)
 PAD_NAMES(missiles_MoveMissilePos, 0, 0, 7, 1)
 #elif VERSION == 105
 PAD_NAMES(missiles_MoveMissilePos, 0, 0, 0, 1)
+#endif
+#ifdef HELLFIRE
+static
 #endif
 void MoveMissilePos(int i)
 {
@@ -1045,6 +1063,9 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 	return FALSE;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, BOOLEAN shift
 #ifdef HELLFIRE
     ,
@@ -1193,6 +1214,9 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 	return FALSE;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, BOOLEAN nodel)
 {
 	int oi;
@@ -1386,6 +1410,9 @@ void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, 
 		PlaySfxLoc(missiledata[missile[i]._mitype].miSFX, missile[i]._mix, missile[i]._miy);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SetMissAnim(int mi, int animtype)
 {
 	int dir = missile[mi]._mimfnum;
@@ -1452,6 +1479,9 @@ void InitMissileGFX()
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void FreeMissileGFX(int mi)
 {
 	int i;
@@ -1918,361 +1948,6 @@ void missiles_mana_trap(int mi, int sx, int sy, int dx, int dy, int midir, char 
 	missile[mi]._miDelFlag = TRUE;
 }
 
-void missiles_spec_arrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int av;
-
-	av = 0;
-	if (mienemy == TARGET_MONSTERS) {
-		if (plr[id]._pClass == PC_ROGUE)
-			av += (plr[id]._pLevel - 1) >> 2;
-		else if (plr[id]._pClass == PC_WARRIOR || plr[id]._pClass == PC_BARD)
-			av += (plr[id]._pLevel - 1) >> 3;
-
-		if (plr[id]._pIFlags & ISPL_QUICKATTACK)
-			av++;
-		if (plr[id]._pIFlags & ISPL_FASTATTACK)
-			av += 2;
-		if (plr[id]._pIFlags & ISPL_FASTERATTACK)
-			av += 4;
-		if (plr[id]._pIFlags & ISPL_FASTESTATTACK)
-			av += 8;
-	}
-	missile[mi]._mirange = 1;
-	missile[mi]._miVar1 = dx;
-	missile[mi]._miVar2 = dy;
-	missile[mi]._miVar3 = av;
-}
-
-void missiles_warp(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int tx, ty, fx, fy, i, dist;
-	TriggerStruct *trg;
-
-	dist = INT_MAX;
-	if (id >= 0) {
-		sx = plr[id]._px;
-		sy = plr[id]._py;
-	}
-	tx = sx;
-	ty = sy;
-
-	for (i = 0; i < numtrigs && i < MAXTRIGGERS; i++) {
-		trg = &trigs[i];
-		if (trg->_tmsg == WM_DIABTWARPUP || trg->_tmsg == WM_DIABPREVLVL || trg->_tmsg == WM_DIABNEXTLVL || trg->_tmsg == WM_DIABRTNLVL) {
-			if ((leveltype == DTYPE_CATHEDRAL || leveltype == DTYPE_CATACOMBS) && (trg->_tmsg == WM_DIABNEXTLVL || trg->_tmsg == WM_DIABPREVLVL || trg->_tmsg == WM_DIABRTNLVL)) {
-				fx = trg->_tx;
-				fy = trg->_ty + 1;
-			} else {
-				fx = trg->_tx + 1;
-				fy = trg->_ty;
-			}
-			int dify = (sy - fy);
-			int difx = (sx - fx);
-			int dif = dify * dify + difx * difx;
-			if (dif < dist) {
-				dist = dif;
-				tx = fx;
-				ty = fy;
-			}
-		}
-	}
-	missile[mi]._mirange = 2;
-	missile[mi]._miVar1 = 0;
-	missile[mi]._mix = tx;
-	missile[mi]._miy = ty;
-	if (mienemy == TARGET_MONSTERS)
-		UseMana(id, SPL_WARP);
-}
-
-void missiles_light_wall(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	GetMissileVel(mi, sx, sy, dx, dy, 16);
-	missile[mi]._midam = dam;
-	missile[mi]._miAnimFrame = random_(63, 8) + 1;
-	missile[mi]._mirange = 255 * (missile[mi]._mispllvl + 1);
-	if (id < 0) {
-		missile[mi]._miVar1 = sx;
-		missile[mi]._miVar2 = sy;
-	} else {
-		missile[mi]._miVar1 = plr[id]._px;
-		missile[mi]._miVar2 = plr[id]._py;
-	}
-}
-
-void missiles_rune_explosion(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int i, dmg;
-
-	if (mienemy == TARGET_MONSTERS || mienemy == TARGET_BOTH) {
-		missile[mi]._midam = 2 * (plr[id]._pLevel + random_(60, 10) + random_(60, 10)) + 4;
-		for (i = missile[mi]._mispllvl; i > 0; i--) {
-			missile[mi]._midam += missile[mi]._midam >> 3;
-		}
-
-		dmg = missile[mi]._midam;
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix - 1, missile[mi]._miy - 1, 1);
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix, missile[mi]._miy - 1, 1);
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix + 1, missile[mi]._miy - 1, 1);
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix - 1, missile[mi]._miy, 1);
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix, missile[mi]._miy, 1);
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix + 1, missile[mi]._miy, 1);
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix - 1, missile[mi]._miy + 1, 1);
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix, missile[mi]._miy + 1, 1);
-		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix + 1, missile[mi]._miy + 1, 1);
-	}
-	missile[mi]._mlid = AddLight(sx, sy, 8);
-	SetMissDir(mi, 0);
-	missile[mi]._miDelFlag = 0;
-	missile[mi]._mirange = missile[mi]._miAnimLen - 1;
-}
-
-void missiles_immo_1(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int i;
-
-	if (sx == dx && sy == dy) {
-		dx += XDirAdd[midir];
-		dy += YDirAdd[midir];
-	}
-	if (mienemy == TARGET_MONSTERS) {
-		missile[mi]._midam = 2 * (plr[id]._pLevel + random_(60, 10) + random_(60, 10)) + 4;
-		for (i = missile[mi]._mispllvl; i > 0; i--) {
-			missile[mi]._midam += missile[mi]._midam >> 3;
-		}
-		i = 2 * missile[mi]._mispllvl + 16;
-		if (i > 50)
-			i = 50;
-		UseMana(id, SPL_FIREBALL);
-	} else {
-		i = 16;
-	}
-	GetMissileVel(mi, sx, sy, dx, dy, i);
-	SetMissDir(mi, GetDirection16(sx, sy, dx, dy));
-	missile[mi]._mirange = 256;
-	missile[mi]._miVar1 = sx;
-	missile[mi]._miVar2 = sy;
-	missile[mi]._miVar3 = 0;
-	missile[mi]._miVar4 = sx;
-	missile[mi]._miVar5 = sy;
-	missile[mi]._miVar6 = 2;
-	missile[mi]._miVar7 = 2;
-	missile[mi]._mlid = AddLight(sx, sy, 8);
-}
-
-void missiles_immo_2(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int i;
-
-	if (sx == dx && sy == dy) {
-		dx += XDirAdd[midir];
-		dy += YDirAdd[midir];
-	}
-	if (mienemy == TARGET_MONSTERS) {
-		i = missile[mi]._mispllvl + 16;
-		if (i > 50) {
-			i = 50;
-		}
-	} else {
-		i = 16;
-	}
-	GetMissileVel(mi, sx, sy, dx, dy, i);
-	SetMissDir(mi, GetDirection16(sx, sy, dx, dy));
-	missile[mi]._mirange = 256;
-	missile[mi]._miVar1 = sx;
-	missile[mi]._miVar2 = sy;
-	missile[mi]._miVar3 = 0;
-	missile[mi]._miVar4 = sx;
-	missile[mi]._miVar5 = sy;
-	missile[mi]._mlid = AddLight(sx, sy, 8);
-}
-
-void missiles_larrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	if (sx == dx && sy == dy) {
-		dx += XDirAdd[midir];
-		dy += YDirAdd[midir];
-	}
-	GetMissileVel(mi, sx, sy, dx, dy, 32);
-	missile[mi]._miAnimFrame = random_(52, 8) + 1;
-	missile[mi]._mirange = 255;
-	if (id < 0) {
-		missile[mi]._miVar1 = sx;
-		missile[mi]._miVar2 = sy;
-	} else {
-		missile[mi]._miVar1 = plr[id]._px;
-		missile[mi]._miVar2 = plr[id]._py;
-	}
-	missile[mi]._midam <<= 6;
-}
-
-void missiles_43303D(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-}
-
-void missiles_433040(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int lvl;
-
-	if (mienemy == TARGET_MONSTERS && id != -1) {
-		missile[mi]._midam = 0;
-		if (2 * (id > 0)) // BUGFIX, wrong order of operation, this should be `2 * lvl` after the else.
-#if HELLFIRE_VERSION >= 101
-			lvl = plr[id]._pLevel;
-#else
-			lvl = plr[id].plrlevel;
-#endif
-		else
-			lvl = 1;
-		missile[mi]._mirange = lvl + 10 * missile[mi]._mispllvl + 245;
-	}
-}
-
-void missiles_rech_mana(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int i, ManaAmount;
-
-	ManaAmount = (random_(57, 10) + 1) << 6;
-	for (i = 0; i < plr[id]._pLevel; i++) {
-		ManaAmount += (random_(57, 4) + 1) << 6;
-	}
-	for (i = 0; i < missile[mi]._mispllvl; i++) {
-		ManaAmount += (random_(57, 6) + 1) << 6;
-	}
-	if (plr[id]._pClass == PC_SORCERER)
-		ManaAmount <<= 1;
-	if (plr[id]._pClass == PC_ROGUE || plr[id]._pClass == PC_BARD)
-		ManaAmount += ManaAmount >> 1;
-	plr[id]._pMana += ManaAmount;
-	if (plr[id]._pMana > plr[id]._pMaxMana)
-		plr[id]._pMana = plr[id]._pMaxMana;
-	plr[id]._pManaBase += ManaAmount;
-	if (plr[id]._pManaBase > plr[id]._pMaxManaBase)
-		plr[id]._pManaBase = plr[id]._pMaxManaBase;
-	UseMana(id, SPL_MANA);
-	missile[mi]._miDelFlag = TRUE;
-	drawmanaflag = TRUE;
-}
-
-void missiles_magi(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	plr[id]._pMana = plr[id]._pMaxMana;
-	plr[id]._pManaBase = plr[id]._pMaxManaBase;
-	UseMana(id, SPL_MAGI);
-	missile[mi]._miDelFlag = TRUE;
-	drawmanaflag = TRUE;
-}
-
-void missiles_ring(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	missile[mi]._miDelFlag = TRUE;
-	if (mienemy == TARGET_MONSTERS)
-		UseMana(id, SPL_FIRERING);
-	missile[mi]._miVar1 = sx;
-	missile[mi]._miVar2 = sy;
-	missile[mi]._miDelFlag = FALSE;
-	missile[mi]._miVar3 = 0;
-	missile[mi]._miVar4 = 0;
-	missile[mi]._miVar5 = 0;
-	missile[mi]._miVar6 = 0;
-	missile[mi]._miVar7 = 0;
-	missile[mi]._miVar8 = 0;
-	missile[mi]._mirange = 7;
-}
-
-void missiles_search(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int lvl, i, mx, r1, r2;
-	MissileStruct *mis;
-
-	missile[mi]._miDelFlag = FALSE;
-	missile[mi]._miVar1 = id;
-	missile[mi]._miVar2 = 0;
-	missile[mi]._miVar3 = 0;
-	missile[mi]._miVar4 = 0;
-	missile[mi]._miVar5 = 0;
-	missile[mi]._miVar6 = 0;
-	missile[mi]._miVar7 = 0;
-	missile[mi]._miVar8 = 0;
-	AutoMapShowItems = TRUE;
-	if (2 * (id > 0)) // BUGFIX, wrong order of operation, this should be `2 * lvl` after the else.
-#if HELLFIRE_VERSION >= 101
-		lvl = plr[id]._pLevel;
-#else
-		lvl = plr[id].plrlevel;
-#endif
-	else
-		lvl = 1;
-	missile[mi]._mirange = lvl + 10 * missile[mi]._mispllvl + 245;
-	if (mienemy == TARGET_MONSTERS)
-		UseMana(id, SPL_SEARCH);
-
-	for (i = 0; i < nummissiles; i++) {
-		mx = missileactive[i];
-		if (mx != mi) {
-			mis = &missile[mx];
-			if (mis->_miVar1 == id && mis->_mitype == 85) {
-				r1 = missile[mi]._mirange;
-				r2 = mis->_mirange;
-				if (r2 < INT_MAX - r1)
-					mis->_mirange = r1 + r2;
-				missile[mi]._miDelFlag = TRUE;
-				break;
-			}
-		}
-	}
-}
-
-void missiles_cbolt_arrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	if (mienemy == TARGET_MONSTERS) {
-		if (id == myplr) {
-			missile[mi]._mirnd = random_(63, 15) + 1;
-		} else {
-			missile[mi]._mirnd = random_(63, 15) + 1;
-		}
-	} else {
-		missile[mi]._mirnd = random_(63, 15) + 1;
-		missile[mi]._midam = 15;
-	}
-	if (sx == dx && sy == dy) {
-		dx += XDirAdd[midir];
-		dy += YDirAdd[midir];
-	}
-	missile[mi]._miAnimFrame = random_(63, 8) + 1;
-	missile[mi]._mlid = AddLight(sx, sy, 5);
-	GetMissileVel(mi, sx, sy, dx, dy, 8);
-	missile[mi]._miVar1 = 5;
-	missile[mi]._miVar2 = midir;
-	missile[mi]._miVar3 = 0;
-	missile[mi]._mirange = 256;
-}
-
-void missiles_hbolt_arrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
-{
-	int i;
-
-	if (sx == dx && sy == dy) {
-		dx += XDirAdd[midir];
-		dy += YDirAdd[midir];
-	}
-
-	if (id != -1) {
-		i = 2 * missile[mi]._mispllvl + 16;
-		if (i >= 63) {
-			i = 63;
-		}
-	} else {
-		i = 16;
-	}
-
-	GetMissileVel(mi, sx, sy, dx, dy, i);
-	SetMissDir(mi, GetDirection16(sx, sy, dx, dy));
-	missile[mi]._mirange = 256;
-	missile[mi]._miVar1 = sx;
-	missile[mi]._miVar2 = sy;
-	missile[mi]._mlid = AddLight(sx, sy, 8);
-}
 #endif
 
 void AddLArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
@@ -2358,6 +2033,34 @@ void AddArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	missile[mi]._mirange = 256;
 }
 
+#ifdef HELLFIRE
+void missiles_spec_arrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int av;
+
+	av = 0;
+	if (mienemy == TARGET_MONSTERS) {
+		if (plr[id]._pClass == PC_ROGUE)
+			av += (plr[id]._pLevel - 1) >> 2;
+		else if (plr[id]._pClass == PC_WARRIOR || plr[id]._pClass == PC_BARD)
+			av += (plr[id]._pLevel - 1) >> 3;
+
+		if (plr[id]._pIFlags & ISPL_QUICKATTACK)
+			av++;
+		if (plr[id]._pIFlags & ISPL_FASTATTACK)
+			av += 2;
+		if (plr[id]._pIFlags & ISPL_FASTERATTACK)
+			av += 4;
+		if (plr[id]._pIFlags & ISPL_FASTESTATTACK)
+			av += 8;
+	}
+	missile[mi]._mirange = 1;
+	missile[mi]._miVar1 = dx;
+	missile[mi]._miVar2 = dy;
+	missile[mi]._miVar3 = av;
+}
+#endif
+
 void GetVileMissPos(int mi, int dx, int dy)
 {
 	int xx, yy, j, i, k;
@@ -2433,6 +2136,49 @@ void AddRndTeleport(int mi, int sx, int sy, int dx, int dy, int midir, char mien
 		}
 	}
 }
+
+#ifdef HELLFIRE
+void missiles_warp(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int tx, ty, fx, fy, i, dist;
+	TriggerStruct *trg;
+
+	dist = INT_MAX;
+	if (id >= 0) {
+		sx = plr[id]._px;
+		sy = plr[id]._py;
+	}
+	tx = sx;
+	ty = sy;
+
+	for (i = 0; i < numtrigs && i < MAXTRIGGERS; i++) {
+		trg = &trigs[i];
+		if (trg->_tmsg == WM_DIABTWARPUP || trg->_tmsg == WM_DIABPREVLVL || trg->_tmsg == WM_DIABNEXTLVL || trg->_tmsg == WM_DIABRTNLVL) {
+			if ((leveltype == DTYPE_CATHEDRAL || leveltype == DTYPE_CATACOMBS) && (trg->_tmsg == WM_DIABNEXTLVL || trg->_tmsg == WM_DIABPREVLVL || trg->_tmsg == WM_DIABRTNLVL)) {
+				fx = trg->_tx;
+				fy = trg->_ty + 1;
+			} else {
+				fx = trg->_tx + 1;
+				fy = trg->_ty;
+			}
+			int dify = (sy - fy);
+			int difx = (sx - fx);
+			int dif = dify * dify + difx * difx;
+			if (dif < dist) {
+				dist = dif;
+				tx = fx;
+				ty = fy;
+			}
+		}
+	}
+	missile[mi]._mirange = 2;
+	missile[mi]._miVar1 = 0;
+	missile[mi]._mix = tx;
+	missile[mi]._miy = ty;
+	if (mienemy == TARGET_MONSTERS)
+		UseMana(id, SPL_WARP);
+}
+#endif
 
 void AddFirebolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, int id, int dam)
 {
@@ -2559,6 +2305,23 @@ void AddLightball(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	}
 }
 
+#ifdef HELLFIRE
+void missiles_light_wall(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	GetMissileVel(mi, sx, sy, dx, dy, 16);
+	missile[mi]._midam = dam;
+	missile[mi]._miAnimFrame = random_(63, 8) + 1;
+	missile[mi]._mirange = 255 * (missile[mi]._mispllvl + 1);
+	if (id < 0) {
+		missile[mi]._miVar1 = sx;
+		missile[mi]._miVar2 = sy;
+	} else {
+		missile[mi]._miVar1 = plr[id]._px;
+		missile[mi]._miVar2 = plr[id]._py;
+	}
+}
+#endif
+
 void AddFirewall(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
@@ -2627,6 +2390,95 @@ void AddFireball(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	missile[mi]._mlid = AddLight(sx, sy, 8);
 }
 
+#ifdef HELLFIRE
+void missiles_rune_explosion(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int i, dmg;
+
+	if (mienemy == TARGET_MONSTERS || mienemy == TARGET_BOTH) {
+		missile[mi]._midam = 2 * (plr[id]._pLevel + random_(60, 10) + random_(60, 10)) + 4;
+		for (i = missile[mi]._mispllvl; i > 0; i--) {
+			missile[mi]._midam += missile[mi]._midam >> 3;
+		}
+
+		dmg = missile[mi]._midam;
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix - 1, missile[mi]._miy - 1, 1);
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix, missile[mi]._miy - 1, 1);
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix + 1, missile[mi]._miy - 1, 1);
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix - 1, missile[mi]._miy, 1);
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix, missile[mi]._miy, 1);
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix + 1, missile[mi]._miy, 1);
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix - 1, missile[mi]._miy + 1, 1);
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix, missile[mi]._miy + 1, 1);
+		CheckMissileCol(mi, dmg, dmg, 0, missile[mi]._mix + 1, missile[mi]._miy + 1, 1);
+	}
+	missile[mi]._mlid = AddLight(sx, sy, 8);
+	SetMissDir(mi, 0);
+	missile[mi]._miDelFlag = 0;
+	missile[mi]._mirange = missile[mi]._miAnimLen - 1;
+}
+
+void missiles_immo_1(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int i;
+
+	if (sx == dx && sy == dy) {
+		dx += XDirAdd[midir];
+		dy += YDirAdd[midir];
+	}
+	if (mienemy == TARGET_MONSTERS) {
+		missile[mi]._midam = 2 * (plr[id]._pLevel + random_(60, 10) + random_(60, 10)) + 4;
+		for (i = missile[mi]._mispllvl; i > 0; i--) {
+			missile[mi]._midam += missile[mi]._midam >> 3;
+		}
+		i = 2 * missile[mi]._mispllvl + 16;
+		if (i > 50)
+			i = 50;
+		UseMana(id, SPL_FIREBALL);
+	} else {
+		i = 16;
+	}
+	GetMissileVel(mi, sx, sy, dx, dy, i);
+	SetMissDir(mi, GetDirection16(sx, sy, dx, dy));
+	missile[mi]._mirange = 256;
+	missile[mi]._miVar1 = sx;
+	missile[mi]._miVar2 = sy;
+	missile[mi]._miVar3 = 0;
+	missile[mi]._miVar4 = sx;
+	missile[mi]._miVar5 = sy;
+	missile[mi]._miVar6 = 2;
+	missile[mi]._miVar7 = 2;
+	missile[mi]._mlid = AddLight(sx, sy, 8);
+}
+
+void missiles_immo_2(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int i;
+
+	if (sx == dx && sy == dy) {
+		dx += XDirAdd[midir];
+		dy += YDirAdd[midir];
+	}
+	if (mienemy == TARGET_MONSTERS) {
+		i = missile[mi]._mispllvl + 16;
+		if (i > 50) {
+			i = 50;
+		}
+	} else {
+		i = 16;
+	}
+	GetMissileVel(mi, sx, sy, dx, dy, i);
+	SetMissDir(mi, GetDirection16(sx, sy, dx, dy));
+	missile[mi]._mirange = 256;
+	missile[mi]._miVar1 = sx;
+	missile[mi]._miVar2 = sy;
+	missile[mi]._miVar3 = 0;
+	missile[mi]._miVar4 = sx;
+	missile[mi]._miVar5 = sy;
+	missile[mi]._mlid = AddLight(sx, sy, 8);
+}
+#endif
+
 void AddLightctrl(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	if (!dam && mienemy == TARGET_MONSTERS)
@@ -2637,6 +2489,27 @@ void AddLightctrl(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	missile[mi]._miAnimFrame = random_(52, 8) + 1;
 	missile[mi]._mirange = 256;
 }
+
+#ifdef HELLFIRE
+void missiles_larrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	if (sx == dx && sy == dy) {
+		dx += XDirAdd[midir];
+		dy += YDirAdd[midir];
+	}
+	GetMissileVel(mi, sx, sy, dx, dy, 32);
+	missile[mi]._miAnimFrame = random_(52, 8) + 1;
+	missile[mi]._mirange = 255;
+	if (id < 0) {
+		missile[mi]._miVar1 = sx;
+		missile[mi]._miVar2 = sy;
+	} else {
+		missile[mi]._miVar1 = plr[id]._px;
+		missile[mi]._miVar2 = plr[id]._py;
+	}
+	missile[mi]._midam <<= 6;
+}
+#endif
 
 void AddLightning(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -2833,6 +2706,30 @@ void AddFlash(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	}
 	missile[mi]._mirange = 19;
 }
+
+#ifdef HELLFIRE
+void missiles_43303D(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+}
+
+void missiles_433040(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int lvl;
+
+	if (mienemy == TARGET_MONSTERS && id != -1) {
+		missile[mi]._midam = 0;
+		if (2 * (id > 0)) // BUGFIX, wrong order of operation, this should be `2 * lvl` after the else.
+#if HELLFIRE_VERSION >= 101
+			lvl = plr[id]._pLevel;
+#else
+			lvl = plr[id].plrlevel;
+#endif
+		else
+			lvl = 1;
+		missile[mi]._mirange = lvl + 10 * missile[mi]._mispllvl + 245;
+	}
+}
+#endif
 
 void AddFlash2(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3300,6 +3197,43 @@ void AddHeal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	drawhpflag = TRUE;
 }
 
+#ifdef HELLFIRE
+void missiles_rech_mana(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int i, ManaAmount;
+
+	ManaAmount = (random_(57, 10) + 1) << 6;
+	for (i = 0; i < plr[id]._pLevel; i++) {
+		ManaAmount += (random_(57, 4) + 1) << 6;
+	}
+	for (i = 0; i < missile[mi]._mispllvl; i++) {
+		ManaAmount += (random_(57, 6) + 1) << 6;
+	}
+	if (plr[id]._pClass == PC_SORCERER)
+		ManaAmount <<= 1;
+	if (plr[id]._pClass == PC_ROGUE || plr[id]._pClass == PC_BARD)
+		ManaAmount += ManaAmount >> 1;
+	plr[id]._pMana += ManaAmount;
+	if (plr[id]._pMana > plr[id]._pMaxMana)
+		plr[id]._pMana = plr[id]._pMaxMana;
+	plr[id]._pManaBase += ManaAmount;
+	if (plr[id]._pManaBase > plr[id]._pMaxManaBase)
+		plr[id]._pManaBase = plr[id]._pMaxManaBase;
+	UseMana(id, SPL_MANA);
+	missile[mi]._miDelFlag = TRUE;
+	drawmanaflag = TRUE;
+}
+
+void missiles_magi(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	plr[id]._pMana = plr[id]._pMaxMana;
+	plr[id]._pManaBase = plr[id]._pMaxManaBase;
+	UseMana(id, SPL_MAGI);
+	missile[mi]._miDelFlag = TRUE;
+	drawmanaflag = TRUE;
+}
+#endif
+
 void AddHealOther(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	missile[mi]._miDelFlag = TRUE;
@@ -3400,6 +3334,68 @@ void AddFirewallC(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 		UseMana(id, SPL_FIREWALL);
 	}
 }
+
+#ifdef HELLFIRE
+void missiles_ring(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	missile[mi]._miDelFlag = TRUE;
+	if (mienemy == TARGET_MONSTERS)
+		UseMana(id, SPL_FIRERING);
+	missile[mi]._miVar1 = sx;
+	missile[mi]._miVar2 = sy;
+	missile[mi]._miDelFlag = FALSE;
+	missile[mi]._miVar3 = 0;
+	missile[mi]._miVar4 = 0;
+	missile[mi]._miVar5 = 0;
+	missile[mi]._miVar6 = 0;
+	missile[mi]._miVar7 = 0;
+	missile[mi]._miVar8 = 0;
+	missile[mi]._mirange = 7;
+}
+
+void missiles_search(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int lvl, i, mx, r1, r2;
+	MissileStruct *mis;
+
+	missile[mi]._miDelFlag = FALSE;
+	missile[mi]._miVar1 = id;
+	missile[mi]._miVar2 = 0;
+	missile[mi]._miVar3 = 0;
+	missile[mi]._miVar4 = 0;
+	missile[mi]._miVar5 = 0;
+	missile[mi]._miVar6 = 0;
+	missile[mi]._miVar7 = 0;
+	missile[mi]._miVar8 = 0;
+	AutoMapShowItems = TRUE;
+	if (2 * (id > 0)) // BUGFIX, wrong order of operation, this should be `2 * lvl` after the else.
+#if HELLFIRE_VERSION >= 101
+		lvl = plr[id]._pLevel;
+#else
+		lvl = plr[id].plrlevel;
+#endif
+	else
+		lvl = 1;
+	missile[mi]._mirange = lvl + 10 * missile[mi]._mispllvl + 245;
+	if (mienemy == TARGET_MONSTERS)
+		UseMana(id, SPL_SEARCH);
+
+	for (i = 0; i < nummissiles; i++) {
+		mx = missileactive[i];
+		if (mx != mi) {
+			mis = &missile[mx];
+			if (mis->_miVar1 == id && mis->_mitype == 85) {
+				r1 = missile[mi]._mirange;
+				r2 = mis->_mirange;
+				if (r2 < INT_MAX - r1)
+					mis->_mirange = r1 + r2;
+				missile[mi]._miDelFlag = TRUE;
+				break;
+			}
+		}
+	}
+}
+#endif
 
 void AddInfra(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3637,6 +3633,33 @@ void AddCbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, 
 	missile[mi]._mirange = 256;
 }
 
+#ifdef HELLFIRE
+void missiles_cbolt_arrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	if (mienemy == TARGET_MONSTERS) {
+		if (id == myplr) {
+			missile[mi]._mirnd = random_(63, 15) + 1;
+		} else {
+			missile[mi]._mirnd = random_(63, 15) + 1;
+		}
+	} else {
+		missile[mi]._mirnd = random_(63, 15) + 1;
+		missile[mi]._midam = 15;
+	}
+	if (sx == dx && sy == dy) {
+		dx += XDirAdd[midir];
+		dy += YDirAdd[midir];
+	}
+	missile[mi]._miAnimFrame = random_(63, 8) + 1;
+	missile[mi]._mlid = AddLight(sx, sy, 5);
+	GetMissileVel(mi, sx, sy, dx, dy, 8);
+	missile[mi]._miVar1 = 5;
+	missile[mi]._miVar2 = midir;
+	missile[mi]._miVar3 = 0;
+	missile[mi]._mirange = 256;
+}
+#endif
+
 void AddHbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, int id, int dam)
 {
 	int sp;
@@ -3662,6 +3685,34 @@ void AddHbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, 
 	missile[mi]._midam = random_(69, 10) + plr[id]._pLevel + 9;
 	UseMana(id, SPL_HBOLT);
 }
+
+#ifdef HELLFIRE
+void missiles_hbolt_arrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
+{
+	int i;
+
+	if (sx == dx && sy == dy) {
+		dx += XDirAdd[midir];
+		dy += YDirAdd[midir];
+	}
+
+	if (id != -1) {
+		i = 2 * missile[mi]._mispllvl + 16;
+		if (i >= 63) {
+			i = 63;
+		}
+	} else {
+		i = 16;
+	}
+
+	GetMissileVel(mi, sx, sy, dx, dy, i);
+	SetMissDir(mi, GetDirection16(sx, sy, dx, dy));
+	missile[mi]._mirange = 256;
+	missile[mi]._miVar1 = sx;
+	missile[mi]._miVar2 = sy;
+	missile[mi]._mlid = AddLight(sx, sy, 8);
+}
+#endif
 
 void AddResurrect(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3837,6 +3888,70 @@ int Sentfire(int i, int sx, int sy)
 
 	return ex;
 }
+
+#ifdef HELLFIRE
+void mi_hork_spawn(int i)
+{
+	int t, j, k, tx, ty, dp;
+
+	missile[i]._mirange--;
+	CheckMissileCol(i, 0, 0, 0, missile[i]._mix, missile[i]._miy, 0);
+	if (missile[i]._mirange <= 0) {
+		missile[i]._miDelFlag = TRUE;
+		for (j = 0; j < 2; j++) {
+			k = CrawlNum[j] + 2;
+			for (t = CrawlTable[CrawlNum[j]]; t > 0; t--, k += 2) {
+				tx = missile[i]._mix + CrawlTable[k - 1];
+				ty = missile[i]._miy + CrawlTable[k];
+				if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
+					dp = dPiece[tx][ty];
+					if (!nSolidTable[dp] && dMonster[tx][ty] == 0 && dPlayer[tx][ty] == 0 && dObject[tx][ty] == 0) {
+						j = 6;
+						int mon = AddMonster(tx, ty, missile[i]._miVar1, 1, TRUE);
+						M_StartStand(mon, missile[i]._miVar1);
+						break;
+					}
+				}
+			}
+		}
+	} else {
+		missile[i]._midist++;
+		missile[i]._mitxoff += missile[i]._mixvel;
+		missile[i]._mityoff += missile[i]._miyvel;
+		GetMissilePos(i);
+	}
+	PutMissile(i);
+}
+
+void MI_Rune(int i)
+{
+	int mid, pid, dir, mx, my;
+
+	mx = missile[i]._mix;
+	my = missile[i]._miy;
+	mid = dMonster[mx][my];
+	pid = dPlayer[mx][my];
+	if (mid != 0 || pid != 0) {
+		if (mid != 0) {
+			if (mid > 0)
+				mid = mid - 1;
+			else
+				mid = -(mid + 1);
+			dir = GetDirection(missile[i]._mix, missile[i]._miy, monster[mid]._mx, monster[mid]._my);
+		} else {
+			if (pid > 0)
+				pid = pid - 1;
+			else
+				pid = -(pid + 1);
+			dir = GetDirection(missile[i]._mix, missile[i]._miy, plr[pid]._px, plr[pid]._py);
+		}
+		missile[i]._miDelFlag = TRUE;
+		AddUnLight(missile[i]._mlid);
+		AddMissile(mx, my, mx, my, dir, missile[i]._miVar1, TARGET_BOTH, missile[i]._misource, missile[i]._midam, missile[i]._mispllvl);
+	}
+	PutMissile(i);
+}
+#endif
 
 #if !defined(_DEBUG) && !defined(HELLFIRE) && VERSION >= 109
 void TriggerBreak()
@@ -4171,6 +4286,22 @@ void MI_Lightball(int i)
 	PutMissile(i);
 }
 
+#ifdef HELLFIRE
+void mi_light_wall(int i)
+{
+	int range;
+
+	missile[i]._mirange--;
+	range = missile[i]._mirange;
+	CheckMissileCol(i, missile[i]._midam, missile[i]._midam, 1, missile[i]._mix, missile[i]._miy, 0);
+	if (missile[i]._miHitFlag == TRUE)
+		missile[i]._mirange = range;
+	if (missile[i]._mirange == 0)
+		missile[i]._miDelFlag = TRUE;
+	PutMissile(i);
+}
+#endif
+
 void mi_null_33(int i)
 {
 	missile[i]._mirange--;
@@ -4309,82 +4440,6 @@ void MI_Fireball(int i)
 }
 
 #ifdef HELLFIRE
-void mi_hork_spawn(int i)
-{
-	int t, j, k, tx, ty, dp;
-
-	missile[i]._mirange--;
-	CheckMissileCol(i, 0, 0, 0, missile[i]._mix, missile[i]._miy, 0);
-	if (missile[i]._mirange <= 0) {
-		missile[i]._miDelFlag = TRUE;
-		for (j = 0; j < 2; j++) {
-			k = CrawlNum[j] + 2;
-			for (t = CrawlTable[CrawlNum[j]]; t > 0; t--, k += 2) {
-				tx = missile[i]._mix + CrawlTable[k - 1];
-				ty = missile[i]._miy + CrawlTable[k];
-				if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-					dp = dPiece[tx][ty];
-					if (!nSolidTable[dp] && dMonster[tx][ty] == 0 && dPlayer[tx][ty] == 0 && dObject[tx][ty] == 0) {
-						j = 6;
-						int mon = AddMonster(tx, ty, missile[i]._miVar1, 1, TRUE);
-						M_StartStand(mon, missile[i]._miVar1);
-						break;
-					}
-				}
-			}
-		}
-	} else {
-		missile[i]._midist++;
-		missile[i]._mitxoff += missile[i]._mixvel;
-		missile[i]._mityoff += missile[i]._miyvel;
-		GetMissilePos(i);
-	}
-	PutMissile(i);
-}
-
-void MI_Rune(int i)
-{
-	int mid, pid, dir, mx, my;
-
-	mx = missile[i]._mix;
-	my = missile[i]._miy;
-	mid = dMonster[mx][my];
-	pid = dPlayer[mx][my];
-	if (mid != 0 || pid != 0) {
-		if (mid != 0) {
-			if (mid > 0)
-				mid = mid - 1;
-			else
-				mid = -(mid + 1);
-			dir = GetDirection(missile[i]._mix, missile[i]._miy, monster[mid]._mx, monster[mid]._my);
-		} else {
-			if (pid > 0)
-				pid = pid - 1;
-			else
-				pid = -(pid + 1);
-			dir = GetDirection(missile[i]._mix, missile[i]._miy, plr[pid]._px, plr[pid]._py);
-		}
-		missile[i]._miDelFlag = TRUE;
-		AddUnLight(missile[i]._mlid);
-		AddMissile(mx, my, mx, my, dir, missile[i]._miVar1, TARGET_BOTH, missile[i]._misource, missile[i]._midam, missile[i]._mispllvl);
-	}
-	PutMissile(i);
-}
-
-void mi_light_wall(int i)
-{
-	int range;
-
-	missile[i]._mirange--;
-	range = missile[i]._mirange;
-	CheckMissileCol(i, missile[i]._midam, missile[i]._midam, 1, missile[i]._mix, missile[i]._miy, 0);
-	if (missile[i]._miHitFlag == TRUE)
-		missile[i]._mirange = range;
-	if (missile[i]._mirange == 0)
-		missile[i]._miDelFlag = TRUE;
-	PutMissile(i);
-}
-
 void mi_hive_explode(int i)
 {
 	missile[i]._mirange--;
@@ -4520,351 +4575,6 @@ void mi_immolation(int i)
 	PutMissile(i);
 }
 
-void mi_light_arrow(int i)
-{
-	int pn, dam, mx, my;
-
-	missile[i]._mirange--;
-	missile[i]._mitxoff += missile[i]._mixvel;
-	missile[i]._mityoff += missile[i]._miyvel;
-	GetMissilePos(i);
-
-	mx = missile[i]._mix;
-	my = missile[i]._miy;
-	/// ASSERT: assert((DWORD)mx < MAXDUNX);
-	/// ASSERT: assert((DWORD)my < MAXDUNY);
-	pn = dPiece[mx][my];
-	/// ASSERT: assert((DWORD)pn <= MAXTILES);
-
-	if (missile[i]._misource == -1) {
-		if ((mx != missile[i]._misx || my != missile[i]._misy) && nMissileTable[pn]) {
-			missile[i]._mirange = 0;
-		}
-	} else if (nMissileTable[pn]) {
-		missile[i]._mirange = 0;
-	}
-
-	if (!nMissileTable[pn]) {
-		if ((mx != missile[i]._miVar1 || my != missile[i]._miVar2) && mx > 0 && my > 0 && mx < MAXDUNX && my < MAXDUNY) {
-			if (missile[i]._misource != -1) {
-				if (missile[i]._micaster == TARGET_PLAYERS
-				    && monster[missile[i]._misource].MType->mtype >= MT_STORM
-				    && monster[missile[i]._misource].MType->mtype <= MT_MAEL) {
-					AddMissile(
-					    missile[i]._mix,
-					    missile[i]._miy,
-					    missile[i]._misx,
-					    missile[i]._misy,
-					    i,
-					    MIS_LIGHTNING2,
-					    missile[i]._micaster,
-					    missile[i]._misource,
-					    missile[i]._midam,
-					    missile[i]._mispllvl);
-				} else {
-					AddMissile(
-					    missile[i]._mix,
-					    missile[i]._miy,
-					    missile[i]._misx,
-					    missile[i]._misy,
-					    i,
-					    MIS_LIGHTNING,
-					    missile[i]._micaster,
-					    missile[i]._misource,
-					    missile[i]._midam,
-					    missile[i]._mispllvl);
-				}
-			} else {
-				AddMissile(
-				    missile[i]._mix,
-				    missile[i]._miy,
-				    missile[i]._misx,
-				    missile[i]._misy,
-				    i,
-				    MIS_LIGHTNING,
-				    missile[i]._micaster,
-				    missile[i]._misource,
-				    missile[i]._midam,
-				    missile[i]._mispllvl);
-			}
-			missile[i]._miVar1 = missile[i]._mix;
-			missile[i]._miVar2 = missile[i]._miy;
-		}
-	}
-
-	if (missile[i]._mirange == 0 || mx <= 0 || my <= 0 || mx >= MAXDUNX || my > MAXDUNY) { // BUGFIX my >= MAXDUNY
-		missile[i]._miDelFlag = TRUE;
-	}
-}
-
-void mi_flashfr(int i)
-{
-	int src;
-
-	src = missile[i]._misource;
-	if (missile[i]._micaster == TARGET_MONSTERS && src != -1) {
-		missile[i]._mix = plr[src]._px;
-		missile[i]._miy = plr[src]._py;
-		missile[i]._mitxoff = plr[src]._pxoff << 16;
-		missile[i]._mityoff = plr[src]._pyoff << 16;
-	}
-	missile[i]._mirange--;
-	if (missile[i]._mirange == 0) {
-		missile[i]._miDelFlag = TRUE;
-		if (missile[i]._micaster == TARGET_MONSTERS) {
-			src = missile[i]._misource;
-			if (src != -1)
-				plr[src]._pBaseToBlk -= 50;
-		}
-	}
-	PutMissile(i);
-}
-
-void mi_flashbk(int i)
-{
-	if (missile[i]._micaster == TARGET_MONSTERS) {
-		if (missile[i]._misource != -1) {
-			missile[i]._mix = plr[missile[i]._misource]._pfutx;
-			missile[i]._miy = plr[missile[i]._misource]._pfuty;
-		}
-	}
-	missile[i]._mirange--;
-	if (missile[i]._mirange == 0)
-		missile[i]._miDelFlag = TRUE;
-	PutMissile(i);
-}
-
-void mi_reflect(int i)
-{
-	int src;
-
-	src = missile[i]._misource;
-	missile[i]._mitxoff = plr[src]._pxoff << 16;
-	missile[i]._mityoff = plr[src]._pyoff << 16;
-	if (plr[src]._pmode == PM_WALK3) {
-		missile[i]._misx = plr[src]._pfutx + 2;
-		missile[i]._misy = plr[src]._pfuty - 1;
-	} else {
-		missile[i]._misx = plr[src]._px + 2;
-		missile[i]._misy = plr[src]._py - 1;
-	}
-	GetMissilePos(i);
-	if (plr[src]._pmode == PM_WALK3) {
-		if (plr[src]._pdir == DIR_W)
-			missile[i]._mix++;
-		else
-			missile[i]._miy++;
-	}
-	if (src != myplr && currlevel != plr[src].plrlevel)
-		missile[i]._miDelFlag = TRUE;
-	if (plr[src].wReflections <= 0) {
-		missile[i]._miDelFlag = TRUE;
-		NetSendCmd(TRUE, CMD_REFLECT);
-	}
-	PutMissile(i);
-}
-
-void mi_fire_ring(int i)
-{
-	int src, tx, ty, dmg, k, j, dp, b;
-	BYTE lvl;
-
-	b = CrawlNum[3];
-	missile[i]._miDelFlag = 1;
-	src = missile[i]._micaster;
-	k = CrawlNum[3] + 1;
-	if (src > 0)
-		lvl = plr[src]._pLevel;
-	else
-		lvl = currlevel;
-	dmg = 16 * (random_(53, 10) + random_(53, 10) + lvl + 2) >> 1;
-	for (j = CrawlTable[b]; j > 0; j--, k += 2) {
-		tx = missile[i]._miVar1 + CrawlTable[k];
-		ty = missile[i]._miVar2 + CrawlTable[k + 1];
-		if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-			dp = dPiece[tx][ty];
-			if (!nSolidTable[dp] && dObject[tx][ty] == 0) {
-#if HELLFIRE_VERSION >= 101
-				if (LineClear(missile[i]._mix, missile[i]._miy, tx, ty)) {
-#endif
-					if (nMissileTable[dp] || missile[i]._miVar8)
-						missile[i]._miVar8 = 1;
-					else
-						AddMissile(tx, ty, tx, ty, 0, MIS_FIREWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
-#if HELLFIRE_VERSION >= 101
-				}
-#endif
-			}
-		}
-	}
-}
-
-void mi_light_ring(int i)
-{
-	int src, tx, ty, dmg, k, j, dp, b;
-	BYTE lvl;
-
-	b = CrawlNum[3];
-	missile[i]._miDelFlag = 1;
-	src = missile[i]._micaster;
-	k = CrawlNum[3] + 1;
-	if (src > 0)
-		lvl = plr[src]._pLevel;
-	else
-		lvl = currlevel;
-	dmg = 16 * (random_(53, 10) + random_(53, 10) + lvl + 2) >> 1;
-	for (j = CrawlTable[b]; j > 0; j--, k += 2) {
-		tx = missile[i]._miVar1 + CrawlTable[k];
-		ty = missile[i]._miVar2 + CrawlTable[k + 1];
-		if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-			dp = dPiece[tx][ty];
-			if (!nSolidTable[dp] && dObject[tx][ty] == 0) {
-#if HELLFIRE_VERSION >= 101
-				if (LineClear(missile[i]._mix, missile[i]._miy, tx, ty)) {
-#endif
-					if (nMissileTable[dp] || missile[i]._miVar8)
-						missile[i]._miVar8 = 1;
-					else
-						AddMissile(tx, ty, tx, ty, 0, MIS_LIGHTWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
-#if HELLFIRE_VERSION >= 101
-				}
-#endif
-			}
-		}
-	}
-}
-
-void mi_search(int i)
-{
-	missile[i]._mirange--;
-	if (missile[i]._mirange == 0) {
-		missile[i]._miDelFlag = TRUE;
-		PlaySfxLoc(IS_CAST7, plr[missile[i]._miVar1]._px, plr[missile[i]._miVar1]._py);
-		AutoMapShowItems = FALSE;
-	}
-}
-
-void mi_lightning_wall(int i)
-{
-	int src, lvl, dmg, tx, ty, dp;
-
-	missile[i]._mirange--;
-	src = missile[i]._misource;
-	if (src > 0)
-		lvl = plr[src]._pLevel;
-	else
-		lvl = 0;
-	dmg = 16 * (random_(53, 10) + random_(53, 10) + lvl + 2);
-	if (missile[i]._mirange == 0) {
-		missile[i]._miDelFlag = TRUE;
-	} else {
-		dp = dPiece[missile[i]._miVar1][missile[i]._miVar2];
-		if (dp || 1) {
-			tx = missile[i]._miVar1 + XDirAdd[missile[i]._miVar3];
-			ty = missile[i]._miVar2 + YDirAdd[missile[i]._miVar3];
-			if (!nMissileTable[dp] && !missile[i]._miVar8 && tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-				AddMissile(missile[i]._miVar1, missile[i]._miVar2, missile[i]._miVar1, missile[i]._miVar2, plr[src]._pdir, MIS_LIGHTWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
-				missile[i]._miVar1 = tx;
-				missile[i]._miVar2 = ty;
-			} else {
-				missile[i]._miVar8 = 1;
-			}
-		} else {
-			missile[i]._miVar8 = 1;
-		}
-		dp = dPiece[missile[i]._miVar5][missile[i]._miVar6];
-		if (dp || 1) {
-			tx = missile[i]._miVar5 + XDirAdd[missile[i]._miVar4];
-			ty = missile[i]._miVar6 + YDirAdd[missile[i]._miVar4];
-			if (!nMissileTable[dp] && !missile[i]._miVar7 && tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-				AddMissile(missile[i]._miVar5, missile[i]._miVar6, missile[i]._miVar5, missile[i]._miVar6, plr[src]._pdir, MIS_LIGHTWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
-				missile[i]._miVar5 = tx;
-				missile[i]._miVar6 = ty;
-			} else {
-				missile[i]._miVar7 = 1;
-			}
-		} else {
-			missile[i]._miVar7 = 1;
-		}
-	}
-}
-
-void mi_fire_nova(int i)
-{
-	int k, id, sx, sy, dir, en, sx1, sy1, dam;
-
-	sx1 = 0;
-	sy1 = 0;
-	id = missile[i]._misource;
-	dam = missile[i]._midam;
-	sx = missile[i]._mix;
-	sy = missile[i]._miy;
-	if (id != -1) {
-		dir = plr[id]._pdir;
-		en = TARGET_MONSTERS;
-	} else {
-		dir = 0;
-		en = TARGET_PLAYERS;
-	}
-	for (k = 0; k < 23; k++) {
-		if (sx1 != vCrawlTable[k][6] || sy1 != vCrawlTable[k][7]) {
-			AddMissile(sx, sy, sx + vCrawlTable[k][6], sy + vCrawlTable[k][7], dir, MIS_FIRENOVA, en, id, dam, missile[i]._mispllvl);
-			AddMissile(sx, sy, sx - vCrawlTable[k][6], sy - vCrawlTable[k][7], dir, MIS_FIRENOVA, en, id, dam, missile[i]._mispllvl);
-			AddMissile(sx, sy, sx - vCrawlTable[k][6], sy + vCrawlTable[k][7], dir, MIS_FIRENOVA, en, id, dam, missile[i]._mispllvl);
-			AddMissile(sx, sy, sx + vCrawlTable[k][6], sy - vCrawlTable[k][7], dir, MIS_FIRENOVA, en, id, dam, missile[i]._mispllvl);
-			sx1 = vCrawlTable[k][6];
-			sy1 = vCrawlTable[k][7];
-		}
-	}
-	missile[i]._mirange--;
-	if (missile[i]._mirange == 0)
-		missile[i]._miDelFlag = TRUE;
-}
-
-void mi_spec_arrow(int i)
-{
-	int dir, src, dam, sx, sy, dx, dy, spllvl, mitype, micaster;
-
-	src = missile[i]._misource;
-	dam = missile[i]._midam;
-	sx = missile[i]._mix;
-	sy = missile[i]._miy;
-	dx = missile[i]._miVar1;
-	dy = missile[i]._miVar2;
-	spllvl = missile[i]._miVar3;
-	mitype = 0;
-	if (src != -1) {
-		dir = plr[src]._pdir;
-		micaster = TARGET_MONSTERS;
-
-		switch (plr[src]._pILMinDam) {
-		case 0:
-			mitype = MIS_FIRENOVA;
-			break;
-		case 1:
-			mitype = MIS_LIGHTARROW;
-			break;
-		case 2:
-			mitype = MIS_CBOLTARROW;
-			break;
-		case 3:
-			mitype = MIS_HBOLTARROW;
-			break;
-		}
-	} else {
-		dir = 0;
-		micaster = TARGET_PLAYERS;
-	}
-	AddMissile(sx, sy, dx, dy, dir, mitype, micaster, src, dam, spllvl);
-	if (mitype == MIS_CBOLTARROW) {
-		AddMissile(sx, sy, dx, dy, dir, mitype, micaster, src, dam, spllvl);
-		AddMissile(sx, sy, dx, dy, dir, mitype, micaster, src, dam, spllvl);
-	}
-	missile[i]._mirange--;
-	if (missile[i]._mirange == 0)
-		missile[i]._miDelFlag = TRUE;
-}
-
 #endif
 void MI_Lightctrl(int i)
 {
@@ -4956,6 +4666,85 @@ void MI_Lightctrl(int i)
 	}
 }
 
+#ifdef HELLFIRE
+void mi_light_arrow(int i)
+{
+	int pn, dam, mx, my;
+
+	missile[i]._mirange--;
+	missile[i]._mitxoff += missile[i]._mixvel;
+	missile[i]._mityoff += missile[i]._miyvel;
+	GetMissilePos(i);
+
+	mx = missile[i]._mix;
+	my = missile[i]._miy;
+	/// ASSERT: assert((DWORD)mx < MAXDUNX);
+	/// ASSERT: assert((DWORD)my < MAXDUNY);
+	pn = dPiece[mx][my];
+	/// ASSERT: assert((DWORD)pn <= MAXTILES);
+
+	if (missile[i]._misource == -1) {
+		if ((mx != missile[i]._misx || my != missile[i]._misy) && nMissileTable[pn]) {
+			missile[i]._mirange = 0;
+		}
+	} else if (nMissileTable[pn]) {
+		missile[i]._mirange = 0;
+	}
+
+	if (!nMissileTable[pn]) {
+		if ((mx != missile[i]._miVar1 || my != missile[i]._miVar2) && mx > 0 && my > 0 && mx < MAXDUNX && my < MAXDUNY) {
+			if (missile[i]._misource != -1) {
+				if (missile[i]._micaster == TARGET_PLAYERS
+				    && monster[missile[i]._misource].MType->mtype >= MT_STORM
+				    && monster[missile[i]._misource].MType->mtype <= MT_MAEL) {
+					AddMissile(
+					    missile[i]._mix,
+					    missile[i]._miy,
+					    missile[i]._misx,
+					    missile[i]._misy,
+					    i,
+					    MIS_LIGHTNING2,
+					    missile[i]._micaster,
+					    missile[i]._misource,
+					    missile[i]._midam,
+					    missile[i]._mispllvl);
+				} else {
+					AddMissile(
+					    missile[i]._mix,
+					    missile[i]._miy,
+					    missile[i]._misx,
+					    missile[i]._misy,
+					    i,
+					    MIS_LIGHTNING,
+					    missile[i]._micaster,
+					    missile[i]._misource,
+					    missile[i]._midam,
+					    missile[i]._mispllvl);
+				}
+			} else {
+				AddMissile(
+				    missile[i]._mix,
+				    missile[i]._miy,
+				    missile[i]._misx,
+				    missile[i]._misy,
+				    i,
+				    MIS_LIGHTNING,
+				    missile[i]._micaster,
+				    missile[i]._misource,
+				    missile[i]._midam,
+				    missile[i]._mispllvl);
+			}
+			missile[i]._miVar1 = missile[i]._mix;
+			missile[i]._miVar2 = missile[i]._miy;
+		}
+	}
+
+	if (missile[i]._mirange == 0 || mx <= 0 || my <= 0 || mx >= MAXDUNX || my > MAXDUNY) { // BUGFIX my >= MAXDUNY
+		missile[i]._miDelFlag = TRUE;
+	}
+}
+#endif
+
 void MI_Lightning(int i)
 {
 	int j;
@@ -5029,6 +4818,45 @@ void MI_Flash(int i)
 	PutMissile(i);
 }
 
+#ifdef HELLFIRE
+void mi_flashfr(int i)
+{
+	int src;
+
+	src = missile[i]._misource;
+	if (missile[i]._micaster == TARGET_MONSTERS && src != -1) {
+		missile[i]._mix = plr[src]._px;
+		missile[i]._miy = plr[src]._py;
+		missile[i]._mitxoff = plr[src]._pxoff << 16;
+		missile[i]._mityoff = plr[src]._pyoff << 16;
+	}
+	missile[i]._mirange--;
+	if (missile[i]._mirange == 0) {
+		missile[i]._miDelFlag = TRUE;
+		if (missile[i]._micaster == TARGET_MONSTERS) {
+			src = missile[i]._misource;
+			if (src != -1)
+				plr[src]._pBaseToBlk -= 50;
+		}
+	}
+	PutMissile(i);
+}
+
+void mi_flashbk(int i)
+{
+	if (missile[i]._micaster == TARGET_MONSTERS) {
+		if (missile[i]._misource != -1) {
+			missile[i]._mix = plr[missile[i]._misource]._pfutx;
+			missile[i]._miy = plr[missile[i]._misource]._pfuty;
+		}
+	}
+	missile[i]._mirange--;
+	if (missile[i]._mirange == 0)
+		missile[i]._miDelFlag = TRUE;
+	PutMissile(i);
+}
+#endif
+
 void MI_Flash2(int i)
 {
 	if (missile[i]._micaster == TARGET_MONSTERS) {
@@ -5048,6 +4876,38 @@ void MI_Flash2(int i)
 	}
 	PutMissile(i);
 }
+
+#ifdef HELLFIRE
+void mi_reflect(int i)
+{
+	int src;
+
+	src = missile[i]._misource;
+	missile[i]._mitxoff = plr[src]._pxoff << 16;
+	missile[i]._mityoff = plr[src]._pyoff << 16;
+	if (plr[src]._pmode == PM_WALK3) {
+		missile[i]._misx = plr[src]._pfutx + 2;
+		missile[i]._misy = plr[src]._pfuty - 1;
+	} else {
+		missile[i]._misx = plr[src]._px + 2;
+		missile[i]._misy = plr[src]._py - 1;
+	}
+	GetMissilePos(i);
+	if (plr[src]._pmode == PM_WALK3) {
+		if (plr[src]._pdir == DIR_W)
+			missile[i]._mix++;
+		else
+			missile[i]._miy++;
+	}
+	if (src != myplr && currlevel != plr[src].plrlevel)
+		missile[i]._miDelFlag = TRUE;
+	if (plr[src].wReflections <= 0) {
+		missile[i]._miDelFlag = TRUE;
+		NetSendCmd(TRUE, CMD_REFLECT);
+	}
+	PutMissile(i);
+}
+#endif
 
 void MI_Manashield(int i)
 {
@@ -5490,6 +5350,9 @@ void MI_Boom(int i)
 	PutMissile(i);
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(missiles_MI_Rhino, 0, 0, 4, 0)
+#endif
 void MI_Rhino(int i)
 {
 	int mix, miy, mix2, miy2, omx, omy, monst;
@@ -5632,6 +5495,133 @@ void MI_FirewallC(int i)
 	}
 }
 
+#ifdef HELLFIRE
+void mi_fire_ring(int i)
+{
+	int src, tx, ty, dmg, k, j, dp, b;
+	BYTE lvl;
+
+	b = CrawlNum[3];
+	missile[i]._miDelFlag = 1;
+	src = missile[i]._micaster;
+	k = CrawlNum[3] + 1;
+	if (src > 0)
+		lvl = plr[src]._pLevel;
+	else
+		lvl = currlevel;
+	dmg = 16 * (random_(53, 10) + random_(53, 10) + lvl + 2) >> 1;
+	for (j = CrawlTable[b]; j > 0; j--, k += 2) {
+		tx = missile[i]._miVar1 + CrawlTable[k];
+		ty = missile[i]._miVar2 + CrawlTable[k + 1];
+		if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
+			dp = dPiece[tx][ty];
+			if (!nSolidTable[dp] && dObject[tx][ty] == 0) {
+#if HELLFIRE_VERSION >= 101
+				if (LineClear(missile[i]._mix, missile[i]._miy, tx, ty)) {
+#endif
+					if (nMissileTable[dp] || missile[i]._miVar8)
+						missile[i]._miVar8 = 1;
+					else
+						AddMissile(tx, ty, tx, ty, 0, MIS_FIREWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
+#if HELLFIRE_VERSION >= 101
+				}
+#endif
+			}
+		}
+	}
+}
+
+void mi_light_ring(int i)
+{
+	int src, tx, ty, dmg, k, j, dp, b;
+	BYTE lvl;
+
+	b = CrawlNum[3];
+	missile[i]._miDelFlag = 1;
+	src = missile[i]._micaster;
+	k = CrawlNum[3] + 1;
+	if (src > 0)
+		lvl = plr[src]._pLevel;
+	else
+		lvl = currlevel;
+	dmg = 16 * (random_(53, 10) + random_(53, 10) + lvl + 2) >> 1;
+	for (j = CrawlTable[b]; j > 0; j--, k += 2) {
+		tx = missile[i]._miVar1 + CrawlTable[k];
+		ty = missile[i]._miVar2 + CrawlTable[k + 1];
+		if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
+			dp = dPiece[tx][ty];
+			if (!nSolidTable[dp] && dObject[tx][ty] == 0) {
+#if HELLFIRE_VERSION >= 101
+				if (LineClear(missile[i]._mix, missile[i]._miy, tx, ty)) {
+#endif
+					if (nMissileTable[dp] || missile[i]._miVar8)
+						missile[i]._miVar8 = 1;
+					else
+						AddMissile(tx, ty, tx, ty, 0, MIS_LIGHTWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
+#if HELLFIRE_VERSION >= 101
+				}
+#endif
+			}
+		}
+	}
+}
+
+void mi_search(int i)
+{
+	missile[i]._mirange--;
+	if (missile[i]._mirange == 0) {
+		missile[i]._miDelFlag = TRUE;
+		PlaySfxLoc(IS_CAST7, plr[missile[i]._miVar1]._px, plr[missile[i]._miVar1]._py);
+		AutoMapShowItems = FALSE;
+	}
+}
+
+void mi_lightning_wall(int i)
+{
+	int src, lvl, dmg, tx, ty, dp;
+
+	missile[i]._mirange--;
+	src = missile[i]._misource;
+	if (src > 0)
+		lvl = plr[src]._pLevel;
+	else
+		lvl = 0;
+	dmg = 16 * (random_(53, 10) + random_(53, 10) + lvl + 2);
+	if (missile[i]._mirange == 0) {
+		missile[i]._miDelFlag = TRUE;
+	} else {
+		dp = dPiece[missile[i]._miVar1][missile[i]._miVar2];
+		if (dp || 1) {
+			tx = missile[i]._miVar1 + XDirAdd[missile[i]._miVar3];
+			ty = missile[i]._miVar2 + YDirAdd[missile[i]._miVar3];
+			if (!nMissileTable[dp] && !missile[i]._miVar8 && tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
+				AddMissile(missile[i]._miVar1, missile[i]._miVar2, missile[i]._miVar1, missile[i]._miVar2, plr[src]._pdir, MIS_LIGHTWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
+				missile[i]._miVar1 = tx;
+				missile[i]._miVar2 = ty;
+			} else {
+				missile[i]._miVar8 = 1;
+			}
+		} else {
+			missile[i]._miVar8 = 1;
+		}
+		dp = dPiece[missile[i]._miVar5][missile[i]._miVar6];
+		if (dp || 1) {
+			tx = missile[i]._miVar5 + XDirAdd[missile[i]._miVar4];
+			ty = missile[i]._miVar6 + YDirAdd[missile[i]._miVar4];
+			if (!nMissileTable[dp] && !missile[i]._miVar7 && tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
+				AddMissile(missile[i]._miVar5, missile[i]._miVar6, missile[i]._miVar5, missile[i]._miVar6, plr[src]._pdir, MIS_LIGHTWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
+				missile[i]._miVar5 = tx;
+				missile[i]._miVar6 = ty;
+			} else {
+				missile[i]._miVar7 = 1;
+			}
+		} else {
+			missile[i]._miVar7 = 1;
+		}
+	}
+}
+#endif
+
 void MI_Infra(int i)
 {
 	missile[i]._mirange--;
@@ -5764,6 +5754,84 @@ void MI_Nova(int i)
 	if (missile[i]._mirange == 0)
 		missile[i]._miDelFlag = TRUE;
 }
+
+#ifdef HELLFIRE
+void mi_fire_nova(int i)
+{
+	int k, id, sx, sy, dir, en, sx1, sy1, dam;
+
+	sx1 = 0;
+	sy1 = 0;
+	id = missile[i]._misource;
+	dam = missile[i]._midam;
+	sx = missile[i]._mix;
+	sy = missile[i]._miy;
+	if (id != -1) {
+		dir = plr[id]._pdir;
+		en = TARGET_MONSTERS;
+	} else {
+		dir = 0;
+		en = TARGET_PLAYERS;
+	}
+	for (k = 0; k < 23; k++) {
+		if (sx1 != vCrawlTable[k][6] || sy1 != vCrawlTable[k][7]) {
+			AddMissile(sx, sy, sx + vCrawlTable[k][6], sy + vCrawlTable[k][7], dir, MIS_FIRENOVA, en, id, dam, missile[i]._mispllvl);
+			AddMissile(sx, sy, sx - vCrawlTable[k][6], sy - vCrawlTable[k][7], dir, MIS_FIRENOVA, en, id, dam, missile[i]._mispllvl);
+			AddMissile(sx, sy, sx - vCrawlTable[k][6], sy + vCrawlTable[k][7], dir, MIS_FIRENOVA, en, id, dam, missile[i]._mispllvl);
+			AddMissile(sx, sy, sx + vCrawlTable[k][6], sy - vCrawlTable[k][7], dir, MIS_FIRENOVA, en, id, dam, missile[i]._mispllvl);
+			sx1 = vCrawlTable[k][6];
+			sy1 = vCrawlTable[k][7];
+		}
+	}
+	missile[i]._mirange--;
+	if (missile[i]._mirange == 0)
+		missile[i]._miDelFlag = TRUE;
+}
+
+void mi_spec_arrow(int i)
+{
+	int dir, src, dam, sx, sy, dx, dy, spllvl, mitype, micaster;
+
+	src = missile[i]._misource;
+	dam = missile[i]._midam;
+	sx = missile[i]._mix;
+	sy = missile[i]._miy;
+	dx = missile[i]._miVar1;
+	dy = missile[i]._miVar2;
+	spllvl = missile[i]._miVar3;
+	mitype = 0;
+	if (src != -1) {
+		dir = plr[src]._pdir;
+		micaster = TARGET_MONSTERS;
+
+		switch (plr[src]._pILMinDam) {
+		case 0:
+			mitype = MIS_FIRENOVA;
+			break;
+		case 1:
+			mitype = MIS_LIGHTARROW;
+			break;
+		case 2:
+			mitype = MIS_CBOLTARROW;
+			break;
+		case 3:
+			mitype = MIS_HBOLTARROW;
+			break;
+		}
+	} else {
+		dir = 0;
+		micaster = TARGET_PLAYERS;
+	}
+	AddMissile(sx, sy, dx, dy, dir, mitype, micaster, src, dam, spllvl);
+	if (mitype == MIS_CBOLTARROW) {
+		AddMissile(sx, sy, dx, dy, dir, mitype, micaster, src, dam, spllvl);
+		AddMissile(sx, sy, dx, dy, dir, mitype, micaster, src, dam, spllvl);
+	}
+	missile[i]._mirange--;
+	if (missile[i]._mirange == 0)
+		missile[i]._miDelFlag = TRUE;
+}
+#endif
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 void MI_Blodboil(int i)

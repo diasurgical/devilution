@@ -26,6 +26,13 @@
 
 #ifdef __GNUC__
 #include <ctype.h>
+// mingw-w64 only defines min/max for C
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
 #endif
 
 // tell Visual C++ to shut the hell up

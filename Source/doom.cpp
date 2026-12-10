@@ -43,7 +43,7 @@ int doom_get_frame_from_time()
 #ifdef HELLFIRE
 void doom_cleanup();
 
-BOOLEAN doom_alloc_cel()
+static BOOLEAN doom_alloc_cel()
 #else
 void doom_alloc_cel()
 #endif
@@ -72,7 +72,7 @@ void doom_cleanup()
 }
 
 #ifdef HELLFIRE
-BOOLEAN doom_load_graphics()
+static BOOLEAN doom_load_graphics()
 #else
 void doom_load_graphics()
 #endif

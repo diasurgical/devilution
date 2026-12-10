@@ -1,5 +1,6 @@
-// Import stub for Hellfire's hellfrui.dll: only the exports Hellfire 1.01 imports, with Hellfire's
-// arguments. Built for its import library (hellfrui.lib), which the Hellfire build links.
+// Import stub for Hellfire's hellfrui.dll: its exports, with Hellfire's arguments where Hellfire calls them.
+// Built for its import library (hellfrui.lib), which the Hellfire build links. All 29 are exported: an
+// import's hint is its index in the DLL's name table.
 #include <windows.h>
 #include <ddraw.h>
 #include <dsound.h>
@@ -43,3 +44,12 @@ BOOL __stdcall UiDrawDescCallback(int game_type, COLORREF color, LPCSTR lpString
 BOOL __stdcall UiCreateGameCallback(int a1, int a2, int a3, int a4, int a5, int a6) rBool;
 BOOL __stdcall UiArtCallback(int game_type, unsigned int art_code, PALETTEENTRY *pPalette, BYTE *pBuffer, DWORD dwBuffersize, DWORD *pdwWidth, DWORD *pdwHeight, DWORD *pdwBpp) rBool;
 BOOL __stdcall UiCreatePlayerDescription(_uiheroinfo *info, DWORD mode, char *desc) rBool;
+
+// not used by Hellfire
+BOOL __stdcall UiBetaDisclaimer(int a1) rBool;
+void __stdcall UiCreateGameCriteria(_uiheroinfo *pInfo, char *str) rVoid;
+BOOL __stdcall UiGetDefaultStats(int pclass, _uidefaultstats *pStats) rBool;
+BOOL __stdcall UiLogonDialog(int a1) rBool;
+void __stdcall UiOnPaint(int a1) rVoid;
+void __stdcall UiSetBackgroundBitmap(int a1, PALETTEENTRY *a2, int a3, int a4, int a5) rVoid;
+void __stdcall UiSetSpawned(BOOL bSpawned) rVoid;

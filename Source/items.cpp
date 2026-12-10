@@ -5220,7 +5220,7 @@ int RndPremiumItem(int minlvl, int maxlvl)
 }
 
 #ifdef HELLFIRE
-void SpawnOnePremium(int i, int plvl, int myplr, bool noSpells)
+static void SpawnOnePremium(int i, int plvl, int myplr, bool noSpells)
 #else
 void SpawnOnePremium(int i, int plvl)
 #endif

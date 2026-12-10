@@ -519,26 +519,6 @@ BYTE CornerstoneRoomPattern[27] = {
 /** Contains the contents of the single player quest DUN file. */
 BYTE *L5pSetPiece = NULL;
 
-#ifdef HELLFIRE
-void DRLG_InitL5Vals()
-{
-	int i, j, pc;
-
-	for (j = 0; j < MAXDUNY; j++) {
-		for (i = 0; i < MAXDUNX; i++) {
-			if (dPiece[i][j] == 77) {
-				pc = 1;
-			} else if (dPiece[i][j] == 80) {
-				pc = 2;
-			} else {
-				continue;
-			}
-			dSpecial[i][j] = pc;
-		}
-	}
-}
-#endif
-
 static void DRLG_PlaceDoor(int x, int y)
 {
 	if ((L5dflags[x][y] & DLRG_PROTECTED) == 0) {
@@ -599,7 +579,7 @@ static void DRLG_PlaceDoor(int x, int y)
 }
 
 #ifdef HELLFIRE
-void drlg_l1_crypt_lavafloor()
+static void drlg_l1_crypt_lavafloor()
 {
 	int i, j;
 
@@ -1221,6 +1201,26 @@ static void DRLG_FreeL1SP()
 {
 	MemFreeDbg(L5pSetPiece);
 }
+
+#ifdef HELLFIRE
+static void DRLG_InitL5Vals()
+{
+	int i, j, pc;
+
+	for (j = 0; j < MAXDUNY; j++) {
+		for (i = 0; i < MAXDUNX; i++) {
+			if (dPiece[i][j] == 77) {
+				pc = 1;
+			} else if (dPiece[i][j] == 80) {
+				pc = 2;
+			} else {
+				continue;
+			}
+			dSpecial[i][j] = pc;
+		}
+	}
+}
+#endif
 
 void DRLG_Init_Globals()
 {
@@ -2041,7 +2041,7 @@ static void L5tileFix()
 }
 
 #ifdef HELLFIRE
-void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
+static void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
 {
 	int sx, sy, sw, sh, xx, yy, ii, kk;
 	BOOL found;
@@ -2058,7 +2058,7 @@ void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
 					if (miniset[ii] != 0 && dungeon[xx + sx][yy + sy] != miniset[ii]) {
 						found = FALSE;
 					}
-					if (dflags[xx + sx][yy + sy] != 0) { // BUGFIX: Should be L5dflags or it will always be false
+					if (L5dflags[xx + sx][yy + sy] != 0) {
 						found = FALSE;
 					}
 					ii++;
@@ -2398,7 +2398,7 @@ static void L5FillChambers()
 }
 
 #ifdef HELLFIRE
-void drlg_l1_set_crypt_room(int rx1, int ry1)
+static void drlg_l1_set_crypt_room(int rx1, int ry1)
 {
 	int rw, rh, i, j, sp;
 
@@ -2430,7 +2430,7 @@ void drlg_l1_set_crypt_room(int rx1, int ry1)
 	}
 }
 
-void drlg_l1_set_corner_room(int rx1, int ry1)
+static void drlg_l1_set_corner_room(int rx1, int ry1)
 {
 	int rw, rh, i, j, sp;
 

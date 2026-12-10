@@ -1757,7 +1757,7 @@ static void DRLG_L3PlaceRndSet(const BYTE *miniset, int rndper)
 }
 
 #ifdef HELLFIRE
-BOOLEAN drlg_l3_hive_rnd_piece(const BYTE *miniset, int rndper)
+static BOOLEAN drlg_l3_hive_rnd_piece(const BYTE *miniset, int rndper)
 {
 	int sx, sy, sw, sh, xx, yy, ii, kk;
 	BOOL found;

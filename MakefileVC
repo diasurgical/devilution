@@ -145,9 +145,12 @@ endif
 LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
 # Win32 import libraries of 1.09b: built by LIB 5.12.9049 (Rich header: Linker512 b9049 x12), from the
 # "Platform SDK November 2000" (MSDN disc 0004, January 2001). Set SDK_LIB_DIR to a directory holding
-# kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib from it.
+# kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib from it. Hellfire's are VC5's own
+# (the import hints differ), so it ignores SDK_LIB_DIR.
 ifneq ($(SDK_LIB_DIR),)
+ifneq ($(HELLFIRE),1)
 	LINKFLAGS += /LIBPATH:$(SDK_LIB_DIR)
+endif
 endif
 # MAP=1 also writes a link map (Diablo.map); the exe is unchanged
 ifneq ($(MAP),)
@@ -227,6 +230,8 @@ ifneq ($(OS),Windows_NT)
 ifeq ($(VC_LINK),$(VC5_LINK))
 LINK_DEPS = vc5link/link.exe
 VC_LINK = WINEDLLOVERRIDES=msvcrt=n,b wine vc5link/link.exe
+# away from its own directory the linker finds cvtres.exe and MSDIS100.DLL's MSVCP50.DLL through the path
+export WINEPATH := Z:$(subst /,\,$(VC5_BIN_DIR))
 endif
 endif
 endif
@@ -298,12 +303,24 @@ STORM_LIB = vc42lib/$(C_VERSION)/storm.lib
 else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
 # LINK 5.00 can't either (nor VC6's objects): Hellfire 1.00 gets one built with VC5 RTM
 STORM_LIB = vc50lib/storm.lib
+else ifeq ($(HELLFIRE),1)
+# Hellfire imports storm.dll in lower case
+STORM_LIB = vc5lib/storm.lib
 else
 STORM_LIB = 3rdParty/Storm/storm.lib
 endif
 
+SYS_LIBS = libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib
+ifeq ($(HELLFIRE),1)
+# Hellfire links the objects in name order (render.obj among them) and its own libraries after the system
+# ones: that order gives retail's import directory and puts Storm's thunks last
+LINK_INPUTS = $(sort $(OBJS)) diablo.res $(SYS_LIBS) $(UI_LIB) $(PKWARE) $(STORM_LIB)
+else
+LINK_INPUTS = $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) $(UI_LIB) $(STORM_LIB) $(SYS_LIBS) $(PKWARE)
+endif
+
 Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) $(UI_LIB) $(STORM_LIB) $(PKWARE_DEP) $(LINK_DEPS)
-	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) $(UI_LIB) $(STORM_LIB) libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib $(PKWARE)
+	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(LINK_INPUTS)
 	$(STAMP_CMD)
 
 vc5link/link.exe:
@@ -317,11 +334,13 @@ vc42lib/%/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm
 	$(CL42) /nologo /c /O1 /MT /Dbool=BOOL /D "VERSION=$*" /I $(VC42_INC_DIR) /Fovc42lib/$*/storm.obj 3rdParty/Storm/Source/storm.cpp
 	$(VC42_LINK) vc42lib/$*/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/$*/storm.dll
 
+# Hellfire's (vc50lib: Hellfire 1.00, VC5 RTM; vc5lib: Hellfire 1.01, VC5 SP3), named storm.dll in lower case
 # (VC5's trimmed headers lack what windows.h includes without WIN32_LEAN_AND_MEAN)
-vc50lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.def
-	mkdir -p vc50lib
-	$(CL5) /nologo /c /O1 /MT /D "WIN32_LEAN_AND_MEAN" /I $(VC5_INC_DIR) /Fovc50lib/storm.obj 3rdParty/Storm/Source/storm.cpp
-	$(VC5_LINK) vc50lib/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc50lib/storm.dll
+vc50lib/storm.lib vc5lib/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm.def
+	mkdir -p $(@D)
+	sed 's/^LIBRARY *"Storm"/LIBRARY "storm"/' 3rdParty/Storm/Source/storm.def >$(@D)/storm.def
+	$(CL5) /nologo /c /O1 /MT /D "WIN32_LEAN_AND_MEAN" /I $(VC5_INC_DIR) /Fo$(@D)/storm.obj 3rdParty/Storm/Source/storm.cpp
+	$(VC5_LINK) $(@D)/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /def:$(@D)/storm.def /out:$(@D)/storm.dll
 
 # (1.00-1.04's diabloui.dll: UiSelHeroMultDialog takes 6 arguments there)
 vc42lib/diabloui.lib: DiabloUI/diabloui_old.cpp DiabloUI/diabloui_old.def DiabloUI/diabloui.h
@@ -380,6 +399,6 @@ clean:
 	make -C DiabloUI clean
 	make -C 3rdParty/Storm clean
 	make -C 3rdParty/PKWare clean
-	$(RM) -r vc5link vc42lib vc50lib Diablo.map diablo.res
+	$(RM) -r vc5link vc42lib vc50lib vc5lib Diablo.map diablo.res
 
 .PHONY: clean all

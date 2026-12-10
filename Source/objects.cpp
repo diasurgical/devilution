@@ -297,6 +297,9 @@ void FreeObjectGFX()
 	numobjfiles = 0;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 DIABOOL RndLocOk(int xp, int yp)
 {
 	if (dMonster[xp][yp] != 0)
@@ -340,6 +343,9 @@ void InitRndLocObj(int min, int max, int objtype)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void InitRndLocBigObj(int min, int max, int objtype)
 {
 	int i, yp, xp, numobjs;
@@ -368,6 +374,9 @@ void InitRndLocBigObj(int min, int max, int objtype)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void InitRndLocObj5x5(int min, int max, int objtype)
 {
 	int yp, xp;
@@ -398,6 +407,9 @@ void InitRndLocObj5x5(int min, int max, int objtype)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void ClrAllObjects()
 {
 	int i;
@@ -435,6 +447,9 @@ void ClrAllObjects()
 	leverid = 1;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddTortures()
 {
 	int ox, oy;
@@ -458,6 +473,9 @@ void AddTortures()
 		}
 	}
 }
+#ifdef HELLFIRE
+static
+#endif
 void AddCandles()
 {
 	int ty, tx;
@@ -470,6 +488,9 @@ void AddCandles()
 	AddObject(OBJ_STORYCANDLE, tx + 2, ty + 2);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddBookLever(int lx1, int ly1, int lx2, int ly2, int x1, int y1, int x2, int y2, int msg)
 {
 	int xp, yp;
@@ -511,6 +532,9 @@ void AddBookLever(int lx1, int ly1, int lx2, int ly2, int x1, int y1, int x2, in
 	object[ob]._oVar6 = object[ob]._oAnimFrame + 1;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void InitRndBarrels()
 {
 	int numobjs; // number of groups of barrels to generate
@@ -608,6 +632,9 @@ void AddL2Objs(int x1, int y1, int x2, int y2)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddL3Objs(int x1, int y1, int x2, int y2)
 {
 	int pn, i, j;
@@ -623,6 +650,9 @@ void AddL3Objs(int x1, int y1, int x2, int y2)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 DIABOOL TorchLocOK(int xp, int yp)
 {
 	if (dFlags[xp][yp] & BFLAG_POPULATED)
@@ -630,6 +660,9 @@ DIABOOL TorchLocOK(int xp, int yp)
 	return TRUE;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddL2Torches()
 {
 	int i, j, pn;
@@ -655,6 +688,9 @@ void AddL2Torches()
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 DIABOOL WallTrapLocOk(int xp, int yp)
 {
 	if (dFlags[xp][yp] & BFLAG_POPULATED)
@@ -672,6 +708,9 @@ PAD_NAMES(objects_AddObjTraps, 0, 7, a, 5)
 PAD_NAMES(objects_AddObjTraps, 0, 3, 6, 8)
 #elif VERSION == 102
 PAD_NAMES(objects_AddObjTraps, 0, 3, 6, 8)
+#endif
+#ifdef HELLFIRE
+static
 #endif
 void AddObjTraps()
 {
@@ -728,6 +767,9 @@ void AddObjTraps()
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddChestTraps()
 {
 	int i, j;
@@ -755,6 +797,9 @@ void AddChestTraps()
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, int h, int leveridx)
 {
 	int i;
@@ -788,6 +833,9 @@ void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, i
 	InitObjFlag = FALSE;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void LoadMapObjs(BYTE *pMap, int startx, int starty)
 {
 	int rw, i, j, rh;
@@ -816,6 +864,9 @@ void LoadMapObjs(BYTE *pMap, int startx, int starty)
 	InitObjFlag = FALSE;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddDiabObjs()
 {
 	BYTE *lpSetPiece;
@@ -844,6 +895,9 @@ void AddDiabObjs()
 }
 
 #ifdef HELLFIRE
+#ifdef HELLFIRE
+static
+#endif
 void AddCryptStoryBook(int s)
 {
 	DIABOOL exit;
@@ -876,51 +930,15 @@ void AddCryptStoryBook(int s)
 	AddObject(OBJ_STORYCANDLE, xp + 2, yp + 1);
 }
 
-void AddNakrulGate()
-{
-	AddNakrulLeaver();
-	switch (random_(0, 6)) {
-	case 0:
-		AddNakrulBook(6, UberRow + 3, UberCol);
-		AddNakrulBook(7, UberRow + 2, UberCol - 3);
-		AddNakrulBook(8, UberRow + 2, UberCol + 2);
-		break;
-	case 1:
-		AddNakrulBook(6, UberRow + 3, UberCol);
-		AddNakrulBook(8, UberRow + 2, UberCol - 3);
-		AddNakrulBook(7, UberRow + 2, UberCol + 2);
-		break;
-	case 2:
-		AddNakrulBook(7, UberRow + 3, UberCol);
-		AddNakrulBook(6, UberRow + 2, UberCol - 3);
-		AddNakrulBook(8, UberRow + 2, UberCol + 2);
-		break;
-	case 3:
-		AddNakrulBook(7, UberRow + 3, UberCol);
-		AddNakrulBook(8, UberRow + 2, UberCol - 3);
-		AddNakrulBook(6, UberRow + 2, UberCol + 2);
-		break;
-	case 4:
-		AddNakrulBook(8, UberRow + 3, UberCol);
-		AddNakrulBook(7, UberRow + 2, UberCol - 3);
-		AddNakrulBook(6, UberRow + 2, UberCol + 2);
-		break;
-	case 5:
-		AddNakrulBook(8, UberRow + 3, UberCol);
-		AddNakrulBook(6, UberRow + 2, UberCol - 3);
-		AddNakrulBook(7, UberRow + 2, UberCol + 2);
-		break;
-	}
-}
-
-void AddNakrulBook(int a1, int a2, int a3)
-{
-	AddCryptBook(OBJ_STORYBOOK, a1, a2, a3);
-}
+void AddNakrulGate();
+void AddNakrulBook(int a1, int a2, int a3);
 #endif
 
 #if defined(SPAWN) && VERSION == 100
 PAD_NAMES(objects_AddStoryBooks, 0, 0, 0, f)
+#endif
+#ifdef HELLFIRE
+static
 #endif
 void AddStoryBooks()
 {
@@ -955,6 +973,9 @@ void AddStoryBooks()
 	AddObject(OBJ_STORYCANDLE, xp + 2, yp + 1);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddHookedBodies(int freq)
 {
 	int i, ii, jj, j;
@@ -997,6 +1018,9 @@ void AddHookedBodies(int freq)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddL4Goodies()
 {
 	AddHookedBodies(6);
@@ -1011,6 +1035,9 @@ void AddL4Goodies()
 	InitRndLocObj(1, 3, OBJ_CAULDRON);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddLazStand()
 {
 	int xp, yp, xx, yy;
@@ -1275,6 +1302,9 @@ void SetMapObjects(BYTE *pMap, int startx, int starty)
 	InitObjFlag = FALSE;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void DeleteObject_(int oi, int i)
 {
 	int ox, oy;
@@ -1288,6 +1318,9 @@ void DeleteObject_(int oi, int i)
 		objectactive[i] = objectactive[nobjects];
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SetupObject(int i, int x, int y, int ot)
 {
 	int ofi;
@@ -1340,6 +1373,9 @@ void SetBookMsg(int i, int msg)
 	object[i]._oVar7 = msg;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddL1Door(int i, int x, int y, int ot)
 {
 	object[i]._oDoorFlag = TRUE;
@@ -1353,6 +1389,9 @@ void AddL1Door(int i, int x, int y, int ot)
 	object[i]._oVar4 = 0;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddSCambBook(int i)
 {
 	object[i]._oVar1 = setpc_x;
@@ -1362,6 +1401,9 @@ void AddSCambBook(int i)
 	object[i]._oVar6 = object[i]._oAnimFrame + 1;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddChest(int i, int t)
 {
 	if (random_(147, 2) == 0)
@@ -1396,6 +1438,9 @@ void AddChest(int i, int t)
 	object[i]._oVar2 = random_(147, 8);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddL2Door(int i, int x, int y, int ot)
 {
 	object[i]._oDoorFlag = TRUE;
@@ -1406,6 +1451,9 @@ void AddL2Door(int i, int x, int y, int ot)
 	object[i]._oVar4 = 0;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddL3Door(int i, int x, int y, int ot)
 {
 	object[i]._oDoorFlag = TRUE;
@@ -1416,6 +1464,9 @@ void AddL3Door(int i, int x, int y, int ot)
 	object[i]._oVar4 = 0;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddSarc(int i)
 {
 	dObject[object[i]._ox][object[i]._oy - 1] = -(i + 1);
@@ -1425,6 +1476,9 @@ void AddSarc(int i)
 		object[i]._oVar2 = PreSpawnSkeleton();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddFlameTrap(int i)
 {
 	object[i]._oVar1 = trapid;
@@ -1433,12 +1487,18 @@ void AddFlameTrap(int i)
 	object[i]._oVar4 = 0;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddFlameLvr(int i)
 {
 	object[i]._oVar1 = trapid;
 	object[i]._oVar2 = MIS_FLAMEC;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddTrap(int i, int ot)
 {
 	int mt;
@@ -1462,6 +1522,9 @@ void AddTrap(int i, int ot)
 	object[i]._oVar4 = 0;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddObjLight(int i, int r)
 {
 	if (InitObjFlag) {
@@ -1472,6 +1535,9 @@ void AddObjLight(int i, int r)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddBarrel(int i, int t)
 {
 	object[i]._oVar1 = 0;
@@ -1483,6 +1549,9 @@ void AddBarrel(int i, int t)
 		object[i]._oVar4 = PreSpawnSkeleton();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddShrine(int i)
 {
 	int val;
@@ -1523,22 +1592,34 @@ void AddShrine(int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddBookcase(int i)
 {
 	object[i]._oRndSeed = GetRndSeed();
 	object[i]._oPreFlag = TRUE;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddBookstand(int i)
 {
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddBloodFtn(int i)
 {
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddPurifyingFountain(int i)
 {
 	int ox, oy;
@@ -1551,6 +1632,9 @@ void AddPurifyingFountain(int i)
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddArmorStand(int i)
 {
 	if (!armorFlag) {
@@ -1561,16 +1645,25 @@ void AddArmorStand(int i)
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddGoatShrine(int i)
 {
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddCauldron(int i)
 {
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddMurkyFountain(int i)
 {
 	int ox, oy;
@@ -1583,11 +1676,17 @@ void AddMurkyFountain(int i)
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddTearFountain(int i)
 {
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddDecap(int i)
 {
 	object[i]._oRndSeed = GetRndSeed();
@@ -1623,6 +1722,9 @@ void AddPedistal(int i)
 	object[i]._oVar4 = setpc_y + setpc_h;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddStoryBook(int i)
 {
 	SetRndSeed(glSeedTbl[16]);
@@ -1648,6 +1750,9 @@ void AddStoryBook(int i)
 	object[i]._oVar4 = object[i]._oAnimFrame + 1;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddWeaponRack(int i)
 {
 	if (!weaponFlag) {
@@ -1657,6 +1762,9 @@ void AddWeaponRack(int i)
 	object[i]._oRndSeed = GetRndSeed();
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddTorturedBody(int i)
 {
 	object[i]._oRndSeed = GetRndSeed();
@@ -1664,6 +1772,12 @@ void AddTorturedBody(int i)
 	object[i]._oPreFlag = TRUE;
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+PAD_NAMES(objects_GetRndObjLoc, 0, 0, 1, 0)
+#endif
+#ifdef HELLFIRE
+static
+#endif
 void GetRndObjLoc(int randarea, int &xx, int &yy)
 {
 	DIABOOL failed;
@@ -1731,6 +1845,9 @@ void AddCryptBook(int ot, int v2, int ox, int oy)
 	nobjects++;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void AddCryptObject(int i, int a2)
 {
 	int v8, v9;
@@ -2187,6 +2304,9 @@ void Obj_Trap(int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void Obj_BCrossDamage(int i)
 {
 	int fire_resist;
@@ -2343,6 +2463,9 @@ void ObjSetMicro(int dx, int dy, int pn)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void objects_set_door_piece(int x, int y)
 {
 	int pn;
@@ -2373,6 +2496,9 @@ void objects_set_door_piece(int x, int y)
 	dpiece_defs_map_1[IsometricCoord(x, y)].mt[1] = v2;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void ObjSetMini(int x, int y, int v)
 {
 	int xx, yy;
@@ -2415,6 +2541,9 @@ void ObjSetMini(int x, int y, int v)
 	ObjSetMicro(xx + 1, yy + 1, v4);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void ObjL1Special(int x1, int y1, int x2, int y2)
 {
 	int i, j;
@@ -2454,6 +2583,9 @@ void ObjL1Special(int x1, int y1, int x2, int y2)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void ObjL2Special(int x1, int y1, int x2, int y2)
 {
 	int i, j;
@@ -2491,6 +2623,9 @@ void ObjL2Special(int x1, int y1, int x2, int y2)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void DoorSet(int oi, int dx, int dy)
 {
 	int pn;
@@ -2790,6 +2925,9 @@ void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateL2RDoor(int pnum, int oi, DIABOOL sendflag)
 {
 	int xp, yp;
@@ -2880,6 +3018,9 @@ void OperateL2LDoor(int pnum, int oi, BOOL sendflag)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateL3RDoor(int pnum, int oi, DIABOOL sendflag)
 {
 	int xp, yp;
@@ -2926,6 +3067,9 @@ void OperateL3RDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateL3LDoor(int pnum, int oi, DIABOOL sendflag)
 {
 	int yp, xp;
@@ -3066,6 +3210,9 @@ void ObjChangeMapResync(int x1, int y1, int x2, int y2)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 {
 	int dpx, dpy;
@@ -3082,6 +3229,9 @@ void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 
 #if VERSION == 102
 PAD_NAMES(objects_OperateLever, 0, 0, d, e)
+#endif
+#ifdef HELLFIRE
+static
 #endif
 void OperateLever(int pnum, int i)
 {
@@ -3119,6 +3269,9 @@ void OperateLever(int pnum, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateBook(int pnum, int i)
 {
 	int oi, j, dx, dy;
@@ -3201,6 +3354,9 @@ void OperateBook(int pnum, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateBookLever(int pnum, int i)
 {
 	int x, y, tren;
@@ -3245,6 +3401,9 @@ void OperateBookLever(int pnum, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateSChambBk(int pnum, int i)
 {
 	int j, textdef;
@@ -3282,6 +3441,9 @@ void OperateSChambBk(int pnum, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateChest(int pnum, int i, DIABOOL sendmsg)
 {
 	int j, mdir, mtype;
@@ -3341,6 +3503,9 @@ void OperateChest(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateMushPatch(int pnum, int i)
 {
 	int x, y;
@@ -3386,6 +3551,9 @@ void OperateMushPatch(int pnum, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateInnSignChest(int pnum, int i)
 {
 	int x, y;
@@ -3430,6 +3598,9 @@ void OperateInnSignChest(int pnum, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateSlainHero(int pnum, int i, DIABOOL sendmsg)
 {
 	if (object[i]._oSelFlag != 0) {
@@ -3482,6 +3653,9 @@ void OperateSlainHero(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateTrapLvr(int i)
 {
 	int frame, j, oi;
@@ -3512,6 +3686,9 @@ void OperateTrapLvr(int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateSarc(int pnum, int i, DIABOOL sendmsg)
 {
 	if (object[i]._oSelFlag != 0) {
@@ -3534,6 +3711,9 @@ void OperateSarc(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateL2Door(int pnum, int i, DIABOOL sendflag)
 {
 	int dpx, dpy;
@@ -3546,6 +3726,9 @@ void OperateL2Door(int pnum, int i, DIABOOL sendflag)
 		OperateL2RDoor(pnum, i, sendflag);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateL3Door(int pnum, int i, DIABOOL sendflag)
 {
 	int dpx, dpy;
@@ -3558,6 +3741,9 @@ void OperateL3Door(int pnum, int i, DIABOOL sendflag)
 		OperateL3LDoor(pnum, i, sendflag);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperatePedistal(int pnum, int i)
 {
 	BYTE *mem;
@@ -3640,6 +3826,9 @@ int ItemMiscIdIdx(int imiscid)
 	return i;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateShrine(int pnum, int i, int sType)
 {
 	int yy, v4;
@@ -4437,6 +4626,9 @@ void OperateShrine(int pnum, int i, int sType)
 		NetSendCmdParam2(FALSE, CMD_PLROPOBJ, pnum, i);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateSkelBook(int pnum, int i, DIABOOL sendmsg)
 {
 	if (object[i]._oSelFlag != 0) {
@@ -4456,6 +4648,9 @@ void OperateSkelBook(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateBookCase(int pnum, int i, DIABOOL sendmsg)
 {
 	if (object[i]._oSelFlag != 0) {
@@ -4481,6 +4676,9 @@ void OperateBookCase(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateDecap(int pnum, int i, DIABOOL sendmsg)
 {
 	if (object[i]._oSelFlag != 0) {
@@ -4494,6 +4692,9 @@ void OperateDecap(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateArmorStand(int pnum, int i, DIABOOL sendmsg)
 {
 	BOOL uniqueRnd;
@@ -4524,6 +4725,9 @@ void OperateArmorStand(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 int FindValidShrine(int i)
 {
 	int rv;
@@ -4554,6 +4758,9 @@ int FindValidShrine(int i)
 	return rv;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateGoatShrine(int pnum, int i, int sType)
 {
 	SetRndSeed(object[i]._oRndSeed);
@@ -4563,6 +4770,9 @@ void OperateGoatShrine(int pnum, int i, int sType)
 	force_redraw = 255;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateCauldron(int pnum, int i, int sType)
 {
 	SetRndSeed(object[i]._oRndSeed);
@@ -4573,6 +4783,9 @@ void OperateCauldron(int pnum, int i, int sType)
 	force_redraw = 255;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 DIABOOL OperateFountains(int pnum, int i)
 {
 	int prev, add, rnd, cnt;
@@ -4693,6 +4906,9 @@ DIABOOL OperateFountains(int pnum, int i)
 	return applied;
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateWeaponRack(int pnum, int i, DIABOOL sendmsg)
 {
 	int weaponType;
@@ -4729,6 +4945,9 @@ void OperateWeaponRack(int pnum, int i, DIABOOL sendmsg)
 		NetSendCmdParam1(FALSE, CMD_OPERATEOBJ, i);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateStoryBook(int pnum, int i)
 {
 	if (object[i]._oSelFlag != 0 && !deltaload && !qtextflag && pnum == myplr) {
@@ -4751,6 +4970,9 @@ void OperateStoryBook(int pnum, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void OperateLazStand(int pnum, int i)
 {
 	int xx, yy;
@@ -4893,6 +5115,9 @@ void OperateObject(int pnum, int i, BOOL TeleFlag)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncOpL1Door(int pnum, int cmd, int i)
 {
 	DIABOOL do_sync;
@@ -4914,6 +5139,9 @@ void SyncOpL1Door(int pnum, int cmd, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncOpL2Door(int pnum, int cmd, int i)
 {
 	DIABOOL do_sync;
@@ -4935,6 +5163,9 @@ void SyncOpL2Door(int pnum, int cmd, int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncOpL3Door(int pnum, int cmd, int i)
 {
 	DIABOOL do_sync;
@@ -5045,6 +5276,9 @@ void SyncOpObject(int pnum, int cmd, int i)
 #if VERSION == 102
 PAD_NAMES(objects_BreakCrux, 0, 0, 1, e)
 #endif
+#ifdef HELLFIRE
+static
+#endif
 void BreakCrux(int i)
 {
 	int j, oi;
@@ -5073,6 +5307,9 @@ void BreakCrux(int i)
 	ObjChangeMap(object[i]._oVar1, object[i]._oVar2, object[i]._oVar3, object[i]._oVar4);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void BreakBarrel(int pnum, int i, int dam, BOOL forcebreak, BOOL sendmsg)
 {
 	int oi;
@@ -5194,6 +5431,9 @@ void SyncBreakObj(int pnum, int oi)
 		BreakBarrel(pnum, oi, 0, TRUE, FALSE);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncL1Doors(int i)
 {
 	int x, y;
@@ -5248,6 +5488,9 @@ void SyncL1Doors(int i)
 	DoorSet(i, x, y);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncCrux(int i)
 {
 	DIABOOL found;
@@ -5267,6 +5510,9 @@ void SyncCrux(int i)
 		ObjChangeMap(object[i]._oVar1, object[i]._oVar2, object[i]._oVar3, object[i]._oVar4);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncLever(int i)
 {
 	// BUGFIX: on dlvl 16, reloading the level (revisiting it or loading a saved game) opens the area when
@@ -5276,6 +5522,9 @@ void SyncLever(int i)
 		ObjChangeMap(object[i]._oVar1, object[i]._oVar2, object[i]._oVar3, object[i]._oVar4);
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncQSTLever(int i)
 {
 	int tren;
@@ -5291,6 +5540,9 @@ void SyncQSTLever(int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncPedistal(int i)
 {
 	BYTE *setp;
@@ -5309,6 +5561,9 @@ void SyncPedistal(int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncL2Doors(int i)
 {
 	int x, y;
@@ -5331,6 +5586,9 @@ void SyncL2Doors(int i)
 	}
 }
 
+#ifdef HELLFIRE
+static
+#endif
 void SyncL3Doors(int i)
 {
 	int x, y;
@@ -5546,6 +5804,70 @@ void GetObjectStr(int i)
 }
 
 #ifdef HELLFIRE
+void AddNakrulGate()
+{
+	AddNakrulLeaver();
+	switch (random_(0, 6)) {
+	case 0:
+		AddNakrulBook(6, UberRow + 3, UberCol);
+		AddNakrulBook(7, UberRow + 2, UberCol - 3);
+		AddNakrulBook(8, UberRow + 2, UberCol + 2);
+		break;
+	case 1:
+		AddNakrulBook(6, UberRow + 3, UberCol);
+		AddNakrulBook(8, UberRow + 2, UberCol - 3);
+		AddNakrulBook(7, UberRow + 2, UberCol + 2);
+		break;
+	case 2:
+		AddNakrulBook(7, UberRow + 3, UberCol);
+		AddNakrulBook(6, UberRow + 2, UberCol - 3);
+		AddNakrulBook(8, UberRow + 2, UberCol + 2);
+		break;
+	case 3:
+		AddNakrulBook(7, UberRow + 3, UberCol);
+		AddNakrulBook(8, UberRow + 2, UberCol - 3);
+		AddNakrulBook(6, UberRow + 2, UberCol + 2);
+		break;
+	case 4:
+		AddNakrulBook(8, UberRow + 3, UberCol);
+		AddNakrulBook(7, UberRow + 2, UberCol - 3);
+		AddNakrulBook(6, UberRow + 2, UberCol + 2);
+		break;
+	case 5:
+		AddNakrulBook(8, UberRow + 3, UberCol);
+		AddNakrulBook(6, UberRow + 2, UberCol - 3);
+		AddNakrulBook(7, UberRow + 2, UberCol + 2);
+		break;
+	}
+}
+
+void AddNakrulBook(int a1, int a2, int a3)
+{
+	AddCryptBook(OBJ_STORYBOOK, a1, a2, a3);
+}
+
+DIABOOL OperateNakrulBook(int s)
+{
+	switch (s) {
+	case 6:
+		dword_6DE0E0 = 1;
+		break;
+	case 7:
+		if (dword_6DE0E0 == 1) {
+			dword_6DE0E0 = 2;
+		} else {
+			dword_6DE0E0 = 0;
+		}
+		break;
+	case 8:
+		if (dword_6DE0E0 == 2)
+			return TRUE;
+		dword_6DE0E0 = 0;
+		break;
+	}
+	return FALSE;
+}
+
 void OperateNakrulLever()
 {
 	if (currlevel == 24) {
@@ -5593,25 +5915,4 @@ void AddNakrulLeaver()
 	AddObject(OBJ_LEVER, UberRow + 3, UberCol - 1);
 }
 
-DIABOOL OperateNakrulBook(int s)
-{
-	switch (s) {
-	case 6:
-		dword_6DE0E0 = 1;
-		break;
-	case 7:
-		if (dword_6DE0E0 == 1) {
-			dword_6DE0E0 = 2;
-		} else {
-			dword_6DE0E0 = 0;
-		}
-		break;
-	case 8:
-		if (dword_6DE0E0 == 2)
-			return TRUE;
-		dword_6DE0E0 = 0;
-		break;
-	}
-	return FALSE;
-}
 #endif
