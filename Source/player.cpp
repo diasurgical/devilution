@@ -239,10 +239,14 @@ static int sgnLFrame;
 static int sgnWFrame;
 static BYTE sgnGfxFlag;
 static int plr_aframe_size = 0;
-int myplr = 0;
-#if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
-PlayerStruct *plr;
+#ifdef HELLFIRE
+int myplr;
 #else
+int myplr = 0;
+#endif
+#if VERSION > 100 && VERSION < 105
+PlayerStruct *plr;
+#elif !defined(HELLFIRE)
 PlayerStruct plr[MAX_PLRS] = { 0 };
 #endif
 static int plr_fframe_size = 0;
@@ -254,6 +258,9 @@ static BYTE plr_gfx_bflag = 0;
 static int plr_sframe_size = 0;
 int deathdelay = 0;
 static int plr_dframe_size = 0;
+#ifdef HELLFIRE
+PlayerStruct *plr = NULL;
+#endif
 /** Unused local of PM_ChangeLightOff, originally for computing light radius. */
 BYTE fix[9] = { 0, 0, 3, 3, 3, 6, 6, 6, 8 };
 
@@ -331,7 +338,7 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 
 	p = &plr[pnum];
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-	if ((p->_pClass == PC_BARD && hfbard_mpq == NULL) || (p->_pClass == PC_BARBARIAN && hfbarb_mpq == NULL)) {
+	if ((p->_pClass == PC_BARD && hf_bard_ArchiveHandle == NULL) || (p->_pClass == PC_BARBARIAN && hf_Barb_mpqArchive == NULL)) {
 #endif
 		sprintf(prefix, "%c%c%c", CharChar[p->_pClass], ArmourChar[p->_pgfxnum >> 4], WepChar[p->_pgfxnum & 0xF]);
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -478,7 +485,7 @@ static DWORD GetPlrGFXSize(const char *szCel)
 #endif
 			for (w = &WepChar[0]; *w; w++) { // BUGFIX loads non-existing animagions; DT is only for N, BT is only for U, D & H
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-				if ((c == PC_BARD && hfbard_mpq == NULL) || (c == PC_BARBARIAN && hfbarb_mpq == NULL)) {
+				if ((c == PC_BARD && hf_bard_ArchiveHandle == NULL) || (c == PC_BARBARIAN && hf_Barb_mpqArchive == NULL)) {
 #endif
 					sprintf(Type, "%c%c%c", CharChar[c], *a, *w);
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -514,7 +521,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(sgnGfxFlag & 0x1)) { //STAND
 		sgnGfxFlag |= 0x1;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_sframe_size = 0x35E28;
 		} else
 #endif
@@ -529,7 +536,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(sgnGfxFlag & 0x2)) { //WALK
 		sgnGfxFlag |= 0x2;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			sgnWFrame = 0x16EB9;
 		} else
 #endif
@@ -544,7 +551,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(sgnGfxFlag & 0x4)) { //ATTACK
 		sgnGfxFlag |= 0x4;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_aframe_size = 0x40047;
 		} else
 #endif
@@ -555,7 +562,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(sgnGfxFlag & 0x8)) { //HIT
 		sgnGfxFlag |= 0x8;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_hframe_size = 0x16484;
 		} else
 #endif
@@ -566,7 +573,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(sgnGfxFlag & 0x10)) { //LIGHTNING
 		sgnGfxFlag |= 0x10;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			sgnLFrame = 0x4AD88;
 		} else
 #endif
@@ -577,7 +584,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(sgnGfxFlag & 0x20)) { //FIRE
 		sgnGfxFlag |= 0x20;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_fframe_size = 0x67AED;
 		} else
 #endif
@@ -588,7 +595,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(sgnGfxFlag & 0x40)) { //MAGIC
 		sgnGfxFlag |= 0x40;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_qframe_size = 0x92F55;
 		} else
 #endif
@@ -599,7 +606,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(sgnGfxFlag & 0x80)) { //DEATH
 		sgnGfxFlag |= 0x80;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_dframe_size = 0x3A8A6;
 		} else
 #endif
@@ -610,7 +617,7 @@ void InitPlrGFXMem(int pnum)
 	if (!(plr_gfx_bflag & 0x1)) { //BLOCK
 		plr_gfx_bflag |= 0x1;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		if (hfbard_mpq == NULL && hfbarb_mpq == NULL) {
+		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_bframe_size = 0x10FE3;
 		} else
 #endif
@@ -4321,8 +4328,8 @@ void ValidatePlayer()
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
 		if (plr[myplr].InvList[i]._itype == ITYPE_GOLD) {
 #ifdef HELLFIRE
-			if (plr[myplr].InvList[i]._ivalue > auricGold) {
-				plr[myplr].InvList[i]._ivalue = auricGold;
+			if (plr[myplr].InvList[i]._ivalue > maxAuricGold) {
+				plr[myplr].InvList[i]._ivalue = maxAuricGold;
 #else
 			if (plr[myplr].InvList[i]._ivalue > GOLD_MAX_LIMIT) {
 				plr[myplr].InvList[i]._ivalue = GOLD_MAX_LIMIT;

@@ -280,8 +280,14 @@ all: Diablo.exe
 debug: CFLAGS += /D "_DEBUG"
 debug: Diablo.exe
 
+# Hellfire's project had no logging.cpp, msgcmd.cpp or restrict.cpp: linking their (empty) objects puts three
+# objects more in the Rich header than retail Hellfire 1.01 has
+ifeq ($(HELLFIRE),1)
+HF_NO_SRC = Source/logging.cpp Source/msgcmd.cpp Source/restrict.cpp
+endif
+
 # fix compilation order to match the VC6 workspace files and exclude local assembly functions
-DIABLO_SRC=$(sort $(filter-out Source/_asm.cpp Source/_render.cpp Source/render.cpp, $(wildcard Source/*.cpp)))
+DIABLO_SRC=$(sort $(filter-out Source/_asm.cpp Source/_render.cpp Source/render.cpp $(HF_NO_SRC), $(wildcard Source/*.cpp)))
 DIABLO_SRC += Source/render.cpp
 OBJS=$(DIABLO_SRC:.cpp=.obj)
 CC_SRC=$(DIABLO_SRC)

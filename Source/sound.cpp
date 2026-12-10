@@ -30,6 +30,11 @@ PAD_NAMES(sound, 0, 0, 1, 4)
 #else
 #define SND_LINE(l) (l)
 #endif
+#ifdef HELLFIRE
+#define SND_FILE "SOUND.cpp"
+#else
+#define SND_FILE "C:\\Src\\Diablo\\Source\\SOUND.CPP"
+#endif
 
 static const char szSoundVolume[] = "Sound Volume";
 static const char szMusicVolume[] = "Music Volume";
@@ -171,11 +176,11 @@ static BOOL sound_file_reload(TSnd *sound_file, LPDIRECTSOUNDBUFFER DSB)
 
 	error_code = DSB->Lock(0, sound_file->chunk.dwSize, &buf1, &size1, &buf2, &size2, 0);
 	if (error_code != DS_OK)
-		DSErrMsg(error_code, 164, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+		DSErrMsg(error_code, 164, SND_FILE);
 	WReadFile(file, buf1, size1);
 	error_code = DSB->Unlock(buf1, size1, buf2, size2);
 	if (error_code != DS_OK)
-		DSErrMsg(error_code, 170, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+		DSErrMsg(error_code, 170, SND_FILE);
 
 	WCloseFile(file);
 
@@ -222,7 +227,7 @@ BOOL snd_playing(TSnd *pSnd)
 #if VERSION == 100
 	error_code = pSnd->DSB->GetStatus(&dwStatus);
 	if (error_code != DS_OK)
-		DSErrMsg(error_code, 196, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+		DSErrMsg(error_code, 196, SND_FILE);
 #else
 	if (pSnd->DSB->GetStatus(&dwStatus) != DS_OK)
 		return FALSE;
@@ -268,10 +273,10 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 #if VERSION == 100
 	error_code = DSB->SetVolume(lVolume);
 	if (error_code != DS_OK)
-		DSErrMsg(error_code, 236, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+		DSErrMsg(error_code, 236, SND_FILE);
 	error_code = DSB->SetPan(lPan);
 	if (error_code != DS_OK)
-		DSErrMsg(error_code, 239, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+		DSErrMsg(error_code, 239, SND_FILE);
 #else
 	DSB->SetVolume(lVolume);
 	DSB->SetPan(lPan);
@@ -281,7 +286,7 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 
 	if (error_code != DSERR_BUFFERLOST) {
 		if (error_code != DS_OK) {
-			DSErrMsg(error_code, SND_LINE(261), "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+			DSErrMsg(error_code, SND_LINE(261), SND_FILE);
 		}
 	} else if (sound_file_reload(pSnd, DSB)) {
 		DSB->Play(0, 0, 0);
@@ -302,7 +307,7 @@ static void sound_CreateSoundBuffer(TSnd *sound_file)
 	DSB.lpwfxFormat = &sound_file->fmt;
 	error_code = sglpDS->CreateSoundBuffer(&DSB, &sound_file->DSB, NULL);
 	if (error_code != ERROR_SUCCESS)
-		DSErrMsg(error_code, SND_LINE(282), "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+		DSErrMsg(error_code, SND_LINE(282), SND_FILE);
 }
 
 TSnd *sound_file_load(const char *path)
@@ -333,13 +338,13 @@ TSnd *sound_file_load(const char *path)
 
 	error_code = pSnd->DSB->Lock(0, pSnd->chunk.dwSize, &buf1, &size1, &buf2, &size2, 0);
 	if (error_code != DS_OK)
-		DSErrMsg(error_code, SND_LINE(318), "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+		DSErrMsg(error_code, SND_LINE(318), SND_FILE);
 
 	memcpy(buf1, wave_file + pSnd->chunk.dwOffset, size1);
 
 	error_code = pSnd->DSB->Unlock(buf1, size1, buf2, size2);
 	if (error_code != DS_OK)
-		DSErrMsg(error_code, SND_LINE(325), "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+		DSErrMsg(error_code, SND_LINE(325), SND_FILE);
 
 	j_mem_free_dbg((void *)wave_file);
 	WCloseFile(file);
@@ -373,7 +378,7 @@ static void sound_create_primary_buffer(HANDLE music_track)
 
 		error_code = sglpDS->CreateSoundBuffer(&dsbuf, &sglpDSB, NULL);
 		if (error_code != DS_OK)
-			DSErrMsg(error_code, SND_LINE(375), "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+			DSErrMsg(error_code, SND_LINE(375), SND_FILE);
 	}
 
 	if (sglpDSB) {
@@ -382,7 +387,7 @@ static void sound_create_primary_buffer(HANDLE music_track)
 
 		error_code = sglpDS->GetCaps(&dsbcaps);
 		if (error_code != DS_OK)
-			DSErrMsg(error_code, SND_LINE(383), "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+			DSErrMsg(error_code, SND_LINE(383), SND_FILE);
 
 		if (!music_track || !LoadWaveFormat(music_track, &format)) {
 			ZeroMemory(&format, sizeof(WAVEFORMATEX));
@@ -400,7 +405,7 @@ static void sound_create_primary_buffer(HANDLE music_track)
 		error_code = sglpDSB->SetFormat(&format);
 		if (error_code != DS_OK && error_code != DSERR_BADFORMAT && error_code != DSERR_PRIOLEVELNEEDED)
 			if (error_code != DS_OK) // checked twice in 1.00's code
-				DSErrMsg(error_code, 384, "C:\\Src\\Diablo\\Source\\SOUND.CPP");
+				DSErrMsg(error_code, 384, SND_FILE);
 #else
 		sglpDSB->SetFormat(&format);
 #endif
@@ -416,12 +421,12 @@ static HRESULT sound_DirectSoundCreate(LPGUID lpGuid, LPDIRECTSOUND *ppDS, LPUNK
 		hDsound_dll = LoadLibrary("dsound.dll");
 	}
 	if (hDsound_dll == NULL) {
-		ErrDlg(IDD_DIALOG5, GetLastError(), "C:\\Src\\Diablo\\Source\\SOUND.CPP", SND_LINE(422));
+		ErrDlg(IDD_DIALOG5, GetLastError(), SND_FILE, SND_LINE(422));
 	}
 
 	DirectSoundCreate = (HRESULT(WINAPI *)(LPGUID, LPDIRECTSOUND *, LPUNKNOWN))GetProcAddress(hDsound_dll, "DirectSoundCreate");
 	if (DirectSoundCreate == NULL) {
-		ErrDlg(IDD_DIALOG5, GetLastError(), "C:\\Src\\Diablo\\Source\\SOUND.CPP", SND_LINE(427));
+		ErrDlg(IDD_DIALOG5, GetLastError(), SND_FILE, SND_LINE(427));
 	}
 	return DirectSoundCreate(lpGuid, ppDS, pUnkOuter);
 }

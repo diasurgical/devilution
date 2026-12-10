@@ -5,6 +5,8 @@
  */
 #include "all.h"
 
+#ifndef HELLFIRE
+
 /**
  * @brief Check that the OS version is the minimum required by the game
  * @return True if suported
@@ -75,3 +77,4 @@ BOOL ReadOnlyTest()
 	}
 	return ret;
 }
+#endif

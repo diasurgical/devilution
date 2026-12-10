@@ -205,14 +205,14 @@ BYTE shrineavail[NUM_SHRINETYPE] = {
 	SHRINETYPE_ANY,    // SHRINE_MURPHYS
 #endif
 };
+#ifdef HELLFIRE
+int dword_6DE0E0 = 0;
+#endif
 int trapid = 0;
 int trapdir = 0;
 BYTE *pObjCels[40] = { 0 };
 char ObjFileList[40] = { 0 };
 int objectactive[MAXOBJECTS] = { 0 };
-#ifdef HELLFIRE
-int dword_6DE0E0 = 0;
-#endif
 
 /** Specifies the number of active objects. */
 int nobjects = 0;
@@ -932,7 +932,7 @@ static
 #endif
 void AddCryptStoryBook(int s)
 {
-	DIABOOL exit;
+	BOOLEAN exit;
 	int xp, yp, cnt, m, n;
 
 	cnt = 0;
@@ -5878,7 +5878,7 @@ void AddNakrulBook(int a1, int a2, int a3)
 	AddCryptBook(OBJ_STORYBOOK, a1, a2, a3);
 }
 
-DIABOOL OperateNakrulBook(int s)
+BOOLEAN OperateNakrulBook(int s)
 {
 	switch (s) {
 	case 6:

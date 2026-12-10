@@ -26,6 +26,11 @@ PAD_NAMES(palette, 0, 0, 0, b)
 #else
 #define PAL_LINE(l) (l)
 #endif
+#ifdef HELLFIRE
+#define PAL_FILE "PALETTE.cpp"
+#else
+#define PAL_FILE "C:\\Src\\Diablo\\Source\\PALETTE.CPP"
+#endif
 
 extern int gdwPalEntries;
 
@@ -163,11 +168,11 @@ void palette_init()
 	error_code = lpDD->CreatePalette(DDPCAPS_ALLOW256 | DDPCAPS_8BIT, sgCurr, &lpDDPal, NULL);
 #endif
 	if (error_code)
-		ErrDlg(IDD_DIALOG8, error_code, "C:\\Src\\Diablo\\Source\\PALETTE.CPP", PAL_LINE(143));
+		ErrDlg(IDD_DIALOG8, error_code, PAL_FILE, PAL_LINE(143));
 	error_code = lpDDSPrimary->SetPalette(lpDDPal);
 #ifndef RGBMODE
 	if (error_code)
-		ErrDlg(IDD_DIALOG8, error_code, "C:\\Src\\Diablo\\Source\\PALETTE.CPP", PAL_LINE(146));
+		ErrDlg(IDD_DIALOG8, error_code, PAL_FILE, PAL_LINE(146));
 #endif
 }
 
@@ -323,8 +328,8 @@ void palette_update_caves()
 }
 
 #ifdef HELLFIRE
-int dword_6E2D58;
-int dword_6E2D54;
+int dword_6E2D54 = 0;
+int dword_6E2D58 = 0;
 void palette_update_crypt()
 {
 	int i;
@@ -362,8 +367,8 @@ void palette_update_crypt()
 	}
 }
 
-int dword_6E2D5C;
-int dword_6E2D60;
+int dword_6E2D5C = 0;
+int dword_6E2D60 = 0;
 void palette_update_hive()
 {
 	int i;

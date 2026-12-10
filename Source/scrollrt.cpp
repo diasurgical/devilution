@@ -28,6 +28,11 @@ PAD_NAMES(scrollrt, 0, 0, 0, 1)
 #else
 #define SCRL_LINE(l) (l)
 #endif
+#ifdef HELLFIRE
+#define SCRL_FILE "SCROLLRT.cpp"
+#else
+#define SCRL_FILE "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP"
+#endif
 
 /** unused */
 char sgszRegSig6[128] = "REGISTRATION_BLOCK";
@@ -57,7 +62,7 @@ DWORD gdwPNum;
 static DWORD sgdwCursWdt;
 static DWORD sgdwCursHgt;
 #ifdef HELLFIRE
-BOOLEAN AutoMapShowItems;
+BOOLEAN AutoMapShowItems = FALSE;
 #endif
 /**
  * Specifies the type of arches to render.
@@ -3198,7 +3203,7 @@ static void DoBlitScreen(DWORD dwX, DWORD dwY, DWORD dwWdt, DWORD dwHgt)
 		    && hDDVal != DDERR_WASSTILLDRAWING
 		    && hDDVal != DDERR_SURFACEBUSY
 		    && hDDVal != DD_OK) {
-			DDErrMsg(hDDVal, SCRL_LINE(3596), "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
+			DDErrMsg(hDDVal, SCRL_LINE(3596), SCRL_FILE);
 		}
 	} else {
 		nSrcOff = SCREENXY(dwX, dwY);
@@ -3316,7 +3321,7 @@ static void DrawMain(int dwHgt, BOOL draw_desc, BOOL draw_hp, BOOL draw_mana, BO
 			return;
 		}
 		if (hDDVal != DD_OK) {
-			DDErrMsg(hDDVal, SCRL_LINE(3707), "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
+			DDErrMsg(hDDVal, SCRL_LINE(3707), SCRL_FILE);
 		}
 	}
 
@@ -3358,7 +3363,7 @@ static void DrawMain(int dwHgt, BOOL draw_desc, BOOL draw_hp, BOOL draw_mana, BO
 	if (lpDDSBackBuf == NULL) {
 		hDDVal = lpDDSPrimary->Unlock(NULL);
 		if (hDDVal != DDERR_SURFACELOST && hDDVal != DD_OK) {
-			DDErrMsg(hDDVal, SCRL_LINE(3779), "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP");
+			DDErrMsg(hDDVal, SCRL_LINE(3779), SCRL_FILE);
 		}
 	}
 

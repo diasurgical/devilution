@@ -46,8 +46,13 @@ _SNETVERSIONDATA gVersion;
 int bActive;
 /** Specifies the path to diablo.exe. */
 char sgszProgramName[MAX_PATH];
+#ifdef HELLFIRE
+/** A handle to the hellfire.mpq archive. */
+static HANDLE sghellfireArchive;
+#else
 /** A handle to an unused MPQ archive. */
 static HANDLE hfArchive;
+#endif
 /** Specifies the path to patch_rt.mpq. */
 char sgszPatchArchiveName[MAX_PATH];
 /** A handle to the diabdat.mpq archive. */
@@ -57,25 +62,25 @@ char sgszMainArchiveName[MAX_PATH];
 /** A handle to the patch_rt.mpq archive. */
 static HANDLE sghsPatchArchive;
 #ifdef HELLFIRE
-char hellfire_mpq_path[MAX_PATH];
-char hfmonk_mpq_path[MAX_PATH];
+char hellfire_mpq_name[MAX_PATH];
+char hf_monk_mpq_path[MAX_PATH];
 #if HELLFIRE_VERSION >= 101
-char hfbard_mpq_path[MAX_PATH];
-char hfbarb_mpq_path[MAX_PATH];
+char hfbard_path[MAX_PATH];
+char hfbarb_mpq_name[MAX_PATH];
 #endif
-char hfmusic_mpq_path[MAX_PATH];
-char hfvoice_mpq_path[MAX_PATH];
+char hf_music_mpq_path[MAX_PATH];
+char hfvoice_name[MAX_PATH];
 char hfopt1_mpq_path[MAX_PATH];
-char hfopt2_mpq_path[MAX_PATH];
-HANDLE hfmonk_mpq;
+char hfopt2_mpqpath[MAX_PATH];
+HANDLE hfmonk_mpqhandle;
 #if HELLFIRE_VERSION >= 101
-HANDLE hfbard_mpq;
-HANDLE hfbarb_mpq;
+HANDLE hf_bard_ArchiveHandle;
+HANDLE hf_Barb_mpqArchive;
 #endif
-HANDLE hfmusic_mpq;
-HANDLE hfvoice_mpq;
-HANDLE hfopt1_mpq;
-HANDLE hfopt2_mpq;
+HANDLE hfmusic_archive;
+HANDLE hfvoiceHandle;
+HANDLE hf_opt1_mpqhandle;
+HANDLE hfopt2_archive;
 #endif
 /** Specifies whether the MS Office Shortcut Bar was killed. */
 BOOL gbMomParent;
@@ -235,42 +240,47 @@ void init_cleanup(BOOL show_cursor)
 		SFileCloseArchive(sghsPatchArchive);
 		sghsPatchArchive = NULL;
 	}
-#if defined(HELLFIRE) || VERSION >= 108
+#ifdef HELLFIRE
+	if (sghellfireArchive) {
+		SFileCloseArchive(sghellfireArchive);
+		sghellfireArchive = NULL;
+	}
+#elif VERSION >= 108
 	if (hfArchive) {
 		SFileCloseArchive(hfArchive);
 		hfArchive = NULL;
 	}
 #endif
 #ifdef HELLFIRE
-	if (hfmonk_mpq) {
-		SFileCloseArchive(hfmonk_mpq);
-		hfmonk_mpq = NULL;
+	if (hfmonk_mpqhandle) {
+		SFileCloseArchive(hfmonk_mpqhandle);
+		hfmonk_mpqhandle = NULL;
 	}
 #if HELLFIRE_VERSION >= 101
-	if (hfbard_mpq) {
-		SFileCloseArchive(hfbard_mpq);
-		hfbard_mpq = NULL;
+	if (hf_bard_ArchiveHandle) {
+		SFileCloseArchive(hf_bard_ArchiveHandle);
+		hf_bard_ArchiveHandle = NULL;
 	}
-	if (hfbarb_mpq) {
-		SFileCloseArchive(hfbarb_mpq);
-		hfbarb_mpq = NULL;
+	if (hf_Barb_mpqArchive) {
+		SFileCloseArchive(hf_Barb_mpqArchive);
+		hf_Barb_mpqArchive = NULL;
 	}
 #endif
-	if (hfmusic_mpq) {
-		SFileCloseArchive(hfmusic_mpq);
-		hfmusic_mpq = NULL;
+	if (hfmusic_archive) {
+		SFileCloseArchive(hfmusic_archive);
+		hfmusic_archive = NULL;
 	}
-	if (hfvoice_mpq) {
-		SFileCloseArchive(hfvoice_mpq);
-		hfvoice_mpq = NULL;
+	if (hfvoiceHandle) {
+		SFileCloseArchive(hfvoiceHandle);
+		hfvoiceHandle = NULL;
 	}
-	if (hfopt1_mpq) {
-		SFileCloseArchive(hfopt1_mpq);
-		hfopt1_mpq = NULL;
+	if (hf_opt1_mpqhandle) {
+		SFileCloseArchive(hf_opt1_mpqhandle);
+		hf_opt1_mpqhandle = NULL;
 	}
-	if (hfopt2_mpq) {
-		SFileCloseArchive(hfopt2_mpq);
-		hfopt2_mpq = NULL;
+	if (hfopt2_archive) {
+		SFileCloseArchive(hfopt2_archive);
+		hfopt2_archive = NULL;
 	}
 #endif
 	UiDestroy();
@@ -452,16 +462,16 @@ static void init_archives()
 	sghsPatchArchive = init_test_access(sgszPatchArchiveName, "\\patch_rt.mpq", "DiabloInstall", 2000, FS_PC);
 #endif
 #ifdef HELLFIRE
-	hfArchive = init_test_access(hellfire_mpq_path, "\\hellfire.mpq", "DiabloInstall", 8000, FS_PC);
-	hfmonk_mpq = init_test_access(hfmonk_mpq_path, "\\hfmonk.mpq", "DiabloInstall", 8100, FS_PC);
+	sghellfireArchive = init_test_access(hellfire_mpq_name, "\\hellfire.mpq", "DiabloInstall", 8000, FS_PC);
+	hfmonk_mpqhandle = init_test_access(hf_monk_mpq_path, "\\hfmonk.mpq", "DiabloInstall", 8100, FS_PC);
 #if HELLFIRE_VERSION >= 101
-	hfbard_mpq = init_test_access(hfbard_mpq_path, "\\hfbard.mpq", "DiabloInstall", 8110, FS_PC);
-	hfbarb_mpq = init_test_access(hfbarb_mpq_path, "\\hfbarb.mpq", "DiabloInstall", 8120, FS_PC);
+	hf_bard_ArchiveHandle = init_test_access(hfbard_path, "\\hfbard.mpq", "DiabloInstall", 8110, FS_PC);
+	hf_Barb_mpqArchive = init_test_access(hfbarb_mpq_name, "\\hfbarb.mpq", "DiabloInstall", 8120, FS_PC);
 #endif
-	hfmusic_mpq = init_test_access(hfmusic_mpq_path, "\\hfmusic.mpq", "DiabloInstall", 8200, FS_PC);
-	hfvoice_mpq = init_test_access(hfvoice_mpq_path, "\\hfvoice.mpq", "DiabloInstall", 8500, FS_PC);
-	hfopt1_mpq = init_test_access(hfopt1_mpq_path, "\\hfopt1.mpq", "DiabloInstall", 8600, FS_PC);
-	hfopt2_mpq = init_test_access(hfopt2_mpq_path, "\\hfopt2.mpq", "DiabloInstall", 8610, FS_PC);
+	hfmusic_archive = init_test_access(hf_music_mpq_path, "\\hfmusic.mpq", "DiabloInstall", 8200, FS_PC);
+	hfvoiceHandle = init_test_access(hfvoice_name, "\\hfvoice.mpq", "DiabloInstall", 8500, FS_PC);
+	hf_opt1_mpqhandle = init_test_access(hfopt1_mpq_path, "\\hfopt1.mpq", "DiabloInstall", 8600, FS_PC);
+	hfopt2_archive = init_test_access(hfopt2_mpqpath, "\\hfopt2.mpq", "DiabloInstall", 8610, FS_PC);
 #endif
 }
 

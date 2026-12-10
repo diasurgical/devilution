@@ -18,7 +18,12 @@ int help_select_line = 0;
 int unused_help = 0;
 BOOL helpflag = 0;
 /** unused */
+#ifdef HELLFIRE
+int unused_help2 = 0;
+char help_unused[0x468] = { 0 };
+#else
 char help_unused[0x46C] = { 0 };
+#endif
 int displayinghelp[22] = { 0 }; /* check, does nothing? */
 int HelpTop = 0;
 const char gszHelpText[] = {

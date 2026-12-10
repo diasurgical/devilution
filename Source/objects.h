@@ -48,7 +48,7 @@ void GetObjectStr(int i);
 void OperateNakrulLever();
 void SyncNakrulRoom();
 void AddNakrulLeaver();
-DIABOOL OperateNakrulBook(int s);
+BOOLEAN OperateNakrulBook(int s);
 #endif
 
 #endif /* __OBJECTS_H__ */

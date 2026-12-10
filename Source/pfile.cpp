@@ -40,6 +40,9 @@ static char hero_names[MAX_CHARACTERS + 1][PLR_NAME_LEN] = { 0 };
 static char hero_names[MAX_CHARACTERS][PLR_NAME_LEN] = { 0 };
 #endif
 BOOL gbValidSaveFile = 0;
+#ifdef HELLFIRE
+BOOL gbLoadGame = 0;
+#endif
 
 static void pfile_check_available_space(char *pszDir)
 {

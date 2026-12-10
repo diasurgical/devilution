@@ -16,7 +16,7 @@ extern CornerStoneStruct CornerStone;
 #endif
 extern BOOL UniqueItemFlag[128];
 #ifdef HELLFIRE
-extern int auricGold;
+extern int maxAuricGold;
 #endif
 extern int numitems;
 

@@ -22,8 +22,8 @@ static BYTE *sgpSpinCels;
 static BYTE *sgpMenuCels;
 static BYTE *sgpSliderCels;
 #ifdef HELLFIRE
-int LogoAnim_tick;
-BYTE LogoAnim_frame;
+int sgdwlogoanimtick;
+BYTE logoanim_frame;
 #endif
 static BYTE *sgpBarCels;
 static TMenuItem *sgpMenu;
@@ -94,7 +94,7 @@ void gmenu_init_menu()
 {
 	sgbGameSpin = 1;
 #ifdef HELLFIRE
-	LogoAnim_frame = 1;
+	logoanim_frame = 1;
 #endif
 	sgpMenu = NULL;
 	sgpCurrItem = NULL;
@@ -239,13 +239,13 @@ void gmenu_draw()
 			sgfnMenuUpdateFcn(sgpMenu);
 #ifdef HELLFIRE
 		ticks = GetTickCount();
-		if ((int)(ticks - LogoAnim_tick) > 25) {
-			LogoAnim_frame++;
-			if (LogoAnim_frame > 16)
-				LogoAnim_frame = 1;
-			LogoAnim_tick = ticks;
+		if ((int)(ticks - sgdwlogoanimtick) > 25) {
+			logoanim_frame++;
+			if (logoanim_frame > 16)
+				logoanim_frame = 1;
+			sgdwlogoanimtick = ticks;
 		}
-		CelDraw((SCREEN_WIDTH - 430) / 2 + SCREEN_X, 102 + SCREEN_Y, sgpLogo, LogoAnim_frame, 430);
+		CelDraw((SCREEN_WIDTH - 430) / 2 + SCREEN_X, 102 + SCREEN_Y, sgpLogo, logoanim_frame, 430);
 #else
 		CelDraw((SCREEN_WIDTH - 296) / 2 + SCREEN_X, 102 + SCREEN_Y, sgpLogo, 1, 296);
 #endif

@@ -64,7 +64,9 @@ extern LEVEL_ARRAY(char, dItem);
 extern LEVEL_ARRAY(char, dMissile);
 extern LEVEL_ARRAY(char, dSpecial);
 extern int themeCount;
+#if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
 extern THEME_LOC themeLoc[MAXTHEMES];
+#endif
 
 void FillSolidBlockTbls();
 int IsometricCoord(int x, int y);
@@ -82,5 +84,9 @@ void DRLG_PlaceThemeRooms(int minSize, int maxSize, int floor, int freq, int rnd
 void DRLG_HoldThemeRooms();
 BOOL SkipThemeRoom(int x, int y);
 void InitLevels();
+
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+extern THEME_LOC themeLoc[MAXTHEMES];
+#endif
 
 #endif /* __GENDUNG_H__ */

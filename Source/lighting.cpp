@@ -485,10 +485,8 @@ int visionid;
 BYTE LightLvls[16][128];
 BYTE Dist[64][16][16];
 BYTE *pLightTbl;
-#ifndef HELLFIRE
 /** unused */
 int lighting_unused = 0;
-#endif
 BOOL lightflag = 0;
 
 void RotateRadius(int *x, int *y, int *dx, int *dy, int *lx, int *ly, int *bx, int *by)

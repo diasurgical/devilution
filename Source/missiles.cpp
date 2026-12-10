@@ -140,10 +140,17 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		*mind = -1;
 		*maxd = -1;
 		break;
+#ifdef HELLFIRE
+	case SPL_LIGHTWALL:
+	case SPL_FIRERING:
+#endif
 	case SPL_FIREWALL:
 		*mind = (4 * plr[myplr]._pLevel + 8) >> 1;
 		*maxd = (4 * plr[myplr]._pLevel + 80) >> 1;
 		break;
+#ifdef HELLFIRE
+	case SPL_RUNEFIRE:
+#endif
 	case SPL_FIREBALL:
 		*mind = 2 * plr[myplr]._pLevel + 4;
 		for (k = 0; k < sl; k++) {
@@ -172,6 +179,11 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		*mind = 6 * (plr[myplr]._pLevel + 1);
 		*maxd = 6 * (plr[myplr]._pLevel + 10);
 		break;
+#ifdef HELLFIRE
+	case SPL_IMMOLAT:
+	case SPL_RUNENOVA:
+	case SPL_RUNEIMMOLAT:
+#endif
 	case SPL_NOVA:
 		*mind = (plr[myplr]._pLevel + 5) >> 1;
 		for (k = 0; k < sl; k++) {

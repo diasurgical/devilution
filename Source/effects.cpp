@@ -286,8 +286,8 @@ TSFX sgSFX[] = {
 	{ 0,                         "Sfx\\Towners\\Cow1.wav",      NULL },
 	{ 0,                         "Sfx\\Towners\\Cow2.wav",      NULL },
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-	{ 0,                         "Sfx\\Towners\\Cow7.wav",      NULL },
-	{ 0,                         "Sfx\\Towners\\Cow8.wav",      NULL },
+	{ sfx_STREAM,                "Sfx\\Towners\\Cow7.wav",      NULL },
+	{ sfx_STREAM,                "Sfx\\Towners\\Cow8.wav",      NULL },
 #endif
 #ifndef SPAWN
 	{ sfx_STREAM,                "Sfx\\Towners\\Deadguy2.wav",  NULL },

@@ -69,6 +69,10 @@ MonsterStruct monster[MAXMONSTERS];
 int nummonsters;
 int totalmonsters;
 int monstactive[MAXMONSTERS];
+#ifdef HELLFIRE
+const int HorkXAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 }; // CODEFIX: same values as offset_x, remove it and use offset_x instead
+const int HorkYAdd[8] = { 1, 1, 1, 0, -1, -1, -1, 0 }; // CODEFIX: same values as offset_y, remove it and use offset_y instead
+#endif
 /** Maps from walking path step to facing direction. */
 const char plr2monst[9] = { 0, 5, 3, 7, 1, 4, 6, 0, 2 };
 /** Maps from monster intelligence factor to missile type. */
@@ -133,11 +137,6 @@ BYTE mleveltypes[NUMLEVELS][MAX_LVLMTYPES];
 //      { 11, 22, 45 },
 //      { 11, 21, 43 }
 //   };
-
-#ifdef HELLFIRE
-const int HorkXAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 }; // CODEFIX: same values as offset_x, remove it and use offset_x instead
-const int HorkYAdd[8] = { 1, 1, 1, 0, -1, -1, -1, 0 }; // CODEFIX: same values as offset_y, remove it and use offset_y instead
-#endif
 
 /** Maps from monster AI ID to monster AI function. */
 void (*AiProc[])(int i) = {
@@ -6844,7 +6843,7 @@ BOOL PosOkMonst3(int i, int x, int y)
 	int j, oi, objtype, mi;
 #ifdef HELLFIRE
 	BOOL ret;
-	DIABOOL isdoor;
+	BOOLEAN isdoor;
 
 	ret = TRUE;
 	isdoor = FALSE;

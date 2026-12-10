@@ -148,10 +148,14 @@ static int CowPlaying = -1;
  * ref: enum plr_class
  */
 const int snSFX[3][NUM_CLASSES] = {
-#ifdef HELLFIRE
-	{ PS_WARR52, PS_ROGUE52, PS_MAGE52, PS_MONK52, 0 }, // BUGFIX: add warrior sounds for barbarian instead of 0 - walk sound
-	{ PS_WARR49, PS_ROGUE49, PS_MAGE49, PS_MONK49, 0 },
-	{ PS_WARR50, PS_ROGUE50, PS_MAGE50, PS_MONK50, 0 },
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+	{ PS_WARR52, PS_ROGUE52, PS_MAGE52, PS_MONK52, PS_ROGUE52, 0 }, // BUGFIX: add warrior sounds for barbarian instead of 0 - walk sound
+	{ PS_WARR49, PS_ROGUE49, PS_MAGE49, PS_MONK49, PS_ROGUE49, 0 },
+	{ PS_WARR50, PS_ROGUE50, PS_MAGE50, PS_MONK50, PS_ROGUE50, 0 },
+#elif defined(HELLFIRE)
+	{ PS_WARR52, PS_ROGUE52, PS_MAGE52, PS_MONK52, PS_BARD52 },
+	{ PS_WARR49, PS_ROGUE49, PS_MAGE49, PS_MONK49, PS_BARD49 },
+	{ PS_WARR50, PS_ROGUE50, PS_MAGE50, PS_MONK50, PS_BARD50 },
 #else
 	{ PS_WARR52, PS_ROGUE52, PS_MAGE52 },
 	{ PS_WARR49, PS_ROGUE49, PS_MAGE49 },

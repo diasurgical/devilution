@@ -560,7 +560,7 @@ int get_axe_max_value(int i)
 }
 
 #ifdef HELLFIRE
-int auricGold = MaxGold * 2;
+int maxAuricGold = MaxGold * 2;
 #endif
 
 int items_get_currlevel()
@@ -1222,12 +1222,12 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if (plr[p].InvBody[INVLOC_AMULET]._itype == ITYPE_NONE || plr[p].InvBody[INVLOC_AMULET].IDidx != IDI_AURIC) {
 		int half = MaxGold;
-		MaxGold = auricGold / 2;
+		MaxGold = maxAuricGold / 2;
 
 		if (half != MaxGold)
 			StripTopGold(p);
 	} else {
-		MaxGold = auricGold;
+		MaxGold = maxAuricGold;
 	}
 #elif defined(HELLFIRE)
 	if (plr[p].InvBody[INVLOC_AMULET]._itype != ITYPE_NONE && plr[p].InvBody[INVLOC_AMULET].IDidx == IDI_AURIC) {
@@ -4044,26 +4044,6 @@ void PrintItemOil(char IDidx)
 		strcpy(tempstr, "class of armor and shields");
 		AddPanelString(tempstr, TRUE);
 		break;
-	case IMISC_RUNEF:
-		strcpy(tempstr, "sets fire trap");
-		AddPanelString(tempstr, TRUE);
-		break;
-	case IMISC_RUNEL:
-		strcpy(tempstr, "sets lightning trap");
-		AddPanelString(tempstr, TRUE);
-		break;
-	case IMISC_GR_RUNEL:
-		strcpy(tempstr, "sets lightning trap");
-		AddPanelString(tempstr, TRUE);
-		break;
-	case IMISC_GR_RUNEF:
-		strcpy(tempstr, "sets fire trap");
-		AddPanelString(tempstr, TRUE);
-		break;
-	case IMISC_RUNES:
-		strcpy(tempstr, "sets petrification trap");
-		AddPanelString(tempstr, TRUE);
-		break;
 #endif
 	case IMISC_FULLHEAL:
 		strcpy(tempstr, "fully recover life");
@@ -4129,6 +4109,25 @@ void PrintItemOil(char IDidx)
 		strcpy(tempstr, "fully recover life and mana");
 		AddPanelString(tempstr, TRUE);
 		break;
+#ifdef HELLFIRE
+	case IMISC_RUNEF:
+		strcpy(tempstr, "sets fire trap");
+		AddPanelString(tempstr, TRUE);
+		break;
+	case IMISC_GR_RUNEF:
+		strcpy(tempstr, "sets fire trap");
+		AddPanelString(tempstr, TRUE);
+		break;
+	case IMISC_RUNEL:
+	case IMISC_GR_RUNEL:
+		strcpy(tempstr, "sets lightning trap");
+		AddPanelString(tempstr, TRUE);
+		break;
+	case IMISC_RUNES:
+		strcpy(tempstr, "sets petrification trap");
+		AddPanelString(tempstr, TRUE);
+		break;
+#endif
 	}
 }
 

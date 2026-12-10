@@ -21,11 +21,15 @@ extern const BYTE BSTYPES[206];
 /** unused */
 char sgszRegSig2[128] = "REGISTRATION_BLOCK";
 
+#ifndef HELLFIRE
 /**
  * A lookup table for the 16 possible patterns of a 2x2 area,
  * where each cell either contains a SW wall or it doesn't.
  */
 BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13 };
+#else
+extern BYTE L5ConvTbl[16];
+#endif
 /** Represents a tile ID map of twice the size, repeating each tile of the original map in blocks of 4. */
 BYTE L5dungeon[80][80] = { 0 };
 BYTE L5dflags[DMAXX][DMAXY] = { 0 };
@@ -35,6 +39,8 @@ BOOL L5setloadflag = 0;
 static int HR1 = 0;
 /** Specifies whether to generate a horizontal room at position 2 in the Cathedral. */
 static int HR2 = 0;
+/** Specifies whether to generate a horizontal room at position 3 in the Cathedral. */
+static int HR3 = 0;
 #ifdef HELLFIRE
 int UberRow = 0;
 int UberCol = 0;
@@ -45,8 +51,6 @@ int UberLeverCol = 0;
 int IsUberLeverActivated = 0;
 int UberDiabloMonsterIndex = 0;
 #endif
-/** Specifies whether to generate a horizontal room at position 3 in the Cathedral. */
-static int HR3 = 0;
 /** Specifies whether to generate a vertical room at position 1 in the Cathedral. */
 static BOOL VR1 = 0;
 /** Specifies whether to generate a vertical room at position 2 in the Cathedral. */
@@ -515,6 +519,11 @@ BYTE CornerstoneRoomPattern[27] = {
 	7,   2,   2, 2,  3,
 	// clang-format on
 };
+/**
+ * A lookup table for the 16 possible patterns of a 2x2 area,
+ * where each cell either contains a SW wall or it doesn't.
+ */
+BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13 };
 #endif
 /** Contains the contents of the single player quest DUN file. */
 BYTE *L5pSetPiece = NULL;

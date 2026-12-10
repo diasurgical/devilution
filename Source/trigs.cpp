@@ -20,6 +20,10 @@ PAD_NAMES(trigs, 0, 0, 2, c)
 int TownDownList[] = { 716, 715, 719, 720, 721, 723, 724, 725, 726, 727, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the catacombs from town. */
 int TownWarp1List[] = { 1171, 1172, 1173, 1174, 1175, 1176, 1177, 1178, 1179, 1181, 1183, 1185, -1 };
+#ifdef HELLFIRE
+int TownCryptList[] = { 1331, 1332, 1333, 1334, 1335, 1336, 1337, 1338, -1 };
+int TownHiveList[] = { 1307, 1308, 1309, 1310, -1 };
+#endif
 /** Specifies the dungeon piece IDs which constitute stairways leading up from the cathedral. */
 int L1UpList[] = { 127, 129, 130, 131, 132, 133, 135, 137, 138, 139, 140, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading down from the cathedral. */
@@ -30,10 +34,6 @@ int L2UpList[] = { 266, 267, -1 };
 int L2DownList[] = { 269, 270, 271, 272, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading up to town from the catacombs. */
 int L2TWarpUpList[] = { 558, 559, -1 };
-#ifdef HELLFIRE
-int TownCryptList[] = { 1331, 1332, 1333, 1334, 1335, 1336, 1337, 1338, -1 };
-int TownHiveList[] = { 1307, 1308, 1309, 1310, -1 };
-#endif
 /** Specifies the dungeon piece IDs which constitute stairways leading up from the caves. */
 int L3UpList[] = { 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading down from the caves. */

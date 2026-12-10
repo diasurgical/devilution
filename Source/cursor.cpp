@@ -80,11 +80,11 @@ int cursH = 0;
 int icursH28 = 0;
 /** Pixel width of the current cursor image */
 int cursW = 0;
-/** Current highlighted monster */
-int pcursmonst = 0;
 #ifdef HELLFIRE
 BYTE *pCursCels2 = NULL;
 #endif
+/** Current highlighted monster */
+int pcursmonst = 0;
 /** Width of current cursor in inventory cells */
 int icursW28 = 0;
 /** Cursor images CEL */

@@ -7,9 +7,15 @@
 
 static int doom_quest_time = 0;
 static int doom_stars_drawn = 0;
+#ifdef HELLFIRE
+static BYTE *pDoomCel;
+BOOLEAN doomflag;
+int DoomQuestState;
+#else
 static BYTE *pDoomCel = NULL;
-DIABOOL doomflag = 0;
+BOOL doomflag = 0;
 int DoomQuestState = 0;
+#endif
 
 /*
 void doom_reset_state()

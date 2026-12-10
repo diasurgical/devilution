@@ -1597,6 +1597,12 @@ static void DRLG_L3Pool()
 	}
 }
 
+#ifdef HELLFIRE
+/** unused, the hive version of DRLG_L3Pool's poolsub */
+extern const BYTE L6poolsub[15];
+const BYTE L6poolsub[15] = { 0, 133, 120, 125, 119, 107, 132, 7, 134, 122, 121, 118, 123, 131, 115 };
+#endif
+
 static void DRLG_L3PoolFix()
 {
 	int dunx, duny;

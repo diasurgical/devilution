@@ -28,8 +28,10 @@ BOOL fullscreen = TRUE;
 /** Specifies whether players are in non-PvP mode. */
 BOOL FriendlyMode = TRUE;
 HWND ghMainWnd;
-#ifndef HELLFIRE
 /** unused */
+#ifdef HELLFIRE
+DWORD sgdwUnused1[6];
+#else
 DWORD sgdwUnused1[5];
 #endif
 int gnLevelTypeTbl[NUMLEVELS];
@@ -40,7 +42,9 @@ BOOL gbRunGameResult;
 BOOL svgamode;
 /** Enable updating of player character, set to false once Diablo dies */
 BOOL gbProcessPlayers;
+#ifndef HELLFIRE
 BOOL gbLoadGame;
+#endif
 HINSTANCE ghInst;
 int DebugMonsters[10];
 /** unused */
@@ -60,6 +64,8 @@ BOOL monstdebug = 0;
 /** unused */
 BOOL trigdebug = 0;
 int setseed = 0;
+int debugmonsttypes = 0;
+int PauseMode = 0;
 #ifdef HELLFIRE
 BOOLEAN UseTheoQuest = 0;
 BOOLEAN UseCowFarmer = 0;
@@ -70,8 +76,6 @@ BOOLEAN UseBarbarianTest = 0;
 #endif
 BOOLEAN UseMultiTest = 0;
 #endif
-int debugmonsttypes = 0;
-int PauseMode = 0;
 static int sgnTimeoutCurs = 0;
 BYTE sgbMouseDown = 0;
 #ifdef _DEBUG
@@ -95,10 +99,17 @@ int framestart = 0;
 static int color_cycle_timer = 0;
 /** Default quick messages */
 const char *spszMsgTbl[4] = {
+#ifdef HELLFIRE
+	"I need help! Heal me!",
+	"Go through that door first.",
+	"Give me some gold please.",
+	"Look out behind you!"
+#else
 	"I need help! Come Here!",
 	"Follow me.",
 	"Here's something for you.",
 	"Now you DIE!"
+#endif
 };
 /** INI files variable names for quick message keys */
 const char *spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
@@ -677,14 +688,14 @@ static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 	return EXCEPTION_CONTINUE_SEARCH;
 }
 #elif defined(HELLFIRE) || VERSION < 105
-static LPTOP_LEVEL_EXCEPTION_FILTER sgPrevExceptionFilter;
+static LPTOP_LEVEL_EXCEPTION_FILTER sgpPrevExceptionFilter;
 
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 {
 	dx_cleanup();
 	init_cleanup(FALSE);
-	if (sgPrevExceptionFilter)
-		return sgPrevExceptionFilter(pExc);
+	if (sgpPrevExceptionFilter)
+		return sgpPrevExceptionFilter(pExc);
 
 	return EXCEPTION_CONTINUE_SEARCH;
 }
@@ -880,7 +891,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	DeleteFile(szCrashLog);
 	SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
 #else
-	sgPrevExceptionFilter = SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
+	sgpPrevExceptionFilter = SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
 #endif
 #else
 	fault_get_filter();
@@ -1231,7 +1242,11 @@ static void diablo_hotkey_msg(DWORD dwMsg)
 		*s = '\0';
 	}
 
+#ifdef HELLFIRE
+	strcat(szFileName, "\\hellfire.ini");
+#else
 	strcat(szFileName, "\\Diablo.ini");
+#endif
 	assert(dwMsg < sizeof(spszMsgTbl) / sizeof(spszMsgTbl[0]));
 	GetPrivateProfileString("NetMsg", spszMsgHotKeyTbl[dwMsg], spszMsgTbl[dwMsg], szMsg, sizeof(szMsg), szFileName);
 	NetSendCmdString(-1, szMsg);

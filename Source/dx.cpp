@@ -18,6 +18,11 @@ PAD_NAMES(dx, 0, 0, 0, 1)
 #else
 #define DX_LINE(l) (l)
 #endif
+#ifdef HELLFIRE
+#define DX_FILE "dx.cpp"
+#else
+#define DX_FILE "C:\\Src\\Diablo\\Source\\dx.cpp"
+#endif
 
 BYTE *sgpBackBuf;
 LPDIRECTDRAW lpDD;
@@ -42,7 +47,7 @@ static void dx_create_back_buffer()
 
 	error_code = lpDDSPrimary->GetCaps(&caps);
 	if (error_code != DD_OK)
-		DDErrMsg(error_code, 59, "C:\\Src\\Diablo\\Source\\dx.cpp");
+		DDErrMsg(error_code, 59, DX_FILE);
 
 	if (!gbForceBackBuf) {
 		ddsd.dwSize = sizeof(ddsd);
@@ -51,7 +56,7 @@ static void dx_create_back_buffer()
 #if VERSION == 100
 			error_code = lpDDSPrimary->Unlock(NULL);
 			if (error_code != DD_OK)
-				DDErrMsg(error_code, 69, "C:\\Src\\Diablo\\Source\\dx.cpp");
+				DDErrMsg(error_code, 69, DX_FILE);
 #else
 			lpDDSPrimary->Unlock(NULL);
 #endif
@@ -59,7 +64,7 @@ static void dx_create_back_buffer()
 			return;
 		}
 		if (error_code != DDERR_CANTLOCKSURFACE)
-			ErrDlg(IDD_DIALOG1, error_code, "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(81));
+			ErrDlg(IDD_DIALOG1, error_code, DX_FILE, DX_LINE(81));
 	}
 
 	memset(&ddsd, 0, sizeof(ddsd));
@@ -72,10 +77,10 @@ static void dx_create_back_buffer()
 	ddsd.ddpfPixelFormat.dwSize = sizeof(ddsd.ddpfPixelFormat);
 	error_code = lpDDSPrimary->GetPixelFormat(&ddsd.ddpfPixelFormat);
 	if (error_code != DD_OK)
-		ErrDlg(IDD_DIALOG1, error_code, "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(94));
+		ErrDlg(IDD_DIALOG1, error_code, DX_FILE, DX_LINE(94));
 	error_code = lpDD->CreateSurface(&ddsd, &lpDDSBackBuf, NULL);
 	if (error_code != DD_OK)
-		ErrDlg(IDD_DIALOG1, error_code, "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(96));
+		ErrDlg(IDD_DIALOG1, error_code, DX_FILE, DX_LINE(96));
 }
 
 static void dx_create_primary_surface()
@@ -89,7 +94,7 @@ static void dx_create_primary_surface()
 	ddsd.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
 	error_code = lpDD->CreateSurface(&ddsd, &lpDDSPrimary, NULL);
 	if (error_code != DD_OK)
-		ErrDlg(IDD_DIALOG1, error_code, "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(109));
+		ErrDlg(IDD_DIALOG1, error_code, DX_FILE, DX_LINE(109));
 }
 
 static HRESULT dx_DirectDrawCreate(LPGUID guid, LPDIRECTDRAW *lplpDD, LPUNKNOWN pUnkOuter)
@@ -101,12 +106,12 @@ static HRESULT dx_DirectDrawCreate(LPGUID guid, LPDIRECTDRAW *lplpDD, LPUNKNOWN 
 		sghDDlib = LoadLibrary("ddraw.dll");
 	}
 	if (sghDDlib == NULL) {
-		ErrDlg(IDD_DIALOG4, GetLastError(), "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(122));
+		ErrDlg(IDD_DIALOG4, GetLastError(), DX_FILE, DX_LINE(122));
 	}
 
 	DirectDrawCreate = (HRESULT(WINAPI *)(LPGUID, LPDIRECTDRAW *, LPUNKNOWN))GetProcAddress(sghDDlib, "DirectDrawCreate");
 	if (DirectDrawCreate == NULL) {
-		ErrDlg(IDD_DIALOG4, GetLastError(), "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(127));
+		ErrDlg(IDD_DIALOG4, GetLastError(), DX_FILE, DX_LINE(127));
 	}
 	return DirectDrawCreate(guid, lplpDD, pUnkOuter);
 }
@@ -133,7 +138,7 @@ void dx_init(HWND hWnd)
 	}
 	hDDVal = dx_DirectDrawCreate(lpGUID, &lpDD, NULL);
 	if (hDDVal != DD_OK) {
-		ErrDlg(IDD_DIALOG1, hDDVal, "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(149));
+		ErrDlg(IDD_DIALOG1, hDDVal, DX_FILE, DX_LINE(149));
 	}
 
 #ifdef COLORFIX
@@ -160,7 +165,7 @@ void dx_init(HWND hWnd)
 		if (hDDVal == DDERR_EXCLUSIVEMODEALREADYSET) {
 			TriggerBreak();
 		} else if (hDDVal != DD_OK) {
-			ErrDlg(IDD_DIALOG1, hDDVal, "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(170));
+			ErrDlg(IDD_DIALOG1, hDDVal, DX_FILE, DX_LINE(170));
 		}
 		hDDVal = lpDD->SetDisplayMode(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_BPP);
 #if VERSION > 100
@@ -171,7 +176,7 @@ void dx_init(HWND hWnd)
 		}
 #endif
 		if (hDDVal != DD_OK) {
-			ErrDlg(IDD_DIALOG1, hDDVal, "C:\\Src\\Diablo\\Source\\dx.cpp", DX_LINE(183));
+			ErrDlg(IDD_DIALOG1, hDDVal, DX_FILE, DX_LINE(183));
 		}
 	}
 
@@ -209,7 +214,7 @@ static void lock_buf_priv()
 	ddsd.dwSize = sizeof(ddsd);
 	error_code = lpDDSBackBuf->Lock(NULL, &ddsd, DDLOCK_WAIT, NULL);
 	if (error_code != DD_OK)
-		DDErrMsg(error_code, DX_LINE(235), "C:\\Src\\Diablo\\Source\\dx.cpp");
+		DDErrMsg(error_code, DX_LINE(235), DX_FILE);
 
 	gpBuffer = (BYTE *)ddsd.lpSurface;
 	glClipY += (size_t)ddsd.lpSurface;
@@ -240,7 +245,7 @@ static void unlock_buf_priv()
 		if (sgpBackBuf == NULL) {
 			error_code = lpDDSBackBuf->Unlock(NULL);
 			if (error_code != DD_OK)
-				DDErrMsg(error_code, DX_LINE(273), "C:\\Src\\Diablo\\Source\\dx.cpp");
+				DDErrMsg(error_code, DX_LINE(273), DX_FILE);
 		}
 	}
 	sgMemCrit.Leave();

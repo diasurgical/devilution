@@ -15,7 +15,10 @@ typedef struct STACK_FRAME {
 
 int fault_unused = 0;
 LPTOP_LEVEL_EXCEPTION_FILTER lpTopLevelExceptionFilter = { 0 };
-#if defined(HELLFIRE) || VERSION < 105
+#ifdef HELLFIRE
+static char sgszLogFileName[MAX_PATH] = { 0 };
+static char sgszExceptionName[512] = { 0 };
+#elif VERSION < 105
 static char sgszLogFileName[MAX_PATH];
 static char sgszExceptionName[512];
 #endif
@@ -140,6 +143,10 @@ static const char *fault_get_error_type(DWORD dwMessageId)
 	switch (dwMessageId) {
 	case EXCEPTION_STACK_OVERFLOW:
 		return "STACK_OVERFLOW";
+#ifdef HELLFIRE
+	case EXCEPTION_FLT_DENORMAL_OPERAND:
+		return "FLT_DENORMAL_OPERAND";
+#endif
 	case EXCEPTION_FLT_DIVIDE_BY_ZERO:
 		return "FLT_DIVIDE_BY_ZERO";
 	case EXCEPTION_FLT_INEXACT_RESULT:
@@ -158,8 +165,10 @@ static const char *fault_get_error_type(DWORD dwMessageId)
 		return "INT_OVERFLOW";
 	case EXCEPTION_PRIV_INSTRUCTION:
 		return "PRIV_INSTRUCTION";
+#ifndef HELLFIRE
 	case EXCEPTION_FLT_DENORMAL_OPERAND:
 		return "FLT_DENORMAL_OPERAND";
+#endif
 	case EXCEPTION_INVALID_HANDLE:
 		return "INVALID_HANDLE";
 	case EXCEPTION_ILLEGAL_INSTRUCTION:

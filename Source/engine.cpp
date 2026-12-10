@@ -2768,7 +2768,7 @@ BYTE *DiabloAllocPtr(DWORD dwBytes)
 #elif VERSION < 103
 	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2236);
 #elif defined(HELLFIRE)
-	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2242, 0);
+	buf = (BYTE *)SMemAlloc(dwBytes, "ENGINE.cpp", 2242, 0);
 #else
 	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2236, 0);
 #endif
@@ -2778,7 +2778,7 @@ BYTE *DiabloAllocPtr(DWORD dwBytes)
 #if VERSION == 100
 		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2137);
 #elif defined(HELLFIRE)
-		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2275);
+		ErrDlg(IDD_DIALOG2, GetLastError(), "ENGINE.cpp", 2275);
 #else
 		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2269);
 #endif
@@ -2800,7 +2800,7 @@ void mem_free_dbg(void *p)
 #elif VERSION < 103
 		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2317);
 #elif defined(HELLFIRE)
-		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2333, 0);
+		SMemFree(p, "ENGINE.cpp", 2333, 0);
 #else
 		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2317, 0);
 #endif
