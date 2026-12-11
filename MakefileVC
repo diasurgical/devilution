@@ -407,7 +407,7 @@ endif
 Source/render.obj: Source/render.cpp tools/render_asm.py
 	$(CL) $(CFLAGS) /FA /FaSource/render_cl.asm /FoSource/render_cl.obj Source/render.cpp
 	$(CL) $(CFLAGS) /FAc /FaSource/render_cl.cod /FoSource/render_cl.obj Source/render.cpp
-	$(PYTHON) tools/render_asm.py Source/render_cl.asm Source/render_cl.cod Source/render_ml.asm
+	$(PYTHON) tools/render_asm.py Source/render_cl.asm Source/render_cl.cod Source/render_ml.asm$(if $(filter 1,$(HELLFIRE)), --hellfire)
 	$(ML) /nologo /c /FoSource/render.obj Source/render_ml.asm
 
 %.obj: %.cpp

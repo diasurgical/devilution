@@ -7,6 +7,12 @@
 #define _TYPES_H
 
 #define WIN32_LEAN_AND_MEAN
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#define NOCLIPBOARD
+#define NODEFERWINDOWPOS
+#define NOMCX
+#define NOSCROLL
+#endif
 
 #include "resource.h"
 

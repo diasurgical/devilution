@@ -88,4 +88,8 @@ extern "C" {
 }
 #endif
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(all, 0, 0, 6, 8)
+#endif
+
 #endif /* __ALL_H__ */

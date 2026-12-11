@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster, 0, 2, 4, 8)
+PAD_NAMES(monster, 0, 2, a, 4)
 #elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
 PAD_NAMES(monster, 0, 1, f, b)
 #elif VERSION == 107
@@ -2604,7 +2604,11 @@ BOOL M_DoWalk2(int i)
 			if (monster[i]._mVar8 == 0 && monster[i].MType->mtype == MT_FLESTHNG)
 				PlayEffect(i, 3);
 #endif
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+			monster[i]._mVar8 += 1;
+#else
 			monster[i]._mVar8++;
+#endif
 			monster[i]._mVar6 += monster[i]._mxvel;
 			monster[i]._mVar7 += monster[i]._myvel;
 			monster[i]._mxoff = monster[i]._mVar6 >> 4;
@@ -4820,7 +4824,7 @@ void MAI_Garg(int i)
 }
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 1, d)
+PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, 3)
 #endif
 void MAI_RoundRanged(int i, int missile_type, BOOL checkdoors, int dam, int lessmissiles)
 {
@@ -5130,7 +5134,7 @@ void MAI_Golum(int i)
 }
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_MAI_SkelKing, 0, 0, 0, 5)
+PAD_NAMES(monster_MAI_SkelKing, 0, 0, 0, 3)
 #endif
 void MAI_SkelKing(int i)
 {
@@ -6236,7 +6240,7 @@ BOOL LineClear(int x1, int y1, int x2, int y2)
 }
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_LineClearF1, 0, 0, 2, 8)
+PAD_NAMES(monster_LineClearF1, 0, 0, 1, 8)
 #endif
 BOOL LineClearF1(BOOL (*Clear)(int, int, int), int monst, int x1, int y1, int x2, int y2)
 {

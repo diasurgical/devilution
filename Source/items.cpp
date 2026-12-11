@@ -5,7 +5,7 @@
  */
 #include "../types.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(items, 0, 0, 2, 9)
+PAD_NAMES(items, 0, 0, 1, 1)
 #elif VERSION == 107
 PAD_NAMES(items, 0, 0, 1, 3)
 #elif VERSION == 105
@@ -6034,7 +6034,7 @@ void RecalcStoreStats()
 			premiumitem[i]._iStatFlag = StoreStatOk(&premiumitem[i]);
 		}
 	}
-	for (i = 0; i < 20; i++) {
+	for (i = 0; i < WITCH_ITEMS; i++) {
 		if (witchitem[i]._itype != ITYPE_NONE) {
 			witchitem[i]._iStatFlag = StoreStatOk(&witchitem[i]);
 		}

@@ -5362,7 +5362,9 @@ void MI_Boom(int i)
 	PutMissile(i);
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(missiles_MI_Rhino, 0, 0, b, 1)
+#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
 PAD_NAMES(missiles_MI_Rhino, 0, 0, 4, 0)
 #endif
 void MI_Rhino(int i)

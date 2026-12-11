@@ -85,8 +85,4 @@ void DRLG_HoldThemeRooms();
 BOOL SkipThemeRoom(int x, int y);
 void InitLevels();
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-extern THEME_LOC themeLoc[MAXTHEMES];
-#endif
-
 #endif /* __GENDUNG_H__ */

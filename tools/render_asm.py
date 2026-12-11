@@ -12,11 +12,12 @@ MASM 6.15 assembles into the same bytes:
 MakefileVC runs it for the release build (see the Source/render.obj rule):
     cl <CFLAGS> /FA  /Fa<listing>.asm Source/render.cpp
     cl <CFLAGS> /FAc /Fa<listing>.cod Source/render.cpp
-    python3 tools/render_asm.py <listing>.asm <listing>.cod <out>.asm
+    python3 tools/render_asm.py <listing>.asm <listing>.cod <out>.asm [--hellfire]
     ml /c <out>.asm
 """
 import re, sys
 asm, cod, out = sys.argv[1:4]
+hellfire = "--hellfire" in sys.argv[4:]
 enc = []
 _prev = ""
 for _l in open(cod, newline="").read().replace("\r", "").split("\n"):
@@ -52,6 +53,11 @@ if bss:
               "_gpCelFrame DD 00H\r\n_gpDrawMask DD 00H\r\n\tDD\t04H DUP (00H)\t\t\t; unused\r\n_DATA\tENDS\r\n")
     txt = txt[:bss.start()] + packed + txt[bss.end():]
     txt = txt.replace("_DATA\tSEGMENT DWORD USE32 PUBLIC 'DATA'", "_DATA\tSEGMENT BYTE USE32 PUBLIC 'DATA'", 1)
+# Hellfire 1.01's object (Cvtomf510 too) starts its data at the next DWORD and packs the tables (no gap before
+# WorldTbl17_2)
+if hellfire:
+    txt = txt.replace("_DATA\tSEGMENT BYTE USE32 PUBLIC 'DATA'", "_DATA\tSEGMENT DWORD USE32 PUBLIC 'DATA'", 1)
+    txt = re.sub(r"\n\tORG \$\+\d+\r?(?=\n_WorldTbl)", "", txt)
 # 1.09b (TASM) encodes "cmp ax, imm" in the accumulator form 66 3D iw; MASM would pick 66 83 F8 ib (same length)
 txt = re.sub(r"\tcmp\tax, (\d+)[^\r\n]*(\r?)\n", lambda m: f"\tDB\t066H, 03dH\t\t\t\t; cmp ax, {m.group(1)}{m.group(2)}\n\tDW\t{int(m.group(1)):05X}H{m.group(2)}\n", txt)
 res = txt.split("\n")

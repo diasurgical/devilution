@@ -59,4 +59,8 @@ BOOL DropItemBeforeTrig();
 
 extern int AP2x2Tbl[10];
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+extern THEME_LOC themeLoc[MAXTHEMES];
+#endif
+
 #endif /* __INV_H__ */

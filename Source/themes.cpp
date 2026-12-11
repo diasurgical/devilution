@@ -4,9 +4,7 @@
  * Implementation of the theme room placing algorithms.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(themes, 0, 1, 0, 0)
-#elif VERSION == 104
+#if VERSION == 104
 PAD_NAMES(themes, 0, 4, c, 3)
 #elif VERSION == 103
 PAD_NAMES(themes, 0, 4, c, 3)

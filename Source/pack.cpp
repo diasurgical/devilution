@@ -343,7 +343,7 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	}
 
 	if (pnum == myplr) {
-		for (i = 0; i < 20; i++)
+		for (i = 0; i < WITCH_ITEMS; i++)
 			witchitem[i]._itype = ITYPE_NONE;
 	}
 
