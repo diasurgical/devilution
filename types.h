@@ -20,6 +20,13 @@
 #include <mmsystem.h>
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef HELLFIRE
+#ifdef __cplusplus
+extern "C" int myplr;
+#else
+extern int myplr;
+#endif
+#endif
 #include <ddraw.h>
 #include <dsound.h>
 #include <io.h>
@@ -56,13 +63,6 @@
 #endif
 
 #include "defs.h"
-#ifdef HELLFIRE
-#ifdef __cplusplus
-extern "C" int myplr;
-#else
-extern int myplr;
-#endif
-#endif
 #include "enums.h"
 #include "structs.h"
 

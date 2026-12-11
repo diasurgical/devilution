@@ -509,9 +509,14 @@ void DrawSpell()
 void DrawSpellList()
 {
 	int y;
+#ifndef HELLFIRE
 	unsigned __int64 mask;
+#endif
 	int v, ly, j, trans, s, i;
 	unsigned __int64 spl;
+#ifdef HELLFIRE
+	unsigned __int64 mask;
+#endif
 	int lx, t, c, x;
 
 	pSpell = SPL_INVALID;

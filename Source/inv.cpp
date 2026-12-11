@@ -593,12 +593,12 @@ void DrawInv()
 		}
 	}
 
-	for (i = 0; i < NUM_INV_GRID_ELEM; i++) {
-		invtest[i] = FALSE;
-		if (plr[myplr].InvGrid[i] != 0) {
+	for (j = 0; j < NUM_INV_GRID_ELEM; j++) {
+		invtest[j] = FALSE;
+		if (plr[myplr].InvGrid[j] != 0) {
 			InvDrawSlotBack(
-			    InvRect[i + SLOTXY_INV_FIRST].X + SCREEN_X,
-			    InvRect[i + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
+			    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
+			    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
 			    INV_SLOT_SIZE_PX,
 			    INV_SLOT_SIZE_PX);
 		}
@@ -1156,7 +1156,11 @@ void CheckInvPaste(int pnum, int mx, int my)
 	if (!done)
 		return;
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+	if (*(volatile int *)&il != ILOC_UNEQUIPABLE && il != ILOC_BELT && !plr[pnum].HoldItem._iStatFlag) {
+#else
 	if (il != ILOC_UNEQUIPABLE && il != ILOC_BELT && !plr[pnum].HoldItem._iStatFlag) {
+#endif
 		done = FALSE;
 		if (plr[pnum]._pClass == PC_WARRIOR)
 			PlaySFX(PS_WARR13);
@@ -1541,8 +1545,10 @@ void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed)
 	if (bLoc < NUM_INVLOC) {
 		p->InvBody[bLoc] = p->HoldItem;
 
-		if (bLoc == INVLOC_HAND_LEFT && p->HoldItem._iLoc == ILOC_TWOHAND) {
-			p->InvBody[INVLOC_HAND_RIGHT]._itype = ITYPE_NONE;
+		if (bLoc == INVLOC_HAND_LEFT) {
+			if (p->HoldItem._iLoc == ILOC_TWOHAND) {
+				p->InvBody[INVLOC_HAND_RIGHT]._itype = ITYPE_NONE;
+			}
 		} else if (bLoc == INVLOC_HAND_RIGHT && p->HoldItem._iLoc == ILOC_TWOHAND) {
 			p->InvBody[INVLOC_HAND_LEFT]._itype = ITYPE_NONE;
 		}

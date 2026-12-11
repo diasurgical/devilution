@@ -3975,7 +3975,7 @@ void DoOil(int pnum, int cii)
 		if (OilItem(&p->InvBody[cii], p)) {
 			CalcPlrInv(pnum, TRUE);
 			if (pnum == myplr) {
-				SetCursor_(CURSOR_HAND);
+				NewCursor(CURSOR_HAND);
 			}
 		}
 	}

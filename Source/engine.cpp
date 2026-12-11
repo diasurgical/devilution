@@ -3965,9 +3965,8 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
  */
 void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, int CelCap)
 {
-	int nDataStart;
 	BYTE *pRLEBytes;
-	int nDataSize;
+	int nDataStart, nDataSize, nDataCap;
 	DWORD *pFrameTable;
 
 #if VERSION >= 102
@@ -3990,10 +3989,12 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 		return;
 
 	if (CelCap == 8)
-		nDataSize = 0;
+		nDataCap = 0;
 	else
-		nDataSize = *(WORD *)&pRLEBytes[CelCap];
-	if (!nDataSize)
+		nDataCap = *(WORD *)&pRLEBytes[CelCap];
+	if (nDataCap)
+		nDataSize = nDataCap;
+	else
 		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 
 	Cl2BlitOutline(

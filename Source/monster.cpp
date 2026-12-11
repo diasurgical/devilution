@@ -3291,7 +3291,7 @@ void M_Teleport(int i)
 {
 	BOOL done;
 	MonsterStruct *Monst;
-	int k, j, x, y, _mx, _my, rx, ry;
+	int k, x, y, _mx, _my, rx, ry, j;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101

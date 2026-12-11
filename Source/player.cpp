@@ -237,8 +237,12 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 #endif
 static int sgnLFrame;
 static int sgnWFrame;
+#ifdef HELLFIRE
+static int sgnAFrame;
+#else
 static BYTE sgnGfxFlag;
-static int plr_aframe_size = 0;
+static int sgnAFrame = 0;
+#endif
 #ifdef HELLFIRE
 int myplr;
 #else
@@ -251,11 +255,19 @@ PlayerStruct plr[MAX_PLRS] = { 0 };
 #endif
 static int plr_fframe_size = 0;
 static int plr_qframe_size = 0;
+#ifdef HELLFIRE
+static BYTE sgnGfxFlag = 0;
+#endif
 BOOL deathflag = 0;
 static int plr_hframe_size = 0;
 static int plr_bframe_size = 0;
-static BYTE plr_gfx_bflag = 0;
+#ifdef HELLFIRE
 static int plr_sframe_size = 0;
+#endif
+static BYTE plr_gfx_bflag = 0;
+#ifndef HELLFIRE
+static int plr_sframe_size = 0;
+#endif
 int deathdelay = 0;
 static int plr_dframe_size = 0;
 #ifdef HELLFIRE
@@ -552,12 +564,12 @@ void InitPlrGFXMem(int pnum)
 		sgnGfxFlag |= 0x4;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
-			plr_aframe_size = 0x40047;
+			sgnAFrame = 0x40047;
 		} else
 #endif
-		plr_aframe_size = GetPlrGFXSize("AT");
+		sgnAFrame = GetPlrGFXSize("AT");
 	}
-	plr[pnum]._pAData = DiabloAllocPtr(plr_aframe_size);
+	plr[pnum]._pAData = DiabloAllocPtr(sgnAFrame);
 
 	if (!(sgnGfxFlag & 0x8)) { //HIT
 		sgnGfxFlag |= 0x8;
@@ -2326,11 +2338,7 @@ void StartPlayerKill(int pnum, int earflag)
 
 			if (pcurs >= CURSOR_FIRSTITEM) {
 				PlrDeadItem(pnum, &p->HoldItem, 0, 0);
-#ifdef HELLFIRE
-				SetCursor_(CURSOR_HAND);
-#else
 				NewCursor(CURSOR_HAND);
-#endif
 			}
 
 			if (!diablolevel) {
