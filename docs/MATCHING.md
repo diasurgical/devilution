@@ -55,7 +55,12 @@ library for VC4.2) in `vc42lib/` and `vc50lib/`. Hellfire links a `hellfrui.dll`
 [diasurgical/riivaaja](https://github.com/diasurgical/riivaaja) is the build environment; its README explains
 how to build with it, with or without Docker, and how to make a new bundle.
 
-- **The image** (`ghcr.io/diasurgical/riivaaja`): Wine 4.0.3, make and python3, nothing else.
+- **The image** (`ghcr.io/diasurgical/riivaaja`): Wine 8.21, make and python3, nothing else.
+  The Wine version is part of the toolchain: the compilers and linkers call into Wine's own DLLs, so
+  another Wine can give another executable from the same source. Under Wine 4.0.3 VC5 rounds two `double`
+  constants of Hellfire 1.01 (`0.8` and `0.95`) one unit in the last place off, and Alpine 3.22's Wine 10.7
+  gives a release exe that differs all over; Wine 7.8 and 8.21 give the retail one. Before changing the
+  image's Wine, check that every byte-exact release build still is.
 - **The bundle**: the toolchains (VC4.2, VC5 RTM, VC5 SP3, the VC6 parts), cvdump, and the golden set: every
   retail exe as `golden/retail/{diablo,spawn,hellfire}-<version>.exe`, plus the byte-exact 1.09b libraries.
   `bundle.sha256` in riivaaja lists every file with its hash, so any bundle with those files is the same
@@ -151,5 +156,8 @@ Other things that are not source differences:
   (Hellfire's `NetInit`, `diablo_reload_process`).
 - The PDB build doesn't fold identical functions (LINK's `/DEBUG` turns ICF off), so callers of folded
   functions differ in call targets. Adding `/OPT:REF /OPT:ICF` to the PDB link may fix this; untested.
+- The Wine version: a difference in constants or import tables that the source doesn't explain may come
+  from Wine's runtime rather than the compiler (see [riivaaja](#toolchains-riivaaja)). Compare with the
+  image's Wine before looking for a source cause.
 - The PDB link places data differently from the release link; 1.09b's release build is byte-identical
   while its PDB build shows array-end references landing on other globals.
