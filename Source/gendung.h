@@ -54,8 +54,10 @@ extern MICROS dpiece_defs_map_2[MAXDUNX][MAXDUNY];
 extern MICROS dpiece_defs_map_1[MAXDUNX * MAXDUNY];
 extern LEVEL_ARRAY(char, dTransVal);
 extern LEVEL_ARRAY(char, dLight);
+#if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
 extern LEVEL_ARRAY(char, dPreLight);
 extern LEVEL_ARRAY(char, dFlags);
+#endif
 extern LEVEL_ARRAY(char, dPlayer);
 extern LEVEL_ARRAY(LEVEL_INT, dMonster);
 extern LEVEL_ARRAY(char, dDead);
@@ -64,6 +66,10 @@ extern LEVEL_ARRAY(char, dItem);
 extern LEVEL_ARRAY(char, dMissile);
 extern LEVEL_ARRAY(char, dSpecial);
 extern int themeCount;
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+extern LEVEL_ARRAY(char, dPreLight);
+extern LEVEL_ARRAY(char, dFlags);
+#endif
 #if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
 extern THEME_LOC themeLoc[MAXTHEMES];
 #endif

@@ -2794,7 +2794,7 @@ void AddFiremove(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 
 void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
-	int i, pn, k, j, tx, ty;
+	int i, j, k, tx, ty, pn;
 #ifndef HELLFIRE
 	int CrawlNum[6] = { 0, 3, 12, 45, 94, 159 };
 #endif
