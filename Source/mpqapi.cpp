@@ -296,6 +296,9 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi_mpqapi_find_free_block, 0, 0, 0, b)
+#endif
 static int mpqapi_find_free_block(int size, DWORD *block_size)
 {
 	int result;

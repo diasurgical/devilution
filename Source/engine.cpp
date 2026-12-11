@@ -2869,6 +2869,9 @@ DWORD LoadFileWithMem(const char *pszName, BYTE *p)
 	return dwFileLen;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_Cl2ApplyTrans, 0, 0, 0, f)
+#endif
 /**
  * @brief Apply the color swaps to a CL2 sprite
  * @param p CL2 buffer

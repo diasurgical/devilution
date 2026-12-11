@@ -391,6 +391,9 @@ void SaveGame()
 {
 	int j, i;
 	char szName[MAX_PATH];
+#if !defined(HELLFIRE) && VERSION < 105
+	int len;
+#endif
 
 	DWORD dwLen = codec_get_encoded_len(FILEBUFF);
 	BYTE *SaveBuff = DiabloAllocPtr(dwLen);
@@ -531,8 +534,14 @@ void SaveGame()
 	OSave(automapflag);
 	WSave(AutoMapScale);
 	pfile_get_game_name(szName);
+#if !defined(HELLFIRE) && VERSION < 105
+	len = tbuff - SaveBuff;
+	dwLen = codec_get_encoded_len(len);
+	pfile_write_save_file(szName, SaveBuff, len, dwLen);
+#else
 	dwLen = codec_get_encoded_len(tbuff - SaveBuff);
 	pfile_write_save_file(szName, SaveBuff, tbuff - SaveBuff, dwLen);
+#endif
 	mem_free_dbg(SaveBuff);
 	gbValidSaveFile = TRUE;
 	pfile_rename_temp_to_perm();
@@ -545,6 +554,9 @@ void SaveLevel()
 	char szName[MAX_PATH];
 	int dwLen;
 	BYTE *SaveBuff;
+#if !defined(HELLFIRE) && VERSION < 105
+	int len;
+#endif
 
 	if (currlevel == 0)
 		glSeedTbl[0] = GetRndSeed();
@@ -621,8 +633,14 @@ void SaveLevel()
 	}
 
 	GetTempLevelNames(szName);
+#if !defined(HELLFIRE) && VERSION < 105
+	len = tbuff - SaveBuff;
+	dwLen = codec_get_encoded_len(len);
+	pfile_write_save_file(szName, SaveBuff, len, dwLen);
+#else
 	dwLen = codec_get_encoded_len(tbuff - SaveBuff);
 	pfile_write_save_file(szName, SaveBuff, tbuff - SaveBuff, dwLen);
+#endif
 	mem_free_dbg(SaveBuff);
 
 	if (!setlevel)

@@ -2503,6 +2503,9 @@ static void DL2_KnockWalls(int x1, int y1, int x2, int y2)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_DL2_FillVoids, 0, 0, 8, 0)
+#endif
 static BOOL DL2_FillVoids()
 {
 	int yy;

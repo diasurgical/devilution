@@ -2253,6 +2253,9 @@ void PlaceStoreGold(int v)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_StoreSellItem, 0, 0, d, f)
+#endif
 void StoreSellItem()
 {
 	int i, idx, cost;

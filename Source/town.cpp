@@ -1413,6 +1413,9 @@ void T_DrawView(int StartX, int StartY)
 	DrawManaFlask();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(town_SetTownMicros, 0, 0, 0, 3)
+#endif
 /**
  * @brief Build tile columns
  */

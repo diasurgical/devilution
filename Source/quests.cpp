@@ -570,6 +570,9 @@ void DrawWarLord(int x, int y)
 	mem_free_dbg(setp);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_DrawSChamber, 0, 0, a, 0)
+#endif
 void DrawSChamber(int q, int x, int y)
 {
 	int xx;
@@ -905,10 +908,16 @@ void ResyncQuests()
 		for (i = 0; i < nobjects; i++)
 			SyncObjectAnim(objectactive[i]);
 	}
+#if VERSION == 100
+	if (currlevel == quests[Q_BETRAYER]._qlevel
+	    && quests[Q_BETRAYER]._qvar2 == 1
+	    && (quests[Q_BETRAYER]._qactive == QUEST_ACTIVE || quests[Q_BETRAYER]._qactive == QUEST_DONE)) {
+#else
 	if (currlevel == quests[Q_BETRAYER]._qlevel
 	    && !setlevel
 	    && (quests[Q_BETRAYER]._qvar2 == 1 || quests[Q_BETRAYER]._qvar2 >= 3)
 	    && (quests[Q_BETRAYER]._qactive == QUEST_ACTIVE || quests[Q_BETRAYER]._qactive == QUEST_DONE)) {
+#endif
 		quests[Q_BETRAYER]._qvar2 = 2;
 	}
 #endif
@@ -966,6 +975,9 @@ void DrawQuestLog()
 	qspin = (qspin & 7) + 1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_StartQuestlog, 0, 0, 0, d)
+#endif
 void StartQuestlog()
 {
 	DWORD i;

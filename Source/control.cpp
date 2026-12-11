@@ -490,7 +490,7 @@ void DrawSpell()
 	// BUGFIX: Move the next line into the if statement to avoid OOB (SPL_INVALID is -1)
 	tlvl = plr[myplr]._pISplLvlAdd + plr[myplr]._pSplLvl[spl];
 	if (st == RSPLTYPE_SPELL && spl != SPL_INVALID) {
-		if (!CheckSpell(myplr, spl, RSPLTYPE_SPELL, TRUE))
+		if (!CheckSpell(myplr, spl, st, TRUE)) // RSPLTYPE_SPELL
 			st = RSPLTYPE_INVALID;
 		if (tlvl <= 0)
 			st = RSPLTYPE_INVALID;

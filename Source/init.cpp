@@ -321,6 +321,22 @@ static BOOL init_read_test_file(char *pszPath, const char *pszArchive, int dwPri
 	}
 
 	pszDrive = szDrive;
+#if !defined(HELLFIRE) && VERSION < 105
+	while (*pszDrive != '\0') {
+		pszRoot = pszDrive;
+		while (*pszDrive++ != '\0')
+			;
+		if (GetDriveType(pszRoot) == DRIVE_CDROM) {
+			strcpy(pszPath, pszRoot);
+			strcat(pszPath, pszArchive);
+			if (SFileOpenArchive(pszPath, dwPriority, FS_CD, phArchive)) {
+				return TRUE;
+			}
+		}
+	}
+
+	return FALSE;
+#else
 	if (*pszDrive == '\0') {
 		return FALSE;
 	}
@@ -341,6 +357,7 @@ static BOOL init_read_test_file(char *pszPath, const char *pszArchive, int dwPri
 	}
 
 	return TRUE;
+#endif
 }
 
 static HANDLE init_test_access(char *mpq_path, const char *mpq_name, const char *reg_loc, int dwPriority, int fs)

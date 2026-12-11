@@ -5171,6 +5171,9 @@ void SyncOpL1Door(int pnum, int cmd, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_SyncOpL2Door, 0, 0, 3, f)
+#endif
 #ifdef HELLFIRE
 static
 #endif

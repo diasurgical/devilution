@@ -2868,6 +2868,9 @@ void LoadL3Dungeon(const char *sFileName, int vx, int vy)
 	mem_free_dbg(pLevelMap);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_LoadPreL3Dungeon, 0, 0, 0, b)
+#endif
 void LoadPreL3Dungeon(const char *sFileName, int vx, int vy)
 {
 	int i, j, rw, rh;

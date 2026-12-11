@@ -2158,7 +2158,11 @@ void MonstStartKill(int i, int pnum, BOOL sendmsg)
 	Monst = &monster[i];
 	if (pnum >= 0)
 		Monst->mWhoHit |= 1 << pnum;
+#if VERSION == 100
+	if (pnum < MAX_PLRS)
+#else
 	if (pnum < MAX_PLRS && i > MAX_PLRS) /// BUGFIX: i >= MAX_PLRS
+#endif
 		AddPlrMonstExper(Monst->mLevel, Monst->mExp, Monst->mWhoHit);
 	monstkills[Monst->MType->mtype]++;
 	Monst->_mhitpoints = 0;
@@ -6064,6 +6068,9 @@ void ProcessMonsters()
 	DeleteMonsterList();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_FreeMonsters, 0, 0, 3, 0)
+#endif
 void FreeMonsters()
 {
 	int mtype;

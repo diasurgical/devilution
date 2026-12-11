@@ -5012,6 +5012,9 @@ void MI_Manashield(int i)
 	PutMissile(i);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MI_Etherealize, 0, 0, c, 0)
+#endif
 void MI_Etherealize(int i)
 {
 	int src;
@@ -5681,6 +5684,9 @@ void MI_Apoca(int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MI_Wave, 0, 0, 5, e)
+#endif
 void MI_Wave(int i)
 {
 	int sd, nxa, pn, id, dirb, sy, nya, nxb, dira, v2, j;

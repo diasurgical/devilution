@@ -1283,7 +1283,11 @@ void AddPlrMonstExper(int lvl, int exp, char pmask)
 
 void InitPlayer(int pnum, BOOL FirstTime)
 {
+#if !defined(HELLFIRE) && VERSION < 105
+	int i;
+#else
 	DWORD i;
+#endif
 
 	if ((DWORD)pnum >= MAX_PLRS) {
 		app_fatal("InitPlayer: illegal player %d", pnum);
@@ -2576,6 +2580,9 @@ void j_StartPlayerKill(int pnum, int earflag)
 	StartPlayerKill(pnum, earflag);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_RemovePlrMissiles, 0, 1, 0, 0)
+#endif
 void RemovePlrMissiles(int pnum)
 {
 	int i, am;
@@ -2651,6 +2658,9 @@ void StartNewLvl(int pnum, int fom, int lvl)
 		break;
 	case WM_DIABSETLVL:
 		setlvlnum = lvl;
+#if VERSION == 100
+		assert(gbMaxPlayers == 1);
+#endif
 		break;
 	case WM_DIABTWARPUP:
 		plr[myplr].pTownWarps |= 1 << (leveltype - 2);
@@ -4322,7 +4332,11 @@ void ValidatePlayer()
 	__int64 msk;
 	int gt, b, pc, i;
 
+#if VERSION == 100
+	/// BUGFIX: msk is uninitialized, add code `msk = 0;`
+#else
 	msk = 0;
+#endif
 
 	if ((DWORD)myplr >= MAX_PLRS) {
 		app_fatal("ValidatePlayer: illegal player %d", myplr);

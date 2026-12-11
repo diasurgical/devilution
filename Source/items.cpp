@@ -2884,6 +2884,9 @@ int RndUItem(int m)
 	return ril[random_(25, ri)];
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_RndAllItems, 0, 1, e, 0)
+#endif
 int RndAllItems()
 {
 	int i, ri;

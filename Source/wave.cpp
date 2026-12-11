@@ -169,6 +169,9 @@ static int SeekMemFile(MEMFILE *pMemFile, ULONG lDist, DWORD dwMethod)
 	return pMemFile->offset;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(wave_ReadWaveSection, 0, 0, 8, e)
+#endif
 static BOOL ReadWaveSection(MEMFILE *pMemFile, DWORD id, CKINFO *chunk)
 {
 	DWORD hdr[2];

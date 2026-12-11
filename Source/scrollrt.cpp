@@ -151,13 +151,10 @@ static void scrollrt_draw_cursor_back_buffer()
 	src = sgSaveBack;
 	dst = &gpBuffer[SCREENXY(sgdwCursX, sgdwCursY)];
 	i = sgdwCursHgt;
-
-	if (sgdwCursHgt != 0) {
-		while (i--) {
-			memcpy(dst, src, sgdwCursWdt);
-			src += sgdwCursWdt;
-			dst += BUFFER_WIDTH;
-		}
+	while (i--) {
+		memcpy(dst, src, sgdwCursWdt);
+		src += sgdwCursWdt;
+		dst += BUFFER_WIDTH;
 	}
 
 	sgdwOldX = sgdwCursX;
@@ -260,6 +257,9 @@ static void scrollrt_draw_cursor_item()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_DrawMissile, 0, 0, d, f)
+#endif
 /**
  * @brief Render a missile sprites for a given tile
  * @param x dPiece coordinate

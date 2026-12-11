@@ -893,6 +893,9 @@ static void __stdcall multi_handle_events(_SNETEVENT *pEvt)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(multi_multi_event_handler, 0, 0, 1, 5)
+#endif
 static void multi_event_handler(BOOL add)
 {
 	DWORD i;

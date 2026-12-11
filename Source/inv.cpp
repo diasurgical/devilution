@@ -2216,10 +2216,15 @@ void AutoGetItem(int pnum, int ii)
 		dropGoldValue = 0;
 	}
 
+#if VERSION == 100
+	if (dItem[item[ii]._ix][item[ii]._iy] == 0)
+		return;
+#else
 	if (ii != MAXITEMS) {
 		if (dItem[item[ii]._ix][item[ii]._iy] == 0)
 			return;
 	}
+#endif
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 	if (item[ii]._iUid != 0)
@@ -2777,6 +2782,8 @@ PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
 PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
 #elif VERSION == 102
 PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_CheckInvHLight, 0, 0, 3, f)
 #endif
 char CheckInvHLight()
 {
@@ -2970,6 +2977,9 @@ void StartGoldDrop()
 		control_reset_talk();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_UseInvItem, 0, 0, 3, 0)
+#endif
 BOOL UseInvItem(int pnum, int cii)
 {
 	int c, idata;
