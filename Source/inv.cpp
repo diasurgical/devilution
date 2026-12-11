@@ -1030,6 +1030,9 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 	return h._iCurs + CURSOR_FIRSTITEM;
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(inv_CheckInvPaste, 0, 0, 8, 0)
+#endif
 void CheckInvPaste(int pnum, int mx, int my)
 {
 	int i, ii, cn;
@@ -1176,7 +1179,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 #endif
 #if HELLFIRE_VERSION >= 101
 		else if (plr[pnum]._pClass == PC_BARBARIAN)
-			PlaySFX(PS_MAGE13);
+			PlaySFX(PS_WARR13);
 #endif
 #endif
 	}
