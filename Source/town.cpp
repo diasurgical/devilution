@@ -884,7 +884,7 @@ void town_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, in
  */
 void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, int sy, int eflag)
 {
-	int mi, px, py;
+	int px, py, mi;
 	char bv;
 
 	if (dItem[x][y] != 0) {

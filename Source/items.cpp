@@ -1285,12 +1285,12 @@ void CalcPlrStaff(int p)
 void CalcSelfItems(int pnum)
 {
 	int ma, da;
-	ItemStruct *pi;
 	PlayerStruct *p;
 	BOOL changeflag;
 	int sa;
 	BOOL sf;
 	int i;
+	ItemStruct *pi;
 
 	p = &plr[pnum];
 
@@ -1799,8 +1799,7 @@ BOOL GetItemSpace(int x, int y, char inum)
 
 void GetSuperItemSpace(int x, int y, char inum)
 {
-	int xx, yy;
-	int i, j, k;
+	int xx, yy, i, k, j;
 
 	if (!GetItemSpace(x, y, inum)) {
 		for (k = 2; k < 50; k++) {
@@ -1910,9 +1909,9 @@ void GetBookSpell(int i, int lvl)
 void GetStaffPower(int i, int lvl, int bs, BOOL onlygood)
 {
 	char istr[128];
-	int nl, l[256], preidx;
+	int nl, l[256], preidx, j;
 	BOOL addok;
-	int j, tmp;
+	int tmp;
 
 	tmp = random_(15, 10);
 	preidx = -1;
@@ -1965,8 +1964,9 @@ void GetStaffPower(int i, int lvl, int bs, BOOL onlygood)
 
 void GetStaffSpell(int i, int lvl, BOOL onlygood)
 {
-	int l, rv, s, minc, maxc, v, bs;
+	int rv, s, minc, maxc, v, bs;
 	char istr[64];
+	int l;
 
 #ifndef HELLFIRE
 	if (random_(17, 4) == 0) {
@@ -2002,9 +2002,14 @@ void GetStaffSpell(int i, int lvl, BOOL onlygood)
 		strcpy(item[i]._iName, istr);
 		strcpy(item[i]._iIName, istr);
 
+#if VERSION < 108
+		item[i]._iSpell = bs;
+#endif
 		minc = spelldata[bs].sStaffMin;
 		maxc = spelldata[bs].sStaffMax - minc + 1;
+#if VERSION >= 108
 		item[i]._iSpell = bs;
+#endif
 		item[i]._iCharges = minc + random_(19, maxc);
 		item[i]._iMaxCharges = item[i]._iCharges;
 
@@ -3177,10 +3182,10 @@ void CreateItem(int uid, int x, int y)
 	if (numitems < MAXITEMS) {
 		ii = itemavail[0];
 		GetSuperItemSpace(x, y, ii);
-		idx = 0;
 		itemavail[0] = itemavail[MAXITEMS - numitems - 1];
 		itemactive[numitems] = ii;
 
+		idx = 0;
 		while (AllItemsList[idx].iItemId != UniqueItemList[uid].UIItemId) {
 			idx++;
 		}
@@ -5200,8 +5205,7 @@ BOOL PremiumItemOk(int i)
 
 int RndPremiumItem(int minlvl, int maxlvl)
 {
-	int i, ri;
-	int ril[512];
+	int ri, i, ril[512];
 
 	ri = 0;
 	for (i = 1; AllItemsList[i].iLoc != ILOC_INVALID; i++) {

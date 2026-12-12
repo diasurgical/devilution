@@ -113,8 +113,9 @@ PAD_NAMES(themes_TFit_Obj5, 0, 0, e, 1)
 #endif
 BOOL TFit_Obj5(int t)
 {
-	int xp, yp, i, rs, r;
+	int r;
 	BOOL found;
+	int xp, yp, i, rs;
 
 	xp = 0;
 	yp = 0;

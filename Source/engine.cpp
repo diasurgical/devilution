@@ -21,9 +21,9 @@ PAD_NAMES(engine, 0, 0, 1, 0)
 #elif VERSION == 102
 PAD_NAMES(engine, 0, 0, 0, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine, 0, 0, 3, 1)
+PAD_NAMES(engine, 0, 7, 6, 0)
 #elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine, 0, 0, 0, 3)
+PAD_NAMES(engine, 0, c, 1, 0)
 #endif
 
 /** unused */
@@ -102,11 +102,13 @@ void CelBlit(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 {
 	int w;
 
-#if VERSION >= 102
 	assert(pDecodeTo != NULL);
+#if VERSION >= 102
 	if (pDecodeTo == NULL)
 		return;
+#endif
 	assert(pRLEBytes != NULL);
+#if VERSION >= 102
 	if (pRLEBytes == NULL)
 		return;
 #endif
@@ -217,11 +219,13 @@ void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 #endif
 	BYTE *pRLEBytes;
 
-#if VERSION >= 102
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -258,11 +262,13 @@ void CelBlitFrame(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth)
 #endif
 	BYTE *pRLEBytes;
 
-#if VERSION >= 102
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(pBuff != NULL);
+#if VERSION >= 102
 	if (pBuff == NULL)
 		return;
 #endif
@@ -298,11 +304,13 @@ void CelClippedDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int Ce
 	DWORD *pFrameTable;
 	int nDataStart, nDataSize, nDataCap;
 
-#if VERSION >= 102
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -319,14 +327,16 @@ void CelClippedDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int Ce
 		nDataCap = 0;
 	else
 		nDataCap = *(WORD *)&pRLEBytes[CelCap];
-	if (nDataCap)
-		nDataSize = nDataCap - nDataStart;
-	else
+	if (nDataCap != 0) {
+		nDataCap -= nDataStart;
+		nDataSize = nDataCap;
+	} else
 		nDataSize -= nDataStart;
 
+	pRLEBytes += nDataStart;
 	CelBlit(
 	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
-	    pRLEBytes + nDataStart,
+	    pRLEBytes,
 	    nDataSize,
 	    nWidth);
 }
@@ -344,13 +354,15 @@ void CelClippedBlit(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth, int CelSk
 {
 	BYTE *pRLEBytes;
 	DWORD *pFrameTable;
-	int nDataStart, nDataSize, nDataCap;
+	int nDataSize, nDataStart, nDataCap;
 
-#if VERSION >= 102
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(pBuff != NULL);
+#if VERSION >= 102
 	if (pBuff == NULL)
 		return;
 #endif
@@ -367,12 +379,14 @@ void CelClippedBlit(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth, int CelSk
 		nDataCap = 0;
 	else
 		nDataCap = *(WORD *)&pRLEBytes[CelCap];
-	if (nDataCap)
-		nDataSize = nDataCap - nDataStart;
-	else
+	if (nDataCap != 0) {
+		nDataCap -= nDataStart;
+		nDataSize = nDataCap;
+	} else
 		nDataSize -= nDataStart;
 
-	CelBlit(pBuff, pRLEBytes + nDataStart, nDataSize, nWidth);
+	pRLEBytes += nDataStart;
+	CelBlit(pBuff, pRLEBytes, nDataSize, nWidth);
 }
 
 /**
@@ -387,11 +401,13 @@ void CelBlitLight(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 	int w;
 	BYTE *tbl;
 
-#if VERSION >= 102
 	assert(pDecodeTo != NULL);
+#if VERSION >= 102
 	if (pDecodeTo == NULL)
 		return;
+#endif
 	assert(pRLEBytes != NULL);
+#if VERSION >= 102
 	if (pRLEBytes == NULL)
 		return;
 #endif
@@ -550,11 +566,13 @@ void CelBlitLightTrans(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWid
 	BOOL shift;
 	BYTE *tbl;
 
-#if VERSION >= 102
 	assert(pDecodeTo != NULL);
+#if VERSION >= 102
 	if (pDecodeTo == NULL)
 		return;
+#endif
 	assert(pRLEBytes != NULL);
+#if VERSION >= 102
 	if (pRLEBytes == NULL)
 		return;
 #endif
@@ -751,11 +769,13 @@ void CelDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 #endif
 	BYTE *pDecodeTo, *pRLEBytes;
 
-#if VERSION >= 102
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -799,11 +819,13 @@ void CelClippedDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 	BYTE *pRLEBytes, *pDecodeTo;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -854,11 +876,13 @@ void CelClippedBlitLightTrans(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth,
 	BYTE *pRLEBytes;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(pBuff != NULL);
+#if VERSION >= 102
 	if (pBuff == NULL)
 		return;
 #endif
@@ -907,11 +931,13 @@ void CelDrawLightRed(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int C
 	BYTE *pRLEBytes, *dst, *tbl;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -1027,14 +1053,18 @@ void CelBlitSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 {
 	int w;
 
-#if VERSION >= 102
 	assert(pDecodeTo != NULL);
+#if VERSION >= 102
 	if (pDecodeTo == NULL)
 		return;
+#endif
 	assert(pRLEBytes != NULL);
+#if VERSION >= 102
 	if (pRLEBytes == NULL)
 		return;
+#endif
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
 #endif
@@ -1154,11 +1184,13 @@ void CelClippedDrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, in
 	DWORD *pFrameTable;
 	int nDataStart, nDataSize, nDataCap;
 
-#if VERSION >= 102
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -1175,14 +1207,16 @@ void CelClippedDrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, in
 		nDataCap = 0;
 	else
 		nDataCap = *(WORD *)&pRLEBytes[CelCap];
-	if (nDataCap)
-		nDataSize = nDataCap - nDataStart;
-	else
+	if (nDataCap != 0) {
+		nDataCap -= nDataStart;
+		nDataSize = nDataCap;
+	} else
 		nDataSize -= nDataStart;
 
+	pRLEBytes += nDataStart;
 	CelBlitSafe(
 	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
-	    pRLEBytes + nDataStart,
+	    pRLEBytes,
 	    nDataSize,
 	    nWidth);
 }
@@ -1200,13 +1234,15 @@ void CelClippedBlitSafe(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth, int C
 {
 	BYTE *pRLEBytes;
 	DWORD *pFrameTable;
-	int nDataStart, nDataSize, nDataCap;
+	int nDataSize, nDataStart, nDataCap;
 
-#if VERSION >= 102
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(pBuff != NULL);
+#if VERSION >= 102
 	if (pBuff == NULL)
 		return;
 #endif
@@ -1223,12 +1259,14 @@ void CelClippedBlitSafe(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth, int C
 	if (CelCap == 8)
 		nDataCap = 0;
 
-	if (nDataCap)
-		nDataSize = nDataCap - nDataStart;
-	else
+	if (nDataCap != 0) {
+		nDataCap -= nDataStart;
+		nDataSize = nDataCap;
+	} else
 		nDataSize -= nDataStart;
 
-	CelBlitSafe(pBuff, pRLEBytes + nDataStart, nDataSize, nWidth);
+	pRLEBytes += nDataStart;
+	CelBlitSafe(pBuff, pRLEBytes, nDataSize, nWidth);
 }
 
 /**
@@ -1243,14 +1281,18 @@ void CelBlitLightSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidt
 	int w;
 	BYTE *tbl;
 
-#if VERSION >= 102
 	assert(pDecodeTo != NULL);
+#if VERSION >= 102
 	if (pDecodeTo == NULL)
 		return;
+#endif
 	assert(pRLEBytes != NULL);
+#if VERSION >= 102
 	if (pRLEBytes == NULL)
 		return;
+#endif
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
 #endif
@@ -1421,14 +1463,18 @@ void CelBlitLightTransSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int 
 	BOOL shift;
 	BYTE *tbl;
 
-#if VERSION >= 102
 	assert(pDecodeTo != NULL);
+#if VERSION >= 102
 	if (pDecodeTo == NULL)
 		return;
+#endif
 	assert(pRLEBytes != NULL);
+#if VERSION >= 102
 	if (pRLEBytes == NULL)
 		return;
+#endif
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
 #endif
@@ -1634,11 +1680,13 @@ void CelDrawLightSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int 
 	BYTE *pRLEBytes, *pDecodeTo;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -1687,8 +1735,8 @@ void CelClippedBlitLightTransSafe(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWi
 	BYTE *pRLEBytes;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -1737,11 +1785,13 @@ void CelDrawLightRedSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 	BYTE *pRLEBytes, *dst, *tbl;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
 #endif
@@ -1871,11 +1921,13 @@ void CelBlitWidth(BYTE *pBuff, int x, int y, int wdt, BYTE *pCelBuff, int nCel, 
 {
 	BYTE *pRLEBytes, *dst, *end;
 
-#if VERSION >= 102
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(pBuff != NULL);
+#if VERSION >= 102
 	if (pBuff == NULL)
 		return;
 #endif
@@ -1999,11 +2051,13 @@ void CelBlitOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 	int nDataStart, nDataSize, nDataCap, w;
 	BYTE *pRLEBytes, *dst;
 
-#if VERSION >= 102
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
 #endif
@@ -2152,11 +2206,13 @@ void CelBlitOutlineSafe(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
 	int nDataStart, nDataSize, nDataCap, w;
 	BYTE *pRLEBytes, *dst;
 
-#if VERSION >= 102
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(gpBuffer);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
 #endif
@@ -3922,14 +3978,18 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
 	DWORD *pFrameTable;
 	int nDataStart, nDataSize;
 
-#if VERSION >= 102
 	assert(gpBuffer != NULL);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(nCel > 0);
+#if VERSION >= 102
 	if (nCel <= 0)
 		return;
 #endif
@@ -3948,10 +4008,12 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
 	if (!nDataSize)
 		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 
+	nDataSize -= nDataStart;
+	pRLEBytes += nDataStart;
 	Cl2Blit(
 	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
-	    pRLEBytes + nDataStart,
-	    nDataSize - nDataStart,
+	    pRLEBytes,
+	    nDataSize,
 	    nWidth);
 }
 
@@ -3972,14 +4034,18 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 	int nDataStart, nDataSize, nDataCap;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer != NULL);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(nCel > 0);
+#if VERSION >= 102
 	if (nCel <= 0)
 		return;
 #endif
@@ -4000,10 +4066,12 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 	else
 		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 
+	nDataSize -= nDataStart;
+	pRLEBytes += nDataStart;
 	Cl2BlitOutline(
 	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
-	    pRLEBytes + nDataStart,
-	    nDataSize - nDataStart,
+	    pRLEBytes,
+	    nDataSize,
 	    nWidth,
 	    col);
 }
@@ -4025,14 +4093,18 @@ void Cl2DrawLightTbl(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int C
 	BYTE *pRLEBytes, *pDecodeTo;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer != NULL);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(nCel > 0);
+#if VERSION >= 102
 	if (nCel <= 0)
 		return;
 #endif
@@ -4085,14 +4157,18 @@ void Cl2DrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelS
 	BYTE *pRLEBytes, *pDecodeTo;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer != NULL);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(nCel > 0);
+#if VERSION >= 102
 	if (nCel <= 0)
 		return;
 #endif
@@ -4137,14 +4213,18 @@ void Cl2DrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSk
 	DWORD *pFrameTable;
 	int nDataStart, nDataSize;
 
-#if VERSION >= 102
 	assert(gpBuffer != NULL);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(nCel > 0);
+#if VERSION >= 102
 	if (nCel <= 0)
 		return;
 #endif
@@ -4163,10 +4243,12 @@ void Cl2DrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSk
 	if (!nDataSize)
 		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 
+	nDataSize -= nDataStart;
+	pRLEBytes += nDataStart;
 	Cl2BlitSafe(
 	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
-	    pRLEBytes + nDataStart,
-	    nDataSize - nDataStart,
+	    pRLEBytes,
+	    nDataSize,
 	    nWidth);
 }
 
@@ -4188,14 +4270,18 @@ void Cl2DrawOutlineSafe(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
 	int nDataSize;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer != NULL);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(nCel > 0);
+#if VERSION >= 102
 	if (nCel <= 0)
 		return;
 #endif
@@ -4215,10 +4301,12 @@ void Cl2DrawOutlineSafe(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
 		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 
 	glClipY -= BUFFER_WIDTH;
+	nDataSize -= nDataStart;
+	pRLEBytes += nDataStart;
 	Cl2BlitOutlineSafe(
 	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
-	    pRLEBytes + nDataStart,
-	    nDataSize - nDataStart,
+	    pRLEBytes,
+	    nDataSize,
 	    nWidth,
 	    col);
 	glClipY += BUFFER_WIDTH;
@@ -4242,14 +4330,18 @@ void Cl2DrawLightTblSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 	int nSize;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer != NULL);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(nCel > 0);
+#if VERSION >= 102
 	if (nCel <= 0)
 		return;
 #endif
@@ -4302,14 +4394,18 @@ void Cl2DrawLightSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int 
 	BYTE *pRLEBytes, *pDecodeTo;
 	DWORD *pFrameTable;
 
-#if VERSION >= 102
 	assert(gpBuffer != NULL);
+#if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
+#endif
 	assert(pCelBuff != NULL);
+#if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
+#endif
 	assert(nCel > 0);
+#if VERSION >= 102
 	if (nCel <= 0)
 		return;
 #endif

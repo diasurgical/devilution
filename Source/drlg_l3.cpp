@@ -1730,8 +1730,9 @@ static BOOL DRLG_L3PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx,
 
 static void DRLG_L3PlaceRndSet(const BYTE *miniset, int rndper)
 {
-	int sx, sy, sw, sh, xx, yy, ii, kk;
+	int sy, sw, sh, xx, yy, ii, kk;
 	BOOL found;
+	int sx;
 
 	sw = miniset[0];
 	sh = miniset[1];
@@ -2019,7 +2020,7 @@ PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
 #elif VERSION == 102
 PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 4, 8)
+PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 0, 3)
 #endif
 static void DRLG_L3Wood()
 {
@@ -2280,7 +2281,7 @@ BOOL DRLG_L3Anvil()
 
 void FixL3Warp()
 {
-	int j, i;
+	int i, j;
 
 	for (j = 0; j < DMAXY; j++) {
 		for (i = 0; i < DMAXX; i++) {
@@ -2339,6 +2340,9 @@ void DRLG_L3LockRec(int x, int y)
 	DRLG_L3LockRec(x + 1, y);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3Lockout, 0, 0, 3, 1)
+#endif
 BOOL DRLG_L3Lockout()
 {
 	int i, j, t, fx, fy;
@@ -2661,6 +2665,9 @@ static void DRLG_L3(int entry)
 	DRLG_Init_Globals();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3Pass3, 0, 0, 1, 4)
+#endif
 static void DRLG_L3Pass3()
 {
 	int i, j, xx, yy;

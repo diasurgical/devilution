@@ -35,8 +35,13 @@ static BOOL CaptureHdr(HANDLE hFile, short width, short height)
 	Buffer.Encoding = 1;
 	Buffer.BitsPerPixel = 8;
 	Buffer.Xmax = width - 1;
-	Buffer.Ymax = height - 1;
+#if !defined(HELLFIRE) && VERSION < 105
 	Buffer.HDpi = width;
+#endif
+	Buffer.Ymax = height - 1;
+#if defined(HELLFIRE) || VERSION >= 105
+	Buffer.HDpi = width;
+#endif
 	Buffer.VDpi = height;
 	Buffer.NPlanes = 1;
 	Buffer.BytesPerLine = width;

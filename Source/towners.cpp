@@ -411,8 +411,7 @@ void InitDrunk()
 
 void InitCows()
 {
-	int i, dir;
-	int x, y, xo, yo;
+	int y, i, dir, x, xo, yo;
 
 	//if ( pCowCels )
 	//	assertion_failed(300, "C:\\Diablo\\Direct\\towners.cpp", "! pCowCels");

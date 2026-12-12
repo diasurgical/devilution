@@ -17,7 +17,7 @@ DWORD hashtable[5][256] = { 0 };
 
 void Decrypt(DWORD *castBlock, DWORD size, DWORD key)
 {
-	DWORD seed, i;
+	DWORD i, seed;
 
 	seed = 0xEEEEEEEE;
 	i = size >> 2;

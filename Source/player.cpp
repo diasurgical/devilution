@@ -1439,7 +1439,9 @@ void CheckEFlag(int pnum, BOOL flag)
 		bitflags |= pieces->mt[i];
 	}
 
-	if (bitflags | nSolidTable[dPiece[x][y]] | dSpecial[x][y]) {
+	bitflags |= dSpecial[x][y];
+	bitflags |= nSolidTable[dPiece[x][y]];
+	if (bitflags) {
 		plr[pnum]._peflag = 1;
 	} else {
 		plr[pnum]._peflag = 0;
@@ -1458,7 +1460,8 @@ void CheckEFlag(int pnum, BOOL flag)
 		bitflags |= pieces->mt[i];
 	}
 
-	if (bitflags | dSpecial[x][y]) {
+	bitflags |= dSpecial[x][y];
+	if (bitflags) {
 		return;
 	}
 
@@ -1471,7 +1474,8 @@ void CheckEFlag(int pnum, BOOL flag)
 		bitflags |= pieces->mt[i];
 	}
 
-	if (bitflags | dSpecial[x][y]) {
+	bitflags |= dSpecial[x][y];
+	if (bitflags) {
 		plr[pnum]._peflag = 2;
 	}
 }
@@ -1673,7 +1677,7 @@ void PM_ChangeLightOff(int pnum)
 
 void PM_ChangeOffset(int pnum)
 {
-	int py, px;
+	int px, py;
 
 	if ((DWORD)pnum >= MAX_PLRS) {
 		app_fatal("PM_ChangeOffset: illegal player %d", pnum);
@@ -3157,11 +3161,13 @@ BOOL PlrHitMonst(int pnum, int m)
 		maxd = plr[pnum]._pIMaxDam;
 		dam = random_(5, maxd - mind + 1) + mind;
 		dam += dam * plr[pnum]._pIBonusDam / 100;
-		dam += plr[pnum]._pIBonusDamMod;
 #ifdef HELLFIRE
+		dam += plr[pnum]._pIBonusDamMod;
 		int dam2 = dam << 6;
-#endif
 		dam += plr[pnum]._pDamageMod;
+#else
+		dam += plr[pnum]._pIBonusDamMod + plr[pnum]._pDamageMod;
+#endif
 		if (plr[pnum]._pClass == PC_WARRIOR
 #ifdef HELLFIRE
 #if HELLFIRE_VERSION >= 101
@@ -3188,7 +3194,7 @@ BOOL PlrHitMonst(int pnum, int m)
 			if (phanditype == ITYPE_SWORD) {
 				dam -= dam >> 1;
 			}
-#if defined(HELLFIRE) || VERSION < 105
+#ifdef HELLFIRE
 			else
 #endif
 			    if (phanditype == ITYPE_MACE) {
@@ -3337,6 +3343,15 @@ BOOL PlrHitMonst(int pnum, int m)
 	return rv;
 }
 
+#if VERSION == 104
+PAD_NAMES(player_PlrHitPlr, 0, 0, 0, 1)
+#elif VERSION == 103
+PAD_NAMES(player_PlrHitPlr, 0, 0, e, 0)
+#elif VERSION == 102
+PAD_NAMES(player_PlrHitPlr, 0, 0, 0, 1)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_PlrHitPlr, 0, 1, e, 1)
+#endif
 BOOL PlrHitPlr(int pnum, char p)
 {
 	BOOL rv;
@@ -5165,6 +5180,9 @@ void ModifyPlrVit(int p, int l)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_SetPlayerHitPoints, 0, 0, 0, 9)
+#endif
 void SetPlayerHitPoints(int pnum, int val)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {

@@ -380,7 +380,7 @@ static
 #endif
 void InitRndLocBigObj(int min, int max, int objtype)
 {
-	int i, yp, xp, numobjs;
+	int i, xp, yp, numobjs;
 
 	numobjs = random_(140, max - min) + min;
 	for (i = 0; i < numobjs; i++) {
@@ -484,7 +484,7 @@ static
 #endif
 void AddTortures()
 {
-	int ox, oy;
+	int oy, ox;
 
 	for (oy = 0; oy < MAXDUNY; oy++) {
 		for (ox = 0; ox < MAXDUNX; ox++) {
@@ -510,7 +510,7 @@ static
 #endif
 void AddCandles()
 {
-	int ty, tx;
+	int tx, ty;
 
 	tx = quests[Q_PWATER]._qtx;
 	ty = quests[Q_PWATER]._qty;
@@ -974,8 +974,7 @@ static
 #endif
 void AddStoryBooks()
 {
-	int xp, yp, xx, yy;
-	int cnt;
+	int xp, xx, yp, yy, cnt;
 	DIABOOL done;
 
 	cnt = 0;
@@ -1072,8 +1071,7 @@ static
 #endif
 void AddLazStand()
 {
-	int xp, yp, xx, yy;
-	int cnt;
+	int xp, yp, yy, xx, cnt;
 	DIABOOL found;
 
 	cnt = 0;
@@ -4820,9 +4818,10 @@ static
 #endif
 DIABOOL OperateFountains(int pnum, int i)
 {
-	int prev, add, rnd, cnt;
+	int add, rnd, cnt;
 	DIABOOL applied;
 	BOOL done;
+	int prev;
 
 	applied = FALSE;
 	SetRndSeed(object[i]._oRndSeed);

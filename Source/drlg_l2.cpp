@@ -2782,7 +2782,7 @@ static BOOL DL2_FillVoids()
 
 static BOOL CreateDungeon()
 {
-	int j, nHd, ForceH, nHy2, ForceW, i, nHx1, nHy1, nHx2;
+	int nHd, ForceH, nHy2, ForceW, i, j, nHx1, nHy1, nHx2;
 	BOOL ForceHW;
 
 	ForceW = 0;

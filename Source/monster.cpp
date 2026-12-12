@@ -3374,6 +3374,12 @@ void M_UpdateLeader(int i)
 		app_fatal("M_UpdateLeader: Invalid monster %d", i);
 #endif
 
+#if !defined(HELLFIRE) && VERSION < 105
+	if (monster[i]._uniqtype != 0 && UniqMonst[monster[i]._uniqtype - 1].mUnqAttr & 2) {
+		assert((DWORD)nummonsters <= MAXMONSTERS);
+	}
+#endif
+
 	for (j = 0; j < nummonsters; j++) {
 		ma = monstactive[j];
 		if (monster[ma].leaderflag == 1 && monster[ma].leader == i)
@@ -3385,6 +3391,17 @@ void M_UpdateLeader(int i)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_DoEnding, 0, 1, 1, d)
+#elif VERSION == 103
+PAD_NAMES(monster_DoEnding, 0, 1, 1, c)
+#elif VERSION == 102
+PAD_NAMES(monster_DoEnding, 0, 1, d, d)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_DoEnding, 0, 0, 1, d)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_DoEnding, 0, 2, f, d)
+#endif
 void DoEnding()
 {
 	BOOL bMusicOn;
@@ -3815,8 +3832,9 @@ BOOL M_RoundWalk(int i, int md, int &dir)
 
 void MAI_Zombie(int i)
 {
+	int mx, md, v;
 	MonsterStruct *Monst;
-	int my, mx, md, v;
+	int my;
 
 	if ((DWORD)i >= MAXMONSTERS) {
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -3863,8 +3881,8 @@ void MAI_Zombie(int i)
 
 void MAI_SkelSd(int i)
 {
-	MonsterStruct *Monst;
 	int mx, my, x, y, md;
+	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -4145,9 +4163,10 @@ void MAI_Bat(int i)
 
 void MAI_SkelBow(int i)
 {
-	MonsterStruct *Monst;
-	int my, mx, md, v;
+	int mx, md, v;
 	BOOL walking;
+	MonsterStruct *Monst;
+	int my;
 
 	walking = FALSE;
 	if ((DWORD)i >= MAXMONSTERS)
@@ -4232,9 +4251,8 @@ void MAI_Fat(int i)
 
 void MAI_Sneak(int i)
 {
+	int mx, my, md, dist, v;
 	MonsterStruct *Monst;
-	int mx, my, md;
-	int dist, v;
 
 	if ((DWORD)i >= MAXMONSTERS) {
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -4504,8 +4522,8 @@ void MAI_Round(int i, BOOL special)
 #endif
 	Monst = &monster[i];
 	if (Monst->_mmode == MM_STAND && Monst->_msquelch != 0) {
-		fy = Monst->_menemyy;
 		fx = Monst->_menemyx;
+		fy = Monst->_menemyy;
 		mx = Monst->_mx - fx;
 		my = Monst->_my - fy;
 		md = GetDirection(Monst->_mx, Monst->_my, Monst->_lastx, Monst->_lasty);
@@ -5048,8 +5066,8 @@ void MAI_Golum(int i)
 	_menemy = Monst->_menemy;
 
 	mx = Monst->_mx;
-	my = Monst->_my;
 	_mex = mx - monster[_menemy]._mfutx;
+	my = Monst->_my;
 	_mey = my - monster[_menemy]._mfuty;
 	md = GetDirection(mx, my, monster[_menemy]._mx, monster[_menemy]._my);
 	Monst->_mdir = md;
@@ -5881,8 +5899,9 @@ void DeleteMonsterList()
 
 void ProcessMonsters()
 {
-	int i, mi, mx, my, _menemy;
+	int i, mi, mx, _menemy;
 	BOOL raflag;
+	int my;
 	MonsterStruct *Monst;
 
 	DeleteMonsterList();
@@ -6931,7 +6950,7 @@ BOOL IsGoat(int mt)
 
 int M_SpawnSkel(int x, int y, int dir)
 {
-	int j, i, skeltypes, skel;
+	int skel, i, skeltypes, j;
 
 	j = 0;
 	for (i = 0; i < nummtypes; i++) {
@@ -7025,7 +7044,7 @@ BOOL SpawnSkeleton(int ii, int x, int y)
 
 int PreSpawnSkeleton()
 {
-	int i, skeltypes, j, skel;
+	int skel, i, skeltypes, j;
 
 	j = 0;
 

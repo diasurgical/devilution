@@ -728,8 +728,8 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 	if (monster[m]._mmode == MM_CHARGE)
 		return FALSE;
 
-	mor = monster[m].mMagicRes;
 	mir = missiledata[t].mResist;
+	mor = monster[m].mMagicRes;
 
 	if (mor & IMMUNE_MAGIC && mir == MISR_MAGIC
 	    || mor & IMMUNE_FIRE && mir == MISR_FIRE
@@ -971,7 +971,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 			if (shift == FALSE) {
 
 				dam = (mind << 6) + random_(75, (maxd - mind + 1) << 6);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 107
 				if (m == -1)
 #endif
 					if (plr[pnum]._pIFlags & ISPL_ABSHALFTRAP)
@@ -979,7 +979,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 				dam += (plr[pnum]._pIGetHit << 6);
 			} else {
 				dam = mind + random_(75, maxd - mind + 1);
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 107
 				if (m == -1)
 #endif
 					if (plr[pnum]._pIFlags & ISPL_ABSHALFTRAP)
@@ -1075,6 +1075,17 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 	return FALSE;
 }
 
+#if VERSION == 104
+PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
+#elif VERSION == 103
+PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
+#elif VERSION == 102
+PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1085,7 +1096,7 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 #endif
 )
 {
-	int dam, blk, blkper, hper, hit, resper;
+	int dam, blkper, blk, hper, hit, resper;
 
 #ifdef HELLFIRE
 	*blocked = false;
@@ -2075,7 +2086,7 @@ void missiles_spec_arrow(int mi, int sx, int sy, int dx, int dy, int midir, char
 
 void GetVileMissPos(int mi, int dx, int dy)
 {
-	int xx, yy, j, i, k;
+	int k, xx, yy, j, i;
 
 	for (k = 1; k < 50; k++) {
 		for (j = -k; j <= k; j++) {
@@ -2275,8 +2286,8 @@ void AddTeleport(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 		for (j = (BYTE)CrawlTable[k]; j > 0; j--) {
 #endif
 #if VERSION < 105
-			tx = dx + CrawlTable[pn];
 			ty = dy + CrawlTable[pn + 1];
+			tx = dx + CrawlTable[pn];
 #else
 			tx = dx + CrawlTable[pn - 1];
 			ty = dy + CrawlTable[pn];
@@ -2813,8 +2824,13 @@ void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 #else
 		for (j = (BYTE)CrawlTable[pn]; j > 0; j--) {
 #endif
+#if !defined(HELLFIRE) && VERSION < 105
+			ty = dy + CrawlTable[k];
+			tx = dx + CrawlTable[k - 1];
+#else
 			tx = dx + CrawlTable[k - 1];
 			ty = dy + CrawlTable[k];
+#endif
 			pn = dPiece[tx][ty];
 			if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
 				if (LineClear(sx, sy, tx, ty)) {
@@ -3205,8 +3221,8 @@ void AddHeal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 		plr[id]._pHPBase = plr[id]._pMaxHPBase;
 
 	UseMana(id, SPL_HEAL);
-	missile[mi]._miDelFlag = TRUE;
 	drawhpflag = TRUE;
+	missile[mi]._miDelFlag = TRUE;
 }
 
 #ifdef HELLFIRE
@@ -3582,8 +3598,8 @@ void AddFlame(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	missile[mi]._mirange = missile[mi]._miVar2 + 20;
 	missile[mi]._mlid = AddLight(sx, sy, 1);
 	if (mienemy == TARGET_MONSTERS) {
-		i = random_(79, plr[id]._pLevel) + random_(79, 2);
-		missile[mi]._midam = 8 * i + 16 + ((8 * i + 16) >> 1);
+		missile[mi]._midam = 8 * (random_(79, plr[id]._pLevel) + random_(79, 2)) + 16;
+		missile[mi]._midam += missile[mi]._midam >> 1;
 	} else {
 		missile[mi]._midam = monster[id].mMinDamage + random_(77, monster[id].mMaxDamage - monster[id].mMinDamage + 1);
 	}
@@ -5689,11 +5705,11 @@ PAD_NAMES(missiles_MI_Wave, 0, 0, 5, e)
 #endif
 void MI_Wave(int i)
 {
-	int sd, nxa, pn, id, dirb, sy, nya, nxb, dira, v2, j;
+	int dira, v2, j;
 	BOOL f1;
 	int nyb;
 	BOOL f2;
-	int v1, sx;
+	int v1, sx, sd, nxa, pn, id, dirb, sy, nya, nxb;
 
 	f1 = FALSE;
 	f2 = FALSE;

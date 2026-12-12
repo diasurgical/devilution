@@ -68,8 +68,8 @@ static BOOL mpqapi_reg_load_modification_time(char *dst, int size)
 	char *pbData;
 	DWORD nbytes_read;
 
-	pszDst = dst;
 	ZeroMemory(dst, size);
+	pszDst = dst;
 #ifdef SPAWN
 	if (!SRegLoadData(gszProgKey, "Audio Playback ", 0, (BYTE *)pszDst, size, &nbytes_read)) {
 #else
@@ -568,9 +568,7 @@ static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, 
 		DWORD len;
 		for (i = 0; i < 4096; i++)
 			mpq_buf[i] -= 86;
-		len = dwLen;
-		if (dwLen >= 4096)
-			len = 4096;
+		len = dwLen < 4096 ? dwLen : 4096;
 		memcpy(mpq_buf, pbData, len);
 		pbData += len;
 		len = PkwareCompress(mpq_buf, len);

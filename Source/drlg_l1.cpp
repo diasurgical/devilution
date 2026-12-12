@@ -1443,7 +1443,7 @@ static void L5drawRoom(int x, int y, int w, int h)
 
 static BOOL L5checkRoom(int x, int y, int width, int height)
 {
-	int j, i;
+	int i, j;
 
 	for (j = 0; j < height; j++) {
 		for (i = 0; i < width; i++) {
@@ -1634,8 +1634,7 @@ static int L5GetArea()
 
 static void L5makeDungeon()
 {
-	int i, j;
-	int i_2, j_2;
+	int i, i_2, j, j_2;
 
 	for (j = 0; j < DMAXY; j++) {
 		for (i = 0; i < DMAXX; i++) {

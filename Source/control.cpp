@@ -484,8 +484,8 @@ void DrawSpell()
 	char spl, st;
 	int tlvl;
 
-	spl = plr[myplr]._pRSpell;
 	st = plr[myplr]._pRSplType;
+	spl = plr[myplr]._pRSpell;
 
 	// BUGFIX: Move the next line into the if statement to avoid OOB (SPL_INVALID is -1)
 	tlvl = plr[myplr]._pISplLvlAdd + plr[myplr]._pSplLvl[spl];
@@ -658,6 +658,9 @@ void SetSpell()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_SetSpeedSpell, 0, 0, 0, 2)
+#endif
 void SetSpeedSpell(int slot)
 {
 	int i;
@@ -2883,6 +2886,9 @@ BOOL control_check_talk_btn()
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_control_release_talk_btn, 0, 0, 1, 9)
+#endif
 void control_release_talk_btn()
 {
 	int p, i, off;

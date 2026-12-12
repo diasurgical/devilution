@@ -224,8 +224,8 @@ DWORD sync_all_monsters(const BYTE *pbBuf, DWORD dwMaxLen)
 
 static void sync_monster(int pnum, const TSyncMonster *p)
 {
-	int i, ndx, md, mdx, mdy;
 	DWORD delta;
+	int i, ndx, md, mdx, mdy;
 
 	ndx = p->_mndx;
 

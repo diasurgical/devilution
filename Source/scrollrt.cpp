@@ -372,11 +372,11 @@ void DrawMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre
  */
 void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre)
 {
-	int mx, my, i;
-	MissileStruct *m;
 	BYTE *pCelBuff;
 	int nCel;
 	DWORD *pFrameTable;
+	int mx, my, i;
+	MissileStruct *m;
 
 	if (dMissile[x][y] == -1) {
 		for (i = 0; i < nummissiles; i++) {
@@ -2789,7 +2789,7 @@ static void DrawGame(int x, int y)
  */
 static void DrawZoom(int x, int y)
 {
-	int sy, nSrcOff, blocks, i, sx, chunks, wdt, nDstOff;
+	int nSrcOff, blocks, i, sx, sy, chunks, wdt, nDstOff;
 
 	ViewDX = ZOOM_WIDTH;
 	ViewDY = ZOOM_HEIGHT - TILE_HEIGHT;

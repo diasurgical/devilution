@@ -679,7 +679,7 @@ PAD_NAMES(quests_DrawBlood, 0, 0, 2, 8)
 #endif
 void DrawBlood(int x, int y)
 {
-	int rw, i, rh, j;
+	int rw, i, j, rh;
 	BYTE *sp, *setp;
 
 	setp = LoadFileInMem("Levels\\L2Data\\Blood2.DUN", NULL);

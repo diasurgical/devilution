@@ -456,7 +456,7 @@ static void L4VertWall(int i, int j, int dy)
 
 static void L4AddWall()
 {
-	int j, i, x, y;
+	int i, j, x, y;
 
 	for (j = 0; j < DMAXY; j++) {
 		for (i = 0; i < DMAXX; i++) {
@@ -1328,8 +1328,8 @@ void DRLG_LoadDiabQuads(BOOL preflag)
 
 static BOOL DRLG_L4PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int ldir)
 {
-	int sx, sy, sw, sh, xx, yy, i, ii, numt, bailcnt;
 	BOOL found;
+	int sx, sy, sw, sh, xx, yy, i, ii, numt, bailcnt;
 
 	sw = miniset[0];
 	sh = miniset[1];

@@ -1003,13 +1003,13 @@ BOOL WeaponAutoPlace(int pnum)
 		if (plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_NONE) {
 			NetSendCmdChItem(TRUE, INVLOC_HAND_LEFT);
 			plr[pnum].InvBody[INVLOC_HAND_LEFT] = plr[pnum].HoldItem;
-			return TRUE;
-		}
-		if (plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_NONE && plr[pnum].InvBody[INVLOC_HAND_LEFT]._iLoc != ILOC_TWOHAND) {
+		} else if (plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_NONE && plr[pnum].InvBody[INVLOC_HAND_LEFT]._iLoc != ILOC_TWOHAND) {
 			NetSendCmdChItem(TRUE, INVLOC_HAND_RIGHT);
 			plr[pnum].InvBody[INVLOC_HAND_RIGHT] = plr[pnum].HoldItem;
-			return TRUE;
+		} else {
+			return FALSE;
 		}
+		return TRUE;
 	} else if (plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_NONE && plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_NONE) {
 		NetSendCmdChItem(TRUE, INVLOC_HAND_LEFT);
 		plr[pnum].InvBody[INVLOC_HAND_LEFT] = plr[pnum].HoldItem;
@@ -1019,6 +1019,15 @@ BOOL WeaponAutoPlace(int pnum)
 	return FALSE;
 }
 
+#if VERSION == 104
+PAD_NAMES(inv_SwapItem, 0, 0, f, e)
+#elif VERSION == 103
+PAD_NAMES(inv_SwapItem, 0, 0, f, e)
+#elif VERSION == 102
+PAD_NAMES(inv_SwapItem, 0, 0, f, e)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_SwapItem, 0, 0, 2, 0)
+#endif
 int SwapItem(ItemStruct *a, ItemStruct *b)
 {
 	ItemStruct h;
@@ -1037,10 +1046,10 @@ void CheckInvPaste(int pnum, int mx, int my)
 {
 	int i, ii, cn;
 	BOOL done;
-	int j, xx, sx;
+	int j, sx;
 	ItemStruct tempitem;
 	BOOL done2h;
-	int r, ig, il, gt, iv, sy, it, yy;
+	int r, ig, il, gt, iv, sy, it, xx, yy;
 
 	SetICursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	i = mx + (icursW >> 1);

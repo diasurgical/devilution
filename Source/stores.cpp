@@ -417,8 +417,9 @@ static void PrintStoreItem(ItemStruct *x, int l, char iclr)
 
 void StoreAutoPlace()
 {
+	int idx, w;
 	BOOL done;
-	int i, h, idx, w;
+	int i, h;
 
 	SetICursor(plr[myplr].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	w = icursW28;
@@ -2109,7 +2110,7 @@ void S_SBuyEnter()
 
 void SmithBuyPItem()
 {
-	int idx, i, xx;
+	int xx, i, idx;
 
 	TakePlrsMoney(plr[myplr].HoldItem._iIvalue);
 	if (plr[myplr].HoldItem._iMagical == ITEM_QUALITY_NORMAL)

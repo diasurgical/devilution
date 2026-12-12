@@ -1390,7 +1390,7 @@ static void PlaySFX_priv(TSFX *pSFX, BOOL loc, int x, int y)
 		return;
 	}
 
-	if (!(pSFX->bFlags & (sfx_STREAM | sfx_MISC)) && pSFX->pSnd != 0 && snd_playing(pSFX->pSnd)) {
+	if (!(pSFX->bFlags & sfx_STREAM) && !(pSFX->bFlags & sfx_MISC) && pSFX->pSnd != 0 && snd_playing(pSFX->pSnd)) {
 		return;
 	}
 
