@@ -4,16 +4,8 @@
  * Implementation of functionality for rendering the town, towners and calling other render routines.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(town, 0, 5, a, 9)
-#elif VERSION == 103
-PAD_NAMES(town, 0, 5, a, 9)
-#elif VERSION == 102
-PAD_NAMES(town, 0, 5, a, 9)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(town, 0, 0, 8, 8)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(town, 0, 1, c, 5)
 #endif
 
 /**
@@ -604,6 +596,9 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(town_town_draw_clipped_e_flag_2, 0, 0, 2, 1)
+#endif
 /**
  * This variant checks for of screen element on the lower screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -1414,7 +1409,7 @@ void T_DrawView(int StartX, int StartY)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(town_SetTownMicros, 0, 0, 0, 3)
+PAD_NAMES(town_SetTownMicros, 0, 0, 0, 2)
 #endif
 /**
  * @brief Build tile columns

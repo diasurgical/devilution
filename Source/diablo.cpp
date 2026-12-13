@@ -6,16 +6,8 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if VERSION == 104
-PAD_NAMES(diablo, 0, 0, 1, c)
-#elif VERSION == 103
-PAD_NAMES(diablo, 0, 0, a, 6)
-#elif VERSION == 102
-PAD_NAMES(diablo, 0, 0, 1, c)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(diablo, 0, 0, 1, 2)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(diablo, 0, 0, 0, 3)
 #endif
 
 /** unused */
@@ -2495,9 +2487,6 @@ void diablo_color_cyc_logic()
 	}
 }
 
-#if VERSION == 103
-PAD_NAMES(diablo_get_plr_mem, 0, 0, 0, 5)
-#endif
 #if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 static PlayerStruct *get_plr_mem(PlayerStruct *p)
 {
@@ -2556,9 +2545,6 @@ static void punish_cheater()
 	scrollrt_draw_game_screen(TRUE);
 }
 
-#if VERSION == 103
-PAD_NAMES(diablo_crypt_plr, 0, 0, 0, 4)
-#endif
 static void crypt_plr(void (*crypt)(DWORD *, DWORD, DWORD))
 {
 	DWORD *p;

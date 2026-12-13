@@ -6,20 +6,8 @@
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(objects, 0, 0, 0, 4)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(objects, 0, 0, e, c)
-#elif VERSION == 105
-PAD_NAMES(objects, 0, 2, 1, 6)
-#elif VERSION == 104
-PAD_NAMES(objects, 0, 1, 8, 8)
-#elif VERSION == 103
-PAD_NAMES(objects, 0, 1, 8, 8)
-#elif VERSION == 102
-PAD_NAMES(objects, 0, 1, 8, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects, 0, 0, 1, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects, 0, 1, 0, 2)
+PAD_NAMES(objects, 0, 1, 0, f)
 #endif
 
 /** Specifies the X-coordinate delta between barrels. */
@@ -616,9 +604,6 @@ void InitRndBarrels()
 	}
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_AddL1Objs, 1, 4, 8, 6)
-#endif
 void AddL1Objs(int x1, int y1, int x2, int y2)
 {
 	int pn, i, j;
@@ -738,13 +723,6 @@ DIABOOL WallTrapLocOk(int xp, int yp)
 		return FALSE;
 }
 
-#if VERSION == 104
-PAD_NAMES(objects_AddObjTraps, 0, 7, a, 5)
-#elif VERSION == 103
-PAD_NAMES(objects_AddObjTraps, 0, 3, 6, 8)
-#elif VERSION == 102
-PAD_NAMES(objects_AddObjTraps, 0, 3, 6, 8)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -970,9 +948,6 @@ void AddNakrulGate();
 void AddNakrulBook(int a1, int a2, int a3);
 #endif
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_AddStoryBooks, 0, 0, 0, f)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1806,9 +1781,6 @@ void AddTorturedBody(int i)
 	object[i]._oPreFlag = TRUE;
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(objects_GetRndObjLoc, 0, 0, 1, 0)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1959,7 +1931,7 @@ void AddCryptObject(int i, int a2)
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_AddObject, 1, 0, f, 1)
+PAD_NAMES(objects_AddObject, 0, 0, d, 0)
 #endif
 void AddObject(int ot, int ox, int oy)
 {
@@ -2222,11 +2194,6 @@ void Obj_Sarc(int i)
 		object[i]._oAnimFlag = 0;
 }
 
-#if VERSION == 104
-PAD_NAMES(objects_ActivateTrapLine, 0, 8, d, 0)
-#elif VERSION == 102
-PAD_NAMES(objects_ActivateTrapLine, 0, 1, 0, 1)
-#endif
 void ActivateTrapLine(int ttype, int tid)
 {
 	int i, oi;
@@ -2579,9 +2546,6 @@ void ObjSetMini(int x, int y, int v)
 	ObjSetMicro(xx + 1, yy + 1, v4);
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_ObjL1Special, 0, 0, 1, f)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -3226,9 +3190,6 @@ void ObjChangeMap(int x1, int y1, int x2, int y2)
 	}
 }
 
-#if VERSION == 102
-PAD_NAMES(objects_ObjChangeMapResync, 0, 0, 4, 0)
-#endif
 void ObjChangeMapResync(int x1, int y1, int x2, int y2)
 {
 	int i, j;
@@ -3268,9 +3229,6 @@ void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 		OperateL1RDoor(pnum, i, sendflag);
 }
 
-#if VERSION == 102
-PAD_NAMES(objects_OperateLever, 0, 0, d, e)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -5182,7 +5140,7 @@ void SyncOpL1Door(int pnum, int cmd, int i)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_SyncOpL2Door, 0, 0, 3, f)
+PAD_NAMES(objects_SyncOpL2Door, 0, 0, 3, e)
 #endif
 #ifdef HELLFIRE
 static
@@ -5318,11 +5276,6 @@ void SyncOpObject(int pnum, int cmd, int i)
 	}
 }
 
-#if VERSION == 102
-PAD_NAMES(objects_BreakCrux, 0, 0, 1, e)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_BreakCrux, 0, 0, 0, d)
-#endif
 #ifdef HELLFIRE
 static
 #endif

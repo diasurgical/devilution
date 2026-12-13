@@ -4,16 +4,8 @@
  * Implementation of functionality for triggering events when the player enters an area.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(trigs, 0, 6, c, 4)
-#elif VERSION == 103
-PAD_NAMES(trigs, 0, 6, c, 4)
-#elif VERSION == 102
-PAD_NAMES(trigs, 0, 6, c, 4)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(trigs, 1, 2, e, 8)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(trigs, 0, 0, 2, c)
 #endif
 
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the cathedral from town. */
@@ -261,7 +253,7 @@ void InitL2Triggers()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(trigs_InitL3Triggers, 0, 0, b, 0)
+PAD_NAMES(trigs_InitL3Triggers, 0, 0, a, f)
 #endif
 void InitL3Triggers()
 {

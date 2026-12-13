@@ -6,12 +6,6 @@
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(capture, 0, 0, 3, f)
-#elif VERSION == 104
-PAD_NAMES(capture, 0, 0, 0, 7)
-#elif VERSION == 103
-PAD_NAMES(capture, 0, 0, 0, 7)
-#elif VERSION == 102
-PAD_NAMES(capture, 0, 0, 0, 7)
 #endif
 
 static const char szScreenFind[] = "screen??.PCX";

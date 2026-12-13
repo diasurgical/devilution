@@ -6,14 +6,8 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 104
-PAD_NAMES(wave, 0, 0, 2, a)
-#elif VERSION == 103
-PAD_NAMES(wave, 0, 0, 1, 0)
-#elif VERSION == 102
-PAD_NAMES(wave, 0, 0, 3, f)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(wave, 0, 0, 2, 0)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(wave, 0, 2, f, f)
 #endif
 
 static void WGetFileArchive(HANDLE hsFile, DWORD *retries, const char *FileName)

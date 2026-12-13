@@ -4,16 +4,8 @@
  * Implementation of the caves level generation algorithms.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(drlg_l3, 0, 0, 6, 8)
-#elif VERSION == 104
-PAD_NAMES(drlg_l3, 0, 1, 9, 0)
-#elif VERSION == 103
-PAD_NAMES(drlg_l3, 0, 1, 9, 0)
-#elif VERSION == 102
-PAD_NAMES(drlg_l3, 0, 1, 9, 0)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l3, 0, 0, 8, 8)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3, 0, 0, 2, 7)
 #endif
 
 /** unused */
@@ -992,6 +984,9 @@ static void DRLG_L3CreateBlock(int x, int y, int obs, int dir)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3FloorArea, 0, 0, 6, 0)
+#endif
 static void DRLG_L3FloorArea(int x1, int y1, int x2, int y2)
 {
 	int i, j;
@@ -2013,13 +2008,7 @@ void FenceDoorFix()
 	}
 }
 
-#if VERSION == 104
-PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
-#elif VERSION == 103
-PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
-#elif VERSION == 102
-PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 0, 3)
 #endif
 static void DRLG_L3Wood()

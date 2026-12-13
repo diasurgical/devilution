@@ -7,18 +7,8 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(player, 0, 0, 0, a)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(player, 0, 0, 6, b)
-#elif VERSION == 107
-PAD_NAMES(player, 0, 0, 8, 8)
-#elif VERSION == 103
-PAD_NAMES(player, 0, 0, 9, 0)
-#elif VERSION == 102
-PAD_NAMES(player, 0, 0, 9, 9)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player, 0, 0, 8, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(player, 0, c, 9, 8)
+PAD_NAMES(player, 0, 1, a, 0)
 #endif
 
 /** Specifies the X-coordinate delta from the player start location in Tristram. */
@@ -235,7 +225,7 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 #endif
 };
 #endif
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define sgnLFrame sgnLframe
 #define sgnWFrame sgWFrame
@@ -259,7 +249,7 @@ PlayerStruct *plr;
 #elif !defined(HELLFIRE)
 PlayerStruct plr[MAX_PLRS] ZERO;
 #endif
-#if VERSION < 102
+#if VERSION < 105
 /** unused */
 int player_unused;
 /** unused */
@@ -1537,9 +1527,7 @@ BOOL PlrDirOK(int pnum, int dir)
 	return isOk;
 }
 
-#if VERSION == 103
-PAD_NAMES(player_PlrClrTrans, 0, 0, 4, 8)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_PlrClrTrans, 0, 1, 0, 1)
 #endif
 void PlrClrTrans(int x, int y)
@@ -2080,9 +2068,6 @@ void StartSpell(int pnum, int d, int cx, int cy)
 	plr[pnum]._pVar8 = 1;
 }
 
-#if VERSION == 104
-PAD_NAMES(player_FixPlrWalkTags, 0, 0, 0, 7)
-#endif
 void FixPlrWalkTags(int pnum)
 {
 	int pp, pn;
@@ -2222,7 +2207,7 @@ void RespawnDeadItem(ItemStruct *itm, int x, int y)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PlrDeadItem, 0, 3, c, 8)
+PAD_NAMES(player_PlrDeadItem, 0, 0, a, 3)
 #endif
 static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 {
@@ -2602,7 +2587,7 @@ void j_StartPlayerKill(int pnum, int earflag)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_RemovePlrMissiles, 0, 1, 0, 0)
+PAD_NAMES(player_RemovePlrMissiles, 0, 2, 0, 1)
 #endif
 void RemovePlrMissiles(int pnum)
 {
@@ -2830,9 +2815,6 @@ BOOL PM_DoWalk(int pnum)
 	return rv;
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PM_DoWalk2, 0, 0, 4, 8)
-#endif
 /**
  * @brief Movement towards SW, S, and SE
  */
@@ -3363,15 +3345,6 @@ BOOL PlrHitMonst(int pnum, int m)
 	return rv;
 }
 
-#if VERSION == 104
-PAD_NAMES(player_PlrHitPlr, 0, 0, 0, 1)
-#elif VERSION == 103
-PAD_NAMES(player_PlrHitPlr, 0, 0, e, 0)
-#elif VERSION == 102
-PAD_NAMES(player_PlrHitPlr, 0, 0, 0, 1)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PlrHitPlr, 0, 0, e, 1)
-#endif
 BOOL PlrHitPlr(int pnum, char p)
 {
 	BOOL rv;
@@ -3613,11 +3586,6 @@ BOOL PM_DoAttack(int pnum)
 	}
 }
 
-#if VERSION == 103
-PAD_NAMES(player_PM_DoRangeAttack, 0, 2, 6, f)
-#elif VERSION == 102
-PAD_NAMES(player_PM_DoRangeAttack, 0, 0, b, 0)
-#endif
 BOOL PM_DoRangeAttack(int pnum)
 {
 #ifdef HELLFIRE
@@ -5201,7 +5169,7 @@ void ModifyPlrVit(int p, int l)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_SetPlayerHitPoints, 0, 0, 0, 9)
+PAD_NAMES(player_SetPlayerHitPoints, 0, 0, 0, 1)
 #endif
 void SetPlayerHitPoints(int pnum, int val)
 {

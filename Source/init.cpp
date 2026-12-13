@@ -6,11 +6,6 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if VERSION == 104
-PAD_NAMES(init, 0, 0, 0, 1)
-#elif VERSION == 103
-PAD_NAMES(init, 0, 0, 0, 1)
-#endif
 
 const char gszAppName[] = GAME_NAME;
 #ifdef HELLFIRE

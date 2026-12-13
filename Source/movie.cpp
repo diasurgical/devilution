@@ -8,7 +8,7 @@
 
 /** Should the movie continue playing. */
 BYTE movie_playing ZERO;
-#if VERSION < 102
+#if VERSION < 105
 /** unused */
 int movie_unused;
 #endif

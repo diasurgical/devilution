@@ -4,16 +4,8 @@
  * Implementation of functionality for handling town portals.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(portal, 0, 0, 1, 9)
-#elif VERSION == 103
-PAD_NAMES(portal, 0, 0, 1, 9)
-#elif VERSION == 102
-PAD_NAMES(portal, 0, 0, 1, 9)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(portal, 0, 0, 7, 7)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(portal, 0, 0, 1, 3)
 #endif
 
 /** X-coordinate of each players portal in town. */

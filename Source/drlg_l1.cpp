@@ -4,16 +4,8 @@
  * Implementation of the cathedral level generation algorithms.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(drlg_l1, 0, 0, 3, 2)
-#elif VERSION == 104
-PAD_NAMES(drlg_l1, 0, a, 1, c)
-#elif VERSION == 103
-PAD_NAMES(drlg_l1, 0, a, 1, c)
-#elif VERSION == 102
-PAD_NAMES(drlg_l1, 0, a, 1, c)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1, 0, 0, 1, 0)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1, 0, 1, 1, 0)
 #endif
 
 extern const BYTE BSTYPES[206];
@@ -1255,16 +1247,8 @@ void DRLG_Init_Globals()
 	FillMemory(dLight, sizeof(dLight), c);
 }
 
-#if VERSION == 104
-PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, d, 0)
-#elif VERSION == 103
-PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, d, 0)
-#elif VERSION == 102
-PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, d, 0)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, 0, e, f)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, 0, 9, 0)
 #endif
 static void DRLG_InitL1Vals()
 {
@@ -1515,15 +1499,6 @@ static void L5roomGen(int x, int y, int w, int h, int dir)
 	}
 }
 
-#if VERSION == 104
-PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
-#elif VERSION == 103
-PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
-#elif VERSION == 102
-PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1_L5firstRoom, 0, 6, 0, 8)
-#endif
 static void L5firstRoom()
 {
 	int ys, y, ye, xs, xe, x;

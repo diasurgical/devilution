@@ -8,20 +8,8 @@
 #include "../DiabloUI/diabloui.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(msg, 0, f, 3, 6)
-#elif VERSION == 107
-PAD_NAMES(msg, 0, 2, c, a)
-#elif VERSION == 105
-PAD_NAMES(msg, 0, b, 3, 8)
-#elif VERSION == 104
-PAD_NAMES(msg, 0, 0, 0, 1)
-#elif VERSION == 103
-PAD_NAMES(msg, 0, 0, 0, 8)
-#elif VERSION == 102
-PAD_NAMES(msg, 0, 0, b, d)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(msg, 0, 0, c, 9)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg, 0, 0, 0, 4)
 #endif
 
 static DWORD sgdwOwnerWait;
@@ -231,9 +219,6 @@ static BYTE *DeltaExportItem(BYTE *dst, TCmdPItem *src)
 	return dst;
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_DeltaImportItem, 0, 0, 0, c)
-#endif
 static BYTE *DeltaImportItem(BYTE *src, TCmdPItem *dst)
 {
 	for (int i = 0; i < MAXITEMS; i++, dst++) {
@@ -337,9 +322,6 @@ static BYTE *DeltaExportJunk(BYTE *dst)
 	return dst;
 }
 
-#if VERSION == 102
-PAD_NAMES(msg_DeltaImportJunk, 0, 0, 6, 2)
-#endif
 static void DeltaImportJunk(BYTE *src)
 {
 	int i, q;
@@ -560,11 +542,6 @@ void delta_sync_golem(TCmdGolem *pG, int pnum, BYTE bLevel)
 	pD->_mhitpoints = pG->_mhitpoints;
 }
 
-#if VERSION == 103
-PAD_NAMES(msg_delta_leave_sync, 0, 0, 7, 7)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_delta_leave_sync, 0, 0, 0, 1)
-#endif
 void delta_leave_sync(BYTE bLevel)
 {
 	if (gbMaxPlayers == 1)

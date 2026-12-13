@@ -6,11 +6,9 @@
 #ifndef __DIABLO_H__
 #define __DIABLO_H__
 
-#if !defined(HELLFIRE) && VERSION == 100
+#if VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define gbLoadGame gbLoad
-#endif
-#if !defined(SPAWN) && VERSION == 100
 #define cineflag cinemode
 #endif
 

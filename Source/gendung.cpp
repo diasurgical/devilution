@@ -6,22 +6,8 @@
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(gendung, 0, 0, 0, 3)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(gendung, 0, 0, e, 5)
-#elif VERSION == 107
-PAD_NAMES(gendung, 0, 0, 0, 8)
-#elif VERSION == 105
-PAD_NAMES(gendung, 0, 0, c, 9)
-#elif VERSION == 104
-PAD_NAMES(gendung, 0, 0, 4, 8)
-#elif VERSION == 103
-PAD_NAMES(gendung, 0, 0, 4, 8)
-#elif VERSION == 102
-PAD_NAMES(gendung, 0, 0, 4, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(gendung, 1, 0, 6, d)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(gendung, 0, 0, 1, f)
+PAD_NAMES(gendung, 0, 0, 4, c)
 #endif
 
 /**
@@ -704,13 +690,6 @@ void DRLG_InitTrans()
 	TransVal = 1;
 }
 
-#if VERSION == 104
-PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 0)
-#elif VERSION == 103
-PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 0)
-#elif VERSION == 102
-PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 0)
-#endif
 void DRLG_MRectTrans(int x1, int y1, int x2, int y2)
 {
 	int i, j;

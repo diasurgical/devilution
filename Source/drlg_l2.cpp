@@ -4,14 +4,8 @@
  * Implementation of the catacombs level generation algorithms.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(drlg_l2, 0, 0, 6, 5)
-#elif VERSION == 103
-PAD_NAMES(drlg_l2, 0, 0, 6, 5)
-#elif VERSION == 102
-PAD_NAMES(drlg_l2, 0, 0, 6, 5)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2, 0, 0, 5, c)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2, 0, 0, 9, b)
 #endif
 
 /** unused */
@@ -2503,7 +2497,7 @@ static void DL2_KnockWalls(int x1, int y1, int x2, int y2)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2_DL2_FillVoids, 0, 0, 8, 0)
+PAD_NAMES(drlg_l2_DL2_FillVoids, 0, 0, 4, 0)
 #endif
 static BOOL DL2_FillVoids()
 {
@@ -2966,13 +2960,7 @@ static void DRLG_L2Pass3()
 	}
 }
 
-#if VERSION == 104
-PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
-#elif VERSION == 103
-PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
-#elif VERSION == 102
-PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
 #endif
 static void DRLG_L2FTVR(int i, int j, int x, int y, int d)
@@ -3170,13 +3158,7 @@ void L2LockoutFix()
 	}
 }
 
-#if VERSION == 104
-PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
-#elif VERSION == 103
-PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
-#elif VERSION == 102
-PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
 #endif
 void L2DoorFix()

@@ -5,16 +5,8 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 104
-PAD_NAMES(scrollrt, 0, 0, 6, 5)
-#elif VERSION == 103
-PAD_NAMES(scrollrt, 0, 0, 1, 0)
-#elif VERSION == 102
-PAD_NAMES(scrollrt, 0, 0, b, 0)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt, 0, 0, e, f)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt, 0, 0, 0, 1)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt, 0, 1, e, f)
 #endif
 
 // Line numbers of the error reports: SCROLLRT.CPP was 704 lines shorter above DoBlitScreen in 1.00,
@@ -1004,9 +996,6 @@ static void DrawObject(int x, int y, int ox, int oy, BOOL pre, int CelSkip, int 
 	}
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_DrawClippedObject, 0, 0, 2, 7)
-#endif
 /**
  * @brief Render an object sprite, check for overdraw on lower screen
  * @param x dPiece coordinate
@@ -1080,9 +1069,6 @@ static void DrawClippedObject(int x, int y, int ox, int oy, BOOL pre, int CelSki
 
 static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, int dy, BOOL eflag);
 
-#if VERSION == 103
-PAD_NAMES(scrollrt_scrollrt_draw_clipped_e_flag, 0, 0, 7, e)
-#endif
 /**
  * This variant checks for of screen element on the lower screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -1460,9 +1446,6 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 	}
 }
 
-#if VERSION == 103
-PAD_NAMES(scrollrt_scrollrt_draw_lower, 0, 0, 3, 9)
-#endif
 /**
  * @brief Render a row of tiles
  * @param x dPiece coordinate
@@ -2134,9 +2117,6 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 
 static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelCap, int dx, int dy, BOOL eflag);
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_e_flag, 0, 0, 9, a)
-#endif
 /**
  * This variant checks for of screen element on the upper screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls

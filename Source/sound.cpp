@@ -7,18 +7,8 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(sound, 0, 0, 4, 7)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(sound, 0, 0, 0, 1)
-#elif VERSION == 104
-PAD_NAMES(sound, 0, 0, 0, 3)
-#elif VERSION == 103
-PAD_NAMES(sound, 0, 0, 0, b)
-#elif VERSION == 102
-PAD_NAMES(sound, 0, 0, 1, 9)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(sound, 0, 0, 0, c)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(sound, 0, 0, 1, 4)
 #endif
 
 // Line numbers of the error reports: 1.02-1.07's SOUND.CPP was 4 lines shorter above snd_play_snd, and

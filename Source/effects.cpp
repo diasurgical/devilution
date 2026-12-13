@@ -5,18 +5,8 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(effects, 0, 0, 0, 1)
-#elif VERSION == 104
-PAD_NAMES(effects, 0, 2, 2, 0)
-#elif VERSION == 103
-PAD_NAMES(effects, 0, 0, 8, 5)
-#elif VERSION == 102
-PAD_NAMES(effects, 0, 0, 9, 0)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(effects, 0, 0, 2, 4)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(effects, 0, 0, 0, 3)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(effects, 0, 1, 2, 4)
 #endif
 
 extern TSFX *sgpStreamSFX;

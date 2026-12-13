@@ -6,20 +6,8 @@
 #include "../types.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(items, 0, 0, 1, 1)
-#elif VERSION == 107
-PAD_NAMES(items, 0, 0, 1, 3)
-#elif VERSION == 105
-PAD_NAMES(items, 0, 0, 0, 7)
-#elif VERSION == 104
-PAD_NAMES(items, 1, c, b, 0)
-#elif VERSION == 103
-PAD_NAMES(items, 1, c, b, 0)
-#elif VERSION == 102
-PAD_NAMES(items, 1, c, b, 0)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(items, 0, 0, b, 9)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(items, 0, 1, 8, 1)
 #endif
 #ifdef __cplusplus
 extern "C" {
@@ -1740,13 +1728,6 @@ BOOL ItemSpaceOk(int i, int j)
 	return !nSolidTable[dPiece[i][j]];
 }
 
-#if VERSION == 104
-PAD_NAMES(items_GetItemSpace, 0, 0, a, f)
-#elif VERSION == 103
-PAD_NAMES(items_GetItemSpace, 0, 0, a, f)
-#elif VERSION == 102
-PAD_NAMES(items_GetItemSpace, 0, 0, a, f)
-#endif
 BOOL GetItemSpace(int x, int y, char inum)
 {
 	int i, j, rs;
@@ -3028,9 +3009,6 @@ void GetUniqueItem(int i, int uid)
 	item[i]._iCreateInfo |= CF_UNIQUE;
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(items_SpawnUnique, 1, e, 6, 4)
-#endif
 void SpawnUnique(int uid, int x, int y)
 {
 	int ii, itype;
@@ -3522,13 +3500,7 @@ void SpawnQuestItem(int itemid, int x, int y, int randarea, int selflag)
 	}
 }
 
-#if VERSION == 104
-PAD_NAMES(items_SpawnRock, 0, 0, 2, f)
-#elif VERSION == 103
-PAD_NAMES(items_SpawnRock, 0, 0, 2, f)
-#elif VERSION == 102
-PAD_NAMES(items_SpawnRock, 0, 0, 2, f)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(items_SpawnRock, 0, 3, e, f)
 #endif
 void SpawnRock()
@@ -4503,9 +4475,6 @@ void DrawUTextBack()
 #include "asm_trans_rect.inc"
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(items_PrintUString, 0, 0, 4, d)
-#endif
 void PrintUString(int x, int y, BOOL cjustflag, const char *str, int col)
 {
 	int len, width, off, i, k;
@@ -5335,9 +5304,6 @@ void SpawnOnePremium(int i, int plvl)
 	item[0] = holditem;
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(items_SpawnPremium, 0, 0, 3, 8)
-#endif
 #ifdef HELLFIRE
 void SpawnPremium(int pnum)
 #else

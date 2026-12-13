@@ -5,16 +5,8 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 104
-PAD_NAMES(mpqapi, 0, 0, 1, 6)
-#elif VERSION == 103
-PAD_NAMES(mpqapi, 0, 0, 3, c)
-#elif VERSION == 102
-PAD_NAMES(mpqapi, 0, 0, 0, d)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(mpqapi, 0, 1, 7, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(mpqapi, 0, 0, 0, 4)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi, 0, 0, 9, 4)
 #endif
 
 char gszProgKey[] = APP_NAME;
@@ -297,7 +289,7 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(mpqapi_mpqapi_find_free_block, 0, 0, 0, 7)
+PAD_NAMES(mpqapi_mpqapi_find_free_block, 0, 0, 0, 2)
 #endif
 static int mpqapi_find_free_block(int size, DWORD *block_size)
 {

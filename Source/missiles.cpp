@@ -6,22 +6,8 @@
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(missiles, 0, 0, 0, 2)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(missiles, 0, 0, 1, e)
-#elif VERSION == 107
-PAD_NAMES(missiles, 0, 0, 0, 1)
-#elif VERSION == 105
-PAD_NAMES(missiles, 0, 0, 3, 3)
-#elif VERSION == 104
-PAD_NAMES(missiles, 0, 5, e, 8)
-#elif VERSION == 103
-PAD_NAMES(missiles, 0, 5, e, 8)
-#elif VERSION == 102
-PAD_NAMES(missiles, 0, 5, e, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles, 0, 8, 5, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles, 0, 2, d, c)
+PAD_NAMES(missiles, 0, 2, a, e)
 #endif
 
 /** Maps from direction to X-offset. */
@@ -36,7 +22,7 @@ BOOL ManashieldFlag ZERO;
 ChainStruct missilechain[MAXMISSILES] ZERO;
 BOOL MissilePreFlag ZERO;
 int num_chains ZERO;
-#if VERSION < 102
+#if VERSION < 105
 /** unused */
 int misunused;
 #endif
@@ -337,6 +323,9 @@ int FindClosest(int sx, int sy, int rad)
 	return -1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_GetSpellLevel, 0, 1, e, 0)
+#endif
 int GetSpellLevel(int id, int sn)
 {
 	int result;
@@ -352,6 +341,9 @@ int GetSpellLevel(int id, int sn)
 	return result;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_GetDirection8, 0, 3, c, 0)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -487,9 +479,6 @@ void DeleteMissile(int mi, int i)
 		missileactive[i] = missileactive[nummissiles];
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_GetMissileVel, 0, 9, e, c)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -573,13 +562,6 @@ void GetMissilePos(int i)
 	ChangeLightOff(missile[i]._mlid, lx - (dx << 3), ly - (dy << 3));
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(missiles_MoveMissilePos, 0, 1, 5, 7)
-#elif VERSION == 107
-PAD_NAMES(missiles_MoveMissilePos, 0, 0, 7, 1)
-#elif VERSION == 105
-PAD_NAMES(missiles_MoveMissilePos, 0, 0, 0, 1)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1079,15 +1061,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 	return FALSE;
 }
 
-#if VERSION == 104
-PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
-#elif VERSION == 103
-PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
-#elif VERSION == 102
-PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
-#elif defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
 #endif
 #ifdef HELLFIRE
@@ -1461,13 +1435,6 @@ void SetMissDir(int mi, int dir)
 	SetMissAnim(mi, missile[mi]._miAnimType);
 }
 
-#if VERSION == 104
-PAD_NAMES(missiles_LoadMissileGFX, 1, a, 2, 8)
-#elif VERSION == 103
-PAD_NAMES(missiles_LoadMissileGFX, 1, a, 2, 8)
-#elif VERSION == 102
-PAD_NAMES(missiles_LoadMissileGFX, 1, a, 2, 8)
-#endif
 void LoadMissileGFX(BYTE mi)
 {
 	char pszName[256];
@@ -3130,13 +3097,6 @@ void AddGolem(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	UseMana(id, SPL_GOLEM);
 }
 
-#if VERSION == 104
-PAD_NAMES(missiles_AddEtherealize, 0, 0, 2, c)
-#elif VERSION == 103
-PAD_NAMES(missiles_AddEtherealize, 0, 0, 2, c)
-#elif VERSION == 102
-PAD_NAMES(missiles_AddEtherealize, 0, 0, 2, c)
-#endif
 void AddEtherealize(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
@@ -3522,9 +3482,6 @@ void AddBlodboil(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 }
 #endif
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddRepair, 0, 0, 9, f)
-#endif
 void AddRepair(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	missile[mi]._miDelFlag = TRUE;
@@ -4051,9 +4008,6 @@ void MI_SetManashield(int i)
 	ManashieldFlag = TRUE;
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_MI_LArrow, 0, 0, a, a)
-#endif
 void MI_LArrow(int i)
 {
 	int p, mind, maxd, rst;
@@ -4780,9 +4734,6 @@ void mi_light_arrow(int i)
 }
 #endif
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_MI_Lightning, 0, 0, c, 0)
-#endif
 void MI_Lightning(int i)
 {
 	int j;
@@ -5393,8 +5344,6 @@ void MI_Boom(int i)
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(missiles_MI_Rhino, 0, 0, b, 1)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(missiles_MI_Rhino, 0, 0, 4, 0)
 #endif
 void MI_Rhino(int i)
 {

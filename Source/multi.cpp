@@ -8,18 +8,8 @@
 #include "../DiabloUI/diabloui.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(multi, 0, 0, 0, 8)
-#elif VERSION == 107
-PAD_NAMES(multi, 0, 0, 9, a)
-#elif VERSION == 104
-PAD_NAMES(multi, 0, 1, 5, 0)
-#elif VERSION == 103
-PAD_NAMES(multi, 0, 1, 8, 8)
-#elif VERSION == 102
-PAD_NAMES(multi, 0, 0, 8, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi, 0, 0, c, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi, 0, 0, 2, 1)
+PAD_NAMES(multi, 0, 0, b, f)
 #endif
 
 /**
@@ -245,9 +235,6 @@ void multi_send_msg_packet(int pmask, BYTE *src, BYTE len)
 	}
 }
 
-#if VERSION == 102
-PAD_NAMES(multi_multi_mon_seeds, 0, 0, 0, a)
-#endif
 static void multi_mon_seeds()
 {
 #if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 108)
@@ -298,9 +285,6 @@ static void multi_parse_turn(int pnum, int turn)
 	}
 }
 
-#if VERSION == 102
-PAD_NAMES(multi_multi_msg_countdown, 0, 0, 1, 1)
-#endif
 void multi_msg_countdown()
 {
 	int i;

@@ -4,14 +4,8 @@
  * Implementation of player inventory.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(inv, 0, 6, f, 0)
-#elif VERSION == 103
-PAD_NAMES(inv, 0, 6, f, 0)
-#elif VERSION == 102
-PAD_NAMES(inv, 0, 6, f, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv, 0, 5, a, 0)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv, 0, 2, e, 4)
 #endif
 
 /** Specifies the starting inventory slots for placement of 2x2 items. */
@@ -113,7 +107,7 @@ const InvXY InvRect[] = {
 	{ PANEL_LEFT + 408, PANEL_TOP + 33 }  // belt
 	// clang-format on
 };
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION < 105
 // 1.00's name (its place in the .bss order)
 #define sgdwLastTime sgdwLast_Time
 #endif
@@ -1023,14 +1017,8 @@ BOOL WeaponAutoPlace(int pnum)
 	return FALSE;
 }
 
-#if VERSION == 104
-PAD_NAMES(inv_SwapItem, 0, 0, f, e)
-#elif VERSION == 103
-PAD_NAMES(inv_SwapItem, 0, 0, f, e)
-#elif VERSION == 102
-PAD_NAMES(inv_SwapItem, 0, 0, f, e)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_SwapItem, 0, 0, 2, 0)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_SwapItem, 0, 0, f, f)
 #endif
 int SwapItem(ItemStruct *a, ItemStruct *b)
 {
@@ -1871,9 +1859,6 @@ void CheckInvScrn()
 	}
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_CheckItemStats, 0, 0, 5, e)
-#endif
 void CheckItemStats(int pnum)
 {
 	PlayerStruct *p = &plr[pnum];
@@ -2429,13 +2414,6 @@ int FindGetItem(int idx, WORD ci, int iseed)
 	return ii;
 }
 
-#if VERSION == 104
-PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
-#elif VERSION == 103
-PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
-#elif VERSION == 102
-PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
-#endif
 void SyncGetItem(int x, int y, int idx, WORD ci, int iseed)
 {
 	int i, ii;
@@ -2558,6 +2536,7 @@ BOOL TryInvPut()
 	return CanPut(plr[myplr]._px, plr[myplr]._py);
 }
 
+#if VERSION >= 102
 void DrawInvMsg(const char *msg)
 {
 	DWORD dwTicks;
@@ -2568,10 +2547,8 @@ void DrawInvMsg(const char *msg)
 		ErrorPlrMsg(msg);
 	}
 }
-
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_InvPutItem, 1, f, e, 8)
 #endif
+
 int InvPutItem(int pnum, int x, int y)
 {
 	int d, xp, l, yy, j, ii, yp, xx, i;
@@ -2789,13 +2766,7 @@ int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, in
 	return ii;
 }
 
-#if VERSION == 104
-PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
-#elif VERSION == 103
-PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
-#elif VERSION == 102
-PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(inv_CheckInvHLight, 0, 0, 3, f)
 #endif
 char CheckInvHLight()
@@ -2991,7 +2962,7 @@ void StartGoldDrop()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_UseInvItem, 0, 0, 3, 0)
+PAD_NAMES(inv_UseInvItem, 0, 0, 0, e)
 #endif
 BOOL UseInvItem(int pnum, int cii)
 {

@@ -4,6 +4,9 @@
  * Implementation of the hell level generation algorithms.
  */
 #include "all.h"
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4, 0, 1, 0, 0)
+#endif
 
 int diabquad1x;
 int diabquad2x;
@@ -299,13 +302,7 @@ static int L4HWallOk(int i, int j)
 	}
 }
 
-#if VERSION == 104
-PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
-#elif VERSION == 103
-PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
-#elif VERSION == 102
-PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 1, 0)
 #endif
 static int L4VWallOk(int i, int j)
@@ -1086,13 +1083,7 @@ static long GetArea()
 	return rv;
 }
 
-#if VERSION == 104
-PAD_NAMES(drlg_l4_L4drawRoom, 0, 7, a, e)
-#elif VERSION == 103
-PAD_NAMES(drlg_l4_L4drawRoom, 0, 7, a, e)
-#elif VERSION == 102
-PAD_NAMES(drlg_l4_L4drawRoom, 0, 7, a, e)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l4_L4drawRoom, 0, 9, d, 0)
 #endif
 static void L4drawRoom(int x, int y, int width, int height)

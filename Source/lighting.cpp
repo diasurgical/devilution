@@ -4,16 +4,8 @@
  * Implementation of light and vision.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(lighting, 0, 0, 4, 8)
-#elif VERSION == 103
-PAD_NAMES(lighting, 0, 0, 4, 8)
-#elif VERSION == 102
-PAD_NAMES(lighting, 0, 0, 4, 8)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(lighting, 0, 9, 8, 9)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting, 0, a, f, 9)
 #endif
 
 /**
@@ -1182,16 +1174,8 @@ void ChangeLight(int i, int x, int y, int r)
 	dolighting = TRUE;
 }
 
-#if VERSION == 104
-PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
-#elif VERSION == 103
-PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
-#elif VERSION == 102
-PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_ProcessLightList, 0, 0, 3, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_ProcessLightList, 0, 0, 1, 9)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_ProcessLightList, 0, 0, 1, 0)
 #endif
 void ProcessLightList()
 {
@@ -1290,7 +1274,7 @@ void ChangeVisionRadius(int id, int r)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_ChangeVisionXY, 0, 0, 1, 4)
+PAD_NAMES(lighting_ChangeVisionXY, 0, 0, 1, 1)
 #endif
 void ChangeVisionXY(int id, int x, int y)
 {
@@ -1309,9 +1293,6 @@ void ChangeVisionXY(int id, int x, int y)
 	}
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_ProcessVisionList, 0, 0, 1, 3)
-#endif
 void ProcessVisionList()
 {
 	int i;

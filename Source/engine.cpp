@@ -12,18 +12,8 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 105
-PAD_NAMES(engine, 0, 0, 0, d)
-#elif VERSION == 104
-PAD_NAMES(engine, 0, 2, 4, 0)
-#elif VERSION == 103
-PAD_NAMES(engine, 0, 0, 1, 0)
-#elif VERSION == 102
-PAD_NAMES(engine, 0, 0, 0, 8)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine, 0, 0, 6, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine, 0, c, 1, 0)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine, 0, 1, 6, 0)
 #endif
 
 /** unused */
@@ -800,9 +790,6 @@ void CelDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 		CelBlit(pDecodeTo, pRLEBytes, nDataSize, nWidth);
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelClippedDrawLight, 0, 0, 0, 3)
-#endif
 /**
  * @brief Same as CelDrawLight but with the option to skip parts of the top and bottom of the sprite
  * @param sx Back buffer coordinate
@@ -858,8 +845,6 @@ void CelClippedDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, 9, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, c, 3)
 #endif
 /**
  * @brief Same as CelBlitLightTrans but with the option to skip parts of the top and bottom of the sprite
@@ -1717,11 +1702,6 @@ void CelDrawLightSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int 
 		CelBlitSafe(pDecodeTo, pRLEBytes, nDataSize, nWidth);
 }
 
-#if VERSION == 103
-PAD_NAMES(engine_CelClippedBlitLightTransSafe, 0, 0, a, 0)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelClippedBlitLightTransSafe, 0, 2, a, 0)
-#endif
 /**
  * @brief Same as CelClippedBlitLightTrans but checks for drawing outside the buffer
  * @param pBuff Target buffer
@@ -1906,9 +1886,6 @@ void CelDrawLightRedSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 #endif
 }
 
-#if VERSION == 102
-PAD_NAMES(engine_CelBlitWidth, 0, 3, 2, 8)
-#endif
 /**
  * @brief Blit to a buffer at given coordinates
  * @param pBuff Target buffer
@@ -2189,10 +2166,8 @@ void CelBlitOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 #endif
 }
 
-#if VERSION == 104
-PAD_NAMES(engine_CelBlitOutlineSafe, 0, 1, 3, 0)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelBlitOutlineSafe, 0, 1, c, 0)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelBlitOutlineSafe, 0, 0, b, 0)
 #endif
 /**
  * @brief Same as CelBlitOutline but checks for drawing outside the buffer
@@ -2868,9 +2843,6 @@ void mem_free_dbg(void *p)
 	}
 }
 
-#if VERSION == 103
-PAD_NAMES(engine_LoadFileInMem, 0, 0, 4, 0)
-#endif
 /**
  * @brief Load a file into a buffer
  * @param pszName Path of file
@@ -4080,9 +4052,6 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 	    col);
 }
 
-#if defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 2, 0)
-#endif
 /**
  * @brief Blit CL2 sprite, and apply a given lighting, to the back buffer at the given coordianates
  * @param sx Back buffer coordinate

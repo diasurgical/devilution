@@ -5,9 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 104
-PAD_NAMES(dx, 0, 0, 0, 1)
-#elif VERSION == 103
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(dx, 0, 0, 0, 1)
 #endif
 

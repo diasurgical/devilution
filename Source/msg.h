@@ -6,7 +6,7 @@
 #ifndef __MSG_H__
 #define __MSG_H__
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define dwRecCount gnRecCount
 #define sbLastCmd SBLastCmd

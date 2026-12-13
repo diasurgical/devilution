@@ -4,16 +4,8 @@
  * Implementation of functionality for printing the ingame chat messages.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(plrmsg, 0, 0, 0, 1)
-#elif VERSION == 103
-PAD_NAMES(plrmsg, 0, 0, 0, 1)
-#elif VERSION == 102
-PAD_NAMES(plrmsg, 0, 0, 0, 1)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(plrmsg, 0, 0, 0, 4)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(plrmsg, 0, 0, 9, 5)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(plrmsg, 0, 0, 0, 3)
 #endif
 
 static BYTE plr_msg_slot ZERO;

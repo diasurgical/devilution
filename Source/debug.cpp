@@ -4,16 +4,8 @@
  * Implementation of debug functions.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(debug, 0, 0, 0, 7)
-#elif VERSION == 103
-PAD_NAMES(debug, 0, 0, 0, 7)
-#elif VERSION == 102
-PAD_NAMES(debug, 0, 0, 0, 7)
-#elif !defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(debug, 0, 0, 1, 3)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(debug, 0, 0, 0, 4)
 #endif
 
 #ifdef _DEBUG
@@ -24,7 +16,7 @@ BOOL update_seed_check = FALSE;
 int seed_index ZERO;
 #ifdef HELLFIRE
 int level_seeds[NUMLEVELS + 1] = { 0 };
-#elif VERSION < 102
+#elif VERSION < 105
 int level_seeds[NUMLEVELS + 1];
 #else
 // BUGFIX: seed_desync_index_set writes level_seeds[NUMLEVELS] (1.09b has only NUMLEVELS entries)
@@ -32,7 +24,7 @@ int level_seeds[NUMLEVELS] ZERO;
 #endif
 int seed_table[DEBUGSEEDS] ZERO;
 BYTE *pSquareCel ZERO;
-#if VERSION < 102
+#if VERSION < 105
 /** unused */
 int unused_debug_1;
 #endif
