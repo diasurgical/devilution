@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if VERSION == 104
-PAD_NAMES(interfac, 0, 0, 0, 7)
+PAD_NAMES(interfac, 0, 0, 0, 5)
 #elif VERSION == 103
 PAD_NAMES(interfac, 0, 0, 0, 7)
 #endif

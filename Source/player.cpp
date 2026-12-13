@@ -19,6 +19,8 @@ PAD_NAMES(player, 0, 0, 9, 9)
 PAD_NAMES(player, 0, 0, 8, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(player, 0, c, 9, 8)
+#elif VERSION == 104
+PAD_NAMES(player, 0, 0, 0, 9)
 #endif
 
 /** Specifies the X-coordinate delta from the player start location in Tristram. */
@@ -235,8 +237,8 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 #endif
 };
 #endif
-#if !defined(SPAWN) && VERSION == 100
-// 1.00's names (their place in the .bss order)
+#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
+// 1.00's and 1.04's names (their place in the .bss order)
 #define sgnLFrame sgnLframe
 #define sgnWFrame sgWFrame
 #define sgnGfxFlag sglGfxFlag
@@ -259,7 +261,7 @@ PlayerStruct *plr;
 #elif !defined(HELLFIRE)
 PlayerStruct plr[MAX_PLRS] ZERO;
 #endif
-#if VERSION < 102
+#if VERSION < 102 || VERSION == 104
 /** unused */
 int player_unused;
 /** unused */

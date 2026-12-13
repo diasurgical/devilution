@@ -57,7 +57,9 @@ typedef struct _WSIZE
 } WSIZE, *PWSIZE;
 
 #ifdef __cplusplus
-#if !defined(HELLFIRE) && (!defined(VERSION) || VERSION >= 102)
+// Not in 1.00 or 1.04 (no 0x7F800000 constants in .rdata, nor the 4 bytes per file in .bss; 1.02 and 1.03 look the
+// same, but their PAD_NAMES are tuned with it)
+#if !defined(HELLFIRE) && (!defined(VERSION) || (VERSION >= 102 && VERSION != 104))
 static const unsigned long infinity_bits = 0x7F800000;
 static float sginfinity = *(const float *)&infinity_bits;
 #endif

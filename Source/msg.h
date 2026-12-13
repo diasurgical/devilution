@@ -6,10 +6,13 @@
 #ifndef __MSG_H__
 #define __MSG_H__
 
-#if !defined(SPAWN) && VERSION == 100
-// 1.00's names (their place in the .bss order)
+#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
+// 1.00's and 1.04's names (their place in the .bss order)
 #define dwRecCount gnRecCount
 #define sbLastCmd SBLastCmd
+#endif
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's names (their place in the .bss order)
 #define sgJunk sgJunK
 #define sgpMegaPkt smegapkts
 #endif

@@ -11,7 +11,7 @@ PAD_NAMES(multi, 0, 0, 0, 8)
 #elif VERSION == 107
 PAD_NAMES(multi, 0, 0, 9, a)
 #elif VERSION == 104
-PAD_NAMES(multi, 0, 1, 5, 0)
+PAD_NAMES(multi, 0, 1, 5, c)
 #elif VERSION == 103
 PAD_NAMES(multi, 0, 1, 8, 8)
 #elif VERSION == 102
@@ -54,11 +54,11 @@ static int sglTimeoutStart;
 TBuffer sgLoPriBuf;
 TBuffer sgHiPriBuf;
 static BOOL sgbNetInited = 0;
-#if !defined(HELLFIRE) && VERSION >= 102
+#if !defined(HELLFIRE) && VERSION >= 102 && VERSION != 104
 /** unused */
 int multi_unused ZERO;
 #endif
-#if VERSION >= 102
+#if VERSION >= 102 && VERSION != 104
 int player_state[MAX_PLRS] ZERO;
 #endif
 /**

@@ -13,7 +13,7 @@ PAD_NAMES(missiles, 0, 0, 0, 1)
 #elif VERSION == 105
 PAD_NAMES(missiles, 0, 0, 3, 3)
 #elif VERSION == 104
-PAD_NAMES(missiles, 0, 5, e, 8)
+PAD_NAMES(missiles, 0, 5, e, 7)
 #elif VERSION == 103
 PAD_NAMES(missiles, 0, 5, e, 8)
 #elif VERSION == 102

@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(help, 0, 0, 1, b)
+PAD_NAMES(help, 0, 0, 1, a)
 #elif VERSION == 103
 PAD_NAMES(help, 0, 0, 1, b)
 #elif VERSION == 102
@@ -14,8 +14,8 @@ PAD_NAMES(help, 0, 0, 1, b)
 PAD_NAMES(help, 0, 0, 1, 2)
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
-// 1.00's names (their place in the .bss order)
+#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
+// 1.00's and 1.04's names (their place in the .bss order)
 #define help_select_line help_selectLine
 #define unused_help Unused_help
 #define displayinghelp Displayinghelp
@@ -29,7 +29,7 @@ BOOL helpflag ZERO;
 #ifdef HELLFIRE
 int unused_help2 = 0;
 char help_unused[0x468] = { 0 };
-#elif VERSION < 102
+#elif VERSION < 102 || VERSION == 104
 int unused_help2;
 char help_unused[0x468];
 #else

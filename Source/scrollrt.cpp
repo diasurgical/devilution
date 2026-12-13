@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if VERSION == 104
-PAD_NAMES(scrollrt, 0, 0, 6, 5)
+PAD_NAMES(scrollrt, 0, 0, 5, e)
 #elif VERSION == 103
 PAD_NAMES(scrollrt, 0, 0, 1, 0)
 #elif VERSION == 102

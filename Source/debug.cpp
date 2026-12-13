@@ -24,7 +24,7 @@ BOOL update_seed_check = FALSE;
 int seed_index ZERO;
 #ifdef HELLFIRE
 int level_seeds[NUMLEVELS + 1] = { 0 };
-#elif VERSION < 102
+#elif VERSION < 102 || VERSION == 104
 int level_seeds[NUMLEVELS + 1];
 #else
 // BUGFIX: seed_desync_index_set writes level_seeds[NUMLEVELS] (1.09b has only NUMLEVELS entries)

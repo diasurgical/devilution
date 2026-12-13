@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(portal, 0, 0, 1, 9)
+PAD_NAMES(portal, 0, 0, 1, 8)
 #elif VERSION == 103
 PAD_NAMES(portal, 0, 0, 1, 9)
 #elif VERSION == 102

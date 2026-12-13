@@ -40,3 +40,13 @@ int __stdcall UiSelectGame(int a1, _SNETPROGRAMDATA *client_info, _SNETPLAYERDAT
 int __stdcall UiSelectProvider(int a1, _SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, _SNETVERSIONDATA *file_info, int *type) rInt;
 BOOL __stdcall UiCreatePlayerDescription(_uiheroinfo *info, DWORD mode, char *desc) rBool;
 void __stdcall UiCreateGameCriteria(_uiheroinfo *pInfo, char *str) rVoid;
+
+// Exports no version imports, but the import hints count them: an unknown one sorts between UiInitialize and
+// UiMainMenuDialog, and UiSelectRegion may be UiSetBackgroundBitmap (the same place).
+extern "C" {
+void __stdcall UiInitialize_unknown() rVoid;
+void __stdcall UiOnPaint() rVoid;
+void __stdcall UiSelectRegion() rVoid;
+}
+BOOL __stdcall UiBetaDisclaimer(int a1) rBool;
+BOOL __stdcall UiGetDefaultStats(int pclass, _uidefaultstats *pStats) rBool;

@@ -6,8 +6,8 @@
 #ifndef __DOOM_H__
 #define __DOOM_H__
 
-#if !defined(SPAWN) && VERSION == 100
-// 1.00's name for doomflag (its place in the .bss order)
+#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
+// 1.00's and 1.04's name for doomflag (its place in the .bss order)
 #define doomflag gbDoomflag
 #endif
 

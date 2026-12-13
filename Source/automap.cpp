@@ -11,7 +11,7 @@ PAD_NAMES(automap, 0, 0, 2, e)
 #elif VERSION == 105
 PAD_NAMES(automap, 0, 0, 0, e)
 #elif VERSION == 104
-PAD_NAMES(automap, 0, 0, 1, b)
+PAD_NAMES(automap, 0, 0, 1, a)
 #elif VERSION == 103
 PAD_NAMES(automap, 0, 0, 1, b)
 #elif VERSION == 102

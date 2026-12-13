@@ -7,7 +7,7 @@
 #if defined(HELLFIRE) && HELLFIRE_VERSION == 100
 PAD_NAMES(stores, 0, 0, 3, 0)
 #elif VERSION == 104
-PAD_NAMES(stores, 0, 0, 3, 8)
+PAD_NAMES(stores, 0, 0, 3, 7)
 #elif VERSION == 103
 PAD_NAMES(stores, 0, 0, 3, 8)
 #elif VERSION == 102
@@ -58,8 +58,8 @@ int talker ZERO;
 STextStruct stext[STORE_LINES] ZERO;
 char stextsize ZERO;
 int stextsmax ZERO;
-#if !defined(SPAWN) && VERSION == 100
-// 1.00's name (its place in the .bss order)
+#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
+// 1.00's and 1.04's name (its place in the .bss order)
 #define InStoreFlag inStore_Flag
 #endif
 int InStoreFlag ZERO; /** current frame # for the pentagram selector */

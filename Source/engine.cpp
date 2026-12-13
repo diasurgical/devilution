@@ -15,7 +15,7 @@
 #if VERSION == 105
 PAD_NAMES(engine, 0, 0, 0, d)
 #elif VERSION == 104
-PAD_NAMES(engine, 0, 2, 4, 0)
+PAD_NAMES(engine, 0, 2, 1, a)
 #elif VERSION == 103
 PAD_NAMES(engine, 0, 0, 1, 0)
 #elif VERSION == 102

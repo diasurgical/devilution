@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(inv, 0, 6, f, 0)
+PAD_NAMES(inv, 0, 6, e, f)
 #elif VERSION == 103
 PAD_NAMES(inv, 0, 6, f, 0)
 #elif VERSION == 102
@@ -113,8 +113,8 @@ const InvXY InvRect[] = {
 	{ PANEL_LEFT + 408, PANEL_TOP + 33 }  // belt
 	// clang-format on
 };
-#if !defined(SPAWN) && VERSION == 100
-// 1.00's name (its place in the .bss order)
+#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
+// 1.00's and 1.04's name (its place in the .bss order)
 #define sgdwLastTime sgdwLast_Time
 #endif
 static DWORD sgdwLastTime ZERO; // check name

@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(themes, 0, 4, c, 3)
+PAD_NAMES(themes, 0, 4, e, 2)
 #elif VERSION == 103
 PAD_NAMES(themes, 0, 4, c, 3)
 #elif VERSION == 102

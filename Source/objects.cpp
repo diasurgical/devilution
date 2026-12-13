@@ -11,7 +11,7 @@ PAD_NAMES(objects, 0, 0, e, c)
 #elif VERSION == 105
 PAD_NAMES(objects, 0, 2, 1, 6)
 #elif VERSION == 104
-PAD_NAMES(objects, 0, 1, 8, 8)
+PAD_NAMES(objects, 0, 1, 6, 5)
 #elif VERSION == 103
 PAD_NAMES(objects, 0, 1, 8, 8)
 #elif VERSION == 102

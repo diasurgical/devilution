@@ -6,12 +6,12 @@
 #ifndef __NTHREAD_H__
 #define __NTHREAD_H__
 
-#if !defined(SPAWN) && VERSION == 100
-// 1.00's name (its place in the .bss order)
+#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
+// 1.00's and 1.04's name (its place in the .bss order)
 #define player_state gnPlayer_state
 #endif
 
-#if VERSION < 102
+#if VERSION < 102 || VERSION == 104
 extern int player_state[MAX_PLRS];
 #endif
 extern BYTE gbGameLoopsPerPacket;

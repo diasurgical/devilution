@@ -6,8 +6,8 @@
 #ifndef __CURSOR_H__
 #define __CURSOR_H__
 
-#if !defined(SPAWN) && VERSION == 100
-// 1.00's names (their place in the .bss order)
+#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
+// 1.00's and 1.04's names (their place in the .bss order)
 #define pcursmonst gpcursmonst
 #define pcursinvitem gPcursinvitem
 #define pcursitem sgpcursitem

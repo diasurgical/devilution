@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(drlg_l2, 0, 0, 6, 5)
+PAD_NAMES(drlg_l2, 0, 0, 6, 4)
 #elif VERSION == 103
 PAD_NAMES(drlg_l2, 0, 0, 6, 5)
 #elif VERSION == 102

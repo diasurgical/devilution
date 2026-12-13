@@ -14,7 +14,7 @@ PAD_NAMES(monster, 0, 1, 5, c)
 #elif VERSION == 105
 PAD_NAMES(monster, 0, 0, 1, 2)
 #elif VERSION == 104
-PAD_NAMES(monster, 0, 0, 2, 8)
+PAD_NAMES(monster, 0, 0, 3, 3)
 #elif VERSION == 103
 PAD_NAMES(monster, 0, 8, 3, 0)
 #elif VERSION == 102

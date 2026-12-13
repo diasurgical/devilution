@@ -13,7 +13,7 @@ PAD_NAMES(msg, 0, 2, c, a)
 #elif VERSION == 105
 PAD_NAMES(msg, 0, b, 3, 8)
 #elif VERSION == 104
-PAD_NAMES(msg, 0, 0, 0, 1)
+PAD_NAMES(msg, 0, 0, 0, c)
 #elif VERSION == 103
 PAD_NAMES(msg, 0, 0, 0, 8)
 #elif VERSION == 102

@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(codec, 0, 0, 1, b)
+PAD_NAMES(codec, 0, 0, 1, e)
 #elif VERSION == 103
 PAD_NAMES(codec, 0, 0, 1, b)
 #elif VERSION == 102

@@ -9,7 +9,7 @@
 #if defined(HELLFIRE) && HELLFIRE_VERSION == 100
 PAD_NAMES(pfile, 0, 0, 1, 3)
 #elif VERSION == 104
-PAD_NAMES(pfile, 0, 0, 0, 5)
+PAD_NAMES(pfile, 0, 0, 1, 0)
 #elif VERSION == 103
 PAD_NAMES(pfile, 0, 0, 0, e)
 #elif VERSION == 102

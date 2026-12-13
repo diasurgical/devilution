@@ -14,7 +14,7 @@ PAD_NAMES(pack, 0, 1, 5, b)
 #elif VERSION == 105
 PAD_NAMES(pack, 0, 0, 5, c)
 #elif VERSION == 104
-PAD_NAMES(pack, 0, 0, 0, 9)
+PAD_NAMES(pack, 0, 0, 1, 4)
 #elif VERSION == 103
 PAD_NAMES(pack, 0, 0, 9, 0)
 #elif VERSION == 102

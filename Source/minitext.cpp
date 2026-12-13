@@ -5,6 +5,10 @@
  */
 #include "all.h"
 
+#if VERSION == 104
+PAD_NAMES(minitext, 0, 0, 0, 9)
+#endif
+
 /** Current y position of text in px */
 static int qtexty ZERO;
 /** Pointer to the current text being displayed */

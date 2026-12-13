@@ -300,7 +300,7 @@ static int L4HWallOk(int i, int j)
 }
 
 #if VERSION == 104
-PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
+PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, b)
 #elif VERSION == 103
 PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
 #elif VERSION == 102

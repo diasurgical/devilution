@@ -13,7 +13,7 @@ PAD_NAMES(gendung, 0, 0, 0, 8)
 #elif VERSION == 105
 PAD_NAMES(gendung, 0, 0, c, 9)
 #elif VERSION == 104
-PAD_NAMES(gendung, 0, 0, 4, 8)
+PAD_NAMES(gendung, 0, 0, 4, 7)
 #elif VERSION == 103
 PAD_NAMES(gendung, 0, 0, 4, 8)
 #elif VERSION == 102

@@ -7,7 +7,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if VERSION == 104
-PAD_NAMES(wave, 0, 0, 2, a)
+PAD_NAMES(wave, 0, 0, 3, 5)
 #elif VERSION == 103
 PAD_NAMES(wave, 0, 0, 1, 0)
 #elif VERSION == 102

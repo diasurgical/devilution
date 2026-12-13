@@ -7,7 +7,7 @@
 #if defined(HELLFIRE) && HELLFIRE_VERSION == 100
 PAD_NAMES(drlg_l1, 0, 0, 3, 2)
 #elif VERSION == 104
-PAD_NAMES(drlg_l1, 0, a, 1, c)
+PAD_NAMES(drlg_l1, 0, a, 1, b)
 #elif VERSION == 103
 PAD_NAMES(drlg_l1, 0, a, 1, c)
 #elif VERSION == 102

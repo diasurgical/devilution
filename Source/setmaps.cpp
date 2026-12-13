@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(setmaps, 0, 0, 9, 2)
+PAD_NAMES(setmaps, 0, 0, 9, 1)
 #elif VERSION == 103
 PAD_NAMES(setmaps, 0, 0, 9, 2)
 #elif VERSION == 102

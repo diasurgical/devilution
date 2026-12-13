@@ -5,6 +5,10 @@
  */
 #include "all.h"
 
+#if VERSION == 104
+PAD_NAMES(error, 0, 0, 1, 4)
+#endif
+
 char msgtable[MAX_SEND_STR_LEN] ZERO;
 char msgdelay ZERO;
 char msgflag ZERO;

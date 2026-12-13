@@ -7,7 +7,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 #if VERSION == 104
-PAD_NAMES(diablo, 0, 0, 1, c)
+PAD_NAMES(diablo, 0, 0, 2, 9)
 #elif VERSION == 103
 PAD_NAMES(diablo, 0, 0, a, 6)
 #elif VERSION == 102
@@ -31,7 +31,7 @@ HWND ghMainWnd;
 /** unused */
 #ifdef HELLFIRE
 DWORD sgdwUnused1[6];
-#elif VERSION >= 102
+#elif VERSION >= 102 && VERSION != 104
 DWORD sgdwUnused1[5];
 #endif
 int gnLevelTypeTbl[NUMLEVELS];

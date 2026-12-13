@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(quests, 0, 0, 5, 0)
+PAD_NAMES(quests, 0, 0, 4, f)
 #elif VERSION == 103
 PAD_NAMES(quests, 0, 0, 5, 0)
 #elif VERSION == 102

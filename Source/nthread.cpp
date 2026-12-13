@@ -6,8 +6,8 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-#if VERSION < 102
-// 1.00 keeps it here (multi.cpp uses it)
+#if VERSION < 102 || VERSION == 104
+// 1.00 and 1.04 keep it here (multi.cpp uses it)
 int player_state[MAX_PLRS];
 #endif
 BYTE gbGameLoopsPerPacket;

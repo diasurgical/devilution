@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(gmenu, 0, 0, 0, 4)
+PAD_NAMES(gmenu, 0, 0, 0, 3)
 #elif VERSION == 103
 PAD_NAMES(gmenu, 0, 0, 0, 4)
 #elif VERSION == 102
