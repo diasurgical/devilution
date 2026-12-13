@@ -17,9 +17,9 @@ PAD_NAMES(items, 1, c, b, 0)
 #elif VERSION == 102
 PAD_NAMES(items, 1, c, b, 0)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(items, 0, 0, b, 8)
+PAD_NAMES(items, 0, 0, b, 9)
 #elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(items, 0, 1, 8, 0)
+PAD_NAMES(items, 0, 1, 8, 1)
 #endif
 #ifdef __cplusplus
 extern "C" {
@@ -372,13 +372,17 @@ int itemactive[MAXITEMS];
 int itemavail[MAXITEMS];
 /** unused */
 int tem;
+#if VERSION >= 102
 ItemGetRecordStruct itemgets[MAXITEMS];
+#endif
 BOOL UniqueItemFlag[128];
 ItemStruct curruitem;
 BOOL itemhold[3][3];
 BYTE *itemanims[ITEMTYPES];
 int numitems = 0;
+#if VERSION >= 102
 int gnNumGetRecords = 0;
+#endif
 
 BOOL uitemflag;
 
@@ -3534,7 +3538,7 @@ void SpawnRock()
 	int ostand;
 
 	ostand = FALSE;
-	for (i = 0; i < nobjects && !ostand; i++) {
+	for (i = 0; i < numobjects && !ostand; i++) {
 		ii = objectactive[i];
 		ostand = object[ii]._otype == OBJ_STAND;
 	}
@@ -6222,6 +6226,7 @@ void CreateMagicWeapon(int x, int y, int imisc, int icurs, BOOL sendmsg, BOOL de
 	}
 }
 
+#if VERSION >= 102
 static void NextItemRecord(int i)
 {
 	gnNumGetRecords--;
@@ -6290,3 +6295,4 @@ void PutItemRecord(int nSeed, WORD wCI, int nIndex)
 		}
 	}
 }
+#endif

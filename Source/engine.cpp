@@ -21,7 +21,7 @@ PAD_NAMES(engine, 0, 0, 1, 0)
 #elif VERSION == 102
 PAD_NAMES(engine, 0, 0, 0, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine, 0, 7, 6, 0)
+PAD_NAMES(engine, 0, 0, 6, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(engine, 0, c, 1, 0)
 #endif
@@ -857,7 +857,7 @@ void CelClippedDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, 0, 7)
+PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, 9, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, c, 3)
 #endif
@@ -2191,6 +2191,8 @@ void CelBlitOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 
 #if VERSION == 104
 PAD_NAMES(engine_CelBlitOutlineSafe, 0, 1, 3, 0)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelBlitOutlineSafe, 0, 1, c, 0)
 #endif
 /**
  * @brief Same as CelBlitOutline but checks for drawing outside the buffer

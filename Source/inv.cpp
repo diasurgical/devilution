@@ -113,6 +113,10 @@ const InvXY InvRect[] = {
 	{ PANEL_LEFT + 408, PANEL_TOP + 33 }  // belt
 	// clang-format on
 };
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's name (its place in the .bss order)
+#define sgdwLastTime sgdwLast_Time
+#endif
 static DWORD sgdwLastTime ZERO; // check name
 
 /* data */

@@ -19,8 +19,6 @@ PAD_NAMES(pack, 0, 0, 0, 9)
 PAD_NAMES(pack, 0, 0, 9, 0)
 #elif VERSION == 102
 PAD_NAMES(pack, 0, 0, 1, 1)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(pack, 0, 0, 4, 8)
 #endif
 
 #ifndef HELLFIRE

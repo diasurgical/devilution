@@ -12,7 +12,7 @@ PAD_NAMES(scrollrt, 0, 0, 1, 0)
 #elif VERSION == 102
 PAD_NAMES(scrollrt, 0, 0, b, 0)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt, 0, a, 1, f)
+PAD_NAMES(scrollrt, 0, 0, e, f)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(scrollrt, 0, 0, 0, 1)
 #endif
@@ -623,7 +623,7 @@ static void DrawClippedMonster(int x, int y, int mx, int my, int m, int CelSkip,
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_DrawPlayer, 0, 5, e, 0)
+PAD_NAMES(scrollrt_DrawPlayer, 0, 1, 1, f)
 #endif
 /**
  * @brief Render a player sprite
@@ -921,7 +921,7 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_DrawObject, 0, 4, f, 0)
+PAD_NAMES(scrollrt_DrawObject, 0, 2, 1, 0)
 #endif
 /**
  * @brief Render an object sprite
@@ -1107,7 +1107,7 @@ static void scrollrt_draw_clipped_e_flag(BYTE *pBuff, int x, int y, int sx, int 
 	gnPieceNum = dPiece[x][y];
 	nLVal = dLight[x][y];
 	nTrans = (BYTE)(nTransTable[gnPieceNum] & TransList[dTransVal[x][y]]);
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
 	dst = pBuff;
 	gbPartialTrans = 1;
@@ -1480,7 +1480,7 @@ static void scrollrt_draw_lower(int x, int y, int sx, int sy, int chunks, BOOL e
 
 	/// ASSERT: assert(gpBuffer);
 
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
 	if (eflag) {
 		if ((DWORD)y < MAXDUNY && (DWORD)x < MAXDUNX) {
@@ -1648,7 +1648,7 @@ static void scrollrt_draw_clipped_e_flag_2(BYTE *pBuff, int x, int y, int row, i
 	nLVal = dLight[x][y];
 	dst = &pBuff[BUFFER_WIDTH * TILE_HEIGHT * row];
 	nTrans = (BYTE)(nTransTable[gnPieceNum] & TransList[dTransVal[x][y]]);
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
 	switch (row) {
 	case 0:
@@ -2040,7 +2040,7 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 
 	/// ASSERT: assert(gpBuffer);
 
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 	CelSkip = 2 * row + 2;
 
 	if (eflag) {
@@ -2163,7 +2163,7 @@ static void scrollrt_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap,
 	nLVal = dLight[x][y];
 	dst = pBuff;
 	nTrans = (BYTE)(nTransTable[gnPieceNum] & TransList[dTransVal[x][y]]);
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
 	gbPartialTrans = 1;
 	gdwPNum = pMap->mt[0];
@@ -2535,7 +2535,7 @@ static void scrollrt_draw_upper(int x, int y, int sx, int sy, int chunks, int ro
 
 	/// ASSERT: assert(gpBuffer);
 
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 	CelCap = 2 * row + 2;
 	if (CelCap > 8) {
 		CelCap = 8;

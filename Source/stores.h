@@ -16,7 +16,7 @@ extern int numpremium;
 extern ItemStruct healitem[20];
 extern ItemStruct golditem;
 extern BYTE *pSTextSlidCels;
-extern BYTE *pSPentSpn2Cels;
+extern BYTE *pSTextSpinCels;
 extern int boylevel;
 extern ItemStruct smithitem[SMITH_ITEMS];
 extern int stextdown;

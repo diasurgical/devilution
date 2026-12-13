@@ -14,6 +14,8 @@ PAD_NAMES(pfile, 0, 0, 0, 5)
 PAD_NAMES(pfile, 0, 0, 0, e)
 #elif VERSION == 102
 PAD_NAMES(pfile, 0, 0, 1, 6)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pfile, 0, 0, 0, a)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(pfile, 0, 0, 0, f)
 #endif

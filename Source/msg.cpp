@@ -19,7 +19,7 @@ PAD_NAMES(msg, 0, 0, 0, 8)
 #elif VERSION == 102
 PAD_NAMES(msg, 0, 0, b, d)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg, 0, 1, 5, d)
+PAD_NAMES(msg, 0, 0, c, 9)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(msg, 0, 0, 0, 4)
 #endif
@@ -30,7 +30,7 @@ static int sgnCurrMegaPlayer ZERO;
 static DLevel sgLevels[NUMLEVELS] ZERO;
 static BYTE sbLastCmd ZERO;
 static TMegaPkt *sgpCurrPkt ZERO;
-static BYTE sgRecvBuf[sizeof(DLevel) + 1] ZERO;
+static BYTE sgRcvBuf[sizeof(DLevel) + 1] ZERO;
 static BYTE sgbRecvCmd ZERO;
 static LocalLevel sgLocals[NUMLEVELS] ZERO;
 static DJunk sgJunk ZERO;
@@ -392,7 +392,7 @@ static int msg_comp_level(BYTE *buffer, BYTE *end)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_DeltaExportData, 1, c, a, 4)
+PAD_NAMES(msg_DeltaExportData, 0, 2, 8, 0)
 #endif
 // DeltaSendAllLevels
 void DeltaExportData(int pnum)
@@ -420,10 +420,10 @@ void DeltaExportData(int pnum)
 
 static void DeltaImportData(BYTE cmd, DWORD recv_offset)
 {
-	if (sgRecvBuf[0] != 0)
-		PkwareDecompress(&sgRecvBuf[1], recv_offset, sizeof(sgRecvBuf) - 1);
+	if (sgRcvBuf[0] != 0)
+		PkwareDecompress(&sgRcvBuf[1], recv_offset, sizeof(sgRcvBuf) - 1);
 
-	BYTE *src = &sgRecvBuf[1];
+	BYTE *src = &sgRcvBuf[1];
 	if (cmd == CMD_DLEVEL_JUNK) {
 		DeltaImportJunk(src);
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -487,7 +487,7 @@ static DWORD On_DLEVEL(int pnum, TCmd *pCmd)
 	}
 
 	/// ASSERT: assert(p->wOffset == sgdwRecvOffset);
-	memcpy(&sgRecvBuf[p->wOffset], &p[1], p->wBytes);
+	memcpy(&sgRcvBuf[p->wOffset], &p[1], p->wBytes);
 	sgdwRecvOffset += p->wBytes;
 	return p->wBytes + sizeof(*p);
 }
@@ -762,7 +762,7 @@ void DeltaAddItem(int ii)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 4, 0)
+PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 3, f)
 #endif
 void DeltaSaveLevel()
 {
@@ -936,7 +936,7 @@ void DeltaLoadLevel()
 			}
 		}
 
-		for (i = 0; i < nobjects; i++) {
+		for (i = 0; i < numobjects; i++) {
 			ot = object[objectactive[i]]._otype;
 			if (ot == OBJ_TRAPL || ot == OBJ_TRAPR)
 				Obj_Trap(objectactive[i]);

@@ -5,7 +5,7 @@
  */
 #include "all.h"
 
-static int doom_quest_time ZERO;
+static int doom_questTime ZERO;
 static int doom_stars_drawn ZERO;
 #ifdef HELLFIRE
 static BYTE *pDoomCel;
@@ -94,12 +94,12 @@ void doom_load_graphics()
 		ret = TRUE;
 	return ret;
 #else
-	if (doom_quest_time == 31) {
+	if (doom_questTime == 31) {
 		strcpy(tempstr, "Items\\Map\\MapZDoom.CEL");
-	} else if (doom_quest_time < 10) {
-		sprintf(tempstr, "Items\\Map\\MapZ000%i.CEL", doom_quest_time);
+	} else if (doom_questTime < 10) {
+		sprintf(tempstr, "Items\\Map\\MapZ000%i.CEL", doom_questTime);
 	} else {
-		sprintf(tempstr, "Items\\Map\\MapZ00%i.CEL", doom_quest_time);
+		sprintf(tempstr, "Items\\Map\\MapZ00%i.CEL", doom_questTime);
 	}
 	LoadFileWithMem(tempstr, pDoomCel);
 #endif
@@ -109,7 +109,7 @@ void doom_init()
 {
 #ifdef HELLFIRE
 	if (doom_alloc_cel()) {
-		doom_quest_time = doom_get_frame_from_time() == 31 ? 31 : 0;
+		doom_questTime = doom_get_frame_from_time() == 31 ? 31 : 0;
 		if (doom_load_graphics()) {
 			doomflag = TRUE;
 		} else {
@@ -120,9 +120,9 @@ void doom_init()
 	doomflag = TRUE;
 	doom_alloc_cel();
 	if (doom_get_frame_from_time() == 31)
-		doom_quest_time = 31;
+		doom_questTime = 31;
 	else
-		doom_quest_time = 0;
+		doom_questTime = 0;
 	doom_load_graphics();
 #endif
 }
@@ -145,13 +145,13 @@ void doom_draw()
 		return;
 	}
 #ifndef HELLFIRE
-	if (doom_quest_time != 31) {
+	if (doom_questTime != 31) {
 		doom_stars_drawn++;
 		if (doom_stars_drawn >= 5) {
 			doom_stars_drawn = 0;
-			doom_quest_time++;
-			if (doom_quest_time > doom_get_frame_from_time()) {
-				doom_quest_time = 0;
+			doom_questTime++;
+			if (doom_questTime > doom_get_frame_from_time()) {
+				doom_questTime = 0;
 			}
 			doom_load_graphics();
 		}

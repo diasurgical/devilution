@@ -14,7 +14,7 @@ PAD_NAMES(effects, 0, 0, 8, 5)
 #elif VERSION == 102
 PAD_NAMES(effects, 0, 0, 9, 0)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(effects, 0, 7, 3, 0)
+PAD_NAMES(effects, 0, 0, 2, 4)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(effects, 0, 0, 0, 3)
 #endif
@@ -1197,7 +1197,7 @@ TSFX sgSFX[] = {
 	// clang-format on
 };
 int sfxdelay ZERO;
-int sfxdnum = 0;
+int sfxdnum ZERO;
 /** A handle to the current sound effect playing. */
 static HANDLE sghStream = 0;
 /**

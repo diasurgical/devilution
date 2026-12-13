@@ -6,6 +6,14 @@
 #ifndef __NTHREAD_H__
 #define __NTHREAD_H__
 
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's name (its place in the .bss order)
+#define player_state gnPlayer_state
+#endif
+
+#if VERSION < 102
+extern int player_state[MAX_PLRS];
+#endif
 extern BYTE gbGameLoopsPerPacket;
 extern DWORD gdwMsgLenTbl[MAX_PLRS];
 extern DWORD gdwDeltaBytesSec;

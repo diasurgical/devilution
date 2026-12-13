@@ -8,6 +8,10 @@
 
 /** Should the movie continue playing. */
 BYTE movie_playing ZERO;
+#if VERSION < 102
+/** unused */
+int movie_unused;
+#endif
 /** Should the movie play in a loop. */
 BOOL loop_movie = 0;
 

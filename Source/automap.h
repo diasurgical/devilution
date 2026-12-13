@@ -6,6 +6,21 @@
 #ifndef __AUTOMAP_H__
 #define __AUTOMAP_H__
 
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's names (their place in the .bss order)
+#define AutoMapX automapX
+#define AutoMapY automapY
+#define AmShiftTab sgAmShifttab
+#define AutoMapScale autoMapScale
+#define AutoMapXOfs AutoMapXofs
+#define AutoMapYOfs AutoMapYofs
+#define AmLine64 Amline64
+#define AmLine32 Amline32
+#define AmLine16 Amline16
+#define AmLine8 Amline8
+#define AmLine4 Amline4
+#endif
+
 extern BOOL automapflag;
 extern BOOLEAN automapview[DMAXX][DMAXY];
 extern int AutoMapScale;

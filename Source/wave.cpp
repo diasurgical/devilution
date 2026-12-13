@@ -13,7 +13,7 @@ PAD_NAMES(wave, 0, 0, 1, 0)
 #elif VERSION == 102
 PAD_NAMES(wave, 0, 0, 3, f)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(wave, 0, 0, 0, 2)
+PAD_NAMES(wave, 0, 0, 2, 0)
 #endif
 
 static void WGetFileArchive(HANDLE hsFile, DWORD *retries, const char *FileName)

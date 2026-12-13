@@ -83,9 +83,9 @@ HANDLE hf_opt1_mpqhandle;
 HANDLE hfopt2_archive;
 #endif
 /** Specifies whether the MS Office Shortcut Bar was killed. */
-BOOL gbMomParent;
+BOOL gbMomParent = FALSE;
 /** Stores the previous state of the screensaver. */
-BOOLEAN gbSaveActive;
+BOOLEAN gbSaveActive = FALSE;
 
 /** The current input handler function */
 WNDPROC CurrentProc;

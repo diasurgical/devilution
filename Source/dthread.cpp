@@ -8,7 +8,7 @@
 
 static CCritSect sgMemCrit;
 static unsigned int glpDThreadId ZERO;
-static TMegaPkt *sgpInfoHead ZERO; /* may not be right struct */
+static TMegaPkt *sgpDataQueue ZERO; /* may not be right struct */
 static BOOLEAN dthread_running = 0;
 static HANDLE sghWorkToDoEvent = 0;
 static HANDLE sghThread = INVALID_HANDLE_VALUE;
@@ -22,15 +22,15 @@ static unsigned int __stdcall dthread_handler(void *data)
 	DWORD dwMilliseconds;
 
 	while (dthread_running) {
-		if (!sgpInfoHead && WaitForSingleObject(sghWorkToDoEvent, INFINITE) == WAIT_FAILED) {
+		if (!sgpDataQueue && WaitForSingleObject(sghWorkToDoEvent, INFINITE) == WAIT_FAILED) {
 			error_buf = TraceLastError();
 			app_fatal("dthread4:\n%s", error_buf);
 		}
 
 		sgMemCrit.Enter();
-		pkt = sgpInfoHead;
-		if (sgpInfoHead)
-			sgpInfoHead = sgpInfoHead->pNext;
+		pkt = sgpDataQueue;
+		if (sgpDataQueue)
+			sgpDataQueue = sgpDataQueue->pNext;
 		else
 			ResetEvent(sghWorkToDoEvent);
 		sgMemCrit.Leave();
@@ -60,7 +60,7 @@ void dthread_remove_player(int pnum)
 	TMegaPkt *pkt;
 
 	sgMemCrit.Enter();
-	for (pkt = sgpInfoHead; pkt; pkt = pkt->pNext) {
+	for (pkt = sgpDataQueue; pkt; pkt = pkt->pNext) {
 		if (pkt->dwSpaceLeft == pnum)
 			pkt->dwSpaceLeft = MAX_PLRS;
 	}
@@ -85,7 +85,7 @@ void dthread_send_delta(int pnum, char cmd, void *pbSrc, int dwLen)
 	*(DWORD *)&pkt->data[4] = dwLen;
 	memcpy(&pkt->data[8], pbSrc, dwLen);
 	sgMemCrit.Enter();
-	p = (TMegaPkt *)&sgpInfoHead;
+	p = (TMegaPkt *)&sgpDataQueue;
 	while (p->pNext) {
 		p = p->pNext;
 	}
@@ -140,9 +140,9 @@ void dthread_cleanup()
 	CloseHandle(sghWorkToDoEvent);
 	sghWorkToDoEvent = NULL;
 
-	while (sgpInfoHead) {
-		tmp = sgpInfoHead->pNext;
-		MemFreeDbg(sgpInfoHead);
-		sgpInfoHead = tmp;
+	while (sgpDataQueue) {
+		tmp = sgpDataQueue->pNext;
+		MemFreeDbg(sgpDataQueue);
+		sgpDataQueue = tmp;
 	}
 }

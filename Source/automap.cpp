@@ -31,6 +31,10 @@ static int AutoMapX ZERO;
 static int AutoMapY ZERO;
 /** Specifies whether the automap is enabled. */
 BOOL automapflag ZERO;
+#if VERSION < 102
+/** unused */
+int mapUnused1;
+#endif
 char AmShiftTab[32] ZERO;
 /** Tracks the explored areas of the map. */
 BOOLEAN automapview[DMAXX][DMAXY] ZERO;

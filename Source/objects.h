@@ -7,7 +7,7 @@
 #define __OBJECTS_H__
 
 extern int objectactive[MAXOBJECTS];
-extern int nobjects;
+extern int numobjects;
 extern int objectavail[MAXOBJECTS];
 extern ObjectStruct object[MAXOBJECTS];
 extern BOOL InitObjFlag;

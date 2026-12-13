@@ -856,7 +856,7 @@ void ResyncQuests()
 			    setpc_x + setpc_w + 1,
 			    setpc_y + setpc_h + 1);
 			ObjChangeMapResync(setpc_x, setpc_y, (setpc_w >> 1) + setpc_x + 2, (setpc_h >> 1) + setpc_y - 2);
-			for (i = 0; i < nobjects; i++)
+			for (i = 0; i < numobjects; i++)
 				SyncObjectAnim(objectactive[i]);
 			tren = TransVal;
 			TransVal = 9;
@@ -871,7 +871,7 @@ void ResyncQuests()
 			y = setpc_y;
 			ObjChangeMapResync(x, y, x + setpc_w + 1, y + setpc_h + 1);
 #endif
-			for (i = 0; i < nobjects; i++)
+			for (i = 0; i < numobjects; i++)
 				SyncObjectAnim(objectactive[i]);
 			tren = TransVal;
 			TransVal = 9;
@@ -905,7 +905,7 @@ void ResyncQuests()
 			ObjChangeMapResync(1, 18, 20, 24);
 		if (quests[Q_BETRAYER]._qvar1 >= 7)
 			InitVPTriggers();
-		for (i = 0; i < nobjects; i++)
+		for (i = 0; i < numobjects; i++)
 			SyncObjectAnim(objectactive[i]);
 	}
 #if VERSION == 100
@@ -945,7 +945,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 		off += k;
 	}
 	if (qline == y) {
-		CelDraw(cjustflag ? x + k + 12 + SCREEN_X : x + 12 + SCREEN_X, s + 205, pSPentSpn2Cels, qspin, 12);
+		CelDraw(cjustflag ? x + k + 12 + SCREEN_X : x + 12 + SCREEN_X, s + 205, pSTextSpinCels, qspin, 12);
 	}
 	for (i = 0; i < len; i++) {
 		c = fontframe[gbFontTransTbl[(BYTE)str[i]]];
@@ -956,7 +956,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 		off += fontkern[c] + 1;
 	}
 	if (qline == y) {
-		CelDraw(cjustflag ? x + k + 36 + SCREEN_X : 276 + SCREEN_X - x, s + 205, pSPentSpn2Cels, qspin, 12);
+		CelDraw(cjustflag ? x + k + 36 + SCREEN_X : 276 + SCREEN_X - x, s + 205, pSTextSpinCels, qspin, 12);
 	}
 }
 

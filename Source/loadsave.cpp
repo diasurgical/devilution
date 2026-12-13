@@ -174,7 +174,7 @@ void LoadGame(BOOL firstflag)
 	nummonsters = _nummonsters;
 	numitems = _numitems;
 	nummissiles = _nummissiles;
-	nobjects = _nobjects;
+	numobjects = _nobjects;
 
 	for (i = 0; i < MAXMONSTERS; i++)
 		monstkills[i] = ILoad();
@@ -194,9 +194,9 @@ void LoadGame(BOOL firstflag)
 			objectactive[i] = BLoad();
 		for (i = 0; i < MAXOBJECTS; i++)
 			objectavail[i] = BLoad();
-		for (i = 0; i < nobjects; i++)
+		for (i = 0; i < numobjects; i++)
 			LoadObject(objectactive[i]);
-		for (i = 0; i < nobjects; i++)
+		for (i = 0; i < numobjects; i++)
 			SyncObjectAnim(objectactive[i]);
 
 		numlights = WLoad();
@@ -258,7 +258,7 @@ void LoadGame(BOOL firstflag)
 		}
 		for (j = 0; j < MAXDUNY; j++) {
 			for (i = 0; i < MAXDUNX; i++)
-				dPreLight[i][j] = BLoad();
+				dSaveLight[i][j] = BLoad();
 		}
 		for (j = 0; j < DMAXY; j++) {
 			for (i = 0; i < DMAXX; i++)
@@ -417,7 +417,7 @@ void SaveGame()
 	WSave(nummonsters);
 	WSave(numitems);
 	WSave(nummissiles);
-	WSave(nobjects);
+	WSave(numobjects);
 
 	for (i = 0; i < NUMLEVELS; i++) {
 		ISave(glSeedTbl[i]);
@@ -451,7 +451,7 @@ void SaveGame()
 			BSave(objectactive[i]);
 		for (i = 0; i < MAXOBJECTS; i++)
 			BSave(objectavail[i]);
-		for (i = 0; i < nobjects; i++)
+		for (i = 0; i < numobjects; i++)
 			SaveObject(objectactive[i]);
 
 		WSave(numlights);
@@ -513,7 +513,7 @@ void SaveGame()
 		}
 		for (j = 0; j < MAXDUNY; j++) {
 			for (i = 0; i < MAXDUNX; i++)
-				BSave(dPreLight[i][j]);
+				BSave(dSaveLight[i][j]);
 		}
 		for (j = 0; j < DMAXY; j++) {
 			for (i = 0; i < DMAXX; i++)
@@ -574,7 +574,7 @@ void SaveLevel()
 
 	WSave(nummonsters);
 	WSave(numitems);
-	WSave(nobjects);
+	WSave(numobjects);
 
 	if (leveltype != DTYPE_TOWN) {
 		for (i = 0; i < MAXMONSTERS; i++)
@@ -585,7 +585,7 @@ void SaveLevel()
 			BSave(objectactive[i]);
 		for (i = 0; i < MAXOBJECTS; i++)
 			BSave(objectavail[i]);
-		for (i = 0; i < nobjects; i++)
+		for (i = 0; i < numobjects; i++)
 			SaveObject(objectactive[i]);
 	}
 
@@ -620,7 +620,7 @@ void SaveLevel()
 		}
 		for (j = 0; j < MAXDUNY; j++) {
 			for (i = 0; i < MAXDUNX; i++)
-				BSave(dPreLight[i][j]);
+				BSave(dSaveLight[i][j]);
 		}
 		for (j = 0; j < DMAXY; j++) {
 			for (i = 0; i < DMAXX; i++)
@@ -670,7 +670,7 @@ void LoadLevel()
 
 	nummonsters = WLoad();
 	numitems = WLoad();
-	nobjects = WLoad();
+	numobjects = WLoad();
 
 	if (leveltype != DTYPE_TOWN) {
 		for (i = 0; i < MAXMONSTERS; i++)
@@ -681,9 +681,9 @@ void LoadLevel()
 			objectactive[i] = BLoad();
 		for (i = 0; i < MAXOBJECTS; i++)
 			objectavail[i] = BLoad();
-		for (i = 0; i < nobjects; i++)
+		for (i = 0; i < numobjects; i++)
 			LoadObject(objectactive[i]);
-		for (i = 0; i < nobjects; i++)
+		for (i = 0; i < numobjects; i++)
 			SyncObjectAnim(objectactive[i]);
 	}
 
@@ -718,7 +718,7 @@ void LoadLevel()
 		}
 		for (j = 0; j < MAXDUNY; j++) {
 			for (i = 0; i < MAXDUNX; i++)
-				dPreLight[i][j] = BLoad();
+				dSaveLight[i][j] = BLoad();
 		}
 		for (j = 0; j < DMAXY; j++) {
 			for (i = 0; i < DMAXX; i++)

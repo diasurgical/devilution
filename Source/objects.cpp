@@ -211,11 +211,15 @@ int NaKrulTomeSequence = 0;
 int trapid ZERO;
 int trapdir ZERO;
 BYTE *pObjCels[40] ZERO;
+#if VERSION < 102
+/** Cleared by Obj_Circle instead of sgbMouseDown */
+BYTE gbMouseDown;
+#endif
 char ObjFileList[40] ZERO;
 int objectactive[MAXOBJECTS] ZERO;
 
 /** Specifies the number of active objects. */
-int nobjects ZERO;
+int numobjects ZERO;
 int leverid ZERO;
 /** Maps from book_id to book name. */
 #ifdef HELLFIRE
@@ -292,7 +296,7 @@ void InitObjectGFX()
 		}
 		if (AllObjects[i].otheme != THEME_NONE) {
 			for (j = 0; j < numthemes; j++) {
-				if (themes[j].ttype == AllObjects[i].otheme)
+				if (theme[j].ttype == AllObjects[i].otheme)
 					fileload[AllObjects[i].ofindex] = TRUE;
 			}
 		}
@@ -464,7 +468,7 @@ void ClrAllObjects()
 		object[i]._oVar4 = 0;
 	}
 #endif
-	nobjects = 0;
+	numobjects = 0;
 	for (i = 0; i < MAXOBJECTS; i++) {
 		objectavail[i] = i;
 #ifndef HELLFIRE
@@ -1342,10 +1346,10 @@ void DeleteObject_(int oi, int i)
 	ox = object[oi]._ox;
 	oy = object[oi]._oy;
 	dObject[ox][oy] = 0;
-	objectavail[MAXOBJECTS - nobjects] = oi;
-	nobjects--;
-	if (nobjects > 0 && i != nobjects)
-		objectactive[i] = objectactive[nobjects];
+	objectavail[MAXOBJECTS - numobjects] = oi;
+	numobjects--;
+	if (numobjects > 0 && i != numobjects)
+		objectactive[i] = objectactive[numobjects];
 }
 
 #ifdef HELLFIRE
@@ -1839,7 +1843,7 @@ void AddMushPatch()
 	int i;
 	int y, x;
 
-	if (nobjects < MAXOBJECTS) {
+	if (numobjects < MAXOBJECTS) {
 		i = objectavail[0];
 		GetRndObjLoc(5, x, y);
 		dObject[x + 1][y + 1] = -1 - i;
@@ -1862,17 +1866,17 @@ void AddCryptBook(int ot, int v2, int ox, int oy)
 {
 	int oi;
 
-	if (nobjects >= MAXOBJECTS)
+	if (numobjects >= MAXOBJECTS)
 		return;
 
 	oi = objectavail[0];
-	objectavail[0] = objectavail[MAXOBJECTS - 1 - nobjects];
-	objectactive[nobjects] = oi;
+	objectavail[0] = objectavail[MAXOBJECTS - 1 - numobjects];
+	objectactive[numobjects] = oi;
 	dObject[ox][oy] = oi + 1;
 	SetupObject(oi, ox, oy, ot);
 	AddCryptObject(oi, v2);
 	object[oi]._oAnimWidth2 = (object[oi]._oAnimWidth - 64) >> 1;
-	nobjects++;
+	numobjects++;
 }
 
 #ifdef HELLFIRE
@@ -1961,12 +1965,12 @@ void AddObject(int ot, int ox, int oy)
 {
 	int oi;
 
-	if (nobjects >= MAXOBJECTS)
+	if (numobjects >= MAXOBJECTS)
 		return;
 
 	oi = objectavail[0];
-	objectavail[0] = objectavail[MAXOBJECTS - 1 - nobjects];
-	objectactive[nobjects] = oi;
+	objectavail[0] = objectavail[MAXOBJECTS - 1 - numobjects];
+	objectactive[numobjects] = oi;
 	dObject[ox][oy] = oi + 1;
 	SetupObject(oi, ox, oy, ot);
 	switch (ot) {
@@ -2095,7 +2099,7 @@ void AddObject(int ot, int ox, int oy)
 		break;
 	}
 	object[oi]._oAnimWidth2 = (object[oi]._oAnimWidth - 64) >> 1;
-	nobjects++;
+	numobjects++;
 }
 
 void Obj_Light(int i, int lr)
@@ -2162,7 +2166,11 @@ void Obj_Circle(int i)
 				quests[Q_BETRAYER]._qvar1 = 4;
 			AddMissile(plr[myplr]._px, plr[myplr]._py, 35, 46, plr[myplr]._pdir, MIS_RNDTELEPORT, TARGET_MONSTERS, myplr, 0, 0);
 			track_repeat_walk(FALSE);
+#if VERSION < 102
+			gbMouseDown = CLICK_NONE;
+#else
 			sgbMouseDown = CLICK_NONE;
+#endif
 			ReleaseCapture();
 			ClrPlrPath(myplr);
 			StartStand(myplr, 0);
@@ -2223,7 +2231,7 @@ void ActivateTrapLine(int ttype, int tid)
 {
 	int i, oi;
 
-	for (i = 0; i < nobjects; i++) {
+	for (i = 0; i < numobjects; i++) {
 		oi = objectactive[i];
 		if (object[oi]._otype == ttype && object[oi]._oVar1 == tid) {
 			object[oi]._oVar4 = 1;
@@ -2389,7 +2397,7 @@ void ProcessObjects()
 	int oi;
 	int i;
 
-	for (i = 0; i < nobjects; ++i) {
+	for (i = 0; i < numobjects; ++i) {
 		oi = objectactive[i];
 		switch (object[oi]._otype) {
 		case OBJ_L1LIGHT:
@@ -2460,7 +2468,7 @@ void ProcessObjects()
 			object[oi]._oAnimFrame = 1;
 	}
 	i = 0;
-	while (i < nobjects) {
+	while (i < numobjects) {
 		oi = objectactive[i];
 		if (object[oi]._oDelFlag) {
 			DeleteObject_(oi, i);
@@ -2479,14 +2487,14 @@ void ObjSetMicro(int dx, int dy, int pn)
 
 	dPiece[dx][dy] = pn;
 	pn--;
-	defs = &dpiece_defs_map_1[IsometricCoord(dx, dy)];
+	defs = &dPiece_iso[IsometricCoord(dx, dy)];
 	if (leveltype != DTYPE_HELL) {
-		v = (WORD *)pLevelPieces + 10 * pn;
+		v = (WORD *)pLevelPcs + 10 * pn;
 		for (i = 0; i < 10; i++) {
 			defs->mt[i] = v[(i & 1) - (i & 0xE) + 8];
 		}
 	} else {
-		v = (WORD *)pLevelPieces + 16 * pn;
+		v = (WORD *)pLevelPcs + 16 * pn;
 		for (i = 0; i < 16; i++) {
 			defs->mt[i] = v[(i & 1) - (i & 0xE) + 14];
 		}
@@ -2505,7 +2513,7 @@ void objects_set_door_piece(int x, int y)
 
 #ifdef USE_ASM
 	__asm {
-	mov		esi, pLevelPieces
+	mov		esi, pLevelPcs
 	xor		eax, eax
 	mov		ax, word ptr pn
 	mov		ebx, 20
@@ -2519,11 +2527,11 @@ void objects_set_door_piece(int x, int y)
 	mov		word ptr v2, ax
 	}
 #else
-	v1 = *((WORD *)pLevelPieces + 10 * pn + 8);
-	v2 = *((WORD *)pLevelPieces + 10 * pn + 9);
+	v1 = *((WORD *)pLevelPcs + 10 * pn + 8);
+	v2 = *((WORD *)pLevelPcs + 10 * pn + 9);
 #endif
-	dpiece_defs_map_1[IsometricCoord(x, y)].mt[0] = v1;
-	dpiece_defs_map_1[IsometricCoord(x, y)].mt[1] = v2;
+	dPiece_iso[IsometricCoord(x, y)].mt[0] = v1;
+	dPiece_iso[IsometricCoord(x, y)].mt[1] = v2;
 }
 
 #ifdef HELLFIRE
@@ -3164,7 +3172,7 @@ void MonstCheckDoors(int m)
 	    || dObject[mx - 1][my + 1] != 0
 	    || dObject[mx][my + 1] != 0
 	    || dObject[mx + 1][my + 1] != 0) {
-		for (i = 0; i < nobjects; ++i) {
+		for (i = 0; i < numobjects; ++i) {
 			oi = objectactive[i];
 			if ((object[oi]._otype == OBJ_L1LDOOR || object[oi]._otype == OBJ_L1RDOOR) && object[oi]._oVar4 == 0) {
 				dpx = abs(object[oi]._ox - mx);
@@ -3278,7 +3286,7 @@ void OperateLever(int pnum, int i)
 		object[i]._oAnimFrame++;
 		mapflag = TRUE;
 		if (currlevel == 16) {
-			for (j = 0; j < nobjects; j++) {
+			for (j = 0; j < numobjects; j++) {
 				oi = objectactive[j];
 				if (object[oi]._otype == OBJ_SWITCHSKL
 				    && object[i]._oVar8 == object[oi]._oVar8
@@ -3317,7 +3325,7 @@ void OperateBook(int pnum, int i)
 	if (setlevel && setlvlnum == SL_VILEBETRAYER) {
 		missile_added = FALSE;
 		do_add_missile = FALSE;
-		for (j = 0; j < nobjects; j++) {
+		for (j = 0; j < numobjects; j++) {
 			oi = objectactive[j];
 			otype = object[oi]._otype;
 			if (otype == OBJ_MCIRCLE2 && object[oi]._oVar6 == 1) {
@@ -3382,7 +3390,7 @@ void OperateBook(int pnum, int i)
 		    object[i]._oVar2,
 		    object[i]._oVar3,
 		    object[i]._oVar4);
-		for (j = 0; j < nobjects; j++)
+		for (j = 0; j < numobjects; j++)
 			SyncObjectAnim(objectactive[j]);
 	}
 }
@@ -3444,7 +3452,7 @@ void OperateSChambBk(int pnum, int i)
 	if (object[i]._oSelFlag != 0 && !qtextflag) {
 		if (object[i]._oAnimFrame != object[i]._oVar6) {
 			ObjChangeMapResync(object[i]._oVar1, object[i]._oVar2, object[i]._oVar3, object[i]._oVar4);
-			for (j = 0; j < nobjects; j++)
+			for (j = 0; j < numobjects; j++)
 				SyncObjectAnim(objectactive[j]);
 		}
 		object[i]._oAnimFrame = object[i]._oVar6;
@@ -3698,7 +3706,7 @@ void OperateTrapLvr(int i)
 
 	if (frame == 1) {
 		object[i]._oAnimFrame = 2;
-		for (; j < nobjects; j++) {
+		for (; j < numobjects; j++) {
 			oi = objectactive[j];
 			if (object[oi]._otype == object[i]._oVar2 && object[oi]._oVar1 == object[i]._oVar1) {
 				object[oi]._oVar2 = 1;
@@ -3709,7 +3717,7 @@ void OperateTrapLvr(int i)
 	}
 
 	object[i]._oAnimFrame = frame - 1;
-	for (; j < nobjects; j++) {
+	for (; j < numobjects; j++) {
 		oi = objectactive[j];
 		if (object[oi]._otype == object[i]._oVar2 && object[oi]._oVar1 == object[i]._oVar1) {
 			object[oi]._oVar2 = 0;
@@ -3825,7 +3833,7 @@ void TryDisarm(int pnum, int i)
 	if (object[i]._oTrapFlag) {
 		trapdisper = 2 * plr[pnum]._pDexterity - 5 * currlevel;
 		if (random_(154, 100) <= trapdisper) {
-			for (j = 0; j < nobjects; j++) {
+			for (j = 0; j < numobjects; j++) {
 				oi = objectactive[j];
 				checkflag = FALSE;
 				oti = object[oi]._otype;
@@ -4134,7 +4142,7 @@ void OperateShrine(int pnum, int i, int sType)
 		InitDiabloMsg(EMSG_SHRINE_ENCHANTED);
 		break;
 	case SHRINE_THAUMATURGIC:
-		for (j = 0; j < nobjects; j++) {
+		for (j = 0; j < numobjects; j++) {
 			v1 = objectactive[j];
 			/// ASSERT: assert((DWORD)v1 < MAXOBJECTS);
 			if ((object[v1]._otype == OBJ_CHEST1
@@ -5331,7 +5339,7 @@ void BreakCrux(int i)
 	object[i]._oBreak = -1;
 	object[i]._oSelFlag = 0;
 	triggered = TRUE;
-	for (j = 0; j < nobjects; j++) {
+	for (j = 0; j < numobjects; j++) {
 		oi = objectactive[j];
 		if (object[oi]._otype != OBJ_CRUX1 && object[oi]._otype != OBJ_CRUX2 && object[oi]._otype != OBJ_CRUX3)
 			continue;
@@ -5536,7 +5544,7 @@ void SyncCrux(int i)
 	int j, oi, type;
 
 	found = TRUE;
-	for (j = 0; j < nobjects; j++) {
+	for (j = 0; j < numobjects; j++) {
 		oi = objectactive[j];
 		type = object[oi]._otype;
 		if (type != OBJ_CRUX1 && type != OBJ_CRUX2 && type != OBJ_CRUX3)

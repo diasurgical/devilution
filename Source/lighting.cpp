@@ -11,9 +11,9 @@ PAD_NAMES(lighting, 0, 0, 4, 8)
 #elif VERSION == 102
 PAD_NAMES(lighting, 0, 0, 4, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting, 0, 9, 8, 8)
+PAD_NAMES(lighting, 0, 9, 8, 9)
 #elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting, 0, a, f, 8)
+PAD_NAMES(lighting, 0, a, f, 9)
 #endif
 
 /**
@@ -485,8 +485,10 @@ int visionid;
 BYTE LightLvls[16][128];
 BYTE Dist[64][16][16];
 BYTE *pLightTbl;
+#if VERSION >= 102
 /** unused */
 int lighting_unused ZERO;
+#endif
 BOOL lightflag = 0;
 
 void RotateRadius(int *x, int *y, int *dx, int *dy, int *lx, int *ly, int *bx, int *by)
@@ -675,7 +677,7 @@ void DoUnLight(int nXPos, int nYPos, int nRadius)
 #if !defined(HELLFIRE) && VERSION >= 105
 			if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY)
 #endif
-				dLight[x][y] = dPreLight[x][y];
+				dLight[x][y] = dSaveLight[x][y];
 		}
 	}
 }
@@ -1053,7 +1055,7 @@ void ToggleLighting()
 	if (lightflag) {
 		memset(dLight, 0, sizeof(dLight));
 	} else {
-		memcpy(dLight, dPreLight, sizeof(dLight));
+		memcpy(dLight, dSaveLight, sizeof(dLight));
 		for (i = 0; i < MAX_PLRS; i++) {
 			if (plr[i].plractive && plr[i].plrlevel == currlevel) {
 				DoLighting(plr[i]._px, plr[i]._py, plr[i]._pLightRad, -1);
@@ -1235,7 +1237,7 @@ void ProcessLightList()
 
 void SavePreLighting()
 {
-	memcpy(dPreLight, dLight, sizeof(dPreLight));
+	memcpy(dSaveLight, dLight, sizeof(dSaveLight));
 }
 
 void InitVision()

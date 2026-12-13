@@ -5,7 +5,7 @@ __declspec(naked) void drawTopArchesUpperScreen(BYTE *pBuff)
 		push	edx
 		push	edi
 		push	esi
-		mov		edi, offset SpeedFrameTbl
+		mov		edi, offset SpeedLightTbl
 		mov		gpCelFrame, edi
 		mov		edi, ecx
 		mov		eax, nLVal
@@ -2309,7 +2309,7 @@ __declspec(naked) void drawBottomArchesUpperScreen(BYTE *pBuff, DWORD *pMask)
 		push	ebx
 		push	edi
 		push	esi
-		mov		edi, offset SpeedFrameTbl
+		mov		edi, offset SpeedLightTbl
 		mov		gpCelFrame, edi
 		mov		edi, ecx
 		mov		gpDrawMask, edx
@@ -3479,7 +3479,7 @@ __declspec(naked) void drawUpperScreen(BYTE *pBuff)
 		cmp		dl, 1
 		jnz		loc_46532F
 		mov		ebx, gnPieceNum
-		mov		al, block_lvid[ebx]
+		mov		al, tile_lvid_tbl[ebx]
 		cmp		al, 1
 		jz		loc_465307
 		cmp		al, 3
@@ -3500,7 +3500,7 @@ __declspec(naked) void drawUpperScreen(BYTE *pBuff)
 		cmp		dl, 2
 		jnz		loc_465372
 		mov		ebx, gnPieceNum
-		mov		al, block_lvid[ebx]
+		mov		al, tile_lvid_tbl[ebx]
 		cmp		al, 2
 		jz		loc_46534A
 		cmp		al, 3
@@ -3518,7 +3518,7 @@ __declspec(naked) void drawUpperScreen(BYTE *pBuff)
 		call	drawBottomArchesUpperScreen
 		jmp		loc_465F33
 	loc_465372:
-		mov		edi, offset SpeedFrameTbl
+		mov		edi, offset SpeedLightTbl
 		mov		gpCelFrame, edi
 		mov		edi, ecx
 		mov		eax, nLVal
@@ -4653,7 +4653,7 @@ __declspec(naked) void drawTopArchesLowerScreen(BYTE *pBuff)
 		push	edx
 		push	edi
 		push	esi
-		mov		edi, offset SpeedFrameTbl
+		mov		edi, offset SpeedLightTbl
 		mov		gpCelFrame, edi
 		mov		edi, ecx
 		mov		eax, nLVal
@@ -7356,7 +7356,7 @@ __declspec(naked) void drawBottomArchesLowerScreen(BYTE *pBuff, DWORD *pMask)
 		push	ebx
 		push	edi
 		push	esi
-		mov		edi, offset SpeedFrameTbl
+		mov		edi, offset SpeedLightTbl
 		mov		gpCelFrame, edi
 		mov		edi, ecx
 		mov		gpDrawMask, edx
@@ -8834,7 +8834,7 @@ __declspec(naked) void drawLowerScreen(BYTE *pBuff)
 		cmp		dl, 1
 		jnz		loc_4688D5
 		mov		ebx, gnPieceNum
-		mov		al, block_lvid[ebx]
+		mov		al, tile_lvid_tbl[ebx]
 		cmp		al, 1
 		jz		loc_4688AD
 		cmp		al, 3
@@ -8855,7 +8855,7 @@ __declspec(naked) void drawLowerScreen(BYTE *pBuff)
 		cmp		dl, 2
 		jnz		loc_468918
 		mov		ebx, gnPieceNum
-		mov		al, block_lvid[ebx]
+		mov		al, tile_lvid_tbl[ebx]
 		cmp		al, 2
 		jz		loc_4688F0
 		cmp		al, 3
@@ -8873,7 +8873,7 @@ __declspec(naked) void drawLowerScreen(BYTE *pBuff)
 		call	drawBottomArchesLowerScreen
 		jmp		loc_4696B9
 	loc_468918:
-		mov		edi, offset SpeedFrameTbl
+		mov		edi, offset SpeedLightTbl
 		mov		gpCelFrame, edi
 		mov		edi, ecx
 		mov		eax, nLVal

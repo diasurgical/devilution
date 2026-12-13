@@ -12,7 +12,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 
 /** Buffer used by GetErrorStr for its return value */
-char sz_error_buf[256] = { 0 };
+char sz_error_buf[256] ZERO;
 /** Set to true when a fatal error is encountered and the application should shut down. */
 static BOOL terminating = 0;
 /** Thread id of the last callee to FreeDlg(). */

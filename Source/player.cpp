@@ -16,7 +16,7 @@ PAD_NAMES(player, 0, 0, 9, 0)
 #elif VERSION == 102
 PAD_NAMES(player, 0, 0, 9, 9)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player, 0, 2, 9, 8)
+PAD_NAMES(player, 0, 0, 8, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(player, 0, c, 9, 8)
 #endif
@@ -235,6 +235,12 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 #endif
 };
 #endif
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's names (their place in the .bss order)
+#define sgnLFrame sgnLframe
+#define sgnWFrame sgWFrame
+#define sgnGfxFlag sglGfxFlag
+#endif
 static int sgnLFrame;
 static int sgnWFrame;
 #ifdef HELLFIRE
@@ -253,23 +259,29 @@ PlayerStruct *plr;
 #elif !defined(HELLFIRE)
 PlayerStruct plr[MAX_PLRS] ZERO;
 #endif
-static int plr_fframe_size ZERO;
-static int plr_qframe_size ZERO;
+#if VERSION < 102
+/** unused */
+int player_unused;
+/** unused */
+int unused_player4;
+#endif
+static int plr_fframeSize ZERO;
+static int plr_qframesizes ZERO;
 #ifdef HELLFIRE
 static BYTE sgnGfxFlag = 0;
 #endif
 BOOL deathflag ZERO;
-static int plr_hframe_size ZERO;
-static int plr_bframe_size ZERO;
+static int plr_hframes_size ZERO;
+static int plr_bframesize ZERO;
 #ifdef HELLFIRE
-static int plr_sframe_size = 0;
+static int plr_sframe_sizes = 0;
 #endif
 static BYTE plr_gfx_bflag ZERO;
 #ifndef HELLFIRE
-static int plr_sframe_size ZERO;
+static int plr_sframe_sizes ZERO;
 #endif
 int deathdelay ZERO;
-static int plr_dframe_size ZERO;
+static int plr_dframeSizes ZERO;
 #ifdef HELLFIRE
 PlayerStruct *plr = NULL;
 #endif
@@ -534,16 +546,16 @@ void InitPlrGFXMem(int pnum)
 		sgnGfxFlag |= 0x1;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
-			plr_sframe_size = 0x35E28;
+			plr_sframe_sizes = 0x35E28;
 		} else
 #endif
 		if (GetPlrGFXSize("AS") > GetPlrGFXSize("ST")) {
-			plr_sframe_size = GetPlrGFXSize("AS"); //DUNGEON
+			plr_sframe_sizes = GetPlrGFXSize("AS"); //DUNGEON
 		} else {
-			plr_sframe_size = GetPlrGFXSize("ST"); //TOWN
+			plr_sframe_sizes = GetPlrGFXSize("ST"); //TOWN
 		}
 	}
-	plr[pnum]._pNData = DiabloAllocPtr(plr_sframe_size);
+	plr[pnum]._pNData = DiabloAllocPtr(plr_sframe_sizes);
 
 	if (!(sgnGfxFlag & 0x2)) { //WALK
 		sgnGfxFlag |= 0x2;
@@ -575,12 +587,12 @@ void InitPlrGFXMem(int pnum)
 		sgnGfxFlag |= 0x8;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
-			plr_hframe_size = 0x16484;
+			plr_hframes_size = 0x16484;
 		} else
 #endif
-		plr_hframe_size = GetPlrGFXSize("HT");
+		plr_hframes_size = GetPlrGFXSize("HT");
 	}
-	plr[pnum]._pHData = DiabloAllocPtr(plr_hframe_size);
+	plr[pnum]._pHData = DiabloAllocPtr(plr_hframes_size);
 
 	if (!(sgnGfxFlag & 0x10)) { //LIGHTNING
 		sgnGfxFlag |= 0x10;
@@ -597,45 +609,45 @@ void InitPlrGFXMem(int pnum)
 		sgnGfxFlag |= 0x20;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
-			plr_fframe_size = 0x67AED;
+			plr_fframeSize = 0x67AED;
 		} else
 #endif
-		plr_fframe_size = GetPlrGFXSize("FM");
+		plr_fframeSize = GetPlrGFXSize("FM");
 	}
-	plr[pnum]._pFData = DiabloAllocPtr(plr_fframe_size);
+	plr[pnum]._pFData = DiabloAllocPtr(plr_fframeSize);
 
 	if (!(sgnGfxFlag & 0x40)) { //MAGIC
 		sgnGfxFlag |= 0x40;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
-			plr_qframe_size = 0x92F55;
+			plr_qframesizes = 0x92F55;
 		} else
 #endif
-		plr_qframe_size = GetPlrGFXSize("QM");
+		plr_qframesizes = GetPlrGFXSize("QM");
 	}
-	plr[pnum]._pTData = DiabloAllocPtr(plr_qframe_size);
+	plr[pnum]._pTData = DiabloAllocPtr(plr_qframesizes);
 
 	if (!(sgnGfxFlag & 0x80)) { //DEATH
 		sgnGfxFlag |= 0x80;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
-			plr_dframe_size = 0x3A8A6;
+			plr_dframeSizes = 0x3A8A6;
 		} else
 #endif
-		plr_dframe_size = GetPlrGFXSize("DT");
+		plr_dframeSizes = GetPlrGFXSize("DT");
 	}
-	plr[pnum]._pDData = DiabloAllocPtr(plr_dframe_size);
+	plr[pnum]._pDData = DiabloAllocPtr(plr_dframeSizes);
 
 	if (!(plr_gfx_bflag & 0x1)) { //BLOCK
 		plr_gfx_bflag |= 0x1;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
-			plr_bframe_size = 0x10FE3;
+			plr_bframesize = 0x10FE3;
 		} else
 #endif
-		plr_bframe_size = GetPlrGFXSize("BL");
+		plr_bframesize = GetPlrGFXSize("BL");
 	}
-	plr[pnum]._pBData = DiabloAllocPtr(plr_bframe_size);
+	plr[pnum]._pBData = DiabloAllocPtr(plr_bframesize);
 
 	plr[pnum]._pGFXLoad = 0;
 }
@@ -1433,7 +1445,7 @@ void CheckEFlag(int pnum, BOOL flag)
 	x = plr[pnum]._px - 1;
 	y = plr[pnum]._py + 1;
 	bitflags = 0;
-	pieces = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pieces = &dPiece_iso[IsometricCoord(x, y)];
 
 	for (i = 2; i < 10; i++) {
 		bitflags |= pieces->mt[i];
@@ -1454,7 +1466,7 @@ void CheckEFlag(int pnum, BOOL flag)
 	x = plr[pnum]._px;
 	y = plr[pnum]._py + 2;
 	bitflags = 0;
-	pieces = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pieces = &dPiece_iso[IsometricCoord(x, y)];
 
 	for (i = 2; i < 10; i++) {
 		bitflags |= pieces->mt[i];
@@ -1468,7 +1480,7 @@ void CheckEFlag(int pnum, BOOL flag)
 	x = plr[pnum]._px - 2;
 	y = plr[pnum]._py + 1;
 	bitflags = 0;
-	pieces = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pieces = &dPiece_iso[IsometricCoord(x, y)];
 
 	for (i = 2; i < 10; i++) {
 		bitflags |= pieces->mt[i];
@@ -1527,6 +1539,8 @@ BOOL PlrDirOK(int pnum, int dir)
 
 #if VERSION == 103
 PAD_NAMES(player_PlrClrTrans, 0, 0, 4, 8)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_PlrClrTrans, 0, 1, 0, 1)
 #endif
 void PlrClrTrans(int x, int y)
 {
@@ -1994,6 +2008,9 @@ void StartRangeAttack(int pnum, int d, int cx, int cy)
 	plr[pnum]._pVar2 = cy;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_StartPlrBlock, 0, 1, 0, 1)
+#endif
 void StartPlrBlock(int pnum, int dir)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -2735,6 +2752,9 @@ BOOL PM_DoStand(int pnum)
 	return FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_PM_DoWalk, 0, 0, 0, 1)
+#endif
 /**
  * @brief Movement towards NW, N, and NE
  */
@@ -3350,7 +3370,7 @@ PAD_NAMES(player_PlrHitPlr, 0, 0, e, 0)
 #elif VERSION == 102
 PAD_NAMES(player_PlrHitPlr, 0, 0, 0, 1)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PlrHitPlr, 0, 1, e, 1)
+PAD_NAMES(player_PlrHitPlr, 0, 0, e, 1)
 #endif
 BOOL PlrHitPlr(int pnum, char p)
 {
@@ -4561,7 +4581,7 @@ void ClrPlrPath(int pnum)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PosOkPlayer, 0, 5, 0, 0)
+PAD_NAMES(player_PosOkPlayer, 0, 0, 2, e)
 #endif
 BOOL PosOkPlayer(int pnum, int x, int y)
 {

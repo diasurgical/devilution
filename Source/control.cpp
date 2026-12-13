@@ -2697,7 +2697,7 @@ void DrawGoldSplit(int amount)
 	} else {
 		screen_x = 450;
 	}
-	CelDraw(screen_x, 140 + SCREEN_Y, pSPentSpn2Cels, pentaspin, 12);
+	CelDraw(screen_x, 140 + SCREEN_Y, pSTextSpinCels, pentaspin, 12);
 	pentaspin = (pentaspin & 7) + 1;
 }
 
@@ -2828,7 +2828,7 @@ void DrawTalkPan()
 	}
 	if (msg)
 		*msg = '\0';
-	CelBlitFrame(gpBuffer + x, pSPentSpn2Cels, tspin, 12);
+	CelBlitFrame(gpBuffer + x, pSTextSpinCels, tspin, 12);
 	tspin = (tspin & 7) + 1;
 	talk_btn = 0;
 	for (i = 0; i < MAX_PLRS; i++) {

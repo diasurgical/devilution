@@ -6,6 +6,14 @@
 #ifndef __MSG_H__
 #define __MSG_H__
 
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's names (their place in the .bss order)
+#define dwRecCount gnRecCount
+#define sbLastCmd SBLastCmd
+#define sgJunk sgJunK
+#define sgpMegaPkt smegapkts
+#endif
+
 extern BOOL deltaload;
 extern BYTE gbBufferMsgs;
 extern int dwRecCount;

@@ -15,6 +15,8 @@ PAD_NAMES(sound, 0, 0, 0, 3)
 PAD_NAMES(sound, 0, 0, 0, b)
 #elif VERSION == 102
 PAD_NAMES(sound, 0, 0, 1, 9)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(sound, 0, 0, 0, c)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(sound, 0, 0, 1, 4)
 #endif

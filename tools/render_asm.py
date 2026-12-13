@@ -53,6 +53,15 @@ if bss:
               "_gpCelFrame DD 00H\r\n_gpDrawMask DD 00H\r\n\tDD\t04H DUP (00H)\t\t\t; unused\r\n_DATA\tENDS\r\n")
     txt = txt[:bss.start()] + packed + txt[bss.end():]
     txt = txt.replace("_DATA\tSEGMENT DWORD USE32 PUBLIC 'DATA'", "_DATA\tSEGMENT BYTE USE32 PUBLIC 'DATA'", 1)
+else:
+    # VC4.2 (1.00) puts the zero initialized variables at the head of _DATA instead of _BSS: same packing, but
+    # 1.00's object starts its data at the next DWORD
+    head = re.search(r"\n_DATA\tSEGMENT\r?\n_WorldBoolFlag DD\s+00H\r?\n_gdwCurrentMask DD\s+00H\r?\n"
+                     r"_gpCelFrame DD\s+00H\r?\n_gpDrawMask DD\s+00H\r?\n", txt)
+    if head:
+        packed = ("\n_DATA\tSEGMENT\r\n_WorldBoolFlag DD 00H\r\n_gdwCurrentMask DD 00H\r\n\tDB\t00H\t\t\t\t\t; unused\r\n"
+                  "_gpCelFrame DD 00H\r\n_gpDrawMask DD 00H\r\n\tDD\t04H DUP (00H)\t\t\t; unused\r\n")
+        txt = txt[:head.start()] + packed + txt[head.end():]
 # Hellfire 1.01's object (Cvtomf510 too) starts its data at the next DWORD and packs the tables (no gap before
 # WorldTbl17_2)
 if hellfire:

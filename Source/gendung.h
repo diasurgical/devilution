@@ -17,11 +17,11 @@ extern BYTE *pSetPiece;
 extern BOOL setloadflag;
 extern BYTE *pSpecialCels;
 extern BYTE *pMegaTiles;
-extern BYTE *pLevelPieces;
+extern BYTE *pLevelPcs;
 extern BYTE *pDungeonCels;
 extern BYTE *pSpeedCels;
-extern int SpeedFrameTbl[128][16];
-extern char block_lvid[MAXTILES + 1];
+extern int SpeedLightTbl[128][16];
+extern char tile_lvid_tbl[MAXTILES + 1];
 extern BOOLEAN nBlockTable[MAXTILES + 1];
 extern BOOLEAN nSolidTable[MAXTILES + 1];
 extern BOOLEAN nTransTable[MAXTILES + 1];
@@ -50,12 +50,12 @@ extern int MicroTileLen;
 extern char TransVal;
 extern BOOLEAN TransList[256];
 extern LEVEL_ARRAY(LEVEL_INT, dPiece);
-extern MICROS dpiece_defs_map_2[MAXDUNX][MAXDUNY];
-extern MICROS dpiece_defs_map_1[MAXDUNX * MAXDUNY];
+extern MICROS dPiece_xy[MAXDUNX][MAXDUNY];
+extern MICROS dPiece_iso[MAXDUNX * MAXDUNY];
 extern LEVEL_ARRAY(char, dTransVal);
 extern LEVEL_ARRAY(char, dLight);
 #if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
-extern LEVEL_ARRAY(char, dPreLight);
+extern LEVEL_ARRAY(char, dSaveLight);
 extern LEVEL_ARRAY(char, dFlags);
 #endif
 extern LEVEL_ARRAY(char, dPlayer);
@@ -67,7 +67,7 @@ extern LEVEL_ARRAY(char, dMissile);
 extern LEVEL_ARRAY(char, dSpecial);
 extern int themeCount;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-extern LEVEL_ARRAY(char, dPreLight);
+extern LEVEL_ARRAY(char, dSaveLight);
 extern LEVEL_ARRAY(char, dFlags);
 #endif
 #if !defined(HELLFIRE) || HELLFIRE_VERSION < 101

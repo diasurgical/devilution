@@ -17,9 +17,9 @@ PAD_NAMES(multi, 0, 1, 8, 8)
 #elif VERSION == 102
 PAD_NAMES(multi, 0, 0, 8, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi, 0, 1, 7, 0)
+PAD_NAMES(multi, 0, 0, c, 0)
 #elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi, 0, 0, 2, 0)
+PAD_NAMES(multi, 0, 0, 2, 1)
 #endif
 
 /**
@@ -54,11 +54,13 @@ static int sglTimeoutStart;
 TBuffer sgLoPriBuf;
 TBuffer sgHiPriBuf;
 static BOOL sgbNetInited = 0;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 102
 /** unused */
 int multi_unused ZERO;
 #endif
+#if VERSION >= 102
 int player_state[MAX_PLRS] ZERO;
+#endif
 /**
  * Contains the set of supported event types supported by the multiplayer
  * event handler.
@@ -894,7 +896,7 @@ static void __stdcall multi_handle_events(_SNETEVENT *pEvt)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi_multi_event_handler, 0, 0, 1, 5)
+PAD_NAMES(multi_multi_event_handler, 0, 0, 1, 2)
 #endif
 static void multi_event_handler(BOOL add)
 {

@@ -33,9 +33,13 @@ int missileavail[MAXMISSILES] ZERO;
 MissileStruct missile[MAXMISSILES] ZERO;
 int nummissiles ZERO;
 BOOL ManashieldFlag ZERO;
-ChainStruct chain[MAXMISSILES] ZERO;
+ChainStruct missilechain[MAXMISSILES] ZERO;
 BOOL MissilePreFlag ZERO;
-int numchains ZERO;
+int num_chains ZERO;
+#if VERSION < 102
+/** unused */
+int misunused;
+#endif
 #ifdef HELLFIRE
 const int CrawlNum[19] = { 0, 3, 12, 45, 94, 159, 240, 337, 450, 579, 724, 885, 1062, 1255, 1464, 1689, 1930, 2187, 2460 };
 #endif
@@ -1591,11 +1595,11 @@ void InitMissiles()
 		missileavail[i] = i;
 		missileactive[i] = 0;
 	}
-	numchains = 0;
+	num_chains = 0;
 	for (i = 0; i < MAXMISSILES; i++) {
-		chain[i].idx = -1;
-		chain[i]._mitype = 0;
-		chain[i]._mirange = 0;
+		missilechain[i].idx = -1;
+		missilechain[i]._mitype = 0;
+		missilechain[i]._mirange = 0;
 	}
 	for (j = 0; j < MAXDUNY; j++) {
 		for (i = 0; i < MAXDUNX; i++) {

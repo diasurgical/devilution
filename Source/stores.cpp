@@ -58,6 +58,10 @@ int talker ZERO;
 STextStruct stext[STORE_LINES] ZERO;
 char stextsize ZERO;
 int stextsmax ZERO;
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's name (its place in the .bss order)
+#define InStoreFlag inStore_Flag
+#endif
 int InStoreFlag ZERO; /** current frame # for the pentagram selector */
 ItemStruct storehold[48] ZERO;
 int gossipstart ZERO;
@@ -72,7 +76,7 @@ int stextvhold ZERO;
 int stextsel ZERO;
 char stextscrldbtn ZERO;
 int gossipend ZERO;
-BYTE *pSPentSpn2Cels ZERO;
+BYTE *pSTextSpinCels ZERO;
 int stextsval ZERO;
 int boylevel ZERO;
 ItemStruct smithitem[SMITH_ITEMS] ZERO;
@@ -97,7 +101,7 @@ void InitStores()
 	int i;
 
 	pSTextBoxCels = LoadFileInMem("Data\\TextBox2.CEL", NULL);
-	pSPentSpn2Cels = LoadFileInMem("Data\\PentSpn2.CEL", NULL);
+	pSTextSpinCels = LoadFileInMem("Data\\PentSpn2.CEL", NULL);
 	pSTextSlidCels = LoadFileInMem("Data\\TextSlid.CEL", NULL);
 	ClearSText(0, STORE_LINES);
 	stextflag = STORE_NONE;
@@ -150,7 +154,7 @@ void SetupTownStores()
 void FreeStoreMem()
 {
 	MemFreeDbg(pSTextBoxCels);
-	MemFreeDbg(pSPentSpn2Cels);
+	MemFreeDbg(pSTextSpinCels);
 	MemFreeDbg(pSTextSlidCels);
 }
 
@@ -194,7 +198,7 @@ void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int v
 		off += k;
 	}
 	if (stextsel == y) {
-		CelDraw(cjustflag ? xx + x + k - 20 : xx + x - 20, s + 45 + SCREEN_Y, pSPentSpn2Cels, InStoreFlag, 12);
+		CelDraw(cjustflag ? xx + x + k - 20 : xx + x - 20, s + 45 + SCREEN_Y, pSTextSpinCels, InStoreFlag, 12);
 	}
 	for (i = 0; i < len; i++) {
 		c = fontframe[gbFontTransTbl[(BYTE)str[i]]];
@@ -217,7 +221,7 @@ void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int v
 		}
 	}
 	if (stextsel == y) {
-		CelDraw(cjustflag ? (xx + x + k + 4) : (PANEL_X + 596 - x), s + 45 + SCREEN_Y, pSPentSpn2Cels, InStoreFlag, 12);
+		CelDraw(cjustflag ? (xx + x + k + 4) : (PANEL_X + 596 - x), s + 45 + SCREEN_Y, pSTextSpinCels, InStoreFlag, 12);
 	}
 }
 

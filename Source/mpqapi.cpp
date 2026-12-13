@@ -12,14 +12,14 @@ PAD_NAMES(mpqapi, 0, 0, 3, c)
 #elif VERSION == 102
 PAD_NAMES(mpqapi, 0, 0, 0, d)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(mpqapi, 0, 1, 2, 0)
+PAD_NAMES(mpqapi, 0, 1, 7, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(mpqapi, 0, 0, 0, 4)
 #endif
 
 char gszProgKey[] = APP_NAME;
-static DWORD sgdwMpqOffset ZERO;
-BYTE mpq_buf[4096] ZERO;
+static DWORD sgdwMpqoffset ZERO;
+BYTE mpqBuf[4096] ZERO;
 static _HASHENTRY *sgpHashTbl ZERO;
 /** Has the savegame-file been modified in memory. */
 static BOOL save_archive_modified ZERO;
@@ -275,18 +275,18 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 		block++;
 	}
 #if VERSION < 105
-	if (sgdwMpqOffset < block_offset + block_size) {
+	if (sgdwMpqoffset < block_offset + block_size) {
 #else
-	if (block_offset + block_size > sgdwMpqOffset) {
+	if (block_offset + block_size > sgdwMpqoffset) {
 #endif
 		app_fatal("MPQ free list error");
 	}
 #if VERSION < 105
-	if (sgdwMpqOffset == block_offset + block_size) {
+	if (sgdwMpqoffset == block_offset + block_size) {
 #else
-	if (block_offset + block_size == sgdwMpqOffset) {
+	if (block_offset + block_size == sgdwMpqoffset) {
 #endif
-		sgdwMpqOffset = block_offset;
+		sgdwMpqoffset = block_offset;
 	} else {
 		block = mpqapi_new_block(NULL);
 		block->offset = block_offset;
@@ -297,7 +297,7 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(mpqapi_mpqapi_find_free_block, 0, 0, 0, b)
+PAD_NAMES(mpqapi_mpqapi_find_free_block, 0, 0, 0, 7)
 #endif
 static int mpqapi_find_free_block(int size, DWORD *block_size)
 {
@@ -326,8 +326,8 @@ static int mpqapi_find_free_block(int size, DWORD *block_size)
 	}
 
 	*block_size = size;
-	result = sgdwMpqOffset;
-	sgdwMpqOffset += size;
+	result = sgdwMpqoffset;
+	sgdwMpqoffset += size;
 	return result;
 }
 
@@ -408,7 +408,7 @@ static BOOL mpqapi_write_hash_table()
 
 static BOOL mpqapi_can_seek()
 {
-	if (SetFilePointer(sghArchive, sgdwMpqOffset, NULL, FILE_BEGIN) == -1)
+	if (SetFilePointer(sghArchive, sgdwMpqoffset, NULL, FILE_BEGIN) == -1)
 		return FALSE;
 	return SetEndOfFile(sghArchive);
 }
@@ -567,11 +567,11 @@ static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, 
 	while (dwLen != 0) {
 		DWORD len;
 		for (i = 0; i < 4096; i++)
-			mpq_buf[i] -= 86;
+			mpqBuf[i] -= 86;
 		len = dwLen < 4096 ? dwLen : 4096;
-		memcpy(mpq_buf, pbData, len);
+		memcpy(mpqBuf, pbData, len);
 		pbData += len;
-		len = PkwareCompress(mpq_buf, len);
+		len = PkwareCompress(mpqBuf, len);
 		if (j == 0) {
 			nNumberOfBytesToWrite = 4 * num_bytes + 4;
 			sectoroffsettable = (DWORD *)DiabloAllocPtr(nNumberOfBytesToWrite);
@@ -582,7 +582,7 @@ static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, 
 			destsize += nNumberOfBytesToWrite;
 		}
 		sectoroffsettable[j] = destsize;
-		if (!WriteFile(sghArchive, mpq_buf, len, &len, NULL)) {
+		if (!WriteFile(sghArchive, mpqBuf, len, &len, NULL)) {
 			goto on_error;
 		}
 		j++;
@@ -699,7 +699,7 @@ BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 	}
 	if (sgpBlockTbl == NULL || sgpHashTbl == NULL) {
 		ZeroMemory(&fhdr, sizeof(fhdr));
-		if (ParseMPQHeader(&fhdr, &sgdwMpqOffset) == FALSE) {
+		if (ParseMPQHeader(&fhdr, &sgdwMpqoffset) == FALSE) {
 			goto on_error;
 		}
 		sgpBlockTbl = (_BLOCKENTRY *)DiabloAllocPtr(BLOCK_TABLE_SIZE);

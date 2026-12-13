@@ -20,7 +20,7 @@ PAD_NAMES(monster, 0, 8, 3, 0)
 #elif VERSION == 102
 PAD_NAMES(monster, 0, 2, f, 9)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster, 0, 0, 3, 0)
+PAD_NAMES(monster, 0, 0, 5, c)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster, 0, 0, 1, 0)
 #endif
@@ -1568,13 +1568,13 @@ void M_CheckEFlag(int i)
 	y = monster[i]._my + 1;
 	f = 0;
 	// BUGFIX check (x > 0 && y < MAXDUNY)
-	m = dpiece_defs_map_2[x][y].mt;
+	m = dPiece_xy[x][y].mt;
 #if defined(HELLFIRE) || VERSION < 105
 	for (j = 2; j < 10; j++) {
 		f |= m[j];
 	}
 #else
-	if (m >= dpiece_defs_map_2[0][0].mt) {
+	if (m >= dPiece_xy[0][0].mt) {
 		for (j = 2; j < 10; j++) {
 			f |= m[j];
 		}
@@ -6091,7 +6091,7 @@ void ProcessMonsters()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_FreeMonsters, 0, 0, 1, 0)
+PAD_NAMES(monster_FreeMonsters, 0, 0, a, d)
 #endif
 void FreeMonsters()
 {

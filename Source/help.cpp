@@ -14,6 +14,14 @@ PAD_NAMES(help, 0, 0, 1, b)
 PAD_NAMES(help, 0, 0, 1, 2)
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's names (their place in the .bss order)
+#define help_select_line help_selectLine
+#define unused_help Unused_help
+#define displayinghelp Displayinghelp
+#define HelpTop helpTop
+#define unused_help2 unused_Help2
+#endif
 int help_select_line ZERO;
 int unused_help ZERO;
 BOOL helpflag ZERO;
@@ -21,6 +29,9 @@ BOOL helpflag ZERO;
 #ifdef HELLFIRE
 int unused_help2 = 0;
 char help_unused[0x468] = { 0 };
+#elif VERSION < 102
+int unused_help2;
+char help_unused[0x468];
 #else
 char help_unused[0x46C] ZERO;
 #endif

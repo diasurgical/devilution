@@ -34,7 +34,7 @@ extern BYTE L5ConvTbl[16];
 BYTE L5dungeon[80][80] ZERO;
 BYTE L5dflags[DMAXX][DMAXY] ZERO;
 /** Specifies whether a single player quest DUN has been loaded. */
-BOOL L5setloadflag ZERO;
+BOOL L5loadflag ZERO;
 /** Specifies whether to generate a horizontal room at position 1 in the Cathedral. */
 static int HR1 ZERO;
 /** Specifies whether to generate a horizontal room at position 2 in the Cathedral. */
@@ -527,7 +527,7 @@ BYTE CornerstoneRoomPattern[27] = {
 BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13 };
 #endif
 /** Contains the contents of the single player quest DUN file. */
-BYTE *L5pSetPiece ZERO;
+BYTE *L5pDunBuf ZERO;
 
 static void DRLG_PlaceDoor(int x, int y)
 {
@@ -1192,24 +1192,24 @@ static void DRLG_L1Pass3()
 
 static void DRLG_LoadL1SP()
 {
-	L5setloadflag = FALSE;
+	L5loadflag = FALSE;
 	if (QuestStatus(Q_BUTCHER)) {
-		L5pSetPiece = LoadFileInMem("Levels\\L1Data\\rnd6.DUN", NULL);
-		L5setloadflag = TRUE;
+		L5pDunBuf = LoadFileInMem("Levels\\L1Data\\rnd6.DUN", NULL);
+		L5loadflag = TRUE;
 	}
 	if (QuestStatus(Q_SKELKING) && gbMaxPlayers == 1) {
-		L5pSetPiece = LoadFileInMem("Levels\\L1Data\\SKngDO.DUN", NULL);
-		L5setloadflag = TRUE;
+		L5pDunBuf = LoadFileInMem("Levels\\L1Data\\SKngDO.DUN", NULL);
+		L5loadflag = TRUE;
 	}
 	if (QuestStatus(Q_LTBANNER)) {
-		L5pSetPiece = LoadFileInMem("Levels\\L1Data\\Banner2.DUN", NULL);
-		L5setloadflag = TRUE;
+		L5pDunBuf = LoadFileInMem("Levels\\L1Data\\Banner2.DUN", NULL);
+		L5loadflag = TRUE;
 	}
 }
 
 static void DRLG_FreeL1SP()
 {
-	MemFreeDbg(L5pSetPiece);
+	MemFreeDbg(L5pDunBuf);
 }
 
 #ifdef HELLFIRE
@@ -2153,15 +2153,15 @@ static void DRLG_L5SetRoom(int rx1, int ry1)
 	BYTE *sp;
 	int i, j;
 
-	rw = *L5pSetPiece;
-	rh = *(L5pSetPiece + 2);
+	rw = *L5pDunBuf;
+	rh = *(L5pDunBuf + 2);
 
 	setpc_x = rx1;
 	setpc_y = ry1;
 	setpc_w = rw;
 	setpc_h = rh;
 
-	sp = L5pSetPiece + 4;
+	sp = L5pDunBuf + 4;
 
 	for (j = 0; j < rh; j++) {
 		for (i = 0; i < rw; i++) {
@@ -2345,7 +2345,7 @@ static void L5FillChambers()
 		}
 	}
 #endif
-	if (L5setloadflag) {
+	if (L5loadflag) {
 		if (!VR1 && !VR2 && !VR3) {
 			c = 1;
 			if (!HR1 && HR2 && HR3 && random_(0, 2) != 0)

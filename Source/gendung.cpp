@@ -36,7 +36,7 @@ PAD_NAMES(gendung, 0, 0, 1, f)
  *  0x5000 - cel.decodeType5
  *  0x6000 - cel.decodeType6
  */
-WORD level_frame_types[MAXTILES] ZERO;
+WORD lvlframeType[MAXTILES] ZERO;
 int themeCount ZERO;
 /**
  * List of transparent dPieces
@@ -54,7 +54,7 @@ BYTE dungeon[DMAXX][DMAXY] ZERO;
 LEVEL_ARRAY(char, dObject) ZERO;
 BYTE *pSpeedCels ZERO;
 /** Specifies the number of frames in the level cel (e.g. "levels/l1data/l1.cel"). */
-int nlevel_frames ZERO;
+int lvlframecnt ZERO;
 /** Contains a backup of the tile IDs of the map. */
 BYTE pdungeon[DMAXX][DMAXY] ZERO;
 /**
@@ -65,8 +65,8 @@ BYTE pdungeon[DMAXX][DMAXY] ZERO;
  */
 LEVEL_ARRAY(char, dDead) ZERO;
 /** Specifies the dungeon piece information for a given coordinate and block number, optimized for diagonal access. */
-MICROS dpiece_defs_map_1[MAXDUNX * MAXDUNY] ZERO;
-LEVEL_ARRAY(char, dPreLight) ZERO;
+MICROS dPiece_iso[MAXDUNX * MAXDUNY] ZERO;
+LEVEL_ARRAY(char, dSaveLight) ZERO;
 char TransVal ZERO;
 int MicroTileLen ZERO;
 BYTE dflags[DMAXX][DMAXY] ZERO;
@@ -78,12 +78,12 @@ BOOL setloadflag ZERO;
 int tile_defs[MAXTILES] ZERO;
 /** Specifies the tile definitions of the active dungeon type; (e.g. levels/l1data/l1.til). */
 BYTE *pMegaTiles ZERO;
-BYTE *pLevelPieces ZERO;
+BYTE *pLevelPcs ZERO;
 int gnDifficulty ZERO;
 /**
  * List of transparancy masks to use for dPieces
  */
-char block_lvid[MAXTILES + 1] ZERO;
+char tile_lvid_tbl[MAXTILES + 1] ZERO;
 /** Specifies the transparency at each coordinate of the map. */
 LEVEL_ARRAY(char, dTransVal) ZERO;
 BOOLEAN nTrapTable[MAXTILES + 1] ZERO;
@@ -98,7 +98,7 @@ BOOLEAN TransList[256] ZERO;
  */
 BOOLEAN nSolidTable[MAXTILES + 1] ZERO;
 /** Specifies the CEL frame occurrence for each frame of the level CEL (e.g. "levels/l1data/l1.cel"). */
-int level_frame_count[MAXTILES] ZERO;
+int lvlframeRefs[MAXTILES] ZERO;
 ScrollStruct ScrollInfo ZERO;
 BYTE *pDungeonCels ZERO;
 /**
@@ -106,7 +106,7 @@ BYTE *pDungeonCels ZERO;
  * of level CEL frames, based on original frame number and light index.
  * Note, given light index 0, the original frame number is returned.
  */
-int SpeedFrameTbl[128][16] ZERO;
+int SpeedLightTbl[128][16] ZERO;
 THEME_LOC themeLoc[MAXTHEMES] ZERO;
 /** Contains the player numbers (players array indices) of the map. */
 LEVEL_ARRAY(char, dPlayer) ZERO;
@@ -134,7 +134,7 @@ BYTE setlvlnum ZERO;
  * Specifies the size of each frame of the level cel (e.g.
  * "levels/l1data/l1.cel"). Indexed by frame numbers starting at 1.
  */
-int level_frame_sizes[MAXTILES] ZERO;
+int lvlframeSize[MAXTILES] ZERO;
 /**
  * List of missile blocking dPieces
  */
@@ -176,7 +176,7 @@ int dminx ZERO;
 /** Specifies the minimum Y-coordinate of the map. */
 int dminy ZERO;
 /** Specifies the dungeon piece information for a given coordinate and block number. */
-MICROS dpiece_defs_map_2[MAXDUNX][MAXDUNY] ZERO;
+MICROS dPiece_xy[MAXDUNX][MAXDUNY] ZERO;
 
 void FillSolidBlockTbls()
 {
@@ -243,7 +243,7 @@ void FillSolidBlockTbls()
 			nTransTable[i] = TRUE;
 		if (bv & 0x80)
 			nTrapTable[i] = TRUE;
-		block_lvid[i] = (bv & 0x70) >> 4; /* beta: (bv >> 4) & 7 */
+		tile_lvid_tbl[i] = (bv & 0x70) >> 4; /* beta: (bv >> 4) & 7 */
 	}
 
 	mem_free_dbg(pSBFile);
@@ -253,18 +253,18 @@ static void SwapTile(int f1, int f2)
 {
 	int swap;
 
-	swap = level_frame_count[f1];
-	level_frame_count[f1] = level_frame_count[f2];
-	level_frame_count[f2] = swap;
+	swap = lvlframeRefs[f1];
+	lvlframeRefs[f1] = lvlframeRefs[f2];
+	lvlframeRefs[f2] = swap;
 	swap = tile_defs[f1];
 	tile_defs[f1] = tile_defs[f2];
 	tile_defs[f2] = swap;
-	swap = level_frame_types[f1];
-	level_frame_types[f1] = level_frame_types[f2];
-	level_frame_types[f2] = swap;
-	swap = level_frame_sizes[f1];
-	level_frame_sizes[f1] = level_frame_sizes[f2];
-	level_frame_sizes[f2] = swap;
+	swap = lvlframeType[f1];
+	lvlframeType[f1] = lvlframeType[f2];
+	lvlframeType[f2] = swap;
+	swap = lvlframeSize[f1];
+	lvlframeSize[f1] = lvlframeSize[f2];
+	lvlframeSize[f2] = swap;
 }
 
 static void SortTiles(int frames)
@@ -276,7 +276,7 @@ static void SortTiles(int frames)
 	while (frames > 0 && !doneflag) {
 		doneflag = TRUE;
 		for (i = 0; i < frames; i++) {
-			if (level_frame_count[i] < level_frame_count[i + 1]) {
+			if (lvlframeRefs[i] < lvlframeRefs[i + 1]) {
 				SwapTile(i, i + 1);
 				doneflag = FALSE;
 			}
@@ -303,8 +303,8 @@ void MakeSpeedCels()
 
 	for (i = 0; i < MAXTILES; i++) {
 		tile_defs[i] = i;
-		level_frame_count[i] = 0;
-		level_frame_types[i] = 0;
+		lvlframeRefs[i] = 0;
+		lvlframeType[i] = 0;
 	}
 
 	if (leveltype != DTYPE_HELL)
@@ -314,12 +314,12 @@ void MakeSpeedCels()
 
 	for (y = 0; y < MAXDUNY; y++) {
 		for (x = 0; x < MAXDUNX; x++) {
-			pMap = &dpiece_defs_map_2[x][y];
+			pMap = &dPiece_xy[x][y];
 			for (j = 0; j < blocks; j++) {
 				mt = pMap->mt[j];
 				if (mt) {
-					level_frame_count[pMap->mt[j] & 0xFFF]++;
-					level_frame_types[pMap->mt[j] & 0xFFF] = mt & 0x7000;
+					lvlframeRefs[pMap->mt[j] & 0xFFF]++;
+					lvlframeType[pMap->mt[j] & 0xFFF] = mt & 0x7000;
 				}
 			}
 		}
@@ -335,12 +335,12 @@ void MakeSpeedCels()
 	pFrameTable = (DWORD *)pDungeonCels;
 	nDataSize = pFrameTable[0];
 #endif
-	nlevel_frames = nDataSize & 0xFFFF;
+	lvlframecnt = nDataSize & 0xFFFF;
 
 #ifdef HELLFIRE
-	for (i = 0; i < nlevel_frames; i++) {
+	for (i = 0; i < lvlframecnt; i++) {
 #else
-	for (i = 1; i < nlevel_frames; i++) {
+	for (i = 1; i < lvlframecnt; i++) {
 #endif
 		z = i;
 #ifdef USE_ASM
@@ -356,23 +356,23 @@ void MakeSpeedCels()
 #else
 		nDataSize = pFrameTable[i + 1] - pFrameTable[i];
 #endif
-		level_frame_sizes[i] = nDataSize & 0xFFFF;
+		lvlframeSize[i] = nDataSize & 0xFFFF;
 	}
 
-	level_frame_sizes[0] = 0;
+	lvlframeSize[0] = 0;
 
 	if (leveltype == DTYPE_HELL) {
-		for (i = 0; i < nlevel_frames; i++) {
+		for (i = 0; i < lvlframecnt; i++) {
 #if !defined(HELLFIRE) && VERSION >= 105
 			if (i == 0)
-				level_frame_count[0] = 0;
+				lvlframeRefs[0] = 0;
 #endif
 			z = i;
 			blood_flag = TRUE;
-			if (level_frame_count[i] != 0) {
-				if (level_frame_types[i] != 0x1000) {
+			if (lvlframeRefs[i] != 0) {
+				if (lvlframeType[i] != 0x1000) {
 #ifdef USE_ASM
-					t = level_frame_sizes[i];
+					t = lvlframeSize[i];
 					__asm {
 						mov		ebx, pDungeonCels
 						mov		eax, z
@@ -397,7 +397,7 @@ void MakeSpeedCels()
 					}
 #else
 					src = &pDungeonCels[pFrameTable[i]];
-					for (j = level_frame_sizes[i]; j; j--) {
+					for (j = lvlframeSize[i]; j; j--) {
 						pix = *src++;
 						if (pix && pix < 32)
 							blood_flag = FALSE;
@@ -466,7 +466,7 @@ void MakeSpeedCels()
 #endif
 				}
 				if (!blood_flag)
-					level_frame_count[i] = 0;
+					lvlframeRefs[i] = 0;
 			}
 		}
 	}
@@ -477,12 +477,12 @@ void MakeSpeedCels()
 
 	if (light4flag) {
 		while (total_size < 0x100000) {
-			total_size += level_frame_sizes[total_frames] << 1;
+			total_size += lvlframeSize[total_frames] << 1;
 			total_frames++;
 		}
 	} else {
 		while (total_size < 0x100000) {
-			total_size += (level_frame_sizes[total_frames] << 4) - (level_frame_sizes[total_frames] << 1);
+			total_size += (lvlframeSize[total_frames] << 4) - (lvlframeSize[total_frames] << 1);
 			total_frames++;
 		}
 	}
@@ -500,11 +500,11 @@ void MakeSpeedCels()
 
 	for (i = 0; i < total_frames; i++) {
 		z = tile_defs[i];
-		SpeedFrameTbl[i][0] = z;
-		if (level_frame_types[i] != 0x1000) {
-			t = level_frame_sizes[i];
+		SpeedLightTbl[i][0] = z;
+		if (lvlframeType[i] != 0x1000) {
+			t = lvlframeSize[i];
 			for (j = 1; j < blk_cnt; j++) {
-				SpeedFrameTbl[i][j] = frameidx;
+				SpeedLightTbl[i][j] = frameidx;
 #ifdef USE_ASM
 				__asm {
 					mov		ebx, pDungeonCels
@@ -540,7 +540,7 @@ void MakeSpeedCels()
 			}
 		} else {
 			for (j = 1; j < blk_cnt; j++) {
-				SpeedFrameTbl[i][j] = frameidx;
+				SpeedLightTbl[i][j] = frameidx;
 #ifdef USE_ASM
 				__asm {
 					mov		ebx, pDungeonCels
@@ -603,7 +603,7 @@ void MakeSpeedCels()
 					}
 				}
 #endif
-				frameidx += level_frame_sizes[i];
+				frameidx += lvlframeSize[i];
 			}
 		}
 	}
@@ -611,12 +611,12 @@ void MakeSpeedCels()
 	for (y = 0; y < MAXDUNY; y++) {
 		for (x = 0; x < MAXDUNX; x++) {
 			if (dPiece[x][y] != 0) {
-				pMap = &dpiece_defs_map_2[x][y];
+				pMap = &dPiece_xy[x][y];
 				for (i = 0; i < blocks; i++) {
 					if (pMap->mt[i]) {
 						for (m = 0; m < total_frames; m++) {
 							if ((pMap->mt[i] & 0xFFF) == tile_defs[m]) {
-								pMap->mt[i] = m + level_frame_types[m] + 0x8000;
+								pMap->mt[i] = m + lvlframeType[m] + 0x8000;
 								m = total_frames;
 							}
 						}
@@ -643,7 +643,7 @@ void SetSpeedCels()
 
 	for (x = 0; x < MAXDUNX; x++) {
 		for (y = 0; y < MAXDUNY; y++) {
-			dpiece_defs_map_1[IsometricCoord(x, y)] = dpiece_defs_map_2[x][y];
+			dPiece_iso[IsometricCoord(x, y)] = dPiece_xy[x][y];
 		}
 	}
 }
@@ -665,13 +665,13 @@ void SetDungeonMicros()
 	for (y = 0; y < MAXDUNY; y++) {
 		for (x = 0; x < MAXDUNX; x++) {
 			lv = dPiece[x][y];
-			pMap = &dpiece_defs_map_2[x][y];
+			pMap = &dPiece_xy[x][y];
 			if (lv != 0) {
 				lv--;
 				if (leveltype != DTYPE_HELL)
-					pPiece = (WORD *)&pLevelPieces[20 * lv];
+					pPiece = (WORD *)&pLevelPcs[20 * lv];
 				else
-					pPiece = (WORD *)&pLevelPieces[32 * lv];
+					pPiece = (WORD *)&pLevelPcs[32 * lv];
 				for (i = 0; i < blocks; i++)
 					pMap->mt[i] = pPiece[(i & 1) + blocks - 2 - (i & 0xE)];
 			} else {

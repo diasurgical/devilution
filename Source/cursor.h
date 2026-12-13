@@ -6,6 +6,15 @@
 #ifndef __CURSOR_H__
 #define __CURSOR_H__
 
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's names (their place in the .bss order)
+#define pcursmonst gpcursmonst
+#define pcursinvitem gPcursinvitem
+#define pcursitem sgpcursitem
+#define pcurstemp g_pcurstemp
+#define pcurs sgPcurs
+#endif
+
 extern int cursW;
 extern int cursH;
 extern int pcursmonst;

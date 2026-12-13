@@ -6,6 +6,10 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+#if VERSION < 102
+// 1.00 keeps it here (multi.cpp uses it)
+int player_state[MAX_PLRS];
+#endif
 BYTE gbGameLoopsPerPacket;
 DWORD gdwTurnsInTransit;
 DWORD gdwNormalMsgSize;

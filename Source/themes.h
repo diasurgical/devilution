@@ -10,7 +10,7 @@ extern int numthemes;
 extern BOOL armorFlag;
 extern BOOL weaponFlag;
 extern int zharlib;
-extern ThemeStruct themes[MAXTHEMES];
+extern ThemeStruct theme[MAXTHEMES];
 
 void InitThemes();
 void HoldThemeRooms();

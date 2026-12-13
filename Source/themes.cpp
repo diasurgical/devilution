@@ -58,7 +58,7 @@ int zharlib ZERO;
 int themex ZERO;
 int themey ZERO;
 int themeVar1 ZERO;
-ThemeStruct themes[MAXTHEMES] ZERO;
+ThemeStruct theme[MAXTHEMES] ZERO;
 BOOL pFountainFlag ZERO;
 BOOL bFountainFlag ZERO;
 BOOL bCrossFlag ZERO;
@@ -71,12 +71,12 @@ BOOL TFit_Shrine(int i)
 	yp = 0;
 	found = 0;
 	while (found == 0) {
-		if (dTransVal[xp][yp] == themes[i].ttval) {
+		if (dTransVal[xp][yp] == theme[i].ttval) {
 			if (nTrapTable[dPiece[xp][yp - 1]]
 			    && !nSolidTable[dPiece[xp - 1][yp]]
 			    && !nSolidTable[dPiece[xp + 1][yp]]
-			    && dTransVal[xp - 1][yp] == themes[i].ttval
-			    && dTransVal[xp + 1][yp] == themes[i].ttval
+			    && dTransVal[xp - 1][yp] == theme[i].ttval
+			    && dTransVal[xp + 1][yp] == theme[i].ttval
 			    && dObject[xp - 1][yp - 1] == 0
 			    && dObject[xp + 1][yp - 1] == 0) {
 				found = 1;
@@ -85,8 +85,8 @@ BOOL TFit_Shrine(int i)
 			    && nTrapTable[dPiece[xp - 1][yp]]
 			    && !nSolidTable[dPiece[xp][yp - 1]]
 			    && !nSolidTable[dPiece[xp][yp + 1]]
-			    && dTransVal[xp][yp - 1] == themes[i].ttval
-			    && dTransVal[xp][yp + 1] == themes[i].ttval
+			    && dTransVal[xp][yp - 1] == theme[i].ttval
+			    && dTransVal[xp][yp + 1] == theme[i].ttval
 			    && dObject[xp - 1][yp - 1] == 0
 			    && dObject[xp - 1][yp + 1] == 0) {
 				found = 2;
@@ -123,13 +123,13 @@ BOOL TFit_Obj5(int t)
 	rs = r;
 	while (r > 0) {
 		found = FALSE;
-		if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
+		if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 			found = TRUE;
 			for (i = 0; found && i < 25; i++) {
 				if (nSolidTable[dPiece[xp + trm5x[i]][yp + trm5y[i]]]) {
 					found = FALSE;
 				}
-				if (dTransVal[xp + trm5x[i]][yp + trm5y[i]] != themes[t].ttval) {
+				if (dTransVal[xp + trm5x[i]][yp + trm5y[i]] != theme[t].ttval) {
 					found = FALSE;
 				}
 			}
@@ -217,7 +217,7 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 			return FALSE;
 		if (nSolidTable[dPiece[xp + trm3x[i]][yp + trm3y[i]]])
 			return FALSE;
-		if (dTransVal[xp + trm3x[i]][yp + trm3y[i]] != themes[t].ttval)
+		if (dTransVal[xp + trm3x[i]][yp + trm3y[i]] != theme[t].ttval)
 			return FALSE;
 		if (dObject[xp + trm3x[i]][yp + trm3y[i]])
 			return FALSE;
@@ -474,7 +474,7 @@ void InitThemes()
 
 		for (i = 0; i < 256 && numthemes < MAXTHEMES; i++) {
 			if (CheckThemeRoom(i)) {
-				themes[numthemes].ttval = i;
+				theme[numthemes].ttval = i;
 #if VERSION < 107
 				j = ThemeGood[random_(0, 4)];
 				while (!SpecialThemeFit(numthemes, j))
@@ -486,27 +486,27 @@ void InitThemes()
 					}
 				}
 #endif
-				themes[numthemes].ttype = j;
+				theme[numthemes].ttype = j;
 				numthemes++;
 			}
 		}
 	}
 	if (leveltype == DTYPE_CATACOMBS || leveltype == DTYPE_CAVES || leveltype == DTYPE_HELL) {
 		for (i = 0; i < themeCount; i++)
-			themes[i].ttype = THEME_NONE;
+			theme[i].ttype = THEME_NONE;
 		if (QuestStatus(Q_ZHAR)) {
 			for (j = 0; j < themeCount; j++) {
-				themes[j].ttval = themeLoc[j].ttval;
+				theme[j].ttval = themeLoc[j].ttval;
 				if (SpecialThemeFit(j, THEME_LIBRARY)) {
-					themes[j].ttype = THEME_LIBRARY;
+					theme[j].ttype = THEME_LIBRARY;
 					zharlib = j;
 					break;
 				}
 			}
 		}
 		for (i = 0; i < themeCount; i++) {
-			if (themes[i].ttype == THEME_NONE) {
-				themes[i].ttval = themeLoc[i].ttval;
+			if (theme[i].ttype == THEME_NONE) {
+				theme[i].ttval = themeLoc[i].ttval;
 #if VERSION < 107
 				j = ThemeGood[random_(0, 4)];
 				while (!SpecialThemeFit(i, j))
@@ -518,7 +518,7 @@ void InitThemes()
 					}
 				}
 #endif
-				themes[i].ttype = j;
+				theme[i].ttype = j;
 			}
 		}
 		numthemes += themeCount;
@@ -536,7 +536,7 @@ void HoldThemeRooms()
 	if (currlevel != 16) {
 		if (leveltype == DTYPE_CATHEDRAL) {
 			for (i = 0; i < numthemes; i++) {
-				v = themes[i].ttval;
+				v = theme[i].ttval;
 				for (y = 0; y < MAXDUNY; y++) {
 					for (x = 0; x < MAXDUNX; x++) {
 						if (dTransVal[x][y] == v) {
@@ -554,7 +554,7 @@ void HoldThemeRooms()
 /**
  * PlaceThemeMonsts places theme monsters with the specified frequency.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  * @param f frequency (1/f likelihood of adding monster).
  */
 void PlaceThemeMonsts(int t, int f)
@@ -577,7 +577,7 @@ void PlaceThemeMonsts(int t, int f)
 	mtype = scattertypes[random_(0, numscattypes)];
 	for (yp = 0; yp < MAXDUNY; yp++) {
 		for (xp = 0; xp < MAXDUNX; xp++) {
-			if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]] && dItem[xp][yp] == 0 && dObject[xp][yp] == 0) {
+			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]] && dItem[xp][yp] == 0 && dObject[xp][yp] == 0) {
 				if (random_(0, f) == 0) {
 					AddMonster(xp, yp, random_(0, 8), mtype, TRUE);
 				}
@@ -594,7 +594,7 @@ PAD_NAMES(themes_Theme_Barrel, 0, 2, 3, 0)
 /**
  * Theme_Barrel initializes the barrel theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_Barrel(int t)
 {
@@ -604,7 +604,7 @@ void Theme_Barrel(int t)
 
 	for (yp = 0; yp < MAXDUNY; yp++) {
 		for (xp = 0; xp < MAXDUNX; xp++) {
-			if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
+			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (random_(0, barrnd[leveltype - 1]) == 0) {
 					if (random_(0, barrnd[leveltype - 1]) == 0) {
 						r = OBJ_BARREL;
@@ -622,7 +622,7 @@ void Theme_Barrel(int t)
 /**
  * Theme_Shrine initializes the shrine theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_Shrine(int t)
 {
@@ -644,7 +644,7 @@ void Theme_Shrine(int t)
 /**
  * Theme_MonstPit initializes the monster pit theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_MonstPit(int t)
 {
@@ -656,7 +656,7 @@ void Theme_MonstPit(int t)
 	ixp = 0;
 	iyp = 0;
 	while (r > 0) {
-		if (dTransVal[ixp][iyp] == themes[t].ttval && !nSolidTable[dPiece[ixp][iyp]]) {
+		if (dTransVal[ixp][iyp] == theme[t].ttval && !nSolidTable[dPiece[ixp][iyp]]) {
 			--r;
 		}
 		if (r <= 0)
@@ -678,7 +678,7 @@ void Theme_MonstPit(int t)
 /**
  * Theme_SkelRoom initializes the skeleton room theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_SkelRoom(int t)
 {
@@ -748,7 +748,7 @@ void Theme_SkelRoom(int t)
 /**
  * Theme_Treasure initializes the treasure theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_Treasure(int t)
 {
@@ -760,7 +760,7 @@ void Theme_Treasure(int t)
 	GetRndSeed();
 	for (yp = 0; yp < MAXDUNY; yp++) {
 		for (xp = 0; xp < MAXDUNX; xp++) {
-			if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
+			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				int rv = random_(0, treasrnd[leveltype - 1]);
 				// BUGFIX: the `2*` in `2*random_(0, treasrnd...) == 0` has no effect, should probably be `random_(0, 2*treasrnd...) == 0`
 				if ((2 * random_(0, treasrnd[leveltype - 1])) == 0) {
@@ -793,7 +793,7 @@ void Theme_Treasure(int t)
 /**
  * Theme_Library initializes the library theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_Library(int t)
 {
@@ -842,7 +842,7 @@ PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 2)
 /**
  * Theme_Torture initializes the torture theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_Torture(int t)
 {
@@ -852,7 +852,7 @@ void Theme_Torture(int t)
 
 	for (yp = 1; yp < MAXDUNY - 1; yp++) {
 		for (xp = 1; xp < MAXDUNX - 1; xp++) {
-			if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
+			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (CheckThemeObj3(xp, yp, t, -1)) {
 					if (random_(0, tortrnd[leveltype - 1]) == 0) {
 						AddObject(OBJ_TNUDEM2, xp, yp);
@@ -866,7 +866,7 @@ void Theme_Torture(int t)
 
 /**
  * Theme_BloodFountain initializes the blood fountain theme.
- * @param t Theme number (index into themes array).
+ * @param t Theme number (index into theme array).
  */
 void Theme_BloodFountain(int t)
 {
@@ -880,7 +880,7 @@ void Theme_BloodFountain(int t)
 /**
  * Theme_Decap initializes the decapitated theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_Decap(int t)
 {
@@ -890,7 +890,7 @@ void Theme_Decap(int t)
 
 	for (yp = 1; yp < MAXDUNY - 1; yp++) {
 		for (xp = 1; xp < MAXDUNX - 1; xp++) {
-			if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
+			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (CheckThemeObj3(xp, yp, t, -1)) {
 					if (random_(0, decaprnd[leveltype - 1]) == 0) {
 						AddObject(OBJ_DECAP, xp, yp);
@@ -905,7 +905,7 @@ void Theme_Decap(int t)
 /**
  * Theme_PurifyingFountain initializes the purifying fountain theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_PurifyingFountain(int t)
 {
@@ -919,7 +919,7 @@ void Theme_PurifyingFountain(int t)
 /**
  * Theme_ArmorStand initializes the armor stand theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_ArmorStand(int t)
 {
@@ -933,7 +933,7 @@ void Theme_ArmorStand(int t)
 	}
 	for (yp = 0; yp < MAXDUNY; yp++) {
 		for (xp = 0; xp < MAXDUNX; xp++) {
-			if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
+			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (CheckThemeObj3(xp, yp, t, -1)) {
 					if (random_(0, armorrnd[leveltype - 1]) == 0) {
 						AddObject(OBJ_ARMORSTANDN, xp, yp);
@@ -952,7 +952,7 @@ PAD_NAMES(themes_Theme_GoatShrine, 0, 0, 0, 6)
 /**
  * Theme_GoatShrine initializes the goat shrine theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_GoatShrine(int t)
 {
@@ -962,7 +962,7 @@ void Theme_GoatShrine(int t)
 	AddObject(OBJ_GOATSHRINE, themex, themey);
 	for (yy = themey - 1; yy <= themey + 1; yy++) {
 		for (xx = themex - 1; xx <= themex + 1; xx++) {
-			if (dTransVal[xx][yy] == themes[t].ttval && !nSolidTable[dPiece[xx][yy]] && (xx != themex || yy != themey)) {
+			if (dTransVal[xx][yy] == theme[t].ttval && !nSolidTable[dPiece[xx][yy]] && (xx != themex || yy != themey)) {
 				AddMonster(xx, yy, DIR_SW, themeVar1, TRUE);
 			}
 		}
@@ -972,7 +972,7 @@ void Theme_GoatShrine(int t)
 /**
  * Theme_Cauldron initializes the cauldron theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_Cauldron(int t)
 {
@@ -986,7 +986,7 @@ void Theme_Cauldron(int t)
 /**
  * Theme_MurkyFountain initializes the murky fountain theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_MurkyFountain(int t)
 {
@@ -1000,7 +1000,7 @@ void Theme_MurkyFountain(int t)
 /**
  * Theme_TearFountain initializes the tear fountain theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_TearFountain(int t)
 {
@@ -1014,7 +1014,7 @@ void Theme_TearFountain(int t)
 /**
  * Theme_BrnCross initializes the burning cross theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_BrnCross(int t)
 {
@@ -1024,7 +1024,7 @@ void Theme_BrnCross(int t)
 
 	for (yp = 0; yp < MAXDUNY; yp++) {
 		for (xp = 0; xp < MAXDUNX; xp++) {
-			if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
+			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (CheckThemeObj3(xp, yp, t, -1)) {
 					if (random_(0, bcrossrnd[leveltype - 1]) == 0) {
 						AddObject(OBJ_TBCROSS, xp, yp);
@@ -1040,7 +1040,7 @@ void Theme_BrnCross(int t)
 /**
  * Theme_WeaponRack initializes the weapon rack theme.
  *
- * @param t theme number (index into themes array).
+ * @param t theme number (index into theme array).
  */
 void Theme_WeaponRack(int t)
 {
@@ -1054,7 +1054,7 @@ void Theme_WeaponRack(int t)
 	}
 	for (yp = 0; yp < MAXDUNY; yp++) {
 		for (xp = 0; xp < MAXDUNX; xp++) {
-			if (dTransVal[xp][yp] == themes[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
+			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (CheckThemeObj3(xp, yp, t, -1)) {
 					if (random_(0, weaponrnd[leveltype - 1]) == 0) {
 						AddObject(OBJ_WEAPONRACKN, xp, yp);
@@ -1097,7 +1097,7 @@ void CreateThemeRooms()
 	for (i = 0; i < numthemes; i++) {
 		themex = 0;
 		themey = 0;
-		switch (themes[i].ttype) {
+		switch (theme[i].ttype) {
 		case THEME_BARREL:
 			Theme_Barrel(i);
 			break;

@@ -24,18 +24,24 @@ BOOL update_seed_check = FALSE;
 int seed_index ZERO;
 #ifdef HELLFIRE
 int level_seeds[NUMLEVELS + 1] = { 0 };
+#elif VERSION < 102
+int level_seeds[NUMLEVELS + 1];
 #else
 // BUGFIX: seed_desync_index_set writes level_seeds[NUMLEVELS] (1.09b has only NUMLEVELS entries)
 int level_seeds[NUMLEVELS] ZERO;
 #endif
 int seed_table[DEBUGSEEDS] ZERO;
 BYTE *pSquareCel ZERO;
+#if VERSION < 102
+/** unused */
+int unused_debug_1;
+#endif
 #ifdef HELLFIRE
-char dMonsDbg[NUMLEVELS + 1][MAXDUNX][MAXDUNY] = { 0 };
-char dFlagDbg[NUMLEVELS + 1][MAXDUNX][MAXDUNY] = { 0 };
+char dmonsDbg[NUMLEVELS + 1][MAXDUNX][MAXDUNY] = { 0 };
+char dflagDbg[NUMLEVELS + 1][MAXDUNX][MAXDUNY] = { 0 };
 #else
-char dMonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
-char dFlagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
+char dmonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
+char dflagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 #endif
 
 void LoadDebugGFX()
@@ -112,8 +118,8 @@ void CheckDungeonClear()
 			if (dPlayer[i][j] != 0)
 				app_fatal("Players not cleared");
 
-			dMonsDbg[currlevel][i][j] = dFlags[i][j] & BFLAG_VISIBLE;
-			dFlagDbg[currlevel][i][j] = dFlags[i][j] & BFLAG_POPULATED;
+			dmonsDbg[currlevel][i][j] = dFlags[i][j] & BFLAG_VISIBLE;
+			dflagDbg[currlevel][i][j] = dFlags[i][j] & BFLAG_POPULATED;
 		}
 	}
 }

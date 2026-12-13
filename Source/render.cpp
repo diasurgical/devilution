@@ -135,7 +135,7 @@ void drawTopArchesUpperScreen(BYTE *pBuff)
 	int xx_32, yy_32;
 	int i, j;
 
-	gpCelFrame = (BYTE *)SpeedFrameTbl;
+	gpCelFrame = (BYTE *)SpeedLightTbl;
 	dst = pBuff;
 	if (!(BYTE)nLVal) {
 		if (gdwPNum & 0x8000)
@@ -1163,7 +1163,7 @@ void drawBottomArchesUpperScreen(BYTE *pBuff, DWORD *pMask)
 	int i;
 	int xx_32, yy_32;
 
-	gpCelFrame = (BYTE *)SpeedFrameTbl;
+	gpCelFrame = (BYTE *)SpeedLightTbl;
 	dst = pBuff;
 	gpDrawMask = pMask;
 	if ((BYTE)nLVal == 0) {
@@ -1846,7 +1846,7 @@ void drawTopArchesLowerScreen(BYTE *pBuff)
 	int xx_32, yy_32;
 	int i, j;
 
-	gpCelFrame = (BYTE *)SpeedFrameTbl;
+	gpCelFrame = (BYTE *)SpeedLightTbl;
 	dst = pBuff;
 	if ((BYTE)nLVal == 0) {
 		if (gdwPNum & 0x8000)
@@ -3087,7 +3087,7 @@ void drawBottomArchesLowerScreen(BYTE *pBuff, DWORD *pMask)
 	int xx_32, yy_32;
 	int i;
 
-	gpCelFrame = (BYTE *)SpeedFrameTbl;
+	gpCelFrame = (BYTE *)SpeedLightTbl;
 	dst = pBuff;
 	gpDrawMask = pMask;
 	if ((BYTE)nLVal) {
@@ -3887,19 +3887,19 @@ void drawUpperScreen(BYTE *pBuff)
 			return;
 		}
 		if (gbPartialTrans == 1) {
-			if (block_lvid[gnPieceNum] == 1 || block_lvid[gnPieceNum] == 3) {
+			if (tile_lvid_tbl[gnPieceNum] == 1 || tile_lvid_tbl[gnPieceNum] == 3) {
 				drawBottomArchesUpperScreen(pBuff, &LeftMask[31]);
 				return;
 			}
 		}
 		if (gbPartialTrans == 2) {
-			if (block_lvid[gnPieceNum] == 2 || block_lvid[gnPieceNum] == 3) {
+			if (tile_lvid_tbl[gnPieceNum] == 2 || tile_lvid_tbl[gnPieceNum] == 3) {
 				drawBottomArchesUpperScreen(pBuff, &RightMask[31]);
 				return;
 			}
 		}
 	}
-	gpCelFrame = (BYTE *)SpeedFrameTbl;
+	gpCelFrame = (BYTE *)SpeedLightTbl;
 	dst = pBuff;
 	if ((BYTE)nLVal == 0) {
 		if (gdwPNum & 0x8000)
@@ -4511,19 +4511,19 @@ void drawLowerScreen(BYTE *pBuff)
 			return;
 		}
 		if (gbPartialTrans == 1) {
-			if (block_lvid[gnPieceNum] == 1 || block_lvid[gnPieceNum] == 3) {
+			if (tile_lvid_tbl[gnPieceNum] == 1 || tile_lvid_tbl[gnPieceNum] == 3) {
 				drawBottomArchesLowerScreen(pBuff, &LeftMask[31]);
 				return;
 			}
 		}
 		if (gbPartialTrans == 2) {
-			if (block_lvid[gnPieceNum] == 2 || block_lvid[gnPieceNum] == 3) {
+			if (tile_lvid_tbl[gnPieceNum] == 2 || tile_lvid_tbl[gnPieceNum] == 3) {
 				drawBottomArchesLowerScreen(pBuff, &RightMask[31]);
 				return;
 			}
 		}
 	}
-	gpCelFrame = (BYTE *)SpeedFrameTbl;
+	gpCelFrame = (BYTE *)SpeedLightTbl;
 	dst = pBuff;
 	if ((BYTE)nLVal) {
 		if ((BYTE)nLVal == lightmax) {

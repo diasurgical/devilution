@@ -13,7 +13,7 @@ PAD_NAMES(diablo, 0, 0, a, 6)
 #elif VERSION == 102
 PAD_NAMES(diablo, 0, 0, 1, c)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(diablo, 0, 0, 0, 6)
+PAD_NAMES(diablo, 0, 0, 1, 2)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(diablo, 0, 0, 0, 3)
 #endif
@@ -31,7 +31,7 @@ HWND ghMainWnd;
 /** unused */
 #ifdef HELLFIRE
 DWORD sgdwUnused1[6];
-#else
+#elif VERSION >= 102
 DWORD sgdwUnused1[5];
 #endif
 int gnLevelTypeTbl[NUMLEVELS];
@@ -377,7 +377,7 @@ void FreeGameMem()
 
 	MemFreeDbg(pDungeonCels);
 	MemFreeDbg(pMegaTiles);
-	MemFreeDbg(pLevelPieces);
+	MemFreeDbg(pLevelPcs);
 	MemFreeDbg(pSpecialCels);
 	MemFreeDbg(pSpeedCels);
 
@@ -1989,11 +1989,11 @@ void LoadLvlGFX()
 #ifdef HELLFIRE
 		pDungeonCels = LoadFileInMem("NLevels\\TownData\\Town.CEL", NULL);
 		pMegaTiles = LoadFileInMem("NLevels\\TownData\\Town.TIL", NULL);
-		pLevelPieces = LoadFileInMem("NLevels\\TownData\\Town.MIN", NULL);
+		pLevelPcs = LoadFileInMem("NLevels\\TownData\\Town.MIN", NULL);
 #else
 		pDungeonCels = LoadFileInMem("Levels\\TownData\\Town.CEL", NULL);
 		pMegaTiles = LoadFileInMem("Levels\\TownData\\Town.TIL", NULL);
-		pLevelPieces = LoadFileInMem("Levels\\TownData\\Town.MIN", NULL);
+		pLevelPcs = LoadFileInMem("Levels\\TownData\\Town.MIN", NULL);
 #endif
 		pSpecialCels = LoadFileInMem("Levels\\TownData\\TownS.CEL", NULL);
 		break;
@@ -2003,13 +2003,13 @@ void LoadLvlGFX()
 #endif
 			pDungeonCels = LoadFileInMem("Levels\\L1Data\\L1.CEL", NULL);
 			pMegaTiles = LoadFileInMem("Levels\\L1Data\\L1.TIL", NULL);
-			pLevelPieces = LoadFileInMem("Levels\\L1Data\\L1.MIN", NULL);
+			pLevelPcs = LoadFileInMem("Levels\\L1Data\\L1.MIN", NULL);
 			pSpecialCels = LoadFileInMem("Levels\\L1Data\\L1S.CEL", NULL);
 #ifdef HELLFIRE
 		} else {
 			pDungeonCels = LoadFileInMem("NLevels\\L5Data\\L5.CEL", NULL);
 			pMegaTiles = LoadFileInMem("NLevels\\L5Data\\L5.TIL", NULL);
-			pLevelPieces = LoadFileInMem("NLevels\\L5Data\\L5.MIN", NULL);
+			pLevelPcs = LoadFileInMem("NLevels\\L5Data\\L5.MIN", NULL);
 			pSpecialCels = LoadFileInMem("NLevels\\L5Data\\L5S.CEL", NULL);
 		}
 #endif
@@ -2018,7 +2018,7 @@ void LoadLvlGFX()
 	case DTYPE_CATACOMBS:
 		pDungeonCels = LoadFileInMem("Levels\\L2Data\\L2.CEL", NULL);
 		pMegaTiles = LoadFileInMem("Levels\\L2Data\\L2.TIL", NULL);
-		pLevelPieces = LoadFileInMem("Levels\\L2Data\\L2.MIN", NULL);
+		pLevelPcs = LoadFileInMem("Levels\\L2Data\\L2.MIN", NULL);
 		pSpecialCels = LoadFileInMem("Levels\\L2Data\\L2S.CEL", NULL);
 		break;
 	case DTYPE_CAVES:
@@ -2027,12 +2027,12 @@ void LoadLvlGFX()
 #endif
 			pDungeonCels = LoadFileInMem("Levels\\L3Data\\L3.CEL", NULL);
 			pMegaTiles = LoadFileInMem("Levels\\L3Data\\L3.TIL", NULL);
-			pLevelPieces = LoadFileInMem("Levels\\L3Data\\L3.MIN", NULL);
+			pLevelPcs = LoadFileInMem("Levels\\L3Data\\L3.MIN", NULL);
 #ifdef HELLFIRE
 		} else {
 			pDungeonCels = LoadFileInMem("NLevels\\L6Data\\L6.CEL", NULL);
 			pMegaTiles = LoadFileInMem("NLevels\\L6Data\\L6.TIL", NULL);
-			pLevelPieces = LoadFileInMem("NLevels\\L6Data\\L6.MIN", NULL);
+			pLevelPcs = LoadFileInMem("NLevels\\L6Data\\L6.MIN", NULL);
 		}
 #endif
 		pSpecialCels = LoadFileInMem("Levels\\L1Data\\L1S.CEL", NULL);
@@ -2040,7 +2040,7 @@ void LoadLvlGFX()
 	case DTYPE_HELL:
 		pDungeonCels = LoadFileInMem("Levels\\L4Data\\L4.CEL", NULL);
 		pMegaTiles = LoadFileInMem("Levels\\L4Data\\L4.TIL", NULL);
-		pLevelPieces = LoadFileInMem("Levels\\L4Data\\L4.MIN", NULL);
+		pLevelPcs = LoadFileInMem("Levels\\L4Data\\L4.MIN", NULL);
 		pSpecialCels = LoadFileInMem("Levels\\L2Data\\L2S.CEL", NULL);
 		break;
 #endif

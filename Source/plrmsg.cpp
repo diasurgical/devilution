@@ -17,7 +17,7 @@ PAD_NAMES(plrmsg, 0, 0, 9, 5)
 #endif
 
 static BYTE plr_msg_slot ZERO;
-_plrmsg plr_msgs[PMSG_COUNT] ZERO;
+_plrmsg plr_msglist[PMSG_COUNT] ZERO;
 /** Maps from player_num to text colour, as used in chat messages. */
 const char text_color_from_player_num[MAX_PLRS + 1] = { COL_WHITE, COL_WHITE, COL_WHITE, COL_WHITE, COL_GOLD };
 
@@ -33,7 +33,7 @@ void plrmsg_delay(BOOL delay)
 	}
 
 	plrmsg_ticks += GetTickCount();
-	pMsg = plr_msgs;
+	pMsg = plr_msglist;
 	for (i = PMSG_COUNT; i--; pMsg++)
 		pMsg->time += plrmsg_ticks;
 }
@@ -41,7 +41,7 @@ void plrmsg_delay(BOOL delay)
 char *ErrorPlrMsg(const char *pszMsg)
 {
 	char *result;
-	_plrmsg *pMsg = &plr_msgs[plr_msg_slot];
+	_plrmsg *pMsg = &plr_msglist[plr_msg_slot];
 	plr_msg_slot++;
 	plr_msg_slot &= PMSG_COUNT - 1;
 	pMsg->player = MAX_PLRS;
@@ -57,7 +57,7 @@ size_t __cdecl EventPlrMsg(const char *pszFmt, ...)
 	va_list va;
 
 	va_start(va, pszFmt);
-	pMsg = &plr_msgs[plr_msg_slot];
+	pMsg = &plr_msglist[plr_msg_slot];
 	plr_msg_slot++;
 	plr_msg_slot &= PMSG_COUNT - 1;
 	pMsg->player = MAX_PLRS;
@@ -69,7 +69,7 @@ size_t __cdecl EventPlrMsg(const char *pszFmt, ...)
 
 void SendPlrMsg(int pnum, const char *pszStr)
 {
-	_plrmsg *pMsg = &plr_msgs[plr_msg_slot];
+	_plrmsg *pMsg = &plr_msglist[plr_msg_slot];
 	plr_msg_slot++;
 	plr_msg_slot &= PMSG_COUNT - 1;
 	pMsg->player = pnum;
@@ -82,7 +82,7 @@ void SendPlrMsg(int pnum, const char *pszStr)
 void ClearPlrMsg()
 {
 	int i;
-	_plrmsg *pMsg = plr_msgs;
+	_plrmsg *pMsg = plr_msglist;
 	DWORD tick = GetTickCount();
 
 	for (i = PMSG_COUNT; i--; pMsg++) {
@@ -93,7 +93,7 @@ void ClearPlrMsg()
 
 void InitPlrMsg()
 {
-	ZeroMemory(plr_msgs, sizeof(plr_msgs));
+	ZeroMemory(plr_msglist, sizeof(plr_msglist));
 	plr_msg_slot = 0;
 }
 
@@ -154,7 +154,7 @@ void DrawPlrMsg()
 	} else if (invflag || sbookflag)
 		width -= SPANEL_WIDTH;
 
-	pMsg = plr_msgs;
+	pMsg = plr_msglist;
 #if !defined(HELLFIRE) && VERSION < 105
 	i = PMSG_COUNT;
 	while (i--) {

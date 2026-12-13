@@ -415,7 +415,7 @@ void town_draw_clipped_e_flag(BYTE *pBuff, int x, int y, int sx, int sy)
 	MICROS *pMap;
 
 	dst = pBuff;
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
 	for (i = 0; i < 12; i += 2) {
 		gdwPNum = pMap->mt[i];
@@ -532,7 +532,7 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx + TILE_WIDTH / 2 + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 1; i < 17; i += 2) {
 					gdwPNum = pMap->mt[i];
 					if (gdwPNum != 0) {
@@ -557,7 +557,7 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 16; i += 2) {
 					gdwPNum = pMap->mt[i];
 					if (gdwPNum != 0) {
@@ -586,7 +586,7 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 16; i += 2) {
 					gdwPNum = pMap->mt[i];
 					if (gdwPNum != 0) {
@@ -628,7 +628,7 @@ void town_draw_clipped_e_flag_2(BYTE *pBuff, int x, int y, int row, int CelSkip,
 		dst = &pBuff[BUFFER_WIDTH * TILE_HEIGHT * row];
 	}
 
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
 	for (i = 0; i < 6; i++) {
 		if (row <= i) {
@@ -749,7 +749,7 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx + TILE_WIDTH / 2 - BUFFER_WIDTH * TILE_HEIGHT + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row <= i) {
 						gdwPNum = pMap->mt[2 * i + 3];
@@ -778,7 +778,7 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx - BUFFER_WIDTH * TILE_HEIGHT + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row <= i) {
 						gdwPNum = pMap->mt[2 * i + 2];
@@ -811,7 +811,7 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx - BUFFER_WIDTH * TILE_HEIGHT + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row <= i) {
 						gdwPNum = pMap->mt[2 * i + 2];
@@ -852,7 +852,7 @@ void town_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, in
 	MICROS *pMap;
 
 	dst = pBuff;
-	pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
 	for (i = 0; i < 7; i++) {
 		if (row >= i) {
@@ -979,7 +979,7 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx + TILE_WIDTH / 2 + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row >= i) {
 						gdwPNum = pMap->mt[2 * i + 1];
@@ -1006,7 +1006,7 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row >= i) {
 						gdwPNum = pMap->mt[2 * i];
@@ -1037,7 +1037,7 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 			gdwPNum = dPiece[x][y];
 			if (gdwPNum != 0) {
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
-				pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row >= i) {
 						gdwPNum = pMap->mt[2 * i];
@@ -1428,10 +1428,10 @@ void SetTownMicros()
 	for (y = 0; y < MAXDUNY; y++) {
 		for (x = 0; x < MAXDUNX; x++) {
 			lv = dPiece[x][y];
-			pMap = &dpiece_defs_map_1[IsometricCoord(x, y)];
+			pMap = &dPiece_iso[IsometricCoord(x, y)];
 			if (lv != 0) {
 				lv--;
-				pPiece = (WORD *)&pLevelPieces[32 * lv];
+				pPiece = (WORD *)&pLevelPcs[32 * lv];
 				for (i = 0; i < 16; i++) {
 					pMap->mt[i] = pPiece[(i & 1) + 16 - 2 - (i & 0xE)];
 				}

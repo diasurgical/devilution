@@ -6,6 +6,14 @@
 #ifndef __DIABLO_H__
 #define __DIABLO_H__
 
+#if !defined(HELLFIRE) && VERSION == 100
+// 1.00's names (their place in the .bss order)
+#define gbLoadGame gbLoad
+#endif
+#if !defined(SPAWN) && VERSION == 100
+#define cineflag cinemode
+#endif
+
 extern HWND ghMainWnd;
 extern DWORD glSeedTbl[NUMLEVELS];
 extern int gnLevelTypeTbl[NUMLEVELS];
