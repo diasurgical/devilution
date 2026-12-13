@@ -252,9 +252,10 @@ PKWARE_DEP = 3rdParty/PKWare/pkware.lib
 endif
 
 # The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
-# into the header (e_lfanew + 8; 1.09/1.09b and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn 1.09b
+# into the header (e_lfanew + 8; 1.09/1.09b, 1.00 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn 1.09b
 # 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
-# 1997-11-14 00:50:19.
+# 1997-11-14 00:50:19, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource directory, one second
+# earlier in 1.00 (tools/rsrc_stamp.py).
 ifneq ($(PE_TIMESTAMP),)
 ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1101)
 STAMP = \213\301\303\064
@@ -269,9 +270,15 @@ else ifeq ($(VERSION)$(SPAWN),109)
 STAMP = \174\211\374\072
 else ifeq ($(VERSION)$(SPAWN),1091)
 STAMP = \336\211\374\072
+else ifeq ($(VERSION)$(SPAWN),100)
+STAMP = \253\222\303\062
+RSRC_STAMP = 0x32c392aa
 endif
 ifneq ($(STAMP),)
 STAMP_CMD = printf '$(STAMP)' | dd of=$@ bs=1 seek=$$(($$(od -An -tu4 -j60 -N4 $@) + 8)) conv=notrunc 2>/dev/null
+endif
+ifneq ($(RSRC_STAMP),)
+STAMP_CMD += && $(PYTHON) tools/rsrc_stamp.py $@ $(RSRC_STAMP)
 endif
 endif
 
@@ -309,7 +316,10 @@ endif
 
 # LINK 4.20 cannot read the import libraries VC6's linker writes (short import format): the VC4.2 build links
 # against a Storm stub of its own
-ifeq ($(VC42_BUILD),1)
+ifeq ($(VERSION)$(SPAWN),100)
+# 1.00 imports storm.dll in lower case and by name
+STORM_LIB = vc42lib/100/stormn.lib
+else ifeq ($(VC42_BUILD),1)
 STORM_LIB = vc42lib/$(C_VERSION)/storm.lib
 else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
 # LINK 5.00 can't either (nor VC6's objects): Hellfire 1.00 gets one built with VC5 RTM
@@ -327,6 +337,17 @@ ifeq ($(HELLFIRE),1)
 # ones: that order gives retail's import directory and puts Storm's thunks last. The resources come first
 # (the Rich header lists Cvtres before Cvtomf).
 LINK_INPUTS = diablo.res $(sort $(OBJS)) $(SYS_LIBS) $(UI_LIB) $(PKWARE) $(STORM_LIB)
+else ifeq ($(VERSION)$(SPAWN),100)
+# 1.00 links the objects in the order of retail's code (each object's functions together) and data (the
+# objects without code where their tables are; fault, logging, msgcmd and restrict add nothing), render.obj
+# last, and the system libraries before Storm and DiabloUI (retail's import directory)
+OBJS_100 = engine pfile diablo portal drlg_l4 minitext appfat setmaps spells debug sync monster error player \
+	quests inv drlg_l3 sound track themes interfac gmenu codec trigs towners movie automap objects path effects \
+	cursor encrypt drlg_l2 stores sha lighting mainmenu tmsg loadsave capture missiles monstdat msg init palette \
+	plrmsg dx gamemenu drlg_l1 spelldat multi mpqapi gendung objdat wave town control pack nthread items help \
+	misdat dthread scrollrt itemdat textdat dead doom fault logging msgcmd restrict
+OBJS_100 := $(OBJS_100:%=Source/%.obj)
+LINK_INPUTS = $(OBJS_100) diablo.res $(filter-out $(OBJS_100),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
 else
 LINK_INPUTS = $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) $(UI_LIB) $(STORM_LIB) $(SYS_LIBS) $(PKWARE)
 endif
@@ -345,6 +366,11 @@ vc42lib/%/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm
 	mkdir -p vc42lib/$*
 	$(CL42) /nologo /c /O1 /MT /Dbool=BOOL /D "VERSION=$*" /I $(VC42_INC_DIR) /Fovc42lib/$*/storm.obj 3rdParty/Storm/Source/storm.cpp
 	$(VC42_LINK) vc42lib/$*/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/$*/storm.dll
+
+# 1.00's, from the same stub: storm.dll in lower case, exported by name
+vc42lib/100/stormn.lib: vc42lib/100/storm.lib
+	sed -e 's/^LIBRARY *"Storm"/LIBRARY "storm"/' -e 's/@[0-9]* *NONAME//' 3rdParty/Storm/Source/storm.def >vc42lib/100/stormn.def
+	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:vc42lib/100/stormn.def /out:$@ vc42lib/100/storm.obj
 
 # Hellfire's (vc50lib: Hellfire 1.00, VC5 RTM; vc5lib: Hellfire 1.01, VC5 SP3), named storm.dll in lower case
 # (VC5's trimmed headers lack what windows.h includes without WIN32_LEAN_AND_MEAN)
@@ -418,7 +444,7 @@ diablo.res: Hellfire.rc
 	$(RC) /i $(RC_INC_DIR) /d "HELLFIRE_VERSION=$(HELLFIRE_VERSION)" /l 0x409 /fo $@ $<
 else
 diablo.res: Diablo.rc
-	$(RC) /i $(RC_INC_DIR) /d "VERSION_$(VERSION)" /l 0x409 /fo $@ $<
+	$(RC) /i $(RC_INC_DIR) /d "VERSION_$(VERSION)" /d "VERSION=$(C_VERSION)" /l 0x409 /fo $@ $<
 endif
 
 clean:

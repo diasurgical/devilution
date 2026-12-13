@@ -2,6 +2,10 @@
 //
 #include "resource.h"
 
+#ifndef VERSION
+#define VERSION 109
+#endif
+
 #define APSTUDIO_READONLY_SYMBOLS
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -37,7 +41,25 @@ IDI_ICON1               ICON    DISCARDABLE     "Diablo.ico"
 //
 
 VS_VERSION_INFO VERSIONINFO
-#ifdef VERSION_109
+#if VERSION == 100
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 96,12,26,3
+#elif VERSION == 102
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 97,2,7,1
+#elif VERSION == 103
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 97,4,1,1
+#elif VERSION == 104
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 97,5,23,1
+#elif VERSION < 108
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 98,5,6,1
+#elif VERSION == 108
+ FILEVERSION 2000,2,2,1
+ PRODUCTVERSION 1,0,8,1
+#elif defined(VERSION_109)
  FILEVERSION 2001,5,11,1
  PRODUCTVERSION 1,0,9,1
 #else
@@ -60,16 +82,38 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Blizzard Entertainment\0"
             VALUE "FileDescription", "Diablo\0"
-#ifdef VERSION_109
+#if VERSION < 108
+            VALUE "FileVersion", "1, 0, 0, 0\0"
+#elif VERSION == 108
+            VALUE "FileVersion", "2000, 2, 2, 1\0"
+#elif defined(VERSION_109)
             VALUE "FileVersion", "2001, 5, 11, 1\0"
 #else
             VALUE "FileVersion", "2001, 5, 18, 1\0"
 #endif
             VALUE "InternalName", "Diablo\0"
+#if VERSION < 108
+            VALUE "LegalCopyright", "Copyright © 1996\0"
+#elif VERSION == 108
+            VALUE "LegalCopyright", "Copyright © 1996-2000\0"
+#else
             VALUE "LegalCopyright", "Copyright © 1996-2001\0"
+#endif
             VALUE "OriginalFilename", "Diablo.exe\0"
             VALUE "ProductName", "Blizzard Entertainment Diablo\0"
-#ifdef VERSION_109
+#if VERSION == 100
+            VALUE "ProductVersion", "96, 12, 26, 3\0"
+#elif VERSION == 102
+            VALUE "ProductVersion", "97, 2, 7, 1\0"
+#elif VERSION == 103
+            VALUE "ProductVersion", "97, 4, 1, 1\0"
+#elif VERSION == 104
+            VALUE "ProductVersion", "97, 5, 23, 1\0"
+#elif VERSION < 108
+            VALUE "ProductVersion", "98, 5, 6, 1\0"
+#elif VERSION == 108
+            VALUE "ProductVersion", "1, 0, 8, 1\0"
+#elif defined(VERSION_109)
             VALUE "ProductVersion", "1, 0, 9, 1\0"
 #else
             VALUE "ProductVersion", "1, 0, 9, 2\0"
@@ -257,9 +301,14 @@ BEGIN
     LTEXT           "Diablo cannot read a required data file.  Your Diablo CD may not be in the CDROM drive.  Please ensure that the Diablo disc is in the CDROM drive and press OK.  To leave the program, press Exit.",
                     -1,7,7,236,27
     LTEXT           "unknown file",1000,20,37,210,27
+#if VERSION == 100
+    PUSHBUTTON      "Exit",1001,193,71,50,14
+#else
     PUSHBUTTON      "Exit",2,193,71,50,14
+#endif
 END
 
+#if VERSION >= 108
 IDD_DIALOG10 DIALOG DISCARDABLE  0, 0, 223, 116
 STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Windows 2000 Restricted User Advisory"
@@ -285,6 +334,40 @@ BEGIN
     LTEXT           "Diablo or the current user does not seem to have write privilages in this directory. Contact your system administrator.\n\nNote that Windows 2000 Restricted Users can not write to the Windows or Program Files directory hierarchies.",
                     -1,7,44,206,50
 END
+#endif
+
+#if VERSION < 104
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    1                       "Unknown error 0x%08x occurred"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    30001                   "invalid player"
+    30002                   "game already started"
+    30003                   "game full"
+    30004                   "game not found"
+    30005                   "game terminated"
+    30006                   "no messages waiting"
+    30007                   "function not implemented"
+    30008                   "not in game"
+    30009                   "not registered"
+    30010                   "upgrade required"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    31001                   "File is not an archive"
+    31002                   "File not found in archive"
+    31003                   "Cannot complete DDA operation on stopped sound"
+END
+#endif
 
 
 
