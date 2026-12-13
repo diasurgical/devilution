@@ -390,6 +390,14 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 			pData = p->_pWData;
 			pAnim = (BYTE *)p->_pWAnim;
 			break;
+		case PFILE_DEATH:
+			if (p->_pgfxnum & 0xF) {
+				continue;
+			}
+			szCel = "DT";
+			pData = p->_pDData;
+			pAnim = (BYTE *)p->_pDAnim;
+			break;
 		case PFILE_ATTACK:
 			if (leveltype == DTYPE_TOWN) {
 				continue;
@@ -405,14 +413,6 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 			szCel = "HT";
 			pData = p->_pHData;
 			pAnim = (BYTE *)p->_pHAnim;
-			break;
-		case PFILE_DEATH:
-			if (p->_pgfxnum & 0xF) {
-				continue;
-			}
-			szCel = "DT";
-			pData = p->_pDData;
-			pAnim = (BYTE *)p->_pDAnim;
 			break;
 		case PFILE_LIGHTNING:
 			if (leveltype == DTYPE_TOWN) {
@@ -5030,6 +5030,9 @@ void CheckStats(int p)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_ModifyPlrStr, 0, 0, 1, 1)
+#endif
 void ModifyPlrStr(int p, int l)
 {
 	int max;

@@ -11,6 +11,7 @@ PAD_NAMES(monster, 0, 2, a, 4)
 PAD_NAMES(monster, 0, 0, 5, c)
 #endif
 
+int nummtypes = 0;
 static char sgszInvalidMonstName[] = "Invalid Monster";
 /** Maps from monster walk animation frame num to monster velocity. */
 int MWVel[24][3] = {
@@ -72,7 +73,6 @@ int uniquetrans;
 int monstkills[MAXMONSTERS];
 static BOOLEAN sgbSaveSoundOn;
 CMonster Monsters[MAX_LVLMTYPES];
-int nummtypes = 0;
 /** unused */
 int rnd5[4] = { 5, 10, 15, 20 };
 int rnd10[4] = { 10, 15, 20, 30 };
@@ -6584,6 +6584,9 @@ void PrintUniqueHistory()
 	pinfoflag = TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MissToMonst, 0, 0, 1, e)
+#endif
 void MissToMonst(int i, int x, int y)
 {
 	int newx, m;

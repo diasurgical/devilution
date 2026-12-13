@@ -17,8 +17,6 @@ char sgszTblSig[128] = "REGISTRATION_TABLE";
  * screen, as needed for efficient rendering in fullscreen mode.
  */
 BOOL fullscreen = TRUE;
-/** Specifies whether players are in non-PvP mode. */
-BOOL FriendlyMode = TRUE;
 HWND ghMainWnd;
 /** unused */
 #ifdef HELLFIRE
@@ -58,6 +56,8 @@ BOOL trigdebug = 0;
 int setseed = 0;
 int debugmonsttypes = 0;
 int PauseMode = 0;
+/** Specifies whether players are in non-PvP mode. */
+BOOL FriendlyMode = TRUE;
 #ifdef HELLFIRE
 BOOLEAN UseTheoQuest = 0;
 BOOLEAN UseCowFarmer = 0;
@@ -88,7 +88,6 @@ int frameend = 0;
 int framerate = 0;
 int framestart = 0;
 #endif
-static int color_cycle_timer = 0;
 /** Default quick messages */
 const char *spszMsgTbl[4] = {
 #ifdef HELLFIRE
@@ -105,6 +104,7 @@ const char *spszMsgTbl[4] = {
 };
 /** INI files variable names for quick message keys */
 const char *spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
+static int color_cycle_timer = 0;
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 /** Specifies whether the player data is currently encrypted. */
 static BOOL sgbPlrProtected = FALSE;

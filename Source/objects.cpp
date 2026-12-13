@@ -10,6 +10,9 @@ PAD_NAMES(objects, 0, 0, 0, 4)
 PAD_NAMES(objects, 0, 1, 0, f)
 #endif
 
+#if VERSION < 105
+static int numobjfiles = 0;
+#endif
 /** Specifies the X-coordinate delta between barrels. */
 #ifdef HELLFIRE
 const int bxadd[8] = { -1, 0, 1, -1, 1, -1, 0, 1 };
@@ -254,7 +257,9 @@ int StoryText[3][3] = {
 	{ TEXT_BOOK21, TEXT_BOOK22, TEXT_BOOK23 },
 	{ TEXT_BOOK31, TEXT_BOOK32, TEXT_BOOK33 }
 };
+#if VERSION >= 105
 static int numobjfiles = 0;
+#endif
 
 void InitObjectGFX()
 {
@@ -3229,6 +3234,9 @@ void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 		OperateL1RDoor(pnum, i, sendflag);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateLever, 0, 0, 0, 1)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -4970,6 +4978,9 @@ void OperateStoryBook(int pnum, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateLazStand, 0, 3, a, 0)
+#endif
 #ifdef HELLFIRE
 static
 #endif

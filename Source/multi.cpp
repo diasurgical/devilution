@@ -330,12 +330,12 @@ static void multi_player_left_msg(int pnum, int left)
 		if (left) {
 			pszFmt = "Player '%s' just left the game";
 			switch (sgdwPlayerLeftReasonTbl[pnum]) {
+			case LEAVE_DROP:
+				pszFmt = "Player '%s' dropped due to timeout";
+				break;
 			case LEAVE_ENDING:
 				pszFmt = "Player '%s' killed Diablo and left the game!";
 				gbSomebodyWonGameKludge = TRUE;
-				break;
-			case LEAVE_DROP:
-				pszFmt = "Player '%s' dropped due to timeout";
 				break;
 			}
 			EventPlrMsg(pszFmt, plr[pnum]._pName);

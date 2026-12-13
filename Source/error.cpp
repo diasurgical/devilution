@@ -8,7 +8,6 @@
 char msgtable[MAX_SEND_STR_LEN] ZERO;
 char msgdelay ZERO;
 char msgflag ZERO;
-char msgcnt = 0;
 /** Maps from error_id to error message. */
 const char *MsgStrings[] = {
 	"",
@@ -69,6 +68,7 @@ const char *MsgStrings[] = {
 	"That which can break will.",
 #endif
 };
+char msgcnt = 0;
 
 void InitDiabloMsg(char e)
 {

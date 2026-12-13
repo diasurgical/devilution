@@ -10,6 +10,7 @@ PAD_NAMES(control, 0, 1, e, 0)
 
 /** unused */
 char sgszRegSig5[128] = "REGISTRATION_BLOCK";
+BOOL spselflag = 0;
 /** Maps from font index to smaltext.cel frame number. */
 const BYTE fontframe[128] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -267,7 +268,6 @@ BYTE *pTalkPanel;
 static BYTE *pMultiBtns;
 static BYTE *pTalkBtns;
 BOOL talkbtndown[3];
-BOOL spselflag = 0;
 
 /* data */
 

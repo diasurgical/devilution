@@ -82,6 +82,7 @@ char OilNames[10][25] = {
 	"Oil of Imperviousness"
 };
 #endif
+int numitems = 0;
 /** Maps from item_cursor_graphic to in-memory item type. */
 BYTE ItemCAnimTbl[] = {
 #ifndef HELLFIRE
@@ -367,7 +368,6 @@ BOOL UniqueItemFlag[128];
 ItemStruct curruitem;
 BOOL itemhold[3][3];
 BYTE *itemanims[ITEMTYPES];
-int numitems = 0;
 #if VERSION >= 102
 int gnNumGetRecords = 0;
 #endif

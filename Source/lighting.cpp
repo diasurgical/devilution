@@ -5,7 +5,15 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting, 0, 9, 8, 9)
+PAD_NAMES(lighting, 0, 9, 8, 8)
+#endif
+
+#if VERSION < 102
+/** unused */
+int lighting_unused = 0;
+#endif
+#if VERSION < 105
+BOOL lightflag = 0;
 #endif
 
 /**
@@ -481,7 +489,9 @@ BYTE *pLightTbl;
 /** unused */
 int lighting_unused ZERO;
 #endif
+#if VERSION >= 105
 BOOL lightflag = 0;
+#endif
 
 void RotateRadius(int *x, int *y, int *dx, int *dy, int *lx, int *ly, int *bx, int *by)
 {

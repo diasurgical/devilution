@@ -108,6 +108,9 @@ void InitStores()
 	boylevel = 0;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_SetupTownStores, 0, 1, e, 0)
+#endif
 void SetupTownStores()
 {
 	int i, l;
@@ -379,11 +382,11 @@ static void PrintStoreItem(ItemStruct *x, int l, char iclr)
 		sprintf(sstr, "Damage: %i-%i  ", x->_iMinDam, x->_iMaxDam);
 	if (x->_iClass == ICLASS_ARMOR)
 		sprintf(sstr, "Armor: %i  ", x->_iAC);
-	if (x->_iMaxDur != DUR_INDESTRUCTIBLE && x->_iMaxDur) {
+	if (x->_iMaxDur == DUR_INDESTRUCTIBLE || !x->_iMaxDur) {
+		strcat(sstr, "Indestructible,  ");
+	} else {
 		sprintf(tempstr, "Dur: %i/%i,  ", x->_iDurability, x->_iMaxDur);
 		strcat(sstr, tempstr);
-	} else {
-		strcat(sstr, "Indestructible,  ");
 	}
 	if (x->_itype == ITYPE_MISC)
 		sstr[0] = '\0';
@@ -1956,7 +1959,7 @@ void SetSpdbarGoldCurs(int pnum, int i)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_TakePlrsMoney, 0, 0, 9, f)
+PAD_NAMES(stores_TakePlrsMoney, 0, 1, 9, f)
 #endif
 void TakePlrsMoney(int cost)
 {

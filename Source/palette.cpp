@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(palette, 0, 0, 0, 5)
+PAD_NAMES(palette, 0, 0, 0, 6)
 #endif
 
 // Line numbers of the error reports: PALETTE.CPP was 14 lines shorter above palette_init before 1.08,
@@ -20,6 +20,8 @@ PAD_NAMES(palette, 0, 0, 0, 5)
 #endif
 #ifdef HELLFIRE
 #define PAL_FILE "PALETTE.cpp"
+#elif VERSION == 100
+#define PAL_FILE "C:\\DIABLO\\retail\\PALETTE.CPP"
 #else
 #define PAL_FILE "C:\\Src\\Diablo\\Source\\PALETTE.CPP"
 #endif
@@ -28,10 +30,11 @@ extern int gdwPalEntries;
 
 /** Specifies the gamma correction level. */
 static int gamma_correction = 100;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 102
 /** Specifies whether colour cycling is enabled. */
 static BOOL color_cycling_enabled = TRUE;
 #endif
+int gdwPalEntries = 0;
 /** Specifies whether the palette has max brightness. */
 static BOOLEAN sgbFadedIn = TRUE;
 /** In-memory palette to which gamma corrections are applied. */
@@ -40,7 +43,6 @@ PALETTEENTRY sgBase[256];
 PALETTEENTRY sgCurr[256];
 /** The original palette as loaded from file. */
 PALETTEENTRY sgLoad[256];
-int gdwPalEntries = 0;
 static const char gszGammaCorrection[] = "Gamma Correction";
 #if !defined(HELLFIRE) && VERSION >= 108
 static const char gszColorCycling[] = "Color Cycling";
@@ -409,7 +411,7 @@ void palette_update_quest_palette(int n)
 	palette_update();
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 102
 BOOL palette_get_color_cycling()
 {
 	return color_cycling_enabled;

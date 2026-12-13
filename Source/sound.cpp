@@ -24,6 +24,8 @@ PAD_NAMES(sound, 0, 0, 0, c)
 #endif
 #ifdef HELLFIRE
 #define SND_FILE "SOUND.cpp"
+#elif VERSION == 100
+#define SND_FILE "C:\\DIABLO\\retail\\SOUND.CPP"
 #else
 #define SND_FILE "C:\\Src\\Diablo\\Source\\SOUND.CPP"
 #endif
@@ -36,24 +38,28 @@ static const char szMusicVolume[] = "Music Volume";
 #else
 static const char sgszAppName[] = APP_NAME;
 #endif
+#if VERSION < 105
+BOOLEAN gbSndInited = 0;
+#endif
 BOOLEAN gbMusicOn = TRUE;
 /** Specifies whether sound effects are enabled. */
 BOOLEAN gbSoundOn = TRUE;
 /** Specifies that no duplicate audio channel should be used. */
 BOOLEAN gbDupSounds = TRUE;
-/** Specifies the active background music track id. */
-int sgnMusicTrack = NUM_MUSIC;
 /** Contains the audio channels used for playback of sounds. */
 LPDIRECTSOUNDBUFFER DSBs[8] ZERO;
 LPDIRECTSOUND sglpDS ZERO;
+#if VERSION >= 105
 BOOLEAN gbSndInited = 0;
+#endif
 int sglMusicVolume = 0;
 int sglSoundVolume = 0;
+/** Specifies the active background music track id. */
+int sgnMusicTrack = NUM_MUSIC;
 /** Provides a handle to the dynamic library dsound.dll. */
 HMODULE hDsound_dll = 0;
 /** Specifies whether background music is enabled. */
 HANDLE sghMusic = 0;
-LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
 /** Maps from track ID to track name. */
 const char *sgszMusicTracks[NUM_MUSIC] = {
 #ifdef SPAWN
@@ -80,12 +86,15 @@ const char *sgszMusicTracks[NUM_MUSIC] = {
 	"Music\\Dintro.wav",
 #endif
 };
+LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
+#if VERSION >= 102
 char unk_volume[4][2] = {
 	{ 15, -16 },
 	{ 15, -16 },
 	{ 30, -31 },
 	{ 30, -31 }
 };
+#endif
 
 /* data */
 

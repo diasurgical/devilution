@@ -5,9 +5,13 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(debug, 0, 0, 1, 3)
+PAD_NAMES(debug, 0, 0, 1, 2)
 #endif
 
+#if VERSION < 102
+/** unused */
+int unused_debug_2[5] = { 0 };
+#endif
 #ifdef _DEBUG
 BOOL update_seed_check = FALSE;
 #endif
