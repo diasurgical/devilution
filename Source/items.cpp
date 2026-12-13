@@ -5145,7 +5145,7 @@ void SortSmith()
 
 void SpawnSmith(int lvl)
 {
-	int i, iCnt, idata;
+	int i, idata, iCnt;
 
 #ifdef HELLFIRE
 	ItemStruct holditem;

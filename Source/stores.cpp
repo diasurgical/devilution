@@ -171,11 +171,11 @@ void DrawSTextBack()
 
 void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int val)
 {
-	int k, i, s, len, width;
+	int off, i, s, k, width;
 	BYTE c;
 	int yy;
 	char valstr[32];
-	int off, xx;
+	int len, xx;
 
 	s = SStringY[y] + stext[y]._syoff;
 	if (stextsize != 0)

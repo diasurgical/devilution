@@ -113,9 +113,15 @@ PAD_NAMES(themes_TFit_Obj5, 0, 0, e, 1)
 #endif
 BOOL TFit_Obj5(int t)
 {
+#if defined(SPAWN) && VERSION == 100
 	int r;
 	BOOL found;
 	int xp, yp, i, rs;
+#else
+	int rs;
+	BOOL found;
+	int xp, yp, i, r;
+#endif
 
 	xp = 0;
 	yp = 0;

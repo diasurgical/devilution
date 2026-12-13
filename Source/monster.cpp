@@ -5030,8 +5030,7 @@ void MAI_Mega(int i)
 
 void MAI_Golum(int i)
 {
-	int mx, my, _mex, _mey;
-	int md, j, k, _menemy;
+	int j, k, _mex, _mey, md, mx, my, _menemy;
 	MonsterStruct *Monst;
 	BOOL have_enemy, ok;
 

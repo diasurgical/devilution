@@ -1935,9 +1935,9 @@ void DrawInfoBox()
 static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char col)
 {
 	BYTE c;
-	int nOffset, widthOffset, screen_x;
+	int nOffset, line, screen_x;
 	const char *tmp;
-	int line;
+	int widthOffset;
 
 	nOffset = x + nBuffWTbl[y + SCREEN_Y] + SCREEN_X;
 	widthOffset = width - x + 1;
