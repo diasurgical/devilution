@@ -485,7 +485,7 @@ int visionid;
 BYTE LightLvls[16][128];
 BYTE Dist[64][16][16];
 BYTE *pLightTbl;
-#if VERSION >= 102
+#if VERSION >= 105
 /** unused */
 int lighting_unused ZERO;
 #endif

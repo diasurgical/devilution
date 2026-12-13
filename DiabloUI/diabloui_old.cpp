@@ -1,6 +1,6 @@
-// Import stub for the diabloui.dll of Diablo 1.00-1.04: the exports those versions import, with their
-// arguments (UiSelHeroMultDialog has no hero_is_created). Built with Visual C++ 4.2 for its import library,
-// which the 1.00-1.04 builds link.
+// Import stub for the diabloui.dll of Diablo 1.00-1.04: every export of the real DLL (the import hints count
+// them), with the arguments of those the game imports (UiSelHeroMultDialog has no hero_is_created). Built with
+// Visual C++ 4.2 for its import library, which the 1.00-1.04 builds link.
 #include <windows.h>
 #include <ddraw.h>
 #include <dsound.h>
@@ -40,3 +40,12 @@ int __stdcall UiSelectGame(int a1, _SNETPROGRAMDATA *client_info, _SNETPLAYERDAT
 int __stdcall UiSelectProvider(int a1, _SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, _SNETVERSIONDATA *file_info, int *type) rInt;
 BOOL __stdcall UiCreatePlayerDescription(_uiheroinfo *info, DWORD mode, char *desc) rBool;
 void __stdcall UiCreateGameCriteria(_uiheroinfo *pInfo, char *str) rVoid;
+
+// Exported, but no version imports them
+BOOL __stdcall UiBetaDisclaimer(int a1) rBool;
+BOOL __stdcall UiGetDefaultStats(int pclass, _uidefaultstats *pStats) rBool;
+extern "C" {
+void __stdcall UiLogonDialog() rVoid;
+void __stdcall UiOnPaint() rVoid;
+void __stdcall UiSetBackgroundBitmap() rVoid;
+}

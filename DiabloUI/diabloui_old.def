@@ -4,6 +4,7 @@ EXPORTS
 	UiAppActivate
 	UiArtCallback
 	UiAuthCallback
+	UiBetaDisclaimer
 	UiCategoryCallback
 	UiCopyProtError
 	UiCreateGameCallback
@@ -13,14 +14,18 @@ EXPORTS
 	UiDestroy
 	UiDrawDescCallback
 	UiGetDataCallback
+	UiGetDefaultStats
 	UiInitialize
+	UiLogonDialog
 	UiMainMenuDialog
 	UiMessageBoxCallback
+	UiOnPaint
 	UiProgressDialog
 	UiSelHeroMultDialog
 	UiSelHeroSingDialog
 	UiSelectGame
 	UiSelectProvider
+	UiSetBackgroundBitmap
 	UiSetSpawned
 	UiSoundCallback
 	UiTitleDialog

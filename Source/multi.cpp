@@ -44,11 +44,11 @@ static int sglTimeoutStart;
 TBuffer sgLoPriBuf;
 TBuffer sgHiPriBuf;
 static BOOL sgbNetInited = 0;
-#if !defined(HELLFIRE) && VERSION >= 102
+#if !defined(HELLFIRE) && VERSION >= 105
 /** unused */
 int multi_unused ZERO;
 #endif
-#if VERSION >= 102
+#if VERSION >= 105
 int player_state[MAX_PLRS] ZERO;
 #endif
 /**

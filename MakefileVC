@@ -95,7 +95,7 @@ ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
 else ifeq ($(HELLFIRE),1)
 	UI_LIB = vc42lib/hellfire/hellfrui.lib
 else ifeq ($(VC42_BUILD),1)
-	UI_LIB = vc42lib/diabloui.lib
+	UI_LIB = vc42lib/$(C_VERSION)/diabloui.lib
 else
 	UI_LIB = DiabloUI/diabloui.lib
 endif
@@ -252,10 +252,10 @@ PKWARE_DEP = 3rdParty/PKWare/pkware.lib
 endif
 
 # The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
-# into the header (e_lfanew + 8; 1.09/1.09b, 1.00 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn 1.09b
-# 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
-# 1997-11-14 00:50:19, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource directory, one second
-# earlier in 1.00 (tools/rsrc_stamp.py).
+# into the header (e_lfanew + 8; 1.09/1.09b, 1.00, 1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
+# 1.09b 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
+# 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
+# directory, one second earlier in 1.00, the same time in 1.04 (tools/rsrc_stamp.py).
 ifneq ($(PE_TIMESTAMP),)
 ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1101)
 STAMP = \213\301\303\064
@@ -273,6 +273,9 @@ STAMP = \336\211\374\072
 else ifeq ($(VERSION)$(SPAWN),100)
 STAMP = \253\222\303\062
 RSRC_STAMP = 0x32c392aa
+else ifeq ($(VERSION)$(SPAWN),104)
+STAMP = \112\023\223\063
+RSRC_STAMP = 0x3393134a
 endif
 ifneq ($(STAMP),)
 STAMP_CMD = printf '$(STAMP)' | dd of=$@ bs=1 seek=$$(($$(od -An -tu4 -j60 -N4 $@) + 8)) conv=notrunc 2>/dev/null
@@ -316,9 +319,11 @@ endif
 
 # LINK 4.20 cannot read the import libraries VC6's linker writes (short import format): the VC4.2 build links
 # against a Storm stub of its own
-ifeq ($(VERSION)$(SPAWN),100)
-# 1.00 imports storm.dll in lower case and by name
-STORM_LIB = vc42lib/100/stormn.lib
+ifneq ($(filter $(VERSION)$(SPAWN),100 102),)
+# 1.00 and 1.02 import storm.dll in lower case and by name, 1.03 and 1.04 in lower case by ordinal
+STORM_LIB = vc42lib/$(C_VERSION)/stormn.lib
+else ifneq ($(filter $(VERSION)$(SPAWN),103 104),)
+STORM_LIB = vc42lib/$(C_VERSION)/storml.lib
 else ifeq ($(VC42_BUILD),1)
 STORM_LIB = vc42lib/$(C_VERSION)/storm.lib
 else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
@@ -348,6 +353,15 @@ OBJS_100 = engine pfile diablo portal drlg_l4 minitext appfat setmaps spells deb
 	misdat dthread scrollrt itemdat textdat dead doom fault logging msgcmd restrict
 OBJS_100 := $(OBJS_100:%=Source/%.obj)
 LINK_INPUTS = $(OBJS_100) diablo.res $(filter-out $(OBJS_100),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
+else ifeq ($(VERSION),104)
+# 1.04: the same, in an order of its own
+OBJS_104 = spelldat plrmsg sync setmaps monster msg mpqapi gendung objdat drlg_l3 inv control nthread towners path \
+	misdat automap sound stores dthread help multi mainmenu tmsg encrypt drlg_l2 minitext items sha appfat init \
+	spells capture palette pfile player quests interfac drlg_l1 themes wave town objects debug effects cursor \
+	scrollrt error pack engine lighting textdat diablo dead portal doom itemdat track loadsave missiles monstdat \
+	gmenu codec trigs movie dx fault drlg_l4 gamemenu logging msgcmd restrict
+OBJS_104 := $(OBJS_104:%=Source/%.obj)
+LINK_INPUTS = $(OBJS_104) diablo.res $(filter-out $(OBJS_104),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
 else
 LINK_INPUTS = $(filter-out Source/render.obj,$(OBJS)) diablo.res $(filter Source/render.obj,$(OBJS)) $(UI_LIB) $(STORM_LIB) $(SYS_LIBS) $(PKWARE)
 endif
@@ -367,10 +381,13 @@ vc42lib/%/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm
 	$(CL42) /nologo /c /O1 /MT /Dbool=BOOL /D "VERSION=$*" /I $(VC42_INC_DIR) /Fovc42lib/$*/storm.obj 3rdParty/Storm/Source/storm.cpp
 	$(VC42_LINK) vc42lib/$*/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/$*/storm.dll
 
-# 1.00's, from the same stub: storm.dll in lower case, exported by name
-vc42lib/100/stormn.lib: vc42lib/100/storm.lib
-	sed -e 's/^LIBRARY *"Storm"/LIBRARY "storm"/' -e 's/@[0-9]* *NONAME//' 3rdParty/Storm/Source/storm.def >vc42lib/100/stormn.def
-	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:vc42lib/100/stormn.def /out:$@ vc42lib/100/storm.obj
+# 1.00-1.04's, from the same stub: storm.dll in lower case, exported by name (n) or by ordinal (l)
+vc42lib/%/stormn.lib: vc42lib/%/storm.lib
+	sed -e 's/^LIBRARY *"Storm"/LIBRARY "storm"/' -e 's/@[0-9]* *NONAME//' 3rdParty/Storm/Source/storm.def >vc42lib/$*/stormn.def
+	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:vc42lib/$*/stormn.def /out:$@ vc42lib/$*/storm.obj
+vc42lib/%/storml.lib: vc42lib/%/storm.lib
+	sed 's/^LIBRARY *"Storm"/LIBRARY "storm"/' 3rdParty/Storm/Source/storm.def >vc42lib/$*/storml.def
+	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:vc42lib/$*/storml.def /out:$@ vc42lib/$*/storm.obj
 
 # Hellfire's (vc50lib: Hellfire 1.00, VC5 RTM; vc5lib: Hellfire 1.01, VC5 SP3), named storm.dll in lower case
 # (VC5's trimmed headers lack what windows.h includes without WIN32_LEAN_AND_MEAN)
@@ -390,11 +407,13 @@ vc42lib/hellfire/hellfrui.lib: DiabloUI/hellfrui.lib
 	mkdir -p $(@D)
 	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:DiabloUI/hellfrui.def /out:$@ DiabloUI/hellfrui.obj
 
-# (1.00-1.04's diabloui.dll: UiSelHeroMultDialog takes 6 arguments there)
-vc42lib/diabloui.lib: DiabloUI/diabloui_old.cpp DiabloUI/diabloui_old.def DiabloUI/diabloui.h
-	mkdir -p vc42lib
-	$(CL42) /nologo /c /O1 /MT /I $(VC42_INC_DIR) /Fovc42lib/diabloui.obj DiabloUI/diabloui_old.cpp
-	$(VC42_LINK) vc42lib/diabloui.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:DiabloUI/diabloui_old.def /out:vc42lib/diabloui.dll
+# (1.00-1.04's diabloui.dll: UiSelHeroMultDialog takes 6 arguments there; the import hints count every export,
+# and 1.00's and 1.02's have no UiCategoryCallback)
+vc42lib/%/diabloui.lib: DiabloUI/diabloui_old.cpp DiabloUI/diabloui_old.def DiabloUI/diabloui.h
+	mkdir -p $(@D)
+	sed $(if $(filter 100 102,$*),'/UiCategoryCallback/d','') DiabloUI/diabloui_old.def >$(@D)/diabloui.def
+	$(CL42) /nologo /c /O1 /MT /I $(VC42_INC_DIR) /Fo$(@D)/diabloui.obj DiabloUI/diabloui_old.cpp
+	$(VC42_LINK) $(@D)/diabloui.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:$(@D)/diabloui.def /out:$(@D)/diabloui.dll
 
 vc42lib/pkware.lib: 3rdParty/PKWare/explode.cpp 3rdParty/PKWare/implode.cpp
 	mkdir -p vc42lib

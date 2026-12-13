@@ -21,7 +21,7 @@ HWND ghMainWnd;
 /** unused */
 #ifdef HELLFIRE
 DWORD sgdwUnused1[6];
-#elif VERSION >= 102
+#elif VERSION >= 105
 DWORD sgdwUnused1[5];
 #endif
 int gnLevelTypeTbl[NUMLEVELS];
