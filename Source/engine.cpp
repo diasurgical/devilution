@@ -1719,6 +1719,8 @@ void CelDrawLightSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int 
 
 #if VERSION == 103
 PAD_NAMES(engine_CelClippedBlitLightTransSafe, 0, 0, a, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelClippedBlitLightTransSafe, 0, 2, a, 0)
 #endif
 /**
  * @brief Same as CelClippedBlitLightTrans but checks for drawing outside the buffer
@@ -4076,6 +4078,9 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 	    col);
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 2, 0)
+#endif
 /**
  * @brief Blit CL2 sprite, and apply a given lighting, to the back buffer at the given coordianates
  * @param sx Back buffer coordinate

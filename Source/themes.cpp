@@ -191,6 +191,9 @@ BOOL TFit_SkelRoom(int t)
 	return FALSE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_TFit_GoatShrine, 0, 0, e, 3)
+#endif
 BOOL TFit_GoatShrine(int t)
 {
 	int i;

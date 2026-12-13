@@ -209,10 +209,10 @@ void CheckQuests()
 	    && quests[Q_BETRAYER]._qvar1 >= 2
 	    && (quests[Q_BETRAYER]._qactive == QUEST_ACTIVE || quests[Q_BETRAYER]._qactive == QUEST_DONE)
 	    && (quests[Q_BETRAYER]._qvar2 == 0 || quests[Q_BETRAYER]._qvar2 == 2)) {
-		quests[Q_BETRAYER]._qtx = 2 * quests[Q_BETRAYER]._qtx + 16;
-		quests[Q_BETRAYER]._qty = 2 * quests[Q_BETRAYER]._qty + 16;
-		rportx = quests[Q_BETRAYER]._qtx;
-		rporty = quests[Q_BETRAYER]._qty;
+		rportx = 2 * quests[Q_BETRAYER]._qtx + 16;
+		rporty = 2 * quests[Q_BETRAYER]._qty + 16;
+		quests[Q_BETRAYER]._qtx = rportx;
+		quests[Q_BETRAYER]._qty = rporty;
 		AddMissile(rportx, rporty, rportx, rporty, 0, MIS_RPORTAL, TARGET_MONSTERS, myplr, 0, 0);
 		quests[Q_BETRAYER]._qvar2 = 1;
 		if (quests[Q_BETRAYER]._qactive == QUEST_ACTIVE) {
@@ -864,7 +864,7 @@ void ResyncQuests()
 			TransVal = tren;
 		}
 		if (quests[Q_LTBANNER]._qvar1 == 3) {
-#if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 108)
+#if defined(HELLFIRE) || VERSION < 108
 			ObjChangeMapResync(setpc_x, setpc_y, setpc_x + setpc_w + 1, setpc_y + setpc_h + 1);
 #else
 			x = setpc_x;
@@ -886,8 +886,8 @@ void ResyncQuests()
 		} else {
 			if (quests[Q_MUSHROOM]._qactive == QUEST_ACTIVE) {
 				if (quests[Q_MUSHROOM]._qvar1 >= QS_MUSHGIVEN) {
-					Qtalklist[TOWN_WITCH][Q_MUSHROOM] = -1;
 					Qtalklist[TOWN_HEALER][Q_MUSHROOM] = TEXT_MUSH3;
+					Qtalklist[TOWN_WITCH][Q_MUSHROOM] = -1;
 				} else if (quests[Q_MUSHROOM]._qvar1 >= QS_BRAINGIVEN) {
 					Qtalklist[TOWN_HEALER][Q_MUSHROOM] = -1;
 				}

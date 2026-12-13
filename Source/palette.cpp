@@ -328,14 +328,14 @@ void palette_update_caves()
 }
 
 #ifdef HELLFIRE
-int dword_6E2D54 = 0;
-int dword_6E2D58 = 0;
+int GlowDelay = 0;
+int LaveDelay = 0;
 void palette_update_crypt()
 {
 	int i;
 	PALETTEENTRY col;
 
-	if (dword_6E2D58 > 1) {
+	if (LaveDelay > 1) {
 		col = sgCurr[15];
 		for (i = 15; i > 1; i--) {
 			sgCurr[i].peRed = sgCurr[i - 1].peRed;
@@ -346,11 +346,11 @@ void palette_update_crypt()
 		sgCurr[i].peGreen = col.peGreen;
 		sgCurr[i].peBlue = col.peBlue;
 
-		dword_6E2D58 = 0;
+		LaveDelay = 0;
 	} else {
-		dword_6E2D58++;
+		LaveDelay++;
 	}
-	if (dword_6E2D54 > 0) {
+	if (GlowDelay > 0) {
 		col = sgCurr[31];
 		for (i = 31; i > 16; i--) {
 			sgCurr[i].peRed = sgCurr[i - 1].peRed;
@@ -361,20 +361,20 @@ void palette_update_crypt()
 		sgCurr[i].peGreen = col.peGreen;
 		sgCurr[i].peBlue = col.peBlue;
 		palette_update();
-		dword_6E2D54++;
+		GlowDelay++;
 	} else {
-		dword_6E2D54 = 1;
+		GlowDelay = 1;
 	}
 }
 
-int dword_6E2D5C = 0;
-int dword_6E2D60 = 0;
+int BubbleDelay = 0;
+int WaveDelay = 0;
 void palette_update_hive()
 {
 	int i;
 	PALETTEENTRY col;
 
-	if (dword_6E2D60 == 2) {
+	if (WaveDelay == 2) {
 		col = sgCurr[8];
 		for (i = 8; i > 1; i--) {
 			sgCurr[i].peRed = sgCurr[i - 1].peRed;
@@ -384,11 +384,11 @@ void palette_update_hive()
 		sgCurr[i].peRed = col.peRed;
 		sgCurr[i].peGreen = col.peGreen;
 		sgCurr[i].peBlue = col.peBlue;
-		dword_6E2D60 = 0;
+		WaveDelay = 0;
 	} else {
-		dword_6E2D60++;
+		WaveDelay++;
 	}
-	if (dword_6E2D5C == 2) {
+	if (BubbleDelay == 2) {
 		col = sgCurr[15];
 		for (i = 15; i > 9; i--) {
 			sgCurr[i].peRed = sgCurr[i - 1].peRed;
@@ -399,9 +399,9 @@ void palette_update_hive()
 		sgCurr[i].peGreen = col.peGreen;
 		sgCurr[i].peBlue = col.peBlue;
 		palette_update();
-		dword_6E2D5C = 0;
+		BubbleDelay = 0;
 	} else {
-		dword_6E2D5C++;
+		BubbleDelay++;
 	}
 }
 

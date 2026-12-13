@@ -562,6 +562,8 @@ void delta_sync_golem(TCmdGolem *pG, int pnum, BYTE bLevel)
 
 #if VERSION == 103
 PAD_NAMES(msg_delta_leave_sync, 0, 0, 7, 7)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_delta_leave_sync, 0, 0, 0, 1)
 #endif
 void delta_leave_sync(BYTE bLevel)
 {

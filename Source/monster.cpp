@@ -402,8 +402,8 @@ void InitMonsterGFX(int monst)
 		if ((animletter[anim] != 's' || monsterdata[mtype].has_special) && monsterdata[mtype].Frames[anim] > 0) {
 			sprintf(strBuff, monsterdata[mtype].GraphicType, animletter[anim]);
 
-			celBuf = LoadFileInMem(strBuff, NULL);
-			Monsters[monst].Anims[anim].CMem = celBuf;
+			Monsters[monst].Anims[anim].CMem = LoadFileInMem(strBuff, NULL);
+			celBuf = Monsters[monst].Anims[anim].CMem;
 
 			if (Monsters[monst].mtype != MT_GOLEM || (animletter[anim] != 's' && animletter[anim] != 'd')) {
 
@@ -5871,6 +5871,9 @@ void MAI_Warlord(int i)
 #endif
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_DeleteMonsterList, 0, 0, 6, 0)
+#endif
 void DeleteMonsterList()
 {
 	int i;
@@ -6088,7 +6091,7 @@ void ProcessMonsters()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_FreeMonsters, 0, 0, 3, 0)
+PAD_NAMES(monster_FreeMonsters, 0, 0, 1, 0)
 #endif
 void FreeMonsters()
 {
@@ -6547,7 +6550,7 @@ void PrintMonstHistory(int mt)
 			minHP = 4 * minHP + (gbMaxPlayers == 1 ? 100 : 200);
 			maxHP = 4 * maxHP + (gbMaxPlayers == 1 ? 100 : 200);
 		}
-#elif defined(HELLFIRE)
+#elif defined(HELLFIRE) || VERSION < 107
 		if (gnDifficulty == DIFF_NIGHTMARE) {
 			minHP = 3 * minHP + 100;
 			maxHP = 3 * maxHP + 100;

@@ -3518,6 +3518,9 @@ void AddBlodboil(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 }
 #endif
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddRepair, 0, 0, 9, f)
+#endif
 void AddRepair(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	missile[mi]._miDelFlag = TRUE;
@@ -4773,6 +4776,9 @@ void mi_light_arrow(int i)
 }
 #endif
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MI_Lightning, 0, 0, c, 0)
+#endif
 void MI_Lightning(int i)
 {
 	int j;

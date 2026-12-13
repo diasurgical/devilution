@@ -206,7 +206,7 @@ BYTE shrineavail[NUM_SHRINETYPE] = {
 #endif
 };
 #ifdef HELLFIRE
-int dword_6DE0E0 = 0;
+int NaKrulTomeSequence = 0;
 #endif
 int trapid = 0;
 int trapdir = 0;
@@ -1113,7 +1113,7 @@ void InitObjects()
 
 	ClrAllObjects();
 #ifdef HELLFIRE
-	dword_6DE0E0 = 0;
+	NaKrulTomeSequence = 0;
 #endif
 	if (currlevel == 16) {
 		AddDiabObjs();
@@ -2571,6 +2571,9 @@ void ObjSetMini(int x, int y, int v)
 	ObjSetMicro(xx + 1, yy + 1, v4);
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_ObjL1Special, 0, 0, 1, f)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -5309,6 +5312,8 @@ void SyncOpObject(int pnum, int cmd, int i)
 
 #if VERSION == 102
 PAD_NAMES(objects_BreakCrux, 0, 0, 1, e)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_BreakCrux, 0, 0, 0, d)
 #endif
 #ifdef HELLFIRE
 static
@@ -5884,19 +5889,19 @@ BOOLEAN OperateNakrulBook(int s)
 {
 	switch (s) {
 	case 6:
-		dword_6DE0E0 = 1;
+		NaKrulTomeSequence = 1;
 		break;
 	case 7:
-		if (dword_6DE0E0 == 1) {
-			dword_6DE0E0 = 2;
+		if (NaKrulTomeSequence == 1) {
+			NaKrulTomeSequence = 2;
 		} else {
-			dword_6DE0E0 = 0;
+			NaKrulTomeSequence = 0;
 		}
 		break;
 	case 8:
-		if (dword_6DE0E0 == 2)
+		if (NaKrulTomeSequence == 2)
 			return TRUE;
-		dword_6DE0E0 = 0;
+		NaKrulTomeSequence = 0;
 		break;
 	}
 	return FALSE;
