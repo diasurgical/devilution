@@ -241,35 +241,35 @@ static int sgnWFrame;
 static int sgnAFrame;
 #else
 static BYTE sgnGfxFlag;
-static int sgnAFrame = 0;
+static int sgnAFrame ZERO;
 #endif
 #ifdef HELLFIRE
 int myplr;
 #else
-int myplr = 0;
+int myplr ZERO;
 #endif
 #if VERSION > 100 && VERSION < 105
 PlayerStruct *plr;
 #elif !defined(HELLFIRE)
-PlayerStruct plr[MAX_PLRS] = { 0 };
+PlayerStruct plr[MAX_PLRS] ZERO;
 #endif
-static int plr_fframe_size = 0;
-static int plr_qframe_size = 0;
+static int plr_fframe_size ZERO;
+static int plr_qframe_size ZERO;
 #ifdef HELLFIRE
 static BYTE sgnGfxFlag = 0;
 #endif
-BOOL deathflag = 0;
-static int plr_hframe_size = 0;
-static int plr_bframe_size = 0;
+BOOL deathflag ZERO;
+static int plr_hframe_size ZERO;
+static int plr_bframe_size ZERO;
 #ifdef HELLFIRE
 static int plr_sframe_size = 0;
 #endif
-static BYTE plr_gfx_bflag = 0;
+static BYTE plr_gfx_bflag ZERO;
 #ifndef HELLFIRE
-static int plr_sframe_size = 0;
+static int plr_sframe_size ZERO;
 #endif
-int deathdelay = 0;
-static int plr_dframe_size = 0;
+int deathdelay ZERO;
+static int plr_dframe_size ZERO;
 #ifdef HELLFIRE
 PlayerStruct *plr = NULL;
 #endif

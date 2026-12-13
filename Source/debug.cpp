@@ -21,21 +21,21 @@ BOOL update_seed_check = FALSE;
 #endif
 
 #define DEBUGSEEDS 4096
-int seed_index = 0;
+int seed_index ZERO;
 #ifdef HELLFIRE
 int level_seeds[NUMLEVELS + 1] = { 0 };
 #else
 // BUGFIX: seed_desync_index_set writes level_seeds[NUMLEVELS] (1.09b has only NUMLEVELS entries)
-int level_seeds[NUMLEVELS] = { 0 };
+int level_seeds[NUMLEVELS] ZERO;
 #endif
-int seed_table[DEBUGSEEDS] = { 0 };
-BYTE *pSquareCel = NULL;
+int seed_table[DEBUGSEEDS] ZERO;
+BYTE *pSquareCel ZERO;
 #ifdef HELLFIRE
 char dMonsDbg[NUMLEVELS + 1][MAXDUNX][MAXDUNY] = { 0 };
 char dFlagDbg[NUMLEVELS + 1][MAXDUNX][MAXDUNY] = { 0 };
 #else
-char dMonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] = { 0 };
-char dFlagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] = { 0 };
+char dMonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
+char dFlagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 #endif
 
 void LoadDebugGFX()

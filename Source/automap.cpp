@@ -26,23 +26,23 @@ PAD_NAMES(automap, 0, 4, 9, 0)
  * Maps from tile_id to automap type.
  * BUGFIX: only the first 256 elements are ever read
  */
-WORD automaptype[512] = { 0 };
-static int AutoMapX = 0;
-static int AutoMapY = 0;
+WORD automaptype[512] ZERO;
+static int AutoMapX ZERO;
+static int AutoMapY ZERO;
 /** Specifies whether the automap is enabled. */
-BOOL automapflag = 0;
-char AmShiftTab[32] = { 0 };
+BOOL automapflag ZERO;
+char AmShiftTab[32] ZERO;
 /** Tracks the explored areas of the map. */
-BOOLEAN automapview[DMAXX][DMAXY] = { 0 };
+BOOLEAN automapview[DMAXX][DMAXY] ZERO;
 /** Specifies the scale of the automap. */
-int AutoMapScale = 0;
-int AutoMapXOfs = 0;
-int AutoMapYOfs = 0;
-int AmLine64 = 0;
-int AmLine32 = 0;
-int AmLine16 = 0;
-int AmLine8 = 0;
-int AmLine4 = 0;
+int AutoMapScale ZERO;
+int AutoMapXOfs ZERO;
+int AutoMapYOfs ZERO;
+int AmLine64 ZERO;
+int AmLine32 ZERO;
+int AmLine16 ZERO;
+int AmLine8 ZERO;
+int AmLine4 ZERO;
 
 /** color used to draw the player's arrow */
 #define COLOR_PLAYER (PAL8_ORANGE + 1)

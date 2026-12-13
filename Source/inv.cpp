@@ -16,9 +16,9 @@ PAD_NAMES(inv, 0, 5, a, 0)
 
 /** Specifies the starting inventory slots for placement of 2x2 items. */
 int AP2x2Tbl[10] = { 8, 28, 6, 26, 4, 24, 2, 22, 0, 20 };
-BOOL invflag = 0;
-static BYTE *pInvCels = NULL;
-BOOL drawsbarflag = 0;
+BOOL invflag ZERO;
+static BYTE *pInvCels ZERO;
+BOOL drawsbarflag ZERO;
 /**
  * Maps from inventory slot to screen position. The inventory slots are
  * arranged as follows:
@@ -113,7 +113,7 @@ const InvXY InvRect[] = {
 	{ PANEL_LEFT + 408, PANEL_TOP + 33 }  // belt
 	// clang-format on
 };
-static DWORD sgdwLastTime = 0; // check name
+static DWORD sgdwLastTime ZERO; // check name
 
 /* data */
 

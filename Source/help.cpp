@@ -14,18 +14,18 @@ PAD_NAMES(help, 0, 0, 1, b)
 PAD_NAMES(help, 0, 0, 1, 2)
 #endif
 
-int help_select_line = 0;
-int unused_help = 0;
-BOOL helpflag = 0;
+int help_select_line ZERO;
+int unused_help ZERO;
+BOOL helpflag ZERO;
 /** unused */
 #ifdef HELLFIRE
 int unused_help2 = 0;
 char help_unused[0x468] = { 0 };
 #else
-char help_unused[0x46C] = { 0 };
+char help_unused[0x46C] ZERO;
 #endif
-int displayinghelp[22] = { 0 }; /* check, does nothing? */
-int HelpTop = 0;
+int displayinghelp[22] ZERO; /* check, does nothing? */
+int HelpTop ZERO;
 const char gszHelpText[] = {
 #ifdef SPAWN
 	"Shareware Diablo Help|"

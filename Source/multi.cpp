@@ -56,9 +56,9 @@ TBuffer sgHiPriBuf;
 static BOOL sgbNetInited = 0;
 #ifndef HELLFIRE
 /** unused */
-int multi_unused = 0;
+int multi_unused ZERO;
 #endif
-int player_state[MAX_PLRS] = { 0 };
+int player_state[MAX_PLRS] ZERO;
 /**
  * Contains the set of supported event types supported by the multiplayer
  * event handler.

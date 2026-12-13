@@ -46,39 +46,39 @@ int SStringY[24] = {
 	264,
 	276
 };
-int stextup = 0;
-int storenumh = 0;
-int stextlhold = 0;
-ItemStruct boyitem = { 0 };
-int stextshold = 0;
-ItemStruct premiumitem[SMITH_PREMIUM_ITEMS] = { 0 };
-BYTE *pSTextBoxCels = NULL;
-int premiumlevel = 0;
-int talker = 0;
-STextStruct stext[STORE_LINES] = { 0 };
-char stextsize = 0;
-int stextsmax = 0;
-int InStoreFlag = 0; /** current frame # for the pentagram selector */
-ItemStruct storehold[48] = { 0 };
-int gossipstart = 0;
-ItemStruct witchitem[WITCH_ITEMS] = { 0 };
-BOOL stextscrl = 0;
-int numpremium = 0;
-ItemStruct healitem[20] = { 0 };
-ItemStruct golditem = { 0 };
-char storehidx[48] = { 0 };
-BYTE *pSTextSlidCels = NULL;
-int stextvhold = 0;
-int stextsel = 0;
-char stextscrldbtn = 0;
-int gossipend = 0;
-BYTE *pSPentSpn2Cels = NULL;
-int stextsval = 0;
-int boylevel = 0;
-ItemStruct smithitem[SMITH_ITEMS] = { 0 };
-int stextdown = 0;
-char stextscrlubtn = 0;
-char stextflag = 0;
+int stextup ZERO;
+int storenumh ZERO;
+int stextlhold ZERO;
+ItemStruct boyitem ZERO;
+int stextshold ZERO;
+ItemStruct premiumitem[SMITH_PREMIUM_ITEMS] ZERO;
+BYTE *pSTextBoxCels ZERO;
+int premiumlevel ZERO;
+int talker ZERO;
+STextStruct stext[STORE_LINES] ZERO;
+char stextsize ZERO;
+int stextsmax ZERO;
+int InStoreFlag ZERO; /** current frame # for the pentagram selector */
+ItemStruct storehold[48] ZERO;
+int gossipstart ZERO;
+ItemStruct witchitem[WITCH_ITEMS] ZERO;
+BOOL stextscrl ZERO;
+int numpremium ZERO;
+ItemStruct healitem[20] ZERO;
+ItemStruct golditem ZERO;
+char storehidx[48] ZERO;
+BYTE *pSTextSlidCels ZERO;
+int stextvhold ZERO;
+int stextsel ZERO;
+char stextscrldbtn ZERO;
+int gossipend ZERO;
+BYTE *pSPentSpn2Cels ZERO;
+int stextsval ZERO;
+int boylevel ZERO;
+ItemStruct smithitem[SMITH_ITEMS] ZERO;
+int stextdown ZERO;
+char stextscrlubtn ZERO;
+char stextflag ZERO;
 /** Maps from towner IDs to NPC names. */
 const char *talkname[9] = {
 	"Griswold",

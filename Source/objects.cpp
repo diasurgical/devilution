@@ -208,15 +208,15 @@ BYTE shrineavail[NUM_SHRINETYPE] = {
 #ifdef HELLFIRE
 int NaKrulTomeSequence = 0;
 #endif
-int trapid = 0;
-int trapdir = 0;
-BYTE *pObjCels[40] = { 0 };
-char ObjFileList[40] = { 0 };
-int objectactive[MAXOBJECTS] = { 0 };
+int trapid ZERO;
+int trapdir ZERO;
+BYTE *pObjCels[40] ZERO;
+char ObjFileList[40] ZERO;
+int objectactive[MAXOBJECTS] ZERO;
 
 /** Specifies the number of active objects. */
-int nobjects = 0;
-int leverid = 0;
+int nobjects ZERO;
+int leverid ZERO;
 /** Maps from book_id to book name. */
 #ifdef HELLFIRE
 const char *const StoryBookName[] = {
@@ -242,8 +242,8 @@ const char *StoryBookName[] = {
 	"A Spellbook",
 #endif
 };
-int objectavail[MAXOBJECTS] = { 0 };
-ObjectStruct object[MAXOBJECTS] = { 0 };
+int objectavail[MAXOBJECTS] ZERO;
+ObjectStruct object[MAXOBJECTS] ZERO;
 /**
  * Specifies the game type for which each shrine may appear.
  * SHRINETYPE_ANY - 0 - sp & mp
@@ -251,7 +251,7 @@ ObjectStruct object[MAXOBJECTS] = { 0 };
  * SHRINETYPE_MULTI - 2 - mp only
  */
 
-BOOL InitObjFlag = 0;
+BOOL InitObjFlag ZERO;
 /** Specifies the speech IDs of each dungeon type narrator book, for each player class. */
 #ifdef HELLFIRE
 const int StoryText[3][3] = {

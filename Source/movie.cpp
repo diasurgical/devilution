@@ -7,7 +7,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 
 /** Should the movie continue playing. */
-BYTE movie_playing = 0;
+BYTE movie_playing ZERO;
 /** Should the movie play in a loop. */
 BOOL loop_movie = 0;
 

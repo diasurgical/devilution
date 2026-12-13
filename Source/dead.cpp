@@ -17,9 +17,9 @@ PAD_NAMES(dead, 0, 0, 0, 7)
 #endif
 
 /** unused, this was probably for blood boil/burn */
-int spurtndx = 0;
-DeadStruct dead[MAXDEAD] = { 0 };
-int stonendx = 0;
+int spurtndx ZERO;
+DeadStruct dead[MAXDEAD] ZERO;
+int stonendx ZERO;
 
 void InitDead()
 {

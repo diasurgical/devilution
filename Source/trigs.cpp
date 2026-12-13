@@ -48,11 +48,11 @@ int L4DownList[] = { 120, 130, 131, 132, 133, -1 };
 int L4TWarpUpList[] = { 421, 422, 429, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading down to Diablo from hell. */
 int L4PentaList[] = { 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, -1 };
-BOOL townwarps[3] = { 0 };
-BOOL trigflag = 0;
-int numtrigs = 0;
-TriggerStruct trigs[MAXTRIGGERS] = { 0 };
-int TWarpFrom = 0;
+BOOL townwarps[3] ZERO;
+BOOL trigflag ZERO;
+int numtrigs ZERO;
+TriggerStruct trigs[MAXTRIGGERS] ZERO;
+int TWarpFrom ZERO;
 #ifdef HELLFIRE
 int L5TWarpUpList[] = { 172, 173, 174, 175, 176, 177, 178, 179, 184, -1 };
 int L5UpList[] = { 149, 150, 151, 152, 153, 154, 155, 157, 158, 159, -1 };

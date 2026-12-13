@@ -28,14 +28,14 @@ PAD_NAMES(missiles, 0, 2, d, c)
 int XDirAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 };
 /** Maps from direction to Y-offset. */
 int YDirAdd[8] = { 1, 1, 1, 0, -1, -1, -1, 0 };
-int missileactive[MAXMISSILES] = { 0 };
-int missileavail[MAXMISSILES] = { 0 };
-MissileStruct missile[MAXMISSILES] = { 0 };
-int nummissiles = 0;
-BOOL ManashieldFlag = 0;
-ChainStruct chain[MAXMISSILES] = { 0 };
-BOOL MissilePreFlag = 0;
-int numchains = 0;
+int missileactive[MAXMISSILES] ZERO;
+int missileavail[MAXMISSILES] ZERO;
+MissileStruct missile[MAXMISSILES] ZERO;
+int nummissiles ZERO;
+BOOL ManashieldFlag ZERO;
+ChainStruct chain[MAXMISSILES] ZERO;
+BOOL MissilePreFlag ZERO;
+int numchains ZERO;
 #ifdef HELLFIRE
 const int CrawlNum[19] = { 0, 3, 12, 45, 94, 159, 240, 337, 450, 579, 724, 885, 1062, 1255, 1464, 1689, 1930, 2187, 2460 };
 #endif

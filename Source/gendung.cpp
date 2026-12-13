@@ -36,147 +36,147 @@ PAD_NAMES(gendung, 0, 0, 1, f)
  *  0x5000 - cel.decodeType5
  *  0x6000 - cel.decodeType6
  */
-WORD level_frame_types[MAXTILES] = { 0 };
-int themeCount = 0;
+WORD level_frame_types[MAXTILES] ZERO;
+int themeCount ZERO;
 /**
  * List of transparent dPieces
  */
-BOOLEAN nTransTable[MAXTILES + 1] = { 0 };
+BOOLEAN nTransTable[MAXTILES + 1] ZERO;
 /**
  * Contains the NPC numbers of the map. The NPC number represents a
  * towner number (towners array index) in Tristram and a monster number
  * (monsters array index) in the dungeon.
  */
-LEVEL_ARRAY(LEVEL_INT, dMonster) = { 0 };
+LEVEL_ARRAY(LEVEL_INT, dMonster) ZERO;
 /** Contains the tile IDs of the map. */
-BYTE dungeon[DMAXX][DMAXY] = { 0 };
+BYTE dungeon[DMAXX][DMAXY] ZERO;
 /** Contains the object numbers (objects array indices) of the map. */
-LEVEL_ARRAY(char, dObject) = { 0 };
-BYTE *pSpeedCels = NULL;
+LEVEL_ARRAY(char, dObject) ZERO;
+BYTE *pSpeedCels ZERO;
 /** Specifies the number of frames in the level cel (e.g. "levels/l1data/l1.cel"). */
-int nlevel_frames = 0;
+int nlevel_frames ZERO;
 /** Contains a backup of the tile IDs of the map. */
-BYTE pdungeon[DMAXX][DMAXY] = { 0 };
+BYTE pdungeon[DMAXX][DMAXY] ZERO;
 /**
  * Contains the dead numbers (deads array indices) and dead direction of
  * the map, encoded as specified by the pseudo-code below.
  * dDead[x][y] & 0x1F - index of dead
  * dDead[x][y] >> 0x5 - direction
  */
-LEVEL_ARRAY(char, dDead) = { 0 };
+LEVEL_ARRAY(char, dDead) ZERO;
 /** Specifies the dungeon piece information for a given coordinate and block number, optimized for diagonal access. */
-MICROS dpiece_defs_map_1[MAXDUNX * MAXDUNY] = { 0 };
-LEVEL_ARRAY(char, dPreLight) = { 0 };
-char TransVal = 0;
-int MicroTileLen = 0;
-BYTE dflags[DMAXX][DMAXY] = { 0 };
+MICROS dpiece_defs_map_1[MAXDUNX * MAXDUNY] ZERO;
+LEVEL_ARRAY(char, dPreLight) ZERO;
+char TransVal ZERO;
+int MicroTileLen ZERO;
+BYTE dflags[DMAXX][DMAXY] ZERO;
 /** Contains the piece IDs of each tile on the map. */
-LEVEL_ARRAY(LEVEL_INT, dPiece) = { 0 };
-LEVEL_ARRAY(char, dLight) = { 0 };
+LEVEL_ARRAY(LEVEL_INT, dPiece) ZERO;
+LEVEL_ARRAY(char, dLight) ZERO;
 /** Specifies whether a single player quest DUN has been loaded. */
-BOOL setloadflag = 0;
-int tile_defs[MAXTILES] = { 0 };
+BOOL setloadflag ZERO;
+int tile_defs[MAXTILES] ZERO;
 /** Specifies the tile definitions of the active dungeon type; (e.g. levels/l1data/l1.til). */
-BYTE *pMegaTiles = NULL;
-BYTE *pLevelPieces = NULL;
-int gnDifficulty = 0;
+BYTE *pMegaTiles ZERO;
+BYTE *pLevelPieces ZERO;
+int gnDifficulty ZERO;
 /**
  * List of transparancy masks to use for dPieces
  */
-char block_lvid[MAXTILES + 1] = { 0 };
+char block_lvid[MAXTILES + 1] ZERO;
 /** Specifies the transparency at each coordinate of the map. */
-LEVEL_ARRAY(char, dTransVal) = { 0 };
-BOOLEAN nTrapTable[MAXTILES + 1] = { 0 };
+LEVEL_ARRAY(char, dTransVal) ZERO;
+BOOLEAN nTrapTable[MAXTILES + 1] ZERO;
 /** Specifies the active dungeon type of the current game. */
-BYTE leveltype = 0;
+BYTE leveltype ZERO;
 /** Specifies the active dungeon level of the current game. */
-BYTE currlevel = 0;
+BYTE currlevel ZERO;
 /** Specifies the active transparency indices. */
-BOOLEAN TransList[256] = { 0 };
+BOOLEAN TransList[256] ZERO;
 /**
  * List of path blocking dPieces
  */
-BOOLEAN nSolidTable[MAXTILES + 1] = { 0 };
+BOOLEAN nSolidTable[MAXTILES + 1] ZERO;
 /** Specifies the CEL frame occurrence for each frame of the level CEL (e.g. "levels/l1data/l1.cel"). */
-int level_frame_count[MAXTILES] = { 0 };
-ScrollStruct ScrollInfo = { 0 };
-BYTE *pDungeonCels = NULL;
+int level_frame_count[MAXTILES] ZERO;
+ScrollStruct ScrollInfo ZERO;
+BYTE *pDungeonCels ZERO;
 /**
  * Returns the frame number of the speed CEL, an in memory decoding
  * of level CEL frames, based on original frame number and light index.
  * Note, given light index 0, the original frame number is returned.
  */
-int SpeedFrameTbl[128][16] = { 0 };
-THEME_LOC themeLoc[MAXTHEMES] = { 0 };
+int SpeedFrameTbl[128][16] ZERO;
+THEME_LOC themeLoc[MAXTHEMES] ZERO;
 /** Contains the player numbers (players array indices) of the map. */
-LEVEL_ARRAY(char, dPlayer) = { 0 };
-int ViewBX = 0;
-int ViewBY = 0;
-int ViewDX = 0;
-int ViewDY = 0;
+LEVEL_ARRAY(char, dPlayer) ZERO;
+int ViewBX ZERO;
+int ViewBY ZERO;
+int ViewDX ZERO;
+int ViewDY ZERO;
 /**
  * Contains the arch frame numbers of the map from the special tileset
  * (e.g. "levels/l1data/l1s.cel"). Note, the special tileset of Tristram (i.e.
  * "levels/towndata/towns.cel") contains trees rather than arches.
  */
-LEVEL_ARRAY(char, dSpecial) = { 0 };
+LEVEL_ARRAY(char, dSpecial) ZERO;
 /**
  * List of light blocking dPieces
  */
-BOOLEAN nBlockTable[MAXTILES + 1] = { 0 };
-BYTE *pSpecialCels = NULL;
-LEVEL_ARRAY(char, dFlags) = { 0 };
+BOOLEAN nBlockTable[MAXTILES + 1] ZERO;
+BYTE *pSpecialCels ZERO;
+LEVEL_ARRAY(char, dFlags) ZERO;
 /** Contains the item numbers (items array indices) of the map. */
-LEVEL_ARRAY(char, dItem) = { 0 };
+LEVEL_ARRAY(char, dItem) ZERO;
 /** Specifies the active quest level of the current game. */
-BYTE setlvlnum = 0;
+BYTE setlvlnum ZERO;
 /**
  * Specifies the size of each frame of the level cel (e.g.
  * "levels/l1data/l1.cel"). Indexed by frame numbers starting at 1.
  */
-int level_frame_sizes[MAXTILES] = { 0 };
+int level_frame_sizes[MAXTILES] ZERO;
 /**
  * List of missile blocking dPieces
  */
-BOOLEAN nMissileTable[MAXTILES + 1] = { 0 };
+BOOLEAN nMissileTable[MAXTILES + 1] ZERO;
 /** Contains the contents of the single player quest DUN file. */
-BYTE *pSetPiece = NULL;
-BYTE setlvltype = 0;
-BOOLEAN setlevel = 0;
+BYTE *pSetPiece ZERO;
+BYTE setlvltype ZERO;
+BOOLEAN setlevel ZERO;
 /** Specifies the level viewpoint Y-coordinate of the map. */
-int LvlViewY = 0;
+int LvlViewY ZERO;
 /** Specifies the level viewpoint X-coordinate of the map. */
-int LvlViewX = 0;
+int LvlViewX ZERO;
 /** Specifies the maximum X-coordinate of the map. */
-int dmaxx = 0;
+int dmaxx ZERO;
 /** Specifies the maximum Y-coordinate of the map. */
-int dmaxy = 0;
+int dmaxy ZERO;
 /** Specifies the height of the active set level of the map. */
-int setpc_h = 0;
+int setpc_h ZERO;
 /** Specifies the width of the active set level of the map. */
-int setpc_w = 0;
+int setpc_w ZERO;
 /** Specifies the active set level X-coordinate of the map. */
-int setpc_x = 0;
+int setpc_x ZERO;
 /** Specifies the player viewpoint X-coordinate of the map. */
-int ViewX = 0;
+int ViewX ZERO;
 /** Specifies the player viewpoint Y-coordinate of the map. */
-int ViewY = 0;
+int ViewY ZERO;
 /** Specifies the active set level Y-coordinate of the map. */
-int setpc_y = 0;
+int setpc_y ZERO;
 /** unused */
-int btmbx = 0;
-int btmby = 0;
+int btmbx ZERO;
+int btmby ZERO;
 /** Contains the missile numbers (missiles array indices) of the map. */
-LEVEL_ARRAY(char, dMissile) = { 0 };
+LEVEL_ARRAY(char, dMissile) ZERO;
 /** unused */
-int btmdx = 0;
-int btmdy = 0;
+int btmdx ZERO;
+int btmdy ZERO;
 /** Specifies the minimum X-coordinate of the map. */
-int dminx = 0;
+int dminx ZERO;
 /** Specifies the minimum Y-coordinate of the map. */
-int dminy = 0;
+int dminy ZERO;
 /** Specifies the dungeon piece information for a given coordinate and block number. */
-MICROS dpiece_defs_map_2[MAXDUNX][MAXDUNY] = { 0 };
+MICROS dpiece_defs_map_2[MAXDUNX][MAXDUNY] ZERO;
 
 void FillSolidBlockTbls()
 {

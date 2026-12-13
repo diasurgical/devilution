@@ -163,15 +163,15 @@ const int snSFX[3][NUM_CLASSES] = {
 #endif
 };
 #endif
-BOOL storeflag = 0;
-static int sgnCowMsg = 0;
-int numtowners = 0;
-static DWORD sgdwCowClicks = 0;
+BOOL storeflag ZERO;
+static int sgnCowMsg ZERO;
+int numtowners ZERO;
+static DWORD sgdwCowClicks ZERO;
 /** unused 0x6AAC28 */
-BOOL bannerflag = 0;
-BOOL boyloadflag = 0;
-BYTE *pCowCels = NULL;
-TownerStruct towner[NUM_TOWNERS] = { 0 };
+BOOL bannerflag ZERO;
+BOOL boyloadflag ZERO;
+BYTE *pCowCels ZERO;
+TownerStruct towner[NUM_TOWNERS] ZERO;
 
 /* data */
 

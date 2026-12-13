@@ -31,16 +31,16 @@ BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13
 extern BYTE L5ConvTbl[16];
 #endif
 /** Represents a tile ID map of twice the size, repeating each tile of the original map in blocks of 4. */
-BYTE L5dungeon[80][80] = { 0 };
-BYTE L5dflags[DMAXX][DMAXY] = { 0 };
+BYTE L5dungeon[80][80] ZERO;
+BYTE L5dflags[DMAXX][DMAXY] ZERO;
 /** Specifies whether a single player quest DUN has been loaded. */
-BOOL L5setloadflag = 0;
+BOOL L5setloadflag ZERO;
 /** Specifies whether to generate a horizontal room at position 1 in the Cathedral. */
-static int HR1 = 0;
+static int HR1 ZERO;
 /** Specifies whether to generate a horizontal room at position 2 in the Cathedral. */
-static int HR2 = 0;
+static int HR2 ZERO;
 /** Specifies whether to generate a horizontal room at position 3 in the Cathedral. */
-static int HR3 = 0;
+static int HR3 ZERO;
 #ifdef HELLFIRE
 int UberRow = 0;
 int UberCol = 0;
@@ -53,11 +53,11 @@ int IsUberLeverActivated = 0;
 int UberDiabloMonsterIndex = 0;
 #endif
 /** Specifies whether to generate a vertical room at position 1 in the Cathedral. */
-static BOOL VR1 = 0;
+static BOOL VR1 ZERO;
 /** Specifies whether to generate a vertical room at position 2 in the Cathedral. */
-static BOOL VR2 = 0;
+static BOOL VR2 ZERO;
 /** Specifies whether to generate a vertical room at position 3 in the Cathedral. */
-static BOOL VR3 = 0;
+static BOOL VR3 ZERO;
 
 /** Contains shadows for 2x2 blocks of base tile IDs in the Cathedral. */
 const ShadowStruct SPATS[37] = {
@@ -527,7 +527,7 @@ BYTE CornerstoneRoomPattern[27] = {
 BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13 };
 #endif
 /** Contains the contents of the single player quest DUN file. */
-BYTE *L5pSetPiece = NULL;
+BYTE *L5pSetPiece ZERO;
 
 static void DRLG_PlaceDoor(int x, int y)
 {

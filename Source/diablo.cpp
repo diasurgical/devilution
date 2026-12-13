@@ -53,7 +53,7 @@ long gv2;
 long gv3;
 long gv4;
 long gv5;
-BOOLEAN cineflag = 0;
+BOOLEAN cineflag ZERO;
 int force_redraw = 0;
 BOOL visiondebug = 0;
 /** unused */

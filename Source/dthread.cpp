@@ -7,8 +7,8 @@
 #include "../3rdParty/Storm/Source/storm.h"
 
 static CCritSect sgMemCrit;
-static unsigned int glpDThreadId = 0;
-static TMegaPkt *sgpInfoHead = NULL; /* may not be right struct */
+static unsigned int glpDThreadId ZERO;
+static TMegaPkt *sgpInfoHead ZERO; /* may not be right struct */
 static BOOLEAN dthread_running = 0;
 static HANDLE sghWorkToDoEvent = 0;
 static HANDLE sghThread = INVALID_HANDLE_VALUE;

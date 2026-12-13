@@ -37,9 +37,9 @@ static const char szTempSetLevel[] = "temps%02d";
 #ifdef HELLFIRE
 static char hero_names[MAX_CHARACTERS + 1][PLR_NAME_LEN] = { 0 };
 #else
-static char hero_names[MAX_CHARACTERS][PLR_NAME_LEN] = { 0 };
+static char hero_names[MAX_CHARACTERS][PLR_NAME_LEN] ZERO;
 #endif
-BOOL gbValidSaveFile = 0;
+BOOL gbValidSaveFile ZERO;
 #ifdef HELLFIRE
 BOOL gbLoadGame = 0;
 #endif

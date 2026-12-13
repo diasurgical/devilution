@@ -25,21 +25,21 @@ PAD_NAMES(msg, 0, 0, 0, 4)
 #endif
 
 static DWORD sgdwOwnerWait;
-static DWORD sgdwRecvOffset = 0;
-static int sgnCurrMegaPlayer = 0;
-static DLevel sgLevels[NUMLEVELS] = { 0 };
-static BYTE sbLastCmd = 0;
-static TMegaPkt *sgpCurrPkt = NULL;
-static BYTE sgRecvBuf[sizeof(DLevel) + 1] = { 0 };
-static BYTE sgbRecvCmd = 0;
-static LocalLevel sgLocals[NUMLEVELS] = { 0 };
-static DJunk sgJunk = { 0 };
-static TMegaPkt *sgpMegaPkt = NULL;
-static BOOLEAN sgbDeltaChanged = 0;
-static BYTE sgbDeltaChunks = 0;
+static DWORD sgdwRecvOffset ZERO;
+static int sgnCurrMegaPlayer ZERO;
+static DLevel sgLevels[NUMLEVELS] ZERO;
+static BYTE sbLastCmd ZERO;
+static TMegaPkt *sgpCurrPkt ZERO;
+static BYTE sgRecvBuf[sizeof(DLevel) + 1] ZERO;
+static BYTE sgbRecvCmd ZERO;
+static LocalLevel sgLocals[NUMLEVELS] ZERO;
+static DJunk sgJunk ZERO;
+static TMegaPkt *sgpMegaPkt ZERO;
+static BOOLEAN sgbDeltaChanged ZERO;
+static BYTE sgbDeltaChunks ZERO;
 BOOL deltaload = 0;
 BYTE gbBufferMsgs = 0;
-int dwRecCount = 0;
+int dwRecCount ZERO;
 
 static void msg_get_next_packet()
 {
@@ -1417,7 +1417,7 @@ static void check_update_plr(int pnum)
 
 static void __cdecl msg_errorf(const char *pszFmt, ...)
 {
-	static DWORD msg_err_timer = 0;
+	static DWORD msg_err_timer ZERO;
 	DWORD ticks;
 	char msg[256];
 	va_list va;

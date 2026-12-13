@@ -1196,7 +1196,7 @@ TSFX sgSFX[] = {
 #endif
 	// clang-format on
 };
-int sfxdelay = 0;
+int sfxdelay ZERO;
 int sfxdnum = 0;
 /** A handle to the current sound effect playing. */
 static HANDLE sghStream = 0;

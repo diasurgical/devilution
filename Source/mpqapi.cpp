@@ -18,12 +18,12 @@ PAD_NAMES(mpqapi, 0, 0, 0, 4)
 #endif
 
 char gszProgKey[] = APP_NAME;
-static DWORD sgdwMpqOffset = 0;
-BYTE mpq_buf[4096] = { 0 };
-static _HASHENTRY *sgpHashTbl = NULL;
+static DWORD sgdwMpqOffset ZERO;
+BYTE mpq_buf[4096] ZERO;
+static _HASHENTRY *sgpHashTbl ZERO;
 /** Has the savegame-file been modified in memory. */
-static BOOL save_archive_modified = 0;
-static _BLOCKENTRY *sgpBlockTbl = NULL;
+static BOOL save_archive_modified ZERO;
+static _BLOCKENTRY *sgpBlockTbl ZERO;
 /** Is the savegame-file currently open. */
 static BOOLEAN save_archive_open = 0;
 

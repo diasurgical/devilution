@@ -5,15 +5,15 @@
  */
 #include "all.h"
 
-static int doom_quest_time = 0;
-static int doom_stars_drawn = 0;
+static int doom_quest_time ZERO;
+static int doom_stars_drawn ZERO;
 #ifdef HELLFIRE
 static BYTE *pDoomCel;
 BOOLEAN doomflag;
 int DoomQuestState;
 #else
-static BYTE *pDoomCel = NULL;
-BOOL doomflag = 0;
+static BYTE *pDoomCel ZERO;
+BOOL doomflag ZERO;
 int DoomQuestState = 0;
 #endif
 

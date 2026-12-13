@@ -6,21 +6,21 @@
 #include "all.h"
 
 /** Current y position of text in px */
-static int qtexty = 0;
+static int qtexty ZERO;
 /** Pointer to the current text being displayed */
-const char *qtextptr = NULL;
+const char *qtextptr ZERO;
 /** Time of last rendering of the text */
-static DWORD sgLastScroll = 0;
+static DWORD sgLastScroll ZERO;
 /** Specify if the quest dialog window is being shown */
-BOOLEAN qtextflag = 0;
+BOOLEAN qtextflag ZERO;
 /** Duplicate of qtextSpd */
-static int qtextDelay = 0;
+static int qtextDelay ZERO;
 /** Vertical speed of the scrolling text, see qtextDelaySpd */
-int qtextSpd = 0;
+int qtextSpd ZERO;
 /** Graphics for the medium size font */
-static BYTE *pMedTextCels = NULL;
+static BYTE *pMedTextCels ZERO;
 /** Graphics for the window border */
-static BYTE *pTextBoxCels = NULL;
+static BYTE *pTextBoxCels ZERO;
 /** Maps from font index to medtexts.cel frame number. */
 const BYTE mfontframe[128] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

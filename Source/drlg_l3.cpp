@@ -21,11 +21,11 @@ char sgszRegSig4[128] = "REGISTRATION_BLOCK";
 
 /** This will be true if a lava pool has been generated for the level */
 
-static BOOLEAN lavapool = 0;
+static BOOLEAN lavapool ZERO;
 /** unused */
-static int abyssx = 0;
-int lockoutcnt = 0;
-BOOLEAN lockout[DMAXX][DMAXY] = { 0 };
+static int abyssx ZERO;
+int lockoutcnt ZERO;
+BOOLEAN lockout[DMAXX][DMAXY] ZERO;
 
 /**
  * A lookup table for the 16 possible patterns of a 2x2 area,

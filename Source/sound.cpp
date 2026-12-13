@@ -52,8 +52,8 @@ BOOLEAN gbDupSounds = TRUE;
 /** Specifies the active background music track id. */
 int sgnMusicTrack = NUM_MUSIC;
 /** Contains the audio channels used for playback of sounds. */
-LPDIRECTSOUNDBUFFER DSBs[8] = { 0 };
-LPDIRECTSOUND sglpDS = { 0 };
+LPDIRECTSOUNDBUFFER DSBs[8] ZERO;
+LPDIRECTSOUND sglpDS ZERO;
 BOOLEAN gbSndInited = 0;
 int sglMusicVolume = 0;
 int sglSoundVolume = 0;

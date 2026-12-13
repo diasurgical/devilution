@@ -16,8 +16,8 @@ PAD_NAMES(plrmsg, 0, 0, 0, 4)
 PAD_NAMES(plrmsg, 0, 0, 9, 5)
 #endif
 
-static BYTE plr_msg_slot = 0;
-_plrmsg plr_msgs[PMSG_COUNT] = { 0 };
+static BYTE plr_msg_slot ZERO;
+_plrmsg plr_msgs[PMSG_COUNT] ZERO;
 /** Maps from player_num to text colour, as used in chat messages. */
 const char text_color_from_player_num[MAX_PLRS + 1] = { COL_WHITE, COL_WHITE, COL_WHITE, COL_WHITE, COL_GOLD };
 

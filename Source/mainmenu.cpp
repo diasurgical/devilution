@@ -9,7 +9,7 @@
 
 /** The active music track id for the main menu. */
 static int menu_music_track_id = TMUSIC_INTRO;
-char gszHero[16] = { 0 };
+char gszHero[16] ZERO;
 
 /* data */
 

@@ -5,7 +5,7 @@
  */
 #include "all.h"
 
-static BYTE *tbuff = NULL;
+static BYTE *tbuff ZERO;
 
 static char BLoad()
 {

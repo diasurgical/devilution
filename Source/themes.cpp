@@ -46,22 +46,22 @@ int trm3y[] = {
 	0, 0, 0,
 	1, 1, 1
 };
-int numthemes = 0;
-BOOL armorFlag = 0;
-BOOL ThemeGoodIn[4] = { 0 };
-BOOL weaponFlag = 0;
-BOOL treasureFlag = 0;
-BOOL mFountainFlag = 0;
-BOOL cauldronFlag = 0;
-BOOL tFountainFlag = 0;
-int zharlib = 0;
-int themex = 0;
-int themey = 0;
-int themeVar1 = 0;
-ThemeStruct themes[MAXTHEMES] = { 0 };
-BOOL pFountainFlag = 0;
-BOOL bFountainFlag = 0;
-BOOL bCrossFlag = 0;
+int numthemes ZERO;
+BOOL armorFlag ZERO;
+BOOL ThemeGoodIn[4] ZERO;
+BOOL weaponFlag ZERO;
+BOOL treasureFlag ZERO;
+BOOL mFountainFlag ZERO;
+BOOL cauldronFlag ZERO;
+BOOL tFountainFlag ZERO;
+int zharlib ZERO;
+int themex ZERO;
+int themey ZERO;
+int themeVar1 ZERO;
+ThemeStruct themes[MAXTHEMES] ZERO;
+BOOL pFountainFlag ZERO;
+BOOL bFountainFlag ZERO;
+BOOL bCrossFlag ZERO;
 
 BOOL TFit_Shrine(int i)
 {

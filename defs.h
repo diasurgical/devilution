@@ -21,6 +21,13 @@
 #define APP_NAME				"Diablo"
 #endif
 
+// 1.00-1.04 left most globals uninitialized, later versions zero them explicitly
+#if VERSION < 105
+#define ZERO
+#else
+#define ZERO = { 0 }
+#endif
+
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 #define HFAND &&
 #else

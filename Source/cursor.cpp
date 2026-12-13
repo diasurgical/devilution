@@ -75,40 +75,40 @@ const int InvItemHeight[] = {
 	// clang-format on
 };
 /** Pixel height of the current cursor image */
-int cursH = 0;
+int cursH ZERO;
 /** Height of current cursor in inventory cells */
-int icursH28 = 0;
+int icursH28 ZERO;
 /** Pixel width of the current cursor image */
-int cursW = 0;
+int cursW ZERO;
 #ifdef HELLFIRE
 BYTE *pCursCels2 = NULL;
 #endif
 /** Current highlighted monster */
-int pcursmonst = 0;
+int pcursmonst ZERO;
 /** Width of current cursor in inventory cells */
-int icursW28 = 0;
+int icursW28 ZERO;
 /** Cursor images CEL */
-BYTE *pCursCels = NULL;
+BYTE *pCursCels ZERO;
 /** Pixel height of the current cursor image */
-int icursH = 0;
+int icursH ZERO;
 /** inv_item value */
-char pcursinvitem = 0;
+char pcursinvitem ZERO;
 /** Pixel width of the current cursor image */
-int icursW = 0;
+int icursW ZERO;
 /** Current highlighted item */
-char pcursitem = 0;
+char pcursitem ZERO;
 /** Current highlighted object */
-char pcursobj = 0;
+char pcursobj ZERO;
 /** Current highlighted player */
-char pcursplr = 0;
+char pcursplr ZERO;
 /** Current highlighted tile row */
-int cursmx = 0;
+int cursmx ZERO;
 /** Current highlighted tile column */
-int cursmy = 0;
+int cursmy ZERO;
 /** Previously highlighted monster */
-static int pcurstemp = 0;
+static int pcurstemp ZERO;
 /** Index of current cursor image */
-int pcurs = 0;
+int pcurs ZERO;
 
 /* rdata */
 

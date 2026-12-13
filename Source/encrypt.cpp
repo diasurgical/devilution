@@ -13,7 +13,7 @@ PAD_NAMES(encrypt, 7, 0, 0, 0)
 PAD_NAMES(encrypt, 7, 2, 0, 0)
 #endif
 
-DWORD hashtable[5][256] = { 0 };
+DWORD hashtable[5][256] ZERO;
 
 void Decrypt(DWORD *castBlock, DWORD size, DWORD key)
 {

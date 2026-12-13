@@ -12,8 +12,8 @@ PAD_NAMES(track, 0, 0, 0, 2)
 #endif
 
 static BYTE sgbTrackMode;
-static DWORD sgdwLastWalk = 0;
-static BOOL sgbIsWalking = 0;
+static DWORD sgdwLastWalk ZERO;
+static BOOL sgbIsWalking ZERO;
 
 void track_process()
 {
