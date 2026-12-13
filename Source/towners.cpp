@@ -138,7 +138,7 @@ int Qtalklist[][MAXQUESTS] = {
 	// clang-format on
 };
 /** Specifies the active sound effect ID for interacting with cows. */
-static int CowPlaying = -1;
+static DWORD CowPlaying = -1;
 #ifndef SPAWN
 /**
  * Maps from active cow sound effect index and player class to sound

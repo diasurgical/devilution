@@ -113,7 +113,7 @@ const InvXY InvRect[] = {
 	{ PANEL_LEFT + 408, PANEL_TOP + 33 }  // belt
 	// clang-format on
 };
-static int sgdwLastTime = 0; // check name
+static DWORD sgdwLastTime = 0; // check name
 
 /* data */
 

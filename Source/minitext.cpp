@@ -10,7 +10,7 @@ static int qtexty = 0;
 /** Pointer to the current text being displayed */
 const char *qtextptr = NULL;
 /** Time of last rendering of the text */
-static int sgLastScroll = 0;
+static DWORD sgLastScroll = 0;
 /** Specify if the quest dialog window is being shown */
 BOOLEAN qtextflag = 0;
 /** Duplicate of qtextSpd */

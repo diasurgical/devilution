@@ -8,7 +8,7 @@
 
 extern BYTE dungeon[DMAXX][DMAXY];
 extern BYTE pdungeon[DMAXX][DMAXY];
-extern char dflags[DMAXX][DMAXY];
+extern BYTE dflags[DMAXX][DMAXY];
 extern int setpc_x;
 extern int setpc_y;
 extern int setpc_w;
@@ -36,7 +36,7 @@ extern BYTE leveltype;
 extern BYTE currlevel;
 extern BOOLEAN setlevel;
 extern BYTE setlvlnum;
-extern char setlvltype;
+extern BYTE setlvltype;
 extern int ViewX;
 extern int ViewY;
 extern int ViewBX;

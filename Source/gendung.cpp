@@ -69,7 +69,7 @@ MICROS dpiece_defs_map_1[MAXDUNX * MAXDUNY] = { 0 };
 LEVEL_ARRAY(char, dPreLight) = { 0 };
 char TransVal = 0;
 int MicroTileLen = 0;
-char dflags[DMAXX][DMAXY] = { 0 };
+BYTE dflags[DMAXX][DMAXY] = { 0 };
 /** Contains the piece IDs of each tile on the map. */
 LEVEL_ARRAY(LEVEL_INT, dPiece) = { 0 };
 LEVEL_ARRAY(char, dLight) = { 0 };
@@ -141,7 +141,7 @@ int level_frame_sizes[MAXTILES] = { 0 };
 BOOLEAN nMissileTable[MAXTILES + 1] = { 0 };
 /** Contains the contents of the single player quest DUN file. */
 BYTE *pSetPiece = NULL;
-char setlvltype = 0;
+BYTE setlvltype = 0;
 BOOLEAN setlevel = 0;
 /** Specifies the level viewpoint Y-coordinate of the map. */
 int LvlViewY = 0;

@@ -41,7 +41,7 @@ static DWORD sgdwGameLoops;
 WORD sgwPackPlrOffsetTbl[MAX_PLRS];
 PkPlayerStruct sgPackPlr[MAX_PLRS];
 static BOOLEAN sgbPlayerLeftGameTbl[MAX_PLRS];
-int sgdwPlayerLeftReasonTbl[MAX_PLRS];
+DWORD sgdwPlayerLeftReasonTbl[MAX_PLRS];
 static BOOLEAN sgbSendDeltaTbl[MAX_PLRS];
 _gamedata sgGameInitInfo;
 #if VERSION < 103

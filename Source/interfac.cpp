@@ -12,7 +12,7 @@ PAD_NAMES(interfac, 0, 0, 0, 7)
 #endif
 
 static BYTE *sgpBackCel;
-static int sgdwProgress;
+static DWORD sgdwProgress;
 static int progress_id;
 /** The colour used for the progress bar as an index into the palette. */
 static const BYTE BarColor[3] = { 138, 43, 254 };
