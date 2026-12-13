@@ -1,0 +1,129 @@
+# Diablo 1.00-1.04: working notes and handoff
+
+How far the Visual C++ 4.2 builds (1.00, 1.02, 1.03, 1.04, Spawn 1.00) are, what has been established about them, the
+tools in `tools/match/`, and what to do next. Read [MATCHING.md](MATCHING.md) first (the bar, the toolchains, compiler
+entropy) and [VERSIONS.md](VERSIONS.md) for the facts about each version.
+
+The five builds share almost all their code: treat them as one project. A fix to a function usually fixes it in several
+versions at once, and a change for one version can break another, so every change is checked against all of them.
+
+## Status
+
+Functions that match, scored like the CI's accuracy job (instructions with addresses and jump/call targets masked;
+`tools/match/compare.py`). The CI's own numbers (PDB build) can differ by a few.
+
+| Version | Functions | Same-size differences | Size differences | Globals in place (initialised / .bss) |
+|---|---|---|---|---|
+| 1.00 | 1326 / 1769 | 267 | 176 | |
+| Spawn 1.00 | 1209 / 1637 | 259 | 168 | |
+| 1.02 | 1332 / 1778 | 218 | 227 | |
+| 1.03 | 1432 / 1853 | 218 | 203 | |
+| 1.04 | 1453 / 1851 | 200 | 198 | 952 / 1062, 1126 / 1140 |
+
+(as of branch `build_104` on 2026-12-13; rerun the tools for current numbers)
+
+None of them is byte-identical yet. 1.00 and 1.04 have their link order, import tables, resources and timestamps
+(`PE_TIMESTAMP=1`) right, so once every function and global matches, the release build should be the retail exe.
+
+## What is established
+
+For the VC4.2 versions, beyond MATCHING.md:
+
+- **Link order.** Retail links the objects in its own order, not by name. `MakefileVC` has `OBJS_100` and `OBJS_104`;
+  `tools/match/linkorder.py VER BUILD` reads the order from retail's code and data addresses, including the objects
+  without code (`itemdat`, `misdat`, `monstdat`, `objdat`, `spelldat`, `textdat`, placed by their tables). 1.02 and
+  1.03 still link by name; 1.03's order is 1.00's with `fault` after `monstdat` (from `linkorder.py`).
+- **Imports.** The system libraries come before `storm.dll` (lower case: 1.00 by name, 1.04 by ordinal) and
+  `diabloui.dll`. The DiabloUI import hints count every export of the real DLL: `DiabloUI/diabloui_old.def` lists them
+  (five that no version imports; 1.00 and 1.02 lack `UiCategoryCallback`). Only 1.04 links the full list so far.
+- **Globals.** VC4.2's `.bss` follows a hash of the names, so names decide the layout. Anders' 1.00 names
+  (`#define x 1.00name` blocks in `automap.h`, `cursor.h`, `doom.h`, `diablo.h`, `msg.h`, `nthread.h`, `help.cpp`,
+  `inv.cpp`, `player.cpp`, `stores.cpp`) also fit 1.04, as do 1.00's `player_state` in `nthread.cpp`, `help_unused`,
+  `level_seeds` and unused variables. 1.00-1.04 have no `sginfinity` (`storm.h`): no `0x7F800000` constants and no
+  4 bytes per file. `tools/match/globals.py VER BUILD --wrong` lists what is still misplaced (1.04: `msg.cpp`'s
+  `sgLocals` spacing, `player.cpp` around `myplr`).
+- **1.02 and 1.03 look like 1.04** in all of the above (tested with full builds: the same globals fall into place),
+  but their `PAD_NAMES` counts were tuned against the old declarations, so the 1.04 changes are guarded
+  `VERSION == 104` for now. Extending a guard to 1.02/1.03 means retuning their counts (`padsweep.py`) in the same
+  change, or their function scores drop (about 100 functions each when all of 1.04's changes were applied to them).
+- **`PAD_NAMES`** (`defs.h`): per file, a count of unused prototypes that stands in for declarations the original
+  headers had. VC4.2 numbers symbols in declaration order and breaks ties with those numbers, so the count changes
+  register allocation across the whole file. `tools/match/padsweep.py VER -40 40` finds the best count per object
+  with full builds. For 1.04 the counts are at their best within +-24 of the current values.
+- **Local declaration order** decides register and operand ties within a function. `tools/match/declsearch.py` searches
+  it for all four versions at once. It found 6 matches for 1.04 (plus 4 for 1.02 and 5 for 1.03), and `PlaceGroup` for 1.03.
+
+## Tools (`tools/match/`)
+
+All take a version as `MakefileVC` does (`100`, `100s` for Spawn 1.00, `102`, `103`, `104`, ...) and find the toolchain
+through `TOOLCHAIN` (the riivaaja bundle, default `~/Downloads/toolchain`). Scratch builds go to `MATCH_WORK`
+(default `/tmp/devilution-match`). They need wine, make, python3 and objdump (binutils).
+
+| Tool | What it does |
+|---|---|
+| `build.sh VER OUT [SRC]` | Copies the tracked files of the repo (with uncommitted changes) to OUT and builds VER there with the retail libraries, `MAP=1` and `PE_TIMESTAMP=1`. About 30 s. |
+| `compare.py VER BUILD [--list] [--base OTHER]` | Functions that match retail; `--list` the ones that don't (object, differing instructions, same size or not); `--base` what a change fixed and broke. |
+| `globals.py VER BUILD [--wrong] [--base OTHER]` | How many neighbouring globals keep retail's spacing; `--wrong` lists the gaps (at an object boundary: link order; inside an object: a missing or extra variable, a name, an initialiser). |
+| `linkorder.py VER BUILD` | Retail's object order from code and data. |
+| `pads.py get/set/shift VER` | Read or change the `PAD_NAMES` counts of one version (CRLF-safe; touches only that version's branch). |
+| `padsweep.py VER FROM TO [--apply]` | Full builds with every count shifted by each d, best d per object. |
+| `declsearch.py FUNC... [--vers ...] [--apply]` | Pairwise-swap search of a function's leading local declarations, single-file compiles scored against every version's retail. |
+| `variant.py FUNC VARIANTS.py [--apply NAME]` | Hand-written source variants of one function (text replacements), each compiled for all versions and scored against retail. |
+
+A typical loop:
+
+```
+tools/match/build.sh 104 /tmp/m/b104
+tools/match/compare.py 104 /tmp/m/b104 --list > before.txt
+# change something
+tools/match/build.sh 104 /tmp/m/b104new
+tools/match/compare.py 104 /tmp/m/b104new --base /tmp/m/b104
+```
+
+and before committing, the same for 100, 100s, 102 and 103, plus a byte comparison of the 1.09b and Hellfire 1.01
+release builds with retail (`build.sh 109b`, `build.sh hf101`, `cmp`).
+
+## Rules that bit before
+
+- **Evidence**: the binaries, the PlayStation symbols, the 1996-12-21 debug build and the Mac builds (MATCHING.md). Do
+  **not** use the leaked original Hellfire source (a `diablo-hellfire` repository with Condor copyright headers), not
+  even as a hint: code modelled on it cannot go into the project.
+- **Line endings**: `Source/` and most files are CRLF. Edit them in binary mode or with tools that keep CRLF; a Python
+  text-mode rewrite turns a whole file into a diff. `Source/sound.cpp`, `_asm.cpp` and `_render.cpp` are mixed.
+- **Single-file compiles** agree with the full build for about 90% of the functions; judge every change with full
+  builds of all versions.
+- **One change, all versions**: a local reorder, a header declaration or a `PAD_NAMES` count changes codegen in other
+  versions (VC4.2 for 1.00-1.03, VC5 for 1.05-1.08 and Hellfire). Keep 1.09b and Hellfire 1.01 byte-exact.
+- **Parallel builds**: VC5's linker under one Wine prefix can collide on its temp files (`LNK1104 ... lnk3`); rerun
+  such a build alone. Every compile in parallel needs its own `/Fd` (`vc40.pdb` collisions).
+- `DiabloUI/diabloui.res` is not tracked; `build.sh` copies it from the repo when present.
+- `make clean` deletes `vc42lib/` and `vc5lib/`, which hold two tracked `.def` files: restore them with git.
+
+## Search log
+
+So nobody repeats work:
+
+- `declsearch.py` over all 436 functions that are the same size as retail in at least one of 1.00-1.04 was started on
+  2026-12-13, ordered by the number of versions they fail in; the first 19 gave `PlaceGroup` (1.03). Close but not
+  exact (single-file scores per version 1.00/1.02/1.03/1.04 after the search): `PlaceUniqueMonst` 12/2/1/1,
+  `M_ClearSquares` 1/3/8/1, `Cl2DrawOutlineSafe` 64/124/63/95, `MAI_Lazhelp` 10/7/3/137. `LineClearF` reaches 0 in
+  1.03 single-file but not in the full build. The rest of the list still has to be run.
+- `PAD_NAMES` for 1.04: swept -40..40 and again -24..24 around the result; no further gain from uniform shifts.
+- `snd_get_volume` (all versions, 2 bytes longer than retail): retail compares a register copy of `v` after
+  `*value = v`, ours re-reads `v` from the stack. Comparing `v` instead of `*value`, splitting the declaration and a
+  cast all compile the same; not solved.
+
+## Next steps
+
+In order of payoff per hour:
+
+1. **Run `declsearch.py` on more functions**, especially those failing in several versions (`compare.py --list` for
+   each version, intersected). It needs two or more leading declarations; 54 of 1.04's same-size failures have none.
+2. **Other mechanical levers** for same-size differences, not automated yet: statement order (`/O1` reorders
+   independent stores, but ties follow the source), `extern` blocks for file-local globals right after the includes
+   (MATCHING.md), the order of the `#include`s.
+3. **Retune 1.02 and 1.03** (`padsweep.py`) and widen the 1.04 guards to them; add their link orders (`linkorder.py`).
+4. **Size differences** (about 200 per version): real source differences. Compare retail's code with ours
+   (`objdump -d` at the config address), check the neighbouring versions, the Mac 1.04 build and the PlayStation
+   symbols, and add version branches where the binaries differ. Start with the smallest.
+5. The remaining globals (`globals.py --wrong`), then a release build compared byte for byte.

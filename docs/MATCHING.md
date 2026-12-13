@@ -80,6 +80,11 @@ how to build with it, with or without Docker, and how to make a new bundle.
   and fails if it isn't identical.
 - `notify`: a Discord message per master push with every score and the milestones reached.
 
+## Diablo 1.00-1.04
+
+The Visual C++ 4.2 builds have their own working notes, tools (`tools/match/`) and next steps in
+[OLD_VERSIONS.md](OLD_VERSIONS.md).
+
 ## Comparing locally
 
 - **devilution-comparer** for one function: `devilution-comparer RETAIL.exe Diablo.exe FUNC` (with the right

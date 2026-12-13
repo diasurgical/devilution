@@ -1133,8 +1133,7 @@ static
 #endif
 void PlaceGroup(int mtype, int num, int leaderf, int leader)
 {
-	int placed, try1, try2, j;
-	int xp, yp, x1, y1;
+	int try2, try1, x1, xp, j, yp, placed, y1;
 
 	placed = 0;
 
