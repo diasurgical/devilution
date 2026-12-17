@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(plrmsg, 0, 0, 0, 3)
+PAD_NAMES(plrmsg, 0, 0, 0, 1)
 #endif
 
 static BYTE plr_msg_slot ZERO;
@@ -13,6 +13,9 @@ _plrmsg plr_msglist[PMSG_COUNT] ZERO;
 /** Maps from player_num to text colour, as used in chat messages. */
 const char text_color_from_player_num[MAX_PLRS + 1] = { COL_WHITE, COL_WHITE, COL_WHITE, COL_WHITE, COL_GOLD };
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(plrmsg_plrmsg_delay, 0, 0, 7, d)
+#endif
 void plrmsg_delay(BOOL delay)
 {
 	_plrmsg *pMsg;

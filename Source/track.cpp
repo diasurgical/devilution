@@ -6,15 +6,20 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(track, 0, 0, 0, 5)
+PAD_NAMES(track, 0, 0, 0, 1)
 #endif
 
 static BYTE sgbTrackMode;
 static DWORD sgdwLastWalk ZERO;
 static BOOL sgbIsWalking ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(track_track_process, 0, 0, 0, 3)
+#endif
 void track_process()
 {
+	int unused; // the original has one more local here
+
 	if (!sgbIsWalking)
 		return;
 

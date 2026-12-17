@@ -5,9 +5,9 @@
  */
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(objects, 0, 0, 0, 4)
+PAD_NAMES(objects, 0, 0, e, 7)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects, 0, 1, 0, f)
+PAD_NAMES(objects, 0, 0, 0, c)
 #endif
 
 #if VERSION < 105
@@ -261,6 +261,9 @@ int StoryText[3][3] = {
 static int numobjfiles = 0;
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_InitObjectGFX, 0, 0, 0, b)
+#endif
 void InitObjectGFX()
 {
 	BOOLEAN fileload[56];
@@ -300,6 +303,7 @@ void InitObjectGFX()
 		}
 	}
 
+	assert(numobjfiles == 0);
 	for (i = 0; i < 56; i++) {
 		if (fileload[i]) {
 			ObjFileList[numobjfiles] = i;
@@ -310,6 +314,7 @@ void InitObjectGFX()
 			else if (currlevel >= 21)
 				sprintf(filestr, "Objects\\%s.CEL", ObjCryptLoadList[i]);
 #endif
+			assert(!pObjCels[numobjfiles]);
 			pObjCels[numobjfiles] = LoadFileInMem(filestr, NULL);
 			numobjfiles++;
 		}
@@ -345,6 +350,28 @@ DIABOOL RndLocOk(int xp, int yp)
 		return TRUE;
 	return FALSE;
 }
+
+#if VERSION < 105
+/** @brief Checks if a trap can be placed on a tile (unused) */
+DIABOOL TrapLocOk(int xp, int yp)
+{
+	if (dFlags[xp][yp] & BFLAG_POPULATED)
+		return FALSE;
+	return nSolidTable[dPiece[xp][yp]] == FALSE;
+}
+
+/** @brief Checks if a tile is free, ignoring monsters (unused) */
+DIABOOL RoomLocOk(int xp, int yp)
+{
+	if (dPlayer[xp][yp] != 0)
+		return FALSE;
+	if (dObject[xp][yp] != 0)
+		return FALSE;
+	if (dFlags[xp][yp] & BFLAG_POPULATED)
+		return FALSE;
+	return nSolidTable[dPiece[xp][yp]] == FALSE;
+}
+#endif
 
 void InitRndLocObj(int min, int max, int objtype)
 {
@@ -403,6 +430,9 @@ void InitRndLocBigObj(int min, int max, int objtype)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_InitRndLocObj5x5, 0, 0, 9, 4)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -517,6 +547,89 @@ void AddCandles()
 	AddObject(OBJ_STORYCANDLE, tx + 2, ty + 2);
 }
 
+#if VERSION < 105
+/** @brief Places rows of traps across corridors, with a lever on both sides of each (unused) */
+void AddTrapLine(int min, int max, int tobjtype, int lobjtype)
+{
+	int i, j, xp, yp, numobjs;
+	int sx, sy, xa, ya;
+	int t;
+	int lx1, ly1, lx2, ly2;
+	BOOL found;
+
+	numobjs = random_(0, max - min) + min;
+	for (i = 0; i < numobjs; i++) {
+		do {
+			found = TRUE;
+			xp = random_(0, 80) + 16;
+			yp = random_(0, 80) + 16;
+			if (random_(0, 2) != 0) {
+				while (TrapLocOk(xp, yp - 1))
+					yp--;
+				sx = xp;
+				sy = yp;
+				xa = 0;
+				ya = 1;
+				t = 0;
+				while (TrapLocOk(xp, yp + 1) && found) {
+					t++;
+					found &= RndLocOk(xp - 3, yp);
+					found &= RndLocOk(xp - 2, yp);
+					found &= RndLocOk(xp - 1, yp);
+					found &= RndLocOk(xp, yp);
+					found &= RndLocOk(xp + 1, yp);
+					found &= RndLocOk(xp + 2, yp);
+					found &= RndLocOk(xp + 3, yp);
+					yp++;
+				}
+				lx1 = xp - 2;
+				ly1 = sy + random_(0, t - 1) + 1;
+				lx2 = xp + 2;
+				ly2 = sy + random_(0, t - 1) + 1;
+				trapdir = 2;
+			} else {
+				while (TrapLocOk(xp - 1, yp))
+					xp--;
+				sx = xp;
+				sy = yp;
+				xa = 1;
+				ya = 0;
+				t = 0;
+				while (TrapLocOk(xp + 1, yp) && found) {
+					t++;
+					found &= RndLocOk(xp, yp - 3);
+					found &= RndLocOk(xp, yp - 2);
+					found &= RndLocOk(xp, yp - 1);
+					found &= RndLocOk(xp, yp);
+					found &= RndLocOk(xp, yp + 1);
+					found &= RndLocOk(xp, yp + 2);
+					found &= RndLocOk(xp, yp + 3);
+					xp++;
+				}
+				lx1 = sx + random_(0, t - 1) + 1;
+				ly1 = yp - 2;
+				lx2 = sx + random_(0, t - 1) + 1;
+				ly2 = yp + 2;
+				trapdir = 1;
+			}
+			if (t < 5 || t > 12)
+				found = FALSE;
+		} while (!found);
+
+		xp = sx;
+		yp = sy;
+		for (j = 0; j <= t; j++) {
+			AddObject(tobjtype, xp, yp);
+			xp += xa;
+			yp += ya;
+		}
+		AddObject(lobjtype, lx1, ly1);
+		AddObject(lobjtype, lx2, ly2);
+		trapid++;
+	}
+}
+#endif
+
 #ifdef HELLFIRE
 static
 #endif
@@ -553,8 +666,11 @@ void AddBookLever(int lx1, int ly1, int lx2, int ly2, int x1, int y1, int x2, in
 		xp = 2 * setpc_x + 25;
 		yp = 2 * setpc_y + 40;
 		AddObject(OBJ_BLOODBOOK, xp, yp);
+		assert((DWORD)xp < MAXDUNX);
+		assert((DWORD)yp < MAXDUNY);
 	}
 	ob = dObject[xp][yp] - 1;
+	assert((DWORD)ob < MAXOBJECTS);
 	SetObjMapRange(ob, x1, y1, x2, y2, leverid);
 	SetBookMsg(ob, msg);
 	leverid++;
@@ -584,9 +700,9 @@ void InitRndBarrels()
 		} while (!RndLocOk(xp, yp));
 		o = (random_(143, 4) != 0) ? OBJ_BARREL : OBJ_BARRELEX;
 		AddObject(o, xp, yp);
-		found = TRUE;
-		p = 0;
 		c = 1;
+		p = 0;
+		found = TRUE;
 		while (random_(143, p) == 0 && found) {
 			t = 0;
 			found = FALSE;
@@ -714,6 +830,9 @@ void AddL2Torches()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_WallTrapLocOk, 0, 0, 0, f)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -821,9 +940,8 @@ static
 #endif
 void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, int h, int leveridx)
 {
-	int i;
+	int i, j, oi, rw, rh, type, ox, oy;
 	BYTE *lm;
-	int oi, rw, rh, j, type;
 	long mapoff;
 
 	InitObjFlag = TRUE;
@@ -842,7 +960,9 @@ void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, i
 		for (i = 0; i < rw; i++) {
 			if (*lm) {
 				type = *lm;
-				AddObject(ObjTypeConv[type], startx + 16 + i, starty + 16 + j);
+				ox = startx + 16 + i;
+				oy = starty + 16 + j;
+				AddObject(ObjTypeConv[type], ox, oy);
 				oi = ObjIndex(startx + 16 + i, starty + 16 + j);
 				SetObjMapRange(oi, x1, y1, x1 + w, y1 + h, leveridx);
 			}
@@ -852,12 +972,15 @@ void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, i
 	InitObjFlag = FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_LoadMapObjs, 0, 0, 5, 5)
+#endif
 #ifdef HELLFIRE
 static
 #endif
 void LoadMapObjs(BYTE *pMap, int startx, int starty)
 {
-	int rw, i, j, rh;
+	int i, j, rw, rh, type, ox, oy;
 	BYTE *lm;
 	long mapoff;
 
@@ -875,7 +998,10 @@ void LoadMapObjs(BYTE *pMap, int startx, int starty)
 	for (j = 0; j < rh; j++) {
 		for (i = 0; i < rw; i++) {
 			if (*lm) {
-				AddObject(ObjTypeConv[*lm], startx + 16 + i, starty + 16 + j);
+				type = *lm;
+				ox = startx + 16 + i;
+				oy = starty + 16 + j;
+				AddObject(ObjTypeConv[type], ox, oy);
 			}
 			lm += 2;
 		}
@@ -883,32 +1009,48 @@ void LoadMapObjs(BYTE *pMap, int startx, int starty)
 	InitObjFlag = FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_AddDiabObjs, 0, 0, 1, 6)
+#endif
 #ifdef HELLFIRE
 static
 #endif
 void AddDiabObjs()
 {
 	BYTE *lpSetPiece;
+	int sx, sy;
 
 #if !defined(HELLFIRE) && VERSION == 105
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
-	LoadMapObjects(lpSetPiece, 2 * diabquad1x, 2 * diabquad1y, diabquad2x, diabquad2y, 11, 12, 1);
+	sx = 2 * diabquad1x;
+	sy = 2 * diabquad1y;
+	LoadMapObjects(lpSetPiece, sx, sy, diabquad2x, diabquad2y, 11, 12, 1);
 	MemFreeDbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab2a.DUN", NULL);
-	LoadMapObjects(lpSetPiece, 2 * diabquad2x, 2 * diabquad2y, diabquad3x, diabquad3y, 11, 11, 2);
+	sx = 2 * diabquad2x;
+	sy = 2 * diabquad2y;
+	LoadMapObjects(lpSetPiece, sx, sy, diabquad3x, diabquad3y, 11, 11, 2);
 	MemFreeDbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab3a.DUN", NULL);
-	LoadMapObjects(lpSetPiece, 2 * diabquad3x, 2 * diabquad3y, diabquad4x, diabquad4y, 9, 9, 3);
+	sx = 2 * diabquad3x;
+	sy = 2 * diabquad3y;
+	LoadMapObjects(lpSetPiece, sx, sy, diabquad4x, diabquad4y, 9, 9, 3);
 	MemFreeDbg(lpSetPiece);
 #else
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
-	LoadMapObjects(lpSetPiece, 2 * diabquad1x, 2 * diabquad1y, diabquad2x, diabquad2y, 11, 12, 1);
+	sx = 2 * diabquad1x;
+	sy = 2 * diabquad1y;
+	LoadMapObjects(lpSetPiece, sx, sy, diabquad2x, diabquad2y, 11, 12, 1);
 	mem_free_dbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab2a.DUN", NULL);
-	LoadMapObjects(lpSetPiece, 2 * diabquad2x, 2 * diabquad2y, diabquad3x, diabquad3y, 11, 11, 2);
+	sx = 2 * diabquad2x;
+	sy = 2 * diabquad2y;
+	LoadMapObjects(lpSetPiece, sx, sy, diabquad3x, diabquad3y, 11, 11, 2);
 	mem_free_dbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab3a.DUN", NULL);
-	LoadMapObjects(lpSetPiece, 2 * diabquad3x, 2 * diabquad3y, diabquad4x, diabquad4y, 9, 9, 3);
+	sx = 2 * diabquad3x;
+	sy = 2 * diabquad3y;
+	LoadMapObjects(lpSetPiece, sx, sy, diabquad4x, diabquad4y, 9, 9, 3);
 	mem_free_dbg(lpSetPiece);
 #endif
 }
@@ -993,18 +1135,18 @@ static
 #endif
 void AddHookedBodies(int freq)
 {
-	int i, ii, jj, j;
+	int i, j, ii, jj;
 
 	for (j = 0; j < DMAXY; j++) {
-		jj = 16 + j * 2;
 		for (i = 0; i < DMAXX; i++) {
-			ii = 16 + i * 2;
 			if (dungeon[i][j] != 1 && dungeon[i][j] != 2)
 				continue;
 			if (random_(0, freq) != 0)
 				continue;
 			if (!SkipThemeRoom(i, j))
 				continue;
+			ii = 16 + i * 2;
+			jj = 16 + j * 2;
 			if (dungeon[i][j] == 1 && dungeon[i + 1][j] == 6) {
 				switch (random_(0, 3)) {
 				case 0:
@@ -1033,6 +1175,9 @@ void AddHookedBodies(int freq)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_AddL4Goodies, 0, 0, 2, 3)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1255,7 +1400,7 @@ void SetMapObjects(BYTE *pMap, int startx, int starty)
 {
 	int i, j;
 	long mapoff;
-	int rw;
+	int rw, o, x, y;
 	char filestr[32];
 	int rh;
 	BYTE *h, *lm;
@@ -1295,12 +1440,14 @@ void SetMapObjects(BYTE *pMap, int startx, int starty)
 		}
 	}
 
+	assert(numobjfiles == 0);
 	for (i = 0; i < 56; i++) {
 		if (!fileload[i])
 			continue;
 
 		ObjFileList[numobjfiles] = i;
 		sprintf(filestr, "Objects\\%s.CEL", ObjMasterLoadList[i]);
+		assert(!pObjCels[numobjfiles]);
 		pObjCels[numobjfiles] = LoadFileInMem(filestr, NULL);
 		numobjfiles++;
 	}
@@ -1308,14 +1455,21 @@ void SetMapObjects(BYTE *pMap, int startx, int starty)
 	lm = h;
 	for (j = 0; j < rh; j++) {
 		for (i = 0; i < rw; i++) {
-			if (*lm)
-				AddObject(ObjTypeConv[*lm], startx + 16 + i, starty + 16 + j);
+			if (*lm) {
+				o = ObjTypeConv[*lm];
+				x = startx + 16 + i;
+				y = starty + 16 + j;
+				AddObject(o, x, y);
+			}
 			lm += 2;
 		}
 	}
 	InitObjFlag = FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_DeleteObject_, 0, 0, 1, 4)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1323,6 +1477,7 @@ void DeleteObject_(int oi, int i)
 {
 	int ox, oy;
 
+	assert((DWORD)oi < MAXOBJECTS);
 	ox = object[oi]._ox;
 	oy = object[oi]._oy;
 	dObject[ox][oy] = 0;
@@ -1340,6 +1495,7 @@ void SetupObject(int i, int x, int y, int ot)
 	int ofi;
 	int j;
 
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._otype = ot;
 	object[i]._ox = x;
 	object[i]._oy = y;
@@ -1375,6 +1531,7 @@ void SetupObject(int i, int x, int y, int ot)
 
 void SetObjMapRange(int i, int x1, int y1, int x2, int y2, int v)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oVar1 = x1;
 	object[i]._oVar2 = y1;
 	object[i]._oVar3 = x2;
@@ -1384,6 +1541,7 @@ void SetObjMapRange(int i, int x1, int y1, int x2, int y2, int v)
 
 void SetBookMsg(int i, int msg)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oVar7 = msg;
 }
 
@@ -1392,6 +1550,7 @@ static
 #endif
 void AddL1Door(int i, int x, int y, int ot)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oDoorFlag = TRUE;
 	if (ot == 1) {
 		object[i]._oVar1 = dPiece[x][y];
@@ -1408,6 +1567,7 @@ static
 #endif
 void AddSCambBook(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oVar1 = setpc_x;
 	object[i]._oVar2 = setpc_y;
 	object[i]._oVar3 = setpc_w + setpc_x + 1;
@@ -1420,6 +1580,7 @@ static
 #endif
 void AddChest(int i, int t)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (random_(147, 2) == 0)
 		object[i]._oAnimFrame += 3;
 	object[i]._oRndSeed = GetRndSeed();
@@ -1457,6 +1618,7 @@ static
 #endif
 void AddL2Door(int i, int x, int y, int ot)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oDoorFlag = TRUE;
 	if (ot == OBJ_L2LDOOR)
 		ObjSetMicro(x, y, 538);
@@ -1470,6 +1632,7 @@ static
 #endif
 void AddL3Door(int i, int x, int y, int ot)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oDoorFlag = TRUE;
 	if (ot == OBJ_L3LDOOR)
 		ObjSetMicro(x, y, 531);
@@ -1483,6 +1646,7 @@ static
 #endif
 void AddSarc(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	dObject[object[i]._ox][object[i]._oy - 1] = -(i + 1);
 	object[i]._oVar1 = random_(153, 10);
 	object[i]._oRndSeed = GetRndSeed();
@@ -1495,6 +1659,7 @@ static
 #endif
 void AddFlameTrap(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oVar1 = trapid;
 	object[i]._oVar2 = 0;
 	object[i]._oVar3 = trapdir;
@@ -1506,6 +1671,7 @@ static
 #endif
 void AddFlameLvr(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oVar1 = trapid;
 	object[i]._oVar2 = MIS_FLAMEC;
 }
@@ -1527,6 +1693,7 @@ void AddTrap(int i, int ot)
 	}
 #endif
 	mt = random_(148, mt);
+	assert((DWORD)i < MAXOBJECTS);
 	if (mt == 0)
 		object[i]._oVar3 = MIS_ARROW;
 	if (mt == 1)
@@ -1541,6 +1708,7 @@ static
 #endif
 void AddObjLight(int i, int r)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (InitObjFlag) {
 		DoLighting(object[i]._ox, object[i]._oy, r, -1);
 		object[i]._oVar1 = -1;
@@ -1554,6 +1722,7 @@ static
 #endif
 void AddBarrel(int i, int t)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oVar1 = 0;
 	object[i]._oRndSeed = GetRndSeed();
 	object[i]._oVar2 = random_(149, 10);
@@ -1576,6 +1745,7 @@ void AddShrine(int i)
 	int j;
 #endif
 
+	assert((DWORD)i < MAXOBJECTS);
 	// BUGFIX: the seed of shrine objects (object[i]._oRndSeed) was never
 	// initialized. This lead to undefined behaviour, as the shrine object would
 	// use whatever value was present in memory (often the seed of an object with
@@ -1611,6 +1781,7 @@ static
 #endif
 void AddBookcase(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 	object[i]._oPreFlag = TRUE;
 }
@@ -1620,6 +1791,7 @@ static
 #endif
 void AddBookstand(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 }
 
@@ -1628,6 +1800,7 @@ static
 #endif
 void AddBloodFtn(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 }
 
@@ -1638,6 +1811,7 @@ void AddPurifyingFountain(int i)
 {
 	int ox, oy;
 
+	assert((DWORD)i < MAXOBJECTS);
 	ox = object[i]._ox;
 	oy = object[i]._oy;
 	dObject[ox][oy - 1] = -1 - i;
@@ -1651,6 +1825,7 @@ static
 #endif
 void AddArmorStand(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (!armorFlag) {
 		object[i]._oAnimFlag = 2;
 		object[i]._oSelFlag = 0;
@@ -1664,6 +1839,7 @@ static
 #endif
 void AddGoatShrine(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 }
 
@@ -1672,6 +1848,7 @@ static
 #endif
 void AddCauldron(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 }
 
@@ -1682,6 +1859,7 @@ void AddMurkyFountain(int i)
 {
 	int ox, oy;
 
+	assert((DWORD)i < MAXOBJECTS);
 	ox = object[i]._ox;
 	oy = object[i]._oy;
 	dObject[ox][oy - 1] = -1 - i;
@@ -1695,6 +1873,7 @@ static
 #endif
 void AddTearFountain(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 }
 
@@ -1703,6 +1882,7 @@ static
 #endif
 void AddDecap(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 	object[i]._oAnimFrame = random_(151, 8) + 1;
 	object[i]._oPreFlag = TRUE;
@@ -1710,6 +1890,7 @@ void AddDecap(int i)
 
 void AddVilebook(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (setlevel && setlvlnum == SL_VILEBETRAYER) {
 		object[i]._oAnimFrame = 4;
 	}
@@ -1717,6 +1898,7 @@ void AddVilebook(int i)
 
 void AddMagicCircle(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 	object[i]._oPreFlag = TRUE;
 	object[i]._oVar6 = 0;
@@ -1725,11 +1907,13 @@ void AddMagicCircle(int i)
 
 void AddBrnCross(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 }
 
 void AddPedistal(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oVar1 = setpc_x;
 	object[i]._oVar2 = setpc_y;
 	object[i]._oVar3 = setpc_x + setpc_w;
@@ -1743,6 +1927,7 @@ void AddStoryBook(int i)
 {
 	SetRndSeed(glSeedTbl[16]);
 
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oVar1 = random_(0, 3);
 #ifdef HELLFIRE
 	if (currlevel == 4)
@@ -1769,6 +1954,7 @@ static
 #endif
 void AddWeaponRack(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (!weaponFlag) {
 		object[i]._oAnimFlag = 2;
 		object[i]._oSelFlag = 0;
@@ -1781,6 +1967,7 @@ static
 #endif
 void AddTorturedBody(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oRndSeed = GetRndSeed();
 	object[i]._oAnimFrame = random_(0, 4) + 1;
 	object[i]._oPreFlag = TRUE;
@@ -1935,9 +2122,6 @@ void AddCryptObject(int i, int a2)
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_AddObject, 0, 0, d, 0)
-#endif
 void AddObject(int ot, int ox, int oy)
 {
 	int oi;
@@ -2002,6 +2186,7 @@ void AddObject(int ot, int ox, int oy)
 		AddFlameLvr(oi);
 		break;
 	case OBJ_WATER:
+		assert((DWORD)oi < MAXOBJECTS);
 		object[oi]._oAnimFrame = 1;
 		break;
 	case OBJ_TRAPL:
@@ -2075,6 +2260,7 @@ void AddObject(int ot, int ox, int oy)
 		AddTorturedBody(oi);
 		break;
 	}
+	assert((DWORD)oi < MAXOBJECTS);
 	object[oi]._oAnimWidth2 = (object[oi]._oAnimWidth - 64) >> 1;
 	numobjects++;
 }
@@ -2084,6 +2270,7 @@ void Obj_Light(int i, int lr)
 	int ox, oy, dx, dy, p, tr;
 	DIABOOL turnon;
 
+	assert((DWORD)i < MAXOBJECTS);
 	turnon = FALSE;
 	if (object[i]._oVar1 != -1) {
 		ox = object[i]._ox;
@@ -2116,10 +2303,14 @@ void Obj_Light(int i, int lr)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_Obj_Circle, 0, 0, 4, a)
+#endif
 void Obj_Circle(int i)
 {
 	int ox, wx, wy, oy;
 
+	assert((DWORD)i < MAXOBJECTS);
 	ox = object[i]._ox;
 	oy = object[i]._oy;
 	wx = plr[myplr]._px;
@@ -2163,6 +2354,7 @@ void Obj_Circle(int i)
 
 void Obj_StopAnim(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oAnimFrame == object[i]._oAnimLen) {
 		object[i]._oAnimCnt = 0;
 		object[i]._oAnimDelay = 1000;
@@ -2174,6 +2366,7 @@ void Obj_Door(int i)
 	int dx, dy;
 	DIABOOL dok;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oVar4 == 0) {
 		object[i]._oSelFlag = 3;
 		object[i]._oMissFlag = FALSE;
@@ -2195,6 +2388,7 @@ void Obj_Door(int i)
 
 void Obj_Sarc(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oAnimFrame == object[i]._oAnimLen)
 		object[i]._oAnimFlag = 0;
 }
@@ -2219,6 +2413,7 @@ void Obj_FlameTrap(int i)
 	int x, y;
 	int j, k;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oVar2 != 0) {
 		if (object[i]._oVar4 != 0) {
 			object[i]._oAnimFrame--;
@@ -2259,14 +2454,14 @@ void Obj_FlameTrap(int i)
 
 void Obj_Trap(int i)
 {
-	int oti, dir;
+	int oti, dir, x, y, ox, oy, sx, sy, dx, dy;
 #if !defined(HELLFIRE) && VERSION < 108
 	BOOL otrig;
 #else
 	BOOLEAN otrig;
 #endif
-	int sx, sy, dx, dy, x, y;
 
+	assert((DWORD)i < MAXOBJECTS);
 	otrig = FALSE;
 	if (object[i]._oVar4 == 0) {
 		oti = dObject[object[i]._oVar1][object[i]._oVar2] - 1;
@@ -2294,10 +2489,10 @@ void Obj_Trap(int i)
 			object[i]._oVar4 = 1;
 			sx = object[i]._ox;
 			sy = object[i]._oy;
-			dx = object[oti]._ox;
-			dy = object[oti]._oy;
-			for (y = dy - 1; y <= object[oti]._oy + 1; y++) {
-				for (x = object[oti]._ox - 1; x <= object[oti]._ox + 1; x++) {
+			ox = dx = object[oti]._ox;
+			oy = dy = object[oti]._oy;
+			for (y = oy - 1; y <= oy + 1; y++) {
+				for (x = ox - 1; x <= ox + 1; x++) {
 					if (dPlayer[x][y] != 0) {
 						dx = x;
 						dy = y;
@@ -2329,6 +2524,7 @@ void Obj_BCrossDamage(int i)
 	if (fire_resist > 0)
 		damage[leveltype - 1] -= fire_resist * damage[leveltype - 1] / 100;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (plr[myplr]._px != object[i]._ox || plr[myplr]._py != object[i]._oy - 1)
 		return;
 
@@ -2364,6 +2560,9 @@ void Obj_BCrossDamage(int i)
 	drawhpflag = TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_ProcessObjects, 0, 0, 0, a)
+#endif
 void ProcessObjects()
 {
 	int oi;
@@ -2371,6 +2570,7 @@ void ProcessObjects()
 
 	for (i = 0; i < numobjects; ++i) {
 		oi = objectactive[i];
+		assert((DWORD)oi < MAXOBJECTS);
 		switch (object[oi]._otype) {
 		case OBJ_L1LIGHT:
 			Obj_Light(oi, 10);
@@ -2640,6 +2840,7 @@ void DoorSet(int oi, int dx, int dy)
 {
 	int pn;
 
+	assert((DWORD)oi < MAXOBJECTS);
 	pn = dPiece[dx][dy];
 #ifdef HELLFIRE
 	if (currlevel < 17) {
@@ -2727,8 +2928,10 @@ void RedoPlayerVision()
 
 void OperateL1RDoor(int pnum, int oi, DIABOOL sendflag)
 {
-	int xp, yp;
+	int y;
+	int xp;
 
+	assert((DWORD)oi < MAXOBJECTS);
 	if (object[oi]._oVar4 == 2) {
 		if (!deltaload)
 			PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
@@ -2736,7 +2939,7 @@ void OperateL1RDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 
 	xp = object[oi]._ox;
-	yp = object[oi]._oy;
+	int yp = object[oi]._oy;
 	if (object[oi]._oVar4 == 0) {
 		if (pnum == myplr && sendflag)
 			NetSendCmdParam1(TRUE, CMD_OPENDOOR, oi);
@@ -2788,7 +2991,10 @@ void OperateL1RDoor(int pnum, int oi, DIABOOL sendflag)
 	if (dok) {
 #else
 	if (!deltaload)
-		PlaySfxLoc(IS_DOORCLOS, xp, object[oi]._oy);
+	{
+		y = object[oi]._oy;
+		PlaySfxLoc(IS_DOORCLOS, xp, y);
+	}
 	if (((dItem[xp][yp] != 0 ? 0 : 1) & (dMonster[xp][yp] != 0 ? 0 : 1) & (dDead[xp][yp] != 0 ? 0 : 1)) != 0) {
 #endif
 		if (pnum == myplr && sendflag)
@@ -2831,6 +3037,7 @@ void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 {
 	int xp, yp;
 
+	assert((DWORD)oi < MAXOBJECTS);
 	if (object[oi]._oVar4 == 2) {
 		if (!deltaload)
 			PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
@@ -2935,6 +3142,9 @@ void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateL2RDoor, 0, 0, 0, 3)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -2943,6 +3153,7 @@ void OperateL2RDoor(int pnum, int oi, DIABOOL sendflag)
 	int xp, yp;
 	DIABOOL dok;
 
+	assert((DWORD)oi < MAXOBJECTS);
 	if (object[oi]._oVar4 == 2) {
 		if (!deltaload)
 			PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
@@ -2965,7 +3176,7 @@ void OperateL2RDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 
 	if (!deltaload)
-		PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, yp);
+		PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
 	dok = dMonster[xp][yp] == 0;
 	dok = dok HFAND(dItem[xp][yp] == 0);
 	dok = dok HFAND(dDead[xp][yp] == 0);
@@ -2988,6 +3199,7 @@ void OperateL2LDoor(int pnum, int oi, BOOL sendflag)
 	int xp, yp;
 	DIABOOL dok;
 
+	assert((DWORD)oi < MAXOBJECTS);
 	if (object[oi]._oVar4 == 2) {
 		if (!deltaload)
 			PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
@@ -3010,7 +3222,7 @@ void OperateL2LDoor(int pnum, int oi, BOOL sendflag)
 	}
 
 	if (!deltaload)
-		PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, yp);
+		PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
 	dok = dMonster[xp][yp] == 0;
 	dok = dok HFAND(dItem[xp][yp] == 0);
 	dok = dok HFAND(dDead[xp][yp] == 0);
@@ -3036,6 +3248,7 @@ void OperateL3RDoor(int pnum, int oi, DIABOOL sendflag)
 	int xp, yp;
 	DIABOOL dok;
 
+	assert((DWORD)oi < MAXOBJECTS);
 	if (object[oi]._oVar4 == 2) {
 		if (!deltaload)
 			PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
@@ -3059,7 +3272,7 @@ void OperateL3RDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 
 	if (!deltaload)
-		PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, yp);
+		PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
 	dok = dMonster[xp][yp] == 0;
 	dok = dok HFAND(dItem[xp][yp] == 0);
 	dok = dok HFAND(dDead[xp][yp] == 0);
@@ -3085,6 +3298,7 @@ void OperateL3LDoor(int pnum, int oi, DIABOOL sendflag)
 	int yp, xp;
 	DIABOOL dok;
 
+	assert((DWORD)oi < MAXOBJECTS);
 	if (object[oi]._oVar4 == 2) {
 		if (!deltaload)
 			PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
@@ -3108,7 +3322,7 @@ void OperateL3LDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 
 	if (!deltaload)
-		PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, yp);
+		PlaySfxLoc(IS_DOORCLOS, object[oi]._ox, object[oi]._oy);
 	dok = dMonster[xp][yp] == 0;
 	dok = dok HFAND(dItem[xp][yp] == 0);
 	dok = dok HFAND(dDead[xp][yp] == 0);
@@ -3126,6 +3340,9 @@ void OperateL3LDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_MonstCheckDoors, 0, 0, 0, f)
+#endif
 void MonstCheckDoors(int m)
 {
 	int i, oi;
@@ -3143,6 +3360,7 @@ void MonstCheckDoors(int m)
 	    || dObject[mx + 1][my + 1] != 0) {
 		for (i = 0; i < numobjects; ++i) {
 			oi = objectactive[i];
+			assert((DWORD)oi < MAXOBJECTS);
 			if ((object[oi]._otype == OBJ_L1LDOOR || object[oi]._otype == OBJ_L1RDOOR) && object[oi]._oVar4 == 0) {
 				dpx = abs(object[oi]._ox - mx);
 				dpy = abs(object[oi]._oy - my);
@@ -3217,6 +3435,9 @@ void ObjChangeMapResync(int x1, int y1, int x2, int y2)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateL1Door, 0, 0, 1, 3)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -3224,6 +3445,7 @@ void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 {
 	int dpx, dpy;
 
+	assert((DWORD)i < MAXOBJECTS);
 	dpx = object[i]._ox - plr[pnum]._px;
 	dpx = abs(dpx);
 	dpy = object[i]._oy - plr[pnum]._py;
@@ -3234,9 +3456,6 @@ void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 		OperateL1RDoor(pnum, i, sendflag);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_OperateLever, 0, 0, 0, 1)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -3245,6 +3464,7 @@ void OperateLever(int pnum, int i)
 	int j, oi;
 	DIABOOL mapflag;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0) {
 		if (!deltaload)
 			PlaySfxLoc(IS_LEVER, object[i]._ox, object[i]._oy);
@@ -3286,6 +3506,7 @@ void OperateBook(int pnum, int i)
 	int otype;
 	DIABOOL do_add_missile;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag == 0)
 		return;
 	if (setlevel && setlvlnum == SL_VILEBETRAYER) {
@@ -3322,13 +3543,10 @@ void OperateBook(int pnum, int i)
 	}
 	object[i]._oSelFlag = 0;
 	object[i]._oAnimFrame++;
-	if (!setlevel)
-		return;
-
-	if (setlvlnum == SL_BONECHAMB) {
+	if (setlevel && setlvlnum == SL_BONECHAMB) {
 #if !defined(HELLFIRE) && VERSION < 105
-		otype = SPL_GUARDIAN; // spell number in a local, 1.00 shifts at run time
-		plr[myplr]._pMemSpells |= SPELLBIT(otype);
+		__int64 bit = 1; // 1.00 shifts at run time
+		plr[myplr]._pMemSpells |= bit << (SPL_GUARDIAN - 1);
 #else
 		plr[myplr]._pMemSpells |= SPELLBIT(SPL_GUARDIAN);
 #endif
@@ -3368,6 +3586,8 @@ void OperateBookLever(int pnum, int i)
 {
 	int x, y, tren;
 
+	assert(gbMaxPlayers == 1);
+	assert((DWORD)i < MAXOBJECTS);
 	x = 2 * setpc_x + 16;
 	y = 2 * setpc_y + 16;
 	if (object[i]._oSelFlag != 0 && !qtextflag) {
@@ -3415,6 +3635,7 @@ void OperateSChambBk(int pnum, int i)
 {
 	int j, textdef;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0 && !qtextflag) {
 		if (object[i]._oAnimFrame != object[i]._oVar6) {
 			ObjChangeMapResync(object[i]._oVar1, object[i]._oVar2, object[i]._oVar3, object[i]._oVar4);
@@ -3455,6 +3676,7 @@ void OperateChest(int pnum, int i, DIABOOL sendmsg)
 {
 	int j, mdir, mtype;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0) {
 		if (!deltaload)
 			PlaySfxLoc(IS_CHEST, object[i]._ox, object[i]._oy);
@@ -3517,6 +3739,7 @@ void OperateMushPatch(int pnum, int i)
 {
 	int x, y;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (quests[Q_MUSHROOM]._qactive != QUEST_ACTIVE || quests[Q_MUSHROOM]._qvar1 < QS_TOMEGIVEN) {
 		if (!deltaload && pnum == myplr) {
 			if (plr[myplr]._pClass == PC_WARRIOR) {
@@ -3610,6 +3833,7 @@ static
 #endif
 void OperateSlainHero(int pnum, int i, DIABOOL sendmsg)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0) {
 		object[i]._oSelFlag = 0;
 		if (!deltaload) {
@@ -3667,11 +3891,16 @@ void OperateTrapLvr(int i)
 {
 	int frame, j, oi;
 
+	assert((DWORD)i < MAXOBJECTS);
 	frame = object[i]._oAnimFrame;
 	j = 0;
 
 	if (frame == 1) {
+#if !defined(HELLFIRE) && VERSION < 105
+		object[i]._oAnimFrame++;
+#else
 		object[i]._oAnimFrame = 2;
+#endif
 		for (; j < numobjects; j++) {
 			oi = objectactive[j];
 			if (object[oi]._otype == object[i]._oVar2 && object[oi]._oVar1 == object[i]._oVar1) {
@@ -3698,6 +3927,7 @@ static
 #endif
 void OperateSarc(int pnum, int i, DIABOOL sendmsg)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0) {
 		if (!deltaload)
 			PlaySfxLoc(IS_SARC, object[i]._ox, object[i]._oy);
@@ -3725,6 +3955,7 @@ void OperateL2Door(int pnum, int i, DIABOOL sendflag)
 {
 	int dpx, dpy;
 
+	assert((DWORD)i < MAXOBJECTS);
 	dpx = abs(object[i]._ox - plr[pnum]._px);
 	dpy = abs(object[i]._oy - plr[pnum]._py);
 	if (dpx == 1 && dpy <= 1 && object[i]._otype == OBJ_L2LDOOR)
@@ -3733,6 +3964,9 @@ void OperateL2Door(int pnum, int i, DIABOOL sendflag)
 		OperateL2RDoor(pnum, i, sendflag);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateL3Door, 0, 0, 1, 1)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -3740,6 +3974,7 @@ void OperateL3Door(int pnum, int i, DIABOOL sendflag)
 {
 	int dpx, dpy;
 
+	assert((DWORD)i < MAXOBJECTS);
 	dpx = abs(object[i]._ox - plr[pnum]._px);
 	dpy = abs(object[i]._oy - plr[pnum]._py);
 	if (dpx == 1 && dpy <= 1 && object[i]._otype == OBJ_L3RDOOR)
@@ -3756,6 +3991,7 @@ void OperatePedistal(int pnum, int i)
 	BYTE *mem;
 	int iv;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oVar6 != 3) {
 		if (PlrHasItem(pnum, IDI_BLDSTONE, iv)) {
 			RemoveInvItem(pnum, iv);
@@ -3785,9 +4021,6 @@ void OperatePedistal(int pnum, int i)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_TryDisarm, 0, 8, 0, f)
-#endif
 void TryDisarm(int pnum, int i)
 {
 	int j, oi, trapdisper;
@@ -3796,6 +4029,7 @@ void TryDisarm(int pnum, int i)
 
 	if (pnum == myplr)
 		NewCursor(CURSOR_HAND);
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oTrapFlag) {
 		trapdisper = 2 * plr[pnum]._pDexterity - 5 * currlevel;
 		if (random_(154, 100) <= trapdisper) {
@@ -3852,7 +4086,7 @@ void OperateShrine(int pnum, int i, int sType)
 		dropGoldValue = 0;
 	}
 
-	/// ASSERT: assert((DWORD)i < MAXOBJECTS);
+	assert((DWORD)i < MAXOBJECTS);
 
 	if (object[i]._oSelFlag == 0)
 		return;
@@ -3917,11 +4151,11 @@ void OperateShrine(int pnum, int i, int sType)
 				}
 			}
 			while (TRUE) {
-#if defined(HELLFIRE) || VERSION >= 105
+#if defined(HELLFIRE) || VERSION >= 104
 				cnt = 0;
 				for (j = 0; j < NUM_INVLOC; j++) {
 					if (plr[pnum].InvBody[j]._itype != ITYPE_NONE)
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 105
 						if (plr[pnum].InvBody[j]._iMaxDur != DUR_INDESTRUCTIBLE
 						    && plr[pnum].InvBody[j]._iMaxDur != 0)
 #endif
@@ -4080,7 +4314,7 @@ void OperateShrine(int pnum, int i, int sType)
 		spell = 1;
 		spells = plr[pnum]._pMemSpells;
 		for (j = 0; j < MAX_SPELLS; j++) {
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 109
 			if (spell & plr[pnum]._pMemSpells)
 #else
 			if (spell & spells)
@@ -4110,7 +4344,7 @@ void OperateShrine(int pnum, int i, int sType)
 	case SHRINE_THAUMATURGIC:
 		for (j = 0; j < numobjects; j++) {
 			v1 = objectactive[j];
-			/// ASSERT: assert((DWORD)v1 < MAXOBJECTS);
+			assert((DWORD)v1 < MAXOBJECTS);
 			if ((object[v1]._otype == OBJ_CHEST1
 			        || object[v1]._otype == OBJ_CHEST2
 			        || object[v1]._otype == OBJ_CHEST3)
@@ -4182,14 +4416,16 @@ void OperateShrine(int pnum, int i, int sType)
 			if (plr[pnum].InvList[j]._itype == ITYPE_MISC) {
 				if (plr[pnum].InvList[j]._iMiscId == IMISC_HEAL
 				    || plr[pnum].InvList[j]._iMiscId == IMISC_MANA) {
-					SetPlrHandItem(&plr[pnum].HoldItem, ItemMiscIdIdx(IMISC_REJUV));
+					r = ItemMiscIdIdx(IMISC_REJUV);
+					SetPlrHandItem(&plr[pnum].HoldItem, r);
 					GetPlrHandSeed(&plr[pnum].HoldItem);
 					plr[pnum].HoldItem._iStatFlag = TRUE;
 					plr[pnum].InvList[j] = plr[pnum].HoldItem;
 				}
 				if (plr[pnum].InvList[j]._iMiscId == IMISC_FULLHEAL
 				    || plr[pnum].InvList[j]._iMiscId == IMISC_FULLMANA) {
-					SetPlrHandItem(&plr[pnum].HoldItem, ItemMiscIdIdx(IMISC_FULLREJUV));
+					r = ItemMiscIdIdx(IMISC_FULLREJUV);
+					SetPlrHandItem(&plr[pnum].HoldItem, r);
 					GetPlrHandSeed(&plr[pnum].HoldItem);
 					plr[pnum].HoldItem._iStatFlag = TRUE;
 					plr[pnum].InvList[j] = plr[pnum].HoldItem;
@@ -4200,14 +4436,16 @@ void OperateShrine(int pnum, int i, int sType)
 			if (plr[pnum].SpdList[j]._itype == ITYPE_MISC) {
 				if (plr[pnum].SpdList[j]._iMiscId == IMISC_HEAL
 				    || plr[pnum].SpdList[j]._iMiscId == IMISC_MANA) {
-					SetPlrHandItem(&plr[pnum].HoldItem, ItemMiscIdIdx(IMISC_REJUV));
+					r = ItemMiscIdIdx(IMISC_REJUV);
+					SetPlrHandItem(&plr[pnum].HoldItem, r);
 					GetPlrHandSeed(&plr[pnum].HoldItem);
 					plr[pnum].HoldItem._iStatFlag = TRUE;
 					plr[pnum].SpdList[j] = plr[pnum].HoldItem;
 				}
 				if (plr[pnum].SpdList[j]._iMiscId == IMISC_FULLHEAL
 				    || plr[pnum].SpdList[j]._iMiscId == IMISC_FULLMANA) {
-					SetPlrHandItem(&plr[pnum].HoldItem, ItemMiscIdIdx(IMISC_FULLREJUV));
+					r = ItemMiscIdIdx(IMISC_FULLREJUV);
+					SetPlrHandItem(&plr[pnum].HoldItem, r);
 					GetPlrHandSeed(&plr[pnum].HoldItem);
 					plr[pnum].HoldItem._iStatFlag = TRUE;
 					plr[pnum].SpdList[j] = plr[pnum].HoldItem;
@@ -4638,6 +4876,7 @@ static
 #endif
 void OperateSkelBook(int pnum, int i, DIABOOL sendmsg)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0) {
 		if (!deltaload)
 			PlaySfxLoc(IS_ISCROL, object[i]._ox, object[i]._oy);
@@ -4655,11 +4894,15 @@ void OperateSkelBook(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateBookCase, 0, 0, 8, 3)
+#endif
 #ifdef HELLFIRE
 static
 #endif
 void OperateBookCase(int pnum, int i, DIABOOL sendmsg)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0) {
 		if (!deltaload)
 			PlaySfxLoc(IS_ISCROL, object[i]._ox, object[i]._oy);
@@ -4688,6 +4931,7 @@ static
 #endif
 void OperateDecap(int pnum, int i, DIABOOL sendmsg)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0) {
 		object[i]._oSelFlag = 0;
 		if (!deltaload) {
@@ -4699,6 +4943,9 @@ void OperateDecap(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateArmorStand, 0, 0, 8, 4)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -4706,6 +4953,7 @@ void OperateArmorStand(int pnum, int i, DIABOOL sendmsg)
 {
 	BOOL uniqueRnd;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0) {
 		object[i]._oSelFlag = 0;
 		object[i]._oAnimFrame++;
@@ -4770,6 +5018,7 @@ static
 #endif
 void OperateGoatShrine(int pnum, int i, int sType)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	SetRndSeed(object[i]._oRndSeed);
 	object[i]._oVar1 = FindValidShrine(i);
 	OperateShrine(pnum, i, sType);
@@ -4782,6 +5031,7 @@ static
 #endif
 void OperateCauldron(int pnum, int i, int sType)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	SetRndSeed(object[i]._oRndSeed);
 	object[i]._oVar1 = FindValidShrine(i);
 	OperateShrine(pnum, i, sType);
@@ -4800,6 +5050,7 @@ DIABOOL OperateFountains(int pnum, int i)
 	BOOL done;
 	int prev;
 
+	assert((DWORD)i < MAXOBJECTS);
 	applied = FALSE;
 	SetRndSeed(object[i]._oRndSeed);
 	switch (object[i]._otype) {
@@ -4921,6 +5172,7 @@ void OperateWeaponRack(int pnum, int i, DIABOOL sendmsg)
 {
 	int weaponType;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag == 0)
 		return;
 	SetRndSeed(object[i]._oRndSeed);
@@ -4958,6 +5210,7 @@ static
 #endif
 void OperateStoryBook(int pnum, int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0 && !deltaload && !qtextflag && pnum == myplr) {
 		object[i]._oAnimFrame = object[i]._oVar4;
 		PlaySfxLoc(IS_ISCROL, object[i]._ox, object[i]._oy);
@@ -4978,9 +5231,6 @@ void OperateStoryBook(int pnum, int i)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_OperateLazStand, 0, 3, a, 0)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -4988,6 +5238,7 @@ void OperateLazStand(int pnum, int i)
 {
 	int xx, yy;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag != 0 && !deltaload && !qtextflag && pnum == myplr) {
 		object[i]._oAnimFrame++;
 		object[i]._oSelFlag = 0;
@@ -5000,6 +5251,7 @@ void OperateObject(int pnum, int i, BOOL TeleFlag)
 {
 	DIABOOL sendmsg;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (pnum == myplr)
 		sendmsg = TRUE;
 	else
@@ -5150,9 +5402,6 @@ void SyncOpL1Door(int pnum, int cmd, int i)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_SyncOpL2Door, 0, 0, 3, e)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -5160,6 +5409,7 @@ void SyncOpL2Door(int pnum, int cmd, int i)
 {
 	DIABOOL do_sync;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (pnum == myplr)
 		return;
 
@@ -5177,6 +5427,9 @@ void SyncOpL2Door(int pnum, int cmd, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_SyncOpL3Door, 0, 1, f, c)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -5184,6 +5437,7 @@ void SyncOpL3Door(int pnum, int cmd, int i)
 {
 	DIABOOL do_sync;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (pnum == myplr)
 		return;
 
@@ -5203,6 +5457,7 @@ void SyncOpL3Door(int pnum, int cmd, int i)
 
 void SyncOpObject(int pnum, int cmd, int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	switch (object[i]._otype) {
 	case OBJ_L1LDOOR:
 	case OBJ_L1RDOOR:
@@ -5295,6 +5550,7 @@ void BreakCrux(int i)
 	int j, oi;
 	DIABOOL triggered;
 
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oAnimFlag = 1;
 	object[i]._oAnimFrame = 1;
 	object[i]._oAnimDelay = 1;
@@ -5326,6 +5582,7 @@ void BreakBarrel(int pnum, int i, int dam, BOOL forcebreak, BOOL sendmsg)
 	int oi;
 	int xp, yp;
 
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag == 0)
 		return;
 	if (forcebreak) {
@@ -5410,6 +5667,9 @@ void BreakBarrel(int pnum, int i, int dam, BOOL forcebreak, BOOL sendmsg)
 		NetSendCmdParam2(FALSE, CMD_BREAKOBJ, pnum, i);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_BreakObject, 0, 0, 8, 4)
+#endif
 void BreakObject(int pnum, int oi)
 {
 	int objdam, mind, maxd;
@@ -5423,6 +5683,7 @@ void BreakObject(int pnum, int oi)
 	} else {
 		objdam = 10;
 	}
+	assert((DWORD)oi < MAXOBJECTS);
 	switch (object[oi]._otype) {
 	case OBJ_CRUX1:
 	case OBJ_CRUX2:
@@ -5438,6 +5699,7 @@ void BreakObject(int pnum, int oi)
 
 void SyncBreakObj(int pnum, int oi)
 {
+	assert((DWORD)oi < MAXOBJECTS);
 	if (object[oi]._otype >= OBJ_BARREL && object[oi]._otype <= OBJ_BARRELEX)
 		BreakBarrel(pnum, oi, 0, TRUE, FALSE);
 }
@@ -5604,6 +5866,7 @@ void SyncL3Doors(int i)
 {
 	int x, y;
 
+	assert((DWORD)i < MAXOBJECTS);
 	object[i]._oMissFlag = TRUE;
 	x = object[i]._ox;
 	y = object[i]._oy;
@@ -5623,6 +5886,7 @@ void SyncObjectAnim(int o)
 {
 	int index, i;
 
+	assert((DWORD)o < MAXOBJECTS);
 	index = AllObjects[object[o]._otype].ofindex;
 	i = 0;
 	while (ObjFileList[i] != index) {
@@ -5666,6 +5930,7 @@ void SyncObjectAnim(int o)
 
 void GetObjectStr(int i)
 {
+	assert((DWORD)i < MAXOBJECTS);
 	switch (object[i]._otype) {
 	case OBJ_CRUX1:
 	case OBJ_CRUX2:

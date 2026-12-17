@@ -14,6 +14,9 @@
 #define sgpMegaPkt smegapkts
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_deltaload, 0, 0, 0, 4)
+#endif
 extern BOOL deltaload;
 extern BYTE gbBufferMsgs;
 extern int dwRecCount;

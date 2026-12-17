@@ -6,11 +6,26 @@
 #ifndef __MONSTER_H__
 #define __MONSTER_H__
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_monstkills, 0, 0, 0, d)
+#endif
 extern int monstkills[MAXMONSTERS];
 extern int monstactive[MAXMONSTERS];
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_nummonsters, 0, 0, 0, 9)
+#endif
 extern int nummonsters;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_monster, 0, 0, 0, c)
+#endif
 extern MonsterStruct monster[MAXMONSTERS];
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_Monsters, 0, 0, 0, a)
+#endif
 extern CMonster Monsters[MAX_LVLMTYPES];
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_nummtypes, 0, 0, 1, 7)
+#endif
 extern int nummtypes;
 
 void InitLevelMonsters();

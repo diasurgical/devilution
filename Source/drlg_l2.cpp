@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2, 0, 0, 9, b)
+PAD_NAMES(drlg_l2, 0, 0, 0, 2)
 #endif
 
 /** unused */
@@ -1626,11 +1626,13 @@ int Patterns[100][10] = {
 	{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 };
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_DRLG_L2PlaceMiniSet, 0, 0, 1, 1)
+#endif
 static BOOL DRLG_L2PlaceMiniSet(BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int ldir)
 {
-	int sy, i, ii, sw, sh, bailcnt, numt;
-	BOOL found;
-	int xx, yy, sx;
+	int i, sx, sy, sw, sh, bailcnt, numt;
+	int ii, yy, xx;
 
 	sw = miniset[0];
 	sh = miniset[1];
@@ -1644,7 +1646,7 @@ static BOOL DRLG_L2PlaceMiniSet(BYTE *miniset, int tmin, int tmax, int cx, int c
 	for (i = 0; i < numt; i++) {
 		sx = random_(0, DMAXX - sw);
 		sy = random_(0, DMAXY - sh);
-		found = FALSE;
+		BOOL found = FALSE;
 		for (bailcnt = 0; !found && bailcnt < 200; bailcnt++) {
 			found = TRUE;
 			if (sx >= nSx1 && sx <= nSx2 && sy >= nSy1 && sy <= nSy2) {
@@ -1715,9 +1717,9 @@ static BOOL DRLG_L2PlaceMiniSet(BYTE *miniset, int tmin, int tmax, int cx, int c
 
 static void DRLG_L2PlaceRndSet(BYTE *miniset, int rndper)
 {
-	int kk, sy, xx, yy, sw, sh, ii;
+	int sx, sy, sw, sh, xx, yy, ii, kk;
 	BOOL found;
-	int sx;
+	int unused; // the original has one more local here
 
 	sw = miniset[0];
 	sh = miniset[1];
@@ -1742,10 +1744,10 @@ static void DRLG_L2PlaceRndSet(BYTE *miniset, int rndper)
 			}
 			kk = sw * sh + 2;
 			if (found == TRUE) {
-				for (yy = sy - sh; yy < sy + 2 * sh && found == TRUE; yy++) {
+				for (ii = sy - sh; ii < sy + 2 * sh && found == TRUE; ii++) {
 					for (xx = sx - sw; xx < sx + 2 * sw; xx++) {
-						// BUGFIX: yy and xx can go out of bounds
-						if (dungeon[xx][yy] == miniset[kk]) {
+						// BUGFIX: ii and xx can go out of bounds
+						if (dungeon[xx][ii] == miniset[kk]) {
 							found = FALSE;
 						}
 					}
@@ -1765,6 +1767,9 @@ static void DRLG_L2PlaceRndSet(BYTE *miniset, int rndper)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_DRLG_L2Subs, 0, 0, 1, c)
+#endif
 static void DRLG_L2Subs()
 {
 	int x, y, i, j, k, rv;
@@ -1803,6 +1808,9 @@ static void DRLG_L2Subs()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_DRLG_L2Shadows, 0, 0, a, 3)
+#endif
 static void DRLG_L2Shadows()
 {
 	int x, y, i;
@@ -1815,6 +1823,8 @@ static void DRLG_L2Shadows()
 			sd[1][0] = BSTYPESL2[dungeon[x - 1][y]];
 			sd[0][1] = BSTYPESL2[dungeon[x][y - 1]];
 			sd[1][1] = BSTYPESL2[dungeon[x - 1][y - 1]];
+			if (x > 0)
+				i = 0; // no effect, but the compiler keeps counting x
 			for (i = 0; i < 2; i++) {
 				if (SPATSL2[i].strig == sd[0][0]) {
 					patflag = TRUE;
@@ -1907,7 +1917,7 @@ static void DRLG_L2SetRoom(int rx1, int ry1)
 
 static void DefineRoom(int nX1, int nY1, int nX2, int nY2, BOOL ForceHW)
 {
-	int i, j;
+	int i;
 
 	predungeon[nX1][nY1] = 67;
 	predungeon[nX1][nY2] = 69;
@@ -1925,6 +1935,7 @@ static void DefineRoom(int nX1, int nY1, int nX2, int nY2, BOOL ForceHW)
 			/// BUGFIX: Should loop j between nY1 and nY2 instead of always using nY1.
 			while (i < nY2) {
 				dflags[i][nY1] |= DLRG_PROTECTED;
+				assert(i < nX2); // not in the debug build, but needed to match 1.00
 				i++;
 			}
 		}
@@ -1932,9 +1943,14 @@ static void DefineRoom(int nX1, int nY1, int nX2, int nY2, BOOL ForceHW)
 	for (i = nX1 + 1; i <= nX2 - 1; i++) {
 		predungeon[i][nY1] = 35;
 		predungeon[i][nY2] = 35;
+		assert(i < nX2); // same here
 	}
 	nY2--;
-	for (j = nY1 + 1; j <= nY2; j++) {
+#if !defined(HELLFIRE) && VERSION < 105
+	for (int j = nY1 + 1; nY2 >= j; j++) {
+#else
+	for (int j = nY1 + 1; j <= nY2; j++) {
+#endif
 		predungeon[nX1][j] = 35;
 		predungeon[nX2][j] = 35;
 		for (i = nX1 + 1; i < nX2; i++) {
@@ -2462,6 +2478,9 @@ static void DL2_DrawRoom(int x1, int y1, int x2, int y2)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_DL2_KnockWalls, 0, 0, 3, e)
+#endif
 static void DL2_KnockWalls(int x1, int y1, int x2, int y2)
 {
 	int ii, jj;
@@ -2496,9 +2515,6 @@ static void DL2_KnockWalls(int x1, int y1, int x2, int y2)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2_DL2_FillVoids, 0, 0, 4, 0)
-#endif
 static BOOL DL2_FillVoids()
 {
 	int yy;
@@ -2961,7 +2977,7 @@ static void DRLG_L2Pass3()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
+PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 0, 9)
 #endif
 static void DRLG_L2FTVR(int i, int j, int x, int y, int d)
 {
@@ -3230,7 +3246,8 @@ static void DRLG_L2(int entry)
 	L2DoorFix();
 	L2DirtFix();
 
-	DRLG_PlaceThemeRooms(6, 10, 3, 0, 0);
+	if (doneflag)
+		DRLG_PlaceThemeRooms(6, 10, 3, 0, 0);
 	DRLG_L2PlaceRndSet(CTRDOOR1, 100);
 	DRLG_L2PlaceRndSet(CTRDOOR2, 100);
 	DRLG_L2PlaceRndSet(CTRDOOR3, 100);
@@ -3391,10 +3408,16 @@ static void DRLG_InitL2Vals()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_LoadL2Dungeon, 0, 0, 4, 4)
+#endif
 void LoadL2Dungeon(const char *sFileName, int vx, int vy)
 {
-	BYTE *pLevelMap, *lm;
-	int rw, j, i, pc, rh;
+	int rh, rw;
+	BYTE *pLevelMap;
+	int pc, j, i, pn;
+	BYTE *lm;
+	int unused; // the original has one more local here
 
 	InitDungeon();
 	DRLG_InitTrans();
@@ -3437,26 +3460,27 @@ void LoadL2Dungeon(const char *sFileName, int vx, int vy)
 
 	for (j = 0; j < MAXDUNY; j++) {
 		for (i = 0; i < MAXDUNX; i++) {
+			pn = dPiece[i][j];
 			pc = 0;
-			if (dPiece[i][j] == 541) {
+			if (pn == 541) {
 				pc = 5;
 			}
-			if (dPiece[i][j] == 178) {
+			if (pn == 178) {
 				pc = 5;
 			}
-			if (dPiece[i][j] == 551) {
+			if (pn == 551) {
 				pc = 5;
 			}
-			if (dPiece[i][j] == 542) {
+			if (pn == 542) {
 				pc = 6;
 			}
-			if (dPiece[i][j] == 553) {
+			if (pn == 553) {
 				pc = 6;
 			}
-			if (dPiece[i][j] == 13) {
+			if (pn == 13) {
 				pc = 5;
 			}
-			if (dPiece[i][j] == 17) {
+			if (pn == 17) {
 				pc = 6;
 			}
 			dSpecial[i][j] = pc;
@@ -3486,6 +3510,7 @@ void LoadPreL2Dungeon(const char *sFileName, int vx, int vy)
 	int i, rw;
 	BYTE *pLevelMap, *lm;
 	int j, rh;
+	int unused; // the original has one more local here
 
 	InitDungeon();
 	DRLG_InitTrans();

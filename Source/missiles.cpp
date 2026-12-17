@@ -5,9 +5,9 @@
  */
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(missiles, 0, 0, 0, 2)
+PAD_NAMES(missiles, 0, 1, f, 8)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles, 0, 2, a, e)
+PAD_NAMES(missiles, 0, 0, 0, 5)
 #endif
 
 /** Maps from direction to X-offset. */
@@ -30,6 +30,9 @@ int misunused;
 const int CrawlNum[19] = { 0, 3, 12, 45, 94, 159, 240, 337, 450, 579, 724, 885, 1062, 1255, 1464, 1689, 1930, 2187, 2460 };
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_GetDamageAmt, 0, 0, 1, 2)
+#endif
 void GetDamageAmt(int i, int *mind, int *maxd)
 {
 	int k, sl;
@@ -65,7 +68,7 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		for (k = 0; k < plr[myplr]._pLevel; k++) {
 			*maxd += 4;
 		}
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*maxd += 6;
 		}
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -96,7 +99,7 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		break;
 	case SPL_FLASH:
 		*mind = plr[myplr]._pLevel;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*mind += *mind >> 3;
 		}
 		*mind += *mind >> 1;
@@ -143,21 +146,21 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 #endif
 	case SPL_FIREBALL:
 		*mind = 2 * plr[myplr]._pLevel + 4;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*mind += *mind >> 3;
 		}
 		*maxd = 2 * plr[myplr]._pLevel + 40;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*maxd += *maxd >> 3;
 		}
 		break;
 	case SPL_GUARDIAN:
 		*mind = (plr[myplr]._pLevel >> 1) + 1;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*mind += *mind >> 3;
 		}
 		*maxd = (plr[myplr]._pLevel >> 1) + 10;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*maxd += *maxd >> 3;
 		}
 		break;
@@ -176,12 +179,12 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 #endif
 	case SPL_NOVA:
 		*mind = (plr[myplr]._pLevel + 5) >> 1;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*mind += *mind >> 3;
 		}
 		*mind *= 5;
 		*maxd = (plr[myplr]._pLevel + 30) >> 1;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*maxd += *maxd >> 3;
 		}
 		*maxd *= 5;
@@ -207,12 +210,12 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		break;
 	case SPL_ELEMENT:
 		*mind = 2 * plr[myplr]._pLevel + 4;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*mind += *mind >> 3;
 		}
 		/// BUGFIX: add here '*mind >>= 1;'
 		*maxd = 2 * plr[myplr]._pLevel + 40;
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*maxd += *maxd >> 3;
 		}
 		/// BUGFIX: add here '*maxd >>= 1;'
@@ -247,7 +250,7 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		for (k = 0; k < plr[myplr]._pLevel; k++) {
 			*maxd += 4;
 		}
-		for (k = 0; k < sl; k++) {
+		for (k = sl; k > 0; k--) {
 			*maxd += 6;
 		}
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -286,13 +289,20 @@ BOOL CheckBlock(int fx, int fy, int tx, int ty)
 		pn = GetDirection(fx, fy, tx, ty);
 		fx += XDirAdd[pn];
 		fy += YDirAdd[pn];
-		if (nSolidTable[dPiece[fx][fy]])
+		assert((DWORD)fx < MAXDUNX);
+		assert((DWORD)fy < MAXDUNY);
+		pn = dPiece[fx][fy];
+		assert((DWORD)pn <= MAXTILES);
+		if (nSolidTable[pn])
 			coll = TRUE;
 	}
 
 	return coll;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_FindClosest, 0, 0, 0, a)
+#endif
 int FindClosest(int sx, int sy, int rad)
 {
 	int j, i, mid, tx, ty, cr;
@@ -304,14 +314,14 @@ int FindClosest(int sx, int sy, int rad)
 		rad = 19;
 
 	for (i = 1; i < rad; i++) {
-		cr = CrawlNum[i] + 2;
+		cr = CrawlNum[i] + 1;
 #ifdef HELLFIRE
 		for (j = CrawlTable[CrawlNum[i]]; j > 0; j--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 		for (j = (BYTE)CrawlTable[CrawlNum[i]]; j > 0; j--) {
 #endif
-			tx = sx + CrawlTable[cr - 1];
-			ty = sy + CrawlTable[cr];
+			tx = sx + CrawlTable[cr];
+			ty = sy + CrawlTable[cr + 1];
 			if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
 				mid = dMonster[tx][ty];
 				if (mid > 0 && !CheckBlock(sx, sy, tx, ty))
@@ -323,13 +333,12 @@ int FindClosest(int sx, int sy, int rad)
 	return -1;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_GetSpellLevel, 0, 1, e, 0)
-#endif
 int GetSpellLevel(int id, int sn)
 {
 	int result;
 
+	assert((DWORD)id < MAX_PLRS);
+	assert((DWORD)sn < 64);
 	if (id == myplr)
 		result = plr[id]._pISplLvlAdd + plr[id]._pSplLvl[sn];
 	else
@@ -341,9 +350,6 @@ int GetSpellLevel(int id, int sn)
 	return result;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_GetDirection8, 0, 3, c, 0)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -492,6 +498,7 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 		dxp = (dx + sy - sx - dy) << 21;
 		dyp = (dy + dx - sx - sy) << 21;
 		dr = sqrt(dxp * dxp + dyp * dyp);
+		assert((DWORD)i < MAXMISSILES);
 		missile[i]._mixvel = (dxp * (v << 16)) / dr;
 		missile[i]._miyvel = (dyp * (v << 15)) / dr;
 #if !defined(HELLFIRE) && VERSION >= 105
@@ -511,6 +518,7 @@ void PutMissile(int i)
 {
 	int x, y;
 
+	assert((DWORD)i < MAXMISSILES);
 	x = missile[i]._mix;
 	y = missile[i]._miy;
 	// BUGFIX: should be `x < 0 || y < 0`, was `x <= 0 || y <= 0`.
@@ -527,6 +535,17 @@ void PutMissile(int i)
 	}
 }
 
+#if VERSION < 105
+/** @brief Returns the direction a missile's animation faces (unused) */
+BYTE GetMissDir(int mi)
+{
+	assert((DWORD)mi < MAXMISSILES);
+	if (misfiledata[missile[mi]._miAnimType].mAnimFAmt < 8)
+		return 0;
+	return missile[mi]._mimfnum;
+}
+#endif
+
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(missiles_GetMissilePos, 0, 0, 2, 2)
 #endif
@@ -537,6 +556,7 @@ void GetMissilePos(int i)
 {
 	int mx, my, dx, dy, lx, ly;
 
+	assert((DWORD)i < MAXMISSILES);
 	mx = missile[i]._mitxoff >> 16;
 	my = missile[i]._mityoff >> 16;
 	dx = mx + 2 * my;
@@ -562,6 +582,9 @@ void GetMissilePos(int i)
 	ChangeLightOff(missile[i]._mlid, lx - (dx << 3), ly - (dy << 3));
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MoveMissilePos, 0, 0, 7, 0)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -569,6 +592,7 @@ void MoveMissilePos(int i)
 {
 	int dx, dy, x, y;
 
+	assert((DWORD)i < MAXMISSILES);
 	switch (missile[i]._mimfnum) {
 	case DIR_S:
 		dx = 1;
@@ -618,6 +642,8 @@ BOOL MonsterTrapHit(int m, int mindam, int maxdam, int dist, int t, BOOLEAN shif
 	int hit, hper, dam, mor, mir;
 	BOOL resist, ret;
 
+	assert((DWORD)m < MAXMONSTERS);
+	assert(monster[m].MType != NULL);
 	resist = FALSE;
 	if (monster[m].mtalkmsg) {
 		return FALSE;
@@ -704,11 +730,15 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 	BOOL resist, ret;
 
 	resist = FALSE;
-	if (monster[m].mtalkmsg
-	    || monster[m]._mhitpoints >> 6 <= 0
-	    || t == MIS_HBOLT && monster[m].MType->mtype != MT_DIABLO && monster[m].MData->mMonstClass != MC_UNDEAD) {
+	assert((DWORD)m < MAXMONSTERS);
+	if (monster[m].mtalkmsg)
 		return FALSE;
-	}
+	if (monster[m]._mhitpoints >> 6 <= 0)
+		return FALSE;
+	assert(monster[m].MData != NULL);
+	if (t == MIS_HBOLT && monster[m].MType->mtype != MT_DIABLO && monster[m].MData->mMonstClass != MC_UNDEAD)
+		return FALSE;
+	assert(monster[m].MType != NULL);
 	if (monster[m].MType->mtype == MT_ILLWEAV && monster[m]._mgoal == MGOAL_RETREAT)
 		return FALSE;
 	if (monster[m]._mmode == MM_CHARGE)
@@ -868,6 +898,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 	*blocked = false;
 #endif
 
+	assert((DWORD)pnum < MAX_PLRS);
 	if (plr[pnum]._pHitPoints >> 6 <= 0) {
 		return FALSE;
 	}
@@ -1038,6 +1069,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 					tac = plr[pnum]._pdir;
 				}
 				StartPlrBlock(pnum, tac);
+				return TRUE;
 			} else
 #endif
 			{
@@ -1062,7 +1094,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 2)
+PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 4, 2)
 #endif
 #ifdef HELLFIRE
 static
@@ -1079,6 +1111,7 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 #ifdef HELLFIRE
 	*blocked = false;
 #endif
+	assert((DWORD)p < MAX_PLRS);
 	if (plr[p]._pInvincible) {
 		return FALSE;
 	}
@@ -1220,7 +1253,7 @@ static
 #endif
 void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, BOOLEAN nodel)
 {
-	int oi;
+	int oi, pn;
 #ifdef HELLFIRE
 	int dir, mAnimFAmt;
 	BOOLEAN blocked;
@@ -1233,6 +1266,9 @@ void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, 
 		return;
 	if (missile[i]._micaster != TARGET_BOTH && missile[i]._misource != -1) {
 #else
+	assert((DWORD)i < MAXMISSILES);
+	assert((DWORD)mx < MAXDUNX);
+	assert((DWORD)my < MAXDUNY);
 	if (missile[i]._miAnimType != MFILE_FIREWAL && missile[i]._misource != -1) {
 #endif
 		if (missile[i]._micaster == TARGET_MONSTERS) {
@@ -1402,7 +1438,9 @@ void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, 
 			missile[i]._miHitFlag = FALSE;
 		}
 	}
-	if (nMissileTable[dPiece[mx][my]]) {
+	pn = dPiece[mx][my];
+	assert((DWORD)pn <= MAXTILES);
+	if (nMissileTable[pn]) {
 		if (!nodel)
 			missile[i]._mirange = 0;
 		missile[i]._miHitFlag = FALSE;
@@ -1418,6 +1456,7 @@ void SetMissAnim(int mi, int animtype)
 {
 	int dir = missile[mi]._mimfnum;
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miAnimType = animtype;
 	missile[mi]._miAnimFlags = misfiledata[animtype].mFlags;            // BUGFIX: buffer overflow for MFILE_NONE (255).
 	missile[mi]._miAnimData = misfiledata[animtype].mAnimData[dir];     // BUGFIX: buffer overflow for MFILE_NONE (255).
@@ -1431,6 +1470,7 @@ void SetMissAnim(int mi, int animtype)
 
 void SetMissDir(int mi, int dir)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mimfnum = dir;
 	SetMissAnim(mi, missile[mi]._miAnimType);
 }
@@ -1498,6 +1538,9 @@ void FreeMissileGFX(int mi)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_FreeMissiles, 0, 0, 0, 8)
+#endif
 void FreeMissiles()
 {
 	int mi;
@@ -1520,15 +1563,17 @@ void FreeMissiles2()
 
 void InitMissiles()
 {
-	int i, j, mi, src;
+	int i, mi, src;
 
 #ifdef HELLFIRE
 	AutoMapShowItems = FALSE;
 #endif
+	assert((DWORD)nummissiles <= MAXMISSILES);
 	plr[myplr]._pSpellFlags &= ~0x1;
 	if (plr[myplr]._pInfraFlag == TRUE) {
 		for (i = 0; i < nummissiles; ++i) {
 			mi = missileactive[i];
+			assert((DWORD)mi < MAXMISSILES);
 			if (missile[mi]._mitype == MIS_INFRA) {
 				src = missile[mi]._misource;
 				if (src == myplr)
@@ -1568,9 +1613,9 @@ void InitMissiles()
 		missilechain[i]._mitype = 0;
 		missilechain[i]._mirange = 0;
 	}
-	for (j = 0; j < MAXDUNY; j++) {
+	for (src = 0; src < MAXDUNY; src++) {
 		for (i = 0; i < MAXDUNX; i++) {
-			dFlags[i][j] &= ~BFLAG_MISSILE;
+			dFlags[i][src] &= ~BFLAG_MISSILE;
 		}
 	}
 #ifdef HELLFIRE
@@ -1980,12 +2025,16 @@ void AddLArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 		GetMissileVel(mi, sx, sy, dx, dy, 32);
 
 	SetMissDir(mi, GetDirection16(sx, sy, dx, dy));
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mirange = 256;
 	missile[mi]._miVar1 = sx;
 	missile[mi]._miVar2 = sy;
 	missile[mi]._mlid = AddLight(sx, sy, 5);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddArrow, 0, 0, 3, 9)
+#endif
 void AddArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int av;
@@ -2023,6 +2072,7 @@ void AddArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	} else {
 		GetMissileVel(mi, sx, sy, dx, dy, 32);
 	}
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miAnimFrame = GetDirection16(sx, sy, dx, dy) + 1;
 	missile[mi]._mirange = 256;
 }
@@ -2060,6 +2110,7 @@ void GetVileMissPos(int mi, int dx, int dy)
 	int k, xx, yy, j, i;
 
 	for (k = 1; k < 50; k++) {
+		assert((DWORD)mi < MAXMISSILES);
 		for (j = -k; j <= k; j++) {
 			yy = j + dy;
 			for (i = -k; i <= k; i++) {
@@ -2107,6 +2158,7 @@ void AddRndTeleport(int mi, int sx, int sy, int dx, int dy, int midir, char mien
 	} while (nSolidTable[pn] || dObject[r1 + sx][sy + r2] != 0 || dMonster[r1 + sx][sy + r2] != 0);
 #endif
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mirange = 2;
 	missile[mi]._miVar1 = 0;
 	if (!setlevel || setlvlnum != SL_VILEBETRAYER) {
@@ -2182,9 +2234,12 @@ void AddFirebolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaste
 		dx += XDirAdd[midir];
 		dy += YDirAdd[midir];
 	}
+	assert((DWORD)mi < MAXMISSILES);
 	if (!micaster) {
+		assert((DWORD)nummissiles <= MAXMISSILES);
 		for (i = 0; i < nummissiles; i++) {
 			mx = missileactive[i];
+			assert((DWORD)mx < MAXMISSILES);
 			if (missile[mx]._mitype == MIS_GUARDIAN && missile[mx]._misource == id && missile[mx]._miVar3 == mi)
 				break;
 		}
@@ -2208,9 +2263,13 @@ void AddFirebolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaste
 	missile[mi]._mlid = AddLight(sx, sy, 8);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddMagmaball, 0, 0, 1, 9)
+#endif
 void AddMagmaball(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mitxoff += 3 * missile[mi]._mixvel;
 	missile[mi]._mityoff += 3 * missile[mi]._miyvel;
 	GetMissilePos(mi);
@@ -2230,6 +2289,7 @@ void AddMagmaball(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 void miss_null_33(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mirange = 256;
 	missile[mi]._miVar1 = sx;
 	missile[mi]._miVar2 = sy;
@@ -2238,33 +2298,28 @@ void miss_null_33(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 
 void AddTeleport(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
-	int i, pn, k, j, tx, ty;
+	int i, j, k, pn, tx, ty;
 #ifndef HELLFIRE
 	int CrawlNum[6] = { 0, 3, 12, 45, 94, 159 };
 #endif
 
+	assert((DWORD)dx < MAXDUNX);
+	assert((DWORD)dy < MAXDUNY);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 	for (i = 0; i < 6; i++) {
 		k = CrawlNum[i];
-#if VERSION < 105
 		pn = k + 1;
-#else
-		pn = k + 2;
-#endif
 #ifdef HELLFIRE
 		for (j = CrawlTable[k]; j > 0; j--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 		for (j = (BYTE)CrawlTable[k]; j > 0; j--) {
 #endif
-#if VERSION < 105
-			ty = dy + CrawlTable[pn + 1];
 			tx = dx + CrawlTable[pn];
-#else
-			tx = dx + CrawlTable[pn - 1];
-			ty = dy + CrawlTable[pn];
-#endif
+			ty = dy + CrawlTable[pn + 1];
 			if (0 < tx && tx < MAXDUNX && 0 < ty && ty < MAXDUNY) {
-				if ((nSolidTable[dPiece[tx][ty]] | dMonster[tx][ty] | dObject[tx][ty] | dPlayer[tx][ty]) == 0) {
+				k = dPiece[tx][ty];
+				if ((nSolidTable[k] | dMonster[tx][ty] | dObject[tx][ty] | dPlayer[tx][ty]) == 0) {
 					missile[mi]._mix = tx;
 					missile[mi]._miy = ty;
 					missile[mi]._misx = tx;
@@ -2287,6 +2342,7 @@ void AddTeleport(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 void AddLightball(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = dam;
 	missile[mi]._miAnimFrame = random_(63, 8) + 1;
 	missile[mi]._mirange = 255;
@@ -2325,6 +2381,7 @@ void AddFirewall(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	missile[mi]._midam <<= 4;
 	missile[mi]._midam >>= 1;
 #elif VERSION < 105
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = (random_(53, 10) + random_(53, 10) + 2 + plr[id]._pLevel) << 4;
 	missile[mi]._midam >>= 1;
 #else
@@ -2361,6 +2418,7 @@ void AddFireball(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 		dx += XDirAdd[midir];
 		dy += YDirAdd[midir];
 	}
+	assert((DWORD)mi < MAXMISSILES);
 	if (mienemy == TARGET_MONSTERS) {
 		missile[mi]._midam = 2 * (plr[id]._pLevel + random_(60, 10) + random_(60, 10)) + 4;
 		for (i = missile[mi]._mispllvl; i > 0; i--) {
@@ -2477,6 +2535,7 @@ void AddLightctrl(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 {
 	if (!dam && mienemy == TARGET_MONSTERS)
 		UseMana(id, SPL_LIGHTNING);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miVar1 = sx;
 	missile[mi]._miVar2 = sy;
 	GetMissileVel(mi, sx, sy, dx, dy, 32);
@@ -2507,6 +2566,7 @@ void missiles_larrow(int mi, int sx, int sy, int dx, int dy, int midir, char mie
 
 void AddLightning(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._misx = dx;
 	missile[mi]._misy = dy;
 	if (midir >= 0) {
@@ -2534,6 +2594,8 @@ void AddMisexp(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	CMonster *mon;
 #endif
 
+	assert((DWORD)id < MAXMONSTERS);
+	assert(monster[id].MType != NULL);
 	if (mienemy && id > 0) {
 #ifndef HELLFIRE
 		if (monster[id].MType->mtype == MT_SUCCUBUS)
@@ -2563,6 +2625,7 @@ void AddMisexp(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 #endif
 	}
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mix = missile[dx]._mix;
 	missile[mi]._miy = missile[dx]._miy;
 	missile[mi]._misx = missile[dx]._misx;
@@ -2579,6 +2642,7 @@ void AddMisexp(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 
 void AddWeapexp(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mix = sx;
 	missile[mi]._miy = sy;
 	missile[mi]._misx = sx;
@@ -2600,41 +2664,40 @@ BOOL CheckIfTrig(int x, int y)
 	int i;
 
 	for (i = 0; i < numtrigs; i++) {
+		assert((DWORD)numtrigs <= MAXTRIGGERS);
 		if ((x == trigs[i]._tx && y == trigs[i]._ty) || (abs(trigs[i]._tx - x) < 2 && abs(trigs[i]._ty - y) < 2))
 			return TRUE;
 	}
 	return FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddTown, 0, 0, 1, f)
+#endif
 void AddTown(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
-	int i, j, k, mx, tx, ty, dp;
+	int i, j, tx, ty;
+	int pn;
 #ifndef HELLFIRE
 	int CrawlNum[6] = { 0, 3, 12, 45, 94, 159 };
 #endif
 
+	assert((DWORD)mi < MAXMISSILES);
 	if (currlevel != 0) {
 		missile[mi]._miDelFlag = TRUE;
 		for (j = 0; j < 6; j++) {
-#if VERSION < 105
-			k = CrawlNum[j] + 1;
-#else
-			k = CrawlNum[j] + 2;
-#endif
+			int k = CrawlNum[j] + 1;
 #ifdef HELLFIRE
 			for (i = CrawlTable[CrawlNum[j]]; i > 0; i--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 			for (i = (BYTE)CrawlTable[CrawlNum[j]]; i > 0; i--) {
 #endif
-#if VERSION < 105
 				tx = dx + CrawlTable[k];
 				ty = dy + CrawlTable[k + 1];
-#else
-				tx = dx + CrawlTable[k - 1];
-				ty = dy + CrawlTable[k];
-#endif
 				if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-					dp = dPiece[tx][ty];
+					pn = dPiece[tx][ty];
+					int dp = pn;
+					assert((DWORD)dp <= MAXTILES);
 					if ((dObject[tx][ty] | nSolidTable[dp] | nMissileTable[dp] | dPlayer[tx][ty] | dMissile[tx][ty]) == 0) {
 						if (!CheckIfTrig(tx, ty)) {
 							missile[mi]._mix = tx;
@@ -2663,7 +2726,7 @@ void AddTown(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	missile[mi]._miVar1 = missile[mi]._mirange - missile[mi]._miAnimLen;
 	missile[mi]._miVar2 = 0;
 	for (i = 0; i < nummissiles; i++) {
-		mx = missileactive[i];
+		int mx = missileactive[i];
 		if (missile[mx]._mitype == MIS_TOWN && mx != mi && missile[mx]._misource == id)
 			missile[mx]._mirange = 0;
 	}
@@ -2681,6 +2744,7 @@ void AddFlash(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 {
 	int i;
 
+	assert((DWORD)mi < MAXMISSILES);
 	if (mienemy == TARGET_MONSTERS) {
 		if (id != -1) {
 			missile[mi]._midam = 0;
@@ -2729,6 +2793,7 @@ void AddFlash2(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 {
 	int i;
 
+	assert((DWORD)mi < MAXMISSILES);
 	if (mienemy == TARGET_MONSTERS) {
 		if (id != -1) {
 			missile[mi]._midam = 0;
@@ -2747,8 +2812,12 @@ void AddFlash2(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	missile[mi]._mirange = 19;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddManashield, 0, 0, 1, d)
+#endif
 void AddManashield(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mirange = 48 * plr[id]._pLevel;
 	missile[mi]._miVar1 = plr[id]._pHitPoints;
 	missile[mi]._miVar2 = plr[id]._pHPBase;
@@ -2764,6 +2833,7 @@ void AddManashield(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 
 void AddFiremove(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = random_(59, 10) + plr[id]._pLevel + 1;
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
 	missile[mi]._mirange = 255;
@@ -2774,6 +2844,9 @@ void AddFiremove(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	missile[mi]._miyoff -= 32;
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(missiles_AddGuardian, 0, 0, 0, 3)
+#endif
 void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i, j, k, tx, ty, pn;
@@ -2781,6 +2854,7 @@ void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	int CrawlNum[6] = { 0, 3, 12, 45, 94, 159 };
 #endif
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = random_(62, 10) + (plr[id]._pLevel >> 1) + 1;
 	for (i = missile[mi]._mispllvl; i > 0; i--) {
 		missile[mi]._midam += missile[mi]._midam >> 3;
@@ -2789,20 +2863,18 @@ void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	missile[mi]._miDelFlag = TRUE;
 	for (i = 0; i < 6; i++) {
 		pn = CrawlNum[i];
-		k = pn + 2;
+		k = pn + 1;
 #ifdef HELLFIRE
 		for (j = CrawlTable[pn]; j > 0; j--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 		for (j = (BYTE)CrawlTable[pn]; j > 0; j--) {
 #endif
-#if !defined(HELLFIRE) && VERSION < 105
-			ty = dy + CrawlTable[k];
-			tx = dx + CrawlTable[k - 1];
-#else
-			tx = dx + CrawlTable[k - 1];
-			ty = dy + CrawlTable[k];
-#endif
+			tx = dx + CrawlTable[k];
+			assert((DWORD)tx < MAXDUNX);
+			ty = dy + CrawlTable[k + 1];
+			assert((DWORD)ty < MAXDUNY);
 			pn = dPiece[tx][ty];
+			assert((DWORD)pn <= MAXTILES);
 			if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
 				if (LineClear(sx, sy, tx, ty)) {
 					if ((dMonster[tx][ty] | nSolidTable[pn] | nMissileTable[pn] | dObject[tx][ty] | dMissile[tx][ty]) == 0) {
@@ -2841,6 +2913,7 @@ void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 
 void AddChain(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miVar1 = dx;
 	missile[mi]._miVar2 = dy;
 	missile[mi]._mirange = 1;
@@ -2850,6 +2923,7 @@ void AddChain(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 void miss_null_11(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	SetMissDir(mi, dx);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = 0;
 	missile[mi]._miLightFlag = TRUE;
 	missile[mi]._mirange = 250;
@@ -2860,6 +2934,7 @@ void miss_null_12(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	if (dx > 3)
 		dx = 2;
 	SetMissDir(mi, dx);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = 0;
 	missile[mi]._miLightFlag = TRUE;
 	missile[mi]._mirange = 250;
@@ -2870,18 +2945,18 @@ void miss_null_13(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	if (dx > 3)
 		dx = 2;
 	SetMissDir(mi, dx);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = 0;
 	missile[mi]._miLightFlag = TRUE;
 	missile[mi]._mirange = missile[mi]._miAnimLen;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddRhino, 1, e, f, 8)
-#endif
 void AddRhino(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	AnimStruct *anim;
 
+	assert((DWORD)id < MAXMONSTERS);
+	assert(monster[id].MType != NULL);
 	if (monster[id].MType->mtype < MT_HORNED || monster[id].MType->mtype > MT_OBLORD) {
 		if (monster[id].MType->mtype < MT_NSNAKE || monster[id].MType->mtype > MT_GSNAKE) {
 			anim = &monster[id].MType->Anims[MA_WALK];
@@ -2892,6 +2967,7 @@ void AddRhino(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 		anim = &monster[id].MType->Anims[MA_SPECIAL];
 	}
 	GetMissileVel(mi, sx, sy, dx, dy, 18);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mimfnum = midir;
 	missile[mi]._miAnimFlags = 0;
 	missile[mi]._miAnimData = anim->Data[midir];
@@ -2913,12 +2989,18 @@ void AddRhino(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	PutMissile(mi);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_miss_null_32, 0, 0, 0, 8)
+#endif
 void miss_null_32(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	AnimStruct *anim;
 
+	assert((DWORD)id < MAXMONSTERS);
+	assert(monster[id].MType != NULL);
 	anim = &monster[id].MType->Anims[MA_WALK];
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mimfnum = midir;
 	missile[mi]._miAnimFlags = 0;
 	missile[mi]._miAnimData = anim->Data[midir];
@@ -2944,6 +3026,7 @@ void AddFlare(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 		dy += YDirAdd[midir];
 	}
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mirange = 256;
 	missile[mi]._miVar1 = sx;
 	missile[mi]._miVar2 = sy;
@@ -2984,6 +3067,7 @@ void AddAcid(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	else
 		missile[mi]._mirange = 1;
 #else
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mirange = 5 * (monster[id]._mint + 1) + 15;
 #endif
 	missile[mi]._mlid = -1;
@@ -2994,6 +3078,7 @@ void AddAcid(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 
 void miss_null_1D(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = dam;
 	missile[mi]._mixvel = 0;
 	missile[mi]._miyvel = 0;
@@ -3006,6 +3091,7 @@ void AddAcidpud(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy,
 {
 	int monst;
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mixvel = 0;
 	missile[mi]._miyvel = 0;
 	missile[mi]._mixoff = 0;
@@ -3023,17 +3109,18 @@ void AddStone(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	int CrawlNum[6] = { 0, 3, 12, 45, 94, 159 };
 #endif
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._misource = id;
 	for (i = 0; i < 6; i++) {
 		k = CrawlNum[i];
-		l = k + 2;
+		l = k + 1;
 #ifdef HELLFIRE
 		for (j = CrawlTable[k]; j > 0; j--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 		for (j = (BYTE)CrawlTable[k]; j > 0; j--) {
 #endif
-			tx = dx + CrawlTable[l - 1];
-			ty = dy + CrawlTable[l];
+			tx = dx + CrawlTable[l];
+			ty = dy + CrawlTable[l + 1];
 			if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
 				mid = dMonster[tx][ty];
 				mid = mid > 0 ? mid - 1 : -1 - mid;
@@ -3078,6 +3165,7 @@ void AddGolem(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	int i;
 	int mx;
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = FALSE;
 	for (i = 0; i < nummissiles; i++) {
 		mx = missileactive[i];
@@ -3101,6 +3189,7 @@ void AddEtherealize(int mi, int sx, int sy, int dx, int dy, int midir, char mien
 {
 	int i;
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mirange = 16 * plr[id]._pLevel >> 1;
 	for (i = missile[mi]._mispllvl; i > 0; i--) {
 		missile[mi]._mirange += missile[mi]._mirange >> 3;
@@ -3112,13 +3201,16 @@ void AddEtherealize(int mi, int sx, int sy, int dx, int dy, int midir, char mien
 		UseMana(id, SPL_ETHEREALIZE);
 }
 
+#if defined(HELLFIRE) || VERSION >= 105
 void miss_null_1F(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	missile[mi]._miDelFlag = TRUE;
 }
+#endif
 
 void miss_null_23(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = dam;
 	missile[mi]._mix = sx;
 	missile[mi]._miy = sy;
@@ -3135,6 +3227,7 @@ void miss_null_23(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 
 void AddBoom(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mix = dx;
 	missile[mi]._miy = dy;
 	missile[mi]._misx = dx;
@@ -3155,6 +3248,7 @@ void AddHeal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	for (i = 0; i < plr[id]._pLevel; i++) {
 		HealAmount += (random_(57, 4) + 1) << 6;
 	}
+	assert((DWORD)mi < MAXMISSILES);
 	for (i = 0; i < missile[mi]._mispllvl; i++) {
 		HealAmount += (random_(57, 6) + 1) << 6;
 	}
@@ -3228,12 +3322,16 @@ void missiles_magi(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 
 void AddHealOther(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_HEALOTHER);
 	if (id == myplr)
 		NewCursor(CURSOR_HEALOTHER);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddElement, 0, 0, 8, 2)
+#endif
 void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
@@ -3242,6 +3340,7 @@ void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy,
 		dx += XDirAdd[midir];
 		dy += YDirAdd[midir];
 	}
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = 2 * (plr[id]._pLevel + random_(60, 10) + random_(60, 10)) + 4;
 	for (i = missile[mi]._mispllvl; i > 0; i--) {
 		missile[mi]._midam += missile[mi]._midam >> 3;
@@ -3261,6 +3360,7 @@ void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy,
 
 void AddIdentify(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_IDENTIFY);
 	if (id == myplr) {
@@ -3279,26 +3379,18 @@ void AddFirewallC(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	int CrawlNum[6] = { 0, 3, 12, 45, 94, 159 };
 #endif
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 	for (i = 0; i < 6; i++) {
 		k = CrawlNum[i];
-#if VERSION < 105
 		pn = k + 1;
-#else
-		pn = k + 2;
-#endif
 #ifdef HELLFIRE
 		for (j = CrawlTable[k]; j > 0; j--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 		for (j = (BYTE)CrawlTable[k]; j > 0; j--) {
 #endif
-#if VERSION < 105
 			tx = dx + CrawlTable[pn];
 			ty = dy + CrawlTable[pn + 1];
-#else
-			tx = dx + CrawlTable[pn - 1];
-			ty = dy + CrawlTable[pn];
-#endif
 			if (0 < tx && tx < MAXDUNX && 0 < ty && ty < MAXDUNY) {
 				k = dPiece[tx][ty];
 				if (LineClear(sx, sy, tx, ty)) {
@@ -3393,6 +3485,7 @@ void AddInfra(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 {
 	int i;
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mirange = 1584;
 	for (i = missile[mi]._mispllvl; i > 0; i--) {
 		missile[mi]._mirange += missile[mi]._mirange >> 3;
@@ -3417,6 +3510,7 @@ void AddNova(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 {
 	int k;
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miVar1 = dx;
 	missile[mi]._miVar2 = dy;
 	if (id != -1) {
@@ -3429,7 +3523,8 @@ void AddNova(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 		if (mienemy == TARGET_MONSTERS)
 			UseMana(id, SPL_NOVA);
 	} else {
-		missile[mi]._midam = ((DWORD)currlevel >> 1) + random_(66, 3) + random_(66, 3) + random_(66, 3);
+		missile[mi]._midam = random_(66, 3) + random_(66, 3) + random_(66, 3);
+		missile[mi]._midam += (DWORD)currlevel >> 1;
 	}
 	missile[mi]._mirange = 1;
 }
@@ -3482,11 +3577,9 @@ void AddBlodboil(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddRepair, 0, 1, e, 0)
-#endif
 void AddRepair(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_REPAIR);
 	if (id == myplr) {
@@ -3498,11 +3591,9 @@ void AddRepair(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddRecharge, 0, 0, 7, 0)
-#endif
 void AddRecharge(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_RECHARGE);
 	if (id == myplr) {
@@ -3516,16 +3607,21 @@ void AddRecharge(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 
 void AddDisarm(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_DISARM);
 	if (id == myplr)
 		NewCursor(CURSOR_DISARM);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddApoca, 0, 0, 1, c)
+#endif
 void AddApoca(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miVar1 = 8;
 	missile[mi]._miVar2 = sy - missile[mi]._miVar1;
 	missile[mi]._miVar3 = missile[mi]._miVar1 + sy;
@@ -3552,6 +3648,7 @@ void AddFlame(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 {
 	int i;
 
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miVar2 = 0;
 	for (i = dam; i > 0; i--) {
 		missile[mi]._miVar2 += 5;
@@ -3581,6 +3678,7 @@ void AddFlamec(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	GetMissileVel(mi, sx, sy, dx, dy, 32);
 	if (mienemy == TARGET_MONSTERS)
 		UseMana(id, SPL_FLAME);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miVar1 = sx;
 	missile[mi]._miVar2 = sy;
 	missile[mi]._miVar3 = 0;
@@ -3589,7 +3687,7 @@ void AddFlamec(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 
 void AddCbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, int id, int dam)
 {
-	/// ASSERT: assert((DWORD)mi < MAXMISSILES);
+	assert((DWORD)mi < MAXMISSILES);
 
 	if (micaster == 0) {
 #if !defined(HELLFIRE) && VERSION < 107
@@ -3655,6 +3753,9 @@ void missiles_cbolt_arrow(int mi, int sx, int sy, int dx, int dy, int midir, cha
 }
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddHbolt, 0, 1, 6, 8)
+#endif
 void AddHbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, int id, int dam)
 {
 	int sp;
@@ -3663,6 +3764,7 @@ void AddHbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, 
 		dx += XDirAdd[midir];
 		dy += YDirAdd[midir];
 	}
+	assert((DWORD)mi < MAXMISSILES);
 	if (id != -1) {
 		sp = 2 * missile[mi]._mispllvl + 16;
 		if (sp >= 63) {
@@ -3714,11 +3816,13 @@ void AddResurrect(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	UseMana(id, SPL_RESURRECT);
 	if (id == myplr)
 		NewCursor(CURSOR_RESURRECT);
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 }
 
 void AddResurrectBeam(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mix = dx;
 	missile[mi]._miy = dy;
 	missile[mi]._misx = missile[mi]._mix;
@@ -3730,6 +3834,7 @@ void AddResurrectBeam(int mi, int sx, int sy, int dx, int dy, int midir, char mi
 
 void AddTelekinesis(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 	UseMana(id, SPL_TELEKINESIS);
 	if (id == myplr)
@@ -3742,6 +3847,7 @@ void AddBoneSpirit(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 		dx = XDirAdd[midir] + dx;
 		dy = YDirAdd[midir] + dy;
 	}
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._midam = 0;
 	GetMissileVel(mi, sx, sy, dx, dy, 16);
 	SetMissDir(mi, GetDirection8(sx, sy, dx, dy));
@@ -3764,6 +3870,7 @@ void AddBoneSpirit(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 
 void AddRportal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._mix = sx;
 	missile[mi]._miy = sy;
 	missile[mi]._misx = sx;
@@ -3785,6 +3892,7 @@ void AddDiabApoca(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 			}
 		}
 	}
+	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = TRUE;
 }
 
@@ -3867,6 +3975,7 @@ int Sentfire(int i, int sx, int sy)
 {
 	int ex, dir;
 
+	assert((DWORD)i < MAXMISSILES);
 	ex = 0;
 	if (LineClear(missile[i]._mix, missile[i]._miy, sx, sy)) {
 		if (dMonster[sx][sy] > 0 && monster[dMonster[sx][sy] - 1]._mhitpoints >> 6 > 0 && dMonster[sx][sy] - 1 > MAX_PLRS - 1) {
@@ -3967,6 +4076,7 @@ void MI_Golem(int i)
 	int tx, ty, dp, l, m, src, k, tid;
 	char *ct;
 
+	assert((DWORD)i < MAXMISSILES);
 	src = missile[i]._misource;
 	if (monster[src]._mx == 1 && monster[src]._my == 0) {
 		for (l = 0; l < 6; l++) {
@@ -4015,6 +4125,7 @@ void MI_LArrow(int i)
 {
 	int p, mind, maxd, rst;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	p = missile[i]._misource;
 	if (missile[i]._miAnimType == MFILE_MINILTNG || missile[i]._miAnimType == MFILE_MAGBLOS) {
@@ -4121,6 +4232,7 @@ void MI_Arrow(int i)
 {
 	int p, mind, maxd;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	missile[i]._midist++;
 	missile[i]._mitxoff += missile[i]._mixvel;
@@ -4153,6 +4265,7 @@ void MI_Firebolt(int i)
 	int omx, omy;
 	int d, p;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	if (missile[i]._mitype != MIS_BONESPIRIT || missile[i]._mimfnum != 8) {
 		omx = missile[i]._mitxoff;
@@ -4253,6 +4366,7 @@ void MI_Lightball(int i)
 	int tx, ty, j, oi;
 	char obj;
 
+	assert((DWORD)i < MAXMISSILES);
 	tx = missile[i]._miVar1;
 	ty = missile[i]._miVar2;
 	missile[i]._mirange--;
@@ -4296,6 +4410,7 @@ void mi_light_wall(int i)
 
 void mi_null_33(int i)
 {
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	missile[i]._mitxoff += missile[i]._mixvel;
 	missile[i]._mityoff += missile[i]._miyvel;
@@ -4310,6 +4425,7 @@ void MI_Acidpud(int i)
 {
 	int range;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	range = missile[i]._mirange;
 	CheckMissileCol(i, missile[i]._midam, missile[i]._midam, TRUE, missile[i]._mix, missile[i]._miy, FALSE);
@@ -4329,6 +4445,7 @@ void MI_Firewall(int i)
 {
 	int ExpLight[14] = { 2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 12 };
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	if (missile[i]._mirange == missile[i]._miVar1) {
 		SetMissDir(i, 1);
@@ -4357,6 +4474,7 @@ void MI_Fireball(int i)
 {
 	int dam, id, px, py, mx, my;
 
+	assert((DWORD)i < MAXMISSILES);
 	id = missile[i]._misource;
 	dam = missile[i]._midam;
 	missile[i]._mirange--;
@@ -4383,7 +4501,7 @@ void MI_Fireball(int i)
 		if (missile[i]._mirange == 0) {
 			mx = missile[i]._mix;
 			my = missile[i]._miy;
-			ChangeLight(missile[i]._mlid, missile[i]._mix, my, missile[i]._miAnimFrame);
+			ChangeLight(missile[i]._mlid, mx, my, missile[i]._miAnimFrame);
 			if (!CheckBlock(px, py, mx, my))
 				CheckMissileCol(i, dam, dam, 0, mx, my, 1);
 			if (!CheckBlock(px, py, mx, my + 1))
@@ -4572,14 +4690,15 @@ void MI_Lightctrl(int i)
 {
 	int pn, dam, p, mx, my;
 
-	/// ASSERT: assert((DWORD)i < MAXMISSILES);
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 
 	p = missile[i]._misource;
 	if (p != -1) {
 		if (missile[i]._micaster == TARGET_MONSTERS) {
 			// BUGFIX: damage of missile should be encoded in missile struct; player can be dead/have left the game before missile arrives.
-			dam = (random_(79, 2) + random_(79, plr[p]._pLevel) + 2) << 6;
+			dam = random_(79, 2) + random_(79, plr[p]._pLevel) + 2;
+			dam <<= 6;
 		} else {
 			// BUGFIX: damage of missile should be encoded in missile struct; monster can be dead before missile arrives.
 			dam = 2 * (monster[p].mMinDamage + random_(80, monster[p].mMaxDamage - monster[p].mMinDamage + 1));
@@ -4594,10 +4713,10 @@ void MI_Lightctrl(int i)
 
 	mx = missile[i]._mix;
 	my = missile[i]._miy;
-	/// ASSERT: assert((DWORD)mx < MAXDUNX);
-	/// ASSERT: assert((DWORD)my < MAXDUNY);
+	assert((DWORD)mx < MAXDUNX);
+	assert((DWORD)my < MAXDUNY);
 	pn = dPiece[mx][my];
-	/// ASSERT: assert((DWORD)pn <= MAXTILES);
+	assert((DWORD)pn <= MAXTILES);
 
 	if (missile[i]._misource == -1) {
 		if ((mx != missile[i]._misx || my != missile[i]._misy) && nMissileTable[pn]) {
@@ -4670,10 +4789,10 @@ void mi_light_arrow(int i)
 
 	mx = missile[i]._mix;
 	my = missile[i]._miy;
-	/// ASSERT: assert((DWORD)mx < MAXDUNX);
-	/// ASSERT: assert((DWORD)my < MAXDUNY);
+	assert((DWORD)mx < MAXDUNX);
+	assert((DWORD)my < MAXDUNY);
 	pn = dPiece[mx][my];
-	/// ASSERT: assert((DWORD)pn <= MAXTILES);
+	assert((DWORD)pn <= MAXTILES);
 
 	if (missile[i]._misource == -1) {
 		if ((mx != missile[i]._misx || my != missile[i]._misy) && nMissileTable[pn]) {
@@ -4737,10 +4856,14 @@ void mi_light_arrow(int i)
 }
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MI_Lightning, 0, 0, 7, 6)
+#endif
 void MI_Lightning(int i)
 {
 	int j;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	j = missile[i]._mirange;
 	if (missile[i]._mix != missile[i]._misx || missile[i]._miy != missile[i]._misy)
@@ -4759,6 +4882,7 @@ void MI_Town(int i)
 	int ExpLight[17] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 15 };
 	int p;
 
+	assert((DWORD)i < MAXMISSILES);
 	if (missile[i]._mirange > 1)
 		missile[i]._mirange--;
 	if (missile[i]._mirange == missile[i]._miVar1)
@@ -4789,6 +4913,7 @@ void MI_Town(int i)
 
 void MI_Flash(int i)
 {
+	assert((DWORD)i < MAXMISSILES);
 	if (missile[i]._micaster == TARGET_MONSTERS) {
 		if (missile[i]._misource != -1)
 			plr[missile[i]._misource]._pInvincible = TRUE;
@@ -4851,6 +4976,7 @@ void mi_flashbk(int i)
 
 void MI_Flash2(int i)
 {
+	assert((DWORD)i < MAXMISSILES);
 	if (missile[i]._micaster == TARGET_MONSTERS) {
 		if (missile[i]._misource != -1)
 			plr[missile[i]._misource]._pInvincible = TRUE;
@@ -4905,6 +5031,7 @@ void MI_Manashield(int i)
 {
 	int id, diff;
 
+	assert((DWORD)i < MAXMISSILES);
 	id = missile[i]._misource;
 	missile[i]._mix = plr[id]._px;
 	missile[i]._miy = plr[id]._py;
@@ -4992,13 +5119,11 @@ void MI_Manashield(int i)
 	PutMissile(i);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_MI_Etherealize, 0, 0, c, 0)
-#endif
 void MI_Etherealize(int i)
 {
 	int src;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	src = missile[i]._misource;
 	missile[i]._mix = plr[src]._px;
@@ -5032,6 +5157,7 @@ void MI_Firemove(int i)
 	int j;
 	int ExpLight[14] = { 2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 12 };
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mix--;
 	missile[i]._miy--;
 	missile[i]._miyoff += 32;
@@ -5075,7 +5201,7 @@ void MI_Guardian(int i)
 {
 	int j, k, sx, sy, sx1, sy1, ex;
 
-	/// ASSERT: assert((DWORD)i < MAXMISSILES);
+	assert((DWORD)i < MAXMISSILES);
 
 #if !defined(HELLFIRE) && VERSION >= 107
 	sx1 = 0;
@@ -5156,6 +5282,7 @@ void MI_Chain(int i)
 	int CrawlNum[19] = { 0, 3, 12, 45, 94, 159, 240, 337, 450, 579, 724, 885, 1062, 1255, 1464, 1689, 1930, 2187, 2460 };
 #endif
 
+	assert((DWORD)i < MAXMISSILES);
 	id = missile[i]._misource;
 	sx = missile[i]._mix;
 	sy = missile[i]._miy;
@@ -5166,14 +5293,14 @@ void MI_Chain(int i)
 		rad = 19;
 	for (m = 1; m < rad; m++) {
 		k = CrawlNum[m];
-		l = k + 2;
+		l = k + 1;
 #ifdef HELLFIRE
 		for (n = CrawlTable[k]; n > 0; n--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
 #else
 		for (n = (BYTE)CrawlTable[k]; n > 0; n--) {
 #endif
-			tx = sx + CrawlTable[l - 1];
-			ty = sy + CrawlTable[l];
+			tx = sx + CrawlTable[l];
+			ty = sy + CrawlTable[l + 1];
 			if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY && dMonster[tx][ty] > 0) {
 				dir = GetDirection(sx, sy, tx, ty);
 				AddMissile(sx, sy, tx, ty, dir, MIS_LIGHTCTRL, TARGET_MONSTERS, id, 1, missile[i]._mispllvl);
@@ -5188,6 +5315,7 @@ void MI_Chain(int i)
 
 void mi_null_11(int i)
 {
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	if (missile[i]._mirange == 0)
 		missile[i]._miDelFlag = TRUE;
@@ -5201,6 +5329,7 @@ void MI_Weapexp(int i)
 	int id, mind, maxd;
 	int ExpLight[10] = { 9, 10, 11, 12, 11, 10, 8, 6, 4, 2 };
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	id = missile[i]._misource;
 	if (missile[i]._miVar2 == 1) {
@@ -5238,6 +5367,7 @@ void MI_Misexp(int i)
 	int ExpLight[10] = { 9, 10, 11, 12, 11, 10, 8, 6, 4, 2 };
 #endif
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	if (missile[i]._mirange == 0) {
 		missile[i]._miDelFlag = TRUE;
@@ -5256,6 +5386,7 @@ void MI_Acidsplat(int i)
 {
 	int monst, dam;
 
+	assert((DWORD)i < MAXMISSILES);
 	if (missile[i]._mirange == missile[i]._miAnimLen) {
 		missile[i]._mix++;
 		missile[i]._miy++;
@@ -5276,6 +5407,7 @@ void MI_Teleport(int i)
 {
 	int id;
 
+	assert((DWORD)i < MAXMISSILES);
 	id = missile[i]._misource;
 	missile[i]._mirange--;
 	if (missile[i]._mirange <= 0) {
@@ -5307,6 +5439,7 @@ void MI_Stone(int i)
 {
 	int m;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	m = missile[i]._miVar2;
 	if (monster[m]._mhitpoints == 0 && missile[i]._miAnimType != MFILE_SHATTER1) {
@@ -5315,6 +5448,7 @@ void MI_Stone(int i)
 		missile[i]._miDrawFlag = TRUE;
 #endif
 		SetMissAnim(i, MFILE_SHATTER1);
+		assert(dMonster[monster[m]._mx][monster[m]._my] == m+1 || dMonster[monster[m]._mx][monster[m]._my] == -(m+1));
 		missile[i]._mirange = 11;
 	}
 	if (monster[m]._mmode != MM_STONE) {
@@ -5335,6 +5469,7 @@ void MI_Stone(int i)
 
 void MI_Boom(int i)
 {
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	if (missile[i]._miVar1 == 0)
 		CheckMissileCol(i, missile[i]._midam, missile[i]._midam, FALSE, missile[i]._mix, missile[i]._miy, TRUE);
@@ -5345,14 +5480,16 @@ void MI_Boom(int i)
 	PutMissile(i);
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(missiles_MI_Rhino, 0, 0, b, 1)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MI_Rhino, 0, 0, 1, 8)
 #endif
 void MI_Rhino(int i)
 {
 	int mix, miy, mix2, miy2, omx, omy, monst;
 
+	assert((DWORD)i < MAXMISSILES);
 	monst = missile[i]._misource;
+	assert((DWORD)monst < MAXMONSTERS);
 	if (monster[monst]._mmode != MM_CHARGE) {
 		missile[i]._miDelFlag = TRUE;
 		return;
@@ -5396,9 +5533,11 @@ void MI_Rhino(int i)
 
 void mi_null_32(int i)
 {
-	int bx, cx, src, ax, cy, enemy, j, ay, by;
+	int cx, cy, bx, by, ax, ay, src, enemy, j;
+	BOOL ok = TRUE;
 
 	GetMissilePos(i);
+	assert((DWORD)i < MAXMISSILES);
 	ax = missile[i]._mix;
 	ay = missile[i]._miy;
 	missile[i]._mitxoff += missile[i]._mixvel;
@@ -5432,17 +5571,22 @@ void mi_null_32(int i)
 		if (j > 0)
 			missile[i]._miVar1 |= 1;
 	}
-	MoveMissilePos(i);
-	PutMissile(i);
+	switch (ok) { // always taken, but the compiler only drops the test from an if
+	case FALSE:
+		break;
+	default:
+		MoveMissilePos(i);
+		PutMissile(i);
+		break;
+	}
 }
 
 void MI_FirewallC(int i)
 {
 	int tx, ty, id, micaster;
-#ifdef HELLFIRE
 	int dp;
-#endif
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	id = missile[i]._misource;
 	if (missile[i]._mirange == 0) {
@@ -5453,34 +5597,30 @@ void MI_FirewallC(int i)
 #else
 		micaster = TARGET_MONSTERS;
 #endif
-#ifdef HELLFIRE
 		dp = dPiece[missile[i]._miVar1][missile[i]._miVar2];
+#ifdef HELLFIRE
 		assert(dp <= MAXTILES && dp >= 0);
+#else
+		assert((DWORD)dp <= MAXTILES);
 #endif
 		tx = missile[i]._miVar1 + XDirAdd[missile[i]._miVar3];
 		ty = missile[i]._miVar2 + YDirAdd[missile[i]._miVar3];
-#ifdef HELLFIRE
 		if (!nMissileTable[dp] && missile[i]._miVar8 == 0 && tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-#else
-		if (!nMissileTable[dPiece[missile[i]._miVar1][missile[i]._miVar2]] && missile[i]._miVar8 == 0 && tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-#endif
 			AddMissile(missile[i]._miVar1, missile[i]._miVar2, missile[i]._miVar1, missile[i]._miVar2, plr[id]._pdir, MIS_FIREWALL, micaster, id, 0, missile[i]._mispllvl);
 			missile[i]._miVar1 = tx;
 			missile[i]._miVar2 = ty;
 		} else {
 			missile[i]._miVar8 = 1;
 		}
-#ifdef HELLFIRE
 		dp = dPiece[missile[i]._miVar5][missile[i]._miVar6];
+#ifdef HELLFIRE
 		assert(dp <= MAXTILES && dp >= 0);
+#else
+		assert((DWORD)dp <= MAXTILES);
 #endif
 		tx = missile[i]._miVar5 + XDirAdd[missile[i]._miVar4];
 		ty = missile[i]._miVar6 + YDirAdd[missile[i]._miVar4];
-#ifdef HELLFIRE
 		if (!nMissileTable[dp] && missile[i]._miVar7 == 0 && tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-#else
-		if (!nMissileTable[dPiece[missile[i]._miVar5][missile[i]._miVar6]] && missile[i]._miVar7 == 0 && tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
-#endif
 			AddMissile(missile[i]._miVar5, missile[i]._miVar6, missile[i]._miVar5, missile[i]._miVar6, plr[id]._pdir, MIS_FIREWALL, micaster, id, 0, missile[i]._mispllvl);
 			missile[i]._miVar5 = tx;
 			missile[i]._miVar6 = ty;
@@ -5619,6 +5759,7 @@ void mi_lightning_wall(int i)
 
 void MI_Infra(int i)
 {
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	plr[missile[i]._misource]._pInfraFlag = TRUE;
 	if (missile[i]._mirange == 0) {
@@ -5632,6 +5773,7 @@ void MI_Apoca(int i)
 	int j, k, id;
 	BOOL exit;
 
+	assert((DWORD)i < MAXMISSILES);
 	id = missile[i]._misource;
 	exit = FALSE;
 	for (j = missile[i]._miVar2; j < missile[i]._miVar3 && !exit; j++) {
@@ -5662,9 +5804,6 @@ void MI_Apoca(int i)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_MI_Wave, 0, 0, 5, e)
-#endif
 void MI_Wave(int i)
 {
 	int dira, v2, j;
@@ -5675,7 +5814,7 @@ void MI_Wave(int i)
 
 	f1 = FALSE;
 	f2 = FALSE;
-	/// ASSERT: assert((DWORD)i < MAXMISSILES);
+	assert((DWORD)i < MAXMISSILES);
 
 	id = missile[i]._misource;
 	sx = missile[i]._mix;
@@ -5688,7 +5827,7 @@ void MI_Wave(int i)
 	nxa = sx + XDirAdd[sd];
 	nya = sy + YDirAdd[sd];
 	pn = dPiece[nxa][nya];
-	/// ASSERT: assert((DWORD)pn <= MAXTILES);
+	assert((DWORD)pn <= MAXTILES);
 	if (!nMissileTable[pn]) {
 		AddMissile(nxa, nya, nxa + XDirAdd[sd], nya + YDirAdd[sd], plr[id]._pdir, MIS_FIREMOVE, TARGET_MONSTERS, id, 0, missile[i]._mispllvl);
 		nxa += XDirAdd[dira];
@@ -5697,7 +5836,7 @@ void MI_Wave(int i)
 		nyb = sy + YDirAdd[sd] + YDirAdd[dirb];
 		for (j = 0; j < (missile[i]._mispllvl >> 1) + 2; j++) {
 			pn = dPiece[nxa][nya]; // BUGFIX: dPiece is accessed before check against dungeon size and 0
-			                       /// ASSERT: assert((DWORD)pn <= MAXTILES);
+			                       assert((DWORD)pn <= MAXTILES);
 			if (nMissileTable[pn] || f1 || nxa <= 0 || nxa >= MAXDUNX || nya <= 0 || nya >= MAXDUNY) {
 				f1 = TRUE;
 			} else {
@@ -5706,7 +5845,7 @@ void MI_Wave(int i)
 				nya += YDirAdd[dira];
 			}
 			pn = dPiece[nxb][nyb]; // BUGFIX: dPiece is accessed before check against dungeon size and 0
-			                       /// ASSERT: assert((DWORD)pn <= MAXTILES);
+			                       assert((DWORD)pn <= MAXTILES);
 			if (nMissileTable[pn] || f2 || nxb <= 0 || nxb >= MAXDUNX || nyb <= 0 || nyb >= MAXDUNY) {
 				f2 = TRUE;
 			} else {
@@ -5723,10 +5862,11 @@ void MI_Wave(int i)
 
 void MI_Nova(int i)
 {
-	int sy1, en, sx, dir, sx1, k, dam, id, sy;
+	int sx1, en, dx, dy, sx, dir, sy1, k, dam, id, sy;
 
-	sx1 = 0;
+	assert((DWORD)i < MAXMISSILES);
 	sy1 = 0;
+	sx1 = 0;
 	id = missile[i]._misource;
 	dam = missile[i]._midam;
 	sx = missile[i]._mix;
@@ -5740,10 +5880,18 @@ void MI_Nova(int i)
 	}
 	for (k = 0; k < 23; k++) {
 		if (sx1 != vCrawlTable[k][6] || sy1 != vCrawlTable[k][7]) {
-			AddMissile(sx, sy, sx + vCrawlTable[k][6], sy + vCrawlTable[k][7], dir, MIS_LIGHTBALL, en, id, dam, missile[i]._mispllvl);
-			AddMissile(sx, sy, sx - vCrawlTable[k][6], sy - vCrawlTable[k][7], dir, MIS_LIGHTBALL, en, id, dam, missile[i]._mispllvl);
-			AddMissile(sx, sy, sx - vCrawlTable[k][6], sy + vCrawlTable[k][7], dir, MIS_LIGHTBALL, en, id, dam, missile[i]._mispllvl);
-			AddMissile(sx, sy, sx + vCrawlTable[k][6], sy - vCrawlTable[k][7], dir, MIS_LIGHTBALL, en, id, dam, missile[i]._mispllvl);
+			dx = sx + vCrawlTable[k][6];
+			dy = sy + vCrawlTable[k][7];
+			AddMissile(sx, sy, dx, dy, dir, MIS_LIGHTBALL, en, id, dam, missile[i]._mispllvl);
+			dx = sx - vCrawlTable[k][6];
+			dy = sy - vCrawlTable[k][7];
+			AddMissile(sx, sy, dx, dy, dir, MIS_LIGHTBALL, en, id, dam, missile[i]._mispllvl);
+			dx = sx - vCrawlTable[k][6];
+			dy = sy + vCrawlTable[k][7];
+			AddMissile(sx, sy, dx, dy, dir, MIS_LIGHTBALL, en, id, dam, missile[i]._mispllvl);
+			dx = sx + vCrawlTable[k][6];
+			dy = sy - vCrawlTable[k][7];
+			AddMissile(sx, sy, dx, dy, dir, MIS_LIGHTBALL, en, id, dam, missile[i]._mispllvl);
 			sx1 = vCrawlTable[k][6];
 			sy1 = vCrawlTable[k][7];
 		}
@@ -5831,6 +5979,9 @@ void mi_spec_arrow(int i)
 }
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MI_Blodboil, 0, 0, 7, c)
+#endif
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 void MI_Blodboil(int i)
 {
@@ -5904,6 +6055,7 @@ void MI_Blodboil(int i)
 #else
 void MI_Blodboil(int i)
 {
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._miDelFlag = TRUE;
 }
 #endif
@@ -5912,6 +6064,7 @@ void MI_Flame(int i)
 {
 	int k;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	missile[i]._miVar2--;
 	k = missile[i]._mirange;
@@ -5938,13 +6091,17 @@ void MI_Flamec(int i)
 {
 	int id, src;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	src = missile[i]._misource;
 	missile[i]._mitxoff += missile[i]._mixvel;
 	missile[i]._mityoff += missile[i]._miyvel;
 	GetMissilePos(i);
+	assert((DWORD)missile[i]._mix < MAXDUNX);
+	assert((DWORD)missile[i]._miy < MAXDUNY);
 	if (missile[i]._mix != missile[i]._miVar1 || missile[i]._miy != missile[i]._miVar2) {
 		id = dPiece[missile[i]._mix][missile[i]._miy];
+		assert((DWORD)id <= MAXTILES);
 		if (!nMissileTable[id]) {
 			AddMissile(
 			    missile[i]._mix,
@@ -5970,15 +6127,20 @@ void MI_Flamec(int i)
 
 void MI_Cbolt(int i)
 {
-	int md;
+	int md, sx, sy, dx, dy;
 	int bpath[16] = { -1, 0, 1, -1, 0, 1, -1, -1, 0, 0, 1, 1, 0, 1, -1, 0 };
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	if (missile[i]._miAnimType != MFILE_LGHNING) {
 		if (missile[i]._miVar3 == 0) {
 			md = (missile[i]._miVar2 + bpath[missile[i]._mirnd]) & 7;
 			missile[i]._mirnd = (missile[i]._mirnd + 1) & 0xF;
-			GetMissileVel(i, missile[i]._mix, missile[i]._miy, missile[i]._mix + XDirAdd[md], missile[i]._miy + YDirAdd[md], 8);
+			sx = missile[i]._mix;
+			sy = missile[i]._miy;
+			dx = sx + XDirAdd[md];
+			dy = sy + YDirAdd[md];
+			GetMissileVel(i, sx, sy, dx, dy, 8);
 			missile[i]._miVar3 = 16;
 		} else {
 			missile[i]._miVar3--;
@@ -6009,6 +6171,7 @@ void MI_Hbolt(int i)
 {
 	int dam;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	if (missile[i]._miAnimType != MFILE_HOLYEXPL) {
 		missile[i]._mitxoff += missile[i]._mixvel;
@@ -6046,6 +6209,7 @@ void MI_Element(int i)
 {
 	int mid, sd, dam, cx, cy, px, py, id;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	dam = missile[i]._midam;
 	id = missile[i]._misource;
@@ -6115,11 +6279,15 @@ void MI_Element(int i)
 	PutMissile(i);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MI_Bonespirit, 0, 0, 9, b)
+#endif
 void MI_Bonespirit(int i)
 {
 	int id, mid, sd, dam;
 	int cx, cy;
 
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	dam = missile[i]._midam;
 	id = missile[i]._misource;
@@ -6169,6 +6337,7 @@ void MI_Bonespirit(int i)
 
 void MI_ResurrectBeam(int i)
 {
+	assert((DWORD)i < MAXMISSILES);
 	missile[i]._mirange--;
 	if (missile[i]._mirange == 0)
 		missile[i]._miDelFlag = TRUE;
@@ -6179,6 +6348,7 @@ void MI_Rportal(int i)
 {
 	int ExpLight[17] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 15 };
 
+	assert((DWORD)i < MAXMISSILES);
 	if (missile[i]._mirange > 1)
 		missile[i]._mirange--;
 	if (missile[i]._mirange == missile[i]._miVar1)
@@ -6270,7 +6440,9 @@ void missiles_process_charge()
 	int i, mi;
 
 	for (i = 0; i < nummissiles; i++) {
+		assert((DWORD)i < MAXMISSILES);
 		mi = missileactive[i];
+		assert((DWORD)mi < MAXMISSILES);
 		mis = &missile[mi];
 		mis->_miAnimData = misfiledata[mis->_miAnimType].mAnimData[mis->_mimfnum];
 		if (mis->_mitype == MIS_RHINO) {

@@ -586,6 +586,7 @@ void __cdecl DrawDlg(const char *pszFmt, ...)
 	va_list arglist;
 	char text[256];
 
+	assert(pszFmt);
 	va_start(arglist, pszFmt);
 	wvsprintf(text, pszFmt, arglist);
 	va_end(arglist);

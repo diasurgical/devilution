@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores, 0, 2, 5, e)
+PAD_NAMES(stores, 0, 0, 1, 9)
 #endif
 
 extern int stextsel;
@@ -38,6 +38,9 @@ int SStringY[24] = {
 };
 int stextup ZERO;
 int storenumh ZERO;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_stextlhold, 0, 0, 0, d)
+#endif
 int stextlhold ZERO;
 ItemStruct boyitem ZERO;
 int stextshold ZERO;
@@ -90,6 +93,7 @@ void InitStores()
 {
 	int i;
 
+	assert(!pSTextBoxCels);
 	pSTextBoxCels = LoadFileInMem("Data\\TextBox2.CEL", NULL);
 	pSTextSpinCels = LoadFileInMem("Data\\PentSpn2.CEL", NULL);
 	pSTextSlidCels = LoadFileInMem("Data\\TextSlid.CEL", NULL);
@@ -108,9 +112,6 @@ void InitStores()
 	boylevel = 0;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_SetupTownStores, 0, 1, e, 0)
-#endif
 void SetupTownStores()
 {
 	int i, l;
@@ -144,6 +145,9 @@ void SetupTownStores()
 #endif
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_FreeStoreMem, 0, 0, 1, 2)
+#endif
 void FreeStoreMem()
 {
 	MemFreeDbg(pSTextBoxCels);
@@ -155,6 +159,7 @@ void DrawSTextBack()
 {
 	CelDraw(PANEL_X + 344, 327 + SCREEN_Y, pSTextBoxCels, 1, 271);
 
+	assert(gpBuffer);
 #define TRANS_RECT_X (PANEL_LEFT + 347)
 #define TRANS_RECT_Y 28
 #define TRANS_RECT_WIDTH 265
@@ -164,11 +169,11 @@ void DrawSTextBack()
 
 void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int val)
 {
-	int k, i, s, len, width;
+	int k, xx, s, len, width;
 	BYTE c;
 	int yy;
 	char valstr[32];
-	int off, xx;
+	int off, i;
 
 	s = SStringY[y] + stext[y]._syoff;
 	if (stextsize != 0)
@@ -235,7 +240,7 @@ void DrawSLine(int y)
 		line = BUFFER_WIDTH - 266; // BUGFIX: should be 267, not 266
 	}
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 #ifdef USE_ASM
 	__asm {
@@ -295,6 +300,9 @@ void DrawSSlider(int y1, int y2)
 	CelDraw(PANEL_X + 601, yd3, pSTextSlidCels, 13, 12);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_DrawSTextHelp, 0, 0, d, 7)
+#endif
 void DrawSTextHelp()
 {
 	stextsize = TRUE;
@@ -816,11 +824,15 @@ BOOL SmithRepairOk(int i)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, a, 1)
+#endif
 static void AddStoreHoldRepair(ItemStruct *itm, int i)
 {
 	ItemStruct *item;
 	int v;
 
+	assert(itm->_iMaxDur > 0);
 	storehold[storenumh] = *itm;
 	item = &storehold[storenumh];
 	if (item->_iMagical != ITEM_QUALITY_NORMAL && item->_iIdentified)
@@ -1219,20 +1231,11 @@ void S_StartConfirm()
 	PrintStoreItem(&plr[myplr].HoldItem, 9, iclr);
 
 	switch (stextshold) {
-	case STORE_BBOY:
-		strcpy(tempstr, "Do we have a deal?");
-		break;
-	case STORE_SIDENTIFY:
-		strcpy(tempstr, "Are you sure you want to identify this item?");
-		break;
+	case STORE_SBUY:
+	case STORE_WBUY:
 	case STORE_HBUY:
 	case STORE_SPBUY:
-	case STORE_WBUY:
-	case STORE_SBUY:
 		strcpy(tempstr, "Are you sure you want to buy this item?");
-		break;
-	case STORE_WRECHARGE:
-		strcpy(tempstr, "Are you sure you want to recharge this item?");
 		break;
 	case STORE_SSELL:
 	case STORE_WSELL:
@@ -1240,6 +1243,15 @@ void S_StartConfirm()
 		break;
 	case STORE_SREPAIR:
 		strcpy(tempstr, "Are you sure you want to repair this item?");
+		break;
+	case STORE_WRECHARGE:
+		strcpy(tempstr, "Are you sure you want to recharge this item?");
+		break;
+	case STORE_BBOY:
+		strcpy(tempstr, "Do we have a deal?");
+		break;
+	case STORE_SIDENTIFY:
+		strcpy(tempstr, "Are you sure you want to identify this item?");
 		break;
 	}
 	AddSText(0, 15, TRUE, tempstr, COL_WHITE, FALSE);
@@ -1507,6 +1519,7 @@ void S_StartIdShow()
 
 void S_StartTalk()
 {
+	int unused; // the original has one more local here
 	int i, sn, sn2, la;
 
 	stextsize = FALSE;
@@ -1732,6 +1745,9 @@ void DrawSText()
 	InStoreFlag = (InStoreFlag & 7) + 1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_STextESC, 0, 0, 0, b)
+#endif
 void STextESC()
 {
 	if (qtextflag) {
@@ -1881,11 +1897,15 @@ void STextDown()
 
 void STextPrior()
 {
+	DWORD unused;
+
 	PlaySFX(IS_TITLEMOV);
 	if (stextsel != -1 && stextscrl) {
 		if (stextsel == stextup) {
 			if (stextsval)
 				stextsval -= 4;
+			if (stextsel != -1) // dropped by the compiler, but needed to match
+				unused = stextsel != -1;
 			if (stextsval < 0)
 				stextsval = 0;
 		} else {
@@ -1958,9 +1978,6 @@ void SetSpdbarGoldCurs(int pnum, int i)
 		plr[pnum].SpdList[i]._iCurs = ICURS_GOLD_MEDIUM;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_TakePlrsMoney, 0, 1, 9, f)
-#endif
 void TakePlrsMoney(int cost)
 {
 	int i;
@@ -2035,6 +2052,9 @@ void TakePlrsMoney(int cost)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_SmithBuyItem, 0, 0, 1, 8)
+#endif
 void SmithBuyItem()
 {
 	int idx;

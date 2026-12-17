@@ -5,9 +5,12 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(town, 0, 0, 8, 8)
+PAD_NAMES(town, 0, 0, 0, 1)
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(town_town_clear_upper_buf, 0, 0, 6, 0)
+#endif
 /**
  * @brief Render a black tile
  * @brief world_draw_black_tile but limited to upper half of screen
@@ -517,7 +520,7 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 	BYTE *dst;
 	MICROS *pMap;
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 	if (eflag) {
 		if (y >= 0 && y < MAXDUNY && x >= 0 && x < MAXDUNX) {
@@ -532,7 +535,8 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
-				town_draw_clipped_town(&gpBuffer[sx + nBuffWTbl[sy]], x, y, sx, sy, 0);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_draw_clipped_town(dst, x, y, sx, sy, 0);
 			} else {
 				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
 			}
@@ -561,7 +565,8 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
-				town_draw_clipped_town(&gpBuffer[sx + nBuffWTbl[sy]], x, y, sx, sy, 1);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_draw_clipped_town(dst, x, y, sx, sy, 1);
 			} else {
 				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
 			}
@@ -586,7 +591,8 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
-				town_draw_clipped_town(&gpBuffer[sx + nBuffWTbl[sy]], x, y, sx, sy, 0);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_draw_clipped_town(dst, x, y, sx, sy, 0);
 			} else {
 				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
 			}
@@ -596,9 +602,6 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(town_town_draw_clipped_e_flag_2, 0, 0, 2, 1)
-#endif
 /**
  * This variant checks for of screen element on the lower screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -735,7 +738,7 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 	BYTE *dst;
 	MICROS *pMap;
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 	CelSkip = 2 * row + 2;
 
@@ -755,7 +758,8 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
 				if (CelSkip < 8) {
-					town_draw_clipped_town_2(&gpBuffer[sx + nBuffWTbl[sy]], x, y, row, CelSkip, sx, sy, 0);
+					dst = &gpBuffer[sx + nBuffWTbl[sy]];
+					town_draw_clipped_town_2(dst, x, y, row, CelSkip, sx, sy, 0);
 				}
 			} else {
 				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
@@ -788,7 +792,8 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
 				if (CelSkip < 8) {
-					town_draw_clipped_town_2(&gpBuffer[sx + nBuffWTbl[sy] - BUFFER_WIDTH * 16 * CelSkip], x, y, row, CelSkip, sx, sy, 1);
+					dst = &gpBuffer[sx + nBuffWTbl[sy] - BUFFER_WIDTH * 16 * CelSkip];
+					town_draw_clipped_town_2(dst, x, y, row, CelSkip, sx, sy, 1);
 				}
 			} else {
 				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
@@ -817,7 +822,8 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
 				if (CelSkip < 8) {
-					town_draw_clipped_town_2(&gpBuffer[sx + nBuffWTbl[sy]], x, y, row, CelSkip, sx, sy, 0);
+					dst = &gpBuffer[sx + nBuffWTbl[sy]];
+					town_draw_clipped_town_2(dst, x, y, row, CelSkip, sx, sy, 0);
 				}
 			} else {
 				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
@@ -888,7 +894,7 @@ void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, 
 		if (bv == pcursitem) {
 			CelBlitOutline(181, px, sy, item[bv]._iAnimData, item[bv]._iAnimFrame, item[bv]._iAnimWidth, 0, CelCap);
 		}
-		/// ASSERT: assert(item[bv]._iAnimData);
+		assert(item[bv]._iAnimData);
 		CelClippedDraw(px, sy, item[bv]._iAnimData, item[bv]._iAnimFrame, item[bv]._iAnimWidth, 0, CelCap);
 	}
 	if (dFlags[x][y] & BFLAG_MONSTLR) {
@@ -897,7 +903,7 @@ void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, 
 		if (mi == pcursmonst) {
 			CelBlitOutline(166, px, sy, towner[mi]._tAnimData, towner[mi]._tAnimFrame, towner[mi]._tAnimWidth, 0, CelCap);
 		}
-		/// ASSERT: assert(towner[mi]._tAnimData);
+		assert(towner[mi]._tAnimData);
 		CelClippedDraw(px, sy, towner[mi]._tAnimData, towner[mi]._tAnimFrame, towner[mi]._tAnimWidth, 0, CelCap);
 	}
 	if (dMonster[x][y] > 0) {
@@ -906,7 +912,7 @@ void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, 
 		if (mi == pcursmonst) {
 			CelBlitOutline(166, px, sy, towner[mi]._tAnimData, towner[mi]._tAnimFrame, towner[mi]._tAnimWidth, 0, CelCap);
 		}
-		/// ASSERT: assert(towner[mi]._tAnimData);
+		assert(towner[mi]._tAnimData);
 		CelClippedDraw(px, sy, towner[mi]._tAnimData, towner[mi]._tAnimFrame, towner[mi]._tAnimWidth, 0, CelCap);
 	}
 	if (dFlags[x][y] & BFLAG_PLAYERLR) {
@@ -916,7 +922,7 @@ void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, 
 		if (bv == pcursplr) {
 			Cl2DrawOutline(165, px, py, plr[bv]._pAnimData, plr[bv]._pAnimFrame, plr[bv]._pAnimWidth, 0, CelCap);
 		}
-		/// ASSERT: assert(plr[bv]._pAnimData);
+		assert(plr[bv]._pAnimData);
 		Cl2Draw(px, py, plr[bv]._pAnimData, plr[bv]._pAnimFrame, plr[bv]._pAnimWidth, 0, CelCap);
 		if (eflag && plr[bv]._peflag) {
 			town_draw_e_flag(pBuff - TILE_WIDTH, x - 1, y + 1, row, CelCap, sx - TILE_WIDTH, sy);
@@ -932,7 +938,7 @@ void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, 
 		if (bv == pcursplr) {
 			Cl2DrawOutline(165, px, py, plr[bv]._pAnimData, plr[bv]._pAnimFrame, plr[bv]._pAnimWidth, 0, CelCap);
 		}
-		/// ASSERT: assert(plr[bv]._pAnimData);
+		assert(plr[bv]._pAnimData);
 		Cl2Draw(px, py, plr[bv]._pAnimData, plr[bv]._pAnimFrame, plr[bv]._pAnimWidth, 0, CelCap);
 		if (eflag && plr[bv]._peflag) {
 			town_draw_e_flag(pBuff - TILE_WIDTH, x - 1, y + 1, row, CelCap, sx - TILE_WIDTH, sy);
@@ -946,6 +952,9 @@ void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, 
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(town_town_draw_upper, 0, 0, 5, b)
+#endif
 /**
  * @brief Render a row of tile, checking for overdrawing on upper part of screen
  * @param x dPiece coordinate
@@ -962,7 +971,7 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 	BYTE *dst;
 	MICROS *pMap;
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 	CelCap = 2 * row + 2;
 	if (CelCap > 8) {
@@ -984,7 +993,8 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
-				town_draw_town_all(&gpBuffer[sx + nBuffWTbl[sy]], x, y, row, CelCap, sx, sy, 0);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_draw_town_all(dst, x, y, row, CelCap, sx, sy, 0);
 			} else {
 				town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
 			}
@@ -1015,7 +1025,8 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
-				town_draw_town_all(&gpBuffer[sx + nBuffWTbl[sy]], x, y, row, CelCap, sx, sy, 1);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_draw_town_all(dst, x, y, row, CelCap, sx, sy, 1);
 			} else {
 				town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
 			}
@@ -1042,7 +1053,8 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
-				town_draw_town_all(&gpBuffer[sx + nBuffWTbl[sy]], x, y, row, CelCap, sx, sy, 0);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_draw_town_all(dst, x, y, row, CelCap, sx, sy, 0);
 			} else {
 				town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
 			}
@@ -1134,7 +1146,7 @@ void T_DrawGame(int x, int y)
 		break;
 	}
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 	glClipY = &gpBuffer[nBuffWTbl[SCREEN_Y]];
 	for (i = 0; i < 7; i++) {
 		town_draw_upper(x, y, sx, sy, chunks, i, 0);
@@ -1146,7 +1158,7 @@ void T_DrawGame(int x, int y)
 		sx += TILE_WIDTH / 2;
 		sy += TILE_HEIGHT / 2;
 	}
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 	glClipY = &gpBuffer[nBuffWTbl[VIEWPORT_HEIGHT + SCREEN_Y]];
 	for (i = 0; i < blocks; i++) {
 		town_draw_lower(x, y, sx, sy, chunks, 0);
@@ -1408,9 +1420,6 @@ void T_DrawView(int StartX, int StartY)
 	DrawManaFlask();
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(town_SetTownMicros, 0, 0, 0, 2)
-#endif
 /**
  * @brief Build tile columns
  */
@@ -1451,6 +1460,9 @@ void SetTownMicros()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(town_T_FillSector, 0, 0, 0, f)
+#endif
 /**
  * @brief Load level data into dPiece
  * @param P3Tiles Tile set
@@ -1878,35 +1890,36 @@ void CreateTown(int entry)
 
 	for (y = 0; y < MAXDUNY; y++) {
 		for (x = 0; x < MAXDUNX; x++) {
-			if (dPiece[x][y] == 360) {
+			int pn = dPiece[x][y];
+			if (pn == 360) {
 				dSpecial[x][y] = 1;
-			} else if (dPiece[x][y] == 358) {
+			} else if (pn == 358) {
 				dSpecial[x][y] = 2;
-			} else if (dPiece[x][y] == 129) {
+			} else if (pn == 129) {
 				dSpecial[x][y] = 6;
-			} else if (dPiece[x][y] == 130) {
+			} else if (pn == 130) {
 				dSpecial[x][y] = 7;
-			} else if (dPiece[x][y] == 128) {
+			} else if (pn == 128) {
 				dSpecial[x][y] = 8;
-			} else if (dPiece[x][y] == 117) {
+			} else if (pn == 117) {
 				dSpecial[x][y] = 9;
-			} else if (dPiece[x][y] == 157) {
+			} else if (pn == 157) {
 				dSpecial[x][y] = 10;
-			} else if (dPiece[x][y] == 158) {
+			} else if (pn == 158) {
 				dSpecial[x][y] = 11;
-			} else if (dPiece[x][y] == 156) {
+			} else if (pn == 156) {
 				dSpecial[x][y] = 12;
-			} else if (dPiece[x][y] == 162) {
+			} else if (pn == 162) {
 				dSpecial[x][y] = 13;
-			} else if (dPiece[x][y] == 160) {
+			} else if (pn == 160) {
 				dSpecial[x][y] = 14;
-			} else if (dPiece[x][y] == 214) {
+			} else if (pn == 214) {
 				dSpecial[x][y] = 15;
-			} else if (dPiece[x][y] == 212) {
+			} else if (pn == 212) {
 				dSpecial[x][y] = 16;
-			} else if (dPiece[x][y] == 217) {
+			} else if (pn == 217) {
 				dSpecial[x][y] = 17;
-			} else if (dPiece[x][y] == 216) {
+			} else if (pn == 216) {
 				dSpecial[x][y] = 18;
 			}
 		}

@@ -4,10 +4,10 @@
  * Implementation of functionality for casting player spells.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(spells, 0, 0, 0, 8)
-#endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(spells_GetManaAmount, 0, 0, 0, e)
+#endif
 int GetManaAmount(int id, int sn)
 {
 	int ma; // mana amount
@@ -30,7 +30,9 @@ int GetManaAmount(int id, int sn)
 	}
 	if (sn == SPL_RESURRECT && sl > 0) {
 #if !defined(HELLFIRE) && VERSION < 105
-		adj = sl * (spelldata[sn].sManaCost / 8);
+		adj = 0;
+		if (sl > 0)
+			adj = sl * (spelldata[sn].sManaCost / 8);
 #else
 		adj = sl * (spelldata[SPL_RESURRECT].sManaCost / 8);
 #endif
@@ -60,6 +62,10 @@ int GetManaAmount(int id, int sn)
 		ma -= ma >> 2;
 	}
 #else
+#if VERSION < 105
+	if (sl > 0)
+		adj = 0; // no longer used
+#endif
 	if (plr[id]._pClass == PC_ROGUE) {
 		ma -= ma >> 2;
 	}
@@ -106,6 +112,7 @@ void UseMana(int id, int sn)
 BOOL CheckSpell(int id, int sn, char st, BOOL manaonly)
 {
 	BOOL result;
+	int mana;
 
 #ifdef _DEBUG
 	if (debug_mode_key_inverted_v)
@@ -118,8 +125,10 @@ BOOL CheckSpell(int id, int sn, char st, BOOL manaonly)
 		result = TRUE;
 	else if (GetSpellLevel(id, sn) <= 0)
 		result = FALSE;
-	else
-		result = plr[id]._pMana >= GetManaAmount(id, sn);
+	else {
+		mana = GetManaAmount(id, sn);
+		result = plr[id]._pMana >= mana;
+	}
 
 	return result;
 }
@@ -211,6 +220,9 @@ static void PlacePlayer(int pnum)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(spells_DoResurrect, 0, 0, 0, 7)
+#endif
 /**
  * @param pnum player index
  * @param rid target player index

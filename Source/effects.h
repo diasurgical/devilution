@@ -6,7 +6,13 @@
 #ifndef __EFFECTS_H__
 #define __EFFECTS_H__
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(effects_sfxdelay, 0, 0, 3, a)
+#endif
 extern int sfxdelay;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(effects_sfxdnum, 0, 0, 1, f)
+#endif
 extern int sfxdnum;
 
 BOOL effect_is_playing(int nSFX);

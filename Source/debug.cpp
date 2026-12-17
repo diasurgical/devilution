@@ -4,9 +4,6 @@
  * Implementation of debug functions.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(debug, 0, 0, 1, 2)
-#endif
 
 #if VERSION < 102
 /** unused */
@@ -40,8 +37,12 @@ char dmonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 char dflagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(debug_LoadDebugGFX, 0, 0, 0, a)
+#endif
 void LoadDebugGFX()
 {
+	assert(!pSquareCel);
 	if (visiondebug)
 		pSquareCel = LoadFileInMem("Data\\Square.CEL", NULL);
 }

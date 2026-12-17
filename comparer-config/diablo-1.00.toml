@@ -5853,7 +5853,7 @@ addr = 0x444F46
 size = 0x11A
 
 [[func]]
-name = "miss_null_1F"
+name = "AddBlodboil"
 addr = 0x445060
 size = 0x13
 
@@ -8830,7 +8830,7 @@ size = 0x15
 [[func]]
 name = "doom_draw"
 addr = 0x4668E6
-size = 0x66
+size = 0x65
 
 [[func]]
 name = "drawUpperScreen"
@@ -8845,5 +8845,5 @@ size = 0xE53
 [[func]]
 name = "world_draw_black_tile"
 addr = 0x46CFAA
-size = 0x66
+size = 0x5C
 

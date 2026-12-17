@@ -11,6 +11,9 @@ PAD_NAMES(capture, 0, 0, 3, f)
 static const char szScreenFind[] = "screen??.PCX";
 static const char szScreenName[] = "screen%02d.PCX";
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(capture_CaptureHdr, 0, 0, 0, 9)
+#endif
 /**
  * @brief Write the PCX-file header
  * @param hFile File handler for the PCX file.
@@ -107,6 +110,9 @@ static BYTE *CaptureEnc(BYTE *src, BYTE *dst, int width)
 	return dst;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(capture_CapturePix, 0, 0, 0, f)
+#endif
 /**
  * @brief Write the pixel data to the PCX file
  * @param hFile File handler for the PCX file.
@@ -201,6 +207,7 @@ void CaptureScreen()
 		RedPalette(palette);
 
 		lock_buf(2);
+		assert(gpBuffer);
 		success = CaptureHdr(hObject, SCREEN_WIDTH, SCREEN_HEIGHT);
 		if (success) {
 			success = CapturePix(hObject, SCREEN_WIDTH, SCREEN_HEIGHT, BUFFER_WIDTH, &gpBuffer[SCREENXY(0, 0)]);

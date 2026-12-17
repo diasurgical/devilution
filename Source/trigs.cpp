@@ -5,9 +5,12 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(trigs, 1, 2, e, 8)
+PAD_NAMES(trigs, 0, 0, 1, a)
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(trigs_TownDownList, 0, 0, 1, a)
+#endif
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the cathedral from town. */
 int TownDownList[] = { 716, 715, 719, 720, 721, 723, 724, 725, 726, 727, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the catacombs from town. */
@@ -54,6 +57,9 @@ int L6UpList[] = { 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, -1 };
 int L6DownList[] = { 57, 58, 59, 60, 61, 62, 63, 64, -1 };
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(trigs_InitNoTriggers, 0, 0, 1, 0)
+#endif
 void InitNoTriggers()
 {
 	numtrigs = 0;
@@ -64,44 +70,40 @@ void InitTownTriggers()
 {
 	int i;
 
-	numtrigs = 0;
-
-	trigs[numtrigs]._tx = 25;
-	trigs[numtrigs]._ty = 29;
-	trigs[numtrigs]._tmsg = WM_DIABNEXTLVL;
-	numtrigs++;
+	trigs[0]._tx = 25;
+	trigs[0]._ty = 29;
+	trigs[0]._tmsg = WM_DIABNEXTLVL;
+	numtrigs = 1;
 
 #ifndef SPAWN
 	if (gbMaxPlayers == MAX_PLRS) {
 		for (i = 0; i < sizeof(townwarps) / sizeof(townwarps[0]); i++) {
 			townwarps[i] = TRUE;
 		}
-		trigs[numtrigs]._tx = 49;
-		trigs[numtrigs]._ty = 21;
-		trigs[numtrigs]._tmsg = WM_DIABTOWNWARP;
-		trigs[numtrigs]._tlvl = 5;
-		numtrigs++;
-		trigs[numtrigs]._tx = 17;
-		trigs[numtrigs]._ty = 69;
-		trigs[numtrigs]._tmsg = WM_DIABTOWNWARP;
-		trigs[numtrigs]._tlvl = 9;
-		numtrigs++;
-		trigs[numtrigs]._tx = 41;
-		trigs[numtrigs]._ty = 80;
-		trigs[numtrigs]._tmsg = WM_DIABTOWNWARP;
-		trigs[numtrigs]._tlvl = 13;
-		numtrigs++;
+		trigs[1]._tx = 49;
+		trigs[1]._ty = 21;
+		trigs[1]._tmsg = WM_DIABTOWNWARP;
+		trigs[1]._tlvl = 5;
+		trigs[2]._tx = 17;
+		trigs[2]._ty = 69;
+		trigs[2]._tmsg = WM_DIABTOWNWARP;
+		trigs[2]._tlvl = 9;
+		trigs[3]._tx = 41;
+		trigs[3]._ty = 80;
+		trigs[3]._tmsg = WM_DIABTOWNWARP;
+		trigs[3]._tlvl = 13;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-		trigs[numtrigs]._tx = 36;
-		trigs[numtrigs]._ty = 24;
-		trigs[numtrigs]._tmsg = WM_DIABTOWNWARP;
-		trigs[numtrigs]._tlvl = 21;
-		numtrigs++;
-		trigs[numtrigs]._tx = 80;
-		trigs[numtrigs]._ty = 62;
-		trigs[numtrigs]._tmsg = WM_DIABTOWNWARP;
-		trigs[numtrigs]._tlvl = 17;
-		numtrigs++;
+		trigs[4]._tx = 36;
+		trigs[4]._ty = 24;
+		trigs[4]._tmsg = WM_DIABTOWNWARP;
+		trigs[4]._tlvl = 21;
+		trigs[5]._tx = 80;
+		trigs[5]._ty = 62;
+		trigs[5]._tmsg = WM_DIABTOWNWARP;
+		trigs[5]._tlvl = 17;
+		numtrigs = 6;
+#else
+		numtrigs = 4;
 #endif
 	} else {
 #endif
@@ -219,6 +221,9 @@ void InitL1Triggers()
 	trigflag = FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(trigs_InitL2Triggers, 0, 0, 1, 7)
+#endif
 void InitL2Triggers()
 {
 	int i, j;
@@ -252,9 +257,6 @@ void InitL2Triggers()
 	trigflag = FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(trigs_InitL3Triggers, 0, 0, a, f)
-#endif
 void InitL3Triggers()
 {
 	int i, j;
@@ -363,6 +365,9 @@ void InitL4Triggers()
 	trigflag = FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(trigs_InitSKingTriggers, 0, 0, 1, 8)
+#endif
 void InitSKingTriggers()
 {
 	numtrigs = 1;
@@ -1003,6 +1008,7 @@ void CheckTriggers()
 			StartNewLvl(myplr, trigs[i]._tmsg, 0);
 			break;
 		case WM_DIABRTNLVL:
+			assert(gbMaxPlayers == 1);
 			StartNewLvl(myplr, trigs[i]._tmsg, ReturnLvl);
 			break;
 		default:

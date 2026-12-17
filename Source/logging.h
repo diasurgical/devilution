@@ -6,6 +6,9 @@
 #ifndef __LOGGING_H__
 #define __LOGGING_H__
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(logging_FileName, 0, 0, 0, 9)
+#endif
 extern CHAR FileName[MAX_PATH];
 extern LPCVOID lpAddress;
 extern DWORD nNumberOfBytesToWrite;

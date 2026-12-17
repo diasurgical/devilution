@@ -5,9 +5,6 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(dx, 0, 0, 0, 1)
-#endif
 
 // Line numbers of the error reports: 1.00's dx.cpp was 4 lines shorter above dx_create_back_buffer's
 // GetPixelFormat and 13 lines shorter from the end of dx_init on
@@ -45,9 +42,14 @@ static void dx_create_back_buffer()
 	HRESULT error_code;
 	DDSURFACEDESC ddsd;
 
+	assert(!gpBuffer);
+	assert(!sgdwLockCount);
+	assert(!sgpBackBuf);
+	assert(lpDDSPrimary);
 	error_code = lpDDSPrimary->GetCaps(&caps);
 	if (error_code != DD_OK)
 		DDErrMsg(error_code, 59, DX_FILE);
+	assert(caps.dwCaps & DDSCAPS_PRIMARYSURFACE);
 
 	if (!gbForceBackBuf) {
 		ddsd.dwSize = sizeof(ddsd);
@@ -216,6 +218,7 @@ static void lock_buf_priv()
 	if (error_code != DD_OK)
 		DDErrMsg(error_code, DX_LINE(235), DX_FILE);
 
+	assert(gpBuffer);
 	gpBuffer = (BYTE *)ddsd.lpSurface;
 	glClipY += (size_t)ddsd.lpSurface;
 	sgdwLockCount++;
@@ -238,6 +241,7 @@ static void unlock_buf_priv()
 	if (gpBuffer == NULL)
 		app_fatal("draw consistency error");
 
+	assert(lpDDSBackBuf);
 	sgdwLockCount--;
 	if (sgdwLockCount == 0) {
 		glClipY -= (size_t)gpBuffer;
@@ -268,6 +272,7 @@ void dx_cleanup()
 	SDrawDestroy();
 	sgMemCrit.Enter();
 	if (sgpBackBuf != NULL) {
+		assert(!lpDDSBackBuf);
 		MemFreeDbg(sgpBackBuf);
 	} else if (lpDDSBackBuf != NULL) {
 		lpDDSBackBuf->Release();
@@ -294,6 +299,7 @@ void dx_reinit()
 {
 	int lockCount;
 
+	assert(ghMainWnd);
 	sgMemCrit.Enter();
 	ClearCursor();
 	lockCount = sgdwLockCount;

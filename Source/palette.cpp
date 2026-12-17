@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(palette, 0, 0, 0, 6)
+PAD_NAMES(palette, 0, 0, 0, d)
 #endif
 
 // Line numbers of the error reports: PALETTE.CPP was 14 lines shorter above palette_init before 1.08,
@@ -102,19 +102,18 @@ void SaveGamma()
 
 static void LoadGamma()
 {
-	int gamma_value;
-	int value;
+	DWORD value;
 
 	value = gamma_correction;
 	if (!SRegLoadValue(gszProgKey, gszGammaCorrection, 0, &value))
 		value = 100;
-	gamma_value = value;
-	if (value < 30) {
-		gamma_value = 30;
-	} else if (value > 100) {
-		gamma_value = 100;
+	gamma_correction = value;
+	if (gamma_correction < 30) {
+		gamma_correction = 30;
+	} else if (gamma_correction > 100) {
+		gamma_correction = 100;
 	}
-	gamma_correction = gamma_value - gamma_value % 5;
+	gamma_correction -= gamma_correction % 5;
 #if !defined(HELLFIRE) && VERSION >= 108
 	if (!SRegLoadValue(gszProgKey, gszColorCycling, 0, &value))
 		value = 1;
@@ -149,6 +148,9 @@ static void LoadSysPal()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(palette_palette_init, 0, 0, 1, 4)
+#endif
 void palette_init()
 {
 	DWORD error_code;
@@ -176,7 +178,7 @@ void LoadPalette(const char *pszFileName)
 	BYTE PalData[256][3];
 	void *pBuf;
 
-	/// ASSERT: assert(pszFileName);
+	assert(pszFileName);
 
 	WOpenFile(pszFileName, &pBuf, FALSE);
 	WReadFile(pBuf, (char *)PalData, sizeof(PalData));

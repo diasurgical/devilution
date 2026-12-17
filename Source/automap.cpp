@@ -58,6 +58,9 @@ int AmLine4 ZERO;
 #define MAPFLAG_DIRT 0x40
 #define MAPFLAG_STAIRS 0x80
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(automap_InitAutomapOnce, 0, 0, 2, 1)
+#endif
 /**
  * @brief Initializes the automap.
  */
@@ -140,10 +143,10 @@ void InitAutomap()
 	dwTiles /= 2;
 	pTmp = pAFile;
 
-	for (i = 1; i <= dwTiles; i++) {
+	for (DWORD t = 1; t <= dwTiles; t++) {
 		b1 = *pTmp++;
 		b2 = *pTmp++;
-		automaptype[i] = b1 + (b2 << 8);
+		automaptype[t] = b1 + (b2 << 8);
 	}
 
 	mem_free_dbg(pAFile);
@@ -662,13 +665,14 @@ static void DrawAutomapText()
  */
 void DrawAutomap()
 {
-	int sx, i, mapy, j, mapx, cells, sy;
+	int sy, i, mapy, j, mapx, cells, sx;
 
 	if (leveltype == DTYPE_TOWN) {
 		DrawAutomapText();
 		return;
 	}
 
+	assert(gpBuffer);
 	glClipY = &gpBuffer[BUFFER_WIDTH * (SCREEN_Y + VIEWPORT_HEIGHT)];
 
 	AutoMapX = (ViewX - 16) >> 1;

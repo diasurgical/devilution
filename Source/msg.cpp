@@ -8,8 +8,6 @@
 #include "../DiabloUI/diabloui.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(msg, 0, f, 3, 6)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg, 0, 0, c, 9)
 #endif
 
 static DWORD sgdwOwnerWait;
@@ -29,6 +27,9 @@ BOOL deltaload = 0;
 BYTE gbBufferMsgs = 0;
 int dwRecCount ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_msg_get_next_packet, 0, 0, 1, 5)
+#endif
 static void msg_get_next_packet()
 {
 	TMegaPkt *result;
@@ -73,6 +74,7 @@ static void msg_pre_packet()
 				spaceLeft -= sizeof(*cmd);
 				multi_player_left(cmd->bPlr, cmd->dwReason);
 			} else {
+				assert((DWORD)i < MAX_PLRS);
 				int pktSize = ParseCmd(i, (TCmd *)data);
 				data += pktSize;
 				spaceLeft -= pktSize;
@@ -85,15 +87,20 @@ static void msg_send_packet(int pnum, const void *packet, DWORD dwSize)
 {
 	TFakeCmdPlr cmd;
 
+	assert((DWORD)pnum < MAX_PLRS);
+	assert(packet);
+	assert(dwSize <= gdwLargestMsgSize);
 	if (pnum != sgnCurrMegaPlayer) {
 		sgnCurrMegaPlayer = pnum;
 		cmd.bCmd = FAKE_CMD_SETID;
 		cmd.bPlr = pnum;
 		msg_send_packet(pnum, &cmd, sizeof(cmd));
 	}
+	assert(sgpCurrPkt);
 	if (sgpCurrPkt->dwSpaceLeft < dwSize)
 		msg_get_next_packet();
 
+	assert(sgpCurrPkt->dwSpaceLeft >= dwSize);
 	memcpy(sgpCurrPkt->data + sizeof(sgpCurrPkt->data) - sgpCurrPkt->dwSpaceLeft, packet, dwSize);
 	sgpCurrPkt->dwSpaceLeft -= dwSize;
 }
@@ -162,6 +169,9 @@ BOOL msg_wait_resync()
 {
 	BOOL success;
 
+	assert(ghMainWnd);
+	assert(!sgpMegaPkt);
+	assert(!sgpCurrPkt);
 	msg_get_next_packet();
 	sgbRecvCmd = CMD_DLEVEL_END;
 	sgbDeltaChunks = 0;
@@ -192,6 +202,8 @@ BOOL msg_wait_resync()
 
 void run_delta_info()
 {
+	assert(currlevel == 0);
+	assert(plr[myplr].plrlevel == 0);
 	if (gbMaxPlayers == 1)
 		return;
 
@@ -374,7 +386,7 @@ static int msg_comp_level(BYTE *buffer, BYTE *end)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_DeltaExportData, 0, 2, 8, 0)
+PAD_NAMES(msg_DeltaExportData, 0, 0, 4, 4)
 #endif
 // DeltaSendAllLevels
 void DeltaExportData(int pnum)
@@ -468,7 +480,7 @@ static DWORD On_DLEVEL(int pnum, TCmd *pCmd)
 		}
 	}
 
-	/// ASSERT: assert(p->wOffset == sgdwRecvOffset);
+	assert(p->wOffset == sgdwRecvOffset);
 	memcpy(&sgRcvBuf[p->wOffset], &p[1], p->wBytes);
 	sgdwRecvOffset += p->wBytes;
 	return p->wBytes + sizeof(*p);
@@ -485,6 +497,10 @@ void delta_init()
 
 void delta_kill_monster(int mi, BYTE x, BYTE y, BYTE bLevel)
 {
+	assert((DWORD)mi < MAXMONSTERS);
+	assert(x < DMAXX);
+	assert(y < DMAXY);
+	assert(bLevel < NUMLEVELS);
 	if (gbMaxPlayers == 1)
 		return;
 
@@ -499,6 +515,8 @@ void delta_kill_monster(int mi, BYTE x, BYTE y, BYTE bLevel)
 
 void delta_monster_hp(int mi, int hp, BYTE bLevel)
 {
+	assert((DWORD)mi < MAXMONSTERS);
+	assert(bLevel < NUMLEVELS);
 	if (gbMaxPlayers == 1)
 		return;
 
@@ -513,8 +531,8 @@ void delta_sync_monster(const TSyncMonster *pSync, BYTE bLevel)
 	if (gbMaxPlayers == 1)
 		return;
 
-	/// ASSERT: assert(pSync != NULL);
-	/// ASSERT: assert(bLevel < NUMLEVELS);
+	assert(pSync != NULL);
+	assert(bLevel < NUMLEVELS);
 	sgbDeltaChanged = TRUE;
 
 	DMonsterStr *pD = &sgLevels[bLevel].monster[pSync->_mndx];
@@ -567,8 +585,13 @@ void delta_leave_sync(BYTE bLevel)
 	memcpy(&sgLocals[bLevel].automapsv, automapview, sizeof(automapview));
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_delta_sync_object, 0, 0, 4, c)
+#endif
 static void delta_sync_object(int oi, BYTE bCmd, BYTE bLevel)
 {
+	assert((DWORD)oi < MAXOBJECTS);
+	assert(bLevel < NUMLEVELS);
 	if (gbMaxPlayers == 1)
 		return;
 
@@ -648,6 +671,10 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 {
 	int i;
 
+	assert(pI != NULL);
+	assert(x < DMAXX);
+	assert(y < DMAXY);
+	assert(bLevel < NUMLEVELS);
 	if (gbMaxPlayers == 1)
 		return;
 
@@ -681,13 +708,18 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_delta_portal_inited, 0, 0, 0, f)
+#endif
 BOOL delta_portal_inited(int i)
 {
+	assert((DWORD)i < MAXPORTAL);
 	return sgJunk.portal[i].x == 0xFF;
 }
 
 BOOL delta_quest_inited(int i)
 {
+	assert((DWORD)i < MAXMULTIQUESTS);
 	return sgJunk.quests[i].qstate != 0xFF;
 }
 
@@ -695,6 +727,7 @@ void DeltaAddItem(int ii)
 {
 	int i;
 
+	assert((DWORD)ii < MAXITEMS);
 	if (gbMaxPlayers == 1)
 		return;
 
@@ -739,10 +772,11 @@ void DeltaAddItem(int ii)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 3, f)
+PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 0, b)
 #endif
 void DeltaSaveLevel()
 {
+	assert((DWORD)currlevel < NUMLEVELS);
 	if (gbMaxPlayers == 1)
 		return;
 
@@ -763,7 +797,7 @@ void DeltaLoadLevel()
 #else
 	int ot, xx, l;
 	BOOL done;
-	int y, j, ii, i, k, x, yy;
+	int y, yy, j, i, ii, k, x;
 #endif
 
 	if (gbMaxPlayers == 1)
@@ -788,10 +822,10 @@ void DeltaLoadLevel()
 					monster[i]._moldy = sgLevels[currlevel].monster[i]._my; // CODEFIX: useless assignment
 					M_ClearSquares(i);
 					if (monster[i]._mAi != AI_DIABLO) {
-						if (monster[i]._uniqtype == 0)
-							/// ASSERT: assert(monster[i].MType != NULL);
+						if (monster[i]._uniqtype == 0) {
+							assert(monster[i].MType != NULL);
 							AddDead(monster[i]._mx, monster[i]._my, monster[i].MType->mdeadval, (direction)monster[i]._mdir);
-						else
+						} else
 							AddDead(monster[i]._mx, monster[i]._my, monster[i]._udeadval, (direction)monster[i]._mdir);
 					}
 					monster[i]._mDelFlag = TRUE;
@@ -922,6 +956,9 @@ void DeltaLoadLevel()
 	deltaload = FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_NetSendCmd, 0, 0, 1, 8)
+#endif
 void NetSendCmd(BOOL bHiPri, BYTE bCmd)
 {
 	TCmd cmd;
@@ -951,6 +988,8 @@ void NetSendCmdLoc(BOOL bHiPri, BYTE bCmd, BYTE x, BYTE y)
 {
 	ALIGN_BY_1 TCmdLoc cmd;
 
+	assert(x < DMAXX);
+	assert(y < DMAXY);
 	cmd.bCmd = bCmd;
 	cmd.x = x;
 	cmd.y = y;
@@ -964,6 +1003,8 @@ void NetSendCmdLocParam1(BOOL bHiPri, BYTE bCmd, BYTE x, BYTE y, WORD wParam1)
 {
 	TCmdLocParam1 cmd;
 
+	assert(x < DMAXX);
+	assert(y < DMAXY);
 	cmd.bCmd = bCmd;
 	cmd.x = x;
 	cmd.y = y;
@@ -978,6 +1019,8 @@ void NetSendCmdLocParam2(BOOL bHiPri, BYTE bCmd, BYTE x, BYTE y, WORD wParam1, W
 {
 	TCmdLocParam2 cmd;
 
+	assert(x < DMAXX);
+	assert(y < DMAXY);
 	cmd.bCmd = bCmd;
 	cmd.x = x;
 	cmd.y = y;
@@ -993,6 +1036,8 @@ void NetSendCmdLocParam3(BOOL bHiPri, BYTE bCmd, BYTE x, BYTE y, WORD wParam1, W
 {
 	TCmdLocParam3 cmd;
 
+	assert(x < DMAXX);
+	assert(y < DMAXY);
 	cmd.bCmd = bCmd;
 	cmd.x = x;
 	cmd.y = y;
@@ -1063,6 +1108,8 @@ void NetSendCmdGItem(BOOL bHiPri, BYTE bCmd, BYTE mast, BYTE pnum, BYTE ii)
 {
 	TCmdGItem cmd;
 
+	assert(ii < MAXITEMS);
+	assert(pnum < MAX_PLRS);
 	cmd.bCmd = bCmd;
 	cmd.bPnum = pnum;
 	cmd.bMaster = mast;
@@ -1125,8 +1172,8 @@ void NetSendCmdGItem2(BOOL usonly, BYTE bCmd, BYTE mast, BYTE pnum, TCmdGItem *p
 #else
 	memcpy(&cmd, p, sizeof(cmd));
 #endif
-	cmd.bPnum = pnum;
 	cmd.bCmd = bCmd;
+	cmd.bPnum = pnum;
 	cmd.bMaster = mast;
 
 	if (!usonly) {
@@ -1187,6 +1234,8 @@ void NetSendCmdPItem(BOOL bHiPri, BYTE bCmd, BYTE x, BYTE y)
 {
 	TCmdPItem cmd;
 
+	assert(x < DMAXX);
+	assert(y < DMAXY);
 	cmd.bCmd = bCmd;
 	cmd.x = x;
 	cmd.y = y;
@@ -1262,6 +1311,7 @@ void NetSendCmdDItem(BOOL bHiPri, int ii)
 {
 	TCmdPItem cmd;
 
+	assert((DWORD)ii < MAXITEMS);
 	cmd.bCmd = CMD_DROPITEM;
 	cmd.x = item[ii]._ix;
 	cmd.y = item[ii]._iy;
@@ -1320,10 +1370,14 @@ static BOOL i_own_level(int nReqLevel)
 	return i == myplr;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_NetSendCmdDamage, 0, 0, 0, d)
+#endif
 void NetSendCmdDamage(BOOL bHiPri, BYTE bPlr, DWORD dwDam)
 {
 	TCmdDamage cmd;
 
+	assert(bPlr < MAX_PLRS);
 	cmd.bCmd = CMD_PLRDAMAGE;
 	cmd.bPlr = bPlr;
 	cmd.dwDam = dwDam;
@@ -1353,7 +1407,9 @@ void NetSendCmdString(int pmask, const char *pszStr)
 	int dwStrLen;
 	TCmdString cmd;
 
+	assert(pszStr);
 	dwStrLen = strlen(pszStr);
+	assert(dwStrLen < sizeof(cmd.str));
 	cmd.bCmd = CMD_STRING;
 	strcpy(cmd.str, pszStr);
 	multi_send_msg_packet(pmask, (BYTE *)&cmd.bCmd, dwStrLen + 2);
@@ -1382,6 +1438,7 @@ static void delta_open_portal(int pnum, BYTE x, BYTE y, BYTE bLevel, BYTE bLType
 
 void delta_close_portal(int pnum)
 {
+	assert((DWORD)pnum < MAX_PLRS);
 	FillMemory(&sgJunk.portal[pnum], sizeof(sgJunk.portal[pnum]), 0xFF);
 	sgbDeltaChanged = TRUE;
 }
@@ -1412,6 +1469,8 @@ static void __cdecl msg_errorf(const char *pszFmt, ...)
 #if !defined(HELLFIRE) && VERSION < 103
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
+	assert((DWORD)pnum < MAX_PLRS);
+	assert(pCmd != NULL);
 	sbLastCmd = pCmd->bCmd;
 
 	switch (pCmd->bCmd) {
@@ -1421,6 +1480,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_WALKXY: {
 		TCmdLoc *p = (TCmdLoc *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			MakePlrPath(pnum, p->x, p->y, TRUE);
@@ -1472,6 +1532,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_SBSPELL: {
 		TCmdParam1 *p = (TCmdParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1) {
 			plr[pnum]._pSpell = p->wParam1;
 			plr[pnum]._pSplType = plr[pnum]._pSBkSplType;
@@ -1484,6 +1545,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_GOTOGETITEM: {
 		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			MakePlrPath(pnum, p->x, p->y, FALSE);
 			plr[pnum].destAction = ACTION_PICKUPITEM;
@@ -1496,7 +1558,9 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 #if VERSION >= 102
 		TCmdGItem *p = (TCmdGItem *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && i_own_level(plr[pnum].plrlevel)) {
+			assert(currlevel == plr[myplr].plrlevel);
 			if (GetItemRecord(p->dwSeed, p->wCI, p->wIndx)) {
 				int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
 				if (ii != -1) {
@@ -1515,7 +1579,9 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 #else
 		TCmdGItem *p = (TCmdGItem *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && i_own_level(plr[pnum].plrlevel)) {
+			assert(currlevel == plr[myplr].plrlevel);
 			int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
 			if (ii != -1 && !item[ii]._iDelFlag) {
 				NetSendCmdGItem2(FALSE, CMD_GETITEM, myplr, p->bPnum, p);
@@ -1579,6 +1645,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_GOTOAGETITEM: {
 		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			MakePlrPath(pnum, p->x, p->y, FALSE);
 			plr[pnum].destAction = ACTION_PICKUPAITEM;
@@ -1591,7 +1658,9 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 #if VERSION >= 102
 		TCmdGItem *p = (TCmdGItem *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && i_own_level(plr[pnum].plrlevel)) {
+			assert(currlevel == plr[myplr].plrlevel);
 			if (GetItemRecord(p->dwSeed, p->wCI, p->wIndx)) {
 				int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
 				if (ii != -1) {
@@ -1610,7 +1679,9 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 #else
 		TCmdGItem *p = (TCmdGItem *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && i_own_level(plr[pnum].plrlevel)) {
+			assert(currlevel == plr[myplr].plrlevel);
 			int ii = FindGetItem(p->wIndx, p->wCI, p->dwSeed);
 			if (ii != -1 && !item[ii]._iDelFlag) {
 				NetSendCmdGItem2(FALSE, CMD_AGETITEM, myplr, p->bPnum, p);
@@ -1827,6 +1898,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_ATTACKXY: {
 		TCmdLoc *p = (TCmdLoc *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			MakePlrPath(pnum, p->x, p->y, FALSE);
 			plr[pnum].destAction = ACTION_ATTACK;
@@ -1839,6 +1911,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_SATTACKXY: {
 		TCmdLoc *p = (TCmdLoc *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_ATTACK;
@@ -1851,6 +1924,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_RATTACKXY: {
 		TCmdLoc *p = (TCmdLoc *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_RATTACK;
@@ -1863,6 +1937,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_SPELLXYD: {
 		TCmdLocParam3 *p = (TCmdLocParam3 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_SPELLWALL;
@@ -1880,6 +1955,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_SPELLXY: {
 		TCmdLocParam2 *p = (TCmdLocParam2 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_SPELL;
@@ -1896,6 +1972,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_TSPELLXY: {
 		TCmdLocParam2 *p = (TCmdLocParam2 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_SPELL;
@@ -1912,6 +1989,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_OPOBJXY: {
 		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			if (object[p->wParam1]._oSolidFlag || object[p->wParam1]._oDoorFlag)
 				MakePlrPath(pnum, p->x, p->y, FALSE);
@@ -1926,6 +2004,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_DISARMXY: {
 		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			if (object[p->wParam1]._oSolidFlag || object[p->wParam1]._oDoorFlag)
 				MakePlrPath(pnum, p->x, p->y, FALSE);
@@ -1940,6 +2019,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_OPOBJT: {
 		TCmdParam1 *p = (TCmdParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			plr[pnum].destAction = ACTION_OPERATETK;
 			plr[pnum].destParam1 = p->wParam1;
@@ -1950,6 +2030,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_ATTACKID: {
 		TCmdParam1 *p = (TCmdParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			int distx = abs(plr[pnum]._px - monster[p->wParam1]._mfutx);
 			int disty = abs(plr[pnum]._py - monster[p->wParam1]._mfuty);
@@ -1964,6 +2045,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_ATTACKPID: {
 		TCmdParam1 *p = (TCmdParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			MakePlrPath(pnum, plr[p->wParam1]._pfutx, plr[p->wParam1]._pfuty, FALSE);
 			plr[pnum].destAction = ACTION_ATTACKPLR;
@@ -1975,6 +2057,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_RATTACKID: {
 		TCmdParam1 *p = (TCmdParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_RATTACKMON;
@@ -1986,6 +2069,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_RATTACKPID: {
 		TCmdParam1 *p = (TCmdParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_RATTACKPLR;
@@ -1997,6 +2081,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_SPELLID: {
 		TCmdParam3 *p = (TCmdParam3 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_SPELLMON;
@@ -2012,6 +2097,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_SPELLPID: {
 		TCmdParam3 *p = (TCmdParam3 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_SPELLPLR;
@@ -2027,6 +2113,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_TSPELLID: {
 		TCmdParam3 *p = (TCmdParam3 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_SPELLMON;
@@ -2042,6 +2129,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_TSPELLPID: {
 		TCmdParam3 *p = (TCmdParam3 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			ClrPlrPath(pnum);
 			plr[pnum].destAction = ACTION_SPELLPLR;
@@ -2087,6 +2175,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_TALKXY: {
 		TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 		if (gbBufferMsgs != 1 && currlevel == plr[pnum].plrlevel) {
 			MakePlrPath(pnum, p->x, p->y, FALSE);
 			plr[pnum].destAction = ACTION_TALK;
@@ -2218,6 +2307,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	case CMD_PLRDAMAGE: {
 		TCmdDamage *p = (TCmdDamage *)pCmd;
 
+		assert(gbBufferMsgs != BUFFER_PROCESS);
 #if VERSION >= 102
 		if (p->bPlr == myplr && currlevel != 0 && gbBufferMsgs != 1) {
 #else
@@ -2365,6 +2455,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 		if (gbBufferMsgs == 1)
 			msg_send_packet(pnum, p, sizeof(*p));
 		else {
+			assert((DWORD)pnum < MAX_PLRS);
 			plr[pnum]._pLvlChanging = FALSE;
 			if (plr[pnum]._pName[0] != 0 && !plr[pnum].plractive) {
 				plr[pnum].plractive = TRUE;
@@ -3808,6 +3899,8 @@ static DWORD On_DEBUG(TCmd *pCmd, int pnum)
 
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
+	assert((DWORD)pnum < MAX_PLRS);
+	assert(pCmd != NULL);
 	sbLastCmd = pCmd->bCmd;
 #if defined(HELLFIRE) || VERSION >= 104
 	if (sgwPackPlrOffsetTbl[pnum] != 0 && sbLastCmd != CMD_ACK_PLRINFO && sbLastCmd != CMD_SEND_PLRINFO)

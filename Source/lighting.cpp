@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting, 0, 9, 8, 8)
+PAD_NAMES(lighting, 0, 0, 1, b)
 #endif
 
 #if VERSION < 102
@@ -493,6 +493,9 @@ int lighting_unused ZERO;
 BOOL lightflag = 0;
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_RotateRadius, 0, 0, 4, 1)
+#endif
 void RotateRadius(int *x, int *y, int *dx, int *dy, int *lx, int *ly, int *bx, int *by)
 {
 	int swap;
@@ -684,6 +687,9 @@ void DoUnLight(int nXPos, int nYPos, int nRadius)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_DoUnVision, 0, 0, 4, 5)
+#endif
 void DoUnVision(int nXPos, int nYPos, int nRadius)
 {
 	int i, j, x1, y1, x2, y2;
@@ -802,6 +808,9 @@ void DoVision(int nXPos, int nYPos, int nRadius, BOOL doautomap, BOOL visible)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_FreeLightTable, 0, 3, 7, 4)
+#endif
 void FreeLightTable()
 {
 	MemFreeDbg(pLightTbl);
@@ -815,19 +824,19 @@ void InitLightTable()
 
 void MakeLightTable()
 {
-	int shade, l2, k;
-	BYTE max;
+	int rem, unused, unused2; // the original has two more locals here
+	BYTE max, col;
 	int i;
-	BYTE *tbl;
-	int rem;
-	BYTE col;
-	int lights;
-	BYTE *trn;
-	double fa;
-	int l1, div, cnt;
-	BYTE blood[16];
-	int l, j;
 	double fs;
+	int j, lights;
+	double fa;
+	int l1, k, div, l, shade;
+	BYTE *p;
+	int l2;
+	BYTE *trn;
+	int cnt;
+	BYTE *tbl;
+	BYTE blood[16];
 
 	tbl = pLightTbl;
 	shade = 0;
@@ -900,8 +909,8 @@ void MakeLightTable()
 		tbl = pLightTbl;
 		for (i = 0; i < lights; i++) {
 			l1 = lights - i;
-			l2 = l1;
 			div = lights / l1;
+			l2 = l1;
 			rem = lights % l1;
 			cnt = 0;
 			blood[0] = 0;
@@ -927,8 +936,8 @@ void MakeLightTable()
 			for (j = 15; j > 0; j--) {
 				*tbl++ = blood[j];
 			}
-			*tbl++ = 1;
-			tbl += 224;
+			*tbl = 1;
+			tbl += 225;
 		}
 		*tbl++ = 0;
 		for (j = 0; j < 31; j++) {
@@ -953,14 +962,16 @@ void MakeLightTable()
 #endif
 
 	trn = LoadFileInMem("PlrGFX\\Infra.TRN", NULL);
+	p = trn;
 	for (i = 0; i < 256; i++) {
-		*tbl++ = trn[i];
+		*tbl++ = *p++;
 	}
 	mem_free_dbg(trn);
 
 	trn = LoadFileInMem("PlrGFX\\Stone.TRN", NULL);
+	p = trn;
 	for (i = 0; i < 256; i++) {
-		*tbl++ = trn[i];
+		*tbl++ = *p++;
 	}
 	mem_free_dbg(trn);
 
@@ -1019,12 +1030,14 @@ void MakeLightTable()
 #endif
 	for (j = 0; j < 8; j++) {
 		for (i = 0; i < 8; i++) {
+			cnt = j * 8 + i;
 			for (k = 0; k < 16; k++) {
 				for (l = 0; l < 16; l++) {
-					fs = (BYTE)sqrt((double)((8 * l - i) * (8 * l - i) + (8 * k - j) * (8 * k - j)));
+					rem = 8 * k - j;
+					fs = (BYTE)sqrt((double)((8 * l - i) * (8 * l - i) + rem * rem));
 					fs += fs < 0 ? -0.5 : 0.5;
 
-					Dist[j * 8 + i][k][l] = fs;
+					Dist[cnt][k][l] = fs;
 				}
 			}
 		}
@@ -1184,9 +1197,6 @@ void ChangeLight(int i, int x, int y, int r)
 	dolighting = TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_ProcessLightList, 0, 0, 1, 0)
-#endif
 void ProcessLightList()
 {
 	int i, j;
@@ -1267,6 +1277,21 @@ int AddVision(int x, int y, int r, BOOL mine)
 	return vid;
 }
 
+#if VERSION < 105
+/** @brief Marks a vision entry for removal (unused) */
+void AddUnVision(int id)
+{
+	int i;
+
+	for (i = 0; i < numvision; i++) {
+		if (VisionList[i]._lid == id) {
+			VisionList[i]._ldel = TRUE;
+			dovision = TRUE;
+		}
+	}
+}
+#endif
+
 void ChangeVisionRadius(int id, int r)
 {
 	int i;
@@ -1283,9 +1308,6 @@ void ChangeVisionRadius(int id, int r)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_ChangeVisionXY, 0, 0, 1, 1)
-#endif
 void ChangeVisionXY(int id, int x, int y)
 {
 	int i;
@@ -1302,6 +1324,27 @@ void ChangeVisionXY(int id, int x, int y)
 		}
 	}
 }
+
+#if VERSION < 105
+/** @brief Moves and resizes a vision entry (unused) */
+void ChangeVision(int id, int x, int y, int r)
+{
+	int i;
+
+	for (i = 0; i < numvision; i++) {
+		if (VisionList[i]._lid == id) {
+			VisionList[i]._lunflag = TRUE;
+			VisionList[i]._lunx = VisionList[i]._lx;
+			VisionList[i]._luny = VisionList[i]._ly;
+			VisionList[i]._lunr = VisionList[i]._lradius;
+			VisionList[i]._lx = x;
+			VisionList[i]._ly = y;
+			VisionList[i]._lradius = r;
+			dovision = TRUE;
+		}
+	}
+}
+#endif
 
 void ProcessVisionList()
 {

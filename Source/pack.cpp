@@ -7,6 +7,8 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(pack, 0, 3, 4, e)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pack, 0, 0, 0, 1)
 #endif
 
 #ifndef HELLFIRE
@@ -43,16 +45,19 @@ static
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pack_PackPlayer, 0, 0, 0, 5)
+#endif
 #if defined(HELLFIRE) || VERSION < 107
 void PackPlayer(PkPlayerStruct *pPack, int pnum)
 #else
 void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 #endif
 {
-	PlayerStruct *pPlayer;
+	PkItemStruct *pki;
 	int i;
 	ItemStruct *pi;
-	PkItemStruct *pki;
+	PlayerStruct *pPlayer;
 
 	ZeroMemory(pPack, sizeof(*pPack));
 	pPlayer = &plr[pnum];
@@ -220,6 +225,9 @@ void VerifyGoldSeeds(PlayerStruct *pPlayer)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pack_UnPackPlayer, 0, 0, 0, 8)
+#endif
 void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 {
 	PlayerStruct *pPlayer;
@@ -256,7 +264,7 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pPlayer->_pMaxHPBase = pPack->pMaxHPBase;
 	pPlayer->_pHPBase = pPack->pHPBase;
 	if (!killok)
-		if ((pPlayer->_pHPBase >> 6) < 1)
+		if ((int)(pPlayer->_pHPBase & 0xFFFFFFC0) < 64)
 			pPlayer->_pHPBase = 64;
 
 	pPlayer->_pMaxManaBase = pPack->pMaxManaBase;

@@ -39,6 +39,9 @@ int numstack;
 
 /* data */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(path_FindPath, 0, 0, 1, 8)
+#endif
 /**
  * find the shortest path from (sx,sy) to (dx,dy), using PosOk(PosOkArg,x,y) to
  * check that each step is a valid position. Store the step directions (see

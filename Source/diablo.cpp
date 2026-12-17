@@ -7,7 +7,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(diablo, 0, 0, 1, 2)
+PAD_NAMES(diablo, 0, 0, 1, 3)
 #endif
 
 /** unused */
@@ -17,6 +17,9 @@ char sgszTblSig[128] = "REGISTRATION_TABLE";
  * screen, as needed for efficient rendering in fullscreen mode.
  */
 BOOL fullscreen = TRUE;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_ghMainWnd, 0, 0, 1, a)
+#endif
 HWND ghMainWnd;
 /** unused */
 #ifdef HELLFIRE
@@ -673,6 +676,9 @@ static void diablo_write_crash_log(PEXCEPTION_POINTERS pExc)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_diablo_TopLevelExceptionFilter, 0, 0, 0, 5)
+#endif
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 {
 	dx_cleanup();
@@ -842,7 +848,7 @@ static void diablo_reload_process(HINSTANCE hInstance)
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
 	HINSTANCE hInst;
-	int nData;
+	DWORD nData;
 #if !defined(HELLFIRE) && VERSION >= 108
 	char szFileName[MAX_PATH];
 #endif
@@ -1548,6 +1554,12 @@ static void PressChar(WPARAM vkey)
 		if (stextflag == STORE_NONE) {
 			sbookflag = FALSE;
 			invflag = !invflag;
+#if !defined(HELLFIRE) && VERSION < 105
+			if (dropGoldFlag) {
+				dropGoldFlag = FALSE;
+				dropGoldValue = 0;
+			}
+#endif
 			if (!invflag || chrflag) {
 				if (MouseX < 480 && MouseY < PANEL_TOP) {
 					SetCursorPos(MouseX + 160, MouseY);
@@ -1606,6 +1618,12 @@ static void PressChar(WPARAM vkey)
 	case 'b':
 		if (stextflag == STORE_NONE) {
 			invflag = FALSE;
+#if !defined(HELLFIRE) && VERSION < 105
+			if (dropGoldFlag) {
+				dropGoldFlag = FALSE;
+				dropGoldValue = 0;
+			}
+#endif
 			sbookflag = !sbookflag;
 		}
 		return;
@@ -1833,6 +1851,9 @@ LRESULT CALLBACK DisableInputWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM
 	return MainWndProc(hWnd, uMsg, wParam, lParam);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_GM_Game, 0, 0, 1, 7)
+#endif
 LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {

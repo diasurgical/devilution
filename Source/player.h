@@ -6,11 +6,20 @@
 #ifndef __PLAYER_H__
 #define __PLAYER_H__
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_myplr, 0, 0, 0, 8)
+#endif
 extern int myplr;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_plr, 0, 0, 0, b)
+#endif
 #if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 extern PlayerStruct *plr;
 #else
 extern PlayerStruct plr[MAX_PLRS];
+#endif
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_deathflag, 0, 0, 1, 1)
 #endif
 extern BOOL deathflag;
 

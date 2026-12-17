@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(help, 0, 0, 4, e)
+PAD_NAMES(help, 0, 0, 0, 5)
 #endif
 
 #if VERSION < 105
@@ -460,6 +460,9 @@ const char gszHelpText[] = {
 #endif
 };
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(help_InitHelp, 0, 0, 1, 0)
+#endif
 void InitHelp()
 {
 	helpflag = FALSE;
@@ -472,8 +475,8 @@ static void DrawHelpLine(int x, int y, char *text, char color)
 	int off, width;
 	BYTE c;
 
-	width = 0;
 	off = nBuffWTbl[SStringY[y] + 44 + SCREEN_Y] + x + 32 + PANEL_X;
+	width = 0;
 	while (*text) {
 		c = gbFontTransTbl[(BYTE)*text];
 		text++;
@@ -487,6 +490,9 @@ static void DrawHelpLine(int x, int y, char *text, char color)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(help_DrawHelp, 0, 0, 1, 4)
+#endif
 void DrawHelp()
 {
 	char col;

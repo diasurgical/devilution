@@ -4,8 +4,10 @@
  * Implementation of the hell level generation algorithms.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4, 0, 1, 0, 0)
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(drlg_l4, 0, 0, 0, 7)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4, 0, 0, 0, 2)
 #endif
 
 int diabquad1x;
@@ -86,6 +88,9 @@ const BYTE L4DSTAIRS[] = {
 	0,  0,  0,  0, 0,
 	// clang-format on
 };
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4PENTA, 0, 0, 0, 4)
+#endif
 /** Miniset: Pentagram. */
 const BYTE L4PENTA[] = {
 	// clang-format off
@@ -141,6 +146,9 @@ const BYTE L4BTYPES[140] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_DRLG_L4Shadows, 0, 0, 2, b)
+#endif
 static void DRLG_L4Shadows()
 {
 	int x, y;
@@ -193,6 +201,7 @@ void DRLG_LoadL4SP()
 {
 	setloadflag = FALSE;
 	if (QuestStatus(Q_WARLORD)) {
+		assert(gbMaxPlayers == 1);
 		pSetPiece = LoadFileInMem("Levels\\L4Data\\Warlord.DUN", NULL);
 		setloadflag = TRUE;
 	}
@@ -302,9 +311,6 @@ static int L4HWallOk(int i, int j)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 1, 0)
-#endif
 static int L4VWallOk(int i, int j)
 {
 	int y;
@@ -450,6 +456,9 @@ static void L4VertWall(int i, int j, int dy)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4AddWall, 0, 0, 1, b)
+#endif
 static void L4AddWall()
 {
 	int i, j, x, y;
@@ -942,12 +951,12 @@ static void DRLG_L4Subs()
 
 static void L4makeDungeon()
 {
-	int l, i, j, k;
+	int unused, j, i, l, x, unused2; // the original has four more locals
 
 	for (j = 0; j < 20; j++) {
 		for (i = 0; i < 20; i++) {
-			k = i << 1;
 			l = j << 1;
+			int k = i << 1;
 			L4dungeon[k][l] = dung[i][j];
 			L4dungeon[k][l + 1] = dung[i][j];
 			L4dungeon[k + 1][l] = dung[i][j];
@@ -956,18 +965,21 @@ static void L4makeDungeon()
 	}
 	for (j = 0; j < 20; j++) {
 		for (i = 0; i < 20; i++) {
-			k = i << 1;
+			x = i << 1;
+			int k = x;
+			int unused3;
 			l = j << 1;
 			L4dungeon[k][l + 40] = dung[i][19 - j];
 			L4dungeon[k][l + 41] = dung[i][19 - j];
 			L4dungeon[k + 1][l + 40] = dung[i][19 - j];
 			L4dungeon[k + 1][l + 41] = dung[i][19 - j];
+			int unused4;
 		}
 	}
 	for (j = 0; j < 20; j++) {
 		for (i = 0; i < 20; i++) {
-			k = i << 1;
 			l = j << 1;
+			int k = i << 1;
 			L4dungeon[k + 40][l] = dung[19 - i][j];
 			L4dungeon[k + 40][l + 1] = dung[19 - i][j];
 			L4dungeon[k + 41][l] = dung[19 - i][j];
@@ -976,8 +988,8 @@ static void L4makeDungeon()
 	}
 	for (j = 0; j < 20; j++) {
 		for (i = 0; i < 20; i++) {
-			k = i << 1;
 			l = j << 1;
+			int k = i << 1;
 			L4dungeon[k + 40][l + 40] = dung[19 - i][19 - j];
 			L4dungeon[k + 40][l + 41] = dung[19 - i][19 - j];
 			L4dungeon[k + 41][l + 40] = dung[19 - i][19 - j];
@@ -986,6 +998,9 @@ static void L4makeDungeon()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_uShape, 0, 0, 3, 1)
+#endif
 static void uShape()
 {
 	int j, i, rv;
@@ -1083,9 +1098,6 @@ static long GetArea()
 	return rv;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4drawRoom, 0, 9, d, 0)
-#endif
 static void L4drawRoom(int x, int y, int width, int height)
 {
 	int i, j;
@@ -1119,14 +1131,18 @@ static BOOL L4checkRoom(int x, int y, int width, int height)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4roomGen, 0, 0, 6, e)
+#endif
 static void L4roomGen(int x, int y, int w, int h, int dir)
 {
-	int num;
+	int xx, yy, ww, hh;
 	BOOL ran, ran2;
-	int width, height, rx, ry, ry2;
-	int cw, ch, cx1, cy1, cx2;
+	int rx, ry, ry2, height, width, cx1, cy1, cw, ch, cx2;
+	int num;
+	int dirProb;
 
-	int dirProb = random_(0, 4);
+	dirProb = random_(0, 4);
 
 	switch (dir == 1 ? dirProb != 0 : dirProb == 0) {
 	case FALSE:
@@ -1136,14 +1152,21 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 			ch = (random_(0, 5) + 2) & ~1;
 			cy1 = h / 2 + y - ch / 2;
 			cx1 = x - cw;
-			ran = L4checkRoom(cx1 - 1, cy1 - 1, ch + 2, cw + 1); /// BUGFIX: swap args 3 and 4 ("ch+2" and "cw+1")
+			xx = cx1 - 1;
+			yy = cy1 - 1;
+			ww = ch + 2; /// BUGFIX: swap "ch + 2" and "cw + 1"
+			hh = cw + 1;
+			ran = L4checkRoom(xx, yy, ww, hh);
 			num++;
 		} while (ran == FALSE && num < 20);
 
 		if (ran == TRUE)
 			L4drawRoom(cx1, cy1, cw, ch);
 		cx2 = x + w;
-		ran2 = L4checkRoom(cx2, cy1 - 1, cw + 1, ch + 2);
+		yy = cy1 - 1;
+		hh = ch + 2;
+		ww = cw + 1;
+		ran2 = L4checkRoom(cx2, yy, ww, hh);
 		if (ran2 == TRUE)
 			L4drawRoom(cx2, cy1, cw, ch);
 		if (ran == TRUE)
@@ -1158,14 +1181,21 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 			height = (random_(0, 5) + 2) & ~1;
 			rx = w / 2 + x - width / 2;
 			ry = y - height;
-			ran = L4checkRoom(rx - 1, ry - 1, width + 2, height + 1);
+			xx = rx - 1;
+			yy = ry - 1;
+			hh = height + 1;
+			ww = width + 2;
+			ran = L4checkRoom(xx, yy, ww, hh);
 			num++;
 		} while (ran == FALSE && num < 20);
 
 		if (ran == TRUE)
 			L4drawRoom(rx, ry, width, height);
 		ry2 = y + h;
-		ran2 = L4checkRoom(rx - 1, ry2, width + 2, height + 1);
+		xx = rx - 1;
+		hh = height + 1;
+		ww = width + 2;
+		ran2 = L4checkRoom(xx, ry2, ww, hh);
 		if (ran2 == TRUE)
 			L4drawRoom(rx, ry2, width, height);
 		if (ran == TRUE)
@@ -1178,11 +1208,11 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 
 static void L4firstRoom()
 {
-	int x, y, w, h, rndx, rndy, xmin, xmax, ymin, ymax, tx, ty;
+	int w, h, xmin, xmax, rndx, tx, x, ymin, ymax, rndy, ty, y;
 
 	if (currlevel != 16) {
 		if (currlevel == quests[Q_WARLORD]._qlevel && quests[Q_WARLORD]._qactive != QUEST_NOTAVAIL) {
-			/// ASSERT: assert(gbMaxPlayers == 1);
+			assert(gbMaxPlayers == 1);
 			w = 11;
 			h = 11;
 		} else if (currlevel == quests[Q_BETRAYER]._qlevel && gbMaxPlayers != 1) {
@@ -1403,6 +1433,9 @@ static BOOL DRLG_L4PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx,
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_DRLG_L4FTVR, 0, 0, 4, 6)
+#endif
 static void DRLG_L4FTVR(int i, int j, int x, int y, int d)
 {
 	if (dTransVal[x][y] != 0 || dungeon[i][j] != 6) {
@@ -1450,6 +1483,9 @@ static void DRLG_L4FTVR(int i, int j, int x, int y, int d)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_DRLG_L4FloodTVal, 0, 0, 1, b)
+#endif
 static void DRLG_L4FloodTVal()
 {
 	int i, j, xx, yy;
@@ -1746,6 +1782,7 @@ static void DRLG_L4Pass3()
 	long lv;
 	int j, xx;
 
+	assert(gpBuffer);
 	lv = 30 - 1;
 
 #ifdef USE_ASM

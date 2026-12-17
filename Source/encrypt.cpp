@@ -7,10 +7,15 @@
 #include "../3rdParty/PKWare/pkware.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(encrypt, 7, 0, 0, 0)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(encrypt, 0, 0, 1, 8)
 #endif
 
 DWORD hashtable[5][256] ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(encrypt_Decrypt, 0, 0, 0, 2)
+#endif
 void Decrypt(DWORD *castBlock, DWORD size, DWORD key)
 {
 	DWORD i, seed;
@@ -42,6 +47,9 @@ void Encrypt(DWORD *castBlock, DWORD size, DWORD key)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(encrypt_Hash, 0, 0, 1, b)
+#endif
 DWORD Hash(const char *s, int type)
 {
 	char ch;
@@ -50,8 +58,7 @@ DWORD Hash(const char *s, int type)
 	seed1 = 0x7FED7FED;
 	seed2 = 0xEEEEEEEE;
 	while (s != NULL && *s) {
-		ch = *s++;
-		ch = toupper(ch);
+		ch = toupper(*s++);
 		seed1 = hashtable[type][ch] ^ (seed1 + seed2);
 		seed2 += ch + seed1 + (seed2 << 5) + 3;
 	}
@@ -82,11 +89,7 @@ static unsigned int __cdecl PkwareBufferRead(char *buf, unsigned int *size, void
 
 	pInfo = (TDataInfo *)param;
 
-	if (*size >= pInfo->size - pInfo->srcOffset) {
-		sSize = pInfo->size - pInfo->srcOffset;
-	} else {
-		sSize = *size;
-	}
+	sSize = min(*size, pInfo->size - pInfo->srcOffset);
 
 	memcpy(buf, pInfo->srcData + pInfo->srcOffset, sSize);
 	pInfo->srcOffset += sSize;
@@ -114,7 +117,11 @@ int PkwareCompress(BYTE *srcData, int size)
 	ptr = (char *)DiabloAllocPtr(CMP_BUFFER_SIZE);
 
 	destSize = 2 * size;
+#if !defined(HELLFIRE) && VERSION < 105
+	if (destSize <= 2 * 4096)
+#else
 	if (destSize < 2 * 4096)
+#endif
 		destSize = 2 * 4096;
 
 	destData = (BYTE *)DiabloAllocPtr(destSize);
@@ -149,6 +156,7 @@ void PkwareDecompress(BYTE *pbInBuff, int recv_size, int dwMaxBytes)
 	ptr = (char *)DiabloAllocPtr(CMP_BUFFER_SIZE);
 	pbOutBuff = DiabloAllocPtr(dwMaxBytes);
 
+	assert(info.destOffset <= dwMaxBytes);
 	info.srcData = pbInBuff;
 	info.srcOffset = 0;
 	info.destData = pbOutBuff;

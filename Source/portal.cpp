@@ -4,9 +4,6 @@
  * Implementation of functionality for handling town portals.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(portal, 0, 0, 7, 7)
-#endif
 
 /** X-coordinate of each players portal in town. */
 int WarpDropX[MAXPORTAL] = { 57, 59, 61, 63 };
@@ -17,6 +14,9 @@ PortalStruct portal[MAXPORTAL] ZERO;
 /** Current portal number (a portal array index). */
 int portalindex ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(portal_InitPortals, 0, 0, 0, a)
+#endif
 void InitPortals()
 {
 	int i;
@@ -29,6 +29,7 @@ void InitPortals()
 
 void SetPortalStats(int i, BOOL o, int x, int y, int lvl, int lvltype)
 {
+	assert((DWORD)i < MAXPORTAL);
 	portal[i].open = o;
 	portal[i].x = x;
 	portal[i].y = y;
@@ -85,6 +86,7 @@ void AddInTownPortal(int i)
 
 void ActivatePortal(int i, int x, int y, int lvl, int lvltype, BOOL sp)
 {
+	assert((DWORD)i < MAXPORTAL);
 	portal[i].open = TRUE;
 
 	if (lvl != 0) {
@@ -98,11 +100,13 @@ void ActivatePortal(int i, int x, int y, int lvl, int lvltype, BOOL sp)
 
 void DeactivatePortal(int i)
 {
+	assert((DWORD)i < MAXPORTAL);
 	portal[i].open = FALSE;
 }
 
 BOOL PortalOnLevel(int i)
 {
+	assert((DWORD)i < MAXPORTAL);
 	if (portal[i].level == currlevel)
 		return TRUE;
 	else
@@ -141,6 +145,7 @@ void GetPortalLevel()
 		plr[myplr].plrlevel = 0;
 		leveltype = DTYPE_TOWN;
 	} else {
+		assert((DWORD)portalindex < MAXPORTAL);
 		if (portal[portalindex].setlvl) {
 			setlevel = TRUE;
 			setlvlnum = portal[portalindex].level;
@@ -162,6 +167,7 @@ void GetPortalLevel()
 
 void GetPortalLvlPos()
 {
+	assert((DWORD)portalindex < MAXPORTAL);
 	if (currlevel == 0) {
 		ViewX = WarpDropX[portalindex] + 1;
 		ViewY = WarpDropY[portalindex] + 1;

@@ -120,6 +120,7 @@ void LoadGame(BOOL firstflag)
 	int _nobjects;
 	BYTE *LoadBuff;
 
+	assert(gbMaxPlayers == 1);
 	FreeGameMem();
 	pfile_remove_temp_files();
 	pfile_get_game_name(szName);
@@ -389,14 +390,13 @@ static void SavePortal(int i)
 
 void SaveGame()
 {
-	int j, i;
+	int i, j;
 	char szName[MAX_PATH];
-#if !defined(HELLFIRE) && VERSION < 105
-	int len;
-#endif
+	BYTE *SaveBuff;
+	DWORD dwLen;
 
-	DWORD dwLen = codec_get_encoded_len(FILEBUFF);
-	BYTE *SaveBuff = DiabloAllocPtr(dwLen);
+	assert(gbMaxPlayers == 1);
+	SaveBuff = DiabloAllocPtr(codec_get_encoded_len(FILEBUFF));
 	tbuff = SaveBuff;
 
 #ifdef HELLFIRE
@@ -535,9 +535,8 @@ void SaveGame()
 	WSave(AutoMapScale);
 	pfile_get_game_name(szName);
 #if !defined(HELLFIRE) && VERSION < 105
-	len = tbuff - SaveBuff;
-	dwLen = codec_get_encoded_len(len);
-	pfile_write_save_file(szName, SaveBuff, len, dwLen);
+	dwLen = tbuff - SaveBuff;
+	pfile_write_save_file(szName, SaveBuff, dwLen, codec_get_encoded_len(dwLen));
 #else
 	dwLen = codec_get_encoded_len(tbuff - SaveBuff);
 	pfile_write_save_file(szName, SaveBuff, tbuff - SaveBuff, dwLen);
@@ -550,19 +549,16 @@ void SaveGame()
 
 void SaveLevel()
 {
-	int i, j;
-	char szName[MAX_PATH];
-	int dwLen;
 	BYTE *SaveBuff;
-#if !defined(HELLFIRE) && VERSION < 105
-	int len;
-#endif
+	char szName[MAX_PATH];
+	DWORD dwLen;
+	int j, i;
 
+	assert(gbMaxPlayers == 1);
 	if (currlevel == 0)
 		glSeedTbl[0] = GetRndSeed();
 
-	dwLen = codec_get_encoded_len(FILEBUFF);
-	SaveBuff = DiabloAllocPtr(dwLen);
+	SaveBuff = DiabloAllocPtr(codec_get_encoded_len(FILEBUFF));
 	tbuff = SaveBuff;
 
 	if (leveltype != DTYPE_TOWN) {
@@ -593,8 +589,8 @@ void SaveLevel()
 		BSave(itemactive[i]);
 	for (i = 0; i < MAXITEMS; i++)
 		BSave(itemavail[i]);
-	for (i = 0; i < numitems; i++)
-		SaveItem(itemactive[i]);
+	for (j = 0; j < numitems; j++)
+		SaveItem(itemactive[j]);
 
 	for (j = 0; j < MAXDUNY; j++) {
 		for (i = 0; i < MAXDUNX; i++)
@@ -610,9 +606,9 @@ void SaveLevel()
 			for (i = 0; i < MAXDUNX; i++)
 				WSave(dMonster[i][j]);
 		}
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				BSave(dObject[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				BSave(dObject[j][i]);
 		}
 		for (j = 0; j < MAXDUNY; j++) {
 			for (i = 0; i < MAXDUNX; i++)
@@ -632,11 +628,11 @@ void SaveLevel()
 		}
 	}
 
+	assert(FILEBUFF >= tbuff - SaveBuff);
 	GetTempLevelNames(szName);
 #if !defined(HELLFIRE) && VERSION < 105
-	len = tbuff - SaveBuff;
-	dwLen = codec_get_encoded_len(len);
-	pfile_write_save_file(szName, SaveBuff, len, dwLen);
+	dwLen = tbuff - SaveBuff;
+	pfile_write_save_file(szName, SaveBuff, dwLen, codec_get_encoded_len(dwLen));
 #else
 	dwLen = codec_get_encoded_len(tbuff - SaveBuff);
 	pfile_write_save_file(szName, SaveBuff, tbuff - SaveBuff, dwLen);
@@ -651,25 +647,27 @@ void SaveLevel()
 
 void LoadLevel()
 {
-	DWORD dwLen;
-	char szName[MAX_PATH];
 	BYTE *LoadBuff;
+	int ii;
+	char szName[MAX_PATH];
 	int i, j;
+	DWORD dwLen;
 
 	GetPermLevelNames(szName);
 	LoadBuff = pfile_read(szName, &dwLen);
 	tbuff = LoadBuff;
 
 	if (leveltype != DTYPE_TOWN) {
-		for (j = 0; j < MAXDUNY; j++) {
+		for (ii = 0; ii < MAXDUNY; ii++) {
 			for (i = 0; i < MAXDUNX; i++)
-				dDead[i][j] = BLoad();
+				dDead[i][ii] = BLoad();
 		}
 		SyncUniqDead();
 	}
 
 	nummonsters = WLoad();
-	numitems = WLoad();
+	i = WLoad(); // the original reads one count into a local
+	numitems = i;
 	numobjects = WLoad();
 
 	if (leveltype != DTYPE_TOWN) {

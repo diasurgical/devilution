@@ -8,7 +8,7 @@
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(sound, 0, 0, 4, 7)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(sound, 0, 0, 0, c)
+PAD_NAMES(sound, 0, 0, 0, 1)
 #endif
 
 // Line numbers of the error reports: 1.02-1.07's SOUND.CPP was 4 lines shorter above snd_play_snd, and
@@ -98,6 +98,9 @@ char unk_volume[4][2] = {
 
 /* data */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(sound_snd_update, 0, 0, 1, 0)
+#endif
 void snd_update(BOOL bStopAll)
 {
 	DWORD dwStatus, i;
@@ -139,7 +142,7 @@ static LPDIRECTSOUNDBUFFER sound_dup_channel(LPDIRECTSOUNDBUFFER DSB)
 
 static void snd_get_volume(const char *value_name, int *value)
 {
-	int v = *value;
+	DWORD v = *value;
 	if (!SRegLoadValue(sgszAppName, value_name, 0, &v)) {
 		v = VOLUME_MAX;
 	}
@@ -168,6 +171,8 @@ static BOOL sound_file_reload(TSnd *sound_file, LPDIRECTSOUNDBUFFER DSB)
 	DWORD size2;
 	LPVOID buf1;
 
+	assert(sound_file);
+	assert(DSB);
 	if (DSB->Restore() != DS_OK)
 		return FALSE;
 
@@ -296,10 +301,14 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 	pSnd->start_tc = tc;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(sound_sound_CreateSoundBuffer, 0, 0, 0, 1)
+#endif
 static void sound_CreateSoundBuffer(TSnd *sound_file)
 {
 	DSBUFFERDESC DSB;
 	HRESULT error_code;
+	assert(sglpDS);
 	ZeroMemory(&DSB, sizeof(DSBUFFERDESC));
 
 	DSB.dwSize = sizeof(DSBUFFERDESC);
@@ -372,6 +381,7 @@ static void sound_create_primary_buffer(HANDLE music_track)
 	DSBUFFERDESC dsbuf;
 	WAVEFORMATEX format;
 
+	assert(sglpDS);
 	if (music_track == NULL) {
 		ZeroMemory(&dsbuf, sizeof(DSBUFFERDESC));
 		dsbuf.dwSize = sizeof(DSBUFFERDESC);
@@ -441,6 +451,7 @@ void snd_init(HWND hWnd)
 	snd_get_volume(szMusicVolume, &sglMusicVolume);
 	gbMusicOn = sglMusicVolume > VOLUME_MIN;
 
+	assert(!sglpDS);
 	error_code = sound_DirectSoundCreate(NULL, &sglpDS, NULL);
 	if (error_code != DS_OK)
 		sglpDS = NULL;
@@ -448,8 +459,10 @@ void snd_init(HWND hWnd)
 	if (sglpDS && sglpDS->SetCooperativeLevel(hWnd, DSSCL_EXCLUSIVE) == DS_OK)
 		sound_create_primary_buffer(NULL);
 
-	SVidInitialize(sglpDS);
-	SFileDdaInitialize(sglpDS);
+	BOOL bSuccess = SVidInitialize(sglpDS);
+	assert(!sglpDS || bSuccess);
+	bSuccess = SFileDdaInitialize(sglpDS);
+	assert(!sglpDS || bSuccess);
 
 	gbSndInited = sglpDS != NULL;
 }
@@ -520,6 +533,8 @@ int sound_get_or_set_music_volume(int volume)
 	if (volume == 1)
 		return sglMusicVolume;
 
+	assert(volume >= VOLUME_MIN);
+	assert(volume <= VOLUME_MAX);
 	sglMusicVolume = volume;
 
 	if (sghMusic)
@@ -533,6 +548,8 @@ int sound_get_or_set_sound_volume(int volume)
 	if (volume == 1)
 		return sglSoundVolume;
 
+	assert(volume >= VOLUME_MIN);
+	assert(volume <= VOLUME_MAX);
 	sglSoundVolume = volume;
 
 	return sglSoundVolume;

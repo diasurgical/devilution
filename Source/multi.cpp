@@ -8,8 +8,6 @@
 #include "../DiabloUI/diabloui.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(multi, 0, 0, 0, 8)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi, 0, 0, b, f)
 #endif
 
 /**
@@ -97,6 +95,9 @@ void __cdecl dumphist(const char *pszFmt, ...)
 }
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(multi_buffer_init, 0, 0, 0, 2)
+#endif
 static void buffer_init(TBuffer *pBuf)
 {
 	pBuf->dwNextWriteOffset = 0;
@@ -152,6 +153,7 @@ static BYTE *multi_recv_packet(TBuffer *pBuf, BYTE *body, DWORD *size)
 
 static void NetRecvPlrData(TPkt *pkt)
 {
+	assert(pkt);
 	pkt->hdr.wCheck = 'ip';
 	pkt->hdr.px = plr[myplr]._px;
 	pkt->hdr.py = plr[myplr]._py;
@@ -175,6 +177,10 @@ static void multi_send_packet(void *packet, BYTE dwSize)
 {
 	TPkt pkt;
 
+	assert(sgbNetInited);
+	assert(packet);
+	assert(dwSize);
+	assert(dwSize <= gdwNormalMsgSize - sizeof(TPktHdr));
 	NetRecvPlrData(&pkt);
 	pkt.hdr.wLen = dwSize + sizeof(pkt.hdr);
 	memcpy(pkt.body, packet, dwSize);
@@ -184,6 +190,8 @@ static void multi_send_packet(void *packet, BYTE dwSize)
 
 void NetSendLoPri(BYTE *pbMsg, BYTE bLen)
 {
+	assert(sgbNetInited);
+	assert(bLen <= gdwNormalMsgSize - sizeof(TPktHdr));
 	if (pbMsg && bLen) {
 		multi_copy_packet(&sgLoPriBuf, pbMsg, bLen);
 		multi_send_packet(pbMsg, bLen);
@@ -198,9 +206,12 @@ void NetSendHiPri(BYTE *pbMsg, BYTE bLen)
 	TPkt pkt;
 	DWORD size;
 
+	assert(sgbNetInited);
+	assert(bLen <= gdwNormalMsgSize - sizeof(TPktHdr));
 	if (pbMsg && bLen) {
 		multi_copy_packet(&sgHiPriBuf, pbMsg, bLen);
 		multi_send_packet(pbMsg, bLen);
+		assert((DWORD)myplr < MAX_PLRS);
 	}
 	if (!sgbSentThisCycle) {
 		sgbSentThisCycle = TRUE;
@@ -221,8 +232,12 @@ void multi_send_msg_packet(int pmask, BYTE *src, BYTE len)
 	DWORD v, p, t;
 	TPkt pkt;
 
+	assert(sgbNetInited);
+	assert(src);
+	assert(len);
 	NetRecvPlrData(&pkt);
 	t = len + sizeof(pkt.hdr);
+	assert(t < gdwNormalMsgSize);
 	pkt.hdr.wLen = t;
 	memcpy(pkt.body, src, len);
 	for (v = 1, p = 0; p < MAX_PLRS; p++, v <<= 1) {
@@ -272,16 +287,20 @@ static void multi_handle_turn_upper_bit(int pnum)
 	}
 }
 
-static void multi_parse_turn(int pnum, int turn)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(multi_multi_parse_turn, 0, 0, 0, e)
+#endif
+static void multi_parse_turn(int pnum, DWORD turn)
 {
 	if (turn >> 31)
 		multi_handle_turn_upper_bit(pnum);
 	turn &= 0x7FFFFFFF;
 	if (sgnTurnCnt < gdwTurnsInTransit + turn) {
-		if ((DWORD)turn >= 0x7FFFFFFF)
+		if (turn >= 0x7FFFFFFF)
 			turn &= 0xFFFF;
-		sgnTurnCnt = turn + gdwTurnsInTransit;
-		sgdwGameLoops = 4 * turn * gbGameLoopsPerPacket;
+		sgnTurnCnt = gdwTurnsInTransit + turn;
+		turn *= 4;
+		sgdwGameLoops = turn * gbGameLoopsPerPacket;
 	}
 }
 
@@ -295,6 +314,8 @@ void multi_msg_countdown()
 		case 0:
 			break;
 		case 1:
+			assert(glpMsgTbl[i]);
+			assert(gdwMsgLenTbl[i] == sizeof(DWORD));
 			if (gdwMsgLenTbl[i] == 4)
 				multi_parse_turn(i, *(DWORD *)glpMsgTbl[i]);
 			break;
@@ -310,6 +331,8 @@ void multi_msg_countdown()
 		}
 #else
 		if (player_state[i] & PS_TURN_ARRIVED) {
+			assert(glpMsgTbl[i]);
+			assert(gdwMsgLenTbl[i] == sizeof(DWORD));
 			if (gdwMsgLenTbl[i] == 4)
 				multi_parse_turn(i, *(DWORD *)glpMsgTbl[i]);
 		}
@@ -475,9 +498,9 @@ static void multi_begin_timeout()
 	}
 #endif
 
-	/// ASSERT: assert(bGroupPlayers);
-	/// ASSERT: assert(nLowestActive != -1);
-	/// ASSERT: assert(nLowestPlayer != -1);
+	assert(bGroupPlayers);
+	assert(nLowestActive != -1);
+	assert(nLowestPlayer != -1);
 
 #ifdef _DEBUG
 	dumphist(
@@ -518,6 +541,7 @@ int multi_handle_delta()
 	int i;
 	BOOL received;
 
+	assert(sgbNetInited);
 	if (gbGameDestroyed) {
 		gbRunGame = FALSE;
 		return FALSE;
@@ -552,7 +576,7 @@ int multi_handle_delta()
 	return TRUE;
 }
 
-static void multi_handle_all_packets(int pnum, BYTE *pData, int nSize)
+static void multi_handle_all_packets(DWORD pnum, BYTE *pData, int nSize)
 {
 	int nLen;
 
@@ -664,9 +688,9 @@ void multi_send_zero_packet(int pnum, BYTE bCmd, BYTE *pbSrc, DWORD dwLen)
 	TPkt pkt;
 	TCmdPlrInfoHdr *p;
 
-	/// ASSERT: assert(pnum != myplr);
-	/// ASSERT: assert(pbSrc);
-	/// ASSERT: assert(dwLen <= 0x0ffff);
+	assert(pnum != myplr);
+	assert(pbSrc);
+	assert(dwLen <= 0x0ffff);
 
 	dwOffset = 0;
 
@@ -692,7 +716,7 @@ void multi_send_zero_packet(int pnum, BYTE bCmd, BYTE *pbSrc, DWORD dwLen)
 #endif
 			dwBody = dwLen;
 		}
-		/// ASSERT: assert(dwBody <= 0x0ffff);
+		assert(dwBody <= 0x0ffff);
 		p->wBytes = dwBody;
 		memcpy(&pkt.body[sizeof(*p)], pbSrc, p->wBytes);
 		dwMsg = sizeof(pkt.hdr);
@@ -727,7 +751,11 @@ void multi_send_zero_packet(int pnum, BYTE bCmd, BYTE *pbSrc, DWORD dwLen)
 	}
 }
 
+#if !defined(HELLFIRE) && VERSION < 103
+void multi_send_pinfo(int pnum, char cmd)
+#else
 static void multi_send_pinfo(int pnum, char cmd)
+#endif
 {
 	PkPlayerStruct pkplr;
 
@@ -879,9 +907,6 @@ static void __stdcall multi_handle_events(_SNETEVENT *pEvt)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi_multi_event_handler, 0, 0, 1, 2)
-#endif
 static void multi_event_handler(BOOL add)
 {
 	DWORD i;
@@ -953,15 +978,14 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 #if !defined(HELLFIRE) && VERSION < 103
 	char criteria[128];
 #endif
-	_uiheroinfo uihero;
 	BOOL first;
-	int playerId;
 	int type;
 #if VERSION >= 103
 	int unused;
 #endif
 #endif
 
+	assert(pfExitProgram);
 	while (1) {
 		*pfExitProgram = FALSE;
 #if defined(HELLFIRE) || VERSION < 105
@@ -970,6 +994,8 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		ZeroMemory(criteria, sizeof(criteria));
 #endif
 		if (!bSinglePlayer) {
+			_uiheroinfo uihero;
+
 			myplr = 0;
 			pfile_read_player_from_save();
 			game_2_ui_player(plr, &uihero, gbValidSaveFile);
@@ -1045,7 +1071,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 			}
 
 #if VERSION < 103
-			playerId = 0;
+			int playerId = 0;
 			if (!SNetCreateGame("local", "local", "local", (char *)&sgGameInitInfo, sizeof(sgGameInitInfo), 1, "local", "local", &playerId)) {
 #else
 			unused = 0;
@@ -1054,9 +1080,16 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 				app_fatal("SNetCreateGame1:\n%s", TraceLastError());
 			}
 
+#if VERSION < 103
+			assert(playerId == 0);
+#else
+			assert(unused == 0);
+#endif
 			myplr = 0;
 			gbMaxPlayers = 1;
 		} else {
+			int playerId;
+
 			if (gbSelectProvider) {
 				first = TRUE;
 				while (1) {
@@ -1073,8 +1106,10 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 			}
 
 			multi_event_handler(TRUE);
-			if (!UiSelectGame(1, &ProgramData, &plrdata, &UiData, &gVersion, &playerId))
+			if (!UiSelectGame(1, &ProgramData, &plrdata, &UiData, &gVersion, &playerId)) {
+				assert(!*pfExitProgram);
 				return FALSE;
+			}
 			if ((DWORD)playerId >= MAX_PLRS)
 				return FALSE;
 			myplr = playerId;
@@ -1129,7 +1164,11 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 #endif
 			break;
 		NetClose();
+#if !defined(HELLFIRE) && VERSION < 103
+		return FALSE;
+#else
 		gbSelectProvider = FALSE;
+#endif
 	}
 	gnDifficulty = sgGameInitInfo.bDiff;
 	SetRndSeed(sgGameInitInfo.dwSeed);
@@ -1198,7 +1237,7 @@ void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 	if (myplr == pnum) {
 		return;
 	}
-	/// ASSERT: assert((DWORD)pnum < MAX_PLRS);
+	assert((DWORD)pnum < MAX_PLRS);
 
 	if (sgwPackPlrOffsetTbl[pnum] != p->wOffset) {
 		sgwPackPlrOffsetTbl[pnum] = 0;

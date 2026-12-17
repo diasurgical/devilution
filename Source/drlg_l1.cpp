@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1, 0, 1, 1, 0)
+PAD_NAMES(drlg_l1, 0, 0, 0, 2)
 #endif
 
 extern const BYTE BSTYPES[206];
@@ -521,6 +521,9 @@ BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13
 /** Contains the contents of the single player quest DUN file. */
 BYTE *L5pDunBuf ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_DRLG_PlaceDoor, 0, 2, 0, 8)
+#endif
 static void DRLG_PlaceDoor(int x, int y)
 {
 	if ((L5dflags[x][y] & DLRG_PROTECTED) == 0) {
@@ -875,9 +878,9 @@ static void drlg_l1_crypt_lavafloor()
 static void DRLG_L1Shadows()
 {
 	int x, y, i;
+	BOOL patflag;
 	BYTE sd[2][2];
 	BYTE tnv3;
-	BOOL patflag;
 
 	for (y = 1; y < DMAXY; y++) {
 		for (x = 1; x < DMAXX; x++) {
@@ -885,7 +888,8 @@ static void DRLG_L1Shadows()
 			sd[1][0] = BSTYPES[dungeon[x - 1][y]];
 			sd[0][1] = BSTYPES[dungeon[x][y - 1]];
 			sd[1][1] = BSTYPES[dungeon[x - 1][y - 1]];
-
+			if (x > 0)
+				i = 0; // no effect, but the compiler keeps counting x
 			for (i = 0; i < 37; i++) {
 				if (SPATS[i].strig == sd[0][0]) {
 					patflag = TRUE;
@@ -1145,7 +1149,7 @@ static void DRLG_L1Pass3()
 		xx = 16;
 		for (i = 0; i < DMAXX; i++) {
 			lv = dungeon[i][j] - 1;
-			/// ASSERT: assert(lv >= 0);
+			assert(lv >= 0);
 #ifdef USE_ASM
 			__asm {
 				mov		esi, pMegaTiles
@@ -1182,6 +1186,9 @@ static void DRLG_L1Pass3()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_DRLG_LoadL1SP, 0, 0, 0, 8)
+#endif
 static void DRLG_LoadL1SP()
 {
 	L5loadflag = FALSE;
@@ -1247,9 +1254,6 @@ void DRLG_Init_Globals()
 	FillMemory(dLight, sizeof(dLight), c);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, 0, e, f)
-#endif
 static void DRLG_InitL1Vals()
 {
 	int i, j, pc;
@@ -1294,8 +1298,7 @@ static void DRLG_InitL1Vals()
 
 void LoadL1Dungeon(const char *sFileName, int vx, int vy)
 {
-	int i, j, rw, rh;
-	BYTE *pLevelMap, *lm;
+	int j, i, rw, unused;
 
 	dminx = 16;
 	dminy = 16;
@@ -1303,7 +1306,7 @@ void LoadL1Dungeon(const char *sFileName, int vx, int vy)
 	dmaxy = 96;
 
 	DRLG_InitTrans();
-	pLevelMap = LoadFileInMem(sFileName, NULL);
+	BYTE *pLevelMap = LoadFileInMem(sFileName, NULL);
 
 	for (j = 0; j < DMAXY; j++) {
 		for (i = 0; i < DMAXX; i++) {
@@ -1312,10 +1315,10 @@ void LoadL1Dungeon(const char *sFileName, int vx, int vy)
 		}
 	}
 
-	lm = pLevelMap;
+	BYTE *lm = pLevelMap;
 	rw = *lm;
 	lm += 2;
-	rh = *lm;
+	int rh = *lm;
 	lm += 2;
 
 	for (j = 0; j < rh; j++) {
@@ -1344,9 +1347,13 @@ void LoadL1Dungeon(const char *sFileName, int vx, int vy)
 	mem_free_dbg(pLevelMap);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_LoadPreL1Dungeon, 0, 0, 0, 2)
+#endif
 void LoadPreL1Dungeon(const char *sFileName, int vx, int vy)
 {
-	int i, j, rh, rw;
+	int j, i, rw, rh;
+	int unused;
 	BYTE *pLevelMap, *lm;
 
 	dminx = 16;
@@ -1404,6 +1411,9 @@ static void InitL5Dungeon()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_L5ClearFlags, 0, 0, 2, b)
+#endif
 static void L5ClearFlags()
 {
 	int i, j;
@@ -1444,10 +1454,11 @@ static BOOL L5checkRoom(int x, int y, int width, int height)
 
 static void L5roomGen(int x, int y, int w, int h, int dir)
 {
-	int num, dirProb;
+	int xx, yy, ww, hh;
 	BOOL ran, ran2;
-	int width, height, rx, ry, ry2;
-	int cw, ch, cx1, cy1, cx2;
+	int rx, ry, ry2, height, width, cx1, cy1, cw, ch, cx2;
+	int num;
+	int dirProb;
 
 	dirProb = random_(0, 4);
 
@@ -1459,14 +1470,21 @@ static void L5roomGen(int x, int y, int w, int h, int dir)
 			ch = (random_(0, 5) + 2) & 0xFFFFFFFE;
 			cy1 = h / 2 + y - ch / 2;
 			cx1 = x - cw;
-			ran = L5checkRoom(cx1 - 1, cy1 - 1, ch + 2, cw + 1); /// BUGFIX: swap args 3 and 4 ("ch+2" and "cw+1")
+			xx = cx1 - 1;
+			yy = cy1 - 1;
+			ww = ch + 2; /// BUGFIX: swap "ch + 2" and "cw + 1"
+			hh = cw + 1;
+			ran = L5checkRoom(xx, yy, ww, hh);
 			num++;
 		} while (ran == FALSE && num < 20);
 
 		if (ran == TRUE)
 			L5drawRoom(cx1, cy1, cw, ch);
 		cx2 = x + w;
-		ran2 = L5checkRoom(cx2, cy1 - 1, cw + 1, ch + 2);
+		yy = cy1 - 1;
+		hh = ch + 2;
+		ww = cw + 1;
+		ran2 = L5checkRoom(cx2, yy, ww, hh);
 		if (ran2 == TRUE)
 			L5drawRoom(cx2, cy1, cw, ch);
 		if (ran == TRUE)
@@ -1481,14 +1499,21 @@ static void L5roomGen(int x, int y, int w, int h, int dir)
 			height = (random_(0, 5) + 2) & 0xFFFFFFFE;
 			rx = w / 2 + x - width / 2;
 			ry = y - height;
-			ran = L5checkRoom(rx - 1, ry - 1, width + 2, height + 1);
+			xx = rx - 1;
+			yy = ry - 1;
+			hh = height + 1;
+			ww = width + 2;
+			ran = L5checkRoom(xx, yy, ww, hh);
 			num++;
 		} while (ran == FALSE && num < 20);
 
 		if (ran == TRUE)
 			L5drawRoom(rx, ry, width, height);
 		ry2 = y + h;
-		ran2 = L5checkRoom(rx - 1, ry2, width + 2, height + 1);
+		xx = rx - 1;
+		hh = height + 1;
+		ww = width + 2;
+		ran2 = L5checkRoom(xx, ry2, ww, hh);
 		if (ran2 == TRUE)
 			L5drawRoom(rx, ry2, width, height);
 		if (ran == TRUE)
@@ -1588,9 +1613,6 @@ static void L5firstRoom()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1_L5GetArea, 0, 7, e, 9)
-#endif
 static int L5GetArea()
 {
 	int i, j;
@@ -1626,11 +1648,11 @@ static void L5makeDungeon()
 
 static void L5makeDmt()
 {
-	int i, j, idx, val, dmtx, dmty;
+	int dmtx, dmty, i, j, idx, val;
 
-	for (j = 0; j < DMAXY; j++) {
-		for (i = 0; i < DMAXX; i++) {
-			dungeon[i][j] = 22;
+	for (dmty = 0; dmty < DMAXY; dmty++) {
+		for (dmtx = 0; dmtx < DMAXX; dmtx++) {
+			dungeon[dmtx][dmty] = 22;
 		}
 	}
 
@@ -1646,6 +1668,9 @@ static void L5makeDmt()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_L5HWallOk, 0, 3, 7, b)
+#endif
 static int L5HWallOk(int i, int j)
 {
 	int x;
@@ -2619,10 +2644,13 @@ static void DRLG_L5CornerFix()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_DRLG_L5, 0, 0, 0, 6)
+#endif
 static void DRLG_L5(int entry)
 {
-	int i, j;
-	LONG minarea;
+	int i, j, xx, yy;
+	int area, minarea;
 	BOOL doneflag;
 
 	switch (currlevel) {
@@ -2649,7 +2677,8 @@ static void DRLG_L5(int entry)
 		do {
 			InitL5Dungeon();
 			L5firstRoom();
-		} while (L5GetArea() < minarea);
+			area = L5GetArea();
+		} while (area < minarea);
 
 		L5makeDungeon();
 		L5makeDmt();
@@ -2764,11 +2793,11 @@ static void DRLG_L5(int entry)
 		}
 	} while (doneflag == FALSE);
 
-	for (j = 0; j < DMAXY; j++) {
-		for (i = 0; i < DMAXX; i++) {
-			if (dungeon[i][j] == 64) {
-				int xx = 2 * i + 16; /* todo: fix loop */
-				int yy = 2 * j + 16;
+	for (i = 0; i < DMAXY; i++) {
+		for (j = 0; j < DMAXX; j++) {
+			if (dungeon[j][i] == 64) {
+				xx = 2 * j + 16;
+				yy = 2 * i + 16;
 				DRLG_CopyTrans(xx, yy + 1, xx, yy);
 				DRLG_CopyTrans(xx + 1, yy + 1, xx + 1, yy);
 			}

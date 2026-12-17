@@ -6,8 +6,6 @@
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(dead, 0, 0, 1, 9)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(dead, 0, 0, 0, f)
 #endif
 
 /** unused, this was probably for blood boil/burn */
@@ -15,6 +13,9 @@ int spurtndx ZERO;
 DeadStruct dead[MAXDEAD] ZERO;
 int stonendx ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(dead_InitDead, 0, 0, 0, 5)
+#endif
 void InitDead()
 {
 	int i, d, nd, mi;

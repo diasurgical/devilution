@@ -4,9 +4,6 @@
  * Implementation of the in-game navigation and interaction.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(gmenu, 0, 0, 1, a)
-#endif
 
 static BYTE sgbGameSpin;
 static BYTE *sgpLogo;
@@ -50,10 +47,14 @@ const BYTE lfontkern[] = {
 };
 void (*sgfnMenuUpdateFcn)(TMenuItem *);
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gmenu_gmenu_print_text, 0, 0, 7, 5)
+#endif
 static void gmenu_print_text(int x, int y, const char *pszStr)
 {
 	BYTE c;
 
+	assert(pszStr);
 	while (*pszStr) {
 		c = gbFontTransTbl[(BYTE)*pszStr++];
 		c = lfontframe[c];
@@ -84,6 +85,7 @@ void FreeGMenu()
 
 void gmenu_init_menu()
 {
+	assert(!sgpLogo);
 	sgbGameSpin = 1;
 #ifdef HELLFIRE
 	logoanim_frame = 1;
@@ -157,10 +159,11 @@ void gmenu_set_items(TMenuItem *pItem, void (*gmFunc)(TMenuItem *))
 	gmenu_up_down(TRUE);
 }
 
-static void gmenu_clear_buffer(int x, int y, int width, int height)
+static void gmenu_clear_buffer(int x, int y, DWORD width, int height)
 {
 	BYTE *i;
 
+	assert(gpBuffer);
 	i = gpBuffer + nBuffWTbl[y] + x;
 	while (height--) {
 		FillMemory(i, width, 205);
@@ -168,6 +171,9 @@ static void gmenu_clear_buffer(int x, int y, int width, int height)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gmenu_gmenu_get_lfont, 0, 0, 0, 8)
+#endif
 static int gmenu_get_lfont(TMenuItem *pItem)
 {
 	int i;
@@ -205,11 +211,13 @@ static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 			nSteps = 2;
 		pos = step * 256 / nSteps;
 #if defined(HELLFIRE) || VERSION < 108
-		gmenu_clear_buffer(x + 2 + PANEL_LEFT, y - 12, pos + 13, 28);
+		t = pos + 13;
+		gmenu_clear_buffer(x + 2 + PANEL_LEFT, y - 12, t, 28);
 #else
 		gmenu_clear_buffer(x + 2 + PANEL_LEFT, t - 10, pos + 13, 28);
 #endif
-		CelDraw(x + 2 + pos + PANEL_LEFT, y - 12, sgpSliderCels, 1, 27);
+		x += pos;
+		CelDraw(x + 2 + PANEL_LEFT, y - 12, sgpSliderCels, 1, 27);
 	}
 	x = SCREEN_WIDTH / 2 - w / 2 + SCREEN_X;
 	nLVal = (pItem->dwFlags & GMENU_ENABLED) ? 0 : 15;
@@ -288,9 +296,11 @@ BOOL gmenu_presskeys(int vkey)
 {
 	if (!sgpMenu)
 		return FALSE;
+	assert(sgpCurrItem);
 	switch (vkey) {
 #if defined(HELLFIRE) || VERSION != 105
 	case VK_RETURN:
+		assert(sgpCurrItem);
 		if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
 			PlaySFX(IS_TITLEMOV);
 			sgpCurrItem->fnMenu(TRUE);
@@ -317,6 +327,7 @@ BOOL gmenu_presskeys(int vkey)
 		break;
 #if !defined(HELLFIRE) && VERSION == 105
 	case VK_RETURN:
+		assert(sgpCurrItem);
 		if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
 			PlaySFX(IS_TITLEMOV);
 			sgpCurrItem->fnMenu(TRUE);
@@ -333,6 +344,7 @@ BOOL gmenu_presskeys(int vkey)
 
 static BOOLEAN gmenu_get_mouse_slider(int *plOffset)
 {
+	assert(plOffset);
 	*plOffset = 282;
 	if (MouseX < 282 + PANEL_LEFT) {
 		*plOffset = 0;
@@ -350,6 +362,7 @@ BOOL gmenu_on_mouse_move()
 {
 	int step, nSteps;
 
+	assert(sgpCurrItem);
 	if (!sgbTracking)
 		return FALSE;
 	gmenu_get_mouse_slider(&step);
@@ -414,6 +427,7 @@ BOOL gmenu_left_mouse(BOOL isDown)
 
 void gmenu_enable(TMenuItem *pMenuItem, BOOL enable)
 {
+	assert(pMenuItem);
 	if (enable)
 		pMenuItem->dwFlags |= GMENU_ENABLED;
 	else
@@ -431,8 +445,12 @@ void gmenu_slider_set(TMenuItem *pItem, int min, int max, int value)
 	nSteps = (int)(pItem->dwFlags & 0xFFF000) >> 12;
 	if (nSteps < 2)
 		nSteps = 2;
+	value -= min;
+	value *= nSteps;
+	value += (max - min - 1) / 2;
+	value /= max - min;
 	pItem->dwFlags &= 0xFFFFF000;
-	pItem->dwFlags |= ((max - min - 1) / 2 + (value - min) * nSteps) / (max - min);
+	pItem->dwFlags |= value;
 }
 
 /**
@@ -442,6 +460,7 @@ int gmenu_slider_get(TMenuItem *pItem, int min, int max)
 {
 	int nSteps, step;
 
+	assert(pItem);
 	step = pItem->dwFlags & 0xFFF;
 	nSteps = (int)(pItem->dwFlags & 0xFFF000) >> 12;
 	if (nSteps < 2)
@@ -454,6 +473,8 @@ int gmenu_slider_get(TMenuItem *pItem, int min, int max)
  */
 void gmenu_slider_steps(TMenuItem *pItem, int steps)
 {
+	assert(pItem);
+	assert((DWORD)steps >= MIN_SLIDER_TICKS && (DWORD)steps <= MAX_SLIDER_TICKS);
 	pItem->dwFlags &= 0xFF000FFF;
 	pItem->dwFlags |= (steps << 12) & 0xFFF000;
 }

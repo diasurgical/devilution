@@ -10,7 +10,8 @@ original toolchain and three [libraries](#libraries).
 
 Without the three libraries the build still works, but differs from retail (see [Build options](#build-options)).
 Diablo 1.09 builds byte-identical the same way, with newer DirectX headers ([Diablo 1.09](#diablo-109)), and so do
-Spawn 1.09b and Spawn 1.09 ([Spawn](#spawn-109b-and-109)). Hellfire is not byte-identical yet.
+Spawn 1.09b and Spawn 1.09 ([Spawn](#spawn-109b-and-109)). Hellfire 1.01 is byte-identical too; for
+Diablo 1.00 see [BUILD_100.md](BUILD_100.md).
 
 ## Toolchain
 
