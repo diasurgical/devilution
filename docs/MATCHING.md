@@ -1,8 +1,7 @@
 # Matching the original builds
 
 The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo and Spawn 1.09b and 1.09
-build byte-identical ([BUILD_109b.md](BUILD_109b.md)), and so does Hellfire 1.01; Diablo 1.00 is close
-([BUILD_100.md](BUILD_100.md)). The other versions build with their own compilers and are measured function by
+build byte-identical ([BUILD_109b.md](BUILD_109b.md)), and so does Hellfire 1.01; Diablo 1.00 is close. The other versions build with their own compilers and are measured function by
 function against the retail executables. This document is what you need to carry on that work. Facts about the
 versions themselves (hashes, toolchains, what changed) are in [VERSIONS.md](VERSIONS.md).
 
@@ -143,7 +142,7 @@ layout in functions you didn't touch:
   compiled before, and source position (pasting a header in instead of including it changes code). So a function that
   differs only in registers may be right already: try it with different numbers of unused names before it, in the
   headers and between the file's globals, before changing it. `PAD_NAMES` (defs.h) declares such names for 1.00 and
-  Hellfire 1.01 ([BUILD_100.md](BUILD_100.md#name-padding)).
+  Hellfire 1.01.
 - A build that reuses the PCH and `vc50.pdb` can differ from a clean one. Compare clean builds.
 
 So: judge a change by the functions it touches, expect churn elsewhere, and don't chase flips in untouched

@@ -146,7 +146,7 @@ void SetupTownStores()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_FreeStoreMem, 0, 0, 1, 2)
+PAD_NAMES(stores_FreeStoreMem, 0, 0, 1, 5)
 #endif
 void FreeStoreMem()
 {
@@ -301,7 +301,7 @@ void DrawSSlider(int y1, int y2)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_DrawSTextHelp, 0, 0, d, 7)
+PAD_NAMES(stores_DrawSTextHelp, 0, 0, 0, e)
 #endif
 void DrawSTextHelp()
 {
@@ -605,6 +605,9 @@ void S_ScrollSPBuy(int idx)
 		stextsel = stextdown;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_S_StartSPBuy, 0, 0, 0, c)
+#endif
 BOOL S_StartSPBuy()
 {
 	int i;
@@ -825,7 +828,7 @@ BOOL SmithRepairOk(int i)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, a, 1)
+PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, 5, f)
 #endif
 static void AddStoreHoldRepair(ItemStruct *itm, int i)
 {
@@ -1746,7 +1749,7 @@ void DrawSText()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_STextESC, 0, 0, 0, b)
+PAD_NAMES(stores_STextESC, 0, 0, 0, a)
 #endif
 void STextESC()
 {
@@ -2053,7 +2056,7 @@ void TakePlrsMoney(int cost)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_SmithBuyItem, 0, 0, 1, 8)
+PAD_NAMES(stores_SmithBuyItem, 0, 0, 1, 5)
 #endif
 void SmithBuyItem()
 {
@@ -2237,6 +2240,9 @@ BOOL StoreGoldFit(int idx)
 	return numsqrs >= sz;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_PlaceStoreGold, 0, 0, 0, 9)
+#endif
 void PlaceStoreGold(int v)
 {
 	BOOL done;
@@ -2364,6 +2370,9 @@ void SmithRepairItem()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_S_SRepairEnter, 0, 0, 1, c)
+#endif
 void S_SRepairEnter()
 {
 	int idx;

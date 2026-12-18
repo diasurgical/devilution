@@ -15,7 +15,7 @@ PortalStruct portal[MAXPORTAL] ZERO;
 int portalindex ZERO;
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(portal_InitPortals, 0, 0, 0, a)
+PAD_NAMES(portal_InitPortals, 0, 0, 0, e)
 #endif
 void InitPortals()
 {

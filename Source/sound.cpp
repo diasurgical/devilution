@@ -302,7 +302,7 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(sound_sound_CreateSoundBuffer, 0, 0, 0, 1)
+PAD_NAMES(sound_sound_CreateSoundBuffer, 0, 0, 0, 4)
 #endif
 static void sound_CreateSoundBuffer(TSnd *sound_file)
 {

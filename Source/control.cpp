@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control, 0, 0, 0, 6)
+PAD_NAMES(control, 0, 0, 0, b)
 #endif
 
 /** unused */
@@ -280,7 +280,7 @@ BOOL talkbtndown[3];
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_DrawSpellCel, 0, 0, 0, a)
+PAD_NAMES(control_DrawSpellCel, 0, 0, 1, 1)
 #endif
 /**
  * Draw spell cell onto the back buffer.
@@ -642,6 +642,9 @@ void DrawSpellList()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_SetSpell, 0, 0, 7, 8)
+#endif
 void SetSpell()
 {
 	spselflag = FALSE;
@@ -1455,9 +1458,6 @@ void DrawCtrlBtns()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_DoSpeedBook, 0, 0, 0, 7)
-#endif
 /**
  * Draws the "Speed Book": the rows of known spells for quick-setting a spell that
  * show up when you click the spell slot at the control panel.
@@ -1756,6 +1756,9 @@ void CheckBtnUp()
 		gamemenu_off();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_FreeControlPan, 0, 0, b, 5)
+#endif
 void FreeControlPan()
 {
 	MemFreeDbg(pBtmBuff);
@@ -1825,9 +1828,6 @@ static void CPrintString(int y, const char *str, BOOL center, int lines)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_PrintInfo, 0, 0, 8, 5)
-#endif
 static void PrintInfo()
 {
 	int yo, lo, i;
@@ -2007,7 +2007,7 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_DrawChr, 0, 1, 4, 6)
+PAD_NAMES(control_DrawChr, 0, 0, 0, 1)
 #endif
 void DrawChr()
 {
@@ -2241,6 +2241,9 @@ void DrawChr()
 	ADD_PlrStringXY(143, 332, 174, chrstr, col);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_CheckLvlBtn, 0, 0, 2, a)
+#endif
 void CheckLvlBtn()
 {
 	if (!lvlbtndown && MouseX >= 40 + PANEL_LEFT && MouseX <= 81 + PANEL_LEFT && MouseY >= -39 + PANEL_TOP && MouseY <= -17 + PANEL_TOP)
@@ -2789,7 +2792,7 @@ static char *control_print_talk_msg(char *msg, int x, int y, int *nOffset, int c
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_DrawTalkPan, 0, 0, 5, 9)
+PAD_NAMES(control_DrawTalkPan, 0, 0, 7, 9)
 #endif
 void DrawTalkPan()
 {
@@ -2851,9 +2854,6 @@ void DrawTalkPan()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_control_check_talk_btn, 0, 0, 0, 3)
-#endif
 BOOL control_check_talk_btn()
 {
 	int i;

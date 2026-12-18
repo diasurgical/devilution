@@ -25,8 +25,8 @@ static CCritSect sgCrit;
 static BOOLEAN sgbGotPacketOK;
 static char sgbPacketCountdown;
 static char sgbSyncCountdown;
-static int sglGameClock = 0;
 static HANDLE sghThread = INVALID_HANDLE_VALUE;
+static int sglGameClock = 0;
 
 /* data */
 

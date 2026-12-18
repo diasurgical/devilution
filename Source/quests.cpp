@@ -3,10 +3,10 @@
  *
  * Implementation of functionality for handling quests.
  */
-#include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests, 0, 0, 1, e)
+int zzquests_pre_0(int); int zzquests_pre_1(int); int zzquests_pre_2(int); int zzquests_pre_3(int); int zzquests_pre_4(int); int zzquests_pre_5(int); int zzquests_pre_6(int); int zzquests_pre_7(int); int zzquests_pre_8(int); int zzquests_pre_9(int); int zzquests_pre_a(int); int zzquests_pre_b(int); int zzquests_pre_c(int); int zzquests_pre_d(int); int zzquests_pre_e(int); int zzquests_pre_f(int); int zzquests_pre_10(int); int zzquests_pre_11(int); int zzquests_pre_12(int); int zzquests_pre_13(int); int zzquests_pre_14(int); int zzquests_pre_15(int); int zzquests_pre_16(int); int zzquests_pre_17(int); int zzquests_pre_18(int); int zzquests_pre_19(int); int zzquests_pre_1a(int); int zzquests_pre_1b(int); int zzquests_pre_1c(int); int zzquests_pre_1d(int); int zzquests_pre_1e(int); int zzquests_pre_1f(int); int zzquests_pre_20(int);
 #endif
+#include "all.h"
 
 /** Contains the data related to each quest_id. */
 QuestData questlist[MAXQUESTS] = {
@@ -100,7 +100,7 @@ int qfade;
 BYTE *pQLogCel;
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests_InitQuests, 0, 0, 0, b)
+PAD_NAMES(quests_InitQuests, 0, 0, 0, 8)
 #endif
 void InitQuests()
 {
@@ -289,7 +289,7 @@ BOOL ForceQuests()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests_QuestStatus, 0, 0, 1, 7)
+PAD_NAMES(quests_QuestStatus, 0, 0, d, d)
 #endif
 BOOL QuestStatus(int i)
 {
@@ -635,7 +635,7 @@ void DrawSChamber(int q, int x, int y)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests_DrawLTBanner, 0, 0, 8, 6)
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 8, a)
 #endif
 void DrawLTBanner(int x, int y)
 {
@@ -692,9 +692,6 @@ void DrawBlind(int x, int y)
 	MemFreeDbg(setp);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests_DrawBlood, 0, 0, b, c)
-#endif
 void DrawBlood(int x, int y)
 {
 	int rw, i, j, rh;
@@ -722,6 +719,9 @@ void DrawBlood(int x, int y)
 	MemFreeDbg(setp);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_DRLG_CheckQuests, 0, 0, 0, 2)
+#endif
 void DRLG_CheckQuests(int x, int y)
 {
 	int i;

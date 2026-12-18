@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt, 0, 0, 0, a)
+PAD_NAMES(scrollrt, 0, 0, 0, 9)
 #endif
 
 // Line numbers of the error reports: SCROLLRT.CPP was 704 lines shorter above DoBlitScreen in 1.00,
@@ -130,7 +130,7 @@ void ClearCursor() // CODE_FIX: this was supposed to be in cursor.cpp
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 5, a)
+PAD_NAMES(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 1, d)
 #endif
 /**
  * @brief Remove the cursor from the back buffer
@@ -255,6 +255,9 @@ static void scrollrt_draw_cursor_item()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_DrawMissile, 0, 0, 0, d)
+#endif
 /**
  * @brief Render a missile sprites for a given tile
  * @param x dPiece coordinate
@@ -452,7 +455,7 @@ void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, B
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_DrawMonster, 0, 0, b, 5)
+PAD_NAMES(scrollrt_DrawMonster, 0, 0, 0, e)
 #endif
 /**
  * @brief Render a monster sprite
@@ -914,7 +917,7 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_DrawObject, 0, 0, 3, 4)
+PAD_NAMES(scrollrt_DrawObject, 0, 0, 9, d)
 #endif
 /**
  * @brief Render an object sprite
@@ -2013,7 +2016,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_lower_2, 0, 0, 4, c)
+PAD_NAMES(scrollrt_scrollrt_draw_lower_2, 0, 0, 1, 2)
 #endif
 /**
  * @brief Render a row of tile, checking for overdrawing on lower part of screen
@@ -2191,9 +2194,6 @@ static void scrollrt_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap,
 	gnPieceNum = lpi_old;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_dungeon, 0, 0, 2, e)
-#endif
 /**
  * @brief Render object sprites, skip offscreen parts for upper screen
  * @param pBuff where to render to with sx,sx already applied
@@ -2516,6 +2516,9 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_scrollrt_draw_upper, 0, 0, 3, 5)
+#endif
 /**
  * @brief Render a row of tile, checking for overdrawing on upper part of screen
  * @param x dPiece coordinate

@@ -522,7 +522,7 @@ BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13
 BYTE *L5pDunBuf ZERO;
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_PlaceDoor, 0, 2, 0, 8)
+PAD_NAMES(drlg_l1_DRLG_PlaceDoor, 0, 0, 0, 8)
 #endif
 static void DRLG_PlaceDoor(int x, int y)
 {
@@ -966,6 +966,9 @@ static void DRLG_L1Shadows()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_DRLG_PlaceMiniSet, 0, 0, 2, 1)
+#endif
 static int DRLG_PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int noquad, int ldir)
 {
 	int sx, sy, sw, sh, xx, yy, i, ii, numt, found, t;
@@ -1399,6 +1402,9 @@ void LoadPreL1Dungeon(const char *sFileName, int vx, int vy)
 	mem_free_dbg(pLevelMap);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_InitL5Dungeon, 0, 0, 0, 7)
+#endif
 static void InitL5Dungeon()
 {
 	int i, j;
@@ -1411,9 +1417,6 @@ static void InitL5Dungeon()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1_L5ClearFlags, 0, 0, 2, b)
-#endif
 static void L5ClearFlags()
 {
 	int i, j;
@@ -1452,6 +1455,9 @@ static BOOL L5checkRoom(int x, int y, int width, int height)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_L5roomGen, 0, 0, 0, 4)
+#endif
 static void L5roomGen(int x, int y, int w, int h, int dir)
 {
 	int xx, yy, ww, hh;
@@ -1668,9 +1674,6 @@ static void L5makeDmt()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1_L5HWallOk, 0, 3, 7, b)
-#endif
 static int L5HWallOk(int i, int j)
 {
 	int x;
@@ -1723,6 +1726,9 @@ static int L5VWallOk(int i, int j)
 		return -1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_L5HorizWall, 0, 0, 1, e)
+#endif
 static void L5HorizWall(int i, int j, char p, int dx)
 {
 	int xx;
@@ -2106,6 +2112,9 @@ static void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
 }
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_DRLG_L5Subs, 0, 0, 1, 5)
+#endif
 static void DRLG_L5Subs()
 {
 	int x, y, rv, i;
@@ -2176,6 +2185,9 @@ static void DRLG_L5SetRoom(int rx1, int ry1)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_L5FillChambers, 0, 0, 0, 8)
+#endif
 static void L5FillChambers()
 {
 	int c;
@@ -2645,7 +2657,7 @@ static void DRLG_L5CornerFix()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_L5, 0, 0, 0, 6)
+PAD_NAMES(drlg_l1_DRLG_L5, 0, 0, 0, 8)
 #endif
 static void DRLG_L5(int entry)
 {

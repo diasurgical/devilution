@@ -22,7 +22,7 @@ MissileData missiledata[] = {
 	{  MIS_TOWN,          &AddTown,                   &MI_Town,           TRUE,      1, MISR_MAGIC,     MFILE_PORTAL,    LS_SENTINEL, LS_ELEMENTL },
 	{  MIS_FLASH,         &AddFlash,                  &MI_Flash,          TRUE,      1, MISR_MAGIC,     MFILE_BLUEXFR,   LS_NOVA,     LS_ELECIMP1 },
 	{  MIS_FLASH2,        &AddFlash2,                 &MI_Flash2,         TRUE,      1, MISR_MAGIC,     MFILE_BLUEXBK,   -1,          -1          },
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 	{  MIS_MANASHIELD,    &AddManashield,             &MI_SetManashield,  TRUE,      1, MISR_MAGIC,     MFILE_MANASHLD,  LS_MSHIELD,  -1          },
 #else
 	{  MIS_MANASHIELD,    &AddManashield,             &MI_SetManashield,  FALSE,     1, MISR_MAGIC,     MFILE_MANASHLD,  LS_MSHIELD,  -1          },
@@ -44,11 +44,7 @@ MissileData missiledata[] = {
 	{  MIS_DOOMSERP,      NULL,                       NULL,               FALSE,     1, MISR_MAGIC,     MFILE_DOOM,      LS_DSERP,    -1          },
 	{  MIS_FIREWALLA,     &miss_null_1D,              &MI_Firewall,       TRUE,      2, MISR_FIRE,      MFILE_FIREWAL,   -1,          -1          },
 	{  MIS_STONE,         &AddStone,                  &MI_Stone,          FALSE,     1, MISR_MAGIC,     MFILE_NONE,      LS_SCURIMP,  -1          },
-#if defined(HELLFIRE) || VERSION >= 105
 	{  MIS_NULL_1F,       &miss_null_1F,              &MI_Dummy,          TRUE,      1, MISR_NONE,      MFILE_NONE,      -1,          -1          },
-#else
-	{  MIS_NULL_1F,       &AddBlodboil,               &MI_Dummy,          TRUE,      1, MISR_NONE,      MFILE_NONE,      -1,          -1          },
-#endif
 	{  MIS_INVISIBL,      NULL,                       NULL,               FALSE,     1, MISR_NONE,      MFILE_NONE,      LS_INVISIBL, -1          },
 	{  MIS_GOLEM,         &AddGolem,                  &MI_Golem,          FALSE,     1, MISR_NONE,      MFILE_NONE,      LS_GOLUM,    -1          },
 	{  MIS_ETHEREALIZE,   &AddEtherealize,            &MI_Etherealize,    TRUE,      1, MISR_NONE,      MFILE_ETHRSHLD,  LS_ETHEREAL, -1          },

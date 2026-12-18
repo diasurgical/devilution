@@ -48,7 +48,7 @@ const BYTE lfontkern[] = {
 void (*sgfnMenuUpdateFcn)(TMenuItem *);
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(gmenu_gmenu_print_text, 0, 0, 7, 5)
+PAD_NAMES(gmenu_gmenu_print_text, 0, 0, 1, 5)
 #endif
 static void gmenu_print_text(int x, int y, const char *pszStr)
 {
@@ -64,6 +64,9 @@ static void gmenu_print_text(int x, int y, const char *pszStr)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 1, a)
+#endif
 void gmenu_draw_pause()
 {
 	if (currlevel != 0)
@@ -171,9 +174,6 @@ static void gmenu_clear_buffer(int x, int y, DWORD width, int height)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(gmenu_gmenu_get_lfont, 0, 0, 0, 8)
-#endif
 static int gmenu_get_lfont(TMenuItem *pItem)
 {
 	int i;

@@ -8,7 +8,7 @@
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(player, 0, 0, 0, b)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player, 0, 0, 0, 2)
+PAD_NAMES(player, 0, 0, 1, 4)
 #endif
 
 /** Specifies the X-coordinate delta from the player start location in Tristram. */
@@ -270,6 +270,9 @@ static BYTE plr_gfx_bflag ZERO;
 #ifndef HELLFIRE
 static int plr_sframe_sizes ZERO;
 #endif
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_deathdelay, 0, 0, 0, 8)
+#endif
 int deathdelay ZERO;
 static int plr_dframeSizes ZERO;
 #ifdef HELLFIRE
@@ -328,7 +331,7 @@ const char *const ClassDirTbl[NUM_CLASSES] = {
 /* data */
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_SetPlayerGPtrs, 0, 0, 1, 6)
+PAD_NAMES(player_SetPlayerGPtrs, 0, 1, 2, a)
 #endif
 void SetPlayerGPtrs(BYTE *pData, BYTE **pAnim)
 {
@@ -467,9 +470,6 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_InitPlayerGFX, 0, 0, 6, 7)
-#endif
 void InitPlayerGFX(int pnum)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -1423,6 +1423,9 @@ void InitPlayer(int pnum, BOOL FirstTime)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_InitMultiView, 0, 0, 8, a)
+#endif
 void InitMultiView()
 {
 	if ((DWORD)myplr >= MAX_PLRS) {
@@ -1568,9 +1571,6 @@ void PlrDoTrans(int x, int y)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_SetPlayerOld, 0, 0, 4, 9)
-#endif
 void SetPlayerOld(int pnum)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -1649,9 +1649,6 @@ void StartWalkStand(int pnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PM_ChangeLightOff, 0, 0, 4, 2)
-#endif
 void PM_ChangeLightOff(int pnum)
 {
 	int x, y;
@@ -1805,7 +1802,7 @@ void StartWalk(int pnum, int xvel, int yvel, int xadd, int yadd, int EndDir, int
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_StartWalk2, 0, 0, 2, b)
+PAD_NAMES(player_StartWalk2, 0, 0, b, 0)
 #endif
 /**
  * @brief Starting a move action towards SW, S, or SE
@@ -2113,6 +2110,9 @@ void FixPlrWalkTags(int pnum)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_RemovePlrFromMap, 0, 0, e, 6)
+#endif
 void RemovePlrFromMap(int pnum)
 {
 	int x, y;
@@ -2197,9 +2197,6 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit)
 	SetPlayerOld(pnum);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_RespawnDeadItem, 0, 0, 0, 7)
-#endif
 void RespawnDeadItem(ItemStruct *itm, int x, int y)
 {
 	int ii;
@@ -2636,7 +2633,7 @@ void RemovePlrMissiles(int pnum)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_InitLevelChange, 0, 0, 0, 8)
+PAD_NAMES(player_InitLevelChange, 0, 0, 0, a)
 #endif
 void InitLevelChange(int pnum)
 {
@@ -2707,9 +2704,6 @@ void StartNewLvl(int pnum, int fom, int lvl)
 		}
 	}
 }
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_RestartTownLvl, 0, 0, 1, 8)
-#endif
 void RestartTownLvl(int pnum)
 {
 	InitLevelChange(pnum);
@@ -2835,7 +2829,7 @@ BOOL PM_DoWalk(int pnum)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PM_DoWalk2, 0, 0, 1, e)
+PAD_NAMES(player_PM_DoWalk2, 0, 0, 7, c)
 #endif
 /**
  * @brief Movement towards SW, S, and SE
@@ -3085,9 +3079,6 @@ BOOL WeaponDur(int pnum, int durrnd)
 	return FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PlrHitMonst, 0, 0, 1, f)
-#endif
 BOOL PlrHitMonst(int pnum, int m)
 {
 	int hit, unused;
@@ -3795,9 +3786,6 @@ void ShieldDur(int pnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PM_DoBlock, 0, 0, 0, 4)
-#endif
 BOOL PM_DoBlock(int pnum)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -4014,7 +4002,7 @@ BOOL PM_DoDeath(int pnum)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PM_DoNewLvl, 0, 0, 5, 2)
+PAD_NAMES(player_PM_DoNewLvl, 0, 0, a, b)
 #endif
 BOOL PM_DoNewLvl(int pnum)
 {
@@ -4348,7 +4336,7 @@ void CheckNewPath(int pnum)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_PlrDeathModeOK, 0, 0, 0, b)
+PAD_NAMES(player_PlrDeathModeOK, 0, 0, 9, 4)
 #endif
 BOOL PlrDeathModeOK(int p)
 {
@@ -4938,7 +4926,7 @@ void SyncPlrAnim(int pnum)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_SyncInitPlrPos, 0, 0, 2, 0)
+PAD_NAMES(player_SyncInitPlrPos, 0, 0, 4, 3)
 #endif
 void SyncInitPlrPos(int pnum)
 {
@@ -5176,7 +5164,7 @@ void ModifyPlrDex(int p, int l)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_ModifyPlrVit, 0, 0, 3, 5)
+PAD_NAMES(player_ModifyPlrVit, 0, 0, 1, e)
 #endif
 void ModifyPlrVit(int p, int l)
 {

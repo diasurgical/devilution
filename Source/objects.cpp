@@ -262,7 +262,7 @@ static int numobjfiles = 0;
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_InitObjectGFX, 0, 0, 0, b)
+PAD_NAMES(objects_InitObjectGFX, 0, 0, 0, d)
 #endif
 void InitObjectGFX()
 {
@@ -399,6 +399,9 @@ void InitRndLocObj(int min, int max, int objtype)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_InitRndLocBigObj, 0, 0, 0, e)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -430,9 +433,6 @@ void InitRndLocBigObj(int min, int max, int objtype)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_InitRndLocObj5x5, 0, 0, 9, 4)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -506,6 +506,9 @@ void ClrAllObjects()
 	leverid = 1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_AddTortures, 0, 0, 0, b)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -774,6 +777,9 @@ void AddL2Objs(int x1, int y1, int x2, int y2)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_AddL3Objs, 0, 0, 0, 6)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -792,6 +798,9 @@ void AddL3Objs(int x1, int y1, int x2, int y2)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_TorchLocOK, 0, 0, 0, f)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -830,9 +839,6 @@ void AddL2Torches()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_WallTrapLocOk, 0, 0, 0, f)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -973,7 +979,7 @@ void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, i
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_LoadMapObjs, 0, 0, 5, 5)
+PAD_NAMES(objects_LoadMapObjs, 0, 0, 0, d)
 #endif
 #ifdef HELLFIRE
 static
@@ -1176,7 +1182,7 @@ void AddHookedBodies(int freq)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_AddL4Goodies, 0, 0, 2, 3)
+PAD_NAMES(objects_AddL4Goodies, 0, 0, 0, 3)
 #endif
 #ifdef HELLFIRE
 static
@@ -1467,9 +1473,6 @@ void SetMapObjects(BYTE *pMap, int startx, int starty)
 	InitObjFlag = FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_DeleteObject_, 0, 0, 1, 4)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1613,6 +1616,9 @@ void AddChest(int i, int t)
 	object[i]._oVar2 = random_(147, 8);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_AddL2Door, 0, 0, 4, b)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -2304,7 +2310,7 @@ void Obj_Light(int i, int lr)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_Obj_Circle, 0, 0, 4, a)
+PAD_NAMES(objects_Obj_Circle, 0, 0, 1, 7)
 #endif
 void Obj_Circle(int i)
 {
@@ -2408,6 +2414,9 @@ void ActivateTrapLine(int ttype, int tid)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_Obj_FlameTrap, 0, 0, 1, 3)
+#endif
 void Obj_FlameTrap(int i)
 {
 	int x, y;
@@ -2560,9 +2569,6 @@ void Obj_BCrossDamage(int i)
 	drawhpflag = TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_ProcessObjects, 0, 0, 0, a)
-#endif
 void ProcessObjects()
 {
 	int oi;
@@ -3143,7 +3149,7 @@ void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_OperateL2RDoor, 0, 0, 0, 3)
+PAD_NAMES(objects_OperateL2RDoor, 0, 0, 0, 9)
 #endif
 #ifdef HELLFIRE
 static
@@ -3340,9 +3346,6 @@ void OperateL3LDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_MonstCheckDoors, 0, 0, 0, f)
-#endif
 void MonstCheckDoors(int m)
 {
 	int i, oi;
@@ -3435,9 +3438,6 @@ void ObjChangeMapResync(int x1, int y1, int x2, int y2)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_OperateL1Door, 0, 0, 1, 3)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -3496,6 +3496,9 @@ void OperateLever(int pnum, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateBook, 0, 0, 2, 8)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -3732,6 +3735,9 @@ void OperateChest(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateMushPatch, 0, 0, 0, 5)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -3965,7 +3971,7 @@ void OperateL2Door(int pnum, int i, DIABOOL sendflag)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_OperateL3Door, 0, 0, 1, 1)
+PAD_NAMES(objects_OperateL3Door, 0, 0, 3, 2)
 #endif
 #ifdef HELLFIRE
 static
@@ -4067,6 +4073,9 @@ int ItemMiscIdIdx(int imiscid)
 	return i;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateShrine, 0, 0, 1, b)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -4076,10 +4085,10 @@ void OperateShrine(int pnum, int i, int sType)
 	unsigned __int64 spell;
 	int v3;
 	DWORD t;
-	int j, v1, v2, cnt;
+	int j, v1, cnt;
 	unsigned __int64 spells;
 	DWORD lv;
-	int r, xx;
+	int v2, r, xx;
 
 	if (dropGoldFlag) {
 		dropGoldFlag = FALSE;
@@ -4871,6 +4880,9 @@ void OperateShrine(int pnum, int i, int sType)
 		NetSendCmdParam2(FALSE, CMD_PLROPOBJ, pnum, i);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateSkelBook, 0, 0, 0, 6)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -4894,9 +4906,6 @@ void OperateSkelBook(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_OperateBookCase, 0, 0, 8, 3)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -4926,6 +4935,9 @@ void OperateBookCase(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateDecap, 0, 0, 0, c)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -4944,7 +4956,7 @@ void OperateDecap(int pnum, int i, DIABOOL sendmsg)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_OperateArmorStand, 0, 0, 8, 4)
+PAD_NAMES(objects_OperateArmorStand, 0, 0, 3, d)
 #endif
 #ifdef HELLFIRE
 static
@@ -5231,6 +5243,9 @@ void OperateStoryBook(int pnum, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateLazStand, 0, 0, 0, 7)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -5247,6 +5262,9 @@ void OperateLazStand(int pnum, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_OperateObject, 0, 0, 0, c)
+#endif
 void OperateObject(int pnum, int i, BOOL TeleFlag)
 {
 	DIABOOL sendmsg;
@@ -5402,6 +5420,9 @@ void SyncOpL1Door(int pnum, int cmd, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_SyncOpL2Door, 0, 0, 0, 9)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -5427,9 +5448,6 @@ void SyncOpL2Door(int pnum, int cmd, int i)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_SyncOpL3Door, 0, 1, f, c)
-#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -5455,6 +5473,9 @@ void SyncOpL3Door(int pnum, int cmd, int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(objects_SyncOpObject, 0, 0, 5, 3)
+#endif
 void SyncOpObject(int pnum, int cmd, int i)
 {
 	assert((DWORD)i < MAXOBJECTS);
@@ -5668,7 +5689,7 @@ void BreakBarrel(int pnum, int i, int dam, BOOL forcebreak, BOOL sendmsg)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_BreakObject, 0, 0, 8, 4)
+PAD_NAMES(objects_BreakObject, 0, 0, 0, 9)
 #endif
 void BreakObject(int pnum, int oi)
 {

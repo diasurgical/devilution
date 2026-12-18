@@ -14,7 +14,7 @@ DeadStruct dead[MAXDEAD] ZERO;
 int stonendx ZERO;
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(dead_InitDead, 0, 0, 0, 5)
+PAD_NAMES(dead_InitDead, 0, 0, 0, 7)
 #endif
 void InitDead()
 {

@@ -135,6 +135,9 @@ int MouseY;
 
 /* rdata */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_diablo_parse_flags, 0, 0, 0, 3)
+#endif
 static void diablo_parse_flags(char *args)
 {
 	char c;
@@ -677,7 +680,7 @@ static void diablo_write_crash_log(PEXCEPTION_POINTERS pExc)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(diablo_diablo_TopLevelExceptionFilter, 0, 0, 0, 5)
+PAD_NAMES(diablo_diablo_TopLevelExceptionFilter, 0, 0, 0, 7)
 #endif
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 {
@@ -1807,6 +1810,9 @@ static void PressChar(WPARAM vkey)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_DisableInputWndProc, 0, 0, 1, 9)
+#endif
 LRESULT CALLBACK DisableInputWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {
@@ -1851,9 +1857,6 @@ LRESULT CALLBACK DisableInputWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM
 	return MainWndProc(hWnd, uMsg, wParam, lParam);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(diablo_GM_Game, 0, 0, 1, 7)
-#endif
 LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {

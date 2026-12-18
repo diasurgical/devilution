@@ -220,6 +220,20 @@ else
 	LINKFLAGS += /LIBPATH:$(VC5_LIB_DIR)
 endif
 
+# LINK 4.20 uses MSVCRT40.DLL's qsort for the import tables. Use the standalone ANSI
+# runtime when available, leaving the compiler and the other versions on their usual runtime.
+ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
+MSVCRT40_DIR ?= $(VC42_DIR)/REDIST/ANSI
+ifneq ($(wildcard $(MSVCRT40_DIR)/MSVCRT40.DLL),)
+LINK_DEPS = vc42link/link.exe
+ifeq ($(OS),Windows_NT)
+VC_LINK = $(LINK_DEPS)
+else
+VC_LINK = WINEDLLOVERRIDES=msvcrt40=n wine $(LINK_DEPS)
+endif
+endif
+endif
+
 # LINK 5.10 sorts with qsort from MSVCRT.DLL, and qsort is not stable: Wine's own msvcrt uses another
 # algorithm, so under Wine the import tables (and which copy identical-code folding keeps) come out
 # differently than on Windows. Set MSVCRT_DIR to a directory holding Visual C++ 5.0's MSVCRT.DLL
@@ -344,15 +358,16 @@ ifeq ($(HELLFIRE),1)
 LINK_INPUTS = diablo.res $(sort $(OBJS)) $(SYS_LIBS) $(UI_LIB) $(PKWARE) $(STORM_LIB)
 else ifeq ($(VERSION)$(SPAWN),100)
 # 1.00 links the objects in the order of retail's code (each object's functions together) and data (the
-# objects without code where their tables are; fault, logging, msgcmd and restrict add nothing), render.obj
+# objects without code where their tables are; fault, logging and msgcmd add nothing), render.obj
 # last, and the system libraries before Storm and DiabloUI (retail's import directory)
 OBJS_100 = engine pfile diablo portal drlg_l4 minitext appfat setmaps spells debug sync monster error player \
 	quests inv drlg_l3 sound track themes interfac gmenu codec trigs towners movie automap objects path effects \
 	cursor encrypt drlg_l2 stores sha lighting mainmenu tmsg loadsave capture missiles monstdat msg init palette \
 	plrmsg dx gamemenu drlg_l1 spelldat multi mpqapi gendung objdat wave town control pack nthread items help \
-	misdat dthread scrollrt itemdat textdat dead doom fault logging msgcmd restrict
+	misdat dthread scrollrt itemdat textdat dead doom fault logging msgcmd
 OBJS_100 := $(OBJS_100:%=Source/%.obj)
-LINK_INPUTS = $(OBJS_100) diablo.res $(filter-out $(OBJS_100),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
+# Even though LINK discards the restriction checks, their GetVersionExA import changes the thunk sort.
+LINK_INPUTS = $(OBJS_100) diablo.res $(filter-out Source/restrict.obj $(OBJS_100),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
 else ifeq ($(VERSION),104)
 # 1.04: the same, in an order of its own
 OBJS_104 = spelldat plrmsg sync setmaps monster msg mpqapi gendung objdat drlg_l3 inv control nthread towners path \
@@ -370,6 +385,11 @@ Diablo.exe: main_files diablo.res $(if $(RENDER_ASM),Source/render.obj) $(UI_LIB
 	$(VC_LINK) /OUT:$@ $(LINKFLAGS) $(LINK_INPUTS)
 	$(STAMP_CMD)
 
+vc42link/link.exe: $(VC42_BIN_DIR)/LINK.EXE $(MSVCRT40_DIR)/MSVCRT40.DLL
+	mkdir -p $(@D)
+	cp $(VC42_BIN_DIR)/MSPDB41.DLL $(VC42_BIN_DIR)/CVTRES.EXE $(VC42_BIN_DIR)/CVTRES.ERR $(MSVCRT40_DIR)/MSVCRT40.DLL $(@D)/
+	cp $< $@
+
 vc5link/link.exe:
 	mkdir -p vc5link
 	cp $(VC5_BIN_DIR)/LINK.EXE vc5link/link.exe
@@ -381,10 +401,11 @@ vc42lib/%/storm.lib: 3rdParty/Storm/Source/storm.cpp 3rdParty/Storm/Source/storm
 	$(CL42) /nologo /c /O1 /MT /Dbool=BOOL /D "VERSION=$*" /I $(VC42_INC_DIR) /Fovc42lib/$*/storm.obj 3rdParty/Storm/Source/storm.cpp
 	$(VC42_LINK) vc42lib/$*/storm.obj /nologo /dll /machine:I386 /LIBPATH:$(VC42_LIB_DIR) /def:3rdParty/Storm/Source/storm.def /out:vc42lib/$*/storm.dll
 
-# 1.00-1.04's, from the same stub: storm.dll in lower case, exported by name (n) or by ordinal (l)
-vc42lib/%/stormn.lib: vc42lib/%/storm.lib
-	sed -e 's/^LIBRARY *"Storm"/LIBRARY "storm"/' -e 's/@[0-9]* *NONAME//' 3rdParty/Storm/Source/storm.def >vc42lib/$*/stormn.def
-	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:vc42lib/$*/stormn.def /out:$@ vc42lib/$*/storm.obj
+# 1.00 and 1.02 import by name. The hints index the complete export list of their storm.dll.
+vc42lib/%/stormn.lib: vc42lib/%/storm.lib 3rdParty/Storm/Source/storm_old.def
+	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:3rdParty/Storm/Source/storm_old.def /out:$@ vc42lib/$*/storm.obj
+
+# 1.03 and 1.04 import by ordinal, with the DLL name in lower case.
 vc42lib/%/storml.lib: vc42lib/%/storm.lib
 	sed 's/^LIBRARY *"Storm"/LIBRARY "storm"/' 3rdParty/Storm/Source/storm.def >vc42lib/$*/storml.def
 	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:vc42lib/$*/storml.def /out:$@ vc42lib/$*/storm.obj
@@ -436,8 +457,24 @@ DiabloUI/hellfrui100.lib: DiabloUI/hellfrui.cpp DiabloUI/hellfrui.def DiabloUI/d
 	make -C 3rdParty/PKWare
 
 # compiles all main source files with once compiler call
+# Diablo 1.00: one call per file, for the files' own PAD_PRE (written by private/padsweep/pads.py); the
+# compiler state carries over through the PCH and PDB, so the code is the same as from one call
+# pads.py: the 1.00 build's PAD_PRE per file (Source/padpre.h)
+PADPRE_automap = /D "PAD_PRE=98"
+PADPRE_control = /D "PAD_PRE=11"
+PADPRE_drlg_l4 = /D "PAD_PRE=12"
+PADPRE_lighting = /D "PAD_PRE=62"
+PADPRE_missiles = /D "PAD_PRE=15"
+PADPRE_player = /D "PAD_PRE=58"
+PADPRE_town = /D "PAD_PRE=192"
+PADPRE_track = /D "PAD_PRE=60"
+# pads.py end
 main_files:
+ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
+	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PADPRE_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
+else
 	$(CL) $(CFLAGS) /FoSource/ $(CC_SRC)
+endif
 ifneq ($(HELLFIRE),1)
 # 1.09b: appfat.obj was compiled with Diablo.pch already present (its static initialiser comes first)
 	$(CL) $(CFLAGS) /FoSource/ Source/appfat.cpp
@@ -471,6 +508,6 @@ clean:
 	make -C DiabloUI clean
 	make -C 3rdParty/Storm clean
 	make -C 3rdParty/PKWare clean
-	$(RM) -r vc5link vc42lib vc50lib vc5lib Diablo.map diablo.res
+	$(RM) -r vc5link vc42link vc42lib vc50lib vc5lib Diablo.map diablo.res
 
 .PHONY: clean all

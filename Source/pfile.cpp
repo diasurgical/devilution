@@ -34,7 +34,7 @@ BOOL gbLoadGame = 0;
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(pfile_pfile_check_available_space, 0, 0, 1, 1)
+PAD_NAMES(pfile_pfile_check_available_space, 0, 0, 0, 3)
 #endif
 static void pfile_check_available_space(char *pszDir)
 {
@@ -208,6 +208,9 @@ static BOOL __stdcall pfile_get_file_name(DWORD lvl, char *dst)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pfile_pfile_read_hero, 0, 0, 1, 5)
+#endif
 static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 {
 	HANDLE file;
@@ -671,6 +674,9 @@ BOOL __stdcall pfile_ui_set_hero_infos(BOOL(__stdcall *ui_add_hero_info)(_uihero
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pfile_pfile_ui_set_class_stats, 0, 0, 0, c)
+#endif
 BOOL __stdcall pfile_ui_set_class_stats(unsigned int player_class_nr, _uidefaultstats *class_stats)
 {
 	int c;
@@ -764,9 +770,6 @@ void pfile_read_player_from_save()
 	pfile_SFileCloseArchive(archive);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(pfile_GetTempLevelNames, 0, 0, 0, 6)
-#endif
 void GetTempLevelNames(char *szTemp)
 {
 	// BUGFIX: function call has no purpose

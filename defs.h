@@ -317,7 +317,13 @@
 #undef assert
 
 #ifndef _DEBUG
+// A bare expression: VC4.2 drops it where it has no side effect, a cast to void stays in its way.
+// VC5 warns about one (C4552), and Hellfire needs the cast
+#if !defined(HELLFIRE) && VERSION < 105
+#define assert(exp) (exp)
+#else
 #define assert(exp) ((void)(exp))
+#endif
 #else
 #define assert(exp) (void)((exp) || (assert_fail(__LINE__, __FILE__, #exp), 0))
 #endif

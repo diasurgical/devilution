@@ -3,9 +3,12 @@
  *
  * Implementation of the catacombs level generation algorithms.
  */
+#if !defined(SPAWN) && VERSION == 100
+int zzdrlg_l2_pre_0(int);
+#endif
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2, 0, 0, 0, 2)
+PAD_NAMES(drlg_l2, 0, 0, 1, c)
 #endif
 
 /** unused */
@@ -1627,7 +1630,7 @@ int Patterns[100][10] = {
 };
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2_DRLG_L2PlaceMiniSet, 0, 0, 1, 1)
+PAD_NAMES(drlg_l2_DRLG_L2PlaceMiniSet, 0, 0, 1, 8)
 #endif
 static BOOL DRLG_L2PlaceMiniSet(BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int ldir)
 {
@@ -1767,9 +1770,6 @@ static void DRLG_L2PlaceRndSet(BYTE *miniset, int rndper)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2_DRLG_L2Subs, 0, 0, 1, c)
-#endif
 static void DRLG_L2Subs()
 {
 	int x, y, i, j, k, rv;
@@ -1808,9 +1808,6 @@ static void DRLG_L2Subs()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2_DRLG_L2Shadows, 0, 0, a, 3)
-#endif
 static void DRLG_L2Shadows()
 {
 	int x, y, i;
@@ -1866,6 +1863,9 @@ void InitDungeon()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l2_DRLG_LoadL2SP, 0, 0, 0, 2)
+#endif
 static void DRLG_LoadL2SP()
 {
 	setloadflag = FALSE;
@@ -1935,7 +1935,7 @@ static void DefineRoom(int nX1, int nY1, int nX2, int nY2, BOOL ForceHW)
 			/// BUGFIX: Should loop j between nY1 and nY2 instead of always using nY1.
 			while (i < nY2) {
 				dflags[i][nY1] |= DLRG_PROTECTED;
-				assert(i < nX2); // not in the debug build, but needed to match 1.00
+				(void)(i < nX2); // a dead compare
 				i++;
 			}
 		}
@@ -1943,7 +1943,7 @@ static void DefineRoom(int nX1, int nY1, int nX2, int nY2, BOOL ForceHW)
 	for (i = nX1 + 1; i <= nX2 - 1; i++) {
 		predungeon[i][nY1] = 35;
 		predungeon[i][nY2] = 35;
-		assert(i < nX2); // same here
+		(void)(i < nX2); // a dead compare
 	}
 	nY2--;
 #if !defined(HELLFIRE) && VERSION < 105
@@ -2479,7 +2479,7 @@ static void DL2_DrawRoom(int x1, int y1, int x2, int y2)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l2_DL2_KnockWalls, 0, 0, 3, e)
+PAD_NAMES(drlg_l2_DL2_KnockWalls, 0, 0, d, 9)
 #endif
 static void DL2_KnockWalls(int x1, int y1, int x2, int y2)
 {

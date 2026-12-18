@@ -689,6 +689,9 @@ static BOOL CALLBACK FuncDlg(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(appfat_ErrDlg, 0, 0, 0, 1)
+#endif
 /**
  * @brief Terminates the game and displays an error dialog box based on the given dialog_id.
  */

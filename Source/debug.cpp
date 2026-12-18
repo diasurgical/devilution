@@ -38,7 +38,7 @@ char dflagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(debug_LoadDebugGFX, 0, 0, 0, a)
+PAD_NAMES(debug_LoadDebugGFX, 0, 0, 0, b)
 #endif
 void LoadDebugGFX()
 {

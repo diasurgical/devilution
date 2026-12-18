@@ -7,7 +7,7 @@
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(drlg_l4, 0, 0, 0, 7)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4, 0, 0, 0, 2)
+PAD_NAMES(drlg_l4, 0, 0, 0, 7)
 #endif
 
 int diabquad1x;
@@ -88,9 +88,6 @@ const BYTE L4DSTAIRS[] = {
 	0,  0,  0,  0, 0,
 	// clang-format on
 };
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4PENTA, 0, 0, 0, 4)
-#endif
 /** Miniset: Pentagram. */
 const BYTE L4PENTA[] = {
 	// clang-format off
@@ -147,7 +144,7 @@ const BYTE L4BTYPES[140] = {
 };
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_DRLG_L4Shadows, 0, 0, 2, b)
+PAD_NAMES(drlg_l4_DRLG_L4Shadows, 0, 0, 1, 2)
 #endif
 static void DRLG_L4Shadows()
 {
@@ -457,7 +454,7 @@ static void L4VertWall(int i, int j, int dy)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4AddWall, 0, 0, 1, b)
+PAD_NAMES(drlg_l4_L4AddWall, 0, 0, 1, c)
 #endif
 static void L4AddWall()
 {
@@ -1206,6 +1203,9 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4firstRoom, 0, 0, 0, c)
+#endif
 static void L4firstRoom()
 {
 	int w, h, xmin, xmax, rndx, tx, x, ymin, ymax, rndy, ty, y;
@@ -1266,6 +1266,9 @@ static void L4firstRoom()
 	L4roomGen(x, y, w, h, random_(0, 2));
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4SaveQuads, 0, 0, 1, 7)
+#endif
 void L4SaveQuads()
 {
 	int i, j, x, y;
@@ -1433,9 +1436,6 @@ static BOOL DRLG_L4PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx,
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_DRLG_L4FTVR, 0, 0, 4, 6)
-#endif
 static void DRLG_L4FTVR(int i, int j, int x, int y, int d)
 {
 	if (dTransVal[x][y] != 0 || dungeon[i][j] != 6) {
@@ -1483,9 +1483,6 @@ static void DRLG_L4FTVR(int i, int j, int x, int y, int d)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_DRLG_L4FloodTVal, 0, 0, 1, b)
-#endif
 static void DRLG_L4FloodTVal()
 {
 	int i, j, xx, yy;

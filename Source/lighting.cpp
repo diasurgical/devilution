@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting, 0, 0, 1, b)
+PAD_NAMES(lighting, 0, 0, 1, 4)
 #endif
 
 #if VERSION < 102
@@ -494,38 +494,38 @@ BOOL lightflag = 0;
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_RotateRadius, 0, 0, 4, 1)
+PAD_NAMES(lighting_RotateRadius, 0, 0, 6, 2)
 #endif
-void RotateRadius(int *x, int *y, int *dx, int *dy, int *lx, int *ly, int *bx, int *by)
+void RotateRadius(int &x, int &y, int &dx, int &dy, int &lx, int &ly, int &bx, int &by)
 {
 	int swap;
 
-	*bx = 0;
-	*by = 0;
+	bx = 0;
+	by = 0;
 
-	swap = *dx;
-	*dx = 7 - *dy;
-	*dy = swap;
-	swap = *lx;
-	*lx = 7 - *ly;
-	*ly = swap;
+	swap = dx;
+	dx = 7 - dy;
+	dy = swap;
+	swap = lx;
+	lx = 7 - ly;
+	ly = swap;
 
-	*x = *dx - *lx;
-	*y = *dy - *ly;
+	x = dx - lx;
+	y = dy - ly;
 
-	if (*x < 0) {
-		*x += 8;
-		*bx = 1;
+	if (x < 0) {
+		x += 8;
+		bx = 1;
 	}
-	if (*y < 0) {
-		*y += 8;
-		*by = 1;
+	if (y < 0) {
+		y += 8;
+		by = 1;
 	}
 }
 
 void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 {
-	int dist_y, max_y, v, temp_x, xoff, mult, y, dist_x, x, block_x, max_x, min_x, min_y, light_y, yoff, radius_block, temp_y, light_x, block_y;
+	int unused, radius_block, max_x, v, mult, temp_x, temp_y, yoff, dist_y, x, block_x, y, block_y, min_x, max_y, light_y, dist_x, xoff, min_y, light_x;
 
 	xoff = 0;
 	yoff = 0;
@@ -601,7 +601,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 			}
 		}
 	}
-	RotateRadius(&xoff, &yoff, &dist_x, &dist_y, &light_x, &light_y, &block_x, &block_y);
+	RotateRadius(xoff, yoff, dist_x, dist_y, light_x, light_y, block_x, block_y);
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < max_y; y++) {
 		for (x = 1; x < max_x; x++) {
@@ -618,7 +618,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 			}
 		}
 	}
-	RotateRadius(&xoff, &yoff, &dist_x, &dist_y, &light_x, &light_y, &block_x, &block_y);
+	RotateRadius(xoff, yoff, dist_x, dist_y, light_x, light_y, block_x, block_y);
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < max_y; y++) {
 		for (x = 1; x < min_x; x++) {
@@ -635,7 +635,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 			}
 		}
 	}
-	RotateRadius(&xoff, &yoff, &dist_x, &dist_y, &light_x, &light_y, &block_x, &block_y);
+	RotateRadius(xoff, yoff, dist_x, dist_y, light_x, light_y, block_x, block_y);
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < min_y; y++) {
 		for (x = 1; x < min_x; x++) {
@@ -654,6 +654,9 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_DoUnLight, 0, 0, 6, 9)
+#endif
 void DoUnLight(int nXPos, int nYPos, int nRadius)
 {
 	int x, y, min_x, max_x, min_y, max_y;
@@ -688,7 +691,7 @@ void DoUnLight(int nXPos, int nYPos, int nRadius)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_DoUnVision, 0, 0, 4, 5)
+PAD_NAMES(lighting_DoUnVision, 0, 0, 2, 4)
 #endif
 void DoUnVision(int nXPos, int nYPos, int nRadius)
 {
@@ -809,7 +812,7 @@ void DoVision(int nXPos, int nYPos, int nRadius, BOOL doautomap, BOOL visible)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_FreeLightTable, 0, 3, 7, 4)
+PAD_NAMES(lighting_FreeLightTable, 0, 0, 9, 5)
 #endif
 void FreeLightTable()
 {

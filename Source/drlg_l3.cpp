@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l3, 0, 0, 0, 1)
+PAD_NAMES(drlg_l3, 0, 0, 0, 2)
 #endif
 
 /** unused */

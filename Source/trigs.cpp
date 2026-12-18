@@ -5,12 +5,9 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(trigs, 0, 0, 1, a)
+PAD_NAMES(trigs, 0, 0, 1, b)
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(trigs_TownDownList, 0, 0, 1, a)
-#endif
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the cathedral from town. */
 int TownDownList[] = { 716, 715, 719, 720, 721, 723, 724, 725, 726, 727, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the catacombs from town. */
@@ -41,6 +38,9 @@ int L4UpList[] = { 82, 83, 90, -1 };
 int L4DownList[] = { 120, 130, 131, 132, 133, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading up to town from hell. */
 int L4TWarpUpList[] = { 421, 422, 429, -1 };
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(trigs_L4PentaList, 0, 0, 1, a)
+#endif
 /** Specifies the dungeon piece IDs which constitute stairways leading down to Diablo from hell. */
 int L4PentaList[] = { 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, -1 };
 BOOL townwarps[3] ZERO;

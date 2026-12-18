@@ -257,26 +257,30 @@ static void SwapTile(int f1, int f2)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(gendung_SortTiles, 0, 0, 1, f)
+PAD_NAMES(gendung_SortTiles, 0, 0, 0, 9)
 #endif
 static void SortTiles(int frames)
 {
-	int i;
+	int i, n;
 	BOOL doneflag;
 
+	n = frames;
 	doneflag = FALSE;
-	while (frames > 0 && !doneflag) {
+	while (n > 0 && !doneflag) {
 		doneflag = TRUE;
-		for (i = 0; i < frames; i++) {
+		for (i = 0; i < n; i++) {
 			if (lvlframeRefs[i] < lvlframeRefs[i + 1]) {
 				SwapTile(i, i + 1);
 				doneflag = FALSE;
 			}
 		}
-		frames--;
+		n--;
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_MakeSpeedCels, 0, 0, 1, 5)
+#endif
 void MakeSpeedCels()
 {
 	int t, j;
@@ -924,6 +928,9 @@ void DrawDungMap(BYTE bFloor)
 }
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_DRLG_WillThemeRoomFit, 0, 0, 0, 1)
+#endif
 BOOL DRLG_WillThemeRoomFit(int floor, int x, int y, int minSize, int maxSize, int *width, int *height)
 {
 	BOOL yFlag;

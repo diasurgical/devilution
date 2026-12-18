@@ -28,7 +28,7 @@ BYTE gbBufferMsgs = 0;
 int dwRecCount ZERO;
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_msg_get_next_packet, 0, 0, 1, 5)
+PAD_NAMES(msg_msg_get_next_packet, 0, 0, 0, 1)
 #endif
 static void msg_get_next_packet()
 {
@@ -115,6 +115,9 @@ void msg_send_drop_pkt(int pnum, int reason)
 	msg_send_packet(pnum, &cmd, sizeof(cmd));
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_msg_wait_for_turns, 0, 0, 0, a)
+#endif
 static int msg_wait_for_turns()
 {
 	BOOL received;
@@ -231,6 +234,9 @@ static BYTE *DeltaExportItem(BYTE *dst, TCmdPItem *src)
 	return dst;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_DeltaImportItem, 0, 0, 1, 8)
+#endif
 static BYTE *DeltaImportItem(BYTE *src, TCmdPItem *dst)
 {
 	for (int i = 0; i < MAXITEMS; i++, dst++) {
@@ -385,9 +391,6 @@ static int msg_comp_level(BYTE *buffer, BYTE *end)
 	return pkSize + 1;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_DeltaExportData, 0, 0, 4, 4)
-#endif
 // DeltaSendAllLevels
 void DeltaExportData(int pnum)
 {
@@ -412,6 +415,9 @@ void DeltaExportData(int pnum)
 	dthread_send_delta(pnum, CMD_DLEVEL_END, &src, 1);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_DeltaImportData, 0, 0, 0, d)
+#endif
 static void DeltaImportData(BYTE cmd, DWORD recv_offset)
 {
 	if (sgRcvBuf[0] != 0)
@@ -586,7 +592,7 @@ void delta_leave_sync(BYTE bLevel)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_delta_sync_object, 0, 0, 4, c)
+PAD_NAMES(msg_delta_sync_object, 0, 0, 1, 1)
 #endif
 static void delta_sync_object(int oi, BYTE bCmd, BYTE bLevel)
 {
@@ -709,7 +715,7 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_delta_portal_inited, 0, 0, 0, f)
+PAD_NAMES(msg_delta_portal_inited, 0, 0, 1, 0)
 #endif
 BOOL delta_portal_inited(int i)
 {
@@ -772,7 +778,7 @@ void DeltaAddItem(int ii)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 0, b)
+PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 6, c)
 #endif
 void DeltaSaveLevel()
 {
@@ -957,7 +963,7 @@ void DeltaLoadLevel()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_NetSendCmd, 0, 0, 1, 8)
+PAD_NAMES(msg_NetSendCmd, 0, 0, 2, 4)
 #endif
 void NetSendCmd(BOOL bHiPri, BYTE bCmd)
 {
@@ -1370,9 +1376,6 @@ static BOOL i_own_level(int nReqLevel)
 	return i == myplr;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_NetSendCmdDamage, 0, 0, 0, d)
-#endif
 void NetSendCmdDamage(BOOL bHiPri, BYTE bPlr, DWORD dwDam)
 {
 	TCmdDamage cmd;
@@ -1449,6 +1452,7 @@ static void check_update_plr(int pnum)
 		pfile_update(TRUE);
 }
 
+#if defined(HELLFIRE) || VERSION >= 103
 static void __cdecl msg_errorf(const char *pszFmt, ...)
 {
 	static DWORD msg_err_timer ZERO;
@@ -1465,10 +1469,17 @@ static void __cdecl msg_errorf(const char *pszFmt, ...)
 	}
 	va_end(va);
 }
+#endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_ParseCmd, 0, 0, c, 9)
+#endif
 #if !defined(HELLFIRE) && VERSION < 103
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
+	int i, mi;
+	BOOL addGolem;
+
 	assert((DWORD)pnum < MAX_PLRS);
 	assert(pCmd != NULL);
 	sbLastCmd = pCmd->bCmd;
@@ -2257,11 +2268,10 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 		else if (currlevel != plr[pnum].plrlevel)
 			delta_sync_golem(p, pnum, p->_currlevel);
 		else if (pnum != myplr) {
-			int i;
 			// check if this player already has an active golem
-			BOOL addGolem = TRUE;
+			addGolem = TRUE;
 			for (i = 0; i < nummissiles; i++) {
-				int mi = missileactive[i];
+				mi = missileactive[i];
 				if (missile[mi]._mitype == MIS_GOLEM && missile[mi]._misource == pnum) {
 					addGolem = FALSE;
 					// CODEFIX: break, don't need to check the rest
@@ -2503,7 +2513,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 					AddInTownPortal(pnum);
 				else if (currlevel == plr[pnum].plrlevel) {
 					BOOL addPortal = TRUE;
-					for (int i = 0; i < nummissiles; i++) {
+					for (i = 0; i < nummissiles; i++) {
 						int mi = missileactive[i];
 						if (missile[mi]._mitype == MIS_TOWN && missile[mi]._misource == pnum) {
 							addPortal = FALSE;
@@ -2603,7 +2613,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	}
 	case CMD_ENDSHIELD: {
 		if (gbBufferMsgs != 1 && pnum != myplr && currlevel == plr[pnum].plrlevel) {
-			for (int i = 0; i < nummissiles; i++) {
+			for (i = 0; i < nummissiles; i++) {
 				int mi = missileactive[i];
 				if (missile[mi]._mitype == MIS_MANASHIELD && missile[mi]._misource == pnum) {
 					ClearMissileSpot(mi);

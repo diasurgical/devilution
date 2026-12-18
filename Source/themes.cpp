@@ -53,7 +53,7 @@ BOOL bFountainFlag ZERO;
 BOOL bCrossFlag ZERO;
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(themes_TFit_Shrine, 0, 0, 6, 9)
+PAD_NAMES(themes_TFit_Shrine, 0, 0, 1, 3)
 #endif
 BOOL TFit_Shrine(int i)
 {
@@ -217,6 +217,9 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_TFit_Obj3, 0, 0, 1, c)
+#endif
 BOOL TFit_Obj3(int t)
 {
 	int xp, yp;
@@ -432,7 +435,7 @@ BOOL CheckThemeRoom(int tv)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(themes_InitThemes, 0, 2, b, e)
+PAD_NAMES(themes_InitThemes, 0, 0, 1, c)
 #endif
 void InitThemes()
 {
@@ -604,7 +607,7 @@ void Theme_Barrel(int t)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(themes_Theme_Shrine, 0, 0, 2, 8)
+PAD_NAMES(themes_Theme_Shrine, 0, 0, 0, a)
 #endif
 /**
  * Theme_Shrine initializes the shrine theme.
@@ -825,6 +828,9 @@ void Theme_Library(int t)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 6)
+#endif
 /**
  * Theme_Torture initializes the torture theme.
  *

@@ -4,9 +4,6 @@
  * Implementation of cursor tracking functionality.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(cursor, 0, 0, 0, 1)
-#endif
 
 /** Maps from objcurs.cel frame number to frame width. */
 const int InvItemWidth[] = {
@@ -113,7 +110,7 @@ int pcurs ZERO;
 /* rdata */
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(cursor_InitCursor, 0, 0, 1, 2)
+PAD_NAMES(cursor_InitCursor, 0, 0, 1, 5)
 #endif
 void InitCursor()
 {
@@ -223,6 +220,9 @@ void CheckRportal()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(cursor_CheckCursMove, 0, 0, 4, 4)
+#endif
 void CheckCursMove()
 {
 	int fy;
@@ -231,7 +231,7 @@ void CheckCursMove()
 	char bv;
 	int py, sy, yy, tx, my, xx, fx, ty, px, mx;
 	BOOL flipy, flipflag;
-	int sx, mi;
+	int mi, sx;
 
 	sx = MouseX;
 	sy = MouseY;

@@ -78,7 +78,7 @@ static BOOL sync_monster_active(TSyncMonster *p)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(sync_sync_monster_active2, 0, 0, 8, 2)
+PAD_NAMES(sync_sync_monster_active2, 0, 0, 3, f)
 #endif
 static BOOL sync_monster_active2(TSyncMonster *p)
 {

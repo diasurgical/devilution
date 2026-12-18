@@ -570,7 +570,7 @@ int items_get_currlevel()
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(items_InitItemGFX, 0, 0, f, c)
+PAD_NAMES(items_InitItemGFX, 0, 0, 1, b)
 #endif
 void InitItemGFX()
 {
@@ -1269,6 +1269,9 @@ void CalcPlrScrolls(int p)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_CalcPlrStaff, 0, 0, 0, 5)
+#endif
 void CalcPlrStaff(int p)
 {
 	plr[p]._pISpells = 0;
@@ -1694,7 +1697,7 @@ void CreatePlrItems(int p)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(items_ItemSpaceOk, 0, 0, a, 9)
+PAD_NAMES(items_ItemSpaceOk, 0, 0, 0, 8)
 #endif
 BOOL ItemSpaceOk(int i, int j)
 {
@@ -1897,6 +1900,9 @@ void GetBookSpell(int i, int lvl)
 		item[i]._iCurs = ICURS_BOOK_GREY;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_GetStaffPower, 0, 0, 0, a)
+#endif
 void GetStaffPower(int i, int lvl, int bs, BOOL onlygood)
 {
 	char istr[128];
@@ -2043,9 +2049,6 @@ void GetOilType(int i, int max_lvl)
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(items_GetItemAttrs, 0, 0, f, c)
-#endif
 void GetItemAttrs(int i, int idata, int lvl)
 {
 	int rndv;
@@ -2176,6 +2179,9 @@ int PLVal(int pv, int p1, int p2, int minv, int maxv)
 	return minv + (maxv - minv) * (100 * (pv - p1) / (p2 - p1)) / 100;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_SaveItemPower, 0, 0, 0, a)
+#endif
 void SaveItemPower(int i, int power, int param1, int param2, int minval, int maxval, int multval)
 {
 	int r, r2;
@@ -2611,7 +2617,7 @@ void SaveItemPower(int i, int power, int param1, int param2, int minval, int max
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(items_GetItemPower, 0, 0, 2, 6)
+PAD_NAMES(items_GetItemPower, 0, 0, a, e)
 #endif
 void GetItemPower(int i, int minlvl, int maxlvl, int flgs, BOOL onlygood)
 {
@@ -3692,6 +3698,9 @@ void ProcessItems()
 	ItemDoppel();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_FreeItemGFX, 0, 0, 0, b)
+#endif
 void FreeItemGFX()
 {
 #ifdef HELLFIRE
@@ -3746,9 +3755,6 @@ void CheckIdentify(int pnum, int cii)
 		NewCursor(CURSOR_HAND);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(items_RepairItem, 0, 0, 0, 9)
-#endif
 static void RepairItem(ItemStruct *i, int lvl)
 {
 	int rep, d;
@@ -5595,6 +5601,9 @@ int RndBoyItem(int lvl)
 	return ril[random_(49, ri)] + 1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_SpawnBoy, 0, 0, 0, b)
+#endif
 void SpawnBoy(int lvl)
 {
 	int itype;
@@ -5727,6 +5736,9 @@ void SpawnBoy(int lvl)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_HealerItemOk, 0, 0, 1, 5)
+#endif
 BOOL HealerItemOk(int i)
 {
 	BOOL result;
@@ -5887,6 +5899,9 @@ void SpawnHealer(int lvl)
 	SortHealer();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_SpawnStoreGold, 0, 0, 1, e)
+#endif
 void SpawnStoreGold()
 {
 	GetItemAttrs(0, IDI_GOLD, 1);
@@ -5925,6 +5940,9 @@ void RecreatePremiumItem(int ii, int idx, int plvl, int iseed)
 	item[ii]._iIdentified = TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_RecreateBoyItem, 0, 0, 0, 2)
+#endif
 void RecreateBoyItem(int ii, int idx, int lvl, int iseed)
 {
 	int itype;

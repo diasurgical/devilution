@@ -10,13 +10,13 @@ static CCritSect sgMemCrit;
 static unsigned int glpDThreadId ZERO;
 static TMegaPkt *sgpDataQueue ZERO; /* may not be right struct */
 static BOOLEAN dthread_running = 0;
-static HANDLE sghWorkToDoEvent = 0;
 static HANDLE sghThread = INVALID_HANDLE_VALUE;
+static HANDLE sghWorkToDoEvent = 0;
 
 /* rdata */
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(dthread_dthread_handler, 0, 0, 1, 2)
+PAD_NAMES(dthread_dthread_handler, 0, 0, 1, 4)
 #endif
 static unsigned int __stdcall dthread_handler(void *data)
 {

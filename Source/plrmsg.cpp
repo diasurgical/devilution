@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(plrmsg, 0, 0, 0, 1)
+PAD_NAMES(plrmsg, 0, 0, 0, 2)
 #endif
 
 static BYTE plr_msg_slot ZERO;

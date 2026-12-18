@@ -165,7 +165,7 @@ TownerStruct towner[NUM_TOWNERS] ZERO;
 /* data */
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(towners_GetActiveTowner, 0, 0, 0, b)
+PAD_NAMES(towners_GetActiveTowner, 0, 0, 9, 7)
 #endif
 int GetActiveTowner(int t)
 {
@@ -593,10 +593,11 @@ void TownBarOwner()
 	i = GetActiveTowner(TOWN_TAVERN);
 	TownCtrlMsg(i);
 #if !defined(HELLFIRE) && VERSION < 105
-	// The compiler drops the assignment but leaves the two outer tests in place
+	// The compiler drops the assignment but leaves the two outer tests in place.
+	// What it tested is lost: an array indexed by two values, then a third test against 0
 	if (!qtextflag) {
-		if (quests[Q_LTBANNER]._qactive == QUEST_DONE && quests[Q_LTBANNER]._qlog == 0) {
-			if (towner[i]._tSelFlag)
+		if (quests[Q_LTBANNER]._qactive == QUEST_DONE && !plr[towner[i]._tVar1]._pLvlVisited[currlevel]) {
+			if (!quests[Q_LTBANNER]._qlog)
 				i = 0;
 		}
 	}

@@ -96,7 +96,7 @@ void __cdecl dumphist(const char *pszFmt, ...)
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi_buffer_init, 0, 0, 0, 2)
+PAD_NAMES(multi_buffer_init, 0, 0, 1, 1)
 #endif
 static void buffer_init(TBuffer *pBuf)
 {
@@ -287,9 +287,6 @@ static void multi_handle_turn_upper_bit(int pnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(multi_multi_parse_turn, 0, 0, 0, e)
-#endif
 static void multi_parse_turn(int pnum, DWORD turn)
 {
 	if (turn >> 31)
@@ -386,6 +383,9 @@ static void multi_clear_left_tbl()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(multi_multi_player_left, 0, 0, 1, 1)
+#endif
 void multi_player_left(int pnum, int reason)
 {
 	sgbPlayerLeftGameTbl[pnum] = TRUE;
@@ -682,6 +682,9 @@ void multi_process_network_packets()
 		nthread_terminate_game("SNetReceiveMsg");
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(multi_multi_send_zero_packet, 0, 0, 0, 8)
+#endif
 void multi_send_zero_packet(int pnum, BYTE bCmd, BYTE *pbSrc, DWORD dwLen)
 {
 	DWORD dwOffset, dwBody, dwMsg;
