@@ -692,8 +692,8 @@ void LoadLevel()
 	if (leveltype != DTYPE_TOWN) {
 		for (i = 0; i < MAXMONSTERS; i++)
 			monstactive[i] = WLoad();
-		for (i = 0; i < nummonsters; i++)
-			LoadMonster(monstactive[i]);
+		for (ii = 0; ii < nummonsters; ii++)
+			LoadMonster(monstactive[ii]);
 		for (i = 0; i < MAXOBJECTS; i++)
 			objectactive[i] = BLoad();
 		for (i = 0; i < MAXOBJECTS; i++)

@@ -13,7 +13,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine, 0, 0, 0, 6)
+PAD_NAMES(engine, 0, 0, 0, 5)
 #endif
 
 /** unused */
@@ -82,7 +82,7 @@ __FINLINE int CelGetFrameSize(BYTE *pCelBuff, int nCel)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelBlit, 0, 0, 1, 9)
+PAD_NAMES(engine_CelBlit, 0, 0, 1, a)
 #endif
 /**
  * @brief Blit CEL sprite to the given buffer
@@ -336,7 +336,7 @@ void CelClippedDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int Ce
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelClippedBlit, 0, 0, b, 8)
+PAD_NAMES(engine_CelClippedBlit, 0, 0, 9, 7)
 #endif
 /**
  * @brief Same as CelBlit but with the option to skip parts of the top and bottom of the sprite
@@ -851,7 +851,7 @@ void CelClippedDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, 0, d)
+PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, 0, c)
 #endif
 /**
  * @brief Same as CelBlitLightTrans but with the option to skip parts of the top and bottom of the sprite
@@ -1033,9 +1033,6 @@ void CelDrawLightRed(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int C
 #endif
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelBlitSafe, 0, 0, 0, a)
-#endif
 /**
  * @brief Same as CelBlit but checks for drawing outside the buffer
  * @param pDecodeTo The output buffer
@@ -1215,6 +1212,9 @@ void CelClippedDrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, in
 	    nWidth);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelClippedBlitSafe, 0, 0, 0, 9)
+#endif
 /**
  * @brief Same as CelClippedBlit but checks for drawing outside the buffer
  * @param pBuff Target buffer
@@ -1895,7 +1895,7 @@ void CelDrawLightRedSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelBlitWidth, 0, 0, 0, c)
+PAD_NAMES(engine_CelBlitWidth, 0, 0, 0, d)
 #endif
 /**
  * @brief Blit to a buffer at given coordinates
@@ -2453,7 +2453,7 @@ void engine_draw_pixel(int sx, int sy)
 #define GG_ABSOLUTE(I, J, K) (((I) - (J)) * ((K) = (((I) - (J)) < 0 ? -1 : 1)))
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_DrawLine, 0, 0, f, f)
+PAD_NAMES(engine_DrawLine, 0, 1, 2, 1)
 #endif
 /**
  * Symmetric Double Step Line Algorithm
@@ -4006,6 +4006,9 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
 	    nWidth);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_Cl2DrawOutline, 0, 0, 0, d)
+#endif
 /**
  * @brief Blit a solid colder shape one pixel larger then the given sprite shape, to the back buffer at the given coordianates
  * @param col Color index from current palette
@@ -4076,7 +4079,7 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, a, 8)
+PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 9, a)
 #endif
 /**
  * @brief Blit CL2 sprite, and apply a given lighting, to the back buffer at the given coordianates
@@ -4144,7 +4147,7 @@ void Cl2DrawLightTbl(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int C
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_Cl2DrawLight, 0, 0, 5, 1)
+PAD_NAMES(engine_Cl2DrawLight, 0, 1, 3, 1)
 #endif
 /**
  * @brief Blit CL2 sprite, and apply lighting, to the back buffer at the given coordinates

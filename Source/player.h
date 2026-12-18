@@ -19,7 +19,7 @@ extern PlayerStruct *plr;
 extern PlayerStruct plr[MAX_PLRS];
 #endif
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_deathflag, 0, 0, 1, 1)
+PAD_NAMES(player_deathflag, 0, 0, 1, 0)
 #endif
 extern BOOL deathflag;
 
@@ -52,6 +52,10 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit);
 void StartPlayerKill(int pnum, int earflag);
 void j_StartPlayerKill(int pnum, int earflag);
 void DropHalfPlayersGold(int pnum);
+#if !defined(SPAWN) && VERSION == 100
+// 1.00: witchitem declared here (its key: S_WBuyEnter)
+extern ItemStruct witchitem[WITCH_ITEMS];
+#endif
 #ifdef HELLFIRE
 void StripTopGold(int pnum);
 #endif

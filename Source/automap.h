@@ -34,6 +34,10 @@ void AutomapLeft();
 void AutomapRight();
 void AutomapZoomIn();
 void AutomapZoomOut();
+#if !defined(SPAWN) && VERSION == 100
+// 1.00: setpc_w declared ahead of DrawAutomap (its key: AddPedistal, AddSCambBook)
+extern int setpc_w;
+#endif
 void DrawAutomap();
 void SetAutomapView(int x, int y);
 void AutomapZoomReset();

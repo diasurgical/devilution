@@ -149,6 +149,9 @@ void decode_enemy(int m, int enemy);
 
 extern int opposite[8];
 extern int offset_x[8];
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_offset_y, 0, 0, 0, 4)
+#endif
 extern int offset_y[8];
 
 #endif /* __MONSTER_H__ */

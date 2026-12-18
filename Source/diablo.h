@@ -20,7 +20,7 @@ PAD_NAMES(diablo_gnLevelTypeTbl, 0, 0, 0, 1)
 extern int gnLevelTypeTbl[NUMLEVELS];
 extern int MouseX;
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(diablo_MouseY, 0, 0, 0, b)
+PAD_NAMES(diablo_MouseY, 0, 0, 0, c)
 #endif
 extern int MouseY;
 extern BOOL gbRunGame;
@@ -39,6 +39,10 @@ extern BOOL leveldebug;
 extern BOOL monstdebug;
 /** unused */
 extern int debugmonsttypes;
+#if !defined(SPAWN) && VERSION == 100
+// for CheckQuests
+extern QuestStruct quests[MAXQUESTS];
+#endif
 extern int PauseMode;
 #ifdef HELLFIRE
 extern BOOLEAN UseTheoQuest;

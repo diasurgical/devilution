@@ -1560,14 +1560,14 @@ void FreeMissiles2()
 
 void InitMissiles()
 {
-	int i, mi, src;
+	int src, i, mi;
 
 #ifdef HELLFIRE
 	AutoMapShowItems = FALSE;
 #endif
-	assert((DWORD)nummissiles <= MAXMISSILES);
 	plr[myplr]._pSpellFlags &= ~0x1;
 	if (plr[myplr]._pInfraFlag == TRUE) {
+		assert((DWORD)nummissiles <= MAXMISSILES);
 		for (i = 0; i < nummissiles; ++i) {
 			mi = missileactive[i];
 			assert((DWORD)mi < MAXMISSILES);

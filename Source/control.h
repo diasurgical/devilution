@@ -22,7 +22,7 @@ extern BOOLEAN sgbPlrTalkTbl[MAX_PLRS];
 extern int pSplType;
 extern int tspin;
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_initialDropGoldIndex, 0, 0, 0, 4)
+PAD_NAMES(control_initialDropGoldIndex, 0, 0, 0, 2)
 #endif
 extern int initialDropGoldIndex;
 extern BOOL talkflag;

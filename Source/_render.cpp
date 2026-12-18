@@ -1,3 +1,7 @@
+// VC4.2 moves a block that ends in a jump back to just before the jump's target, and encodes a jump back
+// of exactly 128 bytes as near: the jumps that it would change are written as bytes (retail's, as TASM
+// assembled them; VC5 and VC6 give the same bytes for the instructions)
+
 __declspec(naked) void drawTopArchesUpperScreen(BYTE *pBuff)
 {
 	__asm {
@@ -93,7 +97,12 @@ __declspec(naked) void drawTopArchesUpperScreen(BYTE *pBuff)
 		shr		eax, 4
 		and		eax, 7
 		add		eax, 8
-		jmp		loc_463133
+		// jmp		loc_463133
+		_emit	0E9h
+		_emit	069h
+		_emit	0FFh
+		_emit	0FFh
+		_emit	0FFh
 	loc_4631CA:
 		mov		eax, gdwPNum
 		and		eax, 8000h
@@ -1342,7 +1351,9 @@ __declspec(naked) void drawTopArchesUpperScreen(BYTE *pBuff)
 		inc		edi
 		test	ecx, ecx
 		jz		loc_463D6D
-		jmp		loc_463D0D
+		// jmp		loc_463D0D
+		_emit	0EBh
+		_emit	0C7h
 	loc_463D46:
 		shr		ecx, 1
 		jnb		loc_463D58
@@ -1910,7 +1921,9 @@ __declspec(naked) void drawTopArchesUpperScreen(BYTE *pBuff)
 		inc		edi
 		test	ecx, ecx
 		jz		loc_4642EE
-		jmp		loc_4642AD
+		// jmp		loc_4642AD
+		_emit	0EBh
+		_emit	0D7h
 	loc_4642D6:
 		shr		ecx, 1
 		jnb		loc_4642E3
@@ -2399,7 +2412,12 @@ __declspec(naked) void drawBottomArchesUpperScreen(BYTE *pBuff, DWORD *pMask)
 		shr		eax, 4
 		and		eax, 7
 		add		eax, 8
-		jmp		loc_46476B
+		// jmp		loc_46476B
+		_emit	0E9h
+		_emit	069h
+		_emit	0FFh
+		_emit	0FFh
+		_emit	0FFh
 	loc_464802:
 		mov		eax, gdwPNum
 		and		eax, 8000h
@@ -2917,7 +2935,9 @@ __declspec(naked) void drawBottomArchesUpperScreen(BYTE *pBuff, DWORD *pMask)
 		sub		eax, 4
 		mov		gpDrawMask, eax
 		dec		ecx
-		jnz		loc_464CC6
+		// jnz		short loc_464CC6
+		_emit	075h
+		_emit	080h
 		jmp		loc_4652C1
 	loc_464D4B:
 		mov		edx, 1Eh
@@ -3604,7 +3624,12 @@ __declspec(naked) void drawUpperScreen(BYTE *pBuff)
 		shr		eax, 4
 		and		eax, 7
 		add		eax, 8
-		jmp		loc_46543D
+		// jmp		loc_46543D
+		_emit	0E9h
+		_emit	069h
+		_emit	0FFh
+		_emit	0FFh
+		_emit	0FFh
 	loc_4654D4:
 		mov		eax, gdwPNum
 		and		eax, 8000h
@@ -4741,7 +4766,12 @@ __declspec(naked) void drawTopArchesLowerScreen(BYTE *pBuff)
 		shr		eax, 4
 		and		eax, 7
 		add		eax, 8
-		jmp		loc_46600B
+		// jmp		loc_46600B
+		_emit	0E9h
+		_emit	069h
+		_emit	0FFh
+		_emit	0FFh
+		_emit	0FFh
 	loc_4660A2:
 		mov		eax, gdwPNum
 		and		eax, 8000h
@@ -6167,7 +6197,9 @@ __declspec(naked) void drawTopArchesLowerScreen(BYTE *pBuff)
 		inc		edi
 		test	ecx, ecx
 		jz		loc_466E2C
-		jmp		loc_466DCC
+		// jmp		loc_466DCC
+		_emit	0EBh
+		_emit	0C7h
 	loc_466E05:
 		shr		ecx, 1
 		jnb		loc_466E17
@@ -6370,7 +6402,9 @@ __declspec(naked) void drawTopArchesLowerScreen(BYTE *pBuff)
 		sub		edi, 320h
 		add		edx, 2
 		cmp		edx, 20h
-		jnz		loc_466F97
+		// jnz		short loc_466F97
+		_emit	075h
+		_emit	080h
 		jmp		loc_467944
 	loc_46701C:
 		push	ebp
@@ -6458,7 +6492,9 @@ __declspec(naked) void drawTopArchesLowerScreen(BYTE *pBuff)
 		sub		edi, 320h
 		add		edi, edx
 		sub		edx, 2
-		jge		loc_46707C
+		// jge		short loc_46707C
+		_emit	07Dh
+		_emit	080h
 	loc_4670FC:
 		mov		edx, 2
 		mov		eax, edi
@@ -6762,7 +6798,9 @@ __declspec(naked) void drawTopArchesLowerScreen(BYTE *pBuff)
 		sub		edi, 320h
 		add		edi, edx
 		sub		edx, 2
-		jge		loc_46738D
+		// jge		short loc_46738D
+		_emit	07Dh
+		_emit	080h
 	loc_46740D:
 		mov		edx, 8
 	loc_467412:
@@ -6904,7 +6942,9 @@ __declspec(naked) void drawTopArchesLowerScreen(BYTE *pBuff)
 		inc		edi
 		test	ecx, ecx
 		jz		loc_467566
-		jmp		loc_467525
+		// jmp		loc_467525
+		_emit	0EBh
+		_emit	0D7h
 	loc_46754E:
 		shr		ecx, 1
 		jnb		loc_46755B
@@ -7445,7 +7485,12 @@ __declspec(naked) void drawBottomArchesLowerScreen(BYTE *pBuff, DWORD *pMask)
 		shr		eax, 4
 		and		eax, 7
 		add		eax, 8
-		jmp		loc_467A21
+		// jmp		loc_467A21
+		_emit	0E9h
+		_emit	069h
+		_emit	0FFh
+		_emit	0FFh
+		_emit	0FFh
 	loc_467AB8:
 		mov		eax, gdwPNum
 		and		eax, 8000h
@@ -8958,7 +9003,12 @@ __declspec(naked) void drawLowerScreen(BYTE *pBuff)
 		shr		eax, 0Ch
 		and		eax, 7
 		add		eax, 8
-		jmp		loc_4689E3
+		// jmp		loc_4689E3
+		_emit	0E9h
+		_emit	06Bh
+		_emit	0FFh
+		_emit	0FFh
+		_emit	0FFh
 	loc_468A78:
 		mov		eax, gdwPNum
 		and		eax, 8000h

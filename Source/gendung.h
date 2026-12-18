@@ -18,6 +18,9 @@ PAD_NAMES(gendung_setpc_y, 0, 0, 1, d)
 #endif
 extern int setpc_y;
 extern int setpc_w;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_setpc_h, 0, 0, 0, 1)
+#endif
 extern int setpc_h;
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_pSetPiece, 0, 0, 0, 2)

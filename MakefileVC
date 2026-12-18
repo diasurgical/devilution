@@ -463,6 +463,7 @@ DiabloUI/hellfrui100.lib: DiabloUI/hellfrui.cpp DiabloUI/hellfrui.def DiabloUI/d
 PADPRE_automap = /D "PAD_PRE=98"
 PADPRE_control = /D "PAD_PRE=11"
 PADPRE_drlg_l4 = /D "PAD_PRE=12"
+PADPRE_engine = /D "PAD_PRE=368"
 PADPRE_lighting = /D "PAD_PRE=62"
 PADPRE_missiles = /D "PAD_PRE=15"
 PADPRE_player = /D "PAD_PRE=58"

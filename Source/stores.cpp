@@ -4,12 +4,12 @@
  * Implementation of functionality for stores and towner dialogs.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores, 0, 0, 1, 9)
-#endif
 
 extern int stextsel;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_SStringY, 0, 0, 1, 9)
+#endif
 int SStringY[24] = {
 	0,
 	12,
