@@ -255,7 +255,7 @@ def main():
                 lo = i
             shifts = solve([f for _, f in funcs], good, free)
             new, n = place(text, ver, stem, funcs, shifts, pads, top)
-            got = matched(stem, new) if n else None
+            got = pool.submit(matched, stem, new).result() if n else None
             if not got or len(got[0]) <= now:
                 break
             text, now = new, len(got[0])
