@@ -278,6 +278,9 @@ static void multi_mon_seeds()
 		monster[i]._mAISeed = l + i;
 }
 
+#if VERSION == 104
+PAD_NAMES(multi_multi_handle_turn_upper_bit, 0, 0, 1, 7)
+#endif
 static void multi_handle_turn_upper_bit(int pnum)
 {
 	int i;
@@ -399,6 +402,8 @@ static void multi_clear_left_tbl()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(multi_multi_player_left, 0, 0, 1, 1)
+#elif VERSION == 104
+PAD_NAMES(multi_multi_player_left, 0, 0, 1, c)
 #endif
 void multi_player_left(int pnum, int reason)
 {
@@ -547,6 +552,9 @@ static void multi_begin_timeout()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(multi_multi_handle_delta, 0, 0, 0, d)
+#endif
 /**
  * @return Always true for singleplayer
  */
@@ -771,6 +779,9 @@ void multi_send_zero_packet(int pnum, BYTE bCmd, BYTE *pbSrc, DWORD dwLen)
 #if !defined(HELLFIRE) && VERSION < 103
 void multi_send_pinfo(int pnum, char cmd)
 #else
+#if VERSION == 104
+PAD_NAMES(multi_multi_send_pinfo, 0, 0, 0, a)
+#endif
 static void multi_send_pinfo(int pnum, char cmd)
 #endif
 {
@@ -1203,6 +1214,9 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 }
 
 #if !defined(HELLFIRE) && VERSION >= 103
+#if VERSION == 104
+PAD_NAMES(multi_multi_init_multi, 0, 0, 0, 3)
+#endif
 BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, BOOL *pfExitProgram)
 {
 	BOOL first;

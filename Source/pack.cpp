@@ -10,7 +10,7 @@ PAD_NAMES(pack, 0, 3, 4, e)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(pack, 0, 0, 0, 1)
 #elif VERSION == 104
-PAD_NAMES(pack, 0, 0, 1, 4)
+PAD_NAMES(pack, 0, 0, 1, 5)
 #elif VERSION == 103
 PAD_NAMES(pack, 0, 0, 9, 0)
 #elif VERSION == 102

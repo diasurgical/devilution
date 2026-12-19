@@ -9,7 +9,7 @@ PAD_NAMES(gendung, 0, 0, 0, 6)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung, 0, 0, 0, 1)
 #elif VERSION == 104
-PAD_NAMES(gendung, 0, 0, 4, 9)
+PAD_NAMES(gendung, 0, 0, 5, 4)
 #elif VERSION == 103
 PAD_NAMES(gendung, 0, 0, 4, 8)
 #elif VERSION == 102
@@ -266,6 +266,8 @@ static void SwapTile(int f1, int f2)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_SortTiles, 0, 0, 0, 9)
+#elif VERSION == 104
+PAD_NAMES(gendung_SortTiles, 0, 0, 1, 8)
 #endif
 static void SortTiles(int frames)
 {
@@ -287,6 +289,8 @@ static void SortTiles(int frames)
 }
 
 #if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_MakeSpeedCels, 0, 0, 1, 5)
+#elif VERSION == 104
 PAD_NAMES(gendung_MakeSpeedCels, 0, 0, 1, 5)
 #endif
 void MakeSpeedCels()
@@ -633,6 +637,8 @@ void MakeSpeedCels()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_IsometricCoord, 0, 1, d, 4)
+#elif VERSION == 104
+PAD_NAMES(gendung_IsometricCoord, 0, 0, 0, 9)
 #endif
 int IsometricCoord(int x, int y)
 {
@@ -712,7 +718,7 @@ void DRLG_InitTrans()
 }
 
 #if VERSION == 104
-PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 0)
+PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 5)
 #elif VERSION == 103
 PAD_NAMES(gendung_DRLG_MRectTrans, 0, 2, 1, 0)
 #elif VERSION == 102
@@ -767,6 +773,9 @@ void DRLG_ListTrans(int num, BYTE *List)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(gendung_DRLG_AreaTrans, 0, 0, 0, 4)
+#endif
 void DRLG_AreaTrans(int num, BYTE *List)
 {
 	int i;
@@ -945,6 +954,8 @@ void DrawDungMap(BYTE bFloor)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_DRLG_WillThemeRoomFit, 0, 0, 0, 1)
+#elif VERSION == 104
+PAD_NAMES(gendung_DRLG_WillThemeRoomFit, 0, 0, 0, a)
 #endif
 BOOL DRLG_WillThemeRoomFit(int floor, int x, int y, int minSize, int maxSize, int *width, int *height)
 {
@@ -1199,6 +1210,9 @@ void DRLG_PlaceThemeRooms(int minSize, int maxSize, int floor, int freq, int rnd
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(gendung_DRLG_HoldThemeRooms, 0, 0, 0, c)
+#endif
 void DRLG_HoldThemeRooms()
 {
 	int i, xx, yy, x, y;

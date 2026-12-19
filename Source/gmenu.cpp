@@ -75,6 +75,8 @@ static void gmenu_print_text(int x, int y, const char *pszStr)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 1, a)
+#elif VERSION == 104
+PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 0, 3)
 #endif
 void gmenu_draw_pause()
 {

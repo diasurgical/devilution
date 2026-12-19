@@ -8,7 +8,7 @@
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(mpqapi, 0, 0, 0, 6)
 #elif VERSION == 104
-PAD_NAMES(mpqapi, 0, 0, 2, 1)
+PAD_NAMES(mpqapi, 0, 0, 2, 2)
 #elif VERSION == 103
 PAD_NAMES(mpqapi, 0, 0, 3, c)
 #elif VERSION == 102
@@ -342,6 +342,9 @@ static int mpqapi_find_free_block(int size, DWORD *block_size)
 	return result;
 }
 
+#if VERSION == 104
+PAD_NAMES(mpqapi_mpqapi_get_hash_index, 0, 0, 1, a)
+#endif
 static int mpqapi_get_hash_index(int index, int hash_a, int hash_b, int locale)
 {
 	DWORD idx, i;
@@ -557,6 +560,9 @@ static _BLOCKENTRY *mpqapi_add_file(const char *pszName, _BLOCKENTRY *pBlk, int 
 	return pBlk;
 }
 
+#if VERSION == 104
+PAD_NAMES(mpqapi_mpqapi_write_file_contents, 0, 0, 1, 5)
+#endif
 static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, DWORD dwLen, _BLOCKENTRY *pBlk)
 {
 	DWORD *sectoroffsettable;

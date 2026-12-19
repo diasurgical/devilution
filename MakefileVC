@@ -471,6 +471,12 @@ PADPRE_town = /D "PAD_PRE=192"
 PADPRE_track = /D "PAD_PRE=60"
 # pads.py end
 PLR_LATE_104 = control gamemenu interfac inv missiles multi spells town
+ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),104)
+# 1.04: no shared precompiled header. VC4.2 generates other code when it reuses the one the previous file left, so with
+# it a change in one file moves others; without it a file compiles the same alone and in the build (its PAD_NAMES are
+# placed for that, tools/match/filepads.py)
+CFLAGS := $(filter-out /YX /Fp"Diablo.pch",$(CFLAGS))
+endif
 main_files:
 ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
 	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PADPRE_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true

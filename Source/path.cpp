@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(path, 0, 0, 0, 1)
+PAD_NAMES(path, 0, 0, 1, d)
 #elif VERSION == 103
 PAD_NAMES(path, 0, 0, 0, 1)
 #elif VERSION == 102
@@ -100,6 +100,9 @@ int FindPath(BOOL (*PosOk)(int, int, int), int PosOkArg, int sx, int sy, int dx,
 	return 0;
 }
 
+#if VERSION == 104
+PAD_NAMES(path_path_get_h_cost, 0, 0, 0, 4)
+#endif
 /**
  * @brief heuristic, estimated cost from (sx,sy) to (dx,dy)
  */

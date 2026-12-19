@@ -7,7 +7,7 @@
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(town, 0, 0, 0, 1)
 #elif VERSION == 104
-PAD_NAMES(town, 0, 5, a, c)
+PAD_NAMES(town, 0, 5, a, a)
 #elif VERSION == 103
 PAD_NAMES(town, 0, 5, a, 9)
 #elif VERSION == 102
@@ -513,6 +513,9 @@ void town_draw_clipped_town(BYTE *pBuff, int sx, int sy, int dx, int dy, int efl
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(town_town_draw_lower, 0, 0, 1, 5)
+#endif
 /**
  * @brief Render a row of tile
  * @param x dPiece coordinate
@@ -842,6 +845,9 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(town_town_draw_e_flag, 0, 0, 0, d)
+#endif
 /**
  * This variant checks for of screen element on the upper screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -1190,6 +1196,9 @@ void T_DrawGame(int x, int y)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(town_T_DrawZoom, 0, 0, 1, 4)
+#endif
 /**
  * @brief Configure render for zoomed view and process screen rows
  * @param x Center of view in dPiece coordinate

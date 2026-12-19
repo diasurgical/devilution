@@ -913,6 +913,8 @@ static BOOL DRLG_L3FillRoom(int x1, int y1, int x2, int y2)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3CreateBlock, 0, 0, 4, 9)
+#elif VERSION == 104
+PAD_NAMES(drlg_l3_DRLG_L3CreateBlock, 0, 0, 0, 2)
 #endif
 static void DRLG_L3CreateBlock(int x, int y, int obs, int dir)
 {
@@ -1007,6 +1009,9 @@ static void DRLG_L3FloorArea(int x1, int y1, int x2, int y2)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l3_DRLG_L3FillDiags, 0, 0, 0, 1)
+#endif
 static void DRLG_L3FillDiags()
 {
 	int i, j, v;
@@ -1212,6 +1217,8 @@ static void DRLG_L3MakeMegas()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3River, 0, 0, 0, b)
+#elif VERSION == 104
+PAD_NAMES(drlg_l3_DRLG_L3River, 0, 0, 0, a)
 #endif
 static void DRLG_L3River()
 {
@@ -1465,6 +1472,8 @@ static BOOL DRLG_L3Spawn(int x, int y, int *totarea);
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3SpawnEdge, 0, 0, d, 0)
+#elif VERSION == 104
+PAD_NAMES(drlg_l3_DRLG_L3SpawnEdge, 0, 0, 1, 3)
 #endif
 static BOOL DRLG_L3SpawnEdge(int x, int y, int *totarea)
 {
@@ -1861,6 +1870,8 @@ static BOOLEAN drlg_l3_hive_rnd_piece(const BYTE *miniset, int rndper)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l3_WoodVertU, 0, 3, a, 2)
+#elif VERSION == 104
+PAD_NAMES(drlg_l3_WoodVertU, 0, 0, 0, 2)
 #endif
 static BOOL WoodVertU(int i, int y)
 {
@@ -2031,7 +2042,7 @@ void FenceDoorFix()
 }
 
 #if VERSION == 104
-PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
+PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 4, 7)
 #elif VERSION == 103
 PAD_NAMES(drlg_l3_DRLG_L3Wood, 0, 0, 3, 9)
 #elif VERSION == 102
@@ -2232,6 +2243,9 @@ static void DRLG_L3Wood()
 	FenceDoorFix();
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l3_DRLG_L3Anvil, 0, 0, 1, 7)
+#endif
 BOOL DRLG_L3Anvil()
 {
 	int sy, sx, sw, sh, yy;
@@ -2343,6 +2357,8 @@ void FixL3HallofHeroes()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3LockRec, 0, 0, 2, 3)
+#elif VERSION == 104
+PAD_NAMES(drlg_l3_DRLG_L3LockRec, 0, 0, 0, 6)
 #endif
 void DRLG_L3LockRec(int x, int y)
 {
@@ -2781,6 +2797,8 @@ static void DRLG_L3Pass3()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l3_CreateL3Dungeon, 0, 0, 0, b)
+#elif VERSION == 104
+PAD_NAMES(drlg_l3_CreateL3Dungeon, 0, 0, 1, 3)
 #endif
 void CreateL3Dungeon(DWORD rseed, int entry)
 {

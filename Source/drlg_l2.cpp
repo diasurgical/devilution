@@ -1776,6 +1776,9 @@ static void DRLG_L2PlaceRndSet(BYTE *miniset, int rndper)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l2_DRLG_L2Subs, 0, 0, 0, 3)
+#endif
 static void DRLG_L2Subs()
 {
 	int x, y, i, j, k, rv;
@@ -2486,6 +2489,8 @@ static void DL2_DrawRoom(int x1, int y1, int x2, int y2)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l2_DL2_KnockWalls, 0, 0, d, 9)
+#elif VERSION == 104
+PAD_NAMES(drlg_l2_DL2_KnockWalls, 0, 0, 1, b)
 #endif
 static void DL2_KnockWalls(int x1, int y1, int x2, int y2)
 {
@@ -2985,7 +2990,7 @@ static void DRLG_L2Pass3()
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 0, 9)
 #elif VERSION == 104
-PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
+PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, a)
 #elif VERSION == 103
 PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 6, 8)
 #elif VERSION == 102
@@ -3119,6 +3124,9 @@ static void L2DirtFix()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l2_L2LockoutFix, 0, 0, 0, 3)
+#endif
 void L2LockoutFix()
 {
 	int i, j;
@@ -3189,7 +3197,7 @@ void L2LockoutFix()
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
 #elif VERSION == 104
-PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
+PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 5)
 #elif VERSION == 103
 PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
 #elif VERSION == 102
@@ -3428,6 +3436,8 @@ static void DRLG_InitL2Vals()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l2_LoadL2Dungeon, 0, 0, 4, 4)
+#elif VERSION == 104
+PAD_NAMES(drlg_l2_LoadL2Dungeon, 0, 0, 0, 3)
 #endif
 void LoadL2Dungeon(const char *sFileName, int vx, int vy)
 {

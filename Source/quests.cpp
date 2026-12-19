@@ -8,7 +8,7 @@ int zzquests_pre_0(int); int zzquests_pre_1(int); int zzquests_pre_2(int); int z
 #endif
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(quests, 0, 0, 5, 7)
+PAD_NAMES(quests, 0, 0, 6, 5)
 #elif VERSION == 103
 PAD_NAMES(quests, 0, 0, 5, 0)
 #elif VERSION == 102
@@ -646,7 +646,7 @@ void DrawSChamber(int q, int x, int y)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(quests_DrawLTBanner, 0, 0, 8, a)
 #elif VERSION == 104
-PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 2)
 #elif VERSION == 103
 PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
 #elif VERSION == 102
@@ -737,7 +737,7 @@ void DrawBlood(int x, int y)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(quests_DRLG_CheckQuests, 0, 0, 0, 2)
 #elif VERSION == 104
-PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
+PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 1)
 #elif VERSION == 103
 PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
 #elif VERSION == 102

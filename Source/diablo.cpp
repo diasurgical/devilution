@@ -9,7 +9,7 @@
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(diablo, 0, 0, 1, 3)
 #elif VERSION == 104
-PAD_NAMES(diablo, 0, 0, 2, b)
+PAD_NAMES(diablo, 0, 0, 2, c)
 #elif VERSION == 103
 PAD_NAMES(diablo, 0, 0, a, 6)
 #elif VERSION == 102
@@ -2391,6 +2391,9 @@ void LoadGameLevel(BOOL firstflag, int lvldir)
 #endif
 }
 
+#if VERSION == 104
+PAD_NAMES(diablo_game_logic, 0, 0, 1, 6)
+#endif
 static void game_logic()
 {
 	if (PauseMode == 2) {
@@ -2597,6 +2600,9 @@ static void crypt_plr(void (*crypt)(DWORD *, DWORD, DWORD))
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(diablo_protect_plr, 0, 0, 0, a)
+#endif
 /**
  * @brief Encrypts the player data outside of game ticks, and checks that it was not changed in the meantime.
  * @param bProtect TRUE to encrypt, FALSE to decrypt

@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(themes, 0, 4, d, a)
+PAD_NAMES(themes, 0, 4, e, 0)
 #elif VERSION == 103
 PAD_NAMES(themes, 0, 4, c, 3)
 #elif VERSION == 102
@@ -238,7 +238,7 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(themes_TFit_Obj3, 0, 0, 1, c)
 #elif VERSION == 104
-PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
+PAD_NAMES(themes_TFit_Obj3, 0, 0, 1, 1)
 #elif VERSION == 103
 PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
 #elif VERSION == 102
@@ -565,6 +565,9 @@ void HoldThemeRooms()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(themes_PlaceThemeMonsts, 0, 0, 1, 2)
+#endif
 /**
  * PlaceThemeMonsts places theme monsters with the specified frequency.
  *
@@ -886,6 +889,9 @@ void Theme_Torture(int t)
 	PlaceThemeMonsts(t, monstrnd[leveltype - 1]);
 }
 
+#if VERSION == 104
+PAD_NAMES(themes_Theme_BloodFountain, 0, 0, 1, c)
+#endif
 /**
  * Theme_BloodFountain initializes the blood fountain theme.
  * @param t Theme number (index into theme array).
@@ -1107,6 +1113,9 @@ void UpdateL4Trans()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(themes_CreateThemeRooms, 0, 0, 1, 6)
+#endif
 /**
  * CreateThemeRooms adds thematic elements to rooms.
  */

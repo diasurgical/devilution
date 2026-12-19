@@ -6,6 +6,8 @@
 #include "all.h"
 #if defined(SPAWN) && VERSION == 100
 PAD_NAMES(spells, 0, 0, 0, 8)
+#elif VERSION == 104
+PAD_NAMES(spells, 0, 0, 0, 3)
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
@@ -177,6 +179,9 @@ void CastSpell(int id, int spl, int sx, int sy, int dx, int dy, int caster, int 
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(spells_PlacePlayer, 0, 0, 0, a)
+#endif
 static void PlacePlayer(int pnum)
 {
 	int nx, ny, max, min, x, y;
@@ -279,6 +284,9 @@ void DoResurrect(int pnum, int rid)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(spells_DoHealOther, 0, 0, 1, 4)
+#endif
 void DoHealOther(int pnum, int rid)
 {
 	int i, j, hp;

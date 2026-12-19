@@ -7,7 +7,7 @@
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(lighting, 0, 0, 1, 4)
 #elif VERSION == 104
-PAD_NAMES(lighting, 0, 0, 3, c)
+PAD_NAMES(lighting, 0, 0, 4, 7)
 #elif VERSION == 103
 PAD_NAMES(lighting, 0, 0, 4, 8)
 #elif VERSION == 102
@@ -1209,7 +1209,7 @@ void ChangeLight(int i, int x, int y, int r)
 }
 
 #if VERSION == 104
-PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
+PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, 0)
 #elif VERSION == 103
 PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
 #elif VERSION == 102
@@ -1259,6 +1259,9 @@ void ProcessLightList()
 	dolighting = FALSE;
 }
 
+#if VERSION == 104
+PAD_NAMES(lighting_SavePreLighting, 0, 0, 1, 6)
+#endif
 void SavePreLighting()
 {
 	memcpy(dSaveLight, dLight, sizeof(dSaveLight));

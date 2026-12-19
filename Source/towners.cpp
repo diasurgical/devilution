@@ -188,6 +188,9 @@ int GetActiveTowner(int t)
 	return -1;
 }
 
+#if VERSION == 104
+PAD_NAMES(towners_SetTownerGPtrs, 0, 0, 0, e)
+#endif
 void SetTownerGPtrs(BYTE *pData, BYTE **pAnim)
 {
 	int i;
@@ -554,6 +557,9 @@ void FreeTownerGFX()
 	MemFreeDbg(pCowCels);
 }
 
+#if VERSION == 104
+PAD_NAMES(towners_TownCtrlMsg, 0, 0, 0, 8)
+#endif
 void TownCtrlMsg(int i)
 {
 	int p;

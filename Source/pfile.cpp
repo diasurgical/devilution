@@ -685,6 +685,8 @@ BOOL __stdcall pfile_ui_set_hero_infos(BOOL(__stdcall *ui_add_hero_info)(_uihero
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(pfile_pfile_ui_set_class_stats, 0, 0, 0, c)
+#elif VERSION == 104
+PAD_NAMES(pfile_pfile_ui_set_class_stats, 0, 0, 0, c)
 #endif
 BOOL __stdcall pfile_ui_set_class_stats(unsigned int player_class_nr, _uidefaultstats *class_stats)
 {

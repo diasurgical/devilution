@@ -12,8 +12,10 @@ names declared before it, mod 32. For every file this
 --apply writes the pads into the repository. Functions left over need another order of names or have a source
 difference: classify.py and shuffle.py.
 
-Files are compiled alone, but with the Diablo.pch and vc40.pdb the real build has at that point (the compiler's state
-carries over in them), so the results agree with a full build. Confirm with build.sh and compare.py.
+Files are compiled alone with the build's own commands. For 1.04, which MakefileVC builds without a shared precompiled
+header, that gives exactly the build's code. The other versions reuse Diablo.pch from file to file, and VC4.2 then
+generates different code for some functions, so the counts printed here come out too high for them (1.04 lost 77
+functions that way). Always confirm with build.sh and compare.py.
 """
 import argparse
 import concurrent.futures as cf

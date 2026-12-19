@@ -181,6 +181,9 @@ static void SyncPlrInv(TSyncHeader *pHdr)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(sync_sync_all_monsters, 0, 0, 0, c)
+#endif
 DWORD sync_all_monsters(const BYTE *pbBuf, DWORD dwMaxLen)
 {
 	TSyncHeader *pHdr;

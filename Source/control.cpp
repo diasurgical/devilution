@@ -1769,6 +1769,8 @@ void CheckBtnUp()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(control_FreeControlPan, 0, 0, b, 5)
+#elif VERSION == 104
+PAD_NAMES(control_FreeControlPan, 0, 0, 1, 2)
 #endif
 void FreeControlPan()
 {
@@ -1840,7 +1842,7 @@ static void CPrintString(int y, const char *str, BOOL center, int lines)
 }
 
 #if VERSION == 104
-PAD_NAMES(control_PrintInfo, 0, 1, d, 6)
+PAD_NAMES(control_PrintInfo, 0, 1, e, 6)
 #endif
 static void PrintInfo()
 {
@@ -1989,6 +1991,9 @@ void PrintGameStr(int x, int y, const char *str, int color)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(control_MY_PlrStringXY, 0, 0, 1, d)
+#endif
 /**
  * @brief Render text string to back buffer
  * @param x Screen coordinate
@@ -2642,6 +2647,9 @@ void DrawSpellBook()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(control_CheckSBook, 0, 0, 0, 2)
+#endif
 void CheckSBook()
 {
 	int sn;
@@ -2821,6 +2829,8 @@ static char *control_print_talk_msg(char *msg, int x, int y, int *nOffset, int c
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(control_DrawTalkPan, 0, 0, 7, 9)
+#elif VERSION == 104
+PAD_NAMES(control_DrawTalkPan, 0, 0, 0, 6)
 #endif
 void DrawTalkPan()
 {

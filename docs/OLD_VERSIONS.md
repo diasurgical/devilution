@@ -14,19 +14,32 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 
 | Version | Functions | Same-size differences | Size differences | Globals in place (initialised / .bss) |
 |---|---|---|---|---|
-| 1.00 | 1724 / 1770 | 29 | 17 | 1362 / 1362, 1541 / 1543 |
-| Spawn 1.00 | 1186 / 1637 | 304 | 147 | |
-| 1.02 | 1218 / 1778 | 349 | 211 | |
-| 1.03 | 1336 / 1854 | 332 | 186 | |
-| 1.04 | 1476 / 1852 | 239 | 137 | 1128 / 1181, 1111 / 1126 |
+| 1.00 | 1720 / 1770 | 33 | 17 | 1362 / 1362, 1541 / 1543 |
+| Spawn 1.00 | 1186 / 1637 | 306 | 145 | |
+| 1.02 | 1224 / 1778 | 349 | 205 | |
+| 1.03 | 1334 / 1854 | 335 | 185 | |
+| 1.04 | 1662 / 1852 | 116 | 74 | 1128 / 1181, 1111 / 1126 |
 
-(branch `build_104` with master `bfe7fb2f` merged, 2026-12-19; rerun the tools for current numbers)
+(branch `build_104` with master `bfe7fb2f` merged, 2026-12-20; rerun the tools for current numbers)
 
 Before that merge 1.02 was at 1332, 1.03 at 1432 and Spawn 1.00 at 1209: their `PAD_NAMES` counts are from then and
 have not been retuned for the merged source. 1.04's were (1362 -> 1447).
 
 None of them is byte-identical yet. 1.00 and 1.04 have their link order, import tables, resources and timestamps
 (`PE_TIMESTAMP=1`) right, so once every function and global matches, the release build should be the retail exe.
+
+## Padding is automatic: `filepads.py`
+
+    tools/match/filepads.py 104 --apply          # every file, about 8 minutes; or name files: filepads.py 104 engine inv
+
+Compiles every file with 0..31 extra names, which shows the counts each function matches retail with, then places the
+fewest `PAD_NAMES` that satisfy the most functions. Run it after source changes. It took 1.04 from 1471 to 1662.
+
+**The precompiled header changes the code.** VC4.2 generates other code when it reuses the `Diablo.pch` of the file
+before (`/YX`) than when it parses the headers itself. 1.04 is therefore built without it (MakefileVC): a file compiles
+the same alone and in the build, and a change in one file no longer moves others. 1.00, 1.02, 1.03 and Spawn 1.00
+still share the header, so `filepads.py` promises more there than the build gives. For 1.02, 1.03 and Spawn 1.00,
+extend that condition in MakefileVC first, then run `filepads.py`; 1.00's pads were placed by hand with the header shared.
 
 ## Don't tune by hand: start with `classify.py`
 
@@ -101,10 +114,11 @@ through `TOOLCHAIN` (the riivaaja bundle, default `~/Downloads/toolchain`). Scra
 | `globals.py VER BUILD [--wrong] [--base OTHER]` | How many neighbouring globals keep retail's spacing; `--wrong` lists the gaps (at an object boundary: link order; inside an object: a missing or extra variable, a name, an initialiser). |
 | `linkorder.py VER BUILD` | Retail's object order from code and data. |
 | `pads.py get/set/shift VER` | Read or change the `PAD_NAMES` counts of one version (CRLF-safe; touches only that version's branch). |
+| `filepads.py VER [FILE...] [--apply]` | Places the `PAD_NAMES` of a version function by function (above). |
 | `padsweep.py VER FROM TO [--apply]` | Full builds with every count shifted by each d, best d per object. |
 | `declsearch.py FUNC... [--vers ...] [--apply]` | Pairwise-swap search of a function's leading local declarations, single-file compiles scored against every version's retail. |
 | `classify.py VER BUILD [--json FILE]` | Sorts the failing functions into right source (state), order and real code differences. |
-| `shuffle.py VER JSON [--tries N]` | Proves more sources right with random padding everywhere; `--variants V.py FUNC` tests source ideas the same way. |
+| `shuffle.py VER JSON [--tries N]` | Proves more sources right with random padding everywhere; `--variants V.py FUNC` tests source ideas the same way; `--guards FUNC` flips each version condition of the function, which finds branches given to the wrong version. |
 | `showdiff.py VER JSON FUNC...` | A function's difference from retail at the padding that comes closest. |
 | `variant.py FUNC VARIANTS.py [--apply NAME]` | Hand-written source variants of one function (text replacements), each compiled for all versions and scored against retail. |
 
@@ -144,10 +158,15 @@ release builds with retail (`build.sh 109b`, `build.sh hf101`, `cmp`).
   count once as `DWORD` and once as `int`; `scrollrt_draw_cursor_item` computes width and height in one expression;
   `recv_plrinfo` has a `?:` in the call. Not for the three `scrollrt_draw_*dungeon*` functions: the `int` read breaks
   1.09b and Hellfire 1.01 there (1.04's `scrollrt_draw_dungeon` gets closer with it).
+- 2026-12-20: `CelDraw`, `CelBlitFrame` and `CelDrawLight` have no `nCellStart` local; `DrawPlayer`/`DrawClippedPlayer`
+  test `nLVal >= 5` and `DrawDeadPlayer` uses `?:` in 1.04 as in 1.00; `NetSendCmdGItem` sets `dwTime` first;
+  `fault_unknown_module` subtracts `DWORD`s; `GoldAutoPlace`'s second loop is written like its first (0 in 1.00 and
+  1.04, not in 1.02 and 1.03).
+- `MAI_Snake`, `M_Enemy` and `On_REQUESTGITEM` are compiler state, not source: retail 1.00 has the same code there
+  apart from register and operand choices, and our source gives it.
 - Still open after `shuffle.py`: in 1.00 `CheckCursMove`, `OperateShrine`, `MAI_Rhino` (others of its 46 differ only in
   operand order, or share their code with a version where they match); in 1.04 about 70, among them
-  `On_REQUESTGITEM`/`On_REQUESTAGITEM` (retail doesn't share the argument pushes of the two calls), `GoldAutoPlace`
-  (one more local), `NetSendCmdGItem` (order of the first stores), `M_Enemy`, `MAI_Snake`, `fault_unknown_module`.
+  `DrawAutomapPlr`, `GetMissileVel`, `DeltaLoadLevel`, `AutoGetItem`, `CheckInvPaste`.
 - `classify.py` on 2026-12-19: 1.04 has 253 functions with the right source, 78 in another order and 57 real
   differences; 1.00 has 15, 21 and 10.
 
@@ -172,7 +191,7 @@ In order of payoff per hour:
 2. **Other mechanical levers** for same-size differences, not automated yet: statement order (`/O1` reorders
    independent stores, but ties follow the source), `extern` blocks for file-local globals right after the includes
    (MATCHING.md), the order of the `#include`s.
-3. **Retune 1.02, 1.03 and Spawn 1.00** (`padsweep.py VER -16 16 --apply`): their counts predate the merge. Add the link
+3. **Retune 1.02, 1.03 and Spawn 1.00** with `filepads.py` (see the precompiled header note above). Add the link
    orders of 1.02 and 1.03 (`linkorder.py`).
 4. **Size differences** (about 200 per version): real source differences. Compare retail's code with ours
    (`objdump -d` at the config address), check the neighbouring versions, the Mac 1.04 build and the PlayStation
