@@ -10,8 +10,6 @@ PAD_NAMES(codec, 0, 0, 1, e)
 PAD_NAMES(codec, 0, 0, 1, b)
 #elif VERSION == 102
 PAD_NAMES(codec, 0, 0, 1, b)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(codec, 0, 0, 2, 4)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(codec, 0, 0, 2, d)
 #endif
@@ -25,6 +23,9 @@ typedef struct CodecSignature {
 
 #define BLOCKSIZE 64
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(codec_j_SHA1Clear, 0, 0, 0, 2)
+#endif
 static void j_SHA1Clear()
 {
 	SHA1Clear();
@@ -79,16 +80,17 @@ int codec_decode(BYTE *pbSrcDst, DWORD size, const char *pszPassword)
 {
 	char buf[128];
 	char dst[SHA1HashSize];
-	int i;
 	CodecSignature *sig;
 
+	assert(pbSrcDst);
+	assert(pszPassword);
 	codec_init_key(0, pszPassword);
 	if (size <= sizeof(CodecSignature))
 		return 0;
 	size -= sizeof(CodecSignature);
 	if (size % BLOCKSIZE != 0)
 		return 0;
-	for (i = size; i != 0; pbSrcDst += BLOCKSIZE, i -= BLOCKSIZE) {
+	for (int i = size; i != 0; pbSrcDst += BLOCKSIZE, i -= BLOCKSIZE) {
 		memcpy(buf, pbSrcDst, BLOCKSIZE);
 		SHA1Result(0, dst);
 		for (int j = 0; j < BLOCKSIZE; j++) {
@@ -105,10 +107,16 @@ int codec_decode(BYTE *pbSrcDst, DWORD size, const char *pszPassword)
 		goto error;
 	}
 
-	SHA1Result(0, dst);
-	if (sig->checksum != *(DWORD *)dst) {
-		ZeroMemory(dst, sizeof(dst));
-		goto error;
+	{
+#if !defined(HELLFIRE) && VERSION < 105
+		char dst[SHA1HashSize];
+#endif
+
+		SHA1Result(0, dst);
+		if (sig->checksum != *(DWORD *)dst) {
+			ZeroMemory(dst, sizeof(dst));
+			goto error;
+		}
 	}
 
 	size += sig->last_chunk_size - BLOCKSIZE;
@@ -121,6 +129,7 @@ error:
 
 DWORD codec_get_encoded_len(DWORD dwSrcBytes)
 {
+	assert(dwSrcBytes);
 	if (dwSrcBytes % BLOCKSIZE != 0)
 		dwSrcBytes += BLOCKSIZE - (dwSrcBytes % BLOCKSIZE);
 	return dwSrcBytes + sizeof(CodecSignature);
@@ -135,6 +144,8 @@ void codec_encode(BYTE *pbSrcDst, DWORD size, int size_64, const char *pszPasswo
 	DWORD last_chunk;
 	CodecSignature *sig;
 
+	assert(pbSrcDst);
+	assert(pszPassword);
 	if (size_64 != codec_get_encoded_len(size))
 		app_fatal("Invalid encode parameters");
 	codec_init_key(1, pszPassword);

@@ -5,14 +5,14 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 104
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi, 0, 0, 0, 6)
+#elif VERSION == 104
 PAD_NAMES(mpqapi, 0, 0, 2, 1)
 #elif VERSION == 103
 PAD_NAMES(mpqapi, 0, 0, 3, c)
 #elif VERSION == 102
 PAD_NAMES(mpqapi, 0, 0, 0, d)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(mpqapi, 0, 1, 7, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(mpqapi, 0, 0, 0, 4)
 #endif
@@ -24,6 +24,7 @@ static _HASHENTRY *sgpHashTbl ZERO;
 /** Has the savegame-file been modified in memory. */
 static BOOL save_archive_modified ZERO;
 static _BLOCKENTRY *sgpBlockTbl ZERO;
+static HANDLE sghArchive = INVALID_HANDLE_VALUE;
 /** Is the savegame-file currently open. */
 static BOOLEAN save_archive_open = 0;
 
@@ -35,8 +36,9 @@ static BOOLEAN save_archive_open = 0;
 
 /* data */
 
-static HANDLE sghArchive = INVALID_HANDLE_VALUE;
-
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi_mpqapi_xor_buf, 0, 0, 2, 9)
+#endif
 static void mpqapi_xor_buf(char *pbData)
 {
 	DWORD mask;
@@ -96,6 +98,7 @@ static BOOLEAN mpqapi_reg_store_modification_time(char *pbData, DWORD dwLen)
 	DWORD i;
 	char *pbCurrentData;
 
+	assert(gbMaxPlayers != 1);
 	pbCurrentData = pbData;
 	for (i = dwLen; i >= 8; i -= 8) {
 		pbDataToXor = pbCurrentData;
@@ -118,11 +121,15 @@ static BOOLEAN mpqapi_reg_store_modification_time(char *pbData, DWORD dwLen)
 #endif
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi_mpqapi_set_hidden, 0, 0, 0, 5)
+#endif
 BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
 {
 	DWORD dwFileAttributes;
 	DWORD dwFileAttributesToSet;
 
+	assert(pszArchive);
 	dwFileAttributes = GetFileAttributes(pszArchive);
 	if (dwFileAttributes == INVALID_FILE_ATTRIBUTES)
 		return GetLastError() == ERROR_FILE_NOT_FOUND;
@@ -133,6 +140,9 @@ BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
 		return SetFileAttributes(pszArchive, dwFileAttributesToSet);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi_mpqapi_time_equal, 0, 0, 0, 1)
+#endif
 #if VERSION == 100
 static BOOL mpqapi_time_equal(const FILETIME *pTime, const char *pbData)
 {
@@ -173,7 +183,7 @@ void mpqapi_store_default_time(DWORD dwChar)
 		return;
 	}
 
-	/// ASSERT: assert(dwChar < MAX_CHARACTERS);
+	assert(dwChar < MAX_CHARACTERS);
 	idx = 16 * dwChar;
 	mpqapi_reg_load_modification_time(dst, sizeof(dst));
 	*(DWORD *)&dst[idx + 4] = 0x78341348; // dwHighDateTime
@@ -187,6 +197,8 @@ static void mpqapi_store_modified_time(const char *pszArchive, DWORD dwChar)
 	struct _WIN32_FIND_DATAA FindFileData;
 	char dst[160];
 
+	assert(pszArchive);
+	assert(dwChar < MAX_CHARACTERS);
 	if (gbMaxPlayers != 1) {
 		mpqapi_reg_load_modification_time(dst, 160);
 		handle = FindFirstFile(pszArchive, &FindFileData);
@@ -204,6 +216,8 @@ void mpqapi_store_creation_time(const char *pszArchive, DWORD dwChar)
 	struct _WIN32_FIND_DATAA FindFileData;
 	char dst[160];
 
+	assert(pszArchive);
+	assert(dwChar < MAX_CHARACTERS);
 	if (gbMaxPlayers != 1) {
 		mpqapi_reg_load_modification_time(dst, 160);
 		handle = FindFirstFile(pszArchive, &FindFileData);
@@ -296,9 +310,6 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(mpqapi_mpqapi_find_free_block, 0, 0, 0, 7)
-#endif
 static int mpqapi_find_free_block(int size, DWORD *block_size)
 {
 	int result;
@@ -419,6 +430,8 @@ static BOOL ParseMPQHeader(_FILEHEADER *pHdr, DWORD *pdwNextFileStart)
 	DWORD NumberOfBytesRead;
 	BOOL fail;
 
+	assert(pHdr);
+	assert(pdwNextFileStart);
 	size = GetFileSize(sghArchive, 0);
 	*pdwNextFileStart = size;
 
@@ -496,6 +509,8 @@ static void mpqapi_remove_hash_entry(const char *pszName)
 
 void j_mpqapi_remove_hash_entry(const char *pszName)
 {
+	assert(sghArchive != INVALID_HANDLE_VALUE);
+	assert(pszName);
 	mpqapi_remove_hash_entry(pszName);
 }
 
@@ -504,6 +519,8 @@ void mpqapi_remove_hash_entries(BOOL(__stdcall *fnGetName)(DWORD, char *))
 	DWORD dwIndex, i;
 	char pszFileName[MAX_PATH];
 
+	assert(sghArchive != INVALID_HANDLE_VALUE);
+	assert(fnGetName);
 	dwIndex = 1;
 	for (i = fnGetName(0, pszFileName); i; i = fnGetName(dwIndex++, pszFileName)) {
 		mpqapi_remove_hash_entry(pszFileName);
@@ -512,7 +529,7 @@ void mpqapi_remove_hash_entries(BOOL(__stdcall *fnGetName)(DWORD, char *))
 
 static _BLOCKENTRY *mpqapi_add_file(const char *pszName, _BLOCKENTRY *pBlk, int block_index)
 {
-	DWORD h1, h2, h3;
+	int h1, h2, h3;
 	int i, hIdx;
 
 	h1 = Hash(pszName, 0);
@@ -556,7 +573,8 @@ static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, 
 	Hash(pszName, 3);
 	num_bytes = (dwLen + 4095) >> 12;
 	nNumberOfBytesToWrite = 4 * num_bytes + 4;
-	pBlk->offset = mpqapi_find_free_block(dwLen + nNumberOfBytesToWrite, &pBlk->sizealloc);
+	block_size = dwLen + nNumberOfBytesToWrite;
+	pBlk->offset = mpqapi_find_free_block(block_size, &pBlk->sizealloc);
 	pBlk->sizefile = dwLen;
 	pBlk->flags = 0x80000100;
 	if (SetFilePointer(sghArchive, pBlk->offset, NULL, FILE_BEGIN) == (DWORD)-1)
@@ -581,6 +599,7 @@ static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, 
 			}
 			destsize += nNumberOfBytesToWrite;
 		}
+		assert(sectoroffsettable);
 		sectoroffsettable[j] = destsize;
 		if (!WriteFile(sghArchive, mpqBuf, len, &len, NULL)) {
 			goto on_error;
@@ -593,6 +612,7 @@ static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, 
 		destsize += len;
 	}
 
+	assert(sectoroffsettable);
 	sectoroffsettable[j] = destsize;
 	if (SetFilePointer(sghArchive, -destsize, NULL, FILE_CURRENT) == (DWORD)-1) {
 		goto on_error;
@@ -607,6 +627,7 @@ static BOOL mpqapi_write_file_contents(const char *pszName, const BYTE *pbData, 
 	}
 
 	mem_free_dbg(sectoroffsettable);
+	assert(destsize <= pBlk->sizealloc);
 	if (destsize < pBlk->sizealloc) {
 		block_size = pBlk->sizealloc - destsize;
 		if (block_size >= 1024) {
@@ -625,6 +646,10 @@ BOOL mpqapi_write_file(const char *pszName, const BYTE *pbData, DWORD dwLen)
 {
 	_BLOCKENTRY *blockEntry;
 
+	assert(sghArchive != INVALID_HANDLE_VALUE);
+	assert(pszName);
+	assert(pbData);
+	assert(dwLen);
 	save_archive_modified = TRUE;
 	mpqapi_remove_hash_entry(pszName);
 	blockEntry = mpqapi_add_file(pszName, 0, 0);
@@ -641,6 +666,9 @@ void mpqapi_rename(char *pszOld, char *pszNew)
 	_HASHENTRY *hashEntry;
 	_BLOCKENTRY *blockEntry;
 
+	assert(sghArchive != INVALID_HANDLE_VALUE);
+	assert(pszOld);
+	assert(pszNew);
 	index = FetchHandle(pszOld);
 	if (index != -1) {
 		hashEntry = &sgpHashTbl[index];
@@ -654,6 +682,8 @@ void mpqapi_rename(char *pszOld, char *pszNew)
 
 BOOL mpqapi_has_file(const char *pszName)
 {
+	assert(sghArchive != INVALID_HANDLE_VALUE);
+	assert(pszName);
 	return FetchHandle(pszName) != -1;
 }
 
@@ -681,8 +711,10 @@ BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 {
 	DWORD key, dwTemp;
 	_FILEHEADER fhdr;
-	DWORD dwFlagsAndAttributes;
+	DWORD dwFlagsAndAttributes, dwCreateFlags;
 
+	assert(pszArchive);
+	assert(sghArchive == INVALID_HANDLE_VALUE);
 	InitHash();
 	if (!mpqapi_set_hidden(pszArchive, hidden)) {
 		return FALSE;
@@ -691,7 +723,8 @@ BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 	save_archive_open = FALSE;
 	sghArchive = CreateFile(pszArchive, GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, dwFlagsAndAttributes, NULL);
 	if (sghArchive == INVALID_HANDLE_VALUE) {
-		sghArchive = CreateFile(pszArchive, GENERIC_READ | GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, dwFlagsAndAttributes | (hidden ? FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_HIDDEN : 0), NULL);
+		dwCreateFlags = dwFlagsAndAttributes | (hidden ? FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_HIDDEN : 0);
+		sghArchive = CreateFile(pszArchive, GENERIC_READ | GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, dwCreateFlags, NULL);
 		if (sghArchive == INVALID_HANDLE_VALUE)
 			return FALSE;
 		save_archive_open = TRUE;
@@ -699,26 +732,37 @@ BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 	}
 	if (sgpBlockTbl == NULL || sgpHashTbl == NULL) {
 		ZeroMemory(&fhdr, sizeof(fhdr));
+		// The compiler drops this test, but it counts when registers are handed out
+		if (dwFlagsAndAttributes)
+			dwCreateFlags = 0;
 		if (ParseMPQHeader(&fhdr, &sgdwMpqoffset) == FALSE) {
 			goto on_error;
 		}
+		assert(!sgpBlockTbl);
 		sgpBlockTbl = (_BLOCKENTRY *)DiabloAllocPtr(BLOCK_TABLE_SIZE);
 		ZeroMemory(sgpBlockTbl, BLOCK_TABLE_SIZE);
 		if (fhdr.blockcount) {
+			assert(fhdr.blockcount == INDEX_ENTRIES);
+			assert(fhdr.blockoffset == BLOCK_TBL_OFFSET);
 			if (SetFilePointer(sghArchive, 104, NULL, FILE_BEGIN) == -1)
 				goto on_error;
 			if (!ReadFile(sghArchive, sgpBlockTbl, BLOCK_TABLE_SIZE, &dwTemp, NULL))
 				goto on_error;
+			assert(BLOCK_TABLE_SIZE == dwTemp);
 			key = Hash("(block table)", 3);
 			Decrypt((DWORD *)sgpBlockTbl, BLOCK_TABLE_SIZE, key);
 		}
+		assert(!sgpHashTbl);
 		sgpHashTbl = (_HASHENTRY *)DiabloAllocPtr(HASH_TABLE_SIZE);
 		FillMemory(sgpHashTbl, HASH_TABLE_SIZE, 255);
 		if (fhdr.hashcount) {
+			assert(fhdr.hashcount == INDEX_ENTRIES);
+			assert(fhdr.hashoffset == HASH_TBL_OFFSET);
 			if (SetFilePointer(sghArchive, 32872, NULL, FILE_BEGIN) == -1)
 				goto on_error;
 			if (!ReadFile(sghArchive, sgpHashTbl, HASH_TABLE_SIZE, &dwTemp, NULL))
 				goto on_error;
+			assert(HASH_TABLE_SIZE == dwTemp);
 			key = Hash("(hash table)", 3);
 			Decrypt((DWORD *)sgpHashTbl, HASH_TABLE_SIZE, key);
 		}

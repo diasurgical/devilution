@@ -10,8 +10,6 @@ PAD_NAMES(towners, 0, 0, 3, c)
 PAD_NAMES(towners, 0, 0, 3, c)
 #elif VERSION == 102
 PAD_NAMES(towners, 0, 0, 3, c)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(towners, 0, 0, 2, 1)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(towners, 0, 0, 1, 4)
 #endif
@@ -175,6 +173,9 @@ TownerStruct towner[NUM_TOWNERS] ZERO;
 
 /* data */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(towners_GetActiveTowner, 0, 0, 9, 7)
+#endif
 int GetActiveTowner(int t)
 {
 	int i;
@@ -220,6 +221,7 @@ void SetTownerGPtrs(BYTE *pData, BYTE **pAnim)
 
 void NewTownerAnim(int tnum, BYTE *pAnim, int numFrames, int Delay)
 {
+	assert(pAnim);
 	towner[tnum]._tAnimData = pAnim;
 	towner[tnum]._tAnimLen = numFrames;
 	towner[tnum]._tAnimFrame = 1;
@@ -268,6 +270,7 @@ void InitSmith()
 	int i;
 
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_SMITH, 62, 63, 0, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\Smith\\SmithN.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -285,6 +288,7 @@ void InitBarOwner()
 
 	bannerflag = FALSE; // unused
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_TAVERN, 55, 62, 3, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\TwnF\\TwnFN.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -301,6 +305,7 @@ void InitTownDead()
 	int i;
 
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_DEADGUY, 24, 32, -1, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\Butch\\Deadguy.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -317,6 +322,7 @@ void InitWitch()
 	int i;
 
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_WITCH, 80, 20, 5, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\TownWmn1\\Witch.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -333,6 +339,7 @@ void InitBarmaid()
 	int i;
 
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_BMAID, 43, 66, -1, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\TownWmn1\\WmnN.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -350,6 +357,7 @@ void InitBoy()
 
 	boyloadflag = TRUE;
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_PEGBOY, 11, 53, -1, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\TownBoy\\PegKid1.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -366,6 +374,7 @@ void InitHealer()
 	int i;
 
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_HEALER, 55, 79, 1, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\Healer\\Healer.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -382,6 +391,7 @@ void InitTeller()
 	int i;
 
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_STORY, 62, 71, 2, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\Strytell\\Strytell.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -398,6 +408,7 @@ void InitDrunk()
 	int i;
 
 	InitTownerInfo(numtowners, 96, TRUE, TOWN_DRUNK, 71, 84, 4, 10);
+	assert(!towner[numtowners]._tNData);
 	InitQstSnds(numtowners);
 	towner[numtowners]._tNData = LoadFileInMem("Towners\\Drunk\\TwnDrunk.CEL", NULL);
 	for (i = 0; i < 8; i++) {
@@ -413,6 +424,7 @@ void InitCows()
 {
 	int y, i, dir, x, xo, yo;
 
+	assert(!pCowCels);
 	//if ( pCowCels )
 	//	assertion_failed(300, "C:\\Diablo\\Direct\\towners.cpp", "! pCowCels");
 	pCowCels = LoadFileInMem("Towners\\Animals\\Cow.CEL", NULL);
@@ -574,6 +586,13 @@ void TownBlackSmith()
 
 	i = GetActiveTowner(TOWN_SMITH);
 	TownCtrlMsg(i);
+#if !defined(HELLFIRE) && VERSION < 105
+	// The compiler drops the assignment but leaves the outer test in place
+	if (!qtextflag && gbMaxPlayers == 1) {
+		if (towner[i]._tSelFlag)
+			i = 0;
+	}
+#endif
 }
 
 void TownBarOwner()
@@ -582,6 +601,16 @@ void TownBarOwner()
 
 	i = GetActiveTowner(TOWN_TAVERN);
 	TownCtrlMsg(i);
+#if !defined(HELLFIRE) && VERSION < 105
+	// The compiler drops the assignment but leaves the two outer tests in place.
+	// What it tested is lost: an array indexed by two values, then a third test against 0
+	if (!qtextflag) {
+		if (quests[Q_LTBANNER]._qactive == QUEST_DONE && !plr[towner[i]._tVar1]._pLvlVisited[currlevel]) {
+			if (!quests[Q_LTBANNER]._qlog)
+				i = 0;
+		}
+	}
+#endif
 }
 
 void TownDead()

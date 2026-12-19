@@ -4,22 +4,21 @@
  * Implementation of functionality for stores and towner dialogs.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(stores, 0, 0, 3, 0)
-#elif VERSION == 104
-PAD_NAMES(stores, 0, 0, 3, 7)
+#if VERSION == 104
+PAD_NAMES(stores, 0, 0, 3, 3)
 #elif VERSION == 103
 PAD_NAMES(stores, 0, 0, 3, 8)
 #elif VERSION == 102
 PAD_NAMES(stores, 0, 0, 3, 8)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores, 0, 8, 2, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(stores, 0, 0, e, 0)
 #endif
 
 extern int stextsel;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_SStringY, 0, 0, 1, 9)
+#endif
 int SStringY[24] = {
 	0,
 	12,
@@ -48,6 +47,9 @@ int SStringY[24] = {
 };
 int stextup ZERO;
 int storenumh ZERO;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_stextlhold, 0, 0, 0, d)
+#endif
 int stextlhold ZERO;
 ItemStruct boyitem ZERO;
 int stextshold ZERO;
@@ -58,8 +60,8 @@ int talker ZERO;
 STextStruct stext[STORE_LINES] ZERO;
 char stextsize ZERO;
 int stextsmax ZERO;
-#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
-// 1.00's and 1.04's name (its place in the .bss order)
+#if VERSION < 105
+// 1.00's name (its place in the .bss order)
 #define InStoreFlag inStore_Flag
 #endif
 int InStoreFlag ZERO; /** current frame # for the pentagram selector */
@@ -100,6 +102,7 @@ void InitStores()
 {
 	int i;
 
+	assert(!pSTextBoxCels);
 	pSTextBoxCels = LoadFileInMem("Data\\TextBox2.CEL", NULL);
 	pSTextSpinCels = LoadFileInMem("Data\\PentSpn2.CEL", NULL);
 	pSTextSlidCels = LoadFileInMem("Data\\TextSlid.CEL", NULL);
@@ -151,6 +154,9 @@ void SetupTownStores()
 #endif
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_FreeStoreMem, 0, 0, 1, 5)
+#endif
 void FreeStoreMem()
 {
 	MemFreeDbg(pSTextBoxCels);
@@ -162,6 +168,7 @@ void DrawSTextBack()
 {
 	CelDraw(PANEL_X + 344, 327 + SCREEN_Y, pSTextBoxCels, 1, 271);
 
+	assert(gpBuffer);
 #define TRANS_RECT_X (PANEL_LEFT + 347)
 #define TRANS_RECT_Y 28
 #define TRANS_RECT_WIDTH 265
@@ -171,11 +178,11 @@ void DrawSTextBack()
 
 void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int val)
 {
-	int off, i, s, k, width;
+	int k, xx, s, len, width;
 	BYTE c;
 	int yy;
 	char valstr[32];
-	int len, xx;
+	int off, i;
 
 	s = SStringY[y] + stext[y]._syoff;
 	if (stextsize != 0)
@@ -242,7 +249,7 @@ void DrawSLine(int y)
 		line = BUFFER_WIDTH - 266; // BUGFIX: should be 267, not 266
 	}
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 #ifdef USE_ASM
 	__asm {
@@ -302,6 +309,9 @@ void DrawSSlider(int y1, int y2)
 	CelDraw(PANEL_X + 601, yd3, pSTextSlidCels, 13, 12);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_DrawSTextHelp, 0, 0, 0, e)
+#endif
 void DrawSTextHelp()
 {
 	stextsize = TRUE;
@@ -389,11 +399,11 @@ static void PrintStoreItem(ItemStruct *x, int l, char iclr)
 		sprintf(sstr, "Damage: %i-%i  ", x->_iMinDam, x->_iMaxDam);
 	if (x->_iClass == ICLASS_ARMOR)
 		sprintf(sstr, "Armor: %i  ", x->_iAC);
-	if (x->_iMaxDur != DUR_INDESTRUCTIBLE && x->_iMaxDur) {
+	if (x->_iMaxDur == DUR_INDESTRUCTIBLE || !x->_iMaxDur) {
+		strcat(sstr, "Indestructible,  ");
+	} else {
 		sprintf(tempstr, "Dur: %i/%i,  ", x->_iDurability, x->_iMaxDur);
 		strcat(sstr, tempstr);
-	} else {
-		strcat(sstr, "Indestructible,  ");
 	}
 	if (x->_itype == ITYPE_MISC)
 		sstr[0] = '\0';
@@ -604,6 +614,9 @@ void S_ScrollSPBuy(int idx)
 		stextsel = stextdown;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_S_StartSPBuy, 0, 0, 0, c)
+#endif
 BOOL S_StartSPBuy()
 {
 	int i;
@@ -823,11 +836,15 @@ BOOL SmithRepairOk(int i)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, 5, f)
+#endif
 static void AddStoreHoldRepair(ItemStruct *itm, int i)
 {
 	ItemStruct *item;
 	int v;
 
+	assert(itm->_iMaxDur > 0);
 	storehold[storenumh] = *itm;
 	item = &storehold[storenumh];
 	if (item->_iMagical != ITEM_QUALITY_NORMAL && item->_iIdentified)
@@ -1226,20 +1243,11 @@ void S_StartConfirm()
 	PrintStoreItem(&plr[myplr].HoldItem, 9, iclr);
 
 	switch (stextshold) {
-	case STORE_BBOY:
-		strcpy(tempstr, "Do we have a deal?");
-		break;
-	case STORE_SIDENTIFY:
-		strcpy(tempstr, "Are you sure you want to identify this item?");
-		break;
+	case STORE_SBUY:
+	case STORE_WBUY:
 	case STORE_HBUY:
 	case STORE_SPBUY:
-	case STORE_WBUY:
-	case STORE_SBUY:
 		strcpy(tempstr, "Are you sure you want to buy this item?");
-		break;
-	case STORE_WRECHARGE:
-		strcpy(tempstr, "Are you sure you want to recharge this item?");
 		break;
 	case STORE_SSELL:
 	case STORE_WSELL:
@@ -1247,6 +1255,15 @@ void S_StartConfirm()
 		break;
 	case STORE_SREPAIR:
 		strcpy(tempstr, "Are you sure you want to repair this item?");
+		break;
+	case STORE_WRECHARGE:
+		strcpy(tempstr, "Are you sure you want to recharge this item?");
+		break;
+	case STORE_BBOY:
+		strcpy(tempstr, "Do we have a deal?");
+		break;
+	case STORE_SIDENTIFY:
+		strcpy(tempstr, "Are you sure you want to identify this item?");
 		break;
 	}
 	AddSText(0, 15, TRUE, tempstr, COL_WHITE, FALSE);
@@ -1514,6 +1531,7 @@ void S_StartIdShow()
 
 void S_StartTalk()
 {
+	int unused; // the original has one more local here
 	int i, sn, sn2, la;
 
 	stextsize = FALSE;
@@ -1742,6 +1760,9 @@ void DrawSText()
 	InStoreFlag = (InStoreFlag & 7) + 1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_STextESC, 0, 0, 0, a)
+#endif
 void STextESC()
 {
 	if (qtextflag) {
@@ -1891,11 +1912,15 @@ void STextDown()
 
 void STextPrior()
 {
+	DWORD unused;
+
 	PlaySFX(IS_TITLEMOV);
 	if (stextsel != -1 && stextscrl) {
 		if (stextsel == stextup) {
 			if (stextsval)
 				stextsval -= 4;
+			if (stextsel != -1) // dropped by the compiler, but needed to match
+				unused = stextsel != -1;
 			if (stextsval < 0)
 				stextsval = 0;
 		} else {
@@ -1974,8 +1999,6 @@ PAD_NAMES(stores_TakePlrsMoney, 0, 0, 4, a)
 PAD_NAMES(stores_TakePlrsMoney, 0, 0, 4, a)
 #elif VERSION == 102
 PAD_NAMES(stores_TakePlrsMoney, 0, 0, 4, a)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_TakePlrsMoney, 0, 3, 8, 0)
 #endif
 void TakePlrsMoney(int cost)
 {
@@ -2051,6 +2074,9 @@ void TakePlrsMoney(int cost)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_SmithBuyItem, 0, 0, 1, 5)
+#endif
 void SmithBuyItem()
 {
 	int idx;
@@ -2233,6 +2259,9 @@ BOOL StoreGoldFit(int idx)
 	return numsqrs >= sz;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_PlaceStoreGold, 0, 0, 0, 9)
+#endif
 void PlaceStoreGold(int v)
 {
 	BOOL done;
@@ -2258,9 +2287,6 @@ void PlaceStoreGold(int v)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_StoreSellItem, 0, 0, d, f)
-#endif
 void StoreSellItem()
 {
 	int i, idx, cost;
@@ -2318,9 +2344,6 @@ void StoreSellItem()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_S_SSellEnter, 0, 0, e, 0)
-#endif
 void S_SSellEnter()
 {
 	int idx;
@@ -2366,6 +2389,9 @@ void SmithRepairItem()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_S_SRepairEnter, 0, 0, 1, c)
+#endif
 void S_SRepairEnter()
 {
 	int idx;

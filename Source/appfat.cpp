@@ -397,44 +397,44 @@ static void TraceErrorDS(HRESULT hError, char *pszBuffer, DWORD dwMaxChars)
 	const char *szError;
 
 	switch (hError) {
-	case DSERR_PRIOLEVELNEEDED:
-		szError = "DSERR_PRIOLEVELNEEDED";
-		break;
-	case DSERR_BADFORMAT:
-		szError = "DSERR_BADFORMAT";
-		break;
-	case DSERR_NODRIVER:
-		szError = "DSERR_NODRIVER";
-		break;
-	case DSERR_ALREADYINITIALIZED:
-		szError = "DSERR_ALREADYINITIALIZED";
-		break;
-	case DSERR_BUFFERLOST:
-		szError = "DSERR_BUFFERLOST";
-		break;
 	case DS_OK:
 		szError = "DS_OK";
-		break;
-	case DSERR_INVALIDCALL:
-		szError = "DSERR_INVALIDCALL";
-		break;
-	case E_NOINTERFACE:
-		szError = "E_NOINTERFACE";
-		break;
-	case DSERR_NOAGGREGATION:
-		szError = "DSERR_NOAGGREGATION";
-		break;
-	case DSERR_OUTOFMEMORY:
-		szError = "DSERR_OUTOFMEMORY";
-		break;
-	case DSERR_INVALIDPARAM:
-		szError = "DSERR_INVALIDPARAM";
 		break;
 	case DSERR_ALLOCATED:
 		szError = "DSERR_ALLOCATED";
 		break;
+	case DSERR_ALREADYINITIALIZED:
+		szError = "DSERR_ALREADYINITIALIZED";
+		break;
+	case DSERR_BADFORMAT:
+		szError = "DSERR_BADFORMAT";
+		break;
+	case DSERR_BUFFERLOST:
+		szError = "DSERR_BUFFERLOST";
+		break;
 	case DSERR_CONTROLUNAVAIL:
 		szError = "DSERR_CONTROLUNAVAIL";
+		break;
+	case DSERR_INVALIDCALL:
+		szError = "DSERR_INVALIDCALL";
+		break;
+	case DSERR_INVALIDPARAM:
+		szError = "DSERR_INVALIDPARAM";
+		break;
+	case DSERR_NOAGGREGATION:
+		szError = "DSERR_NOAGGREGATION";
+		break;
+	case DSERR_NODRIVER:
+		szError = "DSERR_NODRIVER";
+		break;
+	case DSERR_OUTOFMEMORY:
+		szError = "DSERR_OUTOFMEMORY";
+		break;
+	case DSERR_PRIOLEVELNEEDED:
+		szError = "DSERR_PRIOLEVELNEEDED";
+		break;
+	case E_NOINTERFACE:
+		szError = "E_NOINTERFACE";
 		break;
 	default: {
 		const char szUnknown[] = "DSERR unknown 0x%x";
@@ -586,6 +586,7 @@ void __cdecl DrawDlg(const char *pszFmt, ...)
 	va_list arglist;
 	char text[256];
 
+	assert(pszFmt);
 	va_start(arglist, pszFmt);
 	wvsprintf(text, pszFmt, arglist);
 	va_end(arglist);
@@ -688,6 +689,9 @@ static BOOL CALLBACK FuncDlg(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(appfat_ErrDlg, 0, 0, 0, 1)
+#endif
 /**
  * @brief Terminates the game and displays an error dialog box based on the given dialog_id.
  */

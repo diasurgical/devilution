@@ -6,6 +6,9 @@
 #ifndef __ALL_H__
 #define __ALL_H__
 
+#ifdef PAD_PRE
+#include "padpre.h"
+#endif
 #include "../types.h"
 
 #ifdef __cplusplus

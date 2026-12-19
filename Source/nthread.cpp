@@ -6,8 +6,8 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-#if VERSION < 102 || VERSION == 104
-// 1.00 and 1.04 keep it here (multi.cpp uses it)
+#if VERSION < 105
+// 1.00 keeps it here (multi.cpp uses it)
 int player_state[MAX_PLRS];
 #endif
 BYTE gbGameLoopsPerPacket;
@@ -25,8 +25,8 @@ static CCritSect sgCrit;
 static BOOLEAN sgbGotPacketOK;
 static char sgbPacketCountdown;
 static char sgbSyncCountdown;
-static int sglGameClock = 0;
 static HANDLE sghThread = INVALID_HANDLE_VALUE;
+static int sglGameClock = 0;
 
 /* data */
 
@@ -34,6 +34,7 @@ void nthread_terminate_game(const char *pszFcn)
 {
 	DWORD sErr;
 
+	assert(pszFcn);
 	sErr = DERROR();
 	if (sErr == STORM_ERROR_INVALID_PLAYER) {
 		return;
@@ -57,6 +58,7 @@ DWORD nthread_send_and_recv_turn(DWORD cur_turn, int turn_delta)
 		nthread_terminate_game("SNetGetTurnsInTransit");
 		return 0;
 	}
+	assert(gdwTurnsInTransit);
 	while (curTurnsInTransit++ < gdwTurnsInTransit) {
 
 		turn_tmp = sgdwRequestDeltaFlag | new_cur_turn & 0x7FFFFFFF;
@@ -77,12 +79,15 @@ DWORD nthread_send_and_recv_turn(DWORD cur_turn, int turn_delta)
 
 BOOL nthread_recv_turns(BOOL *pfSendAsync)
 {
+	assert(pfSendAsync);
 	*pfSendAsync = FALSE;
+	assert(sgbPacketCountdown);
 	sgbPacketCountdown--;
 	if (sgbPacketCountdown) {
 		sglGameClock += 50;
 		return TRUE;
 	}
+	assert(sgbSyncCountdown);
 	sgbSyncCountdown--;
 	sgbPacketCountdown = gbGameLoopsPerPacket;
 	if (sgbSyncCountdown != 0) {
@@ -166,10 +171,12 @@ void nthread_start(BOOL set_turn_upper_bit)
 	else
 		gbGameLoopsPerPacket = 1;
 	gdwLargestMsgSize = min(caps.maxmessagesize, 512);
+	assert(gdwLargestMsgSize >= MIN_MSG_SIZE);
 	gdwDeltaBytesSec = caps.bytessec >> 2;
 	gdwNormalMsgSize = caps.bytessec * gbGameLoopsPerPacket / 20;
 	gdwNormalMsgSize *= 3;
 	gdwNormalMsgSize >>= 2;
+	assert(caps.maxplayers);
 	if (caps.maxplayers > MAX_PLRS)
 		caps.maxplayers = MAX_PLRS;
 	gdwNormalMsgSize /= caps.maxplayers;
@@ -183,6 +190,7 @@ void nthread_start(BOOL set_turn_upper_bit)
 		sgbThreadIsRunning = FALSE;
 		sgCrit.Enter();
 		sgbRunThread = TRUE;
+		assert(sghThread == INVALID_HANDLE_VALUE);
 		sghThread = (HANDLE)_beginthreadex(NULL, 0, nthread_handler, NULL, 0, &sgThreadID);
 		if (sghThread == INVALID_HANDLE_VALUE) {
 			err2 = TraceLastError();
@@ -211,6 +219,7 @@ void nthread_cleanup()
 
 void nthread_ignore_mutex(BOOL bStart)
 {
+	assert(sgbThreadIsRunning != bStart);
 	if (sghThread != INVALID_HANDLE_VALUE) {
 		if (bStart)
 			sgCrit.Leave();

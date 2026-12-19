@@ -57,9 +57,7 @@ typedef struct _WSIZE
 } WSIZE, *PWSIZE;
 
 #ifdef __cplusplus
-// Not in 1.00 or 1.04 (no 0x7F800000 constants in .rdata, nor the 4 bytes per file in .bss; 1.02 and 1.03 look the
-// same, but their PAD_NAMES are tuned with it)
-#if !defined(HELLFIRE) && (!defined(VERSION) || (VERSION >= 102 && VERSION != 104))
+#if !defined(HELLFIRE) && (!defined(VERSION) || VERSION >= 105)
 static const unsigned long infinity_bits = 0x7F800000;
 static float sginfinity = *(const float *)&infinity_bits;
 #endif
@@ -918,7 +916,7 @@ SMemReAlloc(
 
 BOOL STORMAPI SRegLoadData(const char *keyname, const char *valuename, int size, LPBYTE lpData, BYTE flags, LPDWORD lpcbData);
 BOOL STORMAPI SRegLoadString(const char *keyname, const char *valuename, BYTE flags, char *buffer, unsigned int buffersize);
-BOOL STORMAPI SRegLoadValue(const char *keyname, const char *valuename, BYTE flags, int *value);
+BOOL STORMAPI SRegLoadValue(const char *keyname, const char *valuename, BYTE flags, DWORD *value);
 BOOL STORMAPI SRegSaveData(const char *keyname, const char *valuename, int size, BYTE *lpData, DWORD cbData);
 BOOL STORMAPI SRegSaveString(const char *keyname, const char *valuename, BYTE flags, char *string);
 BOOL STORMAPI SRegSaveValue(const char *keyname, const char *valuename, BYTE flags, DWORD result);

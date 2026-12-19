@@ -16,7 +16,7 @@ EXPORTS
 	UiGetDataCallback
 	UiGetDefaultStats
 	UiInitialize
-	UiInitialize_unknown
+	UiLogonDialog
 	UiMainMenuDialog
 	UiMessageBoxCallback
 	UiOnPaint
@@ -25,7 +25,7 @@ EXPORTS
 	UiSelHeroSingDialog
 	UiSelectGame
 	UiSelectProvider
-	UiSelectRegion
+	UiSetBackgroundBitmap
 	UiSetSpawned
 	UiSoundCallback
 	UiTitleDialog

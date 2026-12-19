@@ -3,15 +3,16 @@
  *
  * Implementation of functionality for handling quests.
  */
+#if !defined(SPAWN) && VERSION == 100
+int zzquests_pre_0(int); int zzquests_pre_1(int); int zzquests_pre_2(int); int zzquests_pre_3(int); int zzquests_pre_4(int); int zzquests_pre_5(int); int zzquests_pre_6(int); int zzquests_pre_7(int); int zzquests_pre_8(int); int zzquests_pre_9(int); int zzquests_pre_a(int); int zzquests_pre_b(int); int zzquests_pre_c(int); int zzquests_pre_d(int); int zzquests_pre_e(int); int zzquests_pre_f(int); int zzquests_pre_10(int); int zzquests_pre_11(int); int zzquests_pre_12(int); int zzquests_pre_13(int); int zzquests_pre_14(int); int zzquests_pre_15(int); int zzquests_pre_16(int); int zzquests_pre_17(int); int zzquests_pre_18(int); int zzquests_pre_19(int); int zzquests_pre_1a(int); int zzquests_pre_1b(int); int zzquests_pre_1c(int); int zzquests_pre_1d(int); int zzquests_pre_1e(int); int zzquests_pre_1f(int); int zzquests_pre_20(int);
+#endif
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(quests, 0, 0, 4, f)
+PAD_NAMES(quests, 0, 0, 5, 7)
 #elif VERSION == 103
 PAD_NAMES(quests, 0, 0, 5, 0)
 #elif VERSION == 102
 PAD_NAMES(quests, 0, 0, 5, 0)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests, 0, 0, 8, 8)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(quests, 0, 1, 4, 9)
 #endif
@@ -107,6 +108,9 @@ int qlist[MAXQUESTS];
 int qfade;
 BYTE *pQLogCel;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_InitQuests, 0, 0, 0, 8)
+#endif
 void InitQuests()
 {
 	int i, initiatedQuests;
@@ -293,8 +297,12 @@ BOOL ForceQuests()
 	return FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_QuestStatus, 0, 0, d, d)
+#endif
 BOOL QuestStatus(int i)
 {
+	assert((DWORD)i < MAXQUESTS);
 	if (setlevel)
 		return FALSE;
 	if (currlevel != quests[i]._qlevel)
@@ -311,6 +319,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 #ifndef SPAWN
 	int i, j;
 
+	assert((DWORD)m < MAXMONSTERS);
 	if (monster[m].MType->mtype == MT_SKING) {
 		quests[Q_SKELKING]._qactive = QUEST_DONE;
 		sfxdelay = 30;
@@ -489,6 +498,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		}
 #endif
 	} else if (monster[m].mName == UniqMonst[UMT_WARLORD].mName) { //"Warlord of Blood"
+		assert(gbMaxPlayers == 1);
 		quests[Q_WARLORD]._qactive = QUEST_DONE;
 		sfxdelay = 30;
 		if (plr[myplr]._pClass == PC_WARRIOR) {
@@ -517,6 +527,20 @@ void CheckQuestKill(int m, BOOL sendmsg)
 #endif
 }
 
+#if VERSION < 105
+/** @brief Copies the dungeon to the predungeon (unused) */
+void SavePDungeon()
+{
+	int i, j;
+
+	for (j = 0; j < DMAXY; j++) {
+		for (i = 0; i < DMAXX; i++) {
+			pdungeon[i][j] = dungeon[i][j];
+		}
+	}
+}
+#endif
+
 void DrawButcher()
 {
 	int x, y;
@@ -528,6 +552,7 @@ void DrawButcher()
 
 void DrawSkelKing(int q, int x, int y)
 {
+	assert((DWORD)q < MAXQUESTS);
 	quests[q]._qtx = 2 * x + 28;
 	quests[q]._qty = 2 * y + 23;
 }
@@ -541,8 +566,10 @@ void DrawWarLord(int x, int y)
 
 	setp = LoadFileInMem("Levels\\L4Data\\Warlord2.DUN", NULL);
 	rw = *setp;
+	assert((DWORD)(rw + x - 1) < MDMAXX);
 	sp = setp + 2;
 	rh = *sp;
+	assert((DWORD)(rh + y - 1) < MDMAXY);
 	sp += 2;
 	setpc_w = rw;
 	setpc_h = rh;
@@ -570,9 +597,6 @@ void DrawWarLord(int x, int y)
 	mem_free_dbg(setp);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests_DrawSChamber, 0, 0, a, 0)
-#endif
 void DrawSChamber(int q, int x, int y)
 {
 	int xx;
@@ -590,6 +614,8 @@ void DrawSChamber(int q, int x, int y)
 	setpc_h = rh;
 	setpc_x = x;
 	setpc_y = y;
+	assert((DWORD)(rw + x - 1) < MDMAXX);
+	assert((DWORD)(rh + y - 1) < MDMAXY);
 	for (j = y; j < y + rh; j++) {
 		for (i = x; i < x + rw; i++) {
 #if !defined(HELLFIRE) && VERSION < 105
@@ -611,12 +637,15 @@ void DrawSChamber(int q, int x, int y)
 	}
 	xx = 2 * x + 22;
 	yy = 2 * y + 23;
+	assert((DWORD)q < MAXQUESTS);
 	quests[q]._qtx = xx;
 	quests[q]._qty = yy;
 	mem_free_dbg(setp);
 }
 
-#if VERSION == 104
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 8, a)
+#elif VERSION == 104
 PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
 #elif VERSION == 103
 PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
@@ -638,6 +667,8 @@ void DrawLTBanner(int x, int y)
 	setpc_h = rh;
 	setpc_x = x;
 	setpc_y = y;
+	assert((DWORD)(x+rw-1) < MDMAXX);
+	assert((DWORD)(y+rh-1) < MDMAXY);
 	for (j = 0; j < rh; j++) {
 		for (i = 0; i < rw; i++) {
 			if (*sp != 0) {
@@ -663,6 +694,8 @@ void DrawBlind(int x, int y)
 	setpc_y = y;
 	setpc_w = rw;
 	setpc_h = rh;
+	assert((DWORD)(x+rw-1) < MDMAXX);
+	assert((DWORD)(y+rh-1) < MDMAXY);
 	for (j = 0; j < rh; j++) {
 		for (i = 0; i < rw; i++) {
 			if (*sp != 0) {
@@ -674,9 +707,6 @@ void DrawBlind(int x, int y)
 	MemFreeDbg(setp);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests_DrawBlood, 0, 0, 2, 8)
-#endif
 void DrawBlood(int x, int y)
 {
 	int rw, i, j, rh;
@@ -684,8 +714,10 @@ void DrawBlood(int x, int y)
 
 	setp = LoadFileInMem("Levels\\L2Data\\Blood2.DUN", NULL);
 	rw = *setp;
+	assert((DWORD)(rw + x - 1) < MDMAXX);
 	sp = setp + 2;
 	rh = *sp;
+	assert((DWORD)(rh + y - 1) < MDMAXY);
 	sp += 2;
 	setpc_x = x;
 	setpc_y = y;
@@ -702,7 +734,9 @@ void DrawBlood(int x, int y)
 	MemFreeDbg(setp);
 }
 
-#if VERSION == 104
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_DRLG_CheckQuests, 0, 0, 0, 2)
+#elif VERSION == 104
 PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
 #elif VERSION == 103
 PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
@@ -923,9 +957,6 @@ void ResyncQuests()
 #endif
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests_PrintQLString, 0, 0, b, d)
-#endif
 void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 {
 	int width, i;
@@ -960,6 +991,9 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests_DrawQuestLog, 0, 0, 0, a)
+#endif
 void DrawQuestLog()
 {
 	int i, y;
@@ -975,9 +1009,6 @@ void DrawQuestLog()
 	qspin = (qspin & 7) + 1;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(quests_StartQuestlog, 0, 0, 0, d)
-#endif
 void StartQuestlog()
 {
 	DWORD i;

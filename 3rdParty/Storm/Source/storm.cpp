@@ -152,7 +152,7 @@ void* STORMAPI SMemReAlloc(void *location, size_t amount, const char *logfilenam
 
 BOOL STORMAPI SRegLoadData(const char *keyname, const char *valuename, int size, LPBYTE lpData, BYTE flags, LPDWORD lpcbData) rBool;
 BOOL STORMAPI SRegLoadString(const char *keyname, const char *valuename, BYTE flags, char *buffer, size_t buffersize) rBool;
-BOOL STORMAPI SRegLoadValue(const char *keyname, const char *valuename, BYTE flags, int *value) rBool;
+BOOL STORMAPI SRegLoadValue(const char *keyname, const char *valuename, BYTE flags, DWORD *value) rBool;
 BOOL STORMAPI SRegSaveData(const char *keyname, const char *valuename, int size, BYTE *lpData, DWORD cbData) rBool;
 BOOL STORMAPI SRegSaveString(const char *keyname, const char *valuename, BYTE flags, char *string) rBool;
 BOOL STORMAPI SRegSaveValue(const char *keyname, const char *valuename, BYTE flags, DWORD result) rBool;
@@ -259,3 +259,64 @@ BOOL __stdcall SDlgDrawBitmap(HWND hWnd, int a2, int a3, int a4, int a5, int a6,
 BOOL __stdcall SDlgDialogBoxParam(HINSTANCE hInst, char *szDialog, int hWnd, WNDPROC func, int selhero_is_good) rBool;
 BOOL __stdcall SGdiTextOut(void *pBuffer, int x, int y, int mask, char *str, int len) rBool;
 BOOL __stdcall SFileEnableDirectAccess(BOOL enable) rBool;
+
+#if defined(VERSION) && VERSION < 103
+// Storm 1.00 and 1.02 export these names too. Diablo never calls them, but
+// LIB 4.20 needs definitions to assign the correct hints to the other imports.
+extern "C" {
+void SBltDestroy() rVoid;
+void SBltGetSCode() rVoid;
+void SBmpDestroy() rVoid;
+void SCodeDestroy() rVoid;
+void SCodeGetPseudocode() rVoid;
+void SDlgBltToWindow() rVoid;
+void SDlgCheckTimers() rVoid;
+void SDlgCreateDialog() rVoid;
+void SDlgCreateDialogIndirect() rVoid;
+void SDlgCreateDialogIndirectParam() rVoid;
+void SDlgCreateDialogParam() rVoid;
+void SDlgDestroy() rVoid;
+void SDlgDialogBox() rVoid;
+void SDlgDialogBoxIndirect() rVoid;
+void SDlgSetBaseFont() rVoid;
+void SDlgSetBitmap() rVoid;
+void SDlgUpdateCursor() rVoid;
+void SDrawFlipPage() rVoid;
+void SDrawGetServiceLevel() rVoid;
+void SDrawSelectGdiSurface() rVoid;
+void SDrawUpdateScreen() rVoid;
+void SEvtDestroy() rVoid;
+void SEvtRegisterHandler() rVoid;
+void SEvtUnregisterHandler() rVoid;
+void SEvtUnregisterType() rVoid;
+void SFileAuthenticateArchive() rVoid;
+void SFileDdaBegin() rVoid;
+void SFileDdaGetVolume() rVoid;
+void SGdiBitBlt() rVoid;
+void SGdiCreateFont() rVoid;
+void SGdiDestroy() rVoid;
+void SGdiLoadFont() rVoid;
+void SGdiRectangle() rVoid;
+void SMemDestroy() rVoid;
+void SMsgDestroy() rVoid;
+void SMsgDispatchMessage() rVoid;
+void SMsgDoMessageLoop() rVoid;
+void SMsgRegisterCommand() rVoid;
+void SMsgRegisterKeyDown() rVoid;
+void SMsgRegisterKeyUp() rVoid;
+void SMsgRegisterMessage() rVoid;
+void SNetEnumDevices() rVoid;
+void SNetEnumGames() rVoid;
+void SNetEnumProviders() rVoid;
+void SNetGetNetworkLatency() rVoid;
+void SNetGetPerformanceData() rVoid;
+void SNetResetLatencyMeasurements() rVoid;
+void SNetSelectProvider() rVoid;
+void STransCreate() rVoid;
+void STransDestroy() rVoid;
+void STransLoad() rVoid;
+void STransUpdateDirtyArray() rVoid;
+void SVidGetPerformanceData() rVoid;
+void SVidPlayBeginFromMemory() rVoid;
+}
+#endif

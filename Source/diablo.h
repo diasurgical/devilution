@@ -6,18 +6,22 @@
 #ifndef __DIABLO_H__
 #define __DIABLO_H__
 
-#if (!defined(HELLFIRE) && VERSION == 100) || VERSION == 104
-// 1.00's and 1.04's names (their place in the .bss order)
+#if VERSION < 105
+// 1.00's names (their place in the .bss order)
 #define gbLoadGame gbLoad
-#endif
-#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
 #define cineflag cinemode
 #endif
 
 extern HWND ghMainWnd;
 extern DWORD glSeedTbl[NUMLEVELS];
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_gnLevelTypeTbl, 0, 0, 0, 1)
+#endif
 extern int gnLevelTypeTbl[NUMLEVELS];
 extern int MouseX;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_MouseY, 0, 0, 0, c)
+#endif
 extern int MouseY;
 extern BOOL gbRunGame;
 extern BOOL gbRunGameResult;
@@ -35,6 +39,10 @@ extern BOOL leveldebug;
 extern BOOL monstdebug;
 /** unused */
 extern int debugmonsttypes;
+#if !defined(SPAWN) && VERSION == 100
+// for CheckQuests
+extern QuestStruct quests[MAXQUESTS];
+#endif
 extern int PauseMode;
 #ifdef HELLFIRE
 extern BOOLEAN UseTheoQuest;

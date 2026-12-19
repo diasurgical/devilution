@@ -112,6 +112,9 @@ int pcurs ZERO;
 
 /* rdata */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(cursor_InitCursor, 0, 0, 1, 5)
+#endif
 void InitCursor()
 {
 	assert(!pCursCels);
@@ -220,6 +223,9 @@ void CheckRportal()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(cursor_CheckCursMove, 0, 0, 4, 4)
+#endif
 void CheckCursMove()
 {
 	int fy;
@@ -228,7 +234,7 @@ void CheckCursMove()
 	char bv;
 	int py, sy, yy, tx, my, xx, fx, ty, px, mx;
 	BOOL flipy, flipflag;
-	int sx, mi;
+	int mi, sx;
 
 	sx = MouseX;
 	sy = MouseY;

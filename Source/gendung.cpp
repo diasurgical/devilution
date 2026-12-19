@@ -5,21 +5,15 @@
  */
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(gendung, 0, 0, 0, 3)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(gendung, 0, 0, e, 5)
-#elif VERSION == 107
-PAD_NAMES(gendung, 0, 0, 0, 8)
-#elif VERSION == 105
-PAD_NAMES(gendung, 0, 0, c, 9)
+PAD_NAMES(gendung, 0, 0, 0, 6)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung, 0, 0, 0, 1)
 #elif VERSION == 104
-PAD_NAMES(gendung, 0, 0, 4, 7)
+PAD_NAMES(gendung, 0, 0, 4, 9)
 #elif VERSION == 103
 PAD_NAMES(gendung, 0, 0, 4, 8)
 #elif VERSION == 102
 PAD_NAMES(gendung, 0, 0, 4, 8)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(gendung, 1, 0, 6, d)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung, 0, 0, 1, f)
 #endif
@@ -178,6 +172,9 @@ int dminy ZERO;
 /** Specifies the dungeon piece information for a given coordinate and block number. */
 MICROS dPiece_xy[MAXDUNX][MAXDUNY] ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_FillSolidBlockTbls, 0, 0, 0, 5)
+#endif
 void FillSolidBlockTbls()
 {
 	BYTE bv;
@@ -267,29 +264,36 @@ static void SwapTile(int f1, int f2)
 	lvlframeSize[f2] = swap;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_SortTiles, 0, 0, 0, 9)
+#endif
 static void SortTiles(int frames)
 {
-	int i;
+	int i, n;
 	BOOL doneflag;
 
+	n = frames;
 	doneflag = FALSE;
-	while (frames > 0 && !doneflag) {
+	while (n > 0 && !doneflag) {
 		doneflag = TRUE;
-		for (i = 0; i < frames; i++) {
+		for (i = 0; i < n; i++) {
 			if (lvlframeRefs[i] < lvlframeRefs[i + 1]) {
 				SwapTile(i, i + 1);
 				doneflag = FALSE;
 			}
 		}
-		frames--;
+		n--;
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_MakeSpeedCels, 0, 0, 1, 5)
+#endif
 void MakeSpeedCels()
 {
-	int t, frameidx, j;
+	int t, j;
 	DWORD *pFrameTable;
-	int blocks, mt, blk_cnt, x;
+	int blocks, blk_cnt;
 	BOOL blood_flag;
 	int z, y, total_frames, i;
 	WORD m;
@@ -313,13 +317,13 @@ void MakeSpeedCels()
 		blocks = 12;
 
 	for (y = 0; y < MAXDUNY; y++) {
-		for (x = 0; x < MAXDUNX; x++) {
-			pMap = &dPiece_xy[x][y];
+		for (i = 0; i < MAXDUNX; i++) {
+			pMap = &dPiece_xy[i][y];
 			for (j = 0; j < blocks; j++) {
-				mt = pMap->mt[j];
-				if (mt) {
-					lvlframeRefs[pMap->mt[j] & 0xFFF]++;
-					lvlframeType[pMap->mt[j] & 0xFFF] = mt & 0x7000;
+				z = pMap->mt[j];
+				if (z) {
+					lvlframeRefs[z & 0xFFF]++;
+					lvlframeType[z & 0xFFF] = z & 0x7000;
 				}
 			}
 		}
@@ -337,7 +341,7 @@ void MakeSpeedCels()
 #endif
 	lvlframecnt = nDataSize & 0xFFFF;
 
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 105
 	for (i = 0; i < lvlframecnt; i++) {
 #else
 	for (i = 1; i < lvlframecnt; i++) {
@@ -491,20 +495,20 @@ void MakeSpeedCels()
 	if (total_frames > 128)
 		total_frames = 128;
 
-	frameidx = 0;
+	total_size = 0;
 
 	if (light4flag)
 		blk_cnt = 3;
 	else
 		blk_cnt = 15;
 
-	for (i = 0; i < total_frames; i++) {
-		z = tile_defs[i];
-		SpeedLightTbl[i][0] = z;
-		if (lvlframeType[i] != 0x1000) {
-			t = lvlframeSize[i];
-			for (j = 1; j < blk_cnt; j++) {
-				SpeedLightTbl[i][j] = frameidx;
+	for (j = 0; j < total_frames; j++) {
+		z = tile_defs[j];
+		SpeedLightTbl[j][0] = z;
+		if (lvlframeType[j] != 0x1000) {
+			t = lvlframeSize[j];
+			for (i = 1; i < blk_cnt; i++) {
+				SpeedLightTbl[j][i] = total_size;
 #ifdef USE_ASM
 				__asm {
 					mov		ebx, pDungeonCels
@@ -514,8 +518,8 @@ void MakeSpeedCels()
 					mov		esi, pDungeonCels
 					add		esi, [ebx]
 					mov		edi, pSpeedCels
-					add		edi, frameidx
-					mov		ebx, j
+					add		edi, total_size
+					mov		ebx, i
 					shl		ebx, 8
 					add		ebx, pLightTbl
 					mov		ecx, t
@@ -530,17 +534,17 @@ void MakeSpeedCels()
 				}
 #else
 				src = &pDungeonCels[pFrameTable[z]];
-				dst = &pSpeedCels[frameidx];
-				tbl = &pLightTbl[256 * j];
+				dst = &pSpeedCels[total_size];
+				tbl = &pLightTbl[256 * i];
 				for (k = t; k; k--) {
 					*dst++ = tbl[*src++];
 				}
 #endif
-				frameidx += t;
+				total_size += t;
 			}
 		} else {
-			for (j = 1; j < blk_cnt; j++) {
-				SpeedLightTbl[i][j] = frameidx;
+			for (i = 1; i < blk_cnt; i++) {
+				SpeedLightTbl[j][i] = total_size;
 #ifdef USE_ASM
 				__asm {
 					mov		ebx, pDungeonCels
@@ -550,8 +554,8 @@ void MakeSpeedCels()
 					mov		esi, pDungeonCels
 					add		esi, [ebx]
 					mov		edi, pSpeedCels
-					add		edi, frameidx
-					mov		ebx, j
+					add		edi, total_size
+					mov		ebx, i
 					shl		ebx, 8
 					add		ebx, pLightTbl
 					mov		ecx, 32
@@ -584,8 +588,8 @@ void MakeSpeedCels()
 				}
 #else
 				src = &pDungeonCels[pFrameTable[z]];
-				dst = &pSpeedCels[frameidx];
-				tbl = &pLightTbl[256 * j];
+				dst = &pSpeedCels[total_size];
+				tbl = &pLightTbl[256 * i];
 				for (k = 32; k; k--) {
 					for (l = 32; l;) {
 						width = *src++;
@@ -603,20 +607,20 @@ void MakeSpeedCels()
 					}
 				}
 #endif
-				frameidx += lvlframeSize[i];
+				total_size += lvlframeSize[j];
 			}
 		}
 	}
 
 	for (y = 0; y < MAXDUNY; y++) {
-		for (x = 0; x < MAXDUNX; x++) {
-			if (dPiece[x][y] != 0) {
-				pMap = &dPiece_xy[x][y];
-				for (i = 0; i < blocks; i++) {
-					if (pMap->mt[i]) {
+		for (i = 0; i < MAXDUNX; i++) {
+			if (dPiece[i][y] != 0) {
+				pMap = &dPiece_xy[i][y];
+				for (j = 0; j < blocks; j++) {
+					if (pMap->mt[j]) {
 						for (m = 0; m < total_frames; m++) {
-							if ((pMap->mt[i] & 0xFFF) == tile_defs[m]) {
-								pMap->mt[i] = m + lvlframeType[m] + 0x8000;
+							if ((pMap->mt[j] & 0xFFF) == tile_defs[m]) {
+								pMap->mt[j] = m + lvlframeType[m] + 0x8000;
 								m = total_frames;
 							}
 						}
@@ -627,6 +631,9 @@ void MakeSpeedCels()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_IsometricCoord, 0, 1, d, 4)
+#endif
 int IsometricCoord(int x, int y)
 {
 	if (x < MAXDUNY - y)
@@ -800,6 +807,9 @@ void DRLG_SetPC()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_Make_SetPC, 0, 0, 1, b)
+#endif
 void Make_SetPC(int x, int y, int w, int h)
 {
 	int i, j, dx, dy, dh, dw;
@@ -816,17 +826,139 @@ void Make_SetPC(int x, int y, int w, int h)
 	}
 }
 
+#if defined(USE_ASM) && VERSION < 105
+/** @brief Draws the dungeon and the players as a small map of 2x2 pixel tiles (unused) */
+void DrawDungMap(BYTE bFloor)
+{
+	int pDung, pPlr, nPlrSize;
+	int nCol, nRow, px, py, pn;
+
+	pPlr = (int)&plr[0]._px;
+	pDung = (int)dungeon;
+	nPlrSize = sizeof(PlayerStruct);
+	assert(gpBuffer);
+
+	__asm {
+		mov		esi, pDung
+		mov		edi, gpBuffer
+		add		edi, SCREENXY(16, 16)
+		mov		edx, DMAXX
+	dm_label1:
+		push	edi
+		mov		ecx, DMAXY
+	dm_label2:
+		lodsb
+		push	eax
+		push	esi
+		push	edi
+		mov		esi, pPlr
+		mov		edi, 0
+	dm_label3:
+		lodsd
+		mov		px, eax
+		lodsd
+		mov		py, eax
+		add		esi, nPlrSize
+		sub		esi, 8
+		cmp		px, 0
+		jnz		dm_label4
+		cmp		py, 0
+		jz		dm_label5
+	dm_label4:
+		mov		pn, edi
+		jmp		dm_label14
+	dm_label5:
+		inc		edi
+		cmp		edi, MAX_PLRS
+		jl		dm_label3
+		pop		edi
+		pop		esi
+		pop		eax
+		cmp		al, bFloor
+		jz		dm_label12
+		jmp		dm_label10
+	dm_label6:
+		pop		edi
+		pop		esi
+		pop		eax
+		cmp		pn, 0
+		jnz		dm_label7
+		mov		al, 0F0h
+		jmp		dm_label11
+	dm_label7:
+		cmp		pn, 1
+		jnz		dm_label8
+		mov		al, 8Bh
+		jmp		dm_label11
+	dm_label8:
+		cmp		pn, 2
+		jnz		dm_label9
+		mov		al, 9Ah
+		jmp		dm_label11
+	dm_label9:
+		mov		al, 93h
+		jmp		dm_label11
+	dm_label10:
+		mov		al, 83h
+	dm_label11:
+		mov		[edi], al
+		mov		[edi+1], al
+		mov		[edi+BUFFER_WIDTH], al
+		mov		[edi+BUFFER_WIDTH+1], al
+	dm_label12:
+		add		edi, 2 * BUFFER_WIDTH
+		dec		ecx
+		jnz		dm_label2
+		pop		edi
+		add		edi, 2
+		dec		edx
+		jnz		dm_label1
+		jmp		dm_label16
+	dm_label14:
+		push	eax
+		push	edx
+		mov		eax, px
+		sub		eax, 16
+		shr		eax, 1
+		mov		edx, DMAXX
+		sub		edx, eax
+		mov		nCol, edx
+		mov		eax, py
+		sub		eax, 16
+		shr		eax, 1
+		mov		edx, DMAXY
+		sub		edx, eax
+		mov		nRow, edx
+		pop		edx
+		pop		eax
+		jmp		dm_label15
+	dm_label15:
+		cmp		edx, nCol
+		jnz		dm_label5
+		cmp		ecx, nRow
+		jz		dm_label6
+		jmp		dm_label5
+	dm_label16:
+	}
+}
+#endif
+
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_DRLG_WillThemeRoomFit, 0, 0, 0, 1)
+#endif
 BOOL DRLG_WillThemeRoomFit(int floor, int x, int y, int minSize, int maxSize, int *width, int *height)
 {
-	BOOL xFlag;
-	int ii, yy;
 	BOOL yFlag;
-	int xCount, yCount, yArray[20], xSmallest, ySmallest, xx, xArray[20];
+	int ii, unused, yy;
+	int xCount, xArray[20];
+	int yCount, yArray[20];
+	BOOL xFlag;
+	int xSmallest, ySmallest, xx;
 
-	yFlag = TRUE;
-	xFlag = TRUE;
 	xCount = 0;
 	yCount = 0;
+	yFlag = TRUE;
+	xFlag = TRUE;
 
 	// BUGFIX: incorrect out-of-bounds check, should check that `dungeon[xx][y + ii]` is not out-of-bounds in loop.
 	if (x > DMAXX - maxSize && y > DMAXY - maxSize) {

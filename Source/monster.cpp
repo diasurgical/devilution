@@ -6,25 +6,20 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster, 0, 2, a, 4)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(monster, 0, 1, f, b)
-#elif VERSION == 107
-PAD_NAMES(monster, 0, 1, 5, c)
-#elif VERSION == 105
-PAD_NAMES(monster, 0, 0, 1, 2)
+PAD_NAMES(monster, 0, 2, 2, b)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster, 0, 0, 0, 3)
 #elif VERSION == 104
-PAD_NAMES(monster, 0, 0, 3, 3)
+PAD_NAMES(monster, 0, 0, 3, a)
 #elif VERSION == 103
 PAD_NAMES(monster, 0, 8, 3, 0)
 #elif VERSION == 102
 PAD_NAMES(monster, 0, 2, f, 9)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster, 0, 0, 5, c)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster, 0, 0, 1, 0)
 #endif
 
+int nummtypes = 0;
 static char sgszInvalidMonstName[] = "Invalid Monster";
 /** Maps from monster walk animation frame num to monster velocity. */
 int MWVel[24][3] = {
@@ -86,7 +81,6 @@ int uniquetrans;
 int monstkills[MAXMONSTERS];
 static BOOLEAN sgbSaveSoundOn;
 CMonster Monsters[MAX_LVLMTYPES];
-int nummtypes = 0;
 /** unused */
 int rnd5[4] = { 5, 10, 15, 20 };
 int rnd10[4] = { 10, 15, 20, 30 };
@@ -184,14 +178,19 @@ void (*AiProc[])(int i) = {
 #endif
 };
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_InitMonsterTRN, 0, 0, 2, 8)
+#endif
 #ifdef HELLFIRE
 static
 #endif
 void InitMonsterTRN(int monst, BOOL special)
 {
+	int k, n;
 	BYTE *f;
-	int i, n, j;
+	int i, j;
 
+	assert((DWORD)monst < MAX_LVLMTYPES);
 	f = Monsters[monst].trans_file;
 #if !defined(HELLFIRE) && VERSION < 105
 	i = 256;
@@ -211,17 +210,39 @@ void InitMonsterTRN(int monst, BOOL special)
 #endif
 
 	n = special ? 6 : 5;
-	for (i = 0; i < n; i++) {
-		if (i != 1 || Monsters[monst].mtype < MT_COUNSLR || Monsters[monst].mtype > MT_ADVOCATE) {
+	for (k = 0; k < n; k++) {
+		if (k != 1 || Monsters[monst].mtype < MT_COUNSLR || Monsters[monst].mtype > MT_ADVOCATE) {
 			for (j = 0; j < 8; j++) {
 				Cl2ApplyTrans(
-				    Monsters[monst].Anims[i].Data[j],
+				    Monsters[monst].Anims[k].Data[j],
 				    Monsters[monst].trans_file,
-				    Monsters[monst].Anims[i].Frames);
+				    Monsters[monst].Anims[k].Frames);
 			}
 		}
 	}
 }
+
+#if VERSION < 105
+/**
+ * @brief Checks if a monster type before mtype's level already uses the same translation file (unused)
+ * BUGFIX: mleveltypes[j] should be mleveltypes[i][j]
+ * @param mtype Monster type
+ */
+BOOL IsTransLoaded(int mtype)
+{
+	int i, j;
+	BOOL found;
+
+	found = FALSE;
+	for (i = 0; i <= currlevel && !found; i++) {
+		for (j = 0; j < MAX_LVLMTYPES && mleveltypes[j] && !found; j++) {
+			found = mleveltypes[i][j] - 1 > mtype && !strcmp(monsterdata[mtype].TransFile, monsterdata[mleveltypes[i][j] - 1].TransFile);
+		}
+	}
+
+	return found;
+}
+#endif
 
 void InitLevelMonsters()
 {
@@ -251,6 +272,7 @@ int AddMonsterType(int type, int placeflag)
 	BOOL done = FALSE;
 	int i;
 
+	assert((DWORD)nummtypes <= MAX_LVLMTYPES);
 	for (i = 0; i < nummtypes && !done; i++) {
 		done = Monsters[i].mtype == type;
 	}
@@ -272,18 +294,20 @@ int AddMonsterType(int type, int placeflag)
 
 void GetLevelMTypes()
 {
-	int i;
+	int unused; // the original has one more local here
+	int j;
+	int nt; // number of types
 
 	// this array is merged with skeltypes down below.
 	int typelist[MAXMONSTERS];
+	int minl; // min level
 	int skeltypes[NUM_MTYPES];
 
-	int minl; // min level
-	int maxl; // max level
+	int i;
 	char mamask;
 	const int numskeltypes = 19;
 
-	int nt; // number of types
+	int maxl; // max level
 
 #ifdef SPAWN
 	mamask = 1; // monster availability mask
@@ -366,6 +390,16 @@ void GetLevelMTypes()
 		} else {
 
 			while (nt > 0 && nummtypes < MAX_LVLMTYPES && monstimgtot < 4000) {
+#if !defined(HELLFIRE) && VERSION < 105
+				for (j = 0; j < nt;) {
+					if (monsterdata[typelist[j]].mImage > 4000 - monstimgtot) {
+						typelist[j] = typelist[--nt];
+						continue;
+					}
+
+					j++;
+				}
+#else
 				for (i = 0; i < nt;) {
 					if (monsterdata[typelist[i]].mImage > 4000 - monstimgtot) {
 						typelist[i] = typelist[--nt];
@@ -374,6 +408,7 @@ void GetLevelMTypes()
 
 					i++;
 				}
+#endif
 
 				if (nt != 0) {
 					i = random_(88, nt);
@@ -396,12 +431,14 @@ void InitMonsterGFX(int monst)
 	char strBuff[256];
 	BYTE *celBuf;
 
+	assert((DWORD)monst < MAX_LVLMTYPES);
 	mtype = Monsters[monst].mtype;
 
 	for (anim = 0; anim < 6; anim++) {
 		if ((animletter[anim] != 's' || monsterdata[mtype].has_special) && monsterdata[mtype].Frames[anim] > 0) {
 			sprintf(strBuff, monsterdata[mtype].GraphicType, animletter[anim]);
 
+			assert(!Monsters[monst].Anims[anim].CMem);
 			Monsters[monst].Anims[anim].CMem = LoadFileInMem(strBuff, NULL);
 			celBuf = Monsters[monst].Anims[anim].CMem;
 
@@ -528,6 +565,7 @@ static
 #endif
 void ClearMVars(int i)
 {
+	assert((DWORD)i < MAXMONSTERS);
 	monster[i]._mVar1 = 0;
 	monster[i]._mVar2 = 0;
 	monster[i]._mVar3 = 0;
@@ -542,6 +580,9 @@ void InitMonster(int i, int rd, int mtype, int x, int y)
 {
 	CMonster *monst = &Monsters[mtype];
 
+	assert((DWORD)i < MAXMONSTERS);
+	assert((DWORD)mtype < MAX_LVLMTYPES);
+	assert(monst->MData != NULL);
 	monster[i]._mdir = rd;
 	monster[i]._mx = x;
 	monster[i]._my = y;
@@ -698,6 +739,9 @@ void ClrAllMonsters()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MonstPlace, 0, 0, 0, 2)
+#endif
 BOOL MonstPlace(int xp, int yp)
 {
 	char f;
@@ -780,6 +824,7 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 	MonsterStruct *Monst;
 	int count;
 
+	assert((DWORD)nummonsters < MAXMONSTERS);
 	Uniq = &UniqMonst[uniqindex];
 	Monst = &monster[nummonsters];
 	count = 0;
@@ -788,11 +833,13 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 		return;
 	}
 
+	assert((DWORD)nummtypes <= MAX_LVLMTYPES);
 	for (uniqtype = 0; uniqtype < nummtypes; uniqtype++) {
 		if (Monsters[uniqtype].mtype == UniqMonst[uniqindex].mtype) {
 			break;
 		}
 	}
+	assert(uniqtype < nummtypes);
 
 	while (1) {
 		xp = random_(91, 80) + 16;
@@ -975,6 +1022,7 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 	}
 
 	sprintf(filestr, "Monsters\\Monsters\\%s.TRN", Uniq->mTrnName);
+	assert((uniquetrans << 8) + 4864 < LIGHTSIZE);
 	LoadFileWithMem(filestr, &pLightTbl[256 * (uniquetrans + 19)]);
 
 	Monst->_uniqtrans = uniquetrans++;
@@ -1001,12 +1049,16 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_PlaceUniques, 0, 0, 0, 4)
+#endif
 static void PlaceUniques()
 {
 	int u, mt;
 	BOOL done;
 
 	for (u = 0; UniqMonst[u].mtype != -1; u++) {
+		assert((DWORD)nummtypes <= MAX_LVLMTYPES);
 		if (UniqMonst[u].mlevel != currlevel)
 			continue;
 		done = FALSE;
@@ -1043,6 +1095,7 @@ void PlaceQuestMonsters()
 	if (!setlevel) {
 		if (QuestStatus(Q_BUTCHER)) {
 			PlaceUniqueMonst(UMT_BUTCHER, 0, 0);
+			assert((DWORD)nummtypes <= MAX_LVLMTYPES);
 		}
 
 		if (currlevel == quests[Q_SKELKING]._qlevel && gbMaxPlayers != 1) {
@@ -1054,6 +1107,7 @@ void PlaceQuestMonsters()
 				}
 			}
 
+			assert(skeltype < nummtypes);
 			PlaceUniqueMonst(UMT_SKELKING, skeltype, 30);
 		}
 
@@ -1128,13 +1182,27 @@ void PlaceQuestMonsters()
 }
 #endif
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_PlaceGroup, 0, 0, 0, 3)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_PlaceGroup, 0, 0, 0, e)
+#endif
 #ifdef HELLFIRE
 static
 #endif
 void PlaceGroup(int mtype, int num, int leaderf, int leader)
 {
+#if VERSION >= 102 && VERSION < 105
 	int try2, try1, x1, xp, j, yp, placed, y1;
+#else
+	int placed, try1, try2, j;
+	int xp, yp, x1, y1;
+#endif
 
+	assert((DWORD)leader < MAXMONSTERS);
+	assert((DWORD)nummonsters < MAXMONSTERS);
+	assert((DWORD)monster[nummonsters]._mx < MAXDUNX);
+	assert((DWORD)monster[nummonsters]._my < MAXDUNY);
 	placed = 0;
 
 	for (try1 = 0; try1 < 10; try1++) {
@@ -1202,42 +1270,66 @@ void PlaceGroup(int mtype, int num, int leaderf, int leader)
 	}
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_LoadDiabMonsts, 0, 0, 3, d)
+#endif
 void LoadDiabMonsts()
 {
 	BYTE *lpSetPiece;
+	int sx, sy;
 
 #if !defined(HELLFIRE) && VERSION == 105
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
-	SetMapMonsters(lpSetPiece, 2 * diabquad1x, 2 * diabquad1y);
+	sx = 2 * diabquad1x;
+	sy = 2 * diabquad1y;
+	SetMapMonsters(lpSetPiece, sx, sy);
 	MemFreeDbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab2a.DUN", NULL);
-	SetMapMonsters(lpSetPiece, 2 * diabquad2x, 2 * diabquad2y);
+	sx = 2 * diabquad2x;
+	sy = 2 * diabquad2y;
+	SetMapMonsters(lpSetPiece, sx, sy);
 	MemFreeDbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab3a.DUN", NULL);
-	SetMapMonsters(lpSetPiece, 2 * diabquad3x, 2 * diabquad3y);
+	sx = 2 * diabquad3x;
+	sy = 2 * diabquad3y;
+	SetMapMonsters(lpSetPiece, sx, sy);
 	MemFreeDbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab4a.DUN", NULL);
-	SetMapMonsters(lpSetPiece, 2 * diabquad4x, 2 * diabquad4y);
+	sx = 2 * diabquad4x;
+	sy = 2 * diabquad4y;
+	SetMapMonsters(lpSetPiece, sx, sy);
 	MemFreeDbg(lpSetPiece);
 #else
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
-	SetMapMonsters(lpSetPiece, 2 * diabquad1x, 2 * diabquad1y);
+	sx = 2 * diabquad1x;
+	sy = 2 * diabquad1y;
+	SetMapMonsters(lpSetPiece, sx, sy);
 	mem_free_dbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab2a.DUN", NULL);
-	SetMapMonsters(lpSetPiece, 2 * diabquad2x, 2 * diabquad2y);
+	sx = 2 * diabquad2x;
+	sy = 2 * diabquad2y;
+	SetMapMonsters(lpSetPiece, sx, sy);
 	mem_free_dbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab3a.DUN", NULL);
-	SetMapMonsters(lpSetPiece, 2 * diabquad3x, 2 * diabquad3y);
+	sx = 2 * diabquad3x;
+	sy = 2 * diabquad3y;
+	SetMapMonsters(lpSetPiece, sx, sy);
 	mem_free_dbg(lpSetPiece);
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab4a.DUN", NULL);
-	SetMapMonsters(lpSetPiece, 2 * diabquad4x, 2 * diabquad4y);
+	sx = 2 * diabquad4x;
+	sy = 2 * diabquad4y;
+	SetMapMonsters(lpSetPiece, sx, sy);
 	mem_free_dbg(lpSetPiece);
 #endif
 }
 
 void InitMonsters()
 {
-	int numscattypes, numplacemonsters, mtype, nt, s, t, i, na, scattertypes[NUM_MTYPES];
+	int mtype, numplacemonsters, i, numscattypes, scattertypes[NUM_MTYPES], s;
+#if !defined(HELLFIRE) && VERSION < 105
+	int unused; // the original has one more local here
+#endif
+	int na, t, nt;
 
 	numscattypes = 0;
 	if (gbMaxPlayers != 1)
@@ -1255,10 +1347,10 @@ void InitMonsters()
 	nt = numtrigs;
 	if (currlevel == 15)
 		nt = 1;
-	for (i = 0; i < nt; i++) {
+	for (mtype = 0; mtype < nt; mtype++) {
 		for (s = -2; s < 2; s++) {
 			for (t = -2; t < 2; t++)
-				DoVision(s + trigs[i]._tx, t + trigs[i]._ty, 15, FALSE, FALSE);
+				DoVision(s + trigs[mtype]._tx, t + trigs[mtype]._ty, 15, FALSE, FALSE);
 		}
 	}
 #ifndef SPAWN
@@ -1279,6 +1371,7 @@ void InitMonsters()
 		if (nummonsters + numplacemonsters > MAXMONSTERS - 10)
 			numplacemonsters = MAXMONSTERS - 10 - nummonsters;
 		totalmonsters = nummonsters + numplacemonsters;
+		assert((DWORD)nummtypes <= MAX_LVLMTYPES);
 		for (i = 0; i < nummtypes; i++) {
 			if (Monsters[i].mPlaceFlags & PLACE_SCATTER) {
 				scattertypes[numscattypes] = i;
@@ -1411,6 +1504,8 @@ static
 void NewMonsterAnim(int i, AnimStruct &anim, int md)
 {
 	MonsterStruct *Monst = &monster[i];
+	assert((DWORD)i < MAXMONSTERS);
+	assert((DWORD)md < 8);
 	Monst->_mAnimData = anim.Data[md];
 	Monst->_mAnimLen = anim.Frames;
 	Monst->_mAnimFrame = 1;
@@ -1420,10 +1515,14 @@ void NewMonsterAnim(int i, AnimStruct &anim, int md)
 	Monst->_mFlags &= ~(MFLAG_LOCK_ANIMATION | MFLAG_ALLOW_SPECIAL);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_Ranged, 0, 0, 1, 9)
+#endif
 BOOL M_Ranged(int i)
 {
 	BYTE ai = monster[i]._mAi;
 
+	assert((DWORD)i < MAXMONSTERS);
 	if (ai == AI_SKELBOW || ai == AI_GOATBOW || ai == AI_SUCC || ai == AI_LAZHELP)
 		return TRUE;
 	return FALSE;
@@ -1432,6 +1531,7 @@ BOOL M_Ranged(int i)
 BOOL M_Talker(int i)
 {
 	char ai = monster[i]._mAi;
+	assert((DWORD)i < MAXMONSTERS);
 	return ai == AI_LAZURUS
 	    || ai == AI_WARLORD
 	    || ai == AI_GARBUD
@@ -1451,10 +1551,11 @@ void M_Enemy(int i)
 	MonsterStruct *Monst;
 	BYTE enemyx, enemyy;
 
+	assert((DWORD)i < MAXMONSTERS);
+	Monst = &monster[i];
 	_menemy = -1;
 	best_dist = -1;
 	bestsameroom = 0;
-	Monst = &monster[i];
 	if (
 #ifdef HELLFIRE
 	    Monst->_mFlags & MFLAG_BERSERK ||
@@ -1494,6 +1595,7 @@ void M_Enemy(int i)
 			}
 		}
 	}
+	assert((DWORD)nummonsters <= MAXMONSTERS);
 	for (j = 0; j < nummonsters; j++) {
 		mi = monstactive[j];
 		if (mi == i)
@@ -1537,20 +1639,24 @@ void M_Enemy(int i)
 		}
 	}
 	if (_menemy != -1) {
-		Monst->_mFlags &= ~MFLAG_NO_ENEMY;
 		Monst->_menemy = _menemy;
 		Monst->_menemyx = enemyx;
 		Monst->_menemyy = enemyy;
+		Monst->_mFlags &= ~MFLAG_NO_ENEMY;
 	} else {
 		Monst->_mFlags |= MFLAG_NO_ENEMY;
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_GetDir, 0, 0, 0, 6)
+#endif
 #ifdef HELLFIRE
 static
 #endif
 int M_GetDir(int i)
 {
+	assert((DWORD)i < MAXMONSTERS);
 	return GetDirection(monster[i]._mx, monster[i]._my, monster[i]._menemyx, monster[i]._menemyy);
 }
 
@@ -1563,6 +1669,7 @@ void M_CheckEFlag(int i)
 	int x, y;
 	WORD *m;
 
+	assert((DWORD)i < MAXMONSTERS);
 	x = monster[i]._mx - 1;
 	y = monster[i]._my + 1;
 	f = 0;
@@ -1593,6 +1700,8 @@ void M_CheckEFlag(int i)
 
 void M_StartStand(int i, int md)
 {
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
 	ClearMVars(i);
 	if (monster[i].MType->mtype == MT_GOLEM)
 		NewMonsterAnim(i, monster[i].MType->Anims[MA_WALK], md);
@@ -1617,6 +1726,7 @@ static
 #endif
 void M_StartDelay(int i, int len)
 {
+	assert((DWORD)i < MAXMONSTERS);
 	if (len <= 0) {
 		return;
 	}
@@ -1635,6 +1745,8 @@ static
 #endif
 void M_StartSpStand(int i, int md)
 {
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_SPECIAL], md);
 	monster[i]._mmode = MM_SPSTAND;
 	monster[i]._mxoff = 0;
@@ -1655,6 +1767,10 @@ void M_StartWalk(int i, int xvel, int yvel, int xadd, int yadd, int EndDir)
 	int fx = xadd + monster[i]._mx;
 	int fy = yadd + monster[i]._my;
 
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
+	assert((DWORD)fx < MAXDUNX);
+	assert((DWORD)fy < MAXDUNY);
 	dMonster[fx][fy] = -(i + 1);
 	monster[i]._mmode = MM_WALK;
 	monster[i]._moldx = monster[i]._mx;
@@ -1682,6 +1798,12 @@ void M_StartWalk2(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int y
 	int fx = xadd + monster[i]._mx;
 	int fy = yadd + monster[i]._my;
 
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
+	assert((DWORD)fx < MAXDUNX);
+	assert((DWORD)fy < MAXDUNY);
+	assert((DWORD)monster[i]._mx < MAXDUNX);
+	assert((DWORD)monster[i]._my < MAXDUNY);
 	dMonster[monster[i]._mx][monster[i]._my] = -(i + 1);
 	monster[i]._mVar1 = monster[i]._mx;
 	monster[i]._mVar2 = monster[i]._my;
@@ -1712,6 +1834,9 @@ void M_StartWalk2(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int y
 	M_CheckEFlag(i);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_StartWalk3, 0, 0, 0, 6)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1722,6 +1847,8 @@ void M_StartWalk3(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int y
 	int x = mapx + monster[i]._mx;
 	int y = mapy + monster[i]._my;
 
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
 #ifdef HELLFIRE
 	if (!(monster[i]._mFlags & MFLAG_HIDDEN) && monster[i].mlid != 0)
 #else
@@ -1729,6 +1856,10 @@ void M_StartWalk3(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int y
 #endif
 		ChangeLightXY(monster[i].mlid, x, y);
 
+	assert((DWORD)fx < MAXDUNX);
+	assert((DWORD)fy < MAXDUNY);
+	assert((DWORD)monster[i]._mx < MAXDUNX);
+	assert((DWORD)monster[i]._my < MAXDUNY);
 	dMonster[monster[i]._mx][monster[i]._my] = -(i + 1);
 	dMonster[fx][fy] = -(i + 1);
 	monster[i]._mVar4 = x;
@@ -1759,6 +1890,9 @@ static
 #endif
 void M_StartAttack(int i)
 {
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
+
 	int md = M_GetDir(i);
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_ATTACK], md);
 	monster[i]._mmode = MM_ATTACK;
@@ -1778,6 +1912,9 @@ static
 #endif
 void M_StartRAttack(int i, int missile_type, int dam)
 {
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
+
 	int md = M_GetDir(i);
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_ATTACK], md);
 	monster[i]._mmode = MM_RATTACK;
@@ -1798,6 +1935,9 @@ static
 #endif
 void M_StartRSpAttack(int i, int missile_type, int dam)
 {
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
+
 	int md = M_GetDir(i);
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_SPECIAL], md);
 	monster[i]._mmode = MM_RSPATTACK;
@@ -1822,6 +1962,9 @@ static
 #endif
 void M_StartSpAttack(int i)
 {
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
+
 	int md = M_GetDir(i);
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_SPECIAL], md);
 	monster[i]._mmode = MM_SATTACK;
@@ -1841,6 +1984,8 @@ static
 #endif
 void M_StartEat(int i)
 {
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
 	NewMonsterAnim(i, monster[i].MType->Anims[MA_SPECIAL], monster[i]._mdir);
 	monster[i]._mmode = MM_SATTACK;
 	monster[i]._mxoff = 0;
@@ -1856,8 +2001,11 @@ void M_ClearSquares(int i)
 {
 	int x, y, mx, my, m1, m2;
 
+	assert((DWORD)i < MAXMONSTERS);
 	mx = monster[i]._moldx;
+	assert((DWORD)(mx+1) < MAXDUNX);
 	my = monster[i]._moldy;
+	assert((DWORD)(my+1) < MAXDUNY);
 	m1 = -1 - i;
 	m2 = i + 1;
 
@@ -1891,6 +2039,8 @@ void M_ClearSquares(int i)
 void M_GetKnockback(int i)
 {
 	int d = (monster[i]._mdir + 4) & 7;
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
 	if (DirOK(i, d)) {
 		M_ClearSquares(i);
 		monster[i]._moldx += offset_x[d];
@@ -1907,12 +2057,16 @@ void M_GetKnockback(int i)
 		monster[i]._moldy = monster[i]._my; // CODEFIX: useless assignment
 		M_CheckEFlag(i);
 		M_ClearSquares(i);
+		assert((DWORD)monster[i]._mx < MAXDUNX);
+		assert((DWORD)monster[i]._my < MAXDUNY);
 		dMonster[monster[i]._mx][monster[i]._my] = i + 1;
 	}
 }
 
 void M_StartHit(int i, int pnum, int dam)
 {
+	assert((DWORD)i < MAXMONSTERS);
+	assert(monster[i].MType != NULL);
 	if (pnum >= 0)
 		monster[i].mWhoHit |= 1 << pnum;
 	if (pnum == myplr) {
@@ -1963,6 +2117,9 @@ void M_StartHit(int i, int pnum, int dam)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_DiabloDeath, 0, 0, 0, 6)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1979,11 +2136,12 @@ void M_DiabloDeath(int i, BOOL sendmsg)
 	quests[Q_DIABLO]._qactive = QUEST_DONE;
 	if (sendmsg)
 		NetSendCmdQuest(TRUE, Q_DIABLO);
+	assert((DWORD)nummonsters <= MAXMONSTERS);
 	sgbSaveSoundOn = gbSoundOn;
-	gbProcessPlayers = FALSE;
 #if defined(HELLFIRE) || VERSION < 105
 	gbSoundOn = FALSE;
 #endif
+	gbProcessPlayers = FALSE;
 	for (j = 0; j < nummonsters; j++) {
 		k = monstactive[j];
 		if (k == i || monster[i]._msquelch == 0)
@@ -2010,7 +2168,11 @@ void M_DiabloDeath(int i, BOOL sendmsg)
 		dist = abs(ViewX - Monst->_mx);
 	else
 		dist = abs(ViewY - Monst->_my);
+#if !defined(HELLFIRE) && VERSION < 105
+	if (dist >= 20)
+#else
 	if (dist > 20)
+#endif
 		dist = 20;
 	Monst->_mVar3 = ViewX << 16;
 	Monst->_mVar4 = ViewY << 16;
@@ -2454,7 +2616,7 @@ static
 #endif
 void M_ChangeLightOffset(int monst)
 {
-	int lx, ly, _mxoff, _myoff, sign;
+	int lx, ly, _mxoff, _myoff;
 
 	if ((DWORD)monst >= MAXMONSTERS)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -2467,27 +2629,32 @@ void M_ChangeLightOffset(int monst)
 	ly = 2 * monster[monst]._myoff - monster[monst]._mxoff;
 
 	if (lx < 0) {
-		sign = -1;
+		_mxoff = -1;
 		lx = -lx;
 	} else {
-		sign = 1;
+		_mxoff = 1;
 	}
+	lx >>= 3;
+	_mxoff *= lx;
 
-	_mxoff = sign * (lx >> 3);
 	if (ly < 0) {
 		_myoff = -1;
 		ly = -ly;
 	} else {
 		_myoff = 1;
 	}
+	ly >>= 3;
+	_myoff *= ly;
 
-	_myoff *= (ly >> 3);
 #ifdef HELLFIRE
 	if (monster[monst].mlid != 0)
 #endif
 		ChangeLightOff(monster[monst].mlid, _mxoff, _myoff);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_DoStand, 0, 0, 0, 1)
+#endif
 BOOL M_DoStand(int i)
 {
 	MonsterStruct *Monst;
@@ -2519,6 +2686,9 @@ BOOL M_DoStand(int i)
 	return FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_DoWalk, 0, 0, 0, a)
+#endif
 BOOL M_DoWalk(int i)
 {
 	BOOL rv;
@@ -2730,6 +2900,9 @@ void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_TryH2HHit, 0, 0, 0, 5)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -2753,6 +2926,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 		M_TryM2MHit(i, pnum, Hit, MinDam, MaxDam);
 		return;
 	}
+	assert((DWORD)pnum < MAX_PLRS);
 	if (plr[pnum]._pHitPoints >> 6 <= 0 || plr[pnum]._pInvincible || plr[pnum]._pSpellFlags & 1)
 		return;
 	dx = abs(monster[i]._mx - plr[pnum]._px);
@@ -2929,6 +3103,9 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_DoAttack, 0, 0, 0, 4)
+#endif
 BOOL M_DoAttack(int i)
 {
 	MonsterStruct *Monst;
@@ -3155,6 +3332,9 @@ BOOL M_DoFadein(int i)
 	return FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_DoFadeout, 0, 0, 0, 4)
+#endif
 BOOL M_DoFadeout(int i)
 {
 	int mt;
@@ -3168,6 +3348,7 @@ BOOL M_DoFadeout(int i)
 
 	if ((monster[i]._mFlags & MFLAG_LOCK_ANIMATION && monster[i]._mAnimFrame == 1)
 	    || (!(monster[i]._mFlags & MFLAG_LOCK_ANIMATION) && monster[i]._mAnimFrame == monster[i]._mAnimLen)) {
+		assert(monster[i].MType != NULL);
 		mt = monster[i].MType->mtype;
 		if (mt >= MT_INCIN && mt <= MT_HELLBURN) {
 			monster[i]._mFlags &= ~MFLAG_LOCK_ANIMATION;
@@ -3254,6 +3435,7 @@ BOOL M_DoTalk(int i)
 	}
 	if (monster[i].mName == UniqMonst[UMT_SNOTSPIL].mName) {
 		if (monster[i].mtalkmsg == TEXT_BANNER10 && !(monster[i]._mFlags & MFLAG_QUEST_COMPLETE)) {
+			assert(setpc_x != 0);
 			ObjChangeMap(setpc_x, setpc_y, (setpc_w >> 1) + setpc_x + 2, (setpc_h >> 1) + setpc_y - 2);
 			tren = TransVal;
 			TransVal = 9;
@@ -3281,6 +3463,7 @@ BOOL M_DoTalk(int i)
 	}
 	if (monster[i].mName == UniqMonst[UMT_WARLORD].mName)
 		quests[Q_WARLORD]._qvar1 = 2;
+	assert(gbMaxPlayers == 1);
 	if (monster[i].mName == UniqMonst[UMT_LAZURUS].mName && gbMaxPlayers != 1) {
 		quests[Q_BETRAYER]._qvar1 = 6;
 		monster[i]._mgoal = MGOAL_NORMAL;
@@ -3329,6 +3512,8 @@ void M_Teleport(int i)
 
 	if (done) {
 		M_ClearSquares(i);
+		assert((DWORD)Monst->_mx < MAXDUNX);
+		assert((DWORD)Monst->_my < MAXDUNY);
 		dMonster[Monst->_mx][Monst->_my] = 0;
 		dMonster[x][y] = i + 1;
 		Monst->_moldx = x;
@@ -3396,8 +3581,6 @@ PAD_NAMES(monster_DoEnding, 0, 1, 1, d)
 PAD_NAMES(monster_DoEnding, 0, 1, 1, c)
 #elif VERSION == 102
 PAD_NAMES(monster_DoEnding, 0, 1, d, d)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_DoEnding, 0, 0, 1, d)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_DoEnding, 0, 2, f, d)
 #endif
@@ -3532,6 +3715,7 @@ BOOL M_DoDeath(int i)
 		else
 			AddDead(monster[i]._mx, monster[i]._my, monster[i]._udeadval, (direction)monster[i]._mdir);
 
+		assert(!(dFlags[monster[i]._mx+1][monster[i]._my] & BFLAG_MONSTLR) && !(dFlags[monster[i]._mx][monster[i]._my+1] & BFLAG_MONSTLR));
 		dMonster[monster[i]._mx][monster[i]._my] = 0;
 		monster[i]._mDelFlag = TRUE;
 
@@ -3571,7 +3755,7 @@ BOOL M_DoSpStand(int i)
 
 BOOL M_DoDelay(int i)
 {
-	int oFrame;
+	int oFrame, unused;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -3659,9 +3843,13 @@ void M_WalkDir(int i, int md)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_GroupUnity, 0, 0, 3, 2)
+#endif
 void GroupUnity(int i)
 {
 	int leader, m, j;
+	int flags;
 	BOOL clear;
 
 	if ((DWORD)i >= MAXMONSTERS)
@@ -3702,6 +3890,7 @@ void GroupUnity(int i)
 		}
 	} else if (monster[i]._uniqtype != 0) {
 		if (UniqMonst[monster[i]._uniqtype - 1].mUnqAttr & 2) {
+			assert((DWORD)nummonsters <= MAXMONSTERS);
 			for (j = 0; j < nummonsters; j++) {
 				m = monstactive[j];
 				if (monster[m].leaderflag == 1 && monster[m].leader == i) {
@@ -3711,8 +3900,9 @@ void GroupUnity(int i)
 						monster[m]._msquelch = monster[i]._msquelch - 1;
 					}
 					if (monster[m]._mAi == AI_GARG) {
-						if (monster[m]._mFlags & MFLAG_ALLOW_SPECIAL) {
-							monster[m]._mFlags &= ~MFLAG_ALLOW_SPECIAL;
+						flags = monster[m]._mFlags;
+						if (flags & MFLAG_ALLOW_SPECIAL) {
+							monster[m]._mFlags = flags & ~MFLAG_ALLOW_SPECIAL;
 							monster[m]._mmode = MM_SATTACK;
 						}
 					}
@@ -3722,6 +3912,9 @@ void GroupUnity(int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_CallWalk, 0, 0, 0, b)
+#endif
 BOOL M_CallWalk(int i, int md)
 {
 	int mdtemp;
@@ -3828,6 +4021,24 @@ BOOL M_RoundWalk(int i, int md, int &dir)
 	}
 	return ok;
 }
+
+#if VERSION < 105
+/** @brief Turns a monster towards its enemy (unused) */
+void M_Face(int i)
+{
+	int md;
+
+	if ((DWORD)i >= MAXMONSTERS)
+		app_fatal("M_Face: Invalid monster %d", i);
+	if (monster[i]._msquelch) {
+		md = M_GetDir(i);
+		monster[i]._mdir = md;
+		if (monster[i].MType == NULL)
+			app_fatal("M_Face: Monster %d \"%s\" MType NULL", i, monster[i].mName);
+		monster[i]._mAnimData = monster[i].MType->Anims[MA_STAND].Data[md];
+	}
+}
+#endif
 
 void MAI_Zombie(int i)
 {
@@ -3989,11 +4200,13 @@ void MAI_Snake(int i)
 	fy = Monst->_menemyy;
 	mx = Monst->_mx - fx;
 	my = Monst->_my - fy;
-	md = GetDirection(Monst->_mx, Monst->_my, Monst->_lastx, Monst->_lasty);
+	tmp = GetDirection(Monst->_mx, Monst->_my, Monst->_lastx, Monst->_lasty);
+	md = tmp;
 	Monst->_mdir = md;
 	if (abs(mx) >= 2 || abs(my) >= 2) {
 		if (abs(mx) < 3 && abs(my) < 3 && LineClearF1(PosOkMonst, i, Monst->_mx, Monst->_my, fx, fy) && Monst->_mVar1 != MM_CHARGE) {
-			if (AddMissile(Monst->_mx, Monst->_my, fx, fy, md, MIS_RHINO, pnum, i, 0, 0) != -1) {
+			int mi = AddMissile(Monst->_mx, Monst->_my, fx, fy, md, MIS_RHINO, pnum, i, 0, 0);
+			if (mi != -1) {
 				PlayEffect(i, 0);
 				dMonster[Monst->_mx][Monst->_my] = -(i + 1);
 				Monst->_mmode = MM_CHARGE;
@@ -4075,6 +4288,7 @@ void MAI_Snake(int i)
 				}
 			}
 #endif
+			assert(Monst->_mgoalvar2 >= 0 && Monst->_mgoalvar2 < 8);
 			if (!M_DumbWalk(i, Monst->_mgoalvar2))
 				M_CallWalk2(i, Monst->_mdir);
 		} else {
@@ -4323,6 +4537,9 @@ void MAI_Sneak(int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_Fireman, 0, 0, 1, 6)
+#endif
 void MAI_Fireman(int i)
 {
 	int xd, yd;
@@ -4399,11 +4616,14 @@ void MAI_Fireman(int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_Fallen, 0, 0, 1, 1)
+#endif
 void MAI_Fallen(int i)
 {
-	int xpos, y, rad;
+	int xpos, y, unused; // the original has three more locals here
 	MonsterStruct *Monst;
-	int m, ypos, x;
+	int unused2, ypos, unused3;
 
 	if ((DWORD)i >= MAXMONSTERS) {
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -4432,6 +4652,8 @@ void MAI_Fallen(int i)
 	}
 
 	if (Monst->_mAnimFrame == Monst->_mAnimLen) {
+		int rad;
+
 		if (random_(113, 4) != 0) {
 			return;
 		}
@@ -4444,12 +4666,12 @@ void MAI_Fallen(int i)
 		}
 		rad = 2 * Monst->_mint + 4;
 		for (y = -rad; y <= rad; y++) {
-			for (x = -rad; x <= rad; x++) {
+			for (int x = -rad; x <= rad; x++) {
 				xpos = Monst->_mx + x;
 				ypos = Monst->_my + y;
 				// BUGFIX: should check `xpos` and `ypos` for out-of-bounds, was checking `x` and `y`.
 				if (y >= 0 && y < MAXDUNY && x >= 0 && x < MAXDUNX) {
-					m = dMonster[xpos][ypos];
+					int m = dMonster[xpos][ypos];
 					if (m > 0) {
 						m--;
 						if (monster[m]._mAi == AI_FALLEN) {
@@ -4507,6 +4729,9 @@ void MAI_Cleaver(int i)
 		Monst->_mAnimData = Monst->MType->Anims[MA_STAND].Data[md];
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_Round, 0, 0, 0, c)
+#endif
 void MAI_Round(int i, BOOL special)
 {
 	int v, my, fy;
@@ -4569,6 +4794,9 @@ void MAI_Round(int i, BOOL special)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_GoatMc, 0, 0, 0, d)
+#endif
 void MAI_GoatMc(int i)
 {
 	MAI_Round(i, TRUE);
@@ -4845,7 +5073,7 @@ void MAI_Garg(int i)
 }
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, 3)
+PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, 4)
 #endif
 void MAI_RoundRanged(int i, int missile_type, BOOL checkdoors, int dam, int lessmissiles)
 {
@@ -4916,6 +5144,9 @@ void MAI_RoundRanged(int i, int missile_type, BOOL checkdoors, int dam, int less
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_Magma, 0, 0, 1, f)
+#endif
 void MAI_Magma(int i)
 {
 	MAI_RoundRanged(i, MIS_MAGMABALL, TRUE, 4, 0);
@@ -5078,7 +5309,7 @@ void MAI_Golum(int i)
 			monster[Monst->_menemy]._lasty = Monst->_my;
 			for (j = 0; j < 5; j++) {
 				for (k = 0; k < 5; k++) {
-					_menemy = dMonster[monster[i]._mx + k][monster[i]._my + j];
+					_menemy = dMonster[monster[i]._mx + k - 2][monster[i]._my + j - 2];
 					if (_menemy > 0)
 						monster[_menemy]._msquelch = UCHAR_MAX;
 				}
@@ -5155,6 +5386,8 @@ void MAI_Golum(int i)
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(monster_MAI_SkelKing, 0, 0, 0, 3)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_SkelKing, 0, 0, 1, 6)
 #endif
 void MAI_SkelKing(int i)
 {
@@ -5229,17 +5462,12 @@ void MAI_SkelKing(int i)
 }
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 2)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(monster_MAI_Rhino, 0, 0, 2, 6)
-#elif VERSION == 107
-PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 1)
+PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, a)
 #endif
 void MAI_Rhino(int i)
 {
+	int fx, mx, my, md, fy, v, dist;
 	MonsterStruct *Monst;
-	int mx, my, fx, fy;
-	int v, dist, md;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -5290,10 +5518,11 @@ void MAI_Rhino(int i)
 			} else {
 				if (abs(mx) >= 2 || abs(my) >= 2) {
 					v = random_(134, 100);
-					if (v >= 2 * Monst->_mint + 33
+					int chance = 2 * Monst->_mint;
+					if (v >= chance + 33
 					    && (Monst->_mVar1 != MM_WALK && Monst->_mVar1 != MM_WALK2 && Monst->_mVar1 != MM_WALK3
 					        || Monst->_mVar2
-					        || v >= 2 * Monst->_mint + 83)) {
+					        || v >= chance + 83)) {
 						M_StartDelay(i, random_(135, 10) + 10);
 					} else {
 						M_CallWalk(i, md);
@@ -5309,6 +5538,9 @@ void MAI_Rhino(int i)
 	}
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(monster_MAI_HorkDemon, 0, 0, 0, f)
+#endif
 #ifdef HELLFIRE
 void MAI_HorkDemon(int i)
 {
@@ -5388,8 +5620,8 @@ void MAI_HorkDemon(int i)
 
 void MAI_Counselor(int i)
 {
-	MonsterStruct *Monst;
 	int dist, fx, mx, fy, my, md, v;
+	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -5397,8 +5629,8 @@ void MAI_Counselor(int i)
 #else
 		app_fatal("MAI_Counselor: Invalid monster %d", i);
 #endif
-	if (monster[i]._mmode == MM_STAND && monster[i]._msquelch != 0) {
-		Monst = &monster[i];
+	Monst = &monster[i];
+	if (Monst->_mmode == MM_STAND && Monst->_msquelch != 0) {
 		fx = Monst->_menemyx;
 		fy = Monst->_menemyy;
 		mx = Monst->_mx - fx;
@@ -5408,12 +5640,11 @@ void MAI_Counselor(int i)
 			MonstCheckDoors(i);
 		v = random_(121, 100);
 		if (Monst->_mgoal == MGOAL_RETREAT) {
-			if (Monst->_mgoalvar1++ <= 3)
-				M_CallWalk(i, opposite[md]);
-			else {
+			if (Monst->_mgoalvar1++ > 3) {
 				Monst->_mgoal = MGOAL_NORMAL;
 				M_StartFadein(i, md, TRUE);
-			}
+			} else
+				M_CallWalk(i, opposite[md]);
 		} else if (Monst->_mgoal == MGOAL_MOVE) {
 			if (abs(mx) > abs(my))
 				dist = abs(mx);
@@ -5449,8 +5680,8 @@ void MAI_Counselor(int i)
 				} else if (Monst->_mVar1 == MM_DELAY
 				    || random_(105, 100) < 2 * Monst->_mint + 20) {
 					M_StartRAttack(i, -1, 0);
-					AddMissile(Monst->_mx, Monst->_my, 0, 0, Monst->_mdir, MIS_FLASH, TARGET_PLAYERS, i, 4, 0);
-					AddMissile(Monst->_mx, Monst->_my, 0, 0, Monst->_mdir, MIS_FLASH2, TARGET_PLAYERS, i, 4, 0);
+					AddMissile(monster[i]._mx, monster[i]._my, 0, 0, monster[i]._mdir, MIS_FLASH, TARGET_PLAYERS, i, 4, 0);
+					AddMissile(monster[i]._mx, monster[i]._my, 0, 0, monster[i]._mdir, MIS_FLASH2, TARGET_PLAYERS, i, 4, 0);
 				} else
 					M_StartDelay(i, random_(105, 10) + 2 * (5 - Monst->_mint));
 			}
@@ -5461,6 +5692,9 @@ void MAI_Counselor(int i)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_Garbud, 0, 0, 0, 6)
+#endif
 void MAI_Garbud(int i)
 {
 	int _mx, _my, md;
@@ -5513,8 +5747,6 @@ void MAI_Garbud(int i)
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(monster_MAI_Zhar, 0, 0, 0, 1)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_MAI_Zhar, 0, 0, 0, 2)
 #endif
 void MAI_Zhar(int i)
 {
@@ -5717,6 +5949,7 @@ void MAI_Lazurus(int i)
 void MAI_Lazhelp(int i)
 {
 	int _mx, _my;
+	int tmp;
 	volatile int md; // BUGFIX: very questionable volatile
 	MonsterStruct *Monst;
 
@@ -5743,6 +5976,8 @@ void MAI_Lazhelp(int i)
 
 	if (dFlags[_mx][_my] & BFLAG_VISIBLE) {
 		if (gbMaxPlayers == 1) {
+			if (Monst->_mmode != MM_STAND)
+				tmp = 0; // dead, but the test is needed to match the original
 			if (quests[Q_BETRAYER]._qvar1 <= 5) {
 				Monst->_mgoal = MGOAL_INQUIRING;
 			} else {
@@ -5817,6 +6052,9 @@ void MAI_Lachdanan(int i)
 		Monst->_mAnimData = Monst->MType->Anims[MA_STAND].Data[md];
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_Warlord, 0, 0, 0, f)
+#endif
 void MAI_Warlord(int i)
 {
 	MonsterStruct *Monst;
@@ -5887,6 +6125,7 @@ void DeleteMonsterList()
 		}
 	}
 
+	assert((DWORD)nummonsters <= MAXMONSTERS);
 	i = MAX_PLRS;
 	while (i < nummonsters) {
 		if (monster[monstactive[i]]._mDelFlag) {
@@ -5900,16 +6139,17 @@ void DeleteMonsterList()
 
 void ProcessMonsters()
 {
-	int i, mi, mx, _menemy;
+	int ai;
+	int i, mx;
 	BOOL raflag;
-	int my;
+	int my, _menemy;
 	MonsterStruct *Monst;
 
 	DeleteMonsterList();
 
-	/// ASSERT: assert((DWORD)nummonsters <= MAXMONSTERS);
+	assert((DWORD)nummonsters <= MAXMONSTERS);
 	for (i = 0; i < nummonsters; i++) {
-		mi = monstactive[i];
+		int mi = monstactive[i];
 		Monst = &monster[mi];
 		raflag = FALSE;
 		if (gbMaxPlayers > 1) {
@@ -5956,7 +6196,8 @@ void ProcessMonsters()
 			}
 #else
 			_menemy = Monst->_menemy;
-			if ((DWORD)_menemy >= MAXMONSTERS) {
+			// tested twice to match the original, the second one is optimised away
+			if ((DWORD)_menemy >= MAXMONSTERS && (DWORD)_menemy >= MAXMONSTERS) {
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 				return;
 #else
@@ -6001,7 +6242,8 @@ void ProcessMonsters()
 			}
 #else
 			if (!(Monst->_mFlags & MFLAG_SEARCH)) {
-				AiProc[Monst->_mAi](mi);
+				ai = Monst->_mAi;
+				AiProc[ai](mi);
 			} else if (!MAI_Path(mi)) {
 				AiProc[Monst->_mAi](mi);
 			}
@@ -6088,15 +6330,13 @@ void ProcessMonsters()
 	DeleteMonsterList();
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_FreeMonsters, 0, 0, a, d)
-#endif
 void FreeMonsters()
 {
 	int mtype;
 	int i, j;
 
 	for (i = 0; i < nummtypes; i++) {
+		assert((DWORD)nummtypes <= MAX_LVLMTYPES);
 		mtype = Monsters[i].mtype;
 		for (j = 0; j < 6; j++) {
 			if (animletter[j] != 's' || monsterdata[mtype].has_special) {
@@ -6108,6 +6348,9 @@ void FreeMonsters()
 	FreeMissiles2();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_DirOK, 0, 0, 0, f)
+#endif
 BOOL DirOK(int i, int mdir)
 {
 	int fx, fy;
@@ -6156,6 +6399,7 @@ BOOL DirOK(int i, int mdir)
 			if (mi != 0)
 				mi--;
 			// BUGFIX: should only run pack member check if mi was non-zero prior to executing the body of the above if-statement.
+			assert(mi >= 0);
 			if (monster[mi].leaderflag == 1
 			    && monster[mi].leader == i
 			    && monster[mi]._mfutx == x
@@ -6178,7 +6422,7 @@ BOOL CheckNoSolid(int x, int y)
 }
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_LineClearF, 0, 0, 0, 3)
+PAD_NAMES(monster_LineClearF, 0, 0, 0, 4)
 #endif
 BOOL LineClearF(BOOL (*Clear)(int, int), int x1, int y1, int x2, int y2)
 {
@@ -6248,7 +6492,7 @@ BOOL LineClearF(BOOL (*Clear)(int, int), int x1, int y1, int x2, int y2)
 			xincD = -1;
 		}
 		while (!done && (y1 != y2 || x1 != x2)) {
-			if ((d <= 0) ^ (xincD < 0)) {
+			if ((xincD < 0) ^ (d <= 0)) {
 				d += dincD;
 			} else {
 				d += dincH;
@@ -6261,18 +6505,19 @@ BOOL LineClearF(BOOL (*Clear)(int, int), int x1, int y1, int x2, int y2)
 	return x1 == x2 && y1 == y2;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_LineClear, 0, 0, 2, 0)
+#endif
 BOOL LineClear(int x1, int y1, int x2, int y2)
 {
 	return LineClearF(PosOkMissile, x1, y1, x2, y2);
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_LineClearF1, 0, 0, 1, 8)
-#endif
 BOOL LineClearF1(BOOL (*Clear)(int, int, int), int monst, int x1, int y1, int x2, int y2)
 {
-	int yorg, dx, tmp, d, dincD, dincH, xorg, dy, xincD, yincD;
+	int tmp, d, dincD, dincH, dy, xincD, yincD;
 	BOOL done = FALSE;
+	int dx, xorg, yorg;
 
 	xorg = x1;
 	yorg = y1;
@@ -6357,6 +6602,7 @@ void SyncMonsterAnim(int i)
 	if ((DWORD)i >= MAXMONSTERS)
 		app_fatal("SyncMonsterAnim: Invalid monster %d", i);
 #endif
+	assert((DWORD)monster[i]._mMTidx < MAX_LVLMTYPES);
 	monster[i].MType = &Monsters[monster[i]._mMTidx];
 	monster[i].MData = Monsters[monster[i]._mMTidx].MData;
 	if (monster[i]._uniqtype != 0)
@@ -6488,6 +6734,7 @@ void M_FallenFear(int x, int y)
 	int i, mi, rundist, aitype;
 
 	for (i = 0; i < nummonsters; i++) {
+		assert((DWORD)nummonsters <= MAXMONSTERS);
 		rundist = 0;
 		mi = monstactive[i];
 
@@ -6523,6 +6770,9 @@ void M_FallenFear(int x, int y)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_PrintMonstHistory, 0, 0, 0, 7)
+#endif
 void PrintMonstHistory(int mt)
 {
 	int minHP, maxHP, res;
@@ -6659,6 +6909,7 @@ void MissToMonst(int i, int x, int y)
 #endif
 
 	Monst = &monster[m];
+	assert(Monst->_mmode == MM_CHARGE);
 	oldx = Miss->_mix;
 	oldy = Miss->_miy;
 	dMonster[x][y] = m + 1;
@@ -6719,6 +6970,9 @@ void MissToMonst(int i, int x, int y)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_PosOkMonst, 0, 0, 1, 4)
+#endif
 BOOL PosOkMonst(int i, int x, int y)
 {
 #ifdef HELLFIRE
@@ -6897,6 +7151,7 @@ BOOL PosOkMonst3(int i, int x, int y)
 		ret = monster_posok(i, x, y);
 #else
 	BOOL ret, fire, isdoor;
+	int m;
 
 	fire = FALSE;
 	ret = TRUE;
@@ -6923,7 +7178,8 @@ BOOL PosOkMonst3(int i, int x, int y)
 				fire = TRUE;
 			} else {
 				for (j = 0; j < nummissiles; j++) {
-					if (missile[missileactive[j]]._mitype == MIS_FIREWALL) // BUGFIX: Check missile x/y
+					m = missileactive[j];
+					if (missile[m]._mitype == MIS_FIREWALL) // BUGFIX: Check missile x/y
 						fire = TRUE;
 				}
 			}
@@ -6953,6 +7209,7 @@ int M_SpawnSkel(int x, int y, int dir)
 {
 	int skel, i, skeltypes, j;
 
+	assert((DWORD)nummtypes <= MAX_LVLMTYPES);
 	j = 0;
 	for (i = 0; i < nummtypes; i++) {
 		if (IsSkel(Monsters[i].mtype))
@@ -6976,6 +7233,9 @@ int M_SpawnSkel(int x, int y, int dir)
 	return -1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_ActivateSpawn, 0, 0, 6, 1)
+#endif
 void ActivateSpawn(int i, int x, int y, int dir)
 {
 	dMonster[x][y] = i + 1;
@@ -6992,7 +7252,8 @@ BOOL SpawnSkeleton(int ii, int x, int y)
 {
 	int dir;
 	BOOL savail;
-	int xx, k, j, monstok[3][3], dx, rs, dy, yy;
+	int j, k, xx, yy, rs;
+	int monstok[3][3];
 
 	if (ii == -1)
 		return FALSE;
@@ -7035,10 +7296,10 @@ BOOL SpawnSkeleton(int ii, int x, int y)
 		}
 	}
 
-	dx = x - 1 + xx;
-	dy = y - 1 + yy;
-	dir = GetDirection(dx, dy, x, y);
-	ActivateSpawn(ii, dx, dy, dir);
+	xx = x - 1 + xx;
+	yy = y - 1 + yy;
+	dir = GetDirection(xx, yy, x, y);
+	ActivateSpawn(ii, xx, yy, dir);
 
 	return TRUE;
 }
@@ -7047,6 +7308,7 @@ int PreSpawnSkeleton()
 {
 	int skel, i, skeltypes, j;
 
+	assert((DWORD)nummtypes <= MAX_LVLMTYPES);
 	j = 0;
 
 	for (i = 0; i < nummtypes; i++) {
@@ -7071,6 +7333,9 @@ int PreSpawnSkeleton()
 	return -1;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_TalktoMonster, 0, 0, 1, 4)
+#endif
 void TalktoMonster(int i)
 {
 	int pnum;

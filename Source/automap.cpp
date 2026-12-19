@@ -6,18 +6,14 @@
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(automap, 0, 0, 7, 4)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(automap, 0, 0, 2, e)
-#elif VERSION == 105
-PAD_NAMES(automap, 0, 0, 0, e)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(automap, 0, 0, 0, 1)
 #elif VERSION == 104
-PAD_NAMES(automap, 0, 0, 1, a)
+PAD_NAMES(automap, 0, 0, 0, c)
 #elif VERSION == 103
 PAD_NAMES(automap, 0, 0, 1, b)
 #elif VERSION == 102
 PAD_NAMES(automap, 0, 0, 1, b)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(automap, 0, 0, 1, 4)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(automap, 0, 4, 9, 0)
 #endif
@@ -31,7 +27,7 @@ static int AutoMapX ZERO;
 static int AutoMapY ZERO;
 /** Specifies whether the automap is enabled. */
 BOOL automapflag ZERO;
-#if VERSION < 102
+#if VERSION < 105
 /** unused */
 int mapUnused1;
 #endif
@@ -70,6 +66,9 @@ int AmLine4 ZERO;
 #define MAPFLAG_DIRT 0x40
 #define MAPFLAG_STAIRS 0x80
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(automap_InitAutomapOnce, 0, 0, 2, 1)
+#endif
 /**
  * @brief Initializes the automap.
  */
@@ -152,10 +151,10 @@ void InitAutomap()
 	dwTiles /= 2;
 	pTmp = pAFile;
 
-	for (i = 1; i <= dwTiles; i++) {
+	for (DWORD t = 1; t <= dwTiles; t++) {
 		b1 = *pTmp++;
 		b2 = *pTmp++;
-		automaptype[i] = b1 + (b2 << 8);
+		automaptype[t] = b1 + (b2 << 8);
 	}
 
 	mem_free_dbg(pAFile);
@@ -674,13 +673,14 @@ static void DrawAutomapText()
  */
 void DrawAutomap()
 {
-	int sx, i, mapy, j, mapx, cells, sy;
+	int sy, i, mapy, j, mapx, cells, sx;
 
 	if (leveltype == DTYPE_TOWN) {
 		DrawAutomapText();
 		return;
 	}
 
+	assert(gpBuffer);
 	glClipY = &gpBuffer[BUFFER_WIDTH * (SCREEN_Y + VIEWPORT_HEIGHT)];
 
 	AutoMapX = (ViewX - 16) >> 1;

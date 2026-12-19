@@ -107,19 +107,29 @@ static void LoadPortal(int i)
 	tbuff += sizeof(*portal);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(loadsave_LoadGame, 0, 0, 5, d)
+#endif
 /**
  * @brief Load game state
  * @param firstflag Can be set to false if we are simply reloading the current game
  */
 void LoadGame(BOOL firstflag)
 {
-	int _nummonsters;
-	char szName[MAX_PATH];
-	int _ViewX, i, j, _numitems, _nummissiles, _ViewY;
-	DWORD dwLen;
-	int _nobjects;
 	BYTE *LoadBuff;
+	int j, unused; // VC4.2 needs the extra local for register allocation
+	int _nobjects;
+	int k;
+	int _ViewX;
+	int _ViewY;
+	int _nummonsters;
+	int _nummissiles;
+	int i;
+	DWORD dwLen;
+	int _numitems;
+	char szName[MAX_PATH];
 
+	assert(gbMaxPlayers == 1);
 	FreeGameMem();
 	pfile_remove_temp_files();
 	pfile_get_game_name(szName);
@@ -160,8 +170,8 @@ void LoadGame(BOOL firstflag)
 	if (gnDifficulty < DIFF_NORMAL || gnDifficulty > DIFF_HELL)
 		gnDifficulty = DIFF_NORMAL;
 #endif
-	for (i = 0; i < MAXQUESTS; i++)
-		LoadQuest(i);
+	for (j = 0; j < MAXQUESTS; j++)
+		LoadQuest(j);
 	for (i = 0; i < MAXPORTAL; i++)
 		LoadPortal(i);
 
@@ -182,27 +192,27 @@ void LoadGame(BOOL firstflag)
 	if (leveltype != DTYPE_TOWN) {
 		for (i = 0; i < MAXMONSTERS; i++)
 			monstactive[i] = WLoad();
-		for (i = 0; i < nummonsters; i++)
-			LoadMonster(monstactive[i]);
+		for (k = 0; k < nummonsters; k++)
+			LoadMonster(monstactive[k]);
 		for (i = 0; i < MAXMISSILES; i++)
 			missileactive[i] = BLoad();
-		for (i = 0; i < MAXMISSILES; i++)
-			missileavail[i] = BLoad();
-		for (i = 0; i < nummissiles; i++)
-			LoadMissile(missileactive[i]);
+		for (k = 0; k < MAXMISSILES; k++)
+			missileavail[k] = BLoad();
+		for (j = 0; j < nummissiles; j++)
+			LoadMissile(missileactive[j]);
 		for (i = 0; i < MAXOBJECTS; i++)
 			objectactive[i] = BLoad();
-		for (i = 0; i < MAXOBJECTS; i++)
-			objectavail[i] = BLoad();
-		for (i = 0; i < numobjects; i++)
-			LoadObject(objectactive[i]);
-		for (i = 0; i < numobjects; i++)
-			SyncObjectAnim(objectactive[i]);
+		for (k = 0; k < MAXOBJECTS; k++)
+			objectavail[k] = BLoad();
+		for (k = 0; k < numobjects; k++)
+			LoadObject(objectactive[k]);
+		for (j = 0; j < numobjects; j++)
+			SyncObjectAnim(objectactive[j]);
 
 		numlights = WLoad();
 
-		for (i = 0; i < MAXLIGHTS; i++)
-			lightactive[i] = BLoad();
+		for (j = 0; j < MAXLIGHTS; j++)
+			lightactive[j] = BLoad();
 		for (i = 0; i < numlights; i++)
 			LoadLighting(lightactive[i]);
 
@@ -213,26 +223,26 @@ void LoadGame(BOOL firstflag)
 			LoadVision(i);
 	}
 
-	for (i = 0; i < MAXITEMS; i++)
-		itemactive[i] = BLoad();
+	for (k = 0; k < MAXITEMS; k++)
+		itemactive[k] = BLoad();
 	for (i = 0; i < MAXITEMS; i++)
 		itemavail[i] = BLoad();
-	for (i = 0; i < numitems; i++)
-		LoadItem(itemactive[i]);
-	for (i = 0; i < 128; i++)
-		UniqueItemFlag[i] = OLoad();
+	for (k = 0; k < numitems; k++)
+		LoadItem(itemactive[k]);
+	for (k = 0; k < 128; k++)
+		UniqueItemFlag[k] = OLoad();
 
 	for (j = 0; j < MAXDUNY; j++) {
 		for (i = 0; i < MAXDUNX; i++)
 			dLight[i][j] = BLoad();
 	}
-	for (j = 0; j < MAXDUNY; j++) {
+	for (k = 0; k < MAXDUNY; k++) {
 		for (i = 0; i < MAXDUNX; i++)
-			dFlags[i][j] = BLoad();
+			dFlags[i][k] = BLoad();
 	}
 	for (j = 0; j < MAXDUNY; j++) {
-		for (i = 0; i < MAXDUNX; i++)
-			dPlayer[i][j] = BLoad();
+		for (k = 0; k < MAXDUNX; k++)
+			dPlayer[k][j] = BLoad();
 	}
 	for (j = 0; j < MAXDUNY; j++) {
 		for (i = 0; i < MAXDUNX; i++)
@@ -240,13 +250,13 @@ void LoadGame(BOOL firstflag)
 	}
 
 	if (leveltype != DTYPE_TOWN) {
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				dMonster[i][j] = WLoad();
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				dMonster[j][i] = WLoad();
 		}
-		for (j = 0; j < MAXDUNY; j++) {
+		for (k = 0; k < MAXDUNY; k++) {
 			for (i = 0; i < MAXDUNX; i++)
-				dDead[i][j] = BLoad();
+				dDead[i][k] = BLoad();
 		}
 		for (j = 0; j < MAXDUNY; j++) {
 			for (i = 0; i < MAXDUNX; i++)
@@ -265,16 +275,16 @@ void LoadGame(BOOL firstflag)
 				automapview[i][j] = OLoad();
 		}
 		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				dMissile[i][j] = BLoad();
+			for (k = 0; k < MAXDUNX; k++)
+				dMissile[k][j] = BLoad();
 		}
 	}
 
 	numpremium = WLoad();
 	premiumlevel = WLoad();
 
-	for (i = 0; i < SMITH_PREMIUM_ITEMS; i++)
-		LoadPremium(i);
+	for (k = 0; k < SMITH_PREMIUM_ITEMS; k++)
+		LoadPremium(k);
 
 	automapflag = OLoad();
 	AutoMapScale = WLoad();
@@ -387,16 +397,19 @@ static void SavePortal(int i)
 	tbuff += sizeof(*portal);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(loadsave_SaveGame, 0, 0, 1, 5)
+#endif
 void SaveGame()
 {
-	int j, i;
+	BYTE *SaveBuff;
 	char szName[MAX_PATH];
-#if !defined(HELLFIRE) && VERSION < 105
-	int len;
-#endif
+	int j;
+	DWORD dwLen;
+	int i;
 
-	DWORD dwLen = codec_get_encoded_len(FILEBUFF);
-	BYTE *SaveBuff = DiabloAllocPtr(dwLen);
+	assert(gbMaxPlayers == 1);
+	SaveBuff = DiabloAllocPtr(codec_get_encoded_len(FILEBUFF));
 	tbuff = SaveBuff;
 
 #ifdef HELLFIRE
@@ -419,9 +432,9 @@ void SaveGame()
 	WSave(nummissiles);
 	WSave(numobjects);
 
-	for (i = 0; i < NUMLEVELS; i++) {
-		ISave(glSeedTbl[i]);
-		WSave(gnLevelTypeTbl[i]);
+	for (j = 0; j < NUMLEVELS; j++) {
+		ISave(glSeedTbl[j]);
+		WSave(gnLevelTypeTbl[j]);
 	}
 
 #ifdef HELLFIRE
@@ -431,18 +444,18 @@ void SaveGame()
 
 	for (i = 0; i < MAXQUESTS; i++)
 		SaveQuest(i);
-	for (i = 0; i < MAXPORTAL; i++)
-		SavePortal(i);
+	for (j = 0; j < MAXPORTAL; j++)
+		SavePortal(j);
 	for (i = 0; i < MAXMONSTERS; i++)
 		ISave(monstkills[i]);
 
 	if (leveltype != DTYPE_TOWN) {
-		for (i = 0; i < MAXMONSTERS; i++)
-			WSave(monstactive[i]);
+		for (j = 0; j < MAXMONSTERS; j++)
+			WSave(monstactive[j]);
 		for (i = 0; i < nummonsters; i++)
 			SaveMonster(monstactive[i]);
-		for (i = 0; i < MAXMISSILES; i++)
-			BSave(missileactive[i]);
+		for (j = 0; j < MAXMISSILES; j++)
+			BSave(missileactive[j]);
 		for (i = 0; i < MAXMISSILES; i++)
 			BSave(missileavail[i]);
 		for (i = 0; i < nummissiles; i++)
@@ -474,8 +487,8 @@ void SaveGame()
 		BSave(itemavail[i]);
 	for (i = 0; i < numitems; i++)
 		SaveItem(itemactive[i]);
-	for (i = 0; i < 128; i++)
-		OSave(UniqueItemFlag[i]);
+	for (j = 0; j < 128; j++)
+		OSave(UniqueItemFlag[j]);
 
 	for (j = 0; j < MAXDUNY; j++) {
 		for (i = 0; i < MAXDUNX; i++)
@@ -495,9 +508,9 @@ void SaveGame()
 	}
 
 	if (leveltype != DTYPE_TOWN) {
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				WSave(dMonster[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				WSave(dMonster[j][i]);
 		}
 		for (j = 0; j < MAXDUNY; j++) {
 			for (i = 0; i < MAXDUNX; i++)
@@ -511,17 +524,17 @@ void SaveGame()
 			for (i = 0; i < MAXDUNX; i++)
 				BSave(dLight[i][j]); // BUGFIX: dLight got saved already
 		}
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				BSave(dSaveLight[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				BSave(dSaveLight[j][i]);
 		}
 		for (j = 0; j < DMAXY; j++) {
 			for (i = 0; i < DMAXX; i++)
 				OSave(automapview[i][j]);
 		}
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				BSave(dMissile[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				BSave(dMissile[j][i]);
 		}
 	}
 
@@ -535,9 +548,8 @@ void SaveGame()
 	WSave(AutoMapScale);
 	pfile_get_game_name(szName);
 #if !defined(HELLFIRE) && VERSION < 105
-	len = tbuff - SaveBuff;
-	dwLen = codec_get_encoded_len(len);
-	pfile_write_save_file(szName, SaveBuff, len, dwLen);
+	dwLen = tbuff - SaveBuff;
+	pfile_write_save_file(szName, SaveBuff, dwLen, codec_get_encoded_len(dwLen));
 #else
 	dwLen = codec_get_encoded_len(tbuff - SaveBuff);
 	pfile_write_save_file(szName, SaveBuff, tbuff - SaveBuff, dwLen);
@@ -548,27 +560,27 @@ void SaveGame()
 	pfile_write_hero();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(loadsave_SaveLevel, 0, 0, 4, 9)
+#endif
 void SaveLevel()
 {
-	int i, j;
-	char szName[MAX_PATH];
-	int dwLen;
 	BYTE *SaveBuff;
-#if !defined(HELLFIRE) && VERSION < 105
-	int len;
-#endif
+	char szName[MAX_PATH];
+	DWORD dwLen;
+	int j, i;
 
+	assert(gbMaxPlayers == 1);
 	if (currlevel == 0)
 		glSeedTbl[0] = GetRndSeed();
 
-	dwLen = codec_get_encoded_len(FILEBUFF);
-	SaveBuff = DiabloAllocPtr(dwLen);
+	SaveBuff = DiabloAllocPtr(codec_get_encoded_len(FILEBUFF));
 	tbuff = SaveBuff;
 
 	if (leveltype != DTYPE_TOWN) {
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				BSave(dDead[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				BSave(dDead[j][i]);
 		}
 	}
 
@@ -593,8 +605,8 @@ void SaveLevel()
 		BSave(itemactive[i]);
 	for (i = 0; i < MAXITEMS; i++)
 		BSave(itemavail[i]);
-	for (i = 0; i < numitems; i++)
-		SaveItem(itemactive[i]);
+	for (j = 0; j < numitems; j++)
+		SaveItem(itemactive[j]);
 
 	for (j = 0; j < MAXDUNY; j++) {
 		for (i = 0; i < MAXDUNX; i++)
@@ -606,37 +618,37 @@ void SaveLevel()
 	}
 
 	if (leveltype != DTYPE_TOWN) {
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				WSave(dMonster[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				WSave(dMonster[j][i]);
 		}
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				BSave(dObject[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				BSave(dObject[j][i]);
 		}
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				BSave(dLight[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				BSave(dLight[j][i]);
 		}
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				BSave(dSaveLight[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				BSave(dSaveLight[j][i]);
 		}
-		for (j = 0; j < DMAXY; j++) {
-			for (i = 0; i < DMAXX; i++)
-				OSave(automapview[i][j]);
+		for (i = 0; i < DMAXY; i++) {
+			for (j = 0; j < DMAXX; j++)
+				OSave(automapview[j][i]);
 		}
-		for (j = 0; j < MAXDUNY; j++) {
-			for (i = 0; i < MAXDUNX; i++)
-				BSave(dMissile[i][j]);
+		for (i = 0; i < MAXDUNY; i++) {
+			for (j = 0; j < MAXDUNX; j++)
+				BSave(dMissile[j][i]);
 		}
 	}
 
+	assert(FILEBUFF >= tbuff - SaveBuff);
 	GetTempLevelNames(szName);
 #if !defined(HELLFIRE) && VERSION < 105
-	len = tbuff - SaveBuff;
-	dwLen = codec_get_encoded_len(len);
-	pfile_write_save_file(szName, SaveBuff, len, dwLen);
+	dwLen = tbuff - SaveBuff;
+	pfile_write_save_file(szName, SaveBuff, dwLen, codec_get_encoded_len(dwLen));
 #else
 	dwLen = codec_get_encoded_len(tbuff - SaveBuff);
 	pfile_write_save_file(szName, SaveBuff, tbuff - SaveBuff, dwLen);
@@ -649,34 +661,39 @@ void SaveLevel()
 		plr[myplr]._pSLvlVisited[setlvlnum] = TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(loadsave_LoadLevel, 0, 0, 0, 1)
+#endif
 void LoadLevel()
 {
-	DWORD dwLen;
-	char szName[MAX_PATH];
 	BYTE *LoadBuff;
+	int ii;
+	char szName[MAX_PATH];
 	int i, j;
+	DWORD dwLen;
 
 	GetPermLevelNames(szName);
 	LoadBuff = pfile_read(szName, &dwLen);
 	tbuff = LoadBuff;
 
 	if (leveltype != DTYPE_TOWN) {
-		for (j = 0; j < MAXDUNY; j++) {
+		for (ii = 0; ii < MAXDUNY; ii++) {
 			for (i = 0; i < MAXDUNX; i++)
-				dDead[i][j] = BLoad();
+				dDead[i][ii] = BLoad();
 		}
 		SyncUniqDead();
 	}
 
 	nummonsters = WLoad();
-	numitems = WLoad();
+	i = WLoad(); // the original reads one count into a local
+	numitems = i;
 	numobjects = WLoad();
 
 	if (leveltype != DTYPE_TOWN) {
 		for (i = 0; i < MAXMONSTERS; i++)
 			monstactive[i] = WLoad();
-		for (i = 0; i < nummonsters; i++)
-			LoadMonster(monstactive[i]);
+		for (ii = 0; ii < nummonsters; ii++)
+			LoadMonster(monstactive[ii]);
 		for (i = 0; i < MAXOBJECTS; i++)
 			objectactive[i] = BLoad();
 		for (i = 0; i < MAXOBJECTS; i++)

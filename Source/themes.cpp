@@ -5,13 +5,11 @@
  */
 #include "all.h"
 #if VERSION == 104
-PAD_NAMES(themes, 0, 4, e, 2)
+PAD_NAMES(themes, 0, 4, d, a)
 #elif VERSION == 103
 PAD_NAMES(themes, 0, 4, c, 3)
 #elif VERSION == 102
 PAD_NAMES(themes, 0, 0, e, 3)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(themes, 0, 0, 1, 8)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(themes, 0, 2, 8, 8)
 #endif
@@ -63,10 +61,14 @@ BOOL pFountainFlag ZERO;
 BOOL bFountainFlag ZERO;
 BOOL bCrossFlag ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_TFit_Shrine, 0, 0, 1, 3)
+#endif
 BOOL TFit_Shrine(int i)
 {
 	int xp, yp, found;
 
+	assert((DWORD)i < MAXTHEMES);
 	xp = 0;
 	yp = 0;
 	found = 0;
@@ -108,12 +110,9 @@ BOOL TFit_Shrine(int i)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(themes_TFit_Obj5, 0, 0, e, 1)
-#endif
 BOOL TFit_Obj5(int t)
 {
-#if defined(SPAWN) && VERSION == 100
+#if VERSION < 102 || VERSION >= 105
 	int r;
 	BOOL found;
 	int xp, yp, i, rs;
@@ -123,6 +122,7 @@ BOOL TFit_Obj5(int t)
 	int xp, yp, i, r;
 #endif
 
+	assert((DWORD)t < MAXTHEMES);
 	xp = 0;
 	yp = 0;
 	r = random_(0, 5) + 1;
@@ -219,6 +219,7 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 	int i;
 
 	for (i = 0; i < 9; i++) {
+		assert((DWORD)t < MAXTHEMES);
 		if (xp + trm3x[i] < 0 || yp + trm3y[i] < 0)
 			return FALSE;
 		if (nSolidTable[dPiece[xp + trm3x[i]][yp + trm3y[i]]])
@@ -234,7 +235,9 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 	return TRUE;
 }
 
-#if VERSION == 104
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_TFit_Obj3, 0, 0, 1, c)
+#elif VERSION == 104
 PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
 #elif VERSION == 103
 PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
@@ -415,7 +418,7 @@ BOOL SpecialThemeFit(int i, int t)
 
 BOOL CheckThemeRoom(int tv)
 {
-	int tarea, i, j;
+	int i, j, tarea;
 
 	for (i = 0; i < numtrigs; i++) {
 		if (dTransVal[trigs[i]._tx][trigs[i]._ty] == tv)
@@ -455,6 +458,9 @@ BOOL CheckThemeRoom(int tv)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_InitThemes, 0, 0, 1, c)
+#endif
 void InitThemes()
 {
 	int i, j;
@@ -498,6 +504,7 @@ void InitThemes()
 		}
 	}
 	if (leveltype == DTYPE_CATACOMBS || leveltype == DTYPE_CAVES || leveltype == DTYPE_HELL) {
+		assert((DWORD)themeCount < MAXTHEMES);
 		for (i = 0; i < themeCount; i++)
 			theme[i].ttype = THEME_NONE;
 		if (QuestStatus(Q_ZHAR)) {
@@ -539,6 +546,7 @@ void HoldThemeRooms()
 	int i, x, y;
 	char v;
 
+	assert((DWORD)numthemes < MAXTHEMES);
 	if (currlevel != 16) {
 		if (leveltype == DTYPE_CATHEDRAL) {
 			for (i = 0; i < numthemes; i++) {
@@ -573,6 +581,7 @@ void PlaceThemeMonsts(int t, int f)
 #endif
 	int numscattypes, mtype, i;
 
+	assert((DWORD)t < MAXTHEMES);
 	numscattypes = 0;
 	for (i = 0; i < nummtypes; i++) {
 		if (Monsters[i].mPlaceFlags & PLACE_SCATTER) {
@@ -592,9 +601,7 @@ void PlaceThemeMonsts(int t, int f)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(themes_Theme_Barrel, 0, 0, 8, f)
-#elif defined(SPAWN) && VERSION == 100
+#if defined(SPAWN) && VERSION == 100
 PAD_NAMES(themes_Theme_Barrel, 0, 2, 3, 0)
 #endif
 /**
@@ -608,6 +615,7 @@ void Theme_Barrel(int t)
 	char barrnd[4] = { 2, 6, 4, 8 };
 	char monstrnd[4] = { 5, 7, 3, 9 };
 
+	assert((DWORD)t < MAXTHEMES);
 	for (yp = 0; yp < MAXDUNY; yp++) {
 		for (xp = 0; xp < MAXDUNX; xp++) {
 			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
@@ -625,6 +633,9 @@ void Theme_Barrel(int t)
 	PlaceThemeMonsts(t, monstrnd[leveltype - 1]);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_Theme_Shrine, 0, 0, 0, a)
+#endif
 /**
  * Theme_Shrine initializes the shrine theme.
  *
@@ -658,6 +669,7 @@ void Theme_MonstPit(int t)
 	int ixp, iyp;
 	char monstrnd[4] = { 6, 7, 3, 9 };
 
+	assert((DWORD)t < MAXTHEMES);
 	r = random_(0, 100) + 1;
 	ixp = 0;
 	iyp = 0;
@@ -759,10 +771,11 @@ void Theme_SkelRoom(int t)
 void Theme_Treasure(int t)
 {
 	int xp, yp;
-	int i;
+	int i, j;
 	char treasrnd[4] = { 4, 9, 7, 10 };
 	char monstrnd[4] = { 6, 8, 3, 7 };
 
+	assert((DWORD)t < MAXTHEMES);
 	GetRndSeed();
 	for (yp = 0; yp < MAXDUNY; yp++) {
 		for (xp = 0; xp < MAXDUNX; xp++) {
@@ -842,7 +855,9 @@ void Theme_Library(int t)
 	}
 }
 
-#if VERSION == 102
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 6)
+#elif VERSION == 102
 PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 2)
 #endif
 /**
@@ -857,6 +872,7 @@ void Theme_Torture(int t)
 	char monstrnd[4] = { 6, 8, 3, 9 };
 
 	for (yp = 1; yp < MAXDUNY - 1; yp++) {
+		assert((DWORD)t < MAXTHEMES);
 		for (xp = 1; xp < MAXDUNX - 1; xp++) {
 			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (CheckThemeObj3(xp, yp, t, -1)) {
@@ -895,6 +911,7 @@ void Theme_Decap(int t)
 	char monstrnd[4] = { 6, 8, 3, 9 };
 
 	for (yp = 1; yp < MAXDUNY - 1; yp++) {
+		assert((DWORD)t < MAXTHEMES);
 		for (xp = 1; xp < MAXDUNX - 1; xp++) {
 			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (CheckThemeObj3(xp, yp, t, -1)) {
@@ -933,6 +950,7 @@ void Theme_ArmorStand(int t)
 	char armorrnd[4] = { 6, 8, 3, 8 };
 	char monstrnd[4] = { 6, 7, 3, 9 };
 
+	assert((DWORD)t < MAXTHEMES);
 	if (armorFlag) {
 		TFit_Obj3(t);
 		AddObject(OBJ_ARMORSTAND, themex, themey);
@@ -952,9 +970,6 @@ void Theme_ArmorStand(int t)
 	armorFlag = FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(themes_Theme_GoatShrine, 0, 0, 0, 6)
-#endif
 /**
  * Theme_GoatShrine initializes the goat shrine theme.
  *
@@ -964,6 +979,7 @@ void Theme_GoatShrine(int t)
 {
 	int xx, yy;
 
+	assert((DWORD)t < MAXTHEMES);
 	TFit_GoatShrine(t);
 	AddObject(OBJ_GOATSHRINE, themex, themey);
 	for (yy = themey - 1; yy <= themey + 1; yy++) {
@@ -1029,6 +1045,7 @@ void Theme_BrnCross(int t)
 	char bcrossrnd[4] = { 5, 7, 3, 8 };
 
 	for (yp = 0; yp < MAXDUNY; yp++) {
+		assert((DWORD)t < MAXTHEMES);
 		for (xp = 0; xp < MAXDUNX; xp++) {
 			if (dTransVal[xp][yp] == theme[t].ttval && !nSolidTable[dPiece[xp][yp]]) {
 				if (CheckThemeObj3(xp, yp, t, -1)) {
@@ -1054,6 +1071,7 @@ void Theme_WeaponRack(int t)
 	char weaponrnd[4] = { 6, 8, 5, 8 };
 	char monstrnd[4] = { 6, 7, 3, 9 };
 
+	assert((DWORD)t < MAXTHEMES);
 	if (weaponFlag) {
 		TFit_Obj3(t);
 		AddObject(OBJ_WEAPONRACK, themex, themey);
@@ -1096,6 +1114,7 @@ void CreateThemeRooms()
 {
 	int i;
 
+	assert((DWORD)numthemes < MAXTHEMES);
 	if (currlevel == 16) {
 		return;
 	}

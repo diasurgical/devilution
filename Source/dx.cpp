@@ -20,6 +20,8 @@ PAD_NAMES(dx, 0, 0, 0, 1)
 #endif
 #ifdef HELLFIRE
 #define DX_FILE "dx.cpp"
+#elif VERSION == 100
+#define DX_FILE "C:\\DIABLO\\retail\\dx.cpp"
 #else
 #define DX_FILE "C:\\Src\\Diablo\\Source\\dx.cpp"
 #endif
@@ -45,9 +47,14 @@ static void dx_create_back_buffer()
 	HRESULT error_code;
 	DDSURFACEDESC ddsd;
 
+	assert(!gpBuffer);
+	assert(!sgdwLockCount);
+	assert(!sgpBackBuf);
+	assert(lpDDSPrimary);
 	error_code = lpDDSPrimary->GetCaps(&caps);
 	if (error_code != DD_OK)
 		DDErrMsg(error_code, 59, DX_FILE);
+	assert(caps.dwCaps & DDSCAPS_PRIMARYSURFACE);
 
 	if (!gbForceBackBuf) {
 		ddsd.dwSize = sizeof(ddsd);
@@ -216,6 +223,7 @@ static void lock_buf_priv()
 	if (error_code != DD_OK)
 		DDErrMsg(error_code, DX_LINE(235), DX_FILE);
 
+	assert(gpBuffer);
 	gpBuffer = (BYTE *)ddsd.lpSurface;
 	glClipY += (size_t)ddsd.lpSurface;
 	sgdwLockCount++;
@@ -238,6 +246,7 @@ static void unlock_buf_priv()
 	if (gpBuffer == NULL)
 		app_fatal("draw consistency error");
 
+	assert(lpDDSBackBuf);
 	sgdwLockCount--;
 	if (sgdwLockCount == 0) {
 		glClipY -= (size_t)gpBuffer;
@@ -268,6 +277,7 @@ void dx_cleanup()
 	SDrawDestroy();
 	sgMemCrit.Enter();
 	if (sgpBackBuf != NULL) {
+		assert(!lpDDSBackBuf);
 		MemFreeDbg(sgpBackBuf);
 	} else if (lpDDSBackBuf != NULL) {
 		lpDDSBackBuf->Release();
@@ -294,6 +304,7 @@ void dx_reinit()
 {
 	int lockCount;
 
+	assert(ghMainWnd);
 	sgMemCrit.Enter();
 	ClearCursor();
 	lockCount = sgdwLockCount;

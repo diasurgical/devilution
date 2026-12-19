@@ -5,14 +5,14 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 104
-PAD_NAMES(scrollrt, 0, 0, 5, e)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt, 0, 0, 0, 9)
+#elif VERSION == 104
+PAD_NAMES(scrollrt, 0, 0, 6, 3)
 #elif VERSION == 103
 PAD_NAMES(scrollrt, 0, 0, 1, 0)
 #elif VERSION == 102
 PAD_NAMES(scrollrt, 0, 0, b, 0)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt, 0, 0, e, f)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(scrollrt, 0, 0, 0, 1)
 #endif
@@ -30,6 +30,8 @@ PAD_NAMES(scrollrt, 0, 0, 0, 1)
 #endif
 #ifdef HELLFIRE
 #define SCRL_FILE "SCROLLRT.cpp"
+#elif VERSION == 100
+#define SCRL_FILE "C:\\DIABLO\\retail\\SCROLLRT.CPP"
 #else
 #define SCRL_FILE "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP"
 #endif
@@ -135,21 +137,24 @@ void ClearCursor() // CODE_FIX: this was supposed to be in cursor.cpp
 	sgdwOldWdt = 0;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 1, d)
+#endif
 /**
  * @brief Remove the cursor from the back buffer
  */
 static void scrollrt_draw_cursor_back_buffer()
 {
-	BYTE *src, *dst;
-	int i;
+	BYTE *dst, *src;
+	DWORD i;
 
 	if (sgdwCursWdt == 0) {
 		return;
 	}
 
-	/// ASSERT: assert(gpBuffer);
-	src = sgSaveBack;
+	assert(gpBuffer);
 	dst = &gpBuffer[SCREENXY(sgdwCursX, sgdwCursY)];
+	src = sgSaveBack;
 	i = sgdwCursHgt;
 	while (i--) {
 		memcpy(dst, src, sgdwCursWdt);
@@ -169,10 +174,11 @@ static void scrollrt_draw_cursor_back_buffer()
  */
 static void scrollrt_draw_cursor_item()
 {
-	int i, mx, my, col;
+	DWORD i;
+	int mx, my, col;
 	BYTE *src, *dst;
 
-	/// ASSERT: assert(! sgdwCursWdt);
+	assert(! sgdwCursWdt);
 
 	if (pcurs <= CURSOR_NONE || cursW == 0 || cursH == 0) {
 		return;
@@ -192,7 +198,7 @@ static void scrollrt_draw_cursor_item()
 	}
 
 	sgdwCursX = mx;
-	sgdwCursWdt = sgdwCursX + cursW + 1;
+	sgdwCursWdt = mx + cursW + 1;
 	if (sgdwCursWdt > SCREEN_WIDTH - 1) {
 		sgdwCursWdt = SCREEN_WIDTH - 1;
 	}
@@ -202,17 +208,17 @@ static void scrollrt_draw_cursor_item()
 	sgdwCursWdt++;
 
 	sgdwCursY = my;
-	sgdwCursHgt = sgdwCursY + cursH + 1;
+	sgdwCursHgt = my + cursH + 1;
 	if (sgdwCursHgt > SCREEN_HEIGHT - 1) {
 		sgdwCursHgt = SCREEN_HEIGHT - 1;
 	}
 	sgdwCursHgt -= sgdwCursY;
 	sgdwCursHgt++;
 
-	/// ASSERT: assert(sgdwCursWdt * sgdwCursHgt < sizeof sgSaveBack);
-	/// ASSERT: assert(gpBuffer);
-	dst = sgSaveBack;
+	assert(sgdwCursWdt * sgdwCursHgt < sizeof sgSaveBack);
+	assert(gpBuffer);
 	src = &gpBuffer[SCREENXY(sgdwCursX, sgdwCursY)];
+	dst = sgSaveBack;
 
 	i = sgdwCursHgt;
 	while (i--) {
@@ -258,7 +264,7 @@ static void scrollrt_draw_cursor_item()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_DrawMissile, 0, 0, d, f)
+PAD_NAMES(scrollrt_DrawMissile, 0, 0, 0, d)
 #endif
 /**
  * @brief Render a missile sprites for a given tile
@@ -284,7 +290,7 @@ void DrawMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre
 
 	if (dMissile[x][y] == -1) {
 		for (i = 0; i < nummissiles; i++) {
-			/// ASSERT: assert(missileactive[i] < MAXMISSILES);
+			assert(missileactive[i] < MAXMISSILES);
 #if defined(HELLFIRE) || VERSION > 100
 			if (missileactive[i] >= MAXMISSILES)
 				break;
@@ -380,7 +386,7 @@ void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, B
 
 	if (dMissile[x][y] == -1) {
 		for (i = 0; i < nummissiles; i++) {
-			/// ASSERT: assert(missileactive[i] < MAXMISSILES);
+			assert(missileactive[i] < MAXMISSILES);
 #if defined(HELLFIRE) || VERSION > 100
 			if (missileactive[i] >= MAXMISSILES)
 				break;
@@ -456,6 +462,9 @@ void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, B
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_DrawMonster, 0, 0, 0, e)
+#endif
 /**
  * @brief Render a monster sprite
  * @param x dPiece coordinate
@@ -622,9 +631,6 @@ static void DrawClippedMonster(int x, int y, int mx, int my, int m, int CelSkip,
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_DrawPlayer, 0, 1, 1, f)
-#endif
 /**
  * @brief Render a player sprite
  * @param pnum Player id
@@ -875,7 +881,7 @@ static void DrawClippedPlayer(int pnum, int x, int y, int px, int py, BYTE *pCel
  */
 void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL clipped)
 {
-	int i, px, py, nCel;
+	int i, nCel;
 	PlayerStruct *p;
 	BYTE *pCelBuff;
 	DWORD *pFrameTable;
@@ -913,15 +919,13 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 			}
 #endif
 			dFlags[x][y] |= BFLAG_DEAD_PLAYER;
-			px = sx + p->_pxoff - p->_pAnimWidth2;
-			py = sy + p->_pyoff;
-			DrawPlrProc(i, x, y, px, py, p->_pAnimData, p->_pAnimFrame, p->_pAnimWidth, CelSkip, CelCap);
+			DrawPlrProc(i, x, y, sx + p->_pxoff - p->_pAnimWidth2, sy + p->_pyoff, p->_pAnimData, p->_pAnimFrame, p->_pAnimWidth, CelSkip, CelCap);
 		}
 	}
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(scrollrt_DrawObject, 0, 2, 1, 0)
+PAD_NAMES(scrollrt_DrawObject, 0, 0, 9, d)
 #endif
 /**
  * @brief Render an object sprite
@@ -960,13 +964,13 @@ static void DrawObject(int x, int y, int ox, int oy, BOOL pre, int CelSkip, int 
 		CelCap = 8;
 	}
 
+	assert((unsigned char)bv < MAXOBJECTS);
 #if VERSION == 100
 	if (!object[bv]._oAnimData)
 		app_fatal("Draw Object type %d: NULL Cel Buffer", object[bv]._otype);
 	if (object[bv]._oAnimFrame < 1 || *(DWORD *)object[bv]._oAnimData > 50 || object[bv]._oAnimFrame > *(int *)object[bv]._oAnimData)
 		app_fatal("Draw Object: frame %d of %d, object type==%d", object[bv]._oAnimFrame, *(DWORD *)object[bv]._oAnimData, object[bv]._otype);
 #else
-	/// ASSERT: assert((unsigned char)bv < MAXOBJECTS);
 #ifdef HELLFIRE
 	if (bv >= MAXOBJECTS)
 		return;
@@ -996,7 +1000,7 @@ static void DrawObject(int x, int y, int ox, int oy, BOOL pre, int CelSkip, int 
 	if (object[bv]._oLight) {
 		CelClippedDrawLight(sx, sy, object[bv]._oAnimData, object[bv]._oAnimFrame, object[bv]._oAnimWidth, CelSkip, CelCap);
 	} else {
-		/// ASSERT: assert(object[bv]._oAnimData);
+		assert(object[bv]._oAnimData);
 #if VERSION != 100
 		if (object[bv]._oAnimData) // BUGFIX: _oAnimData was already checked, this is redundant
 #endif
@@ -1042,13 +1046,13 @@ static void DrawClippedObject(int x, int y, int ox, int oy, BOOL pre, int CelSki
 		CelCap = 8;
 	}
 
+	assert((unsigned char)bv < MAXOBJECTS);
 #if VERSION == 100
 	if (!object[bv]._oAnimData)
 		app_fatal("Draw Object type %d Clipped: NULL Cel Buffer", object[bv]._otype);
 	if (object[bv]._oAnimFrame < 1 || *(DWORD *)object[bv]._oAnimData > 50 || object[bv]._oAnimFrame > *(int *)object[bv]._oAnimData)
 		app_fatal("Draw Clipped Object: frame %d of %d, object type==%d", object[bv]._oAnimFrame, *(DWORD *)object[bv]._oAnimData, object[bv]._otype);
 #else
-	/// ASSERT: assert((unsigned char)bv < MAXOBJECTS);
 #ifdef HELLFIRE
 	if (bv >= MAXOBJECTS)
 #else
@@ -1171,8 +1175,8 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 	MonsterStruct *pMonster;
 	int negMon;
 
-	/// ASSERT: assert((DWORD)sx < MAXDUNX);
-	/// ASSERT: assert((DWORD)sy < MAXDUNY);
+	assert((DWORD)sx < MAXDUNX);
+	assert((DWORD)sy < MAXDUNY);
 	bFlag = dFlags[sx][sy];
 	bDead = dDead[sx][sy];
 	bObj = dObject[sx][sy];
@@ -1182,7 +1186,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 	bMap = dTransVal[sx][sy];
 	nMon = dMonster[sx][sy];
 
-	/// ASSERT: assert((DWORD)(sy-1) < MAXDUNY);
+	assert((DWORD)(sy-1) < MAXDUNY);
 	negPlr = dPlayer[sx][sy - 1];
 	negMon = dMonster[sx][sy - 1];
 
@@ -1199,6 +1203,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 				dd = (bDead >> 5) & 7;
 				px = dx - pDeadGuy->_deadWidth2;
 #if VERSION == 100
+				assert(pDeadGuy->_deadData[dd] != NULL);
 				if (pDeadGuy->_deadFrame < 1 || *(DWORD *)pDeadGuy->_deadData[dd] > 50 || pDeadGuy->_deadFrame > *(int *)pDeadGuy->_deadData[dd])
 					app_fatal("Clipped dead sub: frame %d of %d, deadnum==%d", pDeadGuy->_deadFrame, *(DWORD *)pDeadGuy->_deadData[dd], (bDead & 0x1F) - 1);
 				if (pDeadGuy->_deadtrans != 0) {
@@ -1208,7 +1213,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 				}
 #else
 				pCelBuff = pDeadGuy->_deadData[dd];
-				/// ASSERT: assert(pDeadGuy->_deadData[dd] != NULL);
+				assert(pDeadGuy->_deadData[dd] != NULL);
 				if (pCelBuff == NULL)
 					break;
 				pFrameTable = (DWORD *)pDeadGuy->_deadData[dd];
@@ -1234,6 +1239,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 			pItem = &item[bItem - 1];
 			if (!pItem->_iPostDraw) {
 #if VERSION == 100
+				assert((unsigned char)bItem <= MAXITEMS);
 				if (!pItem->_iAnimData)
 					app_fatal("Draw Item \"%s\" Clipped 1: NULL Cel Buffer", pItem->_iIName);
 				if (pItem->_iAnimFrame < 1 || *(DWORD *)pItem->_iAnimData > 50 || pItem->_iAnimFrame > *(int *)pItem->_iAnimData)
@@ -1243,7 +1249,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 					CelBlitOutlineSafe(181, px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, 8);
 				CelDrawLightSafe(px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, 8);
 #else
-				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
+				assert((unsigned char)bItem <= MAXITEMS);
 #ifdef HELLFIRE
 				if (bItem > MAXITEMS || bItem < 0)
 #else
@@ -1407,6 +1413,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 			pItem = &item[bItem - 1];
 			if (pItem->_iPostDraw) {
 #if VERSION == 100
+				assert((unsigned char)bItem <= MAXITEMS);
 				if (!pItem->_iAnimData)
 					app_fatal("Draw Item \"%s\" Clipped 2: NULL Cel Buffer", pItem->_iIName);
 				if (pItem->_iAnimFrame < 1 || *(DWORD *)pItem->_iAnimData > 50 || pItem->_iAnimFrame > *(int *)pItem->_iAnimData)
@@ -1416,7 +1423,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 					CelBlitOutlineSafe(181, px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, 8);
 				CelDrawLightSafe(px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, 8);
 #else
-				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
+				assert((unsigned char)bItem <= MAXITEMS);
 #ifdef HELLFIRE
 				if (bItem > MAXITEMS || bItem < 0)
 #else
@@ -1478,7 +1485,7 @@ static void scrollrt_draw_lower(int x, int y, int sx, int sy, int chunks, BOOL e
 	BYTE *dst;
 	MICROS *pMap;
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
@@ -1725,8 +1732,8 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 	BYTE *pCelBuff;
 	DWORD *pFrameTable;
 
-	/// ASSERT: assert((DWORD)sx < MAXDUNX);
-	/// ASSERT: assert((DWORD)sy < MAXDUNY);
+	assert((DWORD)sx < MAXDUNX);
+	assert((DWORD)sy < MAXDUNY);
 	bFlag = dFlags[sx][sy];
 	bDead = dDead[sx][sy];
 	bObj = dObject[sx][sy];
@@ -1736,7 +1743,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 	bMap = dTransVal[sx][sy];
 	nMon = dMonster[sx][sy];
 
-	/// ASSERT: assert((DWORD)(sy-1) < MAXDUNY);
+	assert((DWORD)(sy-1) < MAXDUNY);
 	negPlr = dPlayer[sx][sy - 1];
 	negMon = dMonster[sx][sy - 1];
 
@@ -1753,6 +1760,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 				dd = (bDead >> 5) & 7;
 				px = dx - pDeadGuy->_deadWidth2;
 #if VERSION == 100
+				assert(pDeadGuy->_deadData[dd] != NULL);
 				if (pDeadGuy->_deadFrame < 1 || *(DWORD *)pDeadGuy->_deadData[dd] > 50 || pDeadGuy->_deadFrame > *(int *)pDeadGuy->_deadData[dd])
 					app_fatal("Clipped dead sub2: frame %d of %d, deadnum==%d", pDeadGuy->_deadFrame, *(DWORD *)pDeadGuy->_deadData[dd], (bDead & 0x1F) - 1);
 				if (pDeadGuy->_deadtrans != 0) {
@@ -1762,7 +1770,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 				}
 #else
 				pCelBuff = pDeadGuy->_deadData[dd];
-				/// ASSERT: assert(pDeadGuy->_deadData[dd] != NULL);
+				assert(pDeadGuy->_deadData[dd] != NULL);
 				if (pCelBuff == NULL)
 					break;
 				pFrameTable = (DWORD *)pDeadGuy->_deadData[dd];
@@ -1788,6 +1796,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 			pItem = &item[bItem - 1];
 			if (!pItem->_iPostDraw) {
 #if VERSION == 100
+				assert((unsigned char)bItem <= MAXITEMS);
 				if (!pItem->_iAnimData)
 					app_fatal("Draw Item \"%s\" Clipped 3: NULL Cel Buffer", pItem->_iIName);
 				if (pItem->_iAnimFrame < 1 || *(DWORD *)pItem->_iAnimData > 50 || pItem->_iAnimFrame > *(int *)pItem->_iAnimData)
@@ -1797,7 +1806,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 					CelBlitOutlineSafe(181, px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, CelSkip, 8);
 				CelDrawLightSafe(px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, CelSkip, 8);
 #else
-				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
+				assert((unsigned char)bItem <= MAXITEMS);
 #ifdef HELLFIRE
 				if (bItem > MAXITEMS || bItem < 0)
 #else
@@ -1969,6 +1978,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 			pItem = &item[bItem - 1];
 			if (pItem->_iPostDraw) {
 #if VERSION == 100
+				assert((unsigned char)bItem <= MAXITEMS);
 				if (!pItem->_iAnimData)
 					app_fatal("Draw Item \"%s\" Clipped 4: NULL Cel Buffer", pItem->_iIName);
 				if (pItem->_iAnimFrame < 1 || *(DWORD *)pItem->_iAnimData > 50 || pItem->_iAnimFrame > *(int *)pItem->_iAnimData)
@@ -1978,7 +1988,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 					CelBlitOutlineSafe(181, px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, CelSkip, 8);
 				CelDrawLightSafe(px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, CelSkip, 8);
 #else
-				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
+				assert((unsigned char)bItem <= MAXITEMS);
 #ifdef HELLFIRE
 				if (bItem > MAXITEMS || bItem < 0)
 #else
@@ -2022,6 +2032,9 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_scrollrt_draw_lower_2, 0, 0, 1, 2)
+#endif
 /**
  * @brief Render a row of tile, checking for overdrawing on lower part of screen
  * @param x dPiece coordinate
@@ -2038,7 +2051,7 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 	BYTE *dst;
 	MICROS *pMap;
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 	pMap = &dPiece_iso[IsometricCoord(x, y)];
 	CelSkip = 2 * row + 2;
@@ -2060,7 +2073,8 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
 				if (CelSkip < 8) {
-					scrollrt_draw_clipped_dungeon_2(&gpBuffer[sx + nBuffWTbl[sy] - BUFFER_WIDTH * TILE_HEIGHT / 2 * CelSkip], x, y, row, CelSkip, sx, sy, FALSE);
+					dst = &gpBuffer[sx + nBuffWTbl[sy] - BUFFER_WIDTH * TILE_HEIGHT / 2 * CelSkip];
+					scrollrt_draw_clipped_dungeon_2(dst, x, y, row, CelSkip, sx, sy, FALSE);
 				}
 			}
 		}
@@ -2098,7 +2112,8 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
 				if (CelSkip < 8) {
-					scrollrt_draw_clipped_dungeon_2(&gpBuffer[sx + nBuffWTbl[sy] - BUFFER_WIDTH * TILE_HEIGHT * (row + 1)], x, y, row, CelSkip, sx, sy, TRUE);
+					dst = &gpBuffer[sx + nBuffWTbl[sy] - BUFFER_WIDTH * TILE_HEIGHT * (row + 1)];
+					scrollrt_draw_clipped_dungeon_2(dst, x, y, row, CelSkip, sx, sy, TRUE);
 				}
 			}
 		}
@@ -2125,7 +2140,8 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
 				}
 				if (CelSkip < 8) {
-					scrollrt_draw_clipped_dungeon_2(&gpBuffer[sx + nBuffWTbl[sy] - BUFFER_WIDTH * TILE_HEIGHT / 2 * CelSkip], x, y, row, CelSkip, sx, sy, FALSE);
+					dst = &gpBuffer[sx + nBuffWTbl[sy] - BUFFER_WIDTH * TILE_HEIGHT / 2 * CelSkip];
+					scrollrt_draw_clipped_dungeon_2(dst, x, y, row, CelSkip, sx, sy, FALSE);
 				}
 			}
 		}
@@ -2229,8 +2245,8 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 	int negMon;
 	char bMap;
 
-	/// ASSERT: assert((DWORD)sx < MAXDUNX);
-	/// ASSERT: assert((DWORD)sy < MAXDUNY);
+	assert((DWORD)sx < MAXDUNX);
+	assert((DWORD)sy < MAXDUNY);
 	bFlag = dFlags[sx][sy];
 	bDead = dDead[sx][sy];
 	bObj = dObject[sx][sy];
@@ -2240,7 +2256,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 	bMap = dTransVal[sx][sy];
 	nMon = dMonster[sx][sy];
 
-	/// ASSERT: assert((DWORD)(sy-1) < MAXDUNY);
+	assert((DWORD)(sy-1) < MAXDUNY);
 	negPlr = dPlayer[sx][sy - 1];
 	negMon = dMonster[sx][sy - 1];
 
@@ -2258,6 +2274,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 				dd = (bDead >> 5) & 7;
 				px = dx - pDeadGuy->_deadWidth2;
 #if VERSION == 100
+				assert(pDeadGuy->_deadData[dd] != NULL);
 				if (pDeadGuy->_deadFrame < 1 || *(DWORD *)pDeadGuy->_deadData[dd] > 50 || pDeadGuy->_deadFrame > *(int *)pDeadGuy->_deadData[dd])
 					app_fatal("Unclipped dead: frame %d of %d, deadnum==%d", pDeadGuy->_deadFrame, *(DWORD *)pDeadGuy->_deadData[dd], (bDead & 0x1F) - 1);
 				if (pDeadGuy->_deadtrans != 0) {
@@ -2267,7 +2284,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 				}
 #else
 				pCelBuff = pDeadGuy->_deadData[dd];
-				/// ASSERT: assert(pDeadGuy->_deadData[dd] != NULL);
+				assert(pDeadGuy->_deadData[dd] != NULL);
 				if (pCelBuff == NULL)
 					break;
 				pFrameTable = (DWORD *)pDeadGuy->_deadData[dd];
@@ -2293,6 +2310,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 			pItem = &item[bItem - 1];
 			if (!pItem->_iPostDraw) {
 #if VERSION == 100
+				assert((unsigned char)bItem <= MAXITEMS);
 				if (!pItem->_iAnimData)
 					app_fatal("Draw Item \"%s\" 1: NULL Cel Buffer", pItem->_iIName);
 				if (pItem->_iAnimFrame < 1 || *(DWORD *)pItem->_iAnimData > 50 || pItem->_iAnimFrame > *(int *)pItem->_iAnimData)
@@ -2302,7 +2320,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 					CelBlitOutline(181, px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, CelCap);
 				CelClippedDrawLight(px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, CelCap);
 #else
-				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
+				assert((unsigned char)bItem <= MAXITEMS);
 #ifdef HELLFIRE
 				if (bItem > MAXITEMS || bItem < 0)
 #else
@@ -2471,6 +2489,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 			pItem = &item[bItem - 1];
 			if (pItem->_iPostDraw) {
 #if VERSION == 100
+				assert((unsigned char)bItem <= MAXITEMS);
 				if (!pItem->_iAnimData)
 					app_fatal("Draw Item \"%s\" 2: NULL Cel Buffer", pItem->_iIName);
 				if (pItem->_iAnimFrame < 1 || *(DWORD *)pItem->_iAnimData > 50 || pItem->_iAnimFrame > *(int *)pItem->_iAnimData)
@@ -2480,7 +2499,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 					CelBlitOutline(181, px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, CelCap);
 				CelClippedDrawLight(px, dy, pItem->_iAnimData, pItem->_iAnimFrame, pItem->_iAnimWidth, 0, CelCap);
 #else
-				/// ASSERT: assert((unsigned char)bItem <= MAXITEMS);
+				assert((unsigned char)bItem <= MAXITEMS);
 #ifdef HELLFIRE
 				if (bItem > MAXITEMS || bItem < 0)
 #else
@@ -2517,6 +2536,9 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_scrollrt_draw_upper, 0, 0, 3, 5)
+#endif
 /**
  * @brief Render a row of tile, checking for overdrawing on upper part of screen
  * @param x dPiece coordinate
@@ -2533,7 +2555,7 @@ static void scrollrt_draw_upper(int x, int y, int sx, int sy, int chunks, int ro
 	BYTE *dst;
 	MICROS *pMap;
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 	pMap = &dPiece_iso[IsometricCoord(x, y)];
 	CelCap = 2 * row + 2;
@@ -2577,9 +2599,11 @@ static void scrollrt_draw_upper(int x, int y, int sx, int sy, int chunks, int ro
 						drawUpperScreen(dst);
 					}
 				}
-				scrollrt_draw_dungeon(&gpBuffer[sx + nBuffWTbl[sy]], x, y, row, CelCap, sx, sy, FALSE);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				scrollrt_draw_dungeon(dst, x, y, row, CelCap, sx, sy, FALSE);
 			} else {
-				world_draw_black_tile(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				world_draw_black_tile(dst);
 			}
 		}
 		x++;
@@ -2620,9 +2644,11 @@ static void scrollrt_draw_upper(int x, int y, int sx, int sy, int chunks, int ro
 						}
 					}
 				}
-				scrollrt_draw_dungeon(&gpBuffer[sx + nBuffWTbl[sy]], x, y, row, CelCap, sx, sy, TRUE);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				scrollrt_draw_dungeon(dst, x, y, row, CelCap, sx, sy, TRUE);
 			} else {
-				world_draw_black_tile(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				world_draw_black_tile(dst);
 			}
 		}
 		x++;
@@ -2667,9 +2693,11 @@ static void scrollrt_draw_upper(int x, int y, int sx, int sy, int chunks, int ro
 						drawUpperScreen(dst);
 					}
 				}
-				scrollrt_draw_dungeon(&gpBuffer[sx + nBuffWTbl[sy]], x, y, row, CelCap, sx, sy, FALSE);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				scrollrt_draw_dungeon(dst, x, y, row, CelCap, sx, sy, FALSE);
 			} else {
-				world_draw_black_tile(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				world_draw_black_tile(dst);
 			}
 		}
 	}
@@ -2745,7 +2773,7 @@ static void DrawGame(int x, int y)
 		break;
 	}
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 	glClipY = &gpBuffer[nBuffWTbl[0 + SCREEN_Y]];
 	for (i = 0; i < 4; i++) {
 		scrollrt_draw_upper(x, y, sx, sy, chunks, i, FALSE);
@@ -2757,7 +2785,7 @@ static void DrawGame(int x, int y)
 		sx += TILE_WIDTH / 2;
 		sy += TILE_HEIGHT / 2;
 	}
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 	glClipY = &gpBuffer[nBuffWTbl[VIEWPORT_HEIGHT + SCREEN_Y]];
 	for (i = 0; i < blocks; i++) {
 		scrollrt_draw_lower(x, y, sx, sy, chunks, FALSE);
@@ -2837,7 +2865,7 @@ static void DrawZoom(int x, int y)
 		break;
 	}
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 	glClipY = &gpBuffer[nBuffWTbl[-(TILE_HEIGHT / 2 + 1) + SCREEN_Y]];
 	for (i = 0; i < 4; i++) {
 		scrollrt_draw_upper(x, y, sx, sy, chunks, i, FALSE);
@@ -2849,7 +2877,7 @@ static void DrawZoom(int x, int y)
 		sx += TILE_WIDTH / 2;
 		sy += TILE_HEIGHT / 2;
 	}
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 	glClipY = &gpBuffer[nBuffWTbl[(VIEWPORT_HEIGHT - TILE_HEIGHT) / 2 + SCREEN_Y]];
 	for (i = 0; i < blocks; i++) {
 		scrollrt_draw_lower(x, y, sx, sy, chunks, FALSE);
@@ -2948,6 +2976,7 @@ static void DrawZoom(int x, int y)
  */
 void DrawView(int StartX, int StartY)
 {
+	assert(gpBuffer);
 	if (svgamode) {
 		DrawGame(StartX, StartY);
 	} else {
@@ -3181,7 +3210,7 @@ static void DoBlitScreen(DWORD dwX, DWORD dwY, DWORD dwWdt, DWORD dwHgt)
 		SrcRect.top = dwY + SCREEN_Y;
 		SrcRect.right = SrcRect.left + dwWdt - 1;
 		SrcRect.bottom = SrcRect.top + dwHgt - 1;
-		/// ASSERT: assert(! gpBuffer);
+		assert(! gpBuffer);
 		dwTicks = GetTickCount();
 		while (1) {
 			hDDVal = lpDDSPrimary->BltFast(dwX, dwY, lpDDSBackBuf, &SrcRect, DDBLTFAST_WAIT);
@@ -3214,7 +3243,7 @@ static void DoBlitScreen(DWORD dwX, DWORD dwY, DWORD dwWdt, DWORD dwHgt)
 
 		lock_buf(6);
 
-		/// ASSERT: assert(gpBuffer);
+		assert(gpBuffer);
 
 #if defined(USE_ASM) && !defined(RGBMODE)
 		__asm {
@@ -3325,7 +3354,7 @@ static void DrawMain(int dwHgt, BOOL draw_desc, BOOL draw_hp, BOOL draw_mana, BO
 		}
 	}
 
-	/// ASSERT: assert(ysize >= 0 && ysize <= 480); // SCREEN_HEIGHT
+	assert(ysize >= 0 && ysize <= 480); // SCREEN_HEIGHT
 
 	if (ysize > 0) {
 		DoBlitScreen(0, 0, SCREEN_WIDTH, ysize);

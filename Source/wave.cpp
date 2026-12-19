@@ -12,10 +12,11 @@ PAD_NAMES(wave, 0, 0, 3, 5)
 PAD_NAMES(wave, 0, 0, 1, 0)
 #elif VERSION == 102
 PAD_NAMES(wave, 0, 0, 3, f)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(wave, 0, 0, 2, 0)
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(wave_WGetFileArchive, 0, 0, 0, 3)
+#endif
 static void WGetFileArchive(HANDLE hsFile, DWORD *retries, const char *FileName)
 {
 	HANDLE archive;
@@ -109,12 +110,13 @@ static void FreeMemFile(MEMFILE *pMemFile);
 static BOOL ReadWaveFile(MEMFILE *pMemFile, WAVEFORMATEX *pwfx, CKINFO *chunk);
 static BOOL ReadMemFile(MEMFILE *pMemFile, void *lpBuf, size_t length);
 static void FillMemFile(MEMFILE *pMemFile);
-static int SeekMemFile(MEMFILE *pMemFile, ULONG lDist, DWORD dwMethod);
+static int SeekMemFile(MEMFILE *pMemFile, LONG lDist, DWORD dwMethod);
 static BOOL ReadWaveSection(MEMFILE *pMemFile, DWORD id, CKINFO *chunk);
 
 static void FillMemFile(MEMFILE *pMemFile)
 {
 	DWORD to_read;
+	assert(pMemFile);
 	WSetFilePointer(pMemFile->file, pMemFile->offset, NULL, FILE_BEGIN);
 	to_read = pMemFile->end - pMemFile->offset;
 	to_read = min(pMemFile->buf_len, to_read);
@@ -126,6 +128,8 @@ static void FillMemFile(MEMFILE *pMemFile)
 
 static void AllocateMemFile(HANDLE hsFile, MEMFILE *pMemFile, DWORD dwPos)
 {
+	assert(hsFile);
+	assert(pMemFile);
 	ZeroMemory(pMemFile, sizeof(*pMemFile));
 	pMemFile->end = WGetFileSize(hsFile, NULL);
 	pMemFile->buf_len = max(dwPos, 4096);
@@ -136,11 +140,14 @@ static void AllocateMemFile(HANDLE hsFile, MEMFILE *pMemFile, DWORD dwPos)
 
 static void FreeMemFile(MEMFILE *pMemFile)
 {
+	assert(pMemFile);
 	MemFreeDbg(pMemFile->buf);
 }
 
 static BOOL ReadMemFile(MEMFILE *pMemFile, void *lpBuf, size_t length)
 {
+	assert(pMemFile);
+	assert(lpBuf);
 	while (length) {
 		size_t to_copy;
 		if (!pMemFile->bytes_to_read)
@@ -158,8 +165,10 @@ static BOOL ReadMemFile(MEMFILE *pMemFile, void *lpBuf, size_t length)
 	return TRUE;
 }
 
-static int SeekMemFile(MEMFILE *pMemFile, ULONG lDist, DWORD dwMethod)
+static int SeekMemFile(MEMFILE *pMemFile, LONG lDist, DWORD dwMethod)
 {
+	assert(dwMethod == FILE_CURRENT);
+	assert(lDist >= 0);
 	if (lDist < pMemFile->bytes_to_read) {
 		pMemFile->bytes_to_read -= lDist;
 		pMemFile->dist += lDist;
@@ -169,9 +178,6 @@ static int SeekMemFile(MEMFILE *pMemFile, ULONG lDist, DWORD dwMethod)
 	return pMemFile->offset;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(wave_ReadWaveSection, 0, 0, 8, e)
-#endif
 static BOOL ReadWaveSection(MEMFILE *pMemFile, DWORD id, CKINFO *chunk)
 {
 	DWORD hdr[2];
@@ -196,6 +202,8 @@ static BOOL ReadWaveFile(MEMFILE *pMemFile, WAVEFORMATEX *pwfx, CKINFO *chunk)
 	CKINFO fmt;
 	PCMWAVEFORMAT wf;
 
+	assert(pMemFile);
+	assert(pwfx);
 	if (!ReadMemFile(pMemFile, &hdr, 12))
 		return FALSE;
 	if (hdr.ckid != FOURCC_RIFF || hdr.fccType != MAKEFOURCC('W', 'A', 'V', 'E'))

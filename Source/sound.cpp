@@ -7,7 +7,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(sound, 0, 0, 4, 7)
-#elif defined(HELLFIRE) && HELLFIRE_VERSION == 100
+#elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(sound, 0, 0, 0, 1)
 #elif VERSION == 104
 PAD_NAMES(sound, 0, 0, 0, e)
@@ -15,8 +15,6 @@ PAD_NAMES(sound, 0, 0, 0, e)
 PAD_NAMES(sound, 0, 0, 0, b)
 #elif VERSION == 102
 PAD_NAMES(sound, 0, 0, 1, 9)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(sound, 0, 0, 0, c)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(sound, 0, 0, 1, 4)
 #endif
@@ -34,6 +32,8 @@ PAD_NAMES(sound, 0, 0, 1, 4)
 #endif
 #ifdef HELLFIRE
 #define SND_FILE "SOUND.cpp"
+#elif VERSION == 100
+#define SND_FILE "C:\\DIABLO\\retail\\SOUND.CPP"
 #else
 #define SND_FILE "C:\\Src\\Diablo\\Source\\SOUND.CPP"
 #endif
@@ -46,24 +46,28 @@ static const char szMusicVolume[] = "Music Volume";
 #else
 static const char sgszAppName[] = APP_NAME;
 #endif
+#if VERSION < 105
+BOOLEAN gbSndInited = 0;
+#endif
 BOOLEAN gbMusicOn = TRUE;
 /** Specifies whether sound effects are enabled. */
 BOOLEAN gbSoundOn = TRUE;
 /** Specifies that no duplicate audio channel should be used. */
 BOOLEAN gbDupSounds = TRUE;
-/** Specifies the active background music track id. */
-int sgnMusicTrack = NUM_MUSIC;
 /** Contains the audio channels used for playback of sounds. */
 LPDIRECTSOUNDBUFFER DSBs[8] ZERO;
 LPDIRECTSOUND sglpDS ZERO;
+#if VERSION >= 105
 BOOLEAN gbSndInited = 0;
+#endif
 int sglMusicVolume = 0;
 int sglSoundVolume = 0;
+/** Specifies the active background music track id. */
+int sgnMusicTrack = NUM_MUSIC;
 /** Provides a handle to the dynamic library dsound.dll. */
 HMODULE hDsound_dll = 0;
 /** Specifies whether background music is enabled. */
 HANDLE sghMusic = 0;
-LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
 /** Maps from track ID to track name. */
 const char *sgszMusicTracks[NUM_MUSIC] = {
 #ifdef SPAWN
@@ -90,15 +94,21 @@ const char *sgszMusicTracks[NUM_MUSIC] = {
 	"Music\\Dintro.wav",
 #endif
 };
+LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
+#if VERSION >= 102
 char unk_volume[4][2] = {
 	{ 15, -16 },
 	{ 15, -16 },
 	{ 30, -31 },
 	{ 30, -31 }
 };
+#endif
 
 /* data */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(sound_snd_update, 0, 0, 1, 0)
+#endif
 void snd_update(BOOL bStopAll)
 {
 	DWORD dwStatus, i;
@@ -140,7 +150,7 @@ static LPDIRECTSOUNDBUFFER sound_dup_channel(LPDIRECTSOUNDBUFFER DSB)
 
 static void snd_get_volume(const char *value_name, int *value)
 {
-	int v = *value;
+	DWORD v = *value;
 	if (!SRegLoadValue(sgszAppName, value_name, 0, &v)) {
 		v = VOLUME_MAX;
 	}
@@ -169,6 +179,8 @@ static BOOL sound_file_reload(TSnd *sound_file, LPDIRECTSOUNDBUFFER DSB)
 	DWORD size2;
 	LPVOID buf1;
 
+	assert(sound_file);
+	assert(DSB);
 	if (DSB->Restore() != DS_OK)
 		return FALSE;
 
@@ -297,10 +309,14 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 	pSnd->start_tc = tc;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(sound_sound_CreateSoundBuffer, 0, 0, 0, 4)
+#endif
 static void sound_CreateSoundBuffer(TSnd *sound_file)
 {
 	DSBUFFERDESC DSB;
 	HRESULT error_code;
+	assert(sglpDS);
 	ZeroMemory(&DSB, sizeof(DSBUFFERDESC));
 
 	DSB.dwSize = sizeof(DSBUFFERDESC);
@@ -373,6 +389,7 @@ static void sound_create_primary_buffer(HANDLE music_track)
 	DSBUFFERDESC dsbuf;
 	WAVEFORMATEX format;
 
+	assert(sglpDS);
 	if (music_track == NULL) {
 		ZeroMemory(&dsbuf, sizeof(DSBUFFERDESC));
 		dsbuf.dwSize = sizeof(DSBUFFERDESC);
@@ -442,6 +459,7 @@ void snd_init(HWND hWnd)
 	snd_get_volume(szMusicVolume, &sglMusicVolume);
 	gbMusicOn = sglMusicVolume > VOLUME_MIN;
 
+	assert(!sglpDS);
 	error_code = sound_DirectSoundCreate(NULL, &sglpDS, NULL);
 	if (error_code != DS_OK)
 		sglpDS = NULL;
@@ -449,8 +467,10 @@ void snd_init(HWND hWnd)
 	if (sglpDS && sglpDS->SetCooperativeLevel(hWnd, DSSCL_EXCLUSIVE) == DS_OK)
 		sound_create_primary_buffer(NULL);
 
-	SVidInitialize(sglpDS);
-	SFileDdaInitialize(sglpDS);
+	BOOL bSuccess = SVidInitialize(sglpDS);
+	assert(!sglpDS || bSuccess);
+	bSuccess = SFileDdaInitialize(sglpDS);
+	assert(!sglpDS || bSuccess);
 
 	gbSndInited = sglpDS != NULL;
 }
@@ -521,6 +541,8 @@ int sound_get_or_set_music_volume(int volume)
 	if (volume == 1)
 		return sglMusicVolume;
 
+	assert(volume >= VOLUME_MIN);
+	assert(volume <= VOLUME_MAX);
 	sglMusicVolume = volume;
 
 	if (sghMusic)
@@ -534,6 +556,8 @@ int sound_get_or_set_sound_volume(int volume)
 	if (volume == 1)
 		return sglSoundVolume;
 
+	assert(volume >= VOLUME_MIN);
+	assert(volume <= VOLUME_MAX);
 	sglSoundVolume = volume;
 
 	return sglSoundVolume;

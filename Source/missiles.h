@@ -10,6 +10,9 @@ extern int missileactive[MAXMISSILES];
 extern int missileavail[MAXMISSILES];
 extern MissileStruct missile[MAXMISSILES];
 extern int nummissiles;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MissilePreFlag, 0, 0, 1, f)
+#endif
 extern BOOL MissilePreFlag;
 
 void GetDamageAmt(int i, int *mind, int *maxd);

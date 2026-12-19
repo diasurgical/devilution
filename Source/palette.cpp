@@ -5,14 +5,14 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 104
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(palette, 0, 0, 0, e)
+#elif VERSION == 104
 PAD_NAMES(palette, 0, 0, 0, f)
 #elif VERSION == 103
 PAD_NAMES(palette, 0, 0, 0, 4)
 #elif VERSION == 102
 PAD_NAMES(palette, 0, 0, 0, 3)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(palette, 0, 0, 0, 7)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(palette, 0, 0, 0, b)
 #endif
@@ -28,6 +28,8 @@ PAD_NAMES(palette, 0, 0, 0, b)
 #endif
 #ifdef HELLFIRE
 #define PAL_FILE "PALETTE.cpp"
+#elif VERSION == 100
+#define PAL_FILE "C:\\DIABLO\\retail\\PALETTE.CPP"
 #else
 #define PAL_FILE "C:\\Src\\Diablo\\Source\\PALETTE.CPP"
 #endif
@@ -36,10 +38,11 @@ extern int gdwPalEntries;
 
 /** Specifies the gamma correction level. */
 static int gamma_correction = 100;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 102
 /** Specifies whether colour cycling is enabled. */
 static BOOL color_cycling_enabled = TRUE;
 #endif
+int gdwPalEntries = 0;
 /** Specifies whether the palette has max brightness. */
 static BOOLEAN sgbFadedIn = TRUE;
 /** In-memory palette to which gamma corrections are applied. */
@@ -48,7 +51,6 @@ PALETTEENTRY sgBase[256];
 PALETTEENTRY sgCurr[256];
 /** The original palette as loaded from file. */
 PALETTEENTRY sgLoad[256];
-int gdwPalEntries = 0;
 static const char gszGammaCorrection[] = "Gamma Correction";
 #if !defined(HELLFIRE) && VERSION >= 108
 static const char gszColorCycling[] = "Color Cycling";
@@ -108,19 +110,18 @@ void SaveGamma()
 
 static void LoadGamma()
 {
-	int gamma_value;
-	int value;
+	DWORD value;
 
 	value = gamma_correction;
 	if (!SRegLoadValue(gszProgKey, gszGammaCorrection, 0, &value))
 		value = 100;
-	gamma_value = value;
-	if (value < 30) {
-		gamma_value = 30;
-	} else if (value > 100) {
-		gamma_value = 100;
+	gamma_correction = value;
+	if (gamma_correction < 30) {
+		gamma_correction = 30;
+	} else if (gamma_correction > 100) {
+		gamma_correction = 100;
 	}
-	gamma_correction = gamma_value - gamma_value % 5;
+	gamma_correction -= gamma_correction % 5;
 #if !defined(HELLFIRE) && VERSION >= 108
 	if (!SRegLoadValue(gszProgKey, gszColorCycling, 0, &value))
 		value = 1;
@@ -155,6 +156,9 @@ static void LoadSysPal()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(palette_palette_init, 0, 0, 1, 5)
+#endif
 void palette_init()
 {
 	DWORD error_code;
@@ -182,7 +186,7 @@ void LoadPalette(const char *pszFileName)
 	BYTE PalData[256][3];
 	void *pBuf;
 
-	/// ASSERT: assert(pszFileName);
+	assert(pszFileName);
 
 	WOpenFile(pszFileName, &pBuf, FALSE);
 	WReadFile(pBuf, (char *)PalData, sizeof(PalData));
@@ -417,7 +421,7 @@ void palette_update_quest_palette(int n)
 	palette_update();
 }
 
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION >= 102
 BOOL palette_get_color_cycling()
 {
 	return color_cycling_enabled;

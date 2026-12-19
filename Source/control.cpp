@@ -4,20 +4,21 @@
  * Implementation of the character and main control panels
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(control, 1, 4, 5, 1)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control, 0, 0, 0, b)
+#elif VERSION == 104
+PAD_NAMES(control, 1, 4, 5, 3)
 #elif VERSION == 103
 PAD_NAMES(control, 0, 3, 2, f)
 #elif VERSION == 102
 PAD_NAMES(control, 0, 3, 2, f)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control, 0, 0, e, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(control, 0, 0, 1, 8)
 #endif
 
 /** unused */
 char sgszRegSig5[128] = "REGISTRATION_BLOCK";
+BOOL spselflag = 0;
 /** Maps from font index to smaltext.cel frame number. */
 const BYTE fontframe[128] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -275,7 +276,6 @@ BYTE *pTalkPanel;
 static BYTE *pMultiBtns;
 static BYTE *pTalkBtns;
 BOOL talkbtndown[3];
-BOOL spselflag = 0;
 
 /* data */
 
@@ -287,6 +287,9 @@ BOOL spselflag = 0;
 #define SPLICONLAST 43
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_DrawSpellCel, 0, 0, 1, 1)
+#endif
 /**
  * Draw spell cell onto the back buffer.
  * @param xp Back buffer coordinate
@@ -508,21 +511,21 @@ void DrawSpell()
 
 void DrawSpellList()
 {
-	int y;
+	int ly, y;
 #ifndef HELLFIRE
 	unsigned __int64 mask;
 #endif
-	int v, ly, j, trans, s, i;
+	int v, unused, j, trans, s, i;
 	unsigned __int64 spl;
 #ifdef HELLFIRE
 	unsigned __int64 mask;
 #endif
 	int lx, t, c, x;
 
-	pSpell = SPL_INVALID;
-	infostr[0] = '\0';
 	x = PANEL_X + 12 + SPLICONLENGTH * SPLROWICONLS;
 	y = PANEL_Y - 17;
+	pSpell = SPL_INVALID;
+	infostr[0] = '\0';
 	ClearPanel();
 	for (i = 0; i < 4; i++) {
 		switch ((spell_type)i) {
@@ -647,6 +650,9 @@ void DrawSpellList()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_SetSpell, 0, 0, 7, 8)
+#endif
 void SetSpell()
 {
 	spselflag = FALSE;
@@ -658,9 +664,6 @@ void SetSpell()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_SetSpeedSpell, 0, 0, 0, 2)
-#endif
 void SetSpeedSpell(int slot)
 {
 	int i;
@@ -675,9 +678,6 @@ void SetSpeedSpell(int slot)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_ToggleSpell, 0, 5, b, b)
-#endif
 void ToggleSpell(int slot)
 {
 	unsigned __int64 spells;
@@ -1230,6 +1230,7 @@ void DrawLifeFlask()
 		filled = 11;
 	filled += 2;
 
+	assert(gpBuffer);
 	DrawFlask(pLifeBuff, 88, 88 * 3 + 13, gpBuffer, SCREENXY(PANEL_LEFT + 109, PANEL_TOP - 13), filled);
 	if (filled != 13)
 		DrawFlask(pBtmBuff, PANEL_WIDTH, PANEL_WIDTH * (filled + 3) + 109, gpBuffer, SCREENXY(PANEL_LEFT + 109, PANEL_TOP - 13 + filled), 13 - filled);
@@ -1276,6 +1277,7 @@ void DrawManaFlask()
 	if (filled > 80)
 		filled = 80;
 #endif
+	assert(gpBuffer);
 	filled = 80 - filled;
 	if (filled > 11)
 		filled = 11;
@@ -1340,6 +1342,7 @@ void InitControlPan()
 {
 	int i;
 
+	assert(!pBtmBuff);
 	if (gbMaxPlayers == 1) {
 		pBtmBuff = DiabloAllocPtr((PANEL_HEIGHT + 16) * PANEL_WIDTH);
 		ZeroMemory(pBtmBuff, (PANEL_HEIGHT + 16) * PANEL_WIDTH);
@@ -1523,9 +1526,6 @@ void DoSpeedBook()
 	SetCursorPos(X, Y);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_DoPanBtn, 1, a, d, 1)
-#endif
 /**
  * Checks if the mouse cursor is within any of the panel buttons and flag it if so.
  */
@@ -1597,7 +1597,7 @@ void DoAutoMap()
  */
 void CheckPanelInfo()
 {
-	int i, c, v, s, xend, yend;
+	int i, c, v, s, xend, yend, unused;
 
 	panelflag = FALSE;
 	ClearPanel();
@@ -1767,6 +1767,9 @@ void CheckBtnUp()
 		gamemenu_off();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_FreeControlPan, 0, 0, b, 5)
+#endif
 void FreeControlPan()
 {
 	MemFreeDbg(pBtmBuff);
@@ -1808,7 +1811,7 @@ static void CPrintString(int y, const char *str, BOOL center, int lines)
 {
 	BYTE c;
 	const char *tmp;
-	int strWidth, lineOffset, lineStart;
+	int strWidth, lineStart, lineOffset;
 
 	lineOffset = 0;
 	lineStart = lineOffsets[lines][y] + PANEL_LEFT;
@@ -1935,9 +1938,15 @@ void DrawInfoBox()
 static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char col)
 {
 	BYTE c;
+#if VERSION < 102 || VERSION >= 105
+	int nOffset, widthOffset, screen_x;
+	const char *tmp;
+	int line;
+#else
 	int nOffset, line, screen_x;
 	const char *tmp;
 	int widthOffset;
+#endif
 
 	nOffset = x + nBuffWTbl[y + SCREEN_Y] + SCREEN_X;
 	widthOffset = width - x + 1;
@@ -2020,6 +2029,9 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_DrawChr, 0, 0, 0, 1)
+#endif
 void DrawChr()
 {
 	char col, chrstr[64];
@@ -2079,7 +2091,8 @@ void DrawChr()
 		col = COL_BLUE;
 	if (plr[myplr]._pIBonusToHit < 0)
 		col = COL_RED;
-	sprintf(chrstr, "%i%%", (plr[myplr]._pDexterity >> 1) + plr[myplr]._pIBonusToHit + 50);
+	pc = (plr[myplr]._pDexterity >> 1) + plr[myplr]._pIBonusToHit + 50;
+	sprintf(chrstr, "%i%%", pc);
 	ADD_PlrStringXY(258, 211, 301, chrstr, col);
 
 	col = COL_WHITE;
@@ -2251,6 +2264,9 @@ void DrawChr()
 	ADD_PlrStringXY(143, 332, 174, chrstr, col);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_CheckLvlBtn, 0, 0, 2, a)
+#endif
 void CheckLvlBtn()
 {
 	if (!lvlbtndown && MouseX >= 40 + PANEL_LEFT && MouseX <= 81 + PANEL_LEFT && MouseY >= -39 + PANEL_TOP && MouseY <= -17 + PANEL_TOP)
@@ -2555,7 +2571,7 @@ char GetSBookTrans(int ii, BOOL townok)
 
 void DrawSpellBook()
 {
-	int i, sn, mana, lvl, yp, min, max;
+	int i, sn, mana, lvl, sx, yp, min, max;
 	char st;
 	unsigned __int64 spl;
 
@@ -2567,17 +2583,18 @@ void DrawSpellBook()
 	// BUGFIX: rendering of page 3 and page 4 buttons are both off-by-one pixel.
 	// The fix would look as follows:
 	//
-	//    int sx = RIGHT_PANEL_X + 76 * sbooktab + 7;
+	//    sx = RIGHT_PANEL_X + 76 * sbooktab + 7;
 	//    if (sbooktab == 2 || sbooktab == 3) {
 	//       sx++;
 	//    }
 	//    CelDraw(sx, 348 + SCREEN_Y, pSBkBtnCel, sbooktab + 1, 76);
-	CelDraw(RIGHT_PANEL_X + 76 * sbooktab + 7, 348 + SCREEN_Y, pSBkBtnCel, sbooktab + 1, 76);
+	sx = RIGHT_PANEL_X + 76 * sbooktab + 7;
+	CelDraw(sx, 348 + SCREEN_Y, pSBkBtnCel, sbooktab + 1, 76);
 #endif
 
+	yp = 55 + SCREEN_Y;
 	spl = plr[myplr]._pISpells | plr[myplr]._pMemSpells | plr[myplr]._pAblSpells;
 
-	yp = 55 + SCREEN_Y;
 	for (i = 1; i < 8; i++) {
 		sn = SpellPages[sbooktab][i - 1];
 		if (sn != -1 && spl & SPELLBIT(sn)) {
@@ -2802,6 +2819,9 @@ static char *control_print_talk_msg(char *msg, int x, int y, int *nOffset, int c
 	return NULL;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_DrawTalkPan, 0, 0, 7, 9)
+#endif
 void DrawTalkPan()
 {
 	int off, talk_btn, i, nCel, x, color;
@@ -2810,6 +2830,7 @@ void DrawTalkPan()
 	if (!talkflag)
 		return;
 
+	assert(gpBuffer);
 	DrawPanelBox(175, talkofs + 20, 294, 5, PANEL_X + 175, PANEL_Y + 4);
 	for (off = 0; off < 10; off++) {
 		DrawPanelBox((off >> 1) + 175, talkofs + off + 25, 293 - off, 1, (off >> 1) + PANEL_X + 175, off + PANEL_Y + 9);
@@ -2886,9 +2907,6 @@ BOOL control_check_talk_btn()
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_control_release_talk_btn, 0, 0, 1, 9)
-#endif
 void control_release_talk_btn()
 {
 	int p, i, off;

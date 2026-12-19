@@ -12,16 +12,14 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 105
-PAD_NAMES(engine, 0, 0, 0, d)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine, 0, 0, 0, 5)
 #elif VERSION == 104
-PAD_NAMES(engine, 0, 2, 1, a)
+PAD_NAMES(engine, 0, 2, 0, e)
 #elif VERSION == 103
 PAD_NAMES(engine, 0, 0, 1, 0)
 #elif VERSION == 102
 PAD_NAMES(engine, 0, 0, 0, 8)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine, 0, 0, 6, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(engine, 0, c, 1, 0)
 #endif
@@ -91,6 +89,9 @@ __FINLINE int CelGetFrameSize(BYTE *pCelBuff, int nCel)
 	return SwapLE32(pFrameTable[nCel + 1]) - SwapLE32(pFrameTable[nCel]);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelBlit, 0, 0, 1, a)
+#endif
 /**
  * @brief Blit CEL sprite to the given buffer
  * @param pDecodeTo The output buffer
@@ -217,7 +218,7 @@ void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 #elif defined(HELLFIRE) || VERSION < 108
 	DWORD *pFrameTable;
 #endif
-	BYTE *pRLEBytes;
+	BYTE *pRLEBytes, *pDest;
 
 	assert(gpBuffer);
 #if VERSION >= 102
@@ -242,7 +243,8 @@ void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 #else
 	pRLEBytes = CelGetFrame(pCelBuff, nCel, &nDataSize);
 #endif
-	CelBlit(&gpBuffer[sx + nBuffWTbl[sy]], pRLEBytes, nDataSize, nWidth);
+	pDest = &gpBuffer[sx + nBuffWTbl[sy]];
+	CelBlit(pDest, pRLEBytes, nDataSize, nWidth);
 }
 
 /**
@@ -341,6 +343,9 @@ void CelClippedDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int Ce
 	    nWidth);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelClippedBlit, 0, 0, 9, 7)
+#endif
 /**
  * @brief Same as CelBlit but with the option to skip parts of the top and bottom of the sprite
  * @param pBuff Target buffer
@@ -857,7 +862,7 @@ void CelClippedDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, 9, 0)
+PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, 0, c)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, c, 3)
 #endif
@@ -942,13 +947,12 @@ void CelDrawLightRed(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int C
 		return;
 #endif
 
-	pFrameTable = (DWORD *)pCelBuff;
-
-	pRLEBytes = &pCelBuff[pFrameTable[nCel]];
+	pRLEBytes = &pCelBuff[((DWORD *)pCelBuff)[nCel]];
 	nDataStart = *(WORD *)&pRLEBytes[CelSkip];
 	if (!nDataStart)
 		return;
 
+	pFrameTable = (DWORD *)pCelBuff;
 	nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 	if (CelCap == 8)
 		nDataCap = 0;
@@ -1221,6 +1225,9 @@ void CelClippedDrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, in
 	    nWidth);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelClippedBlitSafe, 0, 0, 0, 9)
+#endif
 /**
  * @brief Same as CelClippedBlit but checks for drawing outside the buffer
  * @param pBuff Target buffer
@@ -1798,13 +1805,12 @@ void CelDrawLightRedSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 		return;
 #endif
 
-	pFrameTable = (DWORD *)pCelBuff;
-
-	pRLEBytes = &pCelBuff[pFrameTable[nCel]];
+	pRLEBytes = &pCelBuff[((DWORD *)pCelBuff)[nCel]];
 	nDataStart = *(WORD *)&pRLEBytes[CelSkip];
 	if (!nDataStart)
 		return;
 
+	pFrameTable = (DWORD *)pCelBuff;
 	nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 	if (CelCap == 8)
 		nDataCap = 0;
@@ -1906,7 +1912,9 @@ void CelDrawLightRedSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 #endif
 }
 
-#if VERSION == 102
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelBlitWidth, 0, 0, 0, d)
+#elif VERSION == 102
 PAD_NAMES(engine_CelBlitWidth, 0, 3, 2, 8)
 #endif
 /**
@@ -2037,6 +2045,9 @@ void CelBlitWidth(BYTE *pBuff, int x, int y, int wdt, BYTE *pCelBuff, int nCel, 
 #endif
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_CelBlitOutline, 0, 0, 0, 4)
+#endif
 /**
  * @brief Blit a solid colder shape one pixel larger then the given sprite shape, to the back buffer at the given coordianates
  * @param col Color index from current palette
@@ -2191,8 +2202,6 @@ void CelBlitOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 
 #if VERSION == 104
 PAD_NAMES(engine_CelBlitOutlineSafe, 0, 1, 3, 0)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_CelBlitOutlineSafe, 0, 1, c, 0)
 #endif
 /**
  * @brief Same as CelBlitOutline but checks for drawing outside the buffer
@@ -2466,6 +2475,9 @@ void engine_draw_pixel(int sx, int sy)
 /** Macro used in DrawLine() */
 #define GG_ABSOLUTE(I, J, K) (((I) - (J)) * ((K) = (((I) - (J)) < 0 ? -1 : 1)))
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_DrawLine, 0, 1, 2, 1)
+#endif
 /**
  * Symmetric Double Step Line Algorithm
  * by Brian Wyvill
@@ -2486,7 +2498,7 @@ void engine_draw_pixel(int sx, int sy)
  */
 void DrawLine(int x0, int y0, int x1, int y1, BYTE col)
 {
-	int x, dy, dx, y, pixels_left, incr1, c, incr2, step, sign_x, y1_, sign_y, xend, x1_, D, i;
+	int dy, incr2, y1_, sign_x, i, dx, sign_y, incr1, x, x1_, D, y, c, step, xend, pixels_left;
 
 	dlcolor = col;
 
@@ -2824,7 +2836,7 @@ BYTE *DiabloAllocPtr(DWORD dwBytes)
 
 	sgMemCrit.Enter();
 #if VERSION == 100
-	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2104);
+	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\DIABLO\\retail\\ENGINE.CPP", 2104);
 #elif VERSION < 103
 	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2236);
 #elif defined(HELLFIRE)
@@ -2836,7 +2848,7 @@ BYTE *DiabloAllocPtr(DWORD dwBytes)
 
 	if (buf == NULL) {
 #if VERSION == 100
-		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2137);
+		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\DIABLO\\retail\\ENGINE.CPP", 2137);
 #elif defined(HELLFIRE)
 		ErrDlg(IDD_DIALOG2, GetLastError(), "ENGINE.cpp", 2275);
 #else
@@ -2856,7 +2868,7 @@ void mem_free_dbg(void *p)
 	if (p) {
 		sgMemCrit.Enter();
 #if VERSION == 100
-		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2185);
+		SMemFree(p, "C:\\DIABLO\\retail\\ENGINE.CPP", 2185);
 #elif VERSION < 103
 		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2317);
 #elif defined(HELLFIRE)
@@ -2929,9 +2941,6 @@ DWORD LoadFileWithMem(const char *pszName, BYTE *p)
 	return dwFileLen;
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(engine_Cl2ApplyTrans, 0, 0, 0, f)
-#endif
 /**
  * @brief Apply the color swaps to a CL2 sprite
  * @param p CL2 buffer
@@ -3980,7 +3989,8 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
 {
 	BYTE *pRLEBytes;
 	DWORD *pFrameTable;
-	int nDataStart, nDataSize;
+	BYTE *pDecodeTo;
+	int nSize, nDataStart, nDataSize;
 
 	assert(gpBuffer != NULL);
 #if VERSION >= 102
@@ -4012,15 +4022,19 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
 	if (!nDataSize)
 		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 
-	nDataSize -= nDataStart;
+	nSize = nDataSize - nDataStart;
 	pRLEBytes += nDataStart;
+	pDecodeTo = &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]];
 	Cl2Blit(
-	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
+	    pDecodeTo,
 	    pRLEBytes,
-	    nDataSize,
+	    nSize,
 	    nWidth);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_Cl2DrawOutline, 0, 0, 0, d)
+#endif
 /**
  * @brief Blit a solid colder shape one pixel larger then the given sprite shape, to the back buffer at the given coordianates
  * @param col Color index from current palette
@@ -4034,16 +4048,25 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
  */
 void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, int CelCap)
 {
-	BYTE *pRLEBytes;
-	int nDataStart, nDataSize, nDataCap;
+#ifdef HELLFIRE
+	BYTE *pRLEBytes, *pDecodeTo;
+	int nSize, nDataSize, nDataCap;
 	DWORD *pFrameTable;
+	int nDataStart;
+#else
+	int nDataStart, nDataCap;
+	BYTE *pRLEBytes;
+	int nDataSize, nSize;
+	BYTE *pDecodeTo;
+	DWORD *pFrameTable;
+#endif
 
+	assert(pCelBuff != NULL);
 	assert(gpBuffer != NULL);
 #if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
 #endif
-	assert(pCelBuff != NULL);
 #if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
@@ -4070,17 +4093,20 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 	else
 		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 
-	nDataSize -= nDataStart;
+	nSize = nDataSize - nDataStart;
 	pRLEBytes += nDataStart;
+	pDecodeTo = &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]];
 	Cl2BlitOutline(
-	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
+	    pDecodeTo,
 	    pRLEBytes,
-	    nDataSize,
+	    nSize,
 	    nWidth,
 	    col);
 }
 
-#if defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 9, a)
+#elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 2, 0)
 #endif
 /**
@@ -4148,6 +4174,9 @@ void Cl2DrawLightTbl(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int C
 	    &pLightTbl[idx]);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_Cl2DrawLight, 0, 1, 3, 1)
+#endif
 /**
  * @brief Blit CL2 sprite, and apply lighting, to the back buffer at the given coordinates
  * @param sx Back buffer coordinate
@@ -4162,7 +4191,66 @@ void Cl2DrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelS
 {
 	int nDataStart, nDataSize, nSize;
 	BYTE *pRLEBytes, *pDecodeTo;
+	int unused;
 	DWORD *pFrameTable;
+
+	assert(gpBuffer != NULL);
+#if VERSION >= 102
+	if (gpBuffer == NULL)
+		return;
+#endif
+	assert(pCelBuff != NULL);
+#if VERSION >= 102
+	if (pCelBuff == NULL)
+		return;
+#endif
+	assert(nCel > 0);
+#if VERSION >= 102
+	if (nCel <= 0)
+		return;
+#endif
+
+	pFrameTable = (DWORD *)pCelBuff;
+	assert(nCel <= (int)pFrameTable[0]);
+	pRLEBytes = &pCelBuff[pFrameTable[nCel]];
+	nDataStart = *(WORD *)&pRLEBytes[CelSkip];
+	// tested twice to match the original, the second one is optimised away
+	if (!nDataStart && !nDataStart)
+		return;
+
+	if (CelCap == 8)
+		nDataSize = 0;
+	else
+		nDataSize = *(WORD *)&pRLEBytes[CelCap];
+	if (!nDataSize)
+		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
+
+	nSize = nDataSize - nDataStart;
+	pRLEBytes += nDataStart;
+	pDecodeTo = &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]];
+
+	if (nLVal)
+		Cl2BlitLight(pDecodeTo, pRLEBytes, nSize, nWidth, &pLightTbl[nLVal * 256]);
+	else
+		Cl2Blit(pDecodeTo, pRLEBytes, nSize, nWidth);
+}
+
+/**
+ * @brief Same as Cl2Draw but checks for drawing outside the buffer
+ * @param sx Back buffer coordinate
+ * @param sy Back buffer coordinate
+ * @param pCelBuff CL2 buffer
+ * @param nCel CL2 frame number
+ * @param nWidth Width of sprite
+ * @param CelSkip Skip lower parts of sprite, must be multiple of 2, max 8
+ * @param CelCap Amount of sprite to render from lower to upper, must be multiple of 2, max 8
+ */
+void Cl2DrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, int CelCap)
+{
+	BYTE *pRLEBytes;
+	DWORD *pFrameTable;
+	BYTE *pDecodeTo;
+	int nSize, nDataStart, nDataSize;
 
 	assert(gpBuffer != NULL);
 #if VERSION >= 102
@@ -4197,68 +4285,16 @@ void Cl2DrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelS
 	nSize = nDataSize - nDataStart;
 	pRLEBytes += nDataStart;
 	pDecodeTo = &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]];
-
-	if (nLVal)
-		Cl2BlitLight(pDecodeTo, pRLEBytes, nSize, nWidth, &pLightTbl[nLVal * 256]);
-	else
-		Cl2Blit(pDecodeTo, pRLEBytes, nSize, nWidth);
-}
-
-/**
- * @brief Same as Cl2Draw but checks for drawing outside the buffer
- * @param sx Back buffer coordinate
- * @param sy Back buffer coordinate
- * @param pCelBuff CL2 buffer
- * @param nCel CL2 frame number
- * @param nWidth Width of sprite
- * @param CelSkip Skip lower parts of sprite, must be multiple of 2, max 8
- * @param CelCap Amount of sprite to render from lower to upper, must be multiple of 2, max 8
- */
-void Cl2DrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, int CelCap)
-{
-	BYTE *pRLEBytes;
-	DWORD *pFrameTable;
-	int nDataStart, nDataSize;
-
-	assert(gpBuffer != NULL);
-#if VERSION >= 102
-	if (gpBuffer == NULL)
-		return;
-#endif
-	assert(pCelBuff != NULL);
-#if VERSION >= 102
-	if (pCelBuff == NULL)
-		return;
-#endif
-	assert(nCel > 0);
-#if VERSION >= 102
-	if (nCel <= 0)
-		return;
-#endif
-
-	pFrameTable = (DWORD *)pCelBuff;
-	assert(nCel <= (int)pFrameTable[0]);
-	pRLEBytes = &pCelBuff[pFrameTable[nCel]];
-	nDataStart = *(WORD *)&pRLEBytes[CelSkip];
-	if (!nDataStart)
-		return;
-
-	if (CelCap == 8)
-		nDataSize = 0;
-	else
-		nDataSize = *(WORD *)&pRLEBytes[CelCap];
-	if (!nDataSize)
-		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
-
-	nDataSize -= nDataStart;
-	pRLEBytes += nDataStart;
 	Cl2BlitSafe(
-	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
+	    pDecodeTo,
 	    pRLEBytes,
-	    nDataSize,
+	    nSize,
 	    nWidth);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(engine_Cl2DrawOutlineSafe, 0, 0, 0, 9)
+#endif
 /**
  * @brief Same as Cl2DrawOutline but checks for drawing outside the buffer
  * @param col Color index from current palette
@@ -4274,15 +4310,16 @@ void Cl2DrawOutlineSafe(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
 {
 	int nDataStart;
 	BYTE *pRLEBytes;
-	int nDataSize;
+	int nDataSize, nSize;
+	BYTE *pDecodeTo;
 	DWORD *pFrameTable;
 
+	assert(pCelBuff != NULL);
 	assert(gpBuffer != NULL);
 #if VERSION >= 102
 	if (gpBuffer == NULL)
 		return;
 #endif
-	assert(pCelBuff != NULL);
 #if VERSION >= 102
 	if (pCelBuff == NULL)
 		return;
@@ -4308,12 +4345,13 @@ void Cl2DrawOutlineSafe(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
 		nDataSize = pFrameTable[nCel + 1] - pFrameTable[nCel];
 
 	glClipY -= BUFFER_WIDTH;
-	nDataSize -= nDataStart;
+	nSize = nDataSize - nDataStart;
 	pRLEBytes += nDataStart;
+	pDecodeTo = &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]];
 	Cl2BlitOutlineSafe(
-	    &gpBuffer[sx + nBuffWTbl[sy - 16 * CelSkip]],
+	    pDecodeTo,
 	    pRLEBytes,
-	    nDataSize,
+	    nSize,
 	    nWidth,
 	    col);
 	glClipY += BUFFER_WIDTH;
@@ -4399,6 +4437,7 @@ void Cl2DrawLightSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int 
 {
 	int nDataStart, nDataSize, nSize;
 	BYTE *pRLEBytes, *pDecodeTo;
+	int unused;
 	DWORD *pFrameTable;
 
 	assert(gpBuffer != NULL);
@@ -4421,7 +4460,8 @@ void Cl2DrawLightSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int 
 	assert(nCel <= (int)pFrameTable[0]);
 	pRLEBytes = &pCelBuff[pFrameTable[nCel]];
 	nDataStart = *(WORD *)&pRLEBytes[CelSkip];
-	if (!nDataStart)
+	// tested twice to match the original, the second one is optimised away
+	if (!nDataStart && !nDataStart)
 		return;
 
 	if (CelCap == 8)

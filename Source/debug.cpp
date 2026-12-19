@@ -10,12 +10,14 @@ PAD_NAMES(debug, 0, 0, 0, 7)
 PAD_NAMES(debug, 0, 0, 0, 7)
 #elif VERSION == 102
 PAD_NAMES(debug, 0, 0, 0, 7)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(debug, 0, 0, 1, 3)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(debug, 0, 0, 0, 4)
 #endif
 
+#if VERSION < 102
+/** unused */
+int unused_debug_2[5] = { 0 };
+#endif
 #ifdef _DEBUG
 BOOL update_seed_check = FALSE;
 #endif
@@ -24,7 +26,7 @@ BOOL update_seed_check = FALSE;
 int seed_index ZERO;
 #ifdef HELLFIRE
 int level_seeds[NUMLEVELS + 1] = { 0 };
-#elif VERSION < 102 || VERSION == 104
+#elif VERSION < 105
 int level_seeds[NUMLEVELS + 1];
 #else
 // BUGFIX: seed_desync_index_set writes level_seeds[NUMLEVELS] (1.09b has only NUMLEVELS entries)
@@ -32,7 +34,7 @@ int level_seeds[NUMLEVELS] ZERO;
 #endif
 int seed_table[DEBUGSEEDS] ZERO;
 BYTE *pSquareCel ZERO;
-#if VERSION < 102
+#if VERSION < 105
 /** unused */
 int unused_debug_1;
 #endif
@@ -44,8 +46,12 @@ char dmonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 char dflagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(debug_LoadDebugGFX, 0, 0, 0, b)
+#endif
 void LoadDebugGFX()
 {
+	assert(!pSquareCel);
 	if (visiondebug)
 		pSquareCel = LoadFileInMem("Data\\Square.CEL", NULL);
 }

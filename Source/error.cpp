@@ -4,6 +4,9 @@
  * Implementation of in-game message functions.
  */
 #include "all.h"
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(error, 0, 0, 0, a)
+#endif
 
 #if VERSION == 104
 PAD_NAMES(error, 0, 0, 1, 4)
@@ -12,7 +15,6 @@ PAD_NAMES(error, 0, 0, 1, 4)
 char msgtable[MAX_SEND_STR_LEN] ZERO;
 char msgdelay ZERO;
 char msgflag ZERO;
-char msgcnt = 0;
 /** Maps from error_id to error message. */
 const char *MsgStrings[] = {
 	"",
@@ -73,7 +75,11 @@ const char *MsgStrings[] = {
 	"That which can break will.",
 #endif
 };
+char msgcnt = 0;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(error_InitDiabloMsg, 0, 0, 1, d)
+#endif
 void InitDiabloMsg(char e)
 {
 	int i;

@@ -4,15 +4,6 @@
  * Implementation of functionality the special quest dungeons.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(setmaps, 0, 0, 9, 1)
-#elif VERSION == 103
-PAD_NAMES(setmaps, 0, 0, 9, 2)
-#elif VERSION == 102
-PAD_NAMES(setmaps, 0, 0, 9, 2)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(setmaps, 0, 0, 1, 3)
-#endif
 
 // BUGFIX: constant data should be const
 BYTE SkelKingTrans1[] = {
@@ -71,6 +62,19 @@ const char *quest_level_names[] = {
 	"Archbishop Lazarus' Lair",
 };
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(setmaps_ObjIndex, 0, 0, 1, c)
+#endif
+// (here, not after the include: there the extra lines change Hellfire 1.01's SHA1ProcessMessageBlock)
+#if VERSION == 104
+PAD_NAMES(setmaps, 0, 0, 9, 1)
+#elif VERSION == 103
+PAD_NAMES(setmaps, 0, 0, 9, 2)
+#elif VERSION == 102
+PAD_NAMES(setmaps, 0, 0, 9, 2)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(setmaps, 0, 0, 1, 3)
+#endif
 int ObjIndex(int x, int y)
 {
 	int i;

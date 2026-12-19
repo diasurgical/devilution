@@ -8,7 +8,7 @@
 
 /** Should the movie continue playing. */
 BYTE movie_playing ZERO;
-#if VERSION < 102
+#if VERSION < 105
 /** unused */
 int movie_unused;
 #endif
@@ -26,6 +26,7 @@ void play_movie(const char *pszMovie, BOOL user_can_close)
 	HANDLE video_stream;
 	MSG Msg;
 
+	assert(ghMainWnd);
 	if (!bActive) {
 		return;
 	}
@@ -53,7 +54,8 @@ void play_movie(const char *pszMovie, BOOL user_can_close)
 	}
 	if (video_stream)
 		SVidPlayEnd(video_stream);
-	SetWindowProc(saveProc);
+	saveProc = SetWindowProc(saveProc);
+	assert(saveProc == MovieWndProc);
 	sound_disable_music(FALSE);
 }
 

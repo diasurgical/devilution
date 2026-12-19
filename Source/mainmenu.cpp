@@ -117,7 +117,7 @@ static BOOL mainmenu_single_player()
 		dlgresult = 0;
 
 #ifdef HELLFIRE
-		if (!SRegLoadValue(gszProgKey, jogging_title, 0, &jogging_opt)) {
+		if (!SRegLoadValue(gszProgKey, jogging_title, 0, (DWORD *)&jogging_opt)) {
 			jogging_opt = TRUE;
 		}
 

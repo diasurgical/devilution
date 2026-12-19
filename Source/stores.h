@@ -12,10 +12,16 @@ extern BYTE *pSTextBoxCels;
 extern int premiumlevel;
 extern int talker;
 extern ItemStruct witchitem[WITCH_ITEMS];
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_numpremium, 0, 0, 2, c)
+#endif
 extern int numpremium;
 extern ItemStruct healitem[20];
 extern ItemStruct golditem;
 extern BYTE *pSTextSlidCels;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_pSTextSpinCels, 0, 0, 0, d)
+#endif
 extern BYTE *pSTextSpinCels;
 extern int boylevel;
 extern ItemStruct smithitem[SMITH_ITEMS];

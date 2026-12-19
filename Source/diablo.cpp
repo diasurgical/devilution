@@ -6,14 +6,14 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if VERSION == 104
-PAD_NAMES(diablo, 0, 0, 2, 9)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo, 0, 0, 1, 3)
+#elif VERSION == 104
+PAD_NAMES(diablo, 0, 0, 2, b)
 #elif VERSION == 103
 PAD_NAMES(diablo, 0, 0, a, 6)
 #elif VERSION == 102
 PAD_NAMES(diablo, 0, 0, 1, c)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(diablo, 0, 0, 1, 2)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(diablo, 0, 0, 0, 3)
 #endif
@@ -25,13 +25,14 @@ char sgszTblSig[128] = "REGISTRATION_TABLE";
  * screen, as needed for efficient rendering in fullscreen mode.
  */
 BOOL fullscreen = TRUE;
-/** Specifies whether players are in non-PvP mode. */
-BOOL FriendlyMode = TRUE;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_ghMainWnd, 0, 0, 1, a)
+#endif
 HWND ghMainWnd;
 /** unused */
 #ifdef HELLFIRE
 DWORD sgdwUnused1[6];
-#elif VERSION >= 102 && VERSION != 104
+#elif VERSION >= 105
 DWORD sgdwUnused1[5];
 #endif
 int gnLevelTypeTbl[NUMLEVELS];
@@ -66,6 +67,8 @@ BOOL trigdebug = 0;
 int setseed = 0;
 int debugmonsttypes = 0;
 int PauseMode = 0;
+/** Specifies whether players are in non-PvP mode. */
+BOOL FriendlyMode = TRUE;
 #ifdef HELLFIRE
 BOOLEAN UseTheoQuest = 0;
 BOOLEAN UseCowFarmer = 0;
@@ -96,7 +99,6 @@ int frameend = 0;
 int framerate = 0;
 int framestart = 0;
 #endif
-static int color_cycle_timer = 0;
 /** Default quick messages */
 const char *spszMsgTbl[4] = {
 #ifdef HELLFIRE
@@ -113,6 +115,7 @@ const char *spszMsgTbl[4] = {
 };
 /** INI files variable names for quick message keys */
 const char *spszMsgHotKeyTbl[4] = { "F9", "F10", "F11", "F12" };
+static int color_cycle_timer = 0;
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 /** Specifies whether the player data is currently encrypted. */
 static BOOL sgbPlrProtected = FALSE;
@@ -140,6 +143,9 @@ int MouseY;
 
 /* rdata */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_diablo_parse_flags, 0, 0, 0, 3)
+#endif
 static void diablo_parse_flags(char *args)
 {
 	char c;
@@ -681,6 +687,9 @@ static void diablo_write_crash_log(PEXCEPTION_POINTERS pExc)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_diablo_TopLevelExceptionFilter, 0, 0, 0, 7)
+#endif
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 {
 	dx_cleanup();
@@ -850,7 +859,7 @@ static void diablo_reload_process(HINSTANCE hInstance)
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
 	HINSTANCE hInst;
-	int nData;
+	DWORD nData;
 #if !defined(HELLFIRE) && VERSION >= 108
 	char szFileName[MAX_PATH];
 #endif
@@ -1556,6 +1565,12 @@ static void PressChar(WPARAM vkey)
 		if (stextflag == STORE_NONE) {
 			sbookflag = FALSE;
 			invflag = !invflag;
+#if !defined(HELLFIRE) && VERSION < 105
+			if (dropGoldFlag) {
+				dropGoldFlag = FALSE;
+				dropGoldValue = 0;
+			}
+#endif
 			if (!invflag || chrflag) {
 				if (MouseX < 480 && MouseY < PANEL_TOP) {
 					SetCursorPos(MouseX + 160, MouseY);
@@ -1614,6 +1629,12 @@ static void PressChar(WPARAM vkey)
 	case 'b':
 		if (stextflag == STORE_NONE) {
 			invflag = FALSE;
+#if !defined(HELLFIRE) && VERSION < 105
+			if (dropGoldFlag) {
+				dropGoldFlag = FALSE;
+				dropGoldValue = 0;
+			}
+#endif
 			sbookflag = !sbookflag;
 		}
 		return;
@@ -1797,6 +1818,9 @@ static void PressChar(WPARAM vkey)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(diablo_DisableInputWndProc, 0, 0, 1, 9)
+#endif
 LRESULT CALLBACK DisableInputWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {

@@ -4,10 +4,11 @@
  * Implementation of scrolling dialog text.
  */
 #include "all.h"
-
 #if VERSION == 104
 PAD_NAMES(minitext, 0, 0, 0, 9)
 #endif
+
+extern const DWORD gdwAllTextEntries;
 
 /** Current y position of text in px */
 static int qtexty ZERO;
@@ -76,6 +77,7 @@ void FreeQuestText()
  */
 void InitQuestText()
 {
+	assert(!pMedTextCels);
 	pMedTextCels = LoadFileInMem("Data\\MedTextS.CEL", NULL);
 	pTextBoxCels = LoadFileInMem("Data\\TextBox.CEL", NULL);
 	qtextflag = FALSE;
@@ -87,6 +89,7 @@ void InitQuestText()
  */
 void InitQTextMsg(int m)
 {
+	assert((DWORD)m < gdwAllTextEntries);
 	if (alltext[m].scrlltxt) {
 		questlog = FALSE;
 		qtextptr = alltext[m].txtstr;
@@ -106,6 +109,7 @@ void DrawQTextBack()
 {
 	CelDraw(PANEL_X + 24, SCREEN_Y + 327, pTextBoxCels, 1, 591);
 
+	assert(gpBuffer);
 #define TRANS_RECT_X (PANEL_LEFT + 27)
 #define TRANS_RECT_Y 28
 #define TRANS_RECT_WIDTH 585
@@ -124,7 +128,7 @@ void PrintQTextChr(int sx, int sy, BYTE *pCelBuff, int nCel)
 {
 	BYTE *dst, *pStart, *pEnd, *end;
 
-	/// ASSERT: assert(gpBuffer);
+	assert(gpBuffer);
 
 	dst = &gpBuffer[sx + nBuffWTbl[sy]];
 	pStart = &gpBuffer[nBuffWTbl[209]];

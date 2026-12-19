@@ -6,16 +6,12 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(pfile, 0, 0, 1, 3)
-#elif VERSION == 104
-PAD_NAMES(pfile, 0, 0, 1, 0)
+#if VERSION == 104
+PAD_NAMES(pfile, 0, 0, 0, f)
 #elif VERSION == 103
 PAD_NAMES(pfile, 0, 0, 0, e)
 #elif VERSION == 102
 PAD_NAMES(pfile, 0, 0, 1, 6)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(pfile, 0, 0, 0, a)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(pfile, 0, 0, 0, f)
 #endif
@@ -46,12 +42,16 @@ BOOL gbValidSaveFile ZERO;
 BOOL gbLoadGame = 0;
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pfile_pfile_check_available_space, 0, 0, 0, 3)
+#endif
 static void pfile_check_available_space(char *pszDir)
 {
 	char *s;
 	BOOL hasSpace;
 	DWORD TotalNumberOfClusters, SectorsPerCluster, BytesPerSector, NumberOfFreeClusters;
 
+	assert(pszDir);
 	s = pszDir;
 	while (*s) {
 		if (*s++ != '\\')
@@ -94,6 +94,8 @@ static char *GetSaveDirectory(char *dst, int dst_size, DWORD save_num)
 	char FileName[MAX_PATH];
 	const char *savename;
 
+	assert(dst);
+	assert(dst_size >= MAX_PATH);
 	// BUGFIX: ignores dst_size and uses MAX_PATH instead
 	if (gbMaxPlayers > 1) {
 #ifdef SPAWN
@@ -215,6 +217,9 @@ static BOOL __stdcall pfile_get_file_name(DWORD lvl, char *dst)
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pfile_pfile_read_hero, 0, 0, 1, 5)
+#endif
 static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 {
 	HANDLE file;
@@ -222,6 +227,7 @@ static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 	DWORD dwlen, nSize;
 	BYTE *buf;
 
+	assert(pPack);
 	if (!SFileOpenFileEx(archive, szHeroName, 0, &file)) {
 		return FALSE;
 	} else {
@@ -242,6 +248,7 @@ static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 			DWORD read;
 			buf = DiabloAllocPtr(dwlen);
 			if (SFileReadFile(file, buf, dwlen, &read, NULL)) {
+				assert(read == dwlen);
 				decoded = TRUE;
 				read = codec_decode(buf, dwlen, password);
 #if !defined(HELLFIRE) && VERSION >= 108
@@ -427,6 +434,7 @@ static BOOL pfile_archive_contains_game(HANDLE hsArchive, DWORD save_num)
 	gbLoadGame = FALSE;
 #endif
 
+	assert(save_num < MAX_CHARACTERS);
 	if (gbMaxPlayers != 1)
 		return FALSE;
 
@@ -478,6 +486,7 @@ void pfile_write_hero()
 	DWORD save_num;
 	PkPlayerStruct pkplr;
 
+	assert(myplr >= 0 && myplr < MAX_PLRS);
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
 	if (pfile_open_archive(TRUE, save_num)) {
 #if defined(HELLFIRE) || VERSION < 107
@@ -674,6 +683,9 @@ BOOL __stdcall pfile_ui_set_hero_infos(BOOL(__stdcall *ui_add_hero_info)(_uihero
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(pfile_pfile_ui_set_class_stats, 0, 0, 0, c)
+#endif
 BOOL __stdcall pfile_ui_set_class_stats(unsigned int player_class_nr, _uidefaultstats *class_stats)
 {
 	int c;
@@ -689,7 +701,6 @@ BOOL __stdcall pfile_ui_set_class_stats(unsigned int player_class_nr, _uidefault
 BOOL __stdcall pfile_ui_save_create(_uiheroinfo *heroinfo)
 {
 	DWORD save_num;
-	char cl;
 	PkPlayerStruct pkplr;
 
 	save_num = pfile_get_save_num_from_name(heroinfo->name);
@@ -714,8 +725,7 @@ BOOL __stdcall pfile_ui_save_create(_uiheroinfo *heroinfo)
 	mpqapi_remove_hash_entries(pfile_get_file_name);
 	strncpy(hero_names[save_num], heroinfo->name, PLR_NAME_LEN);
 	hero_names[save_num][PLR_NAME_LEN - 1] = '\0';
-	cl = pfile_get_player_class(heroinfo->heroclass);
-	CreatePlayer(0, cl);
+	CreatePlayer(0, pfile_get_player_class(heroinfo->heroclass));
 	strncpy(plr[0]._pName, heroinfo->name, PLR_NAME_LEN);
 	plr[0]._pName[PLR_NAME_LEN - 1] = '\0';
 #if defined(HELLFIRE) || VERSION < 107
@@ -755,7 +765,9 @@ void pfile_read_player_from_save()
 	HANDLE archive;
 	PkPlayerStruct pkplr;
 
+	assert(myplr >= 0 && myplr < MAX_PLRS);
 	save_num = pfile_get_save_num_from_name(gszHero);
+	assert(save_num != MAX_CHARACTERS);
 	archive = pfile_open_save_archive(NULL, save_num);
 	if (archive == NULL)
 		app_fatal("Unable to open archive");
@@ -783,6 +795,8 @@ void GetPermLevelNames(char *szPerm)
 	BOOL has_file;
 
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
+	assert(save_num < MAX_CHARACTERS);
+	assert(gbMaxPlayers == 1);
 	GetTempLevelNames(szPerm);
 	if (!pfile_open_archive(FALSE, save_num))
 		app_fatal("Unable to read to save file archive");
@@ -799,8 +813,9 @@ void GetPermLevelNames(char *szPerm)
 
 void pfile_get_game_name(char *dst)
 {
-	// BUGFIX: function call with no purpose
-	pfile_get_save_num_from_name(plr[myplr]._pName);
+	DWORD save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
+	assert(save_num < MAX_CHARACTERS);
+	assert(gbMaxPlayers == 1);
 	strcpy(dst, szGameName);
 }
 
@@ -808,6 +823,7 @@ static BOOL __stdcall GetPermSaveNames(DWORD dwIndex, char *szPerm)
 {
 	const char *fmt;
 
+	assert(gbMaxPlayers == 1);
 	if (dwIndex < NUMLEVELS)
 		fmt = szPermLevel;
 	else if (dwIndex < NUMLEVELS * 2) {
@@ -824,6 +840,7 @@ static BOOL __stdcall GetTempSaveNames(DWORD dwIndex, char *szTemp)
 {
 	const char *fmt;
 
+	assert(gbMaxPlayers == 1);
 	if (dwIndex < NUMLEVELS)
 		fmt = szTempLevel;
 	else if (dwIndex < NUMLEVELS * 2) {
@@ -840,6 +857,7 @@ void pfile_remove_temp_files()
 {
 	if (gbMaxPlayers <= 1) {
 		DWORD save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
+		assert(save_num < MAX_CHARACTERS);
 		if (!pfile_open_archive(FALSE, save_num))
 			app_fatal("Unable to write to save file archive");
 		mpqapi_remove_hash_entries(GetTempSaveNames);
@@ -855,15 +873,15 @@ void pfile_rename_temp_to_perm()
 	char szPerm[MAX_PATH];
 
 	dwChar = pfile_get_save_num_from_name(plr[myplr]._pName);
-	/// ASSERT: assert(dwChar < MAX_CHARACTERS);
-	/// ASSERT: assert(gbMaxPlayers == 1);
+	assert(dwChar < MAX_CHARACTERS);
+	assert(gbMaxPlayers == 1);
 	if (!pfile_open_archive(FALSE, dwChar))
 		app_fatal("Unable to write to save file archive");
 
 	dwIndex = 0;
 	while (GetTempSaveNames(dwIndex, szTemp)) {
 		bResult = GetPermSaveNames(dwIndex, szPerm);
-		/// ASSERT: assert(bResult);
+		assert(bResult);
 		dwIndex++;
 		if (mpqapi_has_file(szTemp)) {
 			if (mpqapi_has_file(szPerm))
@@ -871,8 +889,7 @@ void pfile_rename_temp_to_perm()
 			mpqapi_rename(szTemp, szPerm);
 		}
 	}
-	/// ASSERT: assert(! GetPermSaveNames(dwIndex,szPerm));
-	GetPermSaveNames(dwIndex, szPerm); // BUGFIX: function call has no purpose
+	assert(!GetPermSaveNames(dwIndex, szPerm)); // the call stays in release builds
 	pfile_flush(TRUE, dwChar);
 }
 
@@ -884,7 +901,12 @@ void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD
 
 	pfile_strcpy(FileName, pszName);
 #endif
+	assert(pszName);
+	assert(pbData);
+	assert(dwLen);
+	assert(gbMaxPlayers == 1);
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
+	assert(save_num < MAX_CHARACTERS);
 	{
 		char password[16] = PASSWORD_SINGLE;
 #if defined(HELLFIRE) || VERSION < 108
@@ -924,7 +946,11 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 #if !defined(HELLFIRE) && VERSION >= 108
 	pfile_strcpy(FileName, pszName);
 #endif
+	assert(pszName);
+	assert(pdwLen);
+	assert(gbMaxPlayers == 1);
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
+	assert(save_num < MAX_CHARACTERS);
 	archive = pfile_open_save_archive(NULL, save_num);
 	if (archive == NULL)
 		app_fatal("Unable to open save file archive");
@@ -943,6 +969,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	buf = DiabloAllocPtr(*pdwLen);
 	if (!SFileReadFile(save, buf, *pdwLen, &nread, NULL))
 		app_fatal("Unable to read save file");
+	assert(nread == *pdwLen);
 	SFileCloseFile(save);
 	pfile_SFileCloseArchive(archive);
 

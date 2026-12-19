@@ -6,8 +6,8 @@
 #ifndef __CURSOR_H__
 #define __CURSOR_H__
 
-#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
-// 1.00's and 1.04's names (their place in the .bss order)
+#if VERSION < 105
+// 1.00's names (their place in the .bss order)
 #define pcursmonst gpcursmonst
 #define pcursinvitem gPcursinvitem
 #define pcursitem sgpcursitem
@@ -18,7 +18,13 @@
 extern int cursW;
 extern int cursH;
 extern int pcursmonst;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(cursor_icursW28, 0, 0, 1, d)
+#endif
 extern int icursW28;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(cursor_icursH28, 0, 0, 0, 3)
+#endif
 extern int icursH28;
 extern BYTE *pCursCels;
 #ifdef HELLFIRE
@@ -30,6 +36,9 @@ extern int icursW;
 extern char pcursitem;
 extern char pcursobj;
 extern char pcursplr;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(cursor_cursmx, 0, 0, 1, b)
+#endif
 extern int cursmx;
 extern int cursmy;
 extern int pcurs;
@@ -43,7 +52,13 @@ void InitLevelCursor();
 void CheckCursMove();
 
 /* rdata */
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(cursor_InvItemWidth, 0, 0, 1, 9)
+#endif
 extern const int InvItemWidth[];
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(cursor_InvItemHeight, 0, 0, 1, 3)
+#endif
 extern const int InvItemHeight[];
 
 #endif /* __CURSOR_H__ */

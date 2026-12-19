@@ -260,6 +260,7 @@ static void DrawProgress(int screen_x, int screen_y, int progress_id)
 	BYTE *dst;
 	int i;
 
+	assert(gpBuffer);
 	dst = &gpBuffer[screen_x + nBuffWTbl[screen_y]];
 	for (i = 0; i < 22; i++) {
 		*dst = BarColor[progress_id];
@@ -272,6 +273,7 @@ static void DrawCutscene()
 	DWORD i;
 
 	lock_buf(1);
+	assert(sgpBackCel);
 	CelDraw(PANEL_X, 480 + SCREEN_Y - 1, sgpBackCel, 1, 640);
 
 	for (i = 0; i < sgdwProgress; i++) {

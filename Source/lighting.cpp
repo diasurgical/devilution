@@ -4,16 +4,24 @@
  * Implementation of light and vision.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(lighting, 0, 0, 4, 8)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting, 0, 0, 1, 4)
+#elif VERSION == 104
+PAD_NAMES(lighting, 0, 0, 3, c)
 #elif VERSION == 103
 PAD_NAMES(lighting, 0, 0, 4, 8)
 #elif VERSION == 102
 PAD_NAMES(lighting, 0, 0, 4, 8)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting, 0, 9, 8, 9)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(lighting, 0, a, f, 9)
+#endif
+
+#if VERSION < 102
+/** unused */
+int lighting_unused = 0;
+#endif
+#if VERSION < 105
+BOOL lightflag = 0;
 #endif
 
 /**
@@ -485,42 +493,47 @@ int visionid;
 BYTE LightLvls[16][128];
 BYTE Dist[64][16][16];
 BYTE *pLightTbl;
-#if VERSION >= 102 && VERSION != 104
+#if VERSION >= 105
 /** unused */
 int lighting_unused ZERO;
 #endif
+#if VERSION >= 105
 BOOL lightflag = 0;
+#endif
 
-void RotateRadius(int *x, int *y, int *dx, int *dy, int *lx, int *ly, int *bx, int *by)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_RotateRadius, 0, 0, 6, 2)
+#endif
+void RotateRadius(int &x, int &y, int &dx, int &dy, int &lx, int &ly, int &bx, int &by)
 {
 	int swap;
 
-	*bx = 0;
-	*by = 0;
+	bx = 0;
+	by = 0;
 
-	swap = *dx;
-	*dx = 7 - *dy;
-	*dy = swap;
-	swap = *lx;
-	*lx = 7 - *ly;
-	*ly = swap;
+	swap = dx;
+	dx = 7 - dy;
+	dy = swap;
+	swap = lx;
+	lx = 7 - ly;
+	ly = swap;
 
-	*x = *dx - *lx;
-	*y = *dy - *ly;
+	x = dx - lx;
+	y = dy - ly;
 
-	if (*x < 0) {
-		*x += 8;
-		*bx = 1;
+	if (x < 0) {
+		x += 8;
+		bx = 1;
 	}
-	if (*y < 0) {
-		*y += 8;
-		*by = 1;
+	if (y < 0) {
+		y += 8;
+		by = 1;
 	}
 }
 
 void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 {
-	int dist_y, max_y, v, temp_x, xoff, mult, y, dist_x, x, block_x, max_x, min_x, min_y, light_y, yoff, radius_block, temp_y, light_x, block_y;
+	int unused, radius_block, max_x, v, mult, temp_x, temp_y, yoff, dist_y, x, block_x, y, block_y, min_x, max_y, light_y, dist_x, xoff, min_y, light_x;
 
 	xoff = 0;
 	yoff = 0;
@@ -596,7 +609,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 			}
 		}
 	}
-	RotateRadius(&xoff, &yoff, &dist_x, &dist_y, &light_x, &light_y, &block_x, &block_y);
+	RotateRadius(xoff, yoff, dist_x, dist_y, light_x, light_y, block_x, block_y);
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < max_y; y++) {
 		for (x = 1; x < max_x; x++) {
@@ -613,7 +626,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 			}
 		}
 	}
-	RotateRadius(&xoff, &yoff, &dist_x, &dist_y, &light_x, &light_y, &block_x, &block_y);
+	RotateRadius(xoff, yoff, dist_x, dist_y, light_x, light_y, block_x, block_y);
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < max_y; y++) {
 		for (x = 1; x < min_x; x++) {
@@ -630,7 +643,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 			}
 		}
 	}
-	RotateRadius(&xoff, &yoff, &dist_x, &dist_y, &light_x, &light_y, &block_x, &block_y);
+	RotateRadius(xoff, yoff, dist_x, dist_y, light_x, light_y, block_x, block_y);
 	mult = xoff + 8 * yoff;
 	for (y = 0; y < min_y; y++) {
 		for (x = 1; x < min_x; x++) {
@@ -649,6 +662,9 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_DoUnLight, 0, 0, 6, 9)
+#endif
 void DoUnLight(int nXPos, int nYPos, int nRadius)
 {
 	int x, y, min_x, max_x, min_y, max_y;
@@ -682,6 +698,9 @@ void DoUnLight(int nXPos, int nYPos, int nRadius)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_DoUnVision, 0, 0, 2, 4)
+#endif
 void DoUnVision(int nXPos, int nYPos, int nRadius)
 {
 	int i, j, x1, y1, x2, y2;
@@ -800,6 +819,9 @@ void DoVision(int nXPos, int nYPos, int nRadius, BOOL doautomap, BOOL visible)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(lighting_FreeLightTable, 0, 0, 9, 5)
+#endif
 void FreeLightTable()
 {
 	MemFreeDbg(pLightTbl);
@@ -813,19 +835,19 @@ void InitLightTable()
 
 void MakeLightTable()
 {
-	int shade, l2, k;
-	BYTE max;
+	int rem, unused, unused2; // the original has two more locals here
+	BYTE max, col;
 	int i;
-	BYTE *tbl;
-	int rem;
-	BYTE col;
-	int lights;
-	BYTE *trn;
-	double fa;
-	int l1, div, cnt;
-	BYTE blood[16];
-	int l, j;
 	double fs;
+	int j, lights;
+	double fa;
+	int l1, k, div, l, shade;
+	BYTE *p;
+	int l2;
+	BYTE *trn;
+	int cnt;
+	BYTE *tbl;
+	BYTE blood[16];
 
 	tbl = pLightTbl;
 	shade = 0;
@@ -898,8 +920,8 @@ void MakeLightTable()
 		tbl = pLightTbl;
 		for (i = 0; i < lights; i++) {
 			l1 = lights - i;
-			l2 = l1;
 			div = lights / l1;
+			l2 = l1;
 			rem = lights % l1;
 			cnt = 0;
 			blood[0] = 0;
@@ -925,8 +947,8 @@ void MakeLightTable()
 			for (j = 15; j > 0; j--) {
 				*tbl++ = blood[j];
 			}
-			*tbl++ = 1;
-			tbl += 224;
+			*tbl = 1;
+			tbl += 225;
 		}
 		*tbl++ = 0;
 		for (j = 0; j < 31; j++) {
@@ -951,14 +973,16 @@ void MakeLightTable()
 #endif
 
 	trn = LoadFileInMem("PlrGFX\\Infra.TRN", NULL);
+	p = trn;
 	for (i = 0; i < 256; i++) {
-		*tbl++ = trn[i];
+		*tbl++ = *p++;
 	}
 	mem_free_dbg(trn);
 
 	trn = LoadFileInMem("PlrGFX\\Stone.TRN", NULL);
+	p = trn;
 	for (i = 0; i < 256; i++) {
-		*tbl++ = trn[i];
+		*tbl++ = *p++;
 	}
 	mem_free_dbg(trn);
 
@@ -1017,12 +1041,14 @@ void MakeLightTable()
 #endif
 	for (j = 0; j < 8; j++) {
 		for (i = 0; i < 8; i++) {
+			cnt = j * 8 + i;
 			for (k = 0; k < 16; k++) {
 				for (l = 0; l < 16; l++) {
-					fs = (BYTE)sqrt((double)((8 * l - i) * (8 * l - i) + (8 * k - j) * (8 * k - j)));
+					rem = 8 * k - j;
+					fs = (BYTE)sqrt((double)((8 * l - i) * (8 * l - i) + rem * rem));
 					fs += fs < 0 ? -0.5 : 0.5;
 
-					Dist[j * 8 + i][k][l] = fs;
+					Dist[cnt][k][l] = fs;
 				}
 			}
 		}
@@ -1188,8 +1214,6 @@ PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
 PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
 #elif VERSION == 102
 PAD_NAMES(lighting_ProcessLightList, 0, 0, 6, b)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_ProcessLightList, 0, 0, 3, 0)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(lighting_ProcessLightList, 0, 0, 1, 9)
 #endif
@@ -1273,6 +1297,21 @@ int AddVision(int x, int y, int r, BOOL mine)
 	return vid;
 }
 
+#if VERSION < 105
+/** @brief Marks a vision entry for removal (unused) */
+void AddUnVision(int id)
+{
+	int i;
+
+	for (i = 0; i < numvision; i++) {
+		if (VisionList[i]._lid == id) {
+			VisionList[i]._ldel = TRUE;
+			dovision = TRUE;
+		}
+	}
+}
+#endif
+
 void ChangeVisionRadius(int id, int r)
 {
 	int i;
@@ -1289,9 +1328,6 @@ void ChangeVisionRadius(int id, int r)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(lighting_ChangeVisionXY, 0, 0, 1, 4)
-#endif
 void ChangeVisionXY(int id, int x, int y)
 {
 	int i;
@@ -1308,6 +1344,27 @@ void ChangeVisionXY(int id, int x, int y)
 		}
 	}
 }
+
+#if VERSION < 105
+/** @brief Moves and resizes a vision entry (unused) */
+void ChangeVision(int id, int x, int y, int r)
+{
+	int i;
+
+	for (i = 0; i < numvision; i++) {
+		if (VisionList[i]._lid == id) {
+			VisionList[i]._lunflag = TRUE;
+			VisionList[i]._lunx = VisionList[i]._lx;
+			VisionList[i]._luny = VisionList[i]._ly;
+			VisionList[i]._lunr = VisionList[i]._lradius;
+			VisionList[i]._lx = x;
+			VisionList[i]._ly = y;
+			VisionList[i]._lradius = r;
+			dovision = TRUE;
+		}
+	}
+}
+#endif
 
 #if defined(SPAWN) && VERSION == 100
 PAD_NAMES(lighting_ProcessVisionList, 0, 0, 1, 3)

@@ -92,6 +92,9 @@ WNDPROC CurrentProc;
 
 /* data */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(init_init_run_office, 0, 0, 0, 1)
+#endif
 static void init_run_office(char *dir)
 {
 	HANDLE hSearch;
@@ -99,10 +102,10 @@ static void init_run_office(char *dir)
 	char szFirst[MAX_PATH];
 
 	strcpy(szFirst, dir);
-	if (szFirst[0] != '\0' && szFirst[strlen(szFirst) - 1] == '\\') {
-		strcat(szFirst, "*");
-	} else {
+	if (szFirst[0] == '\0' || szFirst[strlen(szFirst) - 1] != '\\') {
 		strcat(szFirst, "\\*");
+	} else {
+		strcat(szFirst, "*");
 	}
 	hSearch = FindFirstFile(szFirst, &find);
 	if (hSearch == INVALID_HANDLE_VALUE) {
@@ -113,10 +116,10 @@ static void init_run_office(char *dir)
 		if (find.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
 			if (strcmp(find.cFileName, ".") != 0 && strcmp(find.cFileName, "..") != 0) {
 				char szNext[MAX_PATH] = "";
-				if (dir[0] != '\0' && dir[strlen(dir) - 1] == '\\') {
-					sprintf(szNext, "%s%s\\", dir, find.cFileName);
-				} else {
+				if (dir[0] == '\0' || dir[strlen(dir) - 1] != '\\') {
 					sprintf(szNext, "%s\\%s\\", dir, find.cFileName);
+				} else {
+					sprintf(szNext, "%s%s\\", dir, find.cFileName);
 				}
 				init_run_office(szNext);
 			}
@@ -312,9 +315,18 @@ static BOOL init_read_test_file(char *pszPath, const char *pszArchive, int dwPri
 	char *pszRoot, *pszDrive, szDrive[MAX_PATH];
 
 	dwSize = GetLogicalDriveStrings(sizeof(szDrive), szDrive);
+#if !defined(HELLFIRE) && VERSION < 105
+	if (dwSize == 0) {
+		return FALSE;
+	}
+	if (dwSize > sizeof(szDrive)) {
+		return FALSE;
+	}
+#else
 	if (dwSize == 0 || dwSize > sizeof(szDrive)) {
 		return FALSE;
 	}
+#endif
 
 	while (*pszArchive == '\\') {
 		pszArchive++;
@@ -419,7 +431,8 @@ static void init_get_file_info()
 		if (dwLen) {
 			pBlock = DiabloAllocPtr(dwLen);
 			if (GetFileVersionInfo(sgszProgramName, 0, dwLen, pBlock)) {
-				if (VerQueryValue(pBlock, "\\", (LPVOID *)&lpBuffer, &uBytes))
+				if (VerQueryValue(pBlock, "\\", (LPVOID *)&lpBuffer, &uBytes)) {
+					assert(uBytes >= sizeof(VS_FIXEDFILEINFO));
 					sprintf(
 					    gszVersionNumber,
 					    "version %d.%d.%d.%d",
@@ -427,6 +440,7 @@ static void init_get_file_info()
 					    lpBuffer->dwProductVersionMS & 0xFFFF,
 					    lpBuffer->dwProductVersionLS >> 16,
 					    lpBuffer->dwProductVersionLS & 0xFFFF);
+				}
 			}
 			mem_free_dbg(pBlock);
 		}

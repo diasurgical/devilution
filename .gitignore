@@ -382,6 +382,8 @@ ASALocalRun/
 ddraw_settings.ini
 # render_asm listing (release build)
 *.cod
+# LINK 4.20 copied next to MSVCRT40.DLL (MakefileVC MSVCRT40_DIR)
+vc42link/
 # LINK 5.10 copied next to MSVCRT.DLL (MakefileVC MSVCRT_DIR)
 vc5link/
 # Storm stub for LINK 5.00 (MakefileVC, Hellfire 1.00)

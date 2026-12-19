@@ -85,6 +85,7 @@ static void gamemenu_update_single(TMenuItem *pMenuItems)
 {
 	BOOL enable;
 
+	assert(pMenuItems == sgSingleMenu);
 	gmenu_enable(&sgSingleMenu[3], gbValidSaveFile);
 
 	if (plr[myplr]._pmode != PM_DEATH && !deathflag)
@@ -97,6 +98,7 @@ static void gamemenu_update_single(TMenuItem *pMenuItems)
 
 static void gamemenu_update_multi(TMenuItem *pMenuItems)
 {
+	assert(pMenuItems == sgMultiMenu);
 	gmenu_enable(&sgMultiMenu[2], deathflag);
 }
 
@@ -133,6 +135,7 @@ void gamemenu_new_game(BOOL bActivate)
 	int i;
 
 	for (i = 0; i < MAX_PLRS; i++) {
+		assert(bActivate);
 		plr[i]._pmode = PM_QUIT;
 		plr[i]._pInvincible = TRUE;
 	}
@@ -155,6 +158,11 @@ void gamemenu_quit_game(BOOL bActivate)
 
 void gamemenu_load_game(BOOL bActivate)
 {
+	assert(bActivate);
+	assert(gbMaxPlayers == 1);
+	assert(gbValidSaveFile);
+	assert(ghMainWnd);
+
 	WNDPROC saveProc = SetWindowProc(DisableInputWndProc);
 	gamemenu_off();
 	SetCursor_(CURSOR_NONE);
@@ -173,11 +181,14 @@ void gamemenu_load_game(BOOL bActivate)
 	PaletteFadeIn(8);
 	SetCursor_(CURSOR_HAND);
 	interface_msg_pump();
-	SetWindowProc(saveProc);
+	saveProc = SetWindowProc(saveProc);
+	assert(saveProc == DisableInputWndProc);
 }
 
 void gamemenu_save_game(BOOL bActivate)
 {
+	assert(bActivate);
+	assert(gbMaxPlayers == 1);
 	if (pcurs != CURSOR_HAND) {
 		return;
 	}
@@ -187,6 +198,7 @@ void gamemenu_save_game(BOOL bActivate)
 		return;
 	}
 
+	assert(ghMainWnd);
 	WNDPROC saveProc = SetWindowProc(DisableInputWndProc);
 	SetCursor_(CURSOR_NONE);
 	gamemenu_off();
@@ -203,11 +215,13 @@ void gamemenu_save_game(BOOL bActivate)
 	}
 #endif
 	interface_msg_pump();
-	SetWindowProc(saveProc);
+	saveProc = SetWindowProc(saveProc);
+	assert(saveProc == DisableInputWndProc);
 }
 
 void gamemenu_restart_town(BOOL bActivate)
 {
+	assert(bActivate);
 	NetSendCmd(TRUE, CMD_RETOWN);
 }
 
@@ -269,6 +283,7 @@ static int gamemenu_slider_gamma()
 
 void gamemenu_options(BOOL bActivate)
 {
+	assert(bActivate);
 	gamemenu_get_music();
 	gamemenu_get_sound();
 #ifdef HELLFIRE

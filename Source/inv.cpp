@@ -3,9 +3,14 @@
  *
  * Implementation of player inventory.
  */
+#if !defined(SPAWN) && VERSION == 100
+int zzinv_pre_0(int); int zzinv_pre_1(int); int zzinv_pre_2(int); int zzinv_pre_3(int); int zzinv_pre_4(int); int zzinv_pre_5(int); int zzinv_pre_6(int); int zzinv_pre_7(int); int zzinv_pre_8(int); int zzinv_pre_9(int); int zzinv_pre_a(int); int zzinv_pre_b(int); int zzinv_pre_c(int); int zzinv_pre_d(int); int zzinv_pre_e(int); int zzinv_pre_f(int); int zzinv_pre_10(int); int zzinv_pre_11(int); int zzinv_pre_12(int); int zzinv_pre_13(int); int zzinv_pre_14(int); int zzinv_pre_15(int); int zzinv_pre_16(int); int zzinv_pre_17(int); int zzinv_pre_18(int); int zzinv_pre_19(int); int zzinv_pre_1a(int); int zzinv_pre_1b(int); int zzinv_pre_1c(int); int zzinv_pre_1d(int); int zzinv_pre_1e(int); int zzinv_pre_1f(int); int zzinv_pre_20(int); int zzinv_pre_21(int); int zzinv_pre_22(int); int zzinv_pre_23(int); int zzinv_pre_24(int); int zzinv_pre_25(int); int zzinv_pre_26(int); int zzinv_pre_27(int); int zzinv_pre_28(int); int zzinv_pre_29(int); int zzinv_pre_2a(int); int zzinv_pre_2b(int); int zzinv_pre_2c(int); int zzinv_pre_2d(int); int zzinv_pre_2e(int); int zzinv_pre_2f(int); int zzinv_pre_30(int); int zzinv_pre_31(int); int zzinv_pre_32(int); int zzinv_pre_33(int); int zzinv_pre_34(int); int zzinv_pre_35(int);
+#endif
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(inv, 0, 6, e, f)
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv, 0, 0, 0, b)
+#elif VERSION == 104
+PAD_NAMES(inv, 0, 6, e, 9)
 #elif VERSION == 103
 PAD_NAMES(inv, 0, 6, f, 0)
 #elif VERSION == 102
@@ -17,6 +22,9 @@ PAD_NAMES(inv, 0, 5, a, 0)
 /** Specifies the starting inventory slots for placement of 2x2 items. */
 int AP2x2Tbl[10] = { 8, 28, 6, 26, 4, 24, 2, 22, 0, 20 };
 BOOL invflag ZERO;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_pInvCels, 0, 0, 1, 9)
+#endif
 static BYTE *pInvCels ZERO;
 BOOL drawsbarflag ZERO;
 /**
@@ -113,14 +121,17 @@ const InvXY InvRect[] = {
 	{ PANEL_LEFT + 408, PANEL_TOP + 33 }  // belt
 	// clang-format on
 };
-#if (!defined(SPAWN) && VERSION == 100) || VERSION == 104
-// 1.00's and 1.04's name (its place in the .bss order)
+#if VERSION < 105
+// 1.00's name (its place in the .bss order)
 #define sgdwLastTime sgdwLast_Time
 #endif
 static DWORD sgdwLastTime ZERO; // check name
 
 /* data */
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_FreeInvGFX, 0, 0, 0, c)
+#endif
 void FreeInvGFX()
 {
 	MemFreeDbg(pInvCels);
@@ -128,6 +139,7 @@ void FreeInvGFX()
 
 void InitInv()
 {
+	assert(!pInvCels);
 	if (plr[myplr]._pClass == PC_WARRIOR) {
 		pInvCels = LoadFileInMem("Data\\Inv\\Inv.CEL", NULL);
 #ifndef SPAWN
@@ -214,17 +226,29 @@ void InvDrawSlotBack(int X, int Y, int W, int H)
 #endif
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_DrawInv, 0, 0, 0, 3)
+#endif
 /**
  * @brief Render the inventory panel to the back buffer
  */
 void DrawInv()
 {
+#if !defined(HELLFIRE) && VERSION < 105
+	int frame, screen_y;
+	BOOL invtest[NUM_INV_GRID_ELEM];
+	int frame_width, unused; // the original has three more locals here
+	BYTE *pBuff;
+	int color, screen_x, i, unused2, unused3;
+#else
 	int ii;
 	BOOL invtest[NUM_INV_GRID_ELEM];
 	int screen_y, color, j, frame_width;
 	BYTE *pBuff;
 	int i, frame, screen_x;
+#endif
 
+	assert(gpBuffer);
 	CelDraw(RIGHT_PANEL_X, 351 + SCREEN_Y, pInvCels, 1, 320);
 
 	if (plr[myplr].InvBody[INVLOC_HEAD]._itype != ITYPE_NONE) {
@@ -256,6 +280,7 @@ void DrawInv()
 #ifdef HELLFIRE
 			if (frame <= 179) {
 #endif
+				assert(pCursCels);
 				CelClippedDraw(RIGHT_PANEL_X + 133, 59 + SCREEN_Y, pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
 			} else {
@@ -304,6 +329,7 @@ void DrawInv()
 #ifdef HELLFIRE
 			if (frame <= 179) {
 #endif
+				assert(pCursCels);
 				CelClippedDraw(RIGHT_PANEL_X + 48, 205 + SCREEN_Y, pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
 			} else {
@@ -352,6 +378,7 @@ void DrawInv()
 #ifdef HELLFIRE
 			if (frame <= 179) {
 #endif
+				assert(pCursCels);
 				CelClippedDraw(RIGHT_PANEL_X + 249, 205 + SCREEN_Y, pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
 			} else {
@@ -400,6 +427,7 @@ void DrawInv()
 #ifdef HELLFIRE
 			if (frame <= 179) {
 #endif
+				assert(pCursCels);
 				CelClippedDraw(RIGHT_PANEL_X + 205, 60 + SCREEN_Y, pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
 			} else {
@@ -451,6 +479,7 @@ void DrawInv()
 #ifdef HELLFIRE
 			if (frame <= 179) {
 #endif
+				assert(pCursCels);
 				CelClippedDraw(screen_x, screen_y, pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
 			} else {
@@ -530,6 +559,7 @@ void DrawInv()
 #ifdef HELLFIRE
 			if (frame <= 179) {
 #endif
+				assert(pCursCels);
 				CelClippedDraw(screen_x, screen_y, pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
 			} else {
@@ -578,6 +608,7 @@ void DrawInv()
 #ifdef HELLFIRE
 			if (frame <= 179) {
 #endif
+				assert(pCursCels);
 				CelClippedDraw(RIGHT_PANEL_X + 133, 160 + SCREEN_Y, pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
 			} else {
@@ -597,7 +628,11 @@ void DrawInv()
 		}
 	}
 
+#if !defined(HELLFIRE) && VERSION < 105
+	for (int j = 0; j < NUM_INV_GRID_ELEM; j++) {
+#else
 	for (j = 0; j < NUM_INV_GRID_ELEM; j++) {
+#endif
 		invtest[j] = FALSE;
 		if (plr[myplr].InvGrid[j] != 0) {
 			InvDrawSlotBack(
@@ -605,77 +640,89 @@ void DrawInv()
 			    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
 			    INV_SLOT_SIZE_PX,
 			    INV_SLOT_SIZE_PX);
+			assert(!invtest[i]);
+			assert(plr[myplr].InvGrid[i] <= plr[myplr]._pNumInv);
 		}
 	}
 
-	for (j = 0; j < NUM_INV_GRID_ELEM; j++) {
-		if (plr[myplr].InvGrid[j] > 0) // first slot of an item
-		{
-			ii = plr[myplr].InvGrid[j] - 1;
+	{
+#if !defined(HELLFIRE) && VERSION < 105
+		int j;
+#endif
 
-			invtest[j] = TRUE;
+		for (j = 0; j < NUM_INV_GRID_ELEM; j++) {
+			if (plr[myplr].InvGrid[j] > 0) // first slot of an item
+			{
+#if !defined(HELLFIRE) && VERSION < 105
+				int ii;
+#endif
+				ii = plr[myplr].InvGrid[j] - 1;
 
-			frame = plr[myplr].InvList[ii]._iCurs + CURSOR_FIRSTITEM;
-			frame_width = InvItemWidth[frame];
-			if (pcursinvitem == ii + INVITEM_INV_FIRST) {
-				color = ICOL_WHITE;
-				if (plr[myplr].InvList[ii]._iMagical != ITEM_QUALITY_NORMAL) {
-					color = ICOL_BLUE;
-				}
-				if (!plr[myplr].InvList[ii]._iStatFlag) {
-					color = ICOL_RED;
-				}
-#ifdef HELLFIRE
-				if (frame <= 179) {
-#endif
-					CelBlitOutline(
-					    color,
-					    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
-					    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
-					    pCursCels, frame, frame_width, 0, 8);
-#ifdef HELLFIRE
-				} else {
-					CelBlitOutline(
-					    color,
-					    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
-					    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
-					    pCursCels2, frame - 179, frame_width, 0, 8);
-				}
-#endif
-			}
+				invtest[j] = TRUE;
 
-			if (plr[myplr].InvList[ii]._iStatFlag) {
+				frame = plr[myplr].InvList[ii]._iCurs + CURSOR_FIRSTITEM;
+				frame_width = InvItemWidth[frame];
+				if (pcursinvitem == ii + INVITEM_INV_FIRST) {
+					color = ICOL_WHITE;
+					if (plr[myplr].InvList[ii]._iMagical != ITEM_QUALITY_NORMAL) {
+						color = ICOL_BLUE;
+					}
+					if (!plr[myplr].InvList[ii]._iStatFlag) {
+						color = ICOL_RED;
+					}
 #ifdef HELLFIRE
-				if (frame <= 179) {
+					if (frame <= 179) {
 #endif
-					CelClippedDraw(
-					    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
-					    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
-					    pCursCels, frame, frame_width, 0, 8);
+						CelBlitOutline(
+						    color,
+						    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
+						    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
+						    pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
-				} else {
-					CelClippedDraw(
-					    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
-					    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
-					    pCursCels2, frame - 179, frame_width, 0, 8);
+					} else {
+						CelBlitOutline(
+						    color,
+						    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
+						    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
+						    pCursCels2, frame - 179, frame_width, 0, 8);
+					}
+#endif
+					assert(pCursCels);
 				}
-#endif
-			} else {
+
+				if (plr[myplr].InvList[ii]._iStatFlag) {
 #ifdef HELLFIRE
-				if (frame <= 179) {
+					if (frame <= 179) {
 #endif
-					CelDrawLightRed(
-					    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
-					    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
-					    pCursCels, frame, frame_width, 0, 8, 1);
+						CelClippedDraw(
+						    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
+						    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
+						    pCursCels, frame, frame_width, 0, 8);
 #ifdef HELLFIRE
+					} else {
+						CelClippedDraw(
+						    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
+						    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
+						    pCursCels2, frame - 179, frame_width, 0, 8);
+					}
+#endif
 				} else {
-					CelDrawLightRed(
-					    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
-					    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
-					    pCursCels2, frame - 179, frame_width, 0, 8, 1);
-				}
+#ifdef HELLFIRE
+					if (frame <= 179) {
 #endif
+						CelDrawLightRed(
+						    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
+						    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
+						    pCursCels, frame, frame_width, 0, 8, 1);
+#ifdef HELLFIRE
+					} else {
+						CelDrawLightRed(
+						    InvRect[j + SLOTXY_INV_FIRST].X + SCREEN_X,
+						    InvRect[j + SLOTXY_INV_FIRST].Y + SCREEN_Y - 1,
+						    pCursCels2, frame - 179, frame_width, 0, 8, 1);
+					}
+#endif
+				}
 			}
 		}
 	}
@@ -683,6 +730,7 @@ void DrawInv()
 
 void DrawInvBelt()
 {
+	int unused; // the original has one more local here
 	int i, frame, frame_width, color;
 	BYTE fi, ff;
 
@@ -718,6 +766,7 @@ void DrawInvBelt()
 		}
 
 		if (plr[myplr].SpdList[i]._iStatFlag) {
+			assert(pCursCels);
 #ifdef HELLFIRE
 			if (frame <= 179)
 #endif
@@ -748,7 +797,7 @@ void DrawInvBelt()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_AutoPlace, 0, 0, 5, a)
+PAD_NAMES(inv_AutoPlace, 0, 0, 0, e)
 #endif
 BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 {
@@ -805,6 +854,9 @@ BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 	return done;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_SpecialAutoPlace, 0, 0, 4, 3)
+#endif
 BOOL SpecialAutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 {
 	int i, j, xx, yy;
@@ -874,7 +926,7 @@ BOOL SpecialAutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 
 BOOL GoldAutoPlace(int pnum)
 {
-	int ii;
+	int unused, ii, unused2; // the original has three more locals
 	int xx, yy;
 	BOOL done;
 
@@ -926,6 +978,8 @@ BOOL GoldAutoPlace(int pnum)
 	if (!done)
 		for (int i = 0; i < plr[pnum]._pNumInv && !done; i++) {
 			if (plr[pnum].InvList[i]._itype == ITYPE_GOLD && plr[pnum].InvList[i]._ivalue < GOLD_MAX_LIMIT) {
+				int unused3;
+
 				if (plr[pnum].HoldItem._ivalue + plr[pnum].InvList[i]._ivalue <= GOLD_MAX_LIMIT) {
 					plr[pnum].InvList[i]._ivalue = plr[pnum].HoldItem._ivalue + plr[pnum].InvList[i]._ivalue;
 					if (plr[pnum].InvList[i]._ivalue >= GOLD_MEDIUM_LIMIT)
@@ -983,6 +1037,9 @@ BOOL GoldAutoPlace(int pnum)
 	return done;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_WeaponAutoPlace, 0, 0, 0, d)
+#endif
 BOOL WeaponAutoPlace(int pnum)
 {
 #ifdef HELLFIRE
@@ -1029,8 +1086,6 @@ PAD_NAMES(inv_SwapItem, 0, 0, f, e)
 PAD_NAMES(inv_SwapItem, 0, 0, f, e)
 #elif VERSION == 102
 PAD_NAMES(inv_SwapItem, 0, 0, f, e)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_SwapItem, 0, 0, 2, 0)
 #endif
 int SwapItem(ItemStruct *a, ItemStruct *b)
 {
@@ -1045,15 +1100,18 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(inv_CheckInvPaste, 0, 0, 8, 0)
+#elif !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_CheckInvPaste, 0, 0, 6, 2)
 #endif
 void CheckInvPaste(int pnum, int mx, int my)
 {
-	int i, ii, cn;
-	BOOL done;
-	int j, sx;
-	ItemStruct tempitem;
+	int it, j, gt, ig;
 	BOOL done2h;
-	int r, ig, il, gt, iv, sy, it, xx, yy;
+	int ii, r, i, sy, il;
+	ItemStruct tempitem;
+	int cn, iv;
+	BOOL done;
+	int xx, yy, sx;
 
 	SetICursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	i = mx + (icursW >> 1);
@@ -1570,12 +1628,16 @@ void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed)
 	CalcPlrInv(pnum, TRUE);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_CheckInvCut, 0, 0, 4, c)
+#endif
 void CheckInvCut(int pnum, int mx, int my)
 {
-	int iv, offs;
+	int r, iv;
 	BOOL done;
-	int j, ig, r, i;
+	int ig, j;
 	char ii;
+	int i, offs;
 
 	if (plr[pnum]._pmode > PM_WALK3) {
 		return;
@@ -2219,6 +2281,9 @@ void InvGetItem(int pnum, int ii)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_AutoGetItem, 0, 0, 4, 9)
+#endif
 void AutoGetItem(int pnum, int ii)
 {
 	int idx, w, i, h;
@@ -2404,9 +2469,6 @@ void AutoGetItem(int pnum, int ii)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_FindGetItem, 0, 0, 8, a)
-#endif
 int FindGetItem(int idx, WORD ci, int iseed)
 {
 	int i, ii;
@@ -2477,8 +2539,7 @@ void SyncGetItem(int x, int y, int idx, WORD ci, int iseed)
 				FindGetItem(idx, ci, iseed);
 #endif
 #if (!defined(HELLFIRE) || HELLFIRE_VERSION < 101) && VERSION >= 102
-				/// ASSERT: assert(FindGetItem(idx,ci,iseed) == -1);
-				FindGetItem(idx, ci, iseed); /* todo: replace with above */
+				assert(FindGetItem(idx, ci, iseed) == -1);
 #endif
 				i = 0;
 			} else {
@@ -2486,8 +2547,7 @@ void SyncGetItem(int x, int y, int idx, WORD ci, int iseed)
 			}
 		}
 #if VERSION >= 102
-		/// ASSERT: assert(FindGetItem(idx, ci, iseed) == -1);
-		FindGetItem(idx, ci, iseed); /* todo: replace with above */
+		assert(FindGetItem(idx, ci, iseed) == -1);
 #endif
 	}
 }
@@ -2558,6 +2618,7 @@ BOOL TryInvPut()
 	return CanPut(plr[myplr]._px, plr[myplr]._py);
 }
 
+#if VERSION >= 102
 void DrawInvMsg(const char *msg)
 {
 	DWORD dwTicks;
@@ -2568,6 +2629,7 @@ void DrawInvMsg(const char *msg)
 		ErrorPlrMsg(msg);
 	}
 }
+#endif
 
 #if defined(SPAWN) && VERSION == 100
 PAD_NAMES(inv_InvPutItem, 1, f, e, 8)
@@ -2684,6 +2746,9 @@ int InvPutItem(int pnum, int x, int y)
 	return ii;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_SyncPutItem, 0, 0, a, 5)
+#endif
 int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, int Id, int dur, int mdur, int ch, int mch, int ivalue, DWORD ibuff
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
     ,
@@ -2795,8 +2860,6 @@ PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
 PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
 #elif VERSION == 102
 PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_CheckInvHLight, 0, 0, 3, f)
 #endif
 char CheckInvHLight()
 {
@@ -2869,6 +2932,7 @@ char CheckInvHLight()
 		rv = r + INVITEM_BELT_FIRST;
 	}
 
+	assert(pi);
 	if (pi->_itype == ITYPE_NONE)
 		return -1;
 
@@ -2944,6 +3008,9 @@ BOOL UseScroll()
 	return FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_UseStaffCharge, 0, 0, 0, 6)
+#endif
 void UseStaffCharge(int pnum)
 {
 	if (plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype != ITYPE_NONE
@@ -2977,6 +3044,27 @@ BOOL UseStaff()
 	return FALSE;
 }
 
+#if VERSION < 105
+/** @brief Checks if the item in an inventory or belt slot can be used (unused) */
+BOOL IsItemUsable(int pnum, int cii)
+{
+	int idx;
+	BOOL rv;
+
+	rv = FALSE;
+	if (cii > INVITEM_HAND_RIGHT) {
+		if (cii <= INVITEM_INV_LAST)
+			idx = plr[pnum].InvList[cii - INVITEM_INV_FIRST].IDidx;
+		else
+			idx = plr[pnum].SpdList[cii - INVITEM_BELT_FIRST].IDidx;
+		if (AllItemsList[idx].iUsable)
+			rv = TRUE;
+	}
+
+	return rv;
+}
+#endif
+
 void StartGoldDrop()
 {
 	initialDropGoldIndex = pcursinvitem;
@@ -2990,9 +3078,6 @@ void StartGoldDrop()
 		control_reset_talk();
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_UseInvItem, 0, 0, 3, 0)
-#endif
 BOOL UseInvItem(int pnum, int cii)
 {
 	int c, idata;

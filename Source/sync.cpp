@@ -7,14 +7,14 @@
 extern int sgnSyncPInv;
 #endif
 #include "all.h"
-#if VERSION == 104
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(sync, 0, 0, 0, 2)
+#elif VERSION == 104
 PAD_NAMES(sync, 0, 0, 5, 0)
 #elif VERSION == 103
 PAD_NAMES(sync, 0, 0, 5, 0)
 #elif VERSION == 102
 PAD_NAMES(sync, 0, 0, 5, 1)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(sync, 0, 0, 2, 7)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(sync, 0, 0, 1, f)
 #endif
@@ -32,7 +32,7 @@ int sgnSyncPInv = 0;
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(sync_sync_one_monster, 0, 0, c, e)
+PAD_NAMES(sync_sync_one_monster, 0, 0, 1, 2)
 #endif
 static void sync_one_monster()
 {
@@ -63,8 +63,8 @@ static void sync_monster_pos(TSyncMonster *p, int ndx)
 
 static BOOL sync_monster_active(TSyncMonster *p)
 {
-	int i, m, ndx;
 	DWORD lru;
+	int i, ndx, m;
 
 	ndx = -1;
 	lru = 0xFFFFFFFF;
@@ -73,7 +73,7 @@ static BOOL sync_monster_active(TSyncMonster *p)
 		m = monstactive[i];
 		if (sgwDelta[m] < lru && sgwLRU[m] < 0xFFFE) {
 			lru = sgwDelta[m];
-			ndx = monstactive[i];
+			ndx = m;
 		}
 	}
 
@@ -85,7 +85,9 @@ static BOOL sync_monster_active(TSyncMonster *p)
 	return TRUE;
 }
 
-#if defined(SPAWN) && VERSION == 100
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(sync_sync_monster_active2, 0, 0, 3, f)
+#elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(sync_sync_monster_active2, 0, 0, 0, 7)
 #endif
 static BOOL sync_monster_active2(TSyncMonster *p)
@@ -284,6 +286,9 @@ static void sync_monster(int pnum, const TSyncMonster *p)
 	decode_enemy(ndx, p->_menemy);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(sync_sync_update, 0, 0, 0, 5)
+#endif
 DWORD sync_update(int pnum, const BYTE *pbBuf)
 {
 	TSyncHeader *pHdr;
@@ -296,7 +301,7 @@ DWORD sync_update(int pnum, const BYTE *pbBuf)
 		app_fatal("bad sync command");
 	}
 
-	/// ASSERT: assert(gbBufferMsgs != BUFFER_PROCESS);
+	assert(gbBufferMsgs != BUFFER_PROCESS);
 
 	if (gbBufferMsgs == 1) {
 		return pHdr->wLen + sizeof(*pHdr);

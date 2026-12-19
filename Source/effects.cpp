@@ -5,16 +5,14 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION == 100
-PAD_NAMES(effects, 0, 0, 0, 1)
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+PAD_NAMES(effects, 0, 0, 0, 3)
 #elif VERSION == 104
 PAD_NAMES(effects, 0, 2, 2, 5)
 #elif VERSION == 103
 PAD_NAMES(effects, 0, 0, 8, 5)
 #elif VERSION == 102
 PAD_NAMES(effects, 0, 0, 9, 0)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(effects, 0, 0, 2, 4)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(effects, 0, 0, 0, 3)
 #endif
@@ -1209,6 +1207,8 @@ static HANDLE sghStream = 0;
  */
 const char MonstSndChar[] = "ahds";
 /** Specifies the sound file and the playback state of the current sound effect. */
+#define NUM_SFX (sizeof(sgSFX) / sizeof(sgSFX[0]))
+
 TSFX *sgpStreamSFX = NULL;
 
 /* data */
@@ -1219,9 +1219,13 @@ TSFX *sgpStreamSFX = NULL;
 #define PLRSFXS (sfx_WARRIOR | sfx_ROGUE | sfx_SORCEROR)
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(effects_effect_is_playing, 0, 0, 0, c)
+#endif
 BOOL effect_is_playing(int nSFX)
 {
 	TSFX *sfx = &sgSFX[nSFX];
+	assert(nSFX < NUM_SFX);
 	if (sfx->pSnd)
 		return snd_playing(sfx->pSnd);
 
@@ -1354,6 +1358,9 @@ void FreeMonsterSnd()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(effects_calc_snd_position, 0, 0, 0, 9)
+#endif
 static BOOL calc_snd_position(int x, int y, int *plVolume, int *plPan)
 {
 	int pan, volume;
@@ -1486,6 +1493,7 @@ static int RndSFX(int psfx)
 void PlaySFX(int psfx)
 {
 	psfx = RndSFX(psfx);
+	assert(psfx < NUM_SFX);
 	PlaySFX_priv(&sgSFX[psfx], FALSE, 0, 0);
 }
 
@@ -1495,6 +1503,7 @@ void PlaySfxLoc(int psfx, int x, int y)
 
 	psfx = RndSFX(psfx);
 
+	assert(psfx < NUM_SFX);
 	if (psfx >= 0 && psfx <= 3) {
 		pSnd = sgSFX[psfx].pSnd;
 		if (pSnd)

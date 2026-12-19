@@ -79,6 +79,12 @@
 #define SPELLBIT(s) ((__int64)1 << (s - 1))
 
 #define MAX_CHUNKS				(MAX_LVLS + 5)
+#define BUFFER_PROCESS			2 // gbBufferMsgs while the buffered messages are played back
+#define MIN_MSG_SIZE			128
+#define MIN_SLIDER_TICKS		2
+#define MAX_SLIDER_TICKS		0xFFF
+#define BLOCK_TBL_OFFSET		104
+#define HASH_TBL_OFFSET			32872
 
 // #define MAX_PATH				260
 #define MAX_SEND_STR_LEN		80
@@ -311,7 +317,13 @@
 #undef assert
 
 #ifndef _DEBUG
+// A bare expression: VC4.2 drops it where it has no side effect, a cast to void stays in its way.
+// VC5 warns about one (C4552), and Hellfire needs the cast
+#if !defined(HELLFIRE) && VERSION < 105
+#define assert(exp) (exp)
+#else
 #define assert(exp) ((void)(exp))
+#endif
 #else
 #define assert(exp) (void)((exp) || (assert_fail(__LINE__, __FILE__, #exp), 0))
 #endif

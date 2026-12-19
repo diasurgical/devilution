@@ -7,8 +7,6 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if VERSION == 102
 PAD_NAMES(track, 0, 0, 0, 2)
-#elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(track, 0, 0, 0, 5)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(track, 0, 0, 0, 2)
 #endif
@@ -17,8 +15,13 @@ static BYTE sgbTrackMode;
 static DWORD sgdwLastWalk ZERO;
 static BOOL sgbIsWalking ZERO;
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(track_track_process, 0, 0, 0, 4)
+#endif
 void track_process()
 {
+	int unused; // the original has one more local here
+
 	if (!sgbIsWalking)
 		return;
 

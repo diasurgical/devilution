@@ -6,11 +6,20 @@
 #ifndef __PLAYER_H__
 #define __PLAYER_H__
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_myplr, 0, 0, 0, 8)
+#endif
 extern int myplr;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_plr, 0, 0, 0, b)
+#endif
 #if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 extern PlayerStruct *plr;
 #else
 extern PlayerStruct plr[MAX_PLRS];
+#endif
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_deathflag, 0, 0, 1, 0)
 #endif
 extern BOOL deathflag;
 
@@ -43,6 +52,10 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit);
 void StartPlayerKill(int pnum, int earflag);
 void j_StartPlayerKill(int pnum, int earflag);
 void DropHalfPlayersGold(int pnum);
+#if !defined(SPAWN) && VERSION == 100
+// 1.00: witchitem declared here (its key: S_WBuyEnter)
+extern ItemStruct witchitem[WITCH_ITEMS];
+#endif
 #ifdef HELLFIRE
 void StripTopGold(int pnum);
 #endif

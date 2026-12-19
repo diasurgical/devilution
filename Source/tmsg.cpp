@@ -12,6 +12,7 @@ int tmsg_get(BYTE *pbMsg, DWORD dwMaxLen)
 	int len;
 	TMsg *head;
 
+	assert(pbMsg);
 	if (!sgpTimedMsgHead)
 		return 0;
 
@@ -21,6 +22,8 @@ int tmsg_get(BYTE *pbMsg, DWORD dwMaxLen)
 	sgpTimedMsgHead = head->hdr.pNext;
 	len = head->hdr.bLen;
 	// BUGFIX: ignores dwMaxLen
+	assert(len);
+	assert((DWORD)len <= dwMaxLen);
 	memcpy(pbMsg, head->body, len);
 	mem_free_dbg(head);
 	return len;

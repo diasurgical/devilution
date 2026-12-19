@@ -14,13 +14,16 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 
 | Version | Functions | Same-size differences | Size differences | Globals in place (initialised / .bss) |
 |---|---|---|---|---|
-| 1.00 | 1326 / 1769 | 267 | 176 | |
-| Spawn 1.00 | 1209 / 1637 | 259 | 168 | |
-| 1.02 | 1332 / 1778 | 218 | 227 | |
-| 1.03 | 1432 / 1853 | 218 | 203 | |
-| 1.04 | 1453 / 1851 | 200 | 198 | 952 / 1062, 1126 / 1140 |
+| 1.00 | 1724 / 1770 | 29 | 17 | 1362 / 1362, 1541 / 1543 |
+| Spawn 1.00 | 1186 / 1637 | 304 | 147 | |
+| 1.02 | 1216 / 1778 | 345 | 217 | |
+| 1.03 | 1328 / 1854 | 331 | 195 | |
+| 1.04 | 1447 / 1852 | 243 | 162 | 1128 / 1181, 1111 / 1126 |
 
-(as of branch `build_104` on 2026-12-13; rerun the tools for current numbers)
+(branch `build_104` with master `bfe7fb2f` merged, 2026-12-19; rerun the tools for current numbers)
+
+Before that merge 1.02 was at 1332, 1.03 at 1432 and Spawn 1.00 at 1209: their `PAD_NAMES` counts are from then and
+have not been retuned for the merged source. 1.04's were (1362 -> 1447).
 
 None of them is byte-identical yet. 1.00 and 1.04 have their link order, import tables, resources and timestamps
 (`PE_TIMESTAMP=1`) right, so once every function and global matches, the release build should be the retail exe.
@@ -35,21 +38,23 @@ For the VC4.2 versions, beyond MATCHING.md:
   1.03 still link by name; 1.03's order is 1.00's with `fault` after `monstdat` (from `linkorder.py`).
 - **Imports.** The system libraries come before `storm.dll` (lower case: 1.00 by name, 1.04 by ordinal) and
   `diabloui.dll`. The DiabloUI import hints count every export of the real DLL: `DiabloUI/diabloui_old.def` lists them
-  (five that no version imports; 1.00 and 1.02 lack `UiCategoryCallback`). Only 1.04 links the full list so far.
+  (five that no version imports; 1.00 and 1.02 lack `UiCategoryCallback`).
 - **Globals.** VC4.2's `.bss` follows a hash of the names, so names decide the layout. Anders' 1.00 names
   (`#define x 1.00name` blocks in `automap.h`, `cursor.h`, `doom.h`, `diablo.h`, `msg.h`, `nthread.h`, `help.cpp`,
   `inv.cpp`, `player.cpp`, `stores.cpp`) also fit 1.04, as do 1.00's `player_state` in `nthread.cpp`, `help_unused`,
   `level_seeds` and unused variables. 1.00-1.04 have no `sginfinity` (`storm.h`): no `0x7F800000` constants and no
   4 bytes per file. `tools/match/globals.py VER BUILD --wrong` lists what is still misplaced (1.04: `msg.cpp`'s
   `sgLocals` spacing, `player.cpp` around `myplr`).
-- **1.02 and 1.03 look like 1.04** in all of the above (tested with full builds: the same globals fall into place),
-  but their `PAD_NAMES` counts were tuned against the old declarations, so the 1.04 changes are guarded
-  `VERSION == 104` for now. Extending a guard to 1.02/1.03 means retuning their counts (`padsweep.py`) in the same
-  change, or their function scores drop (about 100 functions each when all of 1.04's changes were applied to them).
+- **1.02 and 1.03 look like 1.04** in all of the above, so the guards are `VERSION < 105`.
+- **1.00 and 1.04 share code, not counts.** 1054 of their 1762 common functions are identical in the retail exes, so
+  1.00's source fixes carry over, but 1.00's `PAD_NAMES` and `PAD_PRE` make 1.04 worse (1190-1207 functions).
+- **Text alone matters to VC5.** Lines that Hellfire 1.01 skips still changed its `SHA1ProcessMessageBlock` when they
+  stood after the `#include` of `setmaps.cpp`, which is compiled just before `sha.cpp`. Check Hellfire 1.01 byte for
+  byte after any edit, padding included.
 - **`PAD_NAMES`** (`defs.h`): per file, a count of unused prototypes that stands in for declarations the original
   headers had. VC4.2 numbers symbols in declaration order and breaks ties with those numbers, so the count changes
-  register allocation across the whole file. `tools/match/padsweep.py VER -40 40` finds the best count per object
-  with full builds. For 1.04 the counts are at their best within +-24 of the current values.
+  register allocation across the whole file. `tools/match/padsweep.py VER -16 16` finds the best count per object
+  with full builds. The effect repeats every 32 names, so `-16 16` covers everything.
 - **Local declaration order** decides register and operand ties within a function. `tools/match/declsearch.py` searches
   it for all four versions at once. It found 6 matches for 1.04 (plus 4 for 1.02 and 5 for 1.03), and `PlaceGroup` for 1.03.
 
@@ -108,7 +113,7 @@ So nobody repeats work:
   exact (single-file scores per version 1.00/1.02/1.03/1.04 after the search): `PlaceUniqueMonst` 12/2/1/1,
   `M_ClearSquares` 1/3/8/1, `Cl2DrawOutlineSafe` 64/124/63/95, `MAI_Lazhelp` 10/7/3/137. `LineClearF` reaches 0 in
   1.03 single-file but not in the full build. The rest of the list still has to be run.
-- `PAD_NAMES` for 1.04: swept -40..40 and again -24..24 around the result; no further gain from uniform shifts.
+- `PAD_NAMES` for 1.04: swept again (-16..16) after the 2026-12-19 merge with master; 23 files changed.
 - `snd_get_volume` (all versions, 2 bytes longer than retail): retail compares a register copy of `v` after
   `*value = v`, ours re-reads `v` from the stack. Comparing `v` instead of `*value`, splitting the declaration and a
   cast all compile the same; not solved.
@@ -122,7 +127,8 @@ In order of payoff per hour:
 2. **Other mechanical levers** for same-size differences, not automated yet: statement order (`/O1` reorders
    independent stores, but ties follow the source), `extern` blocks for file-local globals right after the includes
    (MATCHING.md), the order of the `#include`s.
-3. **Retune 1.02 and 1.03** (`padsweep.py`) and widen the 1.04 guards to them; add their link orders (`linkorder.py`).
+3. **Retune 1.02, 1.03 and Spawn 1.00** (`padsweep.py VER -16 16 --apply`): their counts predate the merge. Add the link
+   orders of 1.02 and 1.03 (`linkorder.py`).
 4. **Size differences** (about 200 per version): real source differences. Compare retail's code with ours
    (`objdump -d` at the config address), check the neighbouring versions, the Mac 1.04 build and the PlayStation
    symbols, and add version branches where the binaries differ. Start with the smallest.
