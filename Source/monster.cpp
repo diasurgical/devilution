@@ -9,6 +9,14 @@
 PAD_NAMES(monster, 0, 2, 2, b)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster, 0, 0, 0, 3)
+#elif VERSION == 104
+PAD_NAMES(monster, 0, 0, 4, 1)
+#elif VERSION == 103
+PAD_NAMES(monster, 0, 8, 3, 0)
+#elif VERSION == 102
+PAD_NAMES(monster, 0, 2, f, 9)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster, 0, 0, 1, 0)
 #endif
 
 int nummtypes = 0;
@@ -1079,6 +1087,9 @@ static void PlaceUniques()
 #ifdef HELLFIRE
 static
 #endif
+#if VERSION == 104
+PAD_NAMES(monster_PlaceQuestMonsters, 0, 0, 1, 2)
+#endif
 void PlaceQuestMonsters()
 {
 	int skeltype;
@@ -1184,8 +1195,12 @@ static
 #endif
 void PlaceGroup(int mtype, int num, int leaderf, int leader)
 {
+#if VERSION >= 102 && VERSION < 105
+	int try2, try1, x1, xp, j, yp, placed, y1;
+#else
 	int placed, try1, try2, j;
 	int xp, yp, x1, y1;
+#endif
 
 	assert((DWORD)leader < MAXMONSTERS);
 	assert((DWORD)nummonsters < MAXMONSTERS);
@@ -1429,6 +1444,9 @@ void SetMapMonsters(BYTE *pMap, int startx, int starty)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_DeleteMonster, 0, 0, 0, d)
+#endif
 void DeleteMonster(int i)
 {
 	int temp;
@@ -1725,6 +1743,9 @@ void M_StartDelay(int i, int len)
 	}
 }
 
+#if VERSION == 103
+PAD_NAMES(monster_M_StartSpStand, 1, 8, c, 8)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1873,6 +1894,9 @@ void M_StartWalk3(int i, int xvel, int yvel, int xoff, int yoff, int xadd, int y
 #ifdef HELLFIRE
 static
 #endif
+#if VERSION == 104
+PAD_NAMES(monster_M_StartAttack, 0, 0, 1, 9)
+#endif
 void M_StartAttack(int i)
 {
 	assert((DWORD)i < MAXMONSTERS);
@@ -1939,6 +1963,9 @@ void M_StartRSpAttack(int i, int missile_type, int dam)
 	M_CheckEFlag(i);
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_M_StartSpAttack, 0, 6, e, 7)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -2101,6 +2128,8 @@ void M_StartHit(int i, int pnum, int dam)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_M_DiabloDeath, 0, 0, 0, 6)
+#elif VERSION == 104
+PAD_NAMES(monster_M_DiabloDeath, 0, 0, 1, 4)
 #endif
 #ifdef HELLFIRE
 static
@@ -2206,6 +2235,9 @@ void SpawnLoot(int i, BOOL sendmsg)
 
 #ifdef HELLFIRE
 static
+#endif
+#if VERSION == 104
+PAD_NAMES(monster_M2MStartHit, 0, 0, 0, 4)
 #endif
 void M2MStartHit(int mid, int i, int dam)
 {
@@ -2465,6 +2497,9 @@ void M_StartKill(int i, int pnum)
 	MonstStartKill(i, pnum, TRUE);
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_M_SyncStartKill, 0, 0, 1, 2)
+#endif
 void M_SyncStartKill(int i, int x, int y, int pnum)
 {
 	if ((DWORD)i >= MAXMONSTERS)
@@ -2498,6 +2533,9 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 
 #ifdef HELLFIRE
 static
+#endif
+#if VERSION == 104
+PAD_NAMES(monster_M_StartFadein, 0, 0, 0, 3)
 #endif
 void M_StartFadein(int i, int md, BOOL backwards)
 {
@@ -2836,6 +2874,11 @@ BOOL M_DoWalk3(int i)
 	return rv;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_TryM2MHit, 0, 0, 1, 8)
+#elif VERSION == 104
+PAD_NAMES(monster_M_TryM2MHit, 0, 0, 1, 6)
+#endif
 void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 {
 	BOOL ret;
@@ -2881,6 +2924,8 @@ void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_M_TryH2HHit, 0, 0, 0, 5)
+#elif VERSION == 104
+PAD_NAMES(monster_M_TryH2HHit, 0, 0, 0, e)
 #endif
 #ifdef HELLFIRE
 static
@@ -3133,6 +3178,13 @@ BOOL M_DoAttack(int i)
 	return FALSE;
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_M_DoRAttack, 1, 7, 2, 1)
+#elif VERSION == 103
+PAD_NAMES(monster_M_DoRAttack, 0, 1, 8, 8)
+#elif VERSION == 102
+PAD_NAMES(monster_M_DoRAttack, 0, 1, 4, 9)
+#endif
 BOOL M_DoRAttack(int i)
 {
 	int multimissiles, mi;
@@ -3547,6 +3599,15 @@ void M_UpdateLeader(int i)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_DoEnding, 0, 1, 2, c)
+#elif VERSION == 103
+PAD_NAMES(monster_DoEnding, 0, 1, 1, c)
+#elif VERSION == 102
+PAD_NAMES(monster_DoEnding, 0, 1, d, d)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_DoEnding, 0, 2, f, d)
+#endif
 void DoEnding()
 {
 	BOOL bMusicOn;
@@ -3687,6 +3748,9 @@ BOOL M_DoDeath(int i)
 	return FALSE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_M_DoSpStand, 0, 5, 5, 0)
+#endif
 BOOL M_DoSpStand(int i)
 {
 	if ((DWORD)i >= MAXMONSTERS)
@@ -3983,6 +4047,9 @@ BOOL M_RoundWalk(int i, int md, int &dir)
 }
 
 #if VERSION < 105
+#if VERSION == 104
+PAD_NAMES(monster_M_Face, 0, 0, 1, 5)
+#endif
 /** @brief Turns a monster towards its enemy (unused) */
 void M_Face(int i)
 {
@@ -4137,6 +4204,9 @@ BOOL MAI_Path(int i)
 	return FALSE;
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_MAI_Snake, 0, 0, 1, 5)
+#endif
 void MAI_Snake(int i)
 {
 	MonsterStruct *Monst;
@@ -4983,6 +5053,11 @@ void MAI_Scav(int i)
 		MAI_SkelSd(i);
 }
 
+#if VERSION == 102
+PAD_NAMES(monster_MAI_Garg, 0, 8, d, 0)
+#elif VERSION == 104
+PAD_NAMES(monster_MAI_Garg, 0, 0, 1, 7)
+#endif
 void MAI_Garg(int i)
 {
 	MonsterStruct *Monst;
@@ -5031,6 +5106,8 @@ void MAI_Garg(int i)
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, 4)
+#elif VERSION == 104
+PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 1, 2)
 #endif
 void MAI_RoundRanged(int i, int missile_type, BOOL checkdoors, int dam, int lessmissiles)
 {
@@ -5217,8 +5294,7 @@ void MAI_Mega(int i)
 
 void MAI_Golum(int i)
 {
-	int mx, my, _mex, _mey;
-	int md, j, k, _menemy;
+	int j, k, _mex, _mey, md, mx, my, _menemy;
 	MonsterStruct *Monst;
 	BOOL have_enemy, ok;
 
@@ -6065,6 +6141,9 @@ void MAI_Warlord(int i)
 #endif
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_DeleteMonsterList, 0, 0, 6, 0)
+#endif
 void DeleteMonsterList()
 {
 	int i;
@@ -6092,6 +6171,9 @@ void DeleteMonsterList()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_ProcessMonsters, 0, 0, 0, 2)
+#endif
 void ProcessMonsters()
 {
 	int ai;
@@ -6305,6 +6387,8 @@ void FreeMonsters()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_DirOK, 0, 0, 0, f)
+#elif VERSION == 104
+PAD_NAMES(monster_DirOK, 0, 0, 1, c)
 #endif
 BOOL DirOK(int i, int mdir)
 {
@@ -6727,6 +6811,8 @@ void M_FallenFear(int x, int y)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_PrintMonstHistory, 0, 0, 0, 7)
+#elif VERSION == 104
+PAD_NAMES(monster_PrintMonstHistory, 0, 0, 1, b)
 #endif
 void PrintMonstHistory(int mt)
 {
@@ -7190,6 +7276,8 @@ int M_SpawnSkel(int x, int y, int dir)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_ActivateSpawn, 0, 0, 6, 1)
+#elif VERSION == 104
+PAD_NAMES(monster_ActivateSpawn, 0, 0, 1, 4)
 #endif
 void ActivateSpawn(int i, int x, int y, int dir)
 {
@@ -7259,6 +7347,9 @@ BOOL SpawnSkeleton(int ii, int x, int y)
 	return TRUE;
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_PreSpawnSkeleton, 0, 0, 1, 2)
+#endif
 int PreSpawnSkeleton()
 {
 	int skel, i, skeltypes, j;

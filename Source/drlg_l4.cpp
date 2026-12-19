@@ -8,6 +8,8 @@
 PAD_NAMES(drlg_l4, 0, 0, 0, 7)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l4, 0, 0, 0, 7)
+#elif VERSION == 104
+PAD_NAMES(drlg_l4, 0, 0, 0, 0)
 #endif
 
 int diabquad1x;
@@ -308,6 +310,13 @@ static int L4HWallOk(int i, int j)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
+#elif VERSION == 103
+PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
+#elif VERSION == 102
+PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
+#endif
 static int L4VWallOk(int i, int j)
 {
 	int y;
@@ -362,6 +371,9 @@ static int L4VWallOk(int i, int j)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l4_L4HorizWall, 0, 0, 0, 0)
+#endif
 static void L4HorizWall(int i, int j, int dx)
 {
 	int xx;
@@ -997,6 +1009,8 @@ static void L4makeDungeon()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l4_uShape, 0, 0, 3, 1)
+#elif VERSION == 104
+PAD_NAMES(drlg_l4_uShape, 0, 0, 1, 9)
 #endif
 static void uShape()
 {
@@ -1077,6 +1091,9 @@ static void uShape()
 	} while (rv != 0);
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l4_GetArea, 0, 0, 1, 4)
+#endif
 static long GetArea()
 {
 	int i, j;
@@ -1095,6 +1112,13 @@ static long GetArea()
 	return rv;
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l4_L4drawRoom, 0, 7, a, e)
+#elif VERSION == 103
+PAD_NAMES(drlg_l4_L4drawRoom, 0, 7, a, e)
+#elif VERSION == 102
+PAD_NAMES(drlg_l4_L4drawRoom, 0, 7, a, e)
+#endif
 static void L4drawRoom(int x, int y, int width, int height)
 {
 	int i, j;
@@ -1106,6 +1130,9 @@ static void L4drawRoom(int x, int y, int width, int height)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l4_L4checkRoom, 0, 0, 0, 4)
+#endif
 static BOOL L4checkRoom(int x, int y, int width, int height)
 {
 	int i, j;
@@ -1205,6 +1232,8 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l4_L4firstRoom, 0, 0, 0, c)
+#elif VERSION == 104
+PAD_NAMES(drlg_l4_L4firstRoom, 0, 0, 2, 2)
 #endif
 static void L4firstRoom()
 {
@@ -1286,6 +1315,9 @@ void L4SaveQuads()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l4_DRLG_L4SetRoom, 0, 0, 0, 8)
+#endif
 void DRLG_L4SetRoom(BYTE *pSetPiece, int rx1, int ry1)
 {
 	int rw, rh, i, j;
@@ -1483,6 +1515,9 @@ static void DRLG_L4FTVR(int i, int j, int x, int y, int d)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l4_DRLG_L4FloodTVal, 0, 0, 1, 8)
+#endif
 static void DRLG_L4FloodTVal()
 {
 	int i, j, xx, yy;

@@ -4,6 +4,15 @@
  * Implementation of functionality for loading and spawning towners.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(towners, 0, 0, 3, c)
+#elif VERSION == 103
+PAD_NAMES(towners, 0, 0, 3, c)
+#elif VERSION == 102
+PAD_NAMES(towners, 0, 0, 3, c)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(towners, 0, 0, 1, 4)
+#endif
 
 /** Specifies the animation frame sequence of a given NPC. */
 char AnimOrder[6][148] = {
@@ -179,6 +188,9 @@ int GetActiveTowner(int t)
 	return -1;
 }
 
+#if VERSION == 104
+PAD_NAMES(towners_SetTownerGPtrs, 0, 0, 0, e)
+#endif
 void SetTownerGPtrs(BYTE *pData, BYTE **pAnim)
 {
 	int i;
@@ -545,6 +557,9 @@ void FreeTownerGFX()
 	MemFreeDbg(pCowCels);
 }
 
+#if VERSION == 104
+PAD_NAMES(towners_TownCtrlMsg, 0, 0, 0, 8)
+#endif
 void TownCtrlMsg(int i)
 {
 	int p;
@@ -806,7 +821,10 @@ static void CowSFX(int pnum)
 			if (sgnCowMsg >= 3)
 				sgnCowMsg = 0;
 		} else {
-			CowPlaying = sgdwCowClicks == 4 ? TSFX_COW2 : TSFX_COW1;
+			if (sgdwCowClicks == 4)
+				CowPlaying = TSFX_COW2;
+			else
+				CowPlaying = TSFX_COW1;
 		}
 #endif
 		PlaySfxLoc(CowPlaying, plr[pnum]._px, plr[pnum]._py);

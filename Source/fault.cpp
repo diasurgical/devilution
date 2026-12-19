@@ -5,6 +5,10 @@
  */
 #include "all.h"
 
+#if VERSION == 104
+PAD_NAMES(fault, 0, 0, 1, 8)
+#endif
+
 #if defined(HELLFIRE) || VERSION >= 103
 static const char szUnknown[] = "*unknown*";
 
@@ -95,7 +99,7 @@ static BOOL fault_unknown_module(LPCVOID lpAddress, LPSTR lpModuleName, int iMax
 
 	ntHeader = (PIMAGE_NT_HEADERS)((DWORD)dosHeader + dosHeader->e_lfanew);
 	section = IMAGE_FIRST_SECTION(ntHeader);
-	moduleOffset = (BYTE *)lpAddress - (BYTE *)dosHeader;
+	moduleOffset = (DWORD)lpAddress - (DWORD)dosHeader;
 	for (i = 0; i < ntHeader->FileHeader.NumberOfSections; i++, section++) {
 		sectionAddress = section->VirtualAddress;
 		sectionEnd = sectionAddress + max(section->SizeOfRawData, section->Misc.VirtualSize);

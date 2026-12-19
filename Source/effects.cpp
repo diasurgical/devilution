@@ -7,6 +7,14 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(effects, 0, 0, 0, 3)
+#elif VERSION == 104
+PAD_NAMES(effects, 0, 2, 2, 6)
+#elif VERSION == 103
+PAD_NAMES(effects, 0, 0, 8, 5)
+#elif VERSION == 102
+PAD_NAMES(effects, 0, 0, 9, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(effects, 0, 0, 0, 3)
 #endif
 
 extern TSFX *sgpStreamSFX;
@@ -1378,6 +1386,9 @@ static BOOL calc_snd_position(int x, int y, int *plVolume, int *plPan)
 	return TRUE;
 }
 
+#if VERSION == 104
+PAD_NAMES(effects_PlaySFX_priv, 0, 0, 0, 8)
+#endif
 static void PlaySFX_priv(TSFX *pSFX, BOOL loc, int x, int y)
 {
 	int lPan, lVolume;

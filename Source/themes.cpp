@@ -4,6 +4,15 @@
  * Implementation of the theme room placing algorithms.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(themes, 0, 4, e, 0)
+#elif VERSION == 103
+PAD_NAMES(themes, 0, 4, c, 3)
+#elif VERSION == 102
+PAD_NAMES(themes, 0, 0, e, 3)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes, 0, 2, 8, 8)
+#endif
 
 /** Specifies the set of special theme IDs from which one will be selected at random. */
 int ThemeGood[4] = { THEME_GOATSHRINE, THEME_SHRINE, THEME_SKELROOM, THEME_LIBRARY };
@@ -103,9 +112,15 @@ BOOL TFit_Shrine(int i)
 
 BOOL TFit_Obj5(int t)
 {
+#if VERSION < 102 || VERSION >= 105
 	int r;
 	BOOL found;
 	int xp, yp, i, rs;
+#else
+	int rs;
+	BOOL found;
+	int xp, yp, i, r;
+#endif
 
 	assert((DWORD)t < MAXTHEMES);
 	xp = 0;
@@ -182,6 +197,9 @@ BOOL TFit_SkelRoom(int t)
 	return FALSE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_TFit_GoatShrine, 0, 0, e, 3)
+#endif
 BOOL TFit_GoatShrine(int t)
 {
 	int i;
@@ -219,6 +237,12 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(themes_TFit_Obj3, 0, 0, 1, c)
+#elif VERSION == 104
+PAD_NAMES(themes_TFit_Obj3, 0, 0, 1, 1)
+#elif VERSION == 103
+PAD_NAMES(themes_TFit_Obj3, 0, 0, 0, 8)
+#elif VERSION == 102
+PAD_NAMES(themes_TFit_Obj3, 0, 2, 8, 9)
 #endif
 BOOL TFit_Obj3(int t)
 {
@@ -541,6 +565,9 @@ void HoldThemeRooms()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(themes_PlaceThemeMonsts, 0, 0, 1, 2)
+#endif
 /**
  * PlaceThemeMonsts places theme monsters with the specified frequency.
  *
@@ -577,6 +604,9 @@ void PlaceThemeMonsts(int t, int f)
 	}
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(themes_Theme_Barrel, 0, 2, 3, 0)
+#endif
 /**
  * Theme_Barrel initializes the barrel theme.
  *
@@ -830,6 +860,8 @@ void Theme_Library(int t)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 6)
+#elif VERSION == 102
+PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 2)
 #endif
 /**
  * Theme_Torture initializes the torture theme.
@@ -857,6 +889,9 @@ void Theme_Torture(int t)
 	PlaceThemeMonsts(t, monstrnd[leveltype - 1]);
 }
 
+#if VERSION == 104
+PAD_NAMES(themes_Theme_BloodFountain, 0, 0, 1, c)
+#endif
 /**
  * Theme_BloodFountain initializes the blood fountain theme.
  * @param t Theme number (index into theme array).
@@ -1078,6 +1113,9 @@ void UpdateL4Trans()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(themes_CreateThemeRooms, 0, 0, 1, 6)
+#endif
 /**
  * CreateThemeRooms adds thematic elements to rooms.
  */

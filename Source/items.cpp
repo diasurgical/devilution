@@ -8,6 +8,14 @@
 PAD_NAMES(items, 0, 0, 1, 4)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(items, 0, 0, 0, 2)
+#elif VERSION == 104
+PAD_NAMES(items, 1, c, a, a)
+#elif VERSION == 103
+PAD_NAMES(items, 1, c, b, 0)
+#elif VERSION == 102
+PAD_NAMES(items, 1, c, b, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(items, 0, 1, 8, 1)
 #endif
 #ifdef __cplusplus
 extern "C" {
@@ -1242,6 +1250,9 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 	drawhpflag = TRUE;
 }
 
+#if VERSION == 104
+PAD_NAMES(items_CalcPlrScrolls, 0, 0, 0, 6)
+#endif
 void CalcPlrScrolls(int p)
 {
 	int i, j;
@@ -1445,6 +1456,9 @@ void CalcPlrInv(int p, BOOL Loadgfx)
 		RecalcStoreStats();
 }
 
+#if VERSION == 104
+PAD_NAMES(items_SetPlrHandItem, 0, 0, 0, 6)
+#endif
 void SetPlrHandItem(ItemStruct *h, int idata)
 {
 	ItemDataStruct *pAllItem;
@@ -1517,6 +1531,9 @@ void GetGoldSeed(int pnum, ItemStruct *h)
 	h->_iSeed = s;
 }
 
+#if VERSION == 104
+PAD_NAMES(items_SetPlrHandSeed, 0, 0, 1, d)
+#endif
 void SetPlrHandSeed(ItemStruct *h, int iseed)
 {
 	h->_iSeed = iseed;
@@ -1737,6 +1754,13 @@ BOOL ItemSpaceOk(int i, int j)
 	return !nSolidTable[dPiece[i][j]];
 }
 
+#if VERSION == 104
+PAD_NAMES(items_GetItemSpace, 0, 0, a, c)
+#elif VERSION == 103
+PAD_NAMES(items_GetItemSpace, 0, 0, a, f)
+#elif VERSION == 102
+PAD_NAMES(items_GetItemSpace, 0, 0, a, f)
+#endif
 BOOL GetItemSpace(int x, int y, char inum)
 {
 	int i, j, rs;
@@ -2181,6 +2205,8 @@ int PLVal(int pv, int p1, int p2, int minv, int maxv)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(items_SaveItemPower, 0, 0, 0, a)
+#elif VERSION == 104
+PAD_NAMES(items_SaveItemPower, 0, 0, 0, 2)
 #endif
 void SaveItemPower(int i, int power, int param1, int param2, int minval, int maxval, int multval)
 {
@@ -2618,6 +2644,8 @@ void SaveItemPower(int i, int power, int param1, int param2, int minval, int max
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(items_GetItemPower, 0, 0, a, e)
+#elif VERSION == 104
+PAD_NAMES(items_GetItemPower, 0, 0, 1, e)
 #endif
 void GetItemPower(int i, int minlvl, int maxlvl, int flgs, BOOL onlygood)
 {
@@ -2999,6 +3027,9 @@ int CheckUnique(int i, int lvl, int uper, BOOL recreate)
 	return idata;
 }
 
+#if VERSION == 104
+PAD_NAMES(items_GetUniqueItem, 0, 0, 1, 0)
+#endif
 void GetUniqueItem(int i, int uid)
 {
 	UniqueItemFlag[uid] = TRUE;
@@ -3026,6 +3057,9 @@ void GetUniqueItem(int i, int uid)
 	item[i]._iCreateInfo |= CF_UNIQUE;
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_SpawnUnique, 1, e, 6, 4)
+#endif
 void SpawnUnique(int uid, int x, int y)
 {
 	int ii, itype;
@@ -3201,6 +3235,9 @@ void CreateItem(int uid, int x, int y)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(items_CreateRndItem, 0, 0, 1, 0)
+#endif
 void CreateRndItem(int x, int y, BOOL onlygood, BOOL sendmsg, BOOL delta)
 {
 	int ii, idx;
@@ -3467,6 +3504,9 @@ void CornerstoneLoad(int x, int y)
 }
 #endif
 
+#if VERSION == 104
+PAD_NAMES(items_SpawnQuestItem, 0, 0, 0, 4)
+#endif
 void SpawnQuestItem(int itemid, int x, int y, int randarea, int selflag)
 {
 	BOOL failed;
@@ -3517,6 +3557,13 @@ void SpawnQuestItem(int itemid, int x, int y, int randarea, int selflag)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(items_SpawnRock, 0, 0, 1, d)
+#elif VERSION == 103
+PAD_NAMES(items_SpawnRock, 0, 0, 2, f)
+#elif VERSION == 102
+PAD_NAMES(items_SpawnRock, 0, 0, 2, f)
+#endif
 void SpawnRock()
 {
 	int i, ii;
@@ -3700,6 +3747,8 @@ void ProcessItems()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(items_FreeItemGFX, 0, 0, 0, b)
+#elif VERSION == 104
+PAD_NAMES(items_FreeItemGFX, 0, 0, 1, 4)
 #endif
 void FreeItemGFX()
 {
@@ -4495,6 +4544,9 @@ void DrawUTextBack()
 #include "asm_trans_rect.inc"
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_PrintUString, 0, 0, 4, d)
+#endif
 void PrintUString(int x, int y, BOOL cjustflag, const char *str, int col)
 {
 	int len, width, off, i, k;
@@ -4594,6 +4646,9 @@ void DrawUniqueInfo()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(items_PrintItemMisc, 0, 0, 0, c)
+#endif
 void PrintItemMisc(ItemStruct *x)
 {
 	if (x->_iMiscId == IMISC_SCROLL) {
@@ -5025,6 +5080,9 @@ void UseItem(int p, int Mid, int spl)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(items_StoreStatOk, 0, 0, 0, c)
+#endif
 BOOL StoreStatOk(ItemStruct *h)
 {
 	BOOL sf;
@@ -5135,7 +5193,7 @@ void SortSmith()
 
 void SpawnSmith(int lvl)
 {
-	int i, iCnt, idata;
+	int i, idata, iCnt;
 
 #ifdef HELLFIRE
 	ItemStruct holditem;
@@ -5328,6 +5386,9 @@ void SpawnOnePremium(int i, int plvl)
 #ifdef HELLFIRE
 void SpawnPremium(int pnum)
 #else
+#if VERSION == 104
+PAD_NAMES(items_SpawnPremium, 0, 0, 1, 4)
+#endif
 void SpawnPremium(int lvl)
 #endif
 {
@@ -5582,6 +5643,9 @@ void SpawnWitch(int lvl)
 	SortWitch();
 }
 
+#if VERSION == 104
+PAD_NAMES(items_RndBoyItem, 0, 0, 0, b)
+#endif
 int RndBoyItem(int lvl)
 {
 	int ril[512], ri, i;

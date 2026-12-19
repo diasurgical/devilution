@@ -9,6 +9,14 @@
 PAD_NAMES(player, 0, 0, 0, b)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player, 0, 0, 1, 4)
+#elif VERSION == 103
+PAD_NAMES(player, 0, 0, 9, 0)
+#elif VERSION == 102
+PAD_NAMES(player, 0, 0, 9, 9)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(player, 0, c, 9, 8)
+#elif VERSION == 104
+PAD_NAMES(player, 0, 0, 1, 6)
 #endif
 
 /** Specifies the X-coordinate delta from the player start location in Tristram. */
@@ -723,6 +731,7 @@ void SetPlrAnims(int pnum)
 		plr[pnum]._pWFrames = PlrGFXAnimLens[pc][8];
 		plr[pnum]._pDFrames = PlrGFXAnimLens[pc][4];
 		plr[pnum]._pSFrames = PlrGFXAnimLens[pc][5];
+		plr[pnum]._pSFNum = PlrGFXAnimLens[pc][10];
 	} else {
 		plr[pnum]._pNFrames = PlrGFXAnimLens[pc][0];
 		plr[pnum]._pWFrames = PlrGFXAnimLens[pc][2];
@@ -732,8 +741,8 @@ void SetPlrAnims(int pnum)
 		plr[pnum]._pDFrames = PlrGFXAnimLens[pc][4];
 		plr[pnum]._pBFrames = PlrGFXAnimLens[pc][3];
 		plr[pnum]._pAFNum = PlrGFXAnimLens[pc][9];
+		plr[pnum]._pSFNum = PlrGFXAnimLens[pc][10];
 	}
-	plr[pnum]._pSFNum = PlrGFXAnimLens[pc][10];
 
 	gn = plr[pnum]._pgfxnum & 0xF;
 	if (pc == PC_WARRIOR) {
@@ -1541,6 +1550,9 @@ BOOL PlrDirOK(int pnum, int dir)
 	return isOk;
 }
 
+#if VERSION == 103
+PAD_NAMES(player_PlrClrTrans, 0, 0, 4, 8)
+#endif
 void PlrClrTrans(int x, int y)
 {
 	int j, i;
@@ -1552,6 +1564,9 @@ void PlrClrTrans(int x, int y)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(player_PlrDoTrans, 0, 0, 1, e)
+#endif
 void PlrDoTrans(int x, int y)
 {
 	int i, j;
@@ -1571,6 +1586,9 @@ void PlrDoTrans(int x, int y)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(player_SetPlayerOld, 0, 0, 1, 5)
+#endif
 void SetPlayerOld(int pnum)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -1728,6 +1746,9 @@ void PM_ChangeOffset(int pnum)
 	PM_ChangeLightOff(pnum);
 }
 
+#if VERSION == 104
+PAD_NAMES(player_StartWalk, 0, 0, 1, d)
+#endif
 /**
  * @brief Starting a move action towards NW, N, or NE
  */
@@ -1803,6 +1824,8 @@ void StartWalk(int pnum, int xvel, int yvel, int xadd, int yadd, int EndDir, int
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_StartWalk2, 0, 0, b, 0)
+#elif VERSION == 104
+PAD_NAMES(player_StartWalk2, 0, 0, 0, 3)
 #endif
 /**
  * @brief Starting a move action towards SW, S, or SE
@@ -1887,6 +1910,9 @@ void StartWalk2(int pnum, int xvel, int yvel, int xoff, int yoff, int xadd, int 
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(player_StartWalk3, 0, 0, 0, 9)
+#endif
 /**
  * @brief Starting a move action towards W or E
  */
@@ -2014,6 +2040,9 @@ void StartRangeAttack(int pnum, int d, int cx, int cy)
 	plr[pnum]._pVar2 = cy;
 }
 
+#if VERSION == 104
+PAD_NAMES(player_StartPlrBlock, 0, 0, 1, e)
+#endif
 void StartPlrBlock(int pnum, int dir)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -2083,6 +2112,9 @@ void StartSpell(int pnum, int d, int cx, int cy)
 	plr[pnum]._pVar8 = 1;
 }
 
+#if VERSION == 104
+PAD_NAMES(player_FixPlrWalkTags, 0, 0, 0, 6)
+#endif
 void FixPlrWalkTags(int pnum)
 {
 	int pp, pn;
@@ -2112,6 +2144,8 @@ void FixPlrWalkTags(int pnum)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_RemovePlrFromMap, 0, 0, e, 6)
+#elif VERSION == 104
+PAD_NAMES(player_RemovePlrFromMap, 0, 0, 0, 6)
 #endif
 void RemovePlrFromMap(int pnum)
 {
@@ -2133,6 +2167,9 @@ void RemovePlrFromMap(int pnum)
 				dPlayer[x][y] = 0;
 }
 
+#if VERSION == 104
+PAD_NAMES(player_StartPlrHit, 0, 0, 1, c)
+#endif
 void StartPlrHit(int pnum, int dam, BOOL forcehit)
 {
 	int pd;
@@ -2197,6 +2234,9 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit)
 	SetPlayerOld(pnum);
 }
 
+#if VERSION == 104
+PAD_NAMES(player_RespawnDeadItem, 0, 0, 1, e)
+#endif
 void RespawnDeadItem(ItemStruct *itm, int x, int y)
 {
 	int ii;
@@ -2566,6 +2606,9 @@ void StripTopGold(int pnum)
 }
 
 #endif
+#if VERSION == 104
+PAD_NAMES(player_SyncPlrKill, 0, 0, 2, 9)
+#endif
 void SyncPlrKill(int pnum, int earflag)
 {
 	int i, ma;
@@ -2596,6 +2639,9 @@ void SyncPlrKill(int pnum, int earflag)
 	StartPlayerKill(pnum, earflag);
 }
 
+#if VERSION == 104
+PAD_NAMES(player_j_StartPlayerKill, 0, 0, 1, 9)
+#endif
 void j_StartPlayerKill(int pnum, int earflag)
 {
 	StartPlayerKill(pnum, earflag);
@@ -2634,6 +2680,8 @@ void RemovePlrMissiles(int pnum)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_InitLevelChange, 0, 0, 0, a)
+#elif VERSION == 104
+PAD_NAMES(player_InitLevelChange, 0, 0, 0, 2)
 #endif
 void InitLevelChange(int pnum)
 {
@@ -2660,6 +2708,9 @@ void InitLevelChange(int pnum)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(player_StartNewLvl, 0, 0, 0, 2)
+#endif
 void StartNewLvl(int pnum, int fom, int lvl)
 {
 	InitLevelChange(pnum);
@@ -2748,6 +2799,9 @@ void StartWarpLvl(int pnum, int pidx)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(player_PM_DoStand, 0, 0, 2, 4)
+#endif
 BOOL PM_DoStand(int pnum)
 {
 	return FALSE;
@@ -2830,6 +2884,8 @@ BOOL PM_DoWalk(int pnum)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_PM_DoWalk2, 0, 0, 7, c)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_PM_DoWalk2, 0, 0, 4, 8)
 #endif
 /**
  * @brief Movement towards SW, S, and SE
@@ -2978,6 +3034,9 @@ BOOL PM_DoWalk3(int pnum)
 	return rv;
 }
 
+#if VERSION == 104
+PAD_NAMES(player_WeaponDur, 0, 0, 0, 3)
+#endif
 BOOL WeaponDur(int pnum, int durrnd)
 {
 	if (pnum != myplr) {
@@ -3362,6 +3421,13 @@ BOOL PlrHitMonst(int pnum, int m)
 	return rv;
 }
 
+#if VERSION == 104
+PAD_NAMES(player_PlrHitPlr, 0, 0, 0, 6)
+#elif VERSION == 103
+PAD_NAMES(player_PlrHitPlr, 0, 0, e, 0)
+#elif VERSION == 102
+PAD_NAMES(player_PlrHitPlr, 0, 0, 0, 1)
+#endif
 BOOL PlrHitPlr(int pnum, char p)
 {
 	BOOL rv;
@@ -3604,6 +3670,11 @@ BOOL PM_DoAttack(int pnum)
 	}
 }
 
+#if VERSION == 103
+PAD_NAMES(player_PM_DoRangeAttack, 0, 2, 6, f)
+#elif VERSION == 102
+PAD_NAMES(player_PM_DoRangeAttack, 0, 0, b, 0)
+#endif
 BOOL PM_DoRangeAttack(int pnum)
 {
 #ifdef HELLFIRE
@@ -3918,6 +3989,9 @@ static void ArmorDur(int pnum)
 	CalcPlrInv(pnum, TRUE);
 }
 
+#if VERSION == 104
+PAD_NAMES(player_PM_DoGotHit, 0, 0, 1, a)
+#endif
 BOOL PM_DoGotHit(int pnum)
 {
 	int frame;
@@ -4572,6 +4646,9 @@ void ProcessPlayers()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(player_ClrPlrPath, 0, 0, 0, 8)
+#endif
 void ClrPlrPath(int pnum)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -4705,6 +4782,9 @@ void MakePlrPath(int pnum, int xx, int yy, BOOL endspace)
 	plr[pnum].walkpath[path] = WALK_NONE;
 }
 
+#if VERSION == 104
+PAD_NAMES(player_CheckPlrSpell, 0, 0, 1, 9)
+#endif
 void CheckPlrSpell()
 {
 	BOOL addflag = FALSE;
@@ -5095,6 +5175,9 @@ void ModifyPlrStr(int p, int l)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(player_ModifyPlrMag, 0, 0, 0, 4)
+#endif
 void ModifyPlrMag(int p, int l)
 {
 	int max;
@@ -5165,6 +5248,8 @@ void ModifyPlrDex(int p, int l)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_ModifyPlrVit, 0, 0, 1, e)
+#elif VERSION == 104
+PAD_NAMES(player_ModifyPlrVit, 0, 0, 1, b)
 #endif
 void ModifyPlrVit(int p, int l)
 {

@@ -6,6 +6,14 @@
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(trigs, 0, 0, 1, b)
+#elif VERSION == 104
+PAD_NAMES(trigs, 0, 6, c, 4)
+#elif VERSION == 103
+PAD_NAMES(trigs, 0, 6, c, 4)
+#elif VERSION == 102
+PAD_NAMES(trigs, 0, 6, c, 4)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(trigs, 0, 0, 2, c)
 #endif
 
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the cathedral from town. */
@@ -367,6 +375,8 @@ void InitL4Triggers()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(trigs_InitSKingTriggers, 0, 0, 1, 8)
+#elif VERSION == 104
+PAD_NAMES(trigs_InitSKingTriggers, 0, 0, 0, 1)
 #endif
 void InitSKingTriggers()
 {

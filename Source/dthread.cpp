@@ -6,6 +6,10 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
+#if VERSION == 104
+PAD_NAMES(dthread, 0, 0, 0, 1)
+#endif
+
 static CCritSect sgMemCrit;
 static unsigned int glpDThreadId ZERO;
 static TMegaPkt *sgpDataQueue ZERO; /* may not be right struct */

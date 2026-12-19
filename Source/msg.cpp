@@ -8,6 +8,14 @@
 #include "../DiabloUI/diabloui.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(msg, 0, f, 3, 6)
+#elif VERSION == 104
+PAD_NAMES(msg, 0, 0, 0, d)
+#elif VERSION == 103
+PAD_NAMES(msg, 0, 0, 0, 8)
+#elif VERSION == 102
+PAD_NAMES(msg, 0, 0, b, d)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg, 0, 0, 0, 4)
 #endif
 
 static DWORD sgdwOwnerWait;
@@ -236,6 +244,10 @@ static BYTE *DeltaExportItem(BYTE *dst, TCmdPItem *src)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(msg_DeltaImportItem, 0, 0, 1, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_DeltaImportItem, 0, 0, 0, c)
+#elif VERSION == 104
+PAD_NAMES(msg_DeltaImportItem, 0, 0, 0, 1)
 #endif
 static BYTE *DeltaImportItem(BYTE *src, TCmdPItem *dst)
 {
@@ -340,6 +352,9 @@ static BYTE *DeltaExportJunk(BYTE *dst)
 	return dst;
 }
 
+#if VERSION == 102
+PAD_NAMES(msg_DeltaImportJunk, 0, 0, 6, 2)
+#endif
 static void DeltaImportJunk(BYTE *src)
 {
 	int i, q;
@@ -417,6 +432,8 @@ void DeltaExportData(int pnum)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(msg_DeltaImportData, 0, 0, 0, d)
+#elif VERSION == 104
+PAD_NAMES(msg_DeltaImportData, 0, 0, 0, c)
 #endif
 static void DeltaImportData(BYTE cmd, DWORD recv_offset)
 {
@@ -566,6 +583,11 @@ void delta_sync_golem(TCmdGolem *pG, int pnum, BYTE bLevel)
 	pD->_mhitpoints = pG->_mhitpoints;
 }
 
+#if VERSION == 103
+PAD_NAMES(msg_delta_leave_sync, 0, 0, 7, 7)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(msg_delta_leave_sync, 0, 0, 0, 1)
+#endif
 void delta_leave_sync(BYTE bLevel)
 {
 	if (gbMaxPlayers == 1)
@@ -673,6 +695,9 @@ static BOOL delta_get_item(TCmdGItem *pI, BYTE bLevel)
 	return TRUE;
 }
 
+#if VERSION == 104
+PAD_NAMES(msg_delta_put_item, 0, 0, 0, e)
+#endif
 static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 {
 	int i;
@@ -716,6 +741,8 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(msg_delta_portal_inited, 0, 0, 1, 0)
+#elif VERSION == 104
+PAD_NAMES(msg_delta_portal_inited, 0, 0, 0, 9)
 #endif
 BOOL delta_portal_inited(int i)
 {
@@ -1120,9 +1147,9 @@ void NetSendCmdGItem(BOOL bHiPri, BYTE bCmd, BYTE mast, BYTE pnum, BYTE ii)
 	cmd.bPnum = pnum;
 	cmd.bMaster = mast;
 #if defined(HELLFIRE) || VERSION >= 102
+	cmd.dwTime = 0;
 	cmd.bLevel = currlevel;
 	cmd.bCursitem = ii;
-	cmd.dwTime = 0;
 #else
 	cmd.dwTime = 0;
 	cmd.bCursitem = ii;
@@ -1453,6 +1480,9 @@ static void check_update_plr(int pnum)
 }
 
 #if defined(HELLFIRE) || VERSION >= 103
+#if VERSION == 104
+PAD_NAMES(msg_msg_errorf, 0, 0, 0, 5)
+#endif
 static void __cdecl msg_errorf(const char *pszFmt, ...)
 {
 	static DWORD msg_err_timer ZERO;
@@ -2915,6 +2945,9 @@ static DWORD On_PUTITEM(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
+#if VERSION == 104
+PAD_NAMES(msg_On_SYNCPUTITEM, 0, 0, 1, b)
+#endif
 static DWORD On_SYNCPUTITEM(TCmd *pCmd, int pnum)
 {
 	TCmdPItem *p = (TCmdPItem *)pCmd;
@@ -3430,6 +3463,9 @@ static DWORD On_MONSTDAMAGE(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
+#if VERSION == 104
+PAD_NAMES(msg_On_PLRDEAD, 0, 0, 0, 3)
+#endif
 static DWORD On_PLRDEAD(TCmd *pCmd, int pnum)
 {
 	TCmdParam1 *p = (TCmdParam1 *)pCmd;
@@ -3565,6 +3601,9 @@ static DWORD On_DELPLRITEMS(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
+#if VERSION == 104
+PAD_NAMES(msg_On_PLRLEVEL, 0, 0, 1, e)
+#endif
 static DWORD On_PLRLEVEL(TCmd *pCmd, int pnum)
 {
 	TCmdParam1 *p = (TCmdParam1 *)pCmd;
@@ -3649,6 +3688,9 @@ static DWORD On_PLAYER_JOINLEVEL(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
+#if VERSION == 104
+PAD_NAMES(msg_On_ACTIVATEPORTAL, 0, 0, 1, 4)
+#endif
 static DWORD On_ACTIVATEPORTAL(TCmd *pCmd, int pnum)
 {
 	TCmdLocParam3 *p = (TCmdLocParam3 *)pCmd;
@@ -3680,6 +3722,9 @@ static DWORD On_ACTIVATEPORTAL(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
+#if VERSION == 104
+PAD_NAMES(msg_On_DEACTIVATEPORTAL, 0, 0, 0, d)
+#endif
 static DWORD On_DEACTIVATEPORTAL(TCmd *pCmd, int pnum)
 {
 	if (gbBufferMsgs == 1)

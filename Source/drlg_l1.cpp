@@ -6,6 +6,12 @@
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l1, 0, 0, 0, 2)
+#elif VERSION == 104
+PAD_NAMES(drlg_l1, 0, a, 1, 9)
+#elif VERSION == 103
+PAD_NAMES(drlg_l1, 0, a, 1, c)
+#elif VERSION == 102
+PAD_NAMES(drlg_l1, 0, a, 1, c)
 #endif
 
 extern const BYTE BSTYPES[206];
@@ -1257,6 +1263,15 @@ void DRLG_Init_Globals()
 	FillMemory(dLight, sizeof(dLight), c);
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, c, b)
+#elif VERSION == 103
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, d, 0)
+#elif VERSION == 102
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, c, d, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_DRLG_InitL1Vals, 0, 0, 9, 0)
+#endif
 static void DRLG_InitL1Vals()
 {
 	int i, j, pc;
@@ -1404,6 +1419,8 @@ void LoadPreL1Dungeon(const char *sFileName, int vx, int vy)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l1_InitL5Dungeon, 0, 0, 0, 7)
+#elif VERSION == 104
+PAD_NAMES(drlg_l1_InitL5Dungeon, 0, 0, 0, 4)
 #endif
 static void InitL5Dungeon()
 {
@@ -1530,6 +1547,15 @@ static void L5roomGen(int x, int y, int w, int h, int dir)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
+#elif VERSION == 103
+PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
+#elif VERSION == 102
+PAD_NAMES(drlg_l1_L5firstRoom, 1, 8, e, 8)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l1_L5firstRoom, 0, 6, 0, 8)
+#endif
 static void L5firstRoom()
 {
 	int ys, y, ye, xs, xe, x;
@@ -1674,6 +1700,9 @@ static void L5makeDmt()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l1_L5HWallOk, 0, 0, 1, e)
+#endif
 static int L5HWallOk(int i, int j)
 {
 	int x;
@@ -1944,6 +1973,9 @@ static void DRLG_L5GHall(int x1, int y1, int x2, int y2)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l1_L5tileFix, 0, 0, 1, e)
+#endif
 static void L5tileFix()
 {
 	int i, j;
@@ -2114,6 +2146,8 @@ static void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l1_DRLG_L5Subs, 0, 0, 1, 5)
+#elif VERSION == 104
+PAD_NAMES(drlg_l1_DRLG_L5Subs, 0, 0, 1, 6)
 #endif
 static void DRLG_L5Subs()
 {
@@ -2522,6 +2556,9 @@ static void DRLG_L5FTVR(int i, int j, int x, int y, int d)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(drlg_l1_DRLG_L5FloodTVal, 0, 0, 0, b)
+#endif
 static void DRLG_L5FloodTVal()
 {
 	int xx, yy, i, j;
@@ -2658,6 +2695,8 @@ static void DRLG_L5CornerFix()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l1_DRLG_L5, 0, 0, 0, 8)
+#elif VERSION == 104
+PAD_NAMES(drlg_l1_DRLG_L5, 0, 0, 0, 4)
 #endif
 static void DRLG_L5(int entry)
 {

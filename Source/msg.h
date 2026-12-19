@@ -10,6 +10,9 @@
 // 1.00's names (their place in the .bss order)
 #define dwRecCount gnRecCount
 #define sbLastCmd SBLastCmd
+#endif
+#if !defined(SPAWN) && VERSION == 100
+// 1.00's names (their place in the .bss order)
 #define sgJunk sgJunK
 #define sgpMegaPkt smegapkts
 #endif

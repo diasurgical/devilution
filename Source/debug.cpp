@@ -4,6 +4,15 @@
  * Implementation of debug functions.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(debug, 0, 0, 0, 7)
+#elif VERSION == 103
+PAD_NAMES(debug, 0, 0, 0, 7)
+#elif VERSION == 102
+PAD_NAMES(debug, 0, 0, 0, 7)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(debug, 0, 0, 0, 4)
+#endif
 
 #if VERSION < 102
 /** unused */

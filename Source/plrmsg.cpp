@@ -6,6 +6,14 @@
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(plrmsg, 0, 0, 0, 2)
+#elif VERSION == 104
+PAD_NAMES(plrmsg, 0, 0, 0, 1)
+#elif VERSION == 103
+PAD_NAMES(plrmsg, 0, 0, 0, 1)
+#elif VERSION == 102
+PAD_NAMES(plrmsg, 0, 0, 0, 1)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(plrmsg, 0, 0, 9, 5)
 #endif
 
 static BYTE plr_msg_slot ZERO;
