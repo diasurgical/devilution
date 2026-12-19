@@ -971,12 +971,13 @@ BOOL GoldAutoPlace(int pnum)
 		for (int i = 0; i < plr[pnum]._pNumInv && !done; i++) {
 			if (plr[pnum].InvList[i]._itype == ITYPE_GOLD && plr[pnum].InvList[i]._ivalue < GOLD_MAX_LIMIT) {
 				int unused3;
+				int gold = plr[pnum].InvList[i]._ivalue + plr[pnum].HoldItem._ivalue;
 
 				if (plr[pnum].HoldItem._ivalue + plr[pnum].InvList[i]._ivalue <= GOLD_MAX_LIMIT) {
-					plr[pnum].InvList[i]._ivalue = plr[pnum].HoldItem._ivalue + plr[pnum].InvList[i]._ivalue;
-					if (plr[pnum].InvList[i]._ivalue >= GOLD_MEDIUM_LIMIT)
+					plr[pnum].InvList[i]._ivalue = gold;
+					if (gold >= GOLD_MEDIUM_LIMIT)
 						plr[pnum].InvList[i]._iCurs = ICURS_GOLD_LARGE;
-					else if (plr[pnum].InvList[i]._ivalue <= GOLD_SMALL_LIMIT)
+					else if (gold <= GOLD_SMALL_LIMIT)
 						plr[pnum].InvList[i]._iCurs = ICURS_GOLD_SMALL;
 					else
 						plr[pnum].InvList[i]._iCurs = ICURS_GOLD_MEDIUM;
@@ -1086,7 +1087,7 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(inv_CheckInvPaste, 0, 0, 8, 0)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_CheckInvPaste, 0, 0, 6, 0)
+PAD_NAMES(inv_CheckInvPaste, 0, 0, 5, f)
 #endif
 void CheckInvPaste(int pnum, int mx, int my)
 {

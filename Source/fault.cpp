@@ -95,7 +95,7 @@ static BOOL fault_unknown_module(LPCVOID lpAddress, LPSTR lpModuleName, int iMax
 
 	ntHeader = (PIMAGE_NT_HEADERS)((DWORD)dosHeader + dosHeader->e_lfanew);
 	section = IMAGE_FIRST_SECTION(ntHeader);
-	moduleOffset = (BYTE *)lpAddress - (BYTE *)dosHeader;
+	moduleOffset = (DWORD)lpAddress - (DWORD)dosHeader;
 	for (i = 0; i < ntHeader->FileHeader.NumberOfSections; i++, section++) {
 		sectionAddress = section->VirtualAddress;
 		sectionEnd = sectionAddress + max(section->SizeOfRawData, section->Misc.VirtualSize);
