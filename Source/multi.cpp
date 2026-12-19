@@ -1235,8 +1235,6 @@ BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info,
 
 void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 {
-	const char *szEvent;
-
 	if (myplr == pnum) {
 		return;
 	}
@@ -1276,12 +1274,7 @@ void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 #if VERSION < 103
 	EventPlrMsg("Player '%s' (level %d) is already in the game", plr[pnum]._pName, plr[pnum]._pLevel);
 #else
-	if (sgbGameJoiner[pnum] != FALSE) {
-		szEvent = "Player '%s' (level %d) just joined the game";
-	} else {
-		szEvent = "Player '%s' (level %d) is already in the game";
-	}
-	EventPlrMsg(szEvent, plr[pnum]._pName, plr[pnum]._pLevel);
+	EventPlrMsg(sgbGameJoiner[pnum] != FALSE ? "Player '%s' (level %d) just joined the game" : "Player '%s' (level %d) is already in the game", plr[pnum]._pName, plr[pnum]._pLevel);
 #endif
 
 	LoadPlrGFX(pnum, PFILE_STAND);

@@ -812,7 +812,10 @@ static void CowSFX(int pnum)
 			if (sgnCowMsg >= 3)
 				sgnCowMsg = 0;
 		} else {
-			CowPlaying = sgdwCowClicks == 4 ? TSFX_COW2 : TSFX_COW1;
+			if (sgdwCowClicks == 4)
+				CowPlaying = TSFX_COW2;
+			else
+				CowPlaying = TSFX_COW1;
 		}
 #endif
 		PlaySfxLoc(CowPlaying, plr[pnum]._px, plr[pnum]._py);

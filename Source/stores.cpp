@@ -2344,9 +2344,9 @@ void S_SSellEnter()
 		stextsel = 16;
 	} else {
 		stextlhold = stextsel;
-		idx = stextsval + ((stextsel - stextup) >> 2);
 		stextshold = STORE_SSELL;
 		stextvhold = stextsval;
+		idx = stextsval + ((stextsel - stextup) >> 2);
 		plr[myplr].HoldItem = storehold[idx];
 
 		if (StoreGoldFit(idx))
@@ -2508,9 +2508,9 @@ void S_WSellEnter()
 		stextsel = 16;
 	} else {
 		stextlhold = stextsel;
-		idx = stextsval + ((stextsel - stextup) >> 2);
 		stextshold = STORE_WSELL;
 		stextvhold = stextsval;
+		idx = stextsval + ((stextsel - stextup) >> 2);
 		plr[myplr].HoldItem = storehold[idx];
 		if (StoreGoldFit(idx))
 			StartStore(STORE_CONFIRM);
