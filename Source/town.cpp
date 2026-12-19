@@ -7,7 +7,7 @@
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(town, 0, 0, 0, 1)
 #elif VERSION == 104
-PAD_NAMES(town, 0, 5, a, d)
+PAD_NAMES(town, 0, 5, a, c)
 #elif VERSION == 103
 PAD_NAMES(town, 0, 5, a, 9)
 #elif VERSION == 102

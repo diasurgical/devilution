@@ -18,7 +18,7 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 | Spawn 1.00 | 1186 / 1637 | 304 | 147 | |
 | 1.02 | 1216 / 1778 | 345 | 217 | |
 | 1.03 | 1328 / 1854 | 331 | 195 | |
-| 1.04 | 1447 / 1852 | 243 | 162 | 1128 / 1181, 1111 / 1126 |
+| 1.04 | 1463 / 1852 | 246 | 143 | 1128 / 1181, 1111 / 1126 |
 
 (branch `build_104` with master `bfe7fb2f` merged, 2026-12-19; rerun the tools for current numbers)
 
@@ -27,6 +27,29 @@ have not been retuned for the merged source. 1.04's were (1362 -> 1447).
 
 None of them is byte-identical yet. 1.00 and 1.04 have their link order, import tables, resources and timestamps
 (`PE_TIMESTAMP=1`) right, so once every function and global matches, the release build should be the retail exe.
+
+## Don't tune by hand: start with `classify.py`
+
+Most functions that don't match are right already. VC4.2 picks registers and operand order by how many names were
+declared before, so a function can differ from retail although its source is the original's, and the padding
+(`PAD_NAMES`, `PAD_PRE`) only stands in for names the original headers had. Time spent on those by hand is wasted.
+
+    tools/match/build.sh 104 /tmp/m/b104
+    tools/match/classify.py 104 /tmp/m/b104 --json /tmp/m/c104.json     # about 5 minutes
+    tools/match/showdiff.py 104 /tmp/m/c104.json FUNC...                # the difference without the noise
+
+It sorts the failing functions into **state** (some padding gives retail's code: the source is right, leave it),
+**order** (the right instructions, another order) and **code** (other instructions). Work on "code", smallest first.
+When several functions in "order" or "code" show the same swap (`a + b` for `b + a`, the operands of a `cmp`), look for
+one shared cause in the headers before touching their source, as with `plr`:
+
+- **`plr`'s place among the header names** (1.04). In 1.02-1.04 `plr` is a pointer, and retail computes `plr + offset`
+  where we had `offset + plr`. The files disagree on where `plr` was declared: the ones in `PLR_LATE_104` (MakefileVC)
+  need it later than the rest, probably because every original file included its headers in an order of its own.
+  Setting that per file matched about 35 functions without a source change. 1.02 and 1.03 have the same pointer and
+  have not been tried. The same may hold for other header globals (`myplr`, `monster`, `missile`, `object`).
+- A padding line before a file's first `#include` changes 1.09b's and Hellfire 1.01's code. Put per-file settings in
+  MakefileVC.
 
 ## What is established
 
@@ -73,6 +96,8 @@ through `TOOLCHAIN` (the riivaaja bundle, default `~/Downloads/toolchain`). Scra
 | `pads.py get/set/shift VER` | Read or change the `PAD_NAMES` counts of one version (CRLF-safe; touches only that version's branch). |
 | `padsweep.py VER FROM TO [--apply]` | Full builds with every count shifted by each d, best d per object. |
 | `declsearch.py FUNC... [--vers ...] [--apply]` | Pairwise-swap search of a function's leading local declarations, single-file compiles scored against every version's retail. |
+| `classify.py VER BUILD [--json FILE]` | Sorts the failing functions into right source (state), order and real code differences. |
+| `showdiff.py VER JSON FUNC...` | A function's difference from retail at the padding that comes closest. |
 | `variant.py FUNC VARIANTS.py [--apply NAME]` | Hand-written source variants of one function (text replacements), each compiled for all versions and scored against retail. |
 
 A typical loop:
@@ -105,6 +130,9 @@ release builds with retail (`build.sh 109b`, `build.sh hf101`, `cmp`).
 - `make clean` deletes `vc42lib/` and `vc5lib/`, which hold two tracked `.def` files: restore them with git.
 
 ## Search log
+
+- `classify.py` on 2026-12-19: 1.04 has 253 functions with the right source, 78 in another order and 57 real
+  differences; 1.00 has 15, 21 and 10.
 
 So nobody repeats work:
 

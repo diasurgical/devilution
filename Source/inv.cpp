@@ -10,7 +10,7 @@ int zzinv_pre_0(int); int zzinv_pre_1(int); int zzinv_pre_2(int); int zzinv_pre_
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(inv, 0, 0, 0, b)
 #elif VERSION == 104
-PAD_NAMES(inv, 0, 6, e, 9)
+PAD_NAMES(inv, 0, 6, e, 4)
 #elif VERSION == 103
 PAD_NAMES(inv, 0, 6, f, 0)
 #elif VERSION == 102

@@ -28,6 +28,12 @@ from common import PE, REPO, TOOLCHAIN, WORK, coff_functions, retail, score_obje
 DECL = re.compile(r'^\t((?:const |unsigned |signed |struct )*[A-Za-z_]\w*)\s+([^;=(){}]+);\s*(//.*)?$')
 
 
+def plr_late():
+    """The files MakefileVC compiles with PLR_LATE for 1.04 (PLR_LATE_104)."""
+    m = re.search(r'^PLR_LATE_104 = (.*)$', open(REPO + '/MakefileVC', errors='replace').read(), re.M)
+    return m.group(1).split() if m else []
+
+
 def compile_one(tree, cpp, obj, ver):
     """Compile Source/<cpp> of tree alone, with MakefileVC's VC4.2 flags for ver, to obj."""
     inc = TOOLCHAIN + '/toolchain/MSDEV42/INCLUDE'
@@ -37,6 +43,8 @@ def compile_one(tree, cpp, obj, ver):
             '/YX', '/G5', '/Zi', '/GX', '/D__forceinline=__inline', '/D', 'VERSION=' + ver.rstrip('s')]
     if ver.endswith('s'):
         args += ['/D', 'SPAWN']
+    if ver == '104' and cpp[:-4] in plr_late():
+        args += ['/D', 'PLR_LATE']
     if os.path.exists(obj):
         os.remove(obj)
     subprocess.run(args + ['/Fo' + obj, 'Source/' + cpp], cwd=tree, env=env, capture_output=True)

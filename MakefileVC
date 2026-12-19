@@ -470,6 +470,7 @@ PADPRE_player = /D "PAD_PRE=58"
 PADPRE_town = /D "PAD_PRE=192"
 PADPRE_track = /D "PAD_PRE=60"
 # pads.py end
+PLR_LATE_104 = control gamemenu interfac inv missiles multi spells town
 main_files:
 ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
 	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PADPRE_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
@@ -481,6 +482,11 @@ ifneq ($(HELLFIRE),1)
 	$(CL) $(CFLAGS) /FoSource/ Source/appfat.cpp
 # 1.09b: loadsave.obj has no function-level linking: /O1 without /Gy (its identical WLoad/ILoad were not folded)
 	$(CL) $(subst /O1,/Og /Os /Oy /Ob1 /Gs /Gf,$(CFLAGS)) /FoSource/ Source/loadsave.cpp
+endif
+ifeq ($(VERSION)$(HELLFIRE),104)
+# 1.04: these files have plr later among the names before theirs than the others do (PLR_LATE, player.h). Not a #define
+# in the files: a line before their #include changes 1.09b's and Hellfire 1.01's code
+	$(foreach f,$(PLR_LATE_104),$(CL) $(CFLAGS) /D "PLR_LATE" /FoSource/ Source/$(f).cpp &&) true
 endif
 ifeq ($(VERSION),105)
 # 1.05: engine.obj was compiled without auto-inlining (random_ calls GetRndSeed, the Cel functions their blitters)

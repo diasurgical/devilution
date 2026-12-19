@@ -12,6 +12,9 @@ PAD_NAMES(player_myplr, 0, 0, 0, 8)
 extern int myplr;
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_plr, 0, 0, 0, b)
+#elif defined(PLR_LATE)
+// 1.04's files saw plr in different places (MakefileVC): it decides plr + offset or offset + plr
+PAD_NAMES(player_plr, 0, 0, 0, b)
 #endif
 #if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
 extern PlayerStruct *plr;
@@ -20,6 +23,8 @@ extern PlayerStruct plr[MAX_PLRS];
 #endif
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_deathflag, 0, 0, 1, 0)
+#elif defined(PLR_LATE)
+PAD_NAMES(player_deathflag, 0, 0, 1, 7)
 #endif
 extern BOOL deathflag;
 
