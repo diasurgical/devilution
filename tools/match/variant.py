@@ -28,12 +28,18 @@ def defining_file(fn):
     sys.exit('definition of %s not found' % fn)
 
 
-def apply_reps(text, reps):
+def apply_reps(text, reps, fn=None):
+    """Apply (old, new) pairs, each of which has to occur once: in the file, or else in the function fn."""
     for old, new in reps:
         old, new = old.replace('\n', '\r\n'), new.replace('\n', '\r\n')
-        if text.count(old) != 1:
-            raise ValueError('%d occurrences of %r' % (text.count(old), old[:60]))
-        text = text.replace(old, new)
+        a, b = 0, len(text)
+        if fn and text.count(old) > 1:
+            m = re.search(r'^(static )?[A-Za-z_][\w \*]*[\s\*]%s\([^;{]*\{.*?^\}' % re.escape(fn), text, re.M | re.S)
+            if m:
+                a, b = m.span()
+        if text.count(old, a, b) != 1:
+            raise ValueError('%d occurrences of %r' % (text.count(old, a, b), old[:60]))
+        text = text[:a] + text[a:b].replace(old, new) + text[b:]
     return text
 
 
@@ -68,7 +74,7 @@ def main():
     print('%-32s %s' % (a.func + ' (' + cpp + ')', '  '.join('%6s' % v for v, _, _ in vers)))
     for name, reps in V.items():
         try:
-            text = apply_reps(orig, reps)
+            text = apply_reps(orig, reps, a.func)
         except ValueError as e:
             print('%-32s %s' % (name, e))
             continue
@@ -80,7 +86,7 @@ def main():
             sc.append('%6d' % score_object_function(f, pe, addr, size) if f else ' error')
         print('%-32s %s' % (name, '  '.join(sc)), flush=True)
     if a.apply:
-        open(REPO + '/Source/' + cpp, 'wb').write(apply_reps(orig, V[a.apply]).encode('latin-1'))
+        open(REPO + '/Source/' + cpp, 'wb').write(apply_reps(orig, V[a.apply], a.func).encode('latin-1'))
         print('applied', a.apply)
 
 

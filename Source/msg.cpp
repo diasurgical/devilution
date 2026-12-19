@@ -1138,9 +1138,9 @@ void NetSendCmdGItem(BOOL bHiPri, BYTE bCmd, BYTE mast, BYTE pnum, BYTE ii)
 	cmd.bPnum = pnum;
 	cmd.bMaster = mast;
 #if defined(HELLFIRE) || VERSION >= 102
+	cmd.dwTime = 0;
 	cmd.bLevel = currlevel;
 	cmd.bCursitem = ii;
-	cmd.dwTime = 0;
 #else
 	cmd.dwTime = 0;
 	cmd.bCursitem = ii;

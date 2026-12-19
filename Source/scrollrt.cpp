@@ -720,7 +720,7 @@ static void DrawPlayer(int pnum, int x, int y, int px, int py, BYTE *pCelBuff, i
 #endif
 		} else {
 			l = nLVal;
-#if VERSION == 100
+#if VERSION < 105
 			if (nLVal >= 5)
 				nLVal -= 5;
 			else
@@ -839,7 +839,7 @@ static void DrawClippedPlayer(int pnum, int x, int y, int px, int py, BYTE *pCel
 #endif
 		} else {
 			l = nLVal;
-#if VERSION == 100
+#if VERSION < 105
 			if (nLVal >= 5)
 				nLVal -= 5;
 			else
@@ -884,7 +884,7 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 	BYTE *pCelBuff;
 	DWORD *pFrameTable;
 
-#if VERSION == 100
+#if VERSION < 105
 	DrawPlrProc = clipped ? DrawClippedPlayer : DrawPlayer;
 #else
 	if (clipped)

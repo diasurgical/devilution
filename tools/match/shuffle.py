@@ -15,6 +15,11 @@ where a source difference is likely; the closest variant of each is kept (--json
 
 tests source ideas the same way: V.py defines V = {name: [(old, new), ...]} as for variant.py, every idea is compiled
 with random placements, and its closest result per version is printed. 0 proves the idea.
+
+    shuffle.py VER --guards FUNC [--tries 12]
+
+tries every version condition (#if ... VERSION ...) inside the function the other way round for VER: finds branches
+that were given to the wrong versions.
 """
 import argparse
 import concurrent.futures as cf
@@ -70,16 +75,23 @@ def copy_tree(t):
 
 def variants(a):
     from variant import apply_reps, defining_file
-    fn, ns = a.classify, {}
-    exec(open(a.variants).read(), ns)
+    fn, ns = a.classify, {'V': {}}
     cpp = defining_file(fn)
     orig = open(REPO + '/Source/' + cpp, 'rb').read().decode('latin-1')
+    if a.variants:
+        exec(open(a.variants).read(), ns)
     V = {'(current)': orig}
     for k, reps in ns['V'].items():
         try:
-            V[k] = apply_reps(orig, reps)
+            V[k] = apply_reps(orig, reps, fn)
         except ValueError as e:
             print('%-34s %s' % (k, e))
+    if a.guards:
+        m = re.search(r'^(static )?[A-Za-z_][\w \*]*[\s\*]%s\([^;{]*\{.*?^\}' % re.escape(fn), orig, re.M | re.S)
+        for g in re.finditer(r'^#(if|elif) (.*VERSION.*?)\r$', m.group(0), re.M):
+            i = m.start() + g.start()
+            V['line %d: %s' % (orig.count('\n', 0, i) + 1, g.group(2)[:22])] = '%s#%s (%s) != (VERSION == %s)%s' % (
+                orig[:i], g.group(1), g.group(2), a.ver.rstrip('s'), orig[m.start() + g.end(2):])
     root = '%s/variants_%s' % (WORK, fn)
     shutil.rmtree(root, ignore_errors=True)
     trees = ['%s/%d' % (root, k) for k in range(a.jobs)]
@@ -136,8 +148,9 @@ def main():
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--json')
     ap.add_argument('--variants')
+    ap.add_argument('--guards', action='store_true')
     a = ap.parse_args()
-    if a.variants:
+    if a.variants or a.guards:
         return variants(a)
     info = json.load(open(a.classify))
     todo = {}
