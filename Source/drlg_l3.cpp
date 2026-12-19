@@ -2329,7 +2329,7 @@ void FixL3HallofHeroes()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l3_DRLG_L3LockRec, 0, 0, 2, 3)
+PAD_NAMES(drlg_l3_DRLG_L3LockRec, 0, 0, 0, 3)
 #endif
 void DRLG_L3LockRec(int x, int y)
 {
@@ -2345,6 +2345,9 @@ void DRLG_L3LockRec(int x, int y)
 	DRLG_L3LockRec(x + 1, y);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3Lockout, 0, 0, 0, e)
+#endif
 BOOL DRLG_L3Lockout()
 {
 	int i, j, t, fx, fy;
@@ -2369,6 +2372,9 @@ BOOL DRLG_L3Lockout()
 	return t == lockoutcnt;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3, 0, 0, 0, f)
+#endif
 static void DRLG_L3(int entry)
 {
 	BOOL genok;
@@ -2434,9 +2440,9 @@ static void DRLG_L3(int entry)
 							genok = DRLG_L3PlaceMiniSet(L6DOWN, 1, 1, -1, -1, FALSE, 1);
 					}
 #endif
-					if (!genok && currlevel == 9) {
-						genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, FALSE, 6);
-					}
+				}
+				if (!genok && currlevel == 9) {
+					genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, FALSE, 6);
 				}
 			} else if (entry == ENTRY_PREV) {
 #ifdef HELLFIRE
@@ -2467,9 +2473,9 @@ static void DRLG_L3(int entry)
 						}
 					}
 #endif
-					if (!genok && currlevel == 9) {
-						genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, FALSE, 6);
-					}
+				}
+				if (!genok && currlevel == 9) {
+					genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, FALSE, 6);
 				}
 			} else {
 #ifdef HELLFIRE
@@ -2495,9 +2501,9 @@ static void DRLG_L3(int entry)
 							genok = DRLG_L3PlaceMiniSet(L6DOWN, 1, 1, -1, -1, FALSE, 1);
 					}
 #endif
-					if (!genok && currlevel == 9) {
-						genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, TRUE, 6);
-					}
+				}
+				if (!genok && currlevel == 9) {
+					genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, TRUE, 6);
 				}
 			}
 			if (!genok && QuestStatus(Q_ANVIL)) {
@@ -2667,6 +2673,9 @@ static void DRLG_L3(int entry)
 	DRLG_Init_Globals();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3Pass3, 0, 0, 0, 3)
+#endif
 static void DRLG_L3Pass3()
 {
 	int i, j, xx, yy;

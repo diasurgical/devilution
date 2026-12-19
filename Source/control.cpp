@@ -242,6 +242,9 @@ BOOL panbtn[8];
 BOOL drawbtnflag;
 BOOL panbtndown;
 BOOL panelflag;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_numpanbtns, 0, 0, 0, 1)
+#endif
 int numpanbtns;
 static BYTE *pDurIcons;
 /** unused */
@@ -280,7 +283,7 @@ BOOL talkbtndown[3];
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_DrawSpellCel, 0, 0, 1, 1)
+PAD_NAMES(control_DrawSpellCel, 0, 0, 1, 0)
 #endif
 /**
  * Draw spell cell onto the back buffer.
@@ -1580,6 +1583,9 @@ void DoAutoMap()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_CheckPanelInfo, 0, 0, 7, b)
+#endif
 /**
  * Checks the mouse cursor position within the control panel and sets information
  * strings if needed.
@@ -1677,6 +1683,9 @@ void CheckPanelInfo()
 		pcursinvitem = CheckInvHLight();
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_CheckBtnUp, 0, 0, 0, 5)
+#endif
 /**
  * Check if the mouse is within a control panel button that's flagged.
  * Takes apropiate action if so.
@@ -1757,7 +1766,7 @@ void CheckBtnUp()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_FreeControlPan, 0, 0, b, 5)
+PAD_NAMES(control_FreeControlPan, 0, 0, 3, 5)
 #endif
 void FreeControlPan()
 {

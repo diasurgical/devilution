@@ -570,7 +570,7 @@ int items_get_currlevel()
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(items_InitItemGFX, 0, 0, 1, b)
+PAD_NAMES(items_InitItemGFX, 0, 0, 1, 7)
 #endif
 void InitItemGFX()
 {
@@ -4774,6 +4774,9 @@ void PrintItemDur(ItemStruct *x)
 	pinfoflag = TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_UseItem, 0, 0, 1, 0)
+#endif
 void UseItem(int p, int Mid, int spl)
 {
 	int l, j;
@@ -5025,6 +5028,9 @@ void UseItem(int p, int Mid, int spl)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(items_StoreStatOk, 0, 0, 1, 0)
+#endif
 BOOL StoreStatOk(ItemStruct *h)
 {
 	BOOL sf;

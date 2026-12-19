@@ -18,6 +18,9 @@ extern DWORD gdwTurnsInTransit;
 extern int glpMsgTbl[MAX_PLRS];
 extern int sgdwRequestDeltaFlag;
 extern DWORD gdwLargestMsgSize;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(nthread_gdwNormalMsgSize, 0, 0, 1, f)
+#endif
 extern DWORD gdwNormalMsgSize;
 
 void nthread_terminate_game(const char *pszFcn);
