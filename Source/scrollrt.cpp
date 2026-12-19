@@ -204,16 +204,14 @@ static void scrollrt_draw_cursor_item()
 	}
 	sgdwCursX &= ~3;
 	sgdwCursWdt |= 3;
-	sgdwCursWdt -= sgdwCursX;
-	sgdwCursWdt++;
+	sgdwCursWdt = sgdwCursWdt - sgdwCursX + 1;
 
 	sgdwCursY = my;
 	sgdwCursHgt = my + cursH + 1;
 	if (sgdwCursHgt > SCREEN_HEIGHT - 1) {
 		sgdwCursHgt = SCREEN_HEIGHT - 1;
 	}
-	sgdwCursHgt -= sgdwCursY;
-	sgdwCursHgt++;
+	sgdwCursHgt = sgdwCursHgt - sgdwCursY + 1;
 
 	assert(sgdwCursWdt * sgdwCursHgt < sizeof sgSaveBack);
 	assert(gpBuffer);
@@ -314,7 +312,7 @@ void DrawMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre
 				}
 				nCel = m->_miAnimFrame;
 				pFrameTable = (DWORD *)pCelBuff;
-				if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+				if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 					// app_fatal("Draw Missile: frame %d of %d, missile type==%d", nCel, pFrameTable[0], m->_mitype);
 					return;
 				}
@@ -349,7 +347,7 @@ void DrawMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre
 			}
 			nCel = m->_miAnimFrame;
 			pFrameTable = (DWORD *)pCelBuff;
-			if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+			if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 				// app_fatal("Draw Missile 2: frame %d of %d, missile type==%d", nCel, pFrameTable[0], m->_mitype);
 				return;
 			}
@@ -410,7 +408,7 @@ void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, B
 				}
 				nCel = m->_miAnimFrame;
 				pFrameTable = (DWORD *)pCelBuff;
-				if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+				if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 					// app_fatal("Draw Clipped Missile: frame %d of %d, missile type==%d", nCel, pFrameTable[0], m->_mitype);
 					return;
 				}
@@ -445,7 +443,7 @@ void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, B
 			}
 			nCel = m->_miAnimFrame;
 			pFrameTable = (DWORD *)pCelBuff;
-			if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+			if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 				// app_fatal("Draw Clipped Missile 2: frame %d of %d, missile type==%d", nCel, pFrameTable[0], m->_mitype);
 				return;
 			}
@@ -514,7 +512,7 @@ static void DrawMonster(int x, int y, int mx, int my, int m, int CelSkip, int Ce
 
 	nCel = monster[m]._mAnimFrame;
 	pFrameTable = (DWORD *)pCelBuff;
-	if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+	if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 		/*
 		const char *szMode = sgszUnknownAction;
 		if(monster[m]._mmode <= 17)
@@ -597,7 +595,7 @@ static void DrawClippedMonster(int x, int y, int mx, int my, int m, int CelSkip,
 
 	nCel = monster[m]._mAnimFrame;
 	pFrameTable = (DWORD *)pCelBuff;
-	if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+	if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 		/*
 		const char *szMode = sgszUnknownAction;
 		if(monster[m]._mmode <= 17)
@@ -674,7 +672,7 @@ static void DrawPlayer(int pnum, int x, int y, int px, int py, BYTE *pCelBuff, i
 			return;
 		}
 		pFrameTable = (DWORD *)pCelBuff;
-		if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+		if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 			/*
 			const char *szMode = sgszUnknownAction;
 			if(plr[pnum]._pmode <= PM_QUIT)
@@ -793,7 +791,7 @@ static void DrawClippedPlayer(int pnum, int x, int y, int px, int py, BYTE *pCel
 			return;
 		}
 		pFrameTable = (DWORD *)pCelBuff;
-		if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+		if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 			/*
 			const char *szMode = sgszUnknownAction;
 			if(plr[pnum]._pmode <= PM_QUIT)
@@ -913,7 +911,7 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 			}
 			nCel = p->_pAnimFrame;
 			pFrameTable = (DWORD *)pCelBuff;
-			if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+			if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 				// app_fatal("Drawing dead player %d \"%s\": facing %d, frame %d of %d", i, p->_pName, p->_pdir, nCel, pFrameTable[0]);
 				break;
 			}
@@ -989,7 +987,7 @@ static void DrawObject(int x, int y, int ox, int oy, BOOL pre, int CelSkip, int 
 
 	nCel = object[bv]._oAnimFrame;
 	pFrameTable = (DWORD *)pCelBuff;
-	if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+	if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 		// app_fatal("Draw Object: frame %d of %d, object type==%d", nCel, pFrameTable[0], object[bv]._otype);
 		return;
 	}
@@ -1068,7 +1066,7 @@ static void DrawClippedObject(int x, int y, int ox, int oy, BOOL pre, int CelSki
 
 	nCel = object[bv]._oAnimFrame;
 	pFrameTable = (DWORD *)pCelBuff;
-	if (nCel < 1 || pFrameTable[0] > 50 || nCel > (int)pFrameTable[0]) {
+	if (nCel < 1 || pFrameTable[0] > 50 || nCel > *(int *)pCelBuff) {
 		// app_fatal("Draw Clipped Object: frame %d of %d, object type==%d", nCel, pFrameTable[0], object[bv]._otype);
 		return;
 	}

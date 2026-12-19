@@ -731,6 +731,7 @@ void SetPlrAnims(int pnum)
 		plr[pnum]._pWFrames = PlrGFXAnimLens[pc][8];
 		plr[pnum]._pDFrames = PlrGFXAnimLens[pc][4];
 		plr[pnum]._pSFrames = PlrGFXAnimLens[pc][5];
+		plr[pnum]._pSFNum = PlrGFXAnimLens[pc][10];
 	} else {
 		plr[pnum]._pNFrames = PlrGFXAnimLens[pc][0];
 		plr[pnum]._pWFrames = PlrGFXAnimLens[pc][2];
@@ -740,8 +741,8 @@ void SetPlrAnims(int pnum)
 		plr[pnum]._pDFrames = PlrGFXAnimLens[pc][4];
 		plr[pnum]._pBFrames = PlrGFXAnimLens[pc][3];
 		plr[pnum]._pAFNum = PlrGFXAnimLens[pc][9];
+		plr[pnum]._pSFNum = PlrGFXAnimLens[pc][10];
 	}
-	plr[pnum]._pSFNum = PlrGFXAnimLens[pc][10];
 
 	gn = plr[pnum]._pgfxnum & 0xF;
 	if (pc == PC_WARRIOR) {

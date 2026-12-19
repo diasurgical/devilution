@@ -174,6 +174,12 @@ def score_object_function(code_rels, pe, addr, size):
     """Differing bytes between a function of an object and the retail exe (relocations masked); 0 is a match."""
     code, rels = code_rels
     r = pe.get(addr, size)
+    if len(code) > size and (r[-1] == 0xC3 or r[-3:-2] == b'\xc2' or r[-1] == 0xCC):
+        # an object function runs on into its jump tables, a config entry may stop before them
+        code = code[:size]
+    if r[-1] == 0xCC and len(code) < size:
+        r = r.rstrip(b'\xcc')
+        size = len(r)
     bad = abs(len(code) - size) * 4
     i = 0
     while i < min(len(code), size):

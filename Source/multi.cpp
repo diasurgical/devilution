@@ -9,7 +9,7 @@
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(multi, 0, 0, 0, 8)
 #elif VERSION == 104
-PAD_NAMES(multi, 0, 1, 5, e)
+PAD_NAMES(multi, 0, 1, 5, f)
 #elif VERSION == 103
 PAD_NAMES(multi, 0, 1, 8, 8)
 #elif VERSION == 102
@@ -1249,7 +1249,6 @@ BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info,
 
 void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 {
-	const char *szEvent;
 
 	if (myplr == pnum) {
 		return;
@@ -1290,12 +1289,7 @@ void recv_plrinfo(int pnum, TCmdPlrInfoHdr *p, BOOL recv)
 #if VERSION < 103
 	EventPlrMsg("Player '%s' (level %d) is already in the game", plr[pnum]._pName, plr[pnum]._pLevel);
 #else
-	if (sgbGameJoiner[pnum] != FALSE) {
-		szEvent = "Player '%s' (level %d) just joined the game";
-	} else {
-		szEvent = "Player '%s' (level %d) is already in the game";
-	}
-	EventPlrMsg(szEvent, plr[pnum]._pName, plr[pnum]._pLevel);
+	EventPlrMsg(sgbGameJoiner[pnum] != FALSE ? "Player '%s' (level %d) just joined the game" : "Player '%s' (level %d) is already in the game", plr[pnum]._pName, plr[pnum]._pLevel);
 #endif
 
 	LoadPlrGFX(pnum, PFILE_STAND);

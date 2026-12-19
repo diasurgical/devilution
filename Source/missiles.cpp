@@ -9,7 +9,7 @@ PAD_NAMES(missiles, 0, 1, f, 8)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles, 0, 0, 0, 8)
 #elif VERSION == 104
-PAD_NAMES(missiles, 0, 5, e, b)
+PAD_NAMES(missiles, 0, 5, e, c)
 #elif VERSION == 103
 PAD_NAMES(missiles, 0, 5, e, 8)
 #elif VERSION == 102

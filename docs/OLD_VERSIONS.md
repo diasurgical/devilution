@@ -16,9 +16,9 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 |---|---|---|---|---|
 | 1.00 | 1724 / 1770 | 29 | 17 | 1362 / 1362, 1541 / 1543 |
 | Spawn 1.00 | 1186 / 1637 | 304 | 147 | |
-| 1.02 | 1216 / 1778 | 345 | 217 | |
-| 1.03 | 1328 / 1854 | 331 | 195 | |
-| 1.04 | 1463 / 1852 | 246 | 143 | 1128 / 1181, 1111 / 1126 |
+| 1.02 | 1218 / 1778 | 349 | 211 | |
+| 1.03 | 1336 / 1854 | 332 | 186 | |
+| 1.04 | 1476 / 1852 | 239 | 137 | 1128 / 1181, 1111 / 1126 |
 
 (branch `build_104` with master `bfe7fb2f` merged, 2026-12-19; rerun the tools for current numbers)
 
@@ -38,8 +38,15 @@ declared before, so a function can differ from retail although its source is the
     tools/match/classify.py 104 /tmp/m/b104 --json /tmp/m/c104.json     # about 5 minutes
     tools/match/showdiff.py 104 /tmp/m/c104.json FUNC...                # the difference without the noise
 
-It sorts the failing functions into **state** (some padding gives retail's code: the source is right, leave it),
-**order** (the right instructions, another order) and **code** (other instructions). Work on "code", smallest first.
+    tools/match/shuffle.py 104 /tmp/m/c104.json --tries 100 --json /tmp/m/s104.json   # about 8 minutes
+
+`classify.py` sorts the failing functions into **state** (some padding gives retail's code: the source is right, leave it),
+**order** (the right instructions, another order) and **code** (other instructions). `shuffle.py` then takes
+the last two and puts random numbers of names before every global and function at once; whatever comes out as retail's
+code that way has the right source too, even if it looked like a real difference. Work on what is left.
+
+Test an idea for a function with `shuffle.py VER,VER --variants V.py FUNC` (not with `variant.py`, where the noise
+hides a correct idea): 0 proves it for that version. Then build 1.09b and Hellfire 1.01 and compare byte for byte.
 When several functions in "order" or "code" show the same swap (`a + b` for `b + a`, the operands of a `cmp`), look for
 one shared cause in the headers before touching their source, as with `plr`:
 
@@ -97,6 +104,7 @@ through `TOOLCHAIN` (the riivaaja bundle, default `~/Downloads/toolchain`). Scra
 | `padsweep.py VER FROM TO [--apply]` | Full builds with every count shifted by each d, best d per object. |
 | `declsearch.py FUNC... [--vers ...] [--apply]` | Pairwise-swap search of a function's leading local declarations, single-file compiles scored against every version's retail. |
 | `classify.py VER BUILD [--json FILE]` | Sorts the failing functions into right source (state), order and real code differences. |
+| `shuffle.py VER JSON [--tries N]` | Proves more sources right with random padding everywhere; `--variants V.py FUNC` tests source ideas the same way. |
 | `showdiff.py VER JSON FUNC...` | A function's difference from retail at the padding that comes closest. |
 | `variant.py FUNC VARIANTS.py [--apply NAME]` | Hand-written source variants of one function (text replacements), each compiled for all versions and scored against retail. |
 
@@ -131,6 +139,15 @@ release builds with retail (`build.sh 109b`, `build.sh hf101`, `cmp`).
 
 ## Search log
 
+- Found this way on 2026-12-19, all holding for 1.00-1.04: `S_SSellEnter`/`S_WSellEnter` compute `idx` last; `CowSFX`
+  has an `if`/`else`; `SetPlrAnims` sets `_pSFNum` in both branches; the Draw functions of scrollrt.cpp read the frame
+  count once as `DWORD` and once as `int`; `scrollrt_draw_cursor_item` computes width and height in one expression;
+  `recv_plrinfo` has a `?:` in the call. Not for the three `scrollrt_draw_*dungeon*` functions: the `int` read breaks
+  1.09b and Hellfire 1.01 there (1.04's `scrollrt_draw_dungeon` gets closer with it).
+- Still open after `shuffle.py`: in 1.00 `CheckCursMove`, `OperateShrine`, `MAI_Rhino` (others of its 46 differ only in
+  operand order, or share their code with a version where they match); in 1.04 about 70, among them
+  `On_REQUESTGITEM`/`On_REQUESTAGITEM` (retail doesn't share the argument pushes of the two calls), `GoldAutoPlace`
+  (one more local), `NetSendCmdGItem` (order of the first stores), `M_Enemy`, `MAI_Snake`, `fault_unknown_module`.
 - `classify.py` on 2026-12-19: 1.04 has 253 functions with the right source, 78 in another order and 57 real
   differences; 1.00 has 15, 21 and 10.
 
