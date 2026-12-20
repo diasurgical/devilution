@@ -7,12 +7,24 @@
 #define __MONSTER_H__
 
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_MONSTER
+PAD_NAMES(monster_early_nummonsters, 0, 0, 0, 9)
+extern int nummonsters;
+PAD_NAMES(monster_monstkills, 0, 0, 0, 4)
+#else
 PAD_NAMES(monster_monstkills, 0, 0, 0, d)
+#endif
 #endif
 extern int monstkills[MAXMONSTERS];
 extern int monstactive[MAXMONSTERS];
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_LOADSAVE
+PAD_NAMES(monster_nummonsters, 0, 0, 0, 5)
+extern int nummonsters;
+PAD_NAMES(monster_after_nummonsters, 0, 0, 0, 4)
+#else
 PAD_NAMES(monster_nummonsters, 0, 0, 0, 9)
+#endif
 #endif
 extern int nummonsters;
 #if !defined(SPAWN) && VERSION == 100
@@ -24,7 +36,11 @@ PAD_NAMES(monster_Monsters, 0, 0, 0, a)
 #endif
 extern CMonster Monsters[MAX_LVLMTYPES];
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_PLAYER
+PAD_NAMES(monster_nummtypes, 0, 0, 0, 5)
+#else
 PAD_NAMES(monster_nummtypes, 0, 0, 1, 7)
+#endif
 #endif
 extern int nummtypes;
 
@@ -150,8 +166,15 @@ void decode_enemy(int m, int enemy);
 extern int opposite[8];
 extern int offset_x[8];
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_PLAYER
+PAD_NAMES(monster_offset_y, 0, 0, 1, 0)
+#else
 PAD_NAMES(monster_offset_y, 0, 0, 0, a)
 #endif
+#endif
 extern int offset_y[8];
+#ifdef PAD_PLAYER
+PAD_NAMES(monster_after_offset_y, 0, 0, 0, c)
+#endif
 
 #endif /* __MONSTER_H__ */

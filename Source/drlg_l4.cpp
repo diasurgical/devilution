@@ -28,9 +28,18 @@ int l4holdy;
 PAD_NAMES(drlg_l4_SP4x1, 0, 0, 1, d)
 #endif
 int SP4x1;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_SP4y1, 0, 0, 0, 4)
+#endif
 int SP4y1;
 int SP4x2;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_SP4y2, 0, 0, 1, 0)
+#endif
 int SP4y2;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4dungeon, 0, 0, 0, e)
+#endif
 BYTE L4dungeon[80][80];
 BYTE dung[20][20];
 
@@ -311,6 +320,9 @@ static int L4HWallOk(int i, int j)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 0, 1)
+#endif
 static int L4VWallOk(int i, int j)
 {
 	int y;
@@ -562,6 +574,9 @@ static void L4AddWall()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4tileFix, 0, 0, 1, d)
+#endif
 static void L4tileFix()
 {
 	int i, j;
@@ -999,7 +1014,7 @@ static void L4makeDungeon()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_uShape, 0, 0, 1, 1)
+PAD_NAMES(drlg_l4_uShape, 0, 0, 1, 5)
 #endif
 static void uShape()
 {
@@ -1132,7 +1147,7 @@ static BOOL L4checkRoom(int x, int y, int width, int height)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4roomGen, 0, 0, 4, e)
+PAD_NAMES(drlg_l4_L4roomGen, 0, 0, 0, a)
 #endif
 static void L4roomGen(int x, int y, int w, int h, int dir)
 {
@@ -1629,6 +1644,7 @@ static void DRLG_L4(int entry)
 {
 	int i, j, spi, spj, ar;
 	BOOL doneflag;
+	int unused;
 
 	do {
 		DRLG_InitTrans();

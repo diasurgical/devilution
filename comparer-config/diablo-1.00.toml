@@ -1448,6 +1448,16 @@ addr = 0x4103AB
 size = 0x140
 
 [[func]]
+name = "M_PathWalk"
+addr = 0x4104EB
+size = 0x85
+
+[[func]]
+name = "M_CallWalk2"
+addr = 0x410570
+size = 0xA4
+
+[[func]]
 name = "M_DumbWalk"
 addr = 0x410614
 size = 0x21
@@ -1521,6 +1531,11 @@ size = 0x2E1
 name = "MAI_GoatMc"
 addr = 0x411C85
 size = 0xA
+
+[[func]]
+name = "MAI_Ranged"
+addr = 0x411C8F
+size = 0x17E
 
 [[func]]
 name = "MAI_GoatBow"

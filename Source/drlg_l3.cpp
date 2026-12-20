@@ -1063,9 +1063,16 @@ static void DRLG_L3FillSingles()
 #endif
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3FillStraights, 0, 0, 5, 6)
+#endif
 static void DRLG_L3FillStraights()
 {
+#if !defined(SPAWN) && VERSION == 100
+	int xc, yc, ys, rv, xs, j, unused1, unused2, k, i;
+#else
 	int xc, yc, ys, rv, xs, j, k, i;
+#endif
 
 	for (j = 0; j < DMAXY - 1; j++) {
 		xs = 0;
@@ -1145,6 +1152,9 @@ static void DRLG_L3FillStraights()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l3_DRLG_L3Edges, 0, 0, 2, 8)
+#endif
 static void DRLG_L3Edges()
 {
 	int i, j;
@@ -1458,7 +1468,7 @@ static void DRLG_L3River()
 static BOOL DRLG_L3Spawn(int x, int y, int *totarea);
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l3_DRLG_L3SpawnEdge, 0, 0, d, 0)
+PAD_NAMES(drlg_l3_DRLG_L3SpawnEdge, 0, 0, 5, 0)
 #endif
 static BOOL DRLG_L3SpawnEdge(int x, int y, int *totarea)
 {

@@ -1203,6 +1203,9 @@ void NextPlrLevel(int pnum)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_AddPlrExperience, 0, 0, 0, b)
+#endif
 void AddPlrExperience(int pnum, int lvl, int exp)
 {
 	int powerLvlCap, expCap, newLvl, i;
@@ -1276,6 +1279,9 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 	NetSendCmdParam1(FALSE, CMD_PLRLEVEL, plr[myplr]._pLevel);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_AddPlrMonstExper, 0, 0, 1, 8)
+#endif
 void AddPlrMonstExper(int lvl, int exp, char pmask)
 {
 	int totplrs, i, e;
@@ -1424,7 +1430,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_InitMultiView, 0, 0, 8, a)
+PAD_NAMES(player_InitMultiView, 0, 0, 6, 7)
 #endif
 void InitMultiView()
 {
@@ -2111,7 +2117,7 @@ void FixPlrWalkTags(int pnum)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(player_RemovePlrFromMap, 0, 0, e, 6)
+PAD_NAMES(player_RemovePlrFromMap, 0, 0, c, d)
 #endif
 void RemovePlrFromMap(int pnum)
 {
@@ -2224,6 +2230,9 @@ void RespawnDeadItem(ItemStruct *itm, int x, int y)
 	itm->_itype = ITYPE_NONE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_PlrDeadItem, 0, 0, 0, c)
+#endif
 static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 {
 	int x, y, i, k, j;
@@ -2260,6 +2269,9 @@ static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(player_StartPlayerKill, 0, 0, 0, d)
+#endif
 void StartPlayerKill(int pnum, int earflag)
 {
 	ItemStruct ear;

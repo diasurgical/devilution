@@ -537,6 +537,10 @@ void PutMissile(int i)
 
 #if VERSION < 105
 /** @brief Returns the direction a missile's animation faces (unused) */
+#if !defined(SPAWN) && VERSION == 100
+// Emitting this unused function changes VC4.2's register allocation in AddFirewallC.
+static
+#endif
 BYTE GetMissDir(int mi)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -721,6 +725,9 @@ BOOL MonsterTrapHit(int m, int mindam, int maxdam, int dist, int t, BOOLEAN shif
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_MonsterMHit, 0, 0, 0, f)
+#endif
 BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLEAN shift)
 {
 	int hit, hper, dam, mor, mir;
@@ -1090,6 +1097,9 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 	return FALSE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 1)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -1189,7 +1199,12 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 			dam = mindam + random_(70, maxdam - mindam + 1);
 			if (missiledata[mtype].mType == 0) {
 				dam += dam * plr[pnum]._pIBonusDam / 100;
+#if !defined(SPAWN) && VERSION == 100
+				const int damageMod = plr[pnum]._pDamageMod;
+				dam += damageMod + plr[pnum]._pIBonusDamMod;
+#else
 				dam += plr[pnum]._pIBonusDamMod + plr[pnum]._pDamageMod;
+#endif
 			}
 			if (!shift)
 				dam <<= 6;
@@ -1243,7 +1258,7 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_CheckMissileCol, 0, 0, 1, 8)
+PAD_NAMES(missiles_CheckMissileCol, 0, 0, 0, 7)
 #endif
 #ifdef HELLFIRE
 static
@@ -1558,6 +1573,9 @@ void FreeMissiles2()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_InitMissiles, 0, 0, 3, f)
+#endif
 void InitMissiles()
 {
 	int src, i, mi;
@@ -1986,6 +2004,9 @@ void missiles_mana_trap(int mi, int sx, int sy, int dx, int dy, int midir, char 
 
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddLArrow, 0, 0, 0, 5)
+#endif
 void AddLArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	if (sx == dx && sy == dy) {
@@ -2030,7 +2051,7 @@ void AddLArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddArrow, 0, 0, 5, c)
+PAD_NAMES(missiles_AddArrow, 0, 0, 1, 8)
 #endif
 void AddArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3155,12 +3176,11 @@ void AddStone(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddGolem, 0, 0, 1, 3)
+PAD_NAMES(missiles_AddGolem, 0, 0, 1, e)
 #endif
 void AddGolem(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
-	int i;
-	int mx;
+	int mx, unused, i;
 
 	assert((DWORD)mi < MAXMISSILES);
 	missile[mi]._miDelFlag = FALSE;
@@ -3234,6 +3254,9 @@ void AddBoom(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	missile[mi]._miVar1 = 0;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddHeal, 0, 0, 0, 1)
+#endif
 void AddHeal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
@@ -3315,6 +3338,9 @@ void missiles_magi(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 }
 #endif
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddHealOther, 0, 0, 1, 2)
+#endif
 void AddHealOther(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -3324,12 +3350,12 @@ void AddHealOther(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 		NewCursor(CURSOR_HEALOTHER);
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddElement, 0, 0, 0, 7)
-#endif
 void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
+#if !defined(SPAWN) && VERSION == 100
+	int unused1, unused2;
+#endif
 
 	if (sx == dx && sy == dy) {
 		dx += XDirAdd[midir];
@@ -3353,6 +3379,9 @@ void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy,
 	UseMana(id, SPL_ELEMENT);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddIdentify, 0, 0, 0, 1)
+#endif
 void AddIdentify(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -3501,6 +3530,9 @@ void AddWave(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	UseMana(id, SPL_WAVE);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddNova, 0, 0, 0, 6)
+#endif
 void AddNova(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int k;
@@ -3587,7 +3619,7 @@ void AddRepair(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddRecharge, 0, 0, 0, c)
+PAD_NAMES(missiles_AddRecharge, 0, 0, 0, b)
 #endif
 void AddRecharge(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3604,7 +3636,7 @@ void AddRecharge(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddDisarm, 0, 0, 1, c)
+PAD_NAMES(missiles_AddDisarm, 0, 0, 1, 5)
 #endif
 void AddDisarm(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3667,6 +3699,9 @@ void AddFlame(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddFlamec, 0, 0, 0, 9)
+#endif
 void AddFlamec(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	if (sx == dx && sy == dy) {
@@ -3810,7 +3845,7 @@ void missiles_hbolt_arrow(int mi, int sx, int sy, int dx, int dy, int midir, cha
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(missiles_AddResurrect, 0, 0, 2, 8)
+PAD_NAMES(missiles_AddResurrect, 0, 0, 0, 5)
 #endif
 void AddResurrect(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3821,6 +3856,9 @@ void AddResurrect(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	missile[mi]._miDelFlag = TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(missiles_AddResurrectBeam, 0, 0, 0, 1)
+#endif
 void AddResurrectBeam(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
