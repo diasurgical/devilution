@@ -28,6 +28,14 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 `MIS_TOWN` and `MIS_MANASHIELD` loops; its size only differs by the jump table), `OperateShrine` (being worked on).
 `CheckCursMove` was a source difference: retail reuses `sx`/`sy` and a second `char` (master `7461575a`).
 
+1.00's release build against retail (2026-12-21): every global in place (1395/1395, 1588/1588); the section layout,
+`.rdata`, `.data` and `.rsrc` identical. What differs: the six functions; the order of the imports within each DLL
+(and with it the call operands of every function that calls Windows, and the thunks at the end of `.text`); `.reloc`'s
+virtual size (0xec84, retail 0xee46: the relocations are the same 26247, so LINK 4.20 probably counts those of code it
+discarded too, and retail had about 225 more there); the header fields that follow from it. The import order needs
+the original `MSVCRT40.DLL` (VC4.2 `REDIST/ANSI`, MakefileVC `MSVCRT40_DIR`): LINK sorts with its `qsort`, which is
+not stable, and Wine's built-in one orders equal keys differently. The riivaaja toolchain does not have it.
+
 Before that merge 1.02 was at 1332, 1.03 at 1432 and Spawn 1.00 at 1209: their `PAD_NAMES` counts are from then and
 have not been retuned for the merged source. 1.04's were (1362 -> 1447).
 
