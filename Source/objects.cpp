@@ -4083,15 +4083,14 @@ void OperateShrine(int pnum, int i, int sType)
 {
 #if !defined(SPAWN) && VERSION == 100
 	// VC4.2 needs this declaration order to match the size of OperateShrine.
-	int j, v4;
-	unsigned __int64 spells;
-	int v3;
 	DWORD t;
-	int yy, v1, v2, r;
+	int v4;
+	unsigned __int64 spells;
+	int xx, j, yy, v1, v2, r;
 	DWORD lv;
 	int cnt;
 	unsigned __int64 spell;
-	int xx;
+	int v3;
 #else
 	int yy, v4;
 	unsigned __int64 spell;

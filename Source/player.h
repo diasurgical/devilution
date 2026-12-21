@@ -11,6 +11,9 @@
 PAD_NAMES(player_myplr, 0, 0, 0, 6)
 #elif defined(PAD_CURSOR)
 PAD_NAMES(player_myplr, 0, 0, 0, 3)
+#elif defined(PAD_OBJECTS)
+// OperateShrine needs myplr one name later. Keep plr in place below.
+PAD_NAMES(player_myplr, 0, 0, 0, 9)
 #elif defined(PAD_INV)
 PAD_NAMES(player_myplr, 0, 0, 0, a)
 #else
@@ -25,6 +28,8 @@ PAD_NAMES(player_plr, 0, 0, 0, 7)
 PAD_NAMES(player_plr, 0, 0, 1, 1)
 #elif defined(PAD_CURSOR)
 PAD_NAMES(player_plr, 0, 0, 1, 0)
+#elif defined(PAD_OBJECTS)
+PAD_NAMES(player_plr, 0, 0, 0, a)
 #elif defined(PAD_INV)
 PAD_NAMES(player_plr, 0, 0, 0, 9)
 #else
