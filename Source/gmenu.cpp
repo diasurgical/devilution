@@ -15,8 +15,14 @@ int sgdwlogoanimtick;
 BYTE logoanim_frame;
 #endif
 static BYTE *sgpBarCels;
+#if !defined(SPAWN) && VERSION == 100
+// Declaration order controls which pointer VC4.2 loads first in gmenu_up_down.
+static TMenuItem *sgpCurrItem;
+static TMenuItem *sgpMenu;
+#else
 static TMenuItem *sgpMenu;
 static TMenuItem *sgpCurrItem;
+#endif
 static int sgdwMenuItems;
 static int sglSpinnerTime;
 static BOOLEAN sgbTracking;

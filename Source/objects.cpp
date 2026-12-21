@@ -4082,13 +4082,13 @@ static
 void OperateShrine(int pnum, int i, int sType)
 {
 #if !defined(SPAWN) && VERSION == 100
-	// This local order keeps the functions following CheckCursMove at their retail addresses.
-	int r, v4;
-	DWORD lv;
+	// VC4.2 needs this declaration order to match the size of OperateShrine.
+	int j, v4;
+	unsigned __int64 spells;
 	int v3;
 	DWORD t;
-	int yy, v1, v2, j;
-	unsigned __int64 spells;
+	int yy, v1, v2, r;
+	DWORD lv;
 	int cnt;
 	unsigned __int64 spell;
 	int xx;

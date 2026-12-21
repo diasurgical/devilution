@@ -231,8 +231,19 @@ void CheckCursMove()
 {
 	int fy;
 	BOOL flipx;
+#ifdef PAD_CURSOR
+	// VC4.2 reuses the screen coordinates after converting them to tiles.
+	// Keep a second byte temporary for the player and object checks.
+	char targetIndex, bv;
+#define cornerMonst sx
+#define playerIndex sy
+#else
 	int i;
 	char bv;
+#define cornerMonst mi
+#define playerIndex i
+#define targetIndex bv
+#endif
 	int py, sy, yy, tx, my, xx, fx, ty, px, mx;
 	BOOL flipy, flipflag;
 	int mi, sx;
@@ -383,11 +394,11 @@ void CheckCursMove()
 				}
 			}
 			if (dMonster[mx + 2][my + 2] != 0 && dFlags[mx + 2][my + 2] & BFLAG_LIT) {
-				mi = dMonster[mx + 2][my + 2] > 0 ? dMonster[mx + 2][my + 2] - 1 : -(dMonster[mx + 2][my + 2] + 1);
-				if (mi == pcurstemp && monster[mi]._mhitpoints >> 6 > 0 && monster[mi].MData->mSelFlag & 4) {
+				cornerMonst = dMonster[mx + 2][my + 2] > 0 ? dMonster[mx + 2][my + 2] - 1 : -(dMonster[mx + 2][my + 2] + 1);
+				if (cornerMonst == pcurstemp && monster[cornerMonst]._mhitpoints >> 6 > 0 && monster[cornerMonst].MData->mSelFlag & 4) {
 					cursmx = mx + 2;
 					cursmy = my + 2;
-					pcursmonst = mi;
+					pcursmonst = cornerMonst;
 				}
 			}
 			if (!flipflag && dMonster[mx + 1][my] != 0 && dFlags[mx + 1][my] & BFLAG_LIT) {
@@ -538,11 +549,11 @@ void CheckCursMove()
 
 	if (pcursmonst == -1) {
 		if (!flipflag && dPlayer[mx + 1][my] != 0) {
-			bv = dPlayer[mx + 1][my] > 0 ? dPlayer[mx + 1][my] - 1 : -(dPlayer[mx + 1][my] + 1);
-			if (bv != myplr && plr[bv]._pHitPoints != 0) {
+			targetIndex = dPlayer[mx + 1][my] > 0 ? dPlayer[mx + 1][my] - 1 : -(dPlayer[mx + 1][my] + 1);
+			if (targetIndex != myplr && plr[targetIndex]._pHitPoints != 0) {
 				cursmx = mx + 1;
 				cursmy = my;
-				pcursplr = bv;
+				pcursplr = targetIndex;
 			}
 		}
 		if (flipflag && dPlayer[mx][my + 1] != 0) {
@@ -562,11 +573,11 @@ void CheckCursMove()
 			}
 		}
 		if (dFlags[mx][my] & BFLAG_DEAD_PLAYER) {
-			for (i = 0; i < MAX_PLRS; i++) {
-				if (plr[i]._px == mx && plr[i]._py == my && i != myplr) {
+			for (playerIndex = 0; playerIndex < MAX_PLRS; playerIndex++) {
+				if (plr[playerIndex]._px == mx && plr[playerIndex]._py == my && playerIndex != myplr) {
 					cursmx = mx;
 					cursmy = my;
-					pcursplr = i;
+					pcursplr = playerIndex;
 				}
 			}
 		}
@@ -574,11 +585,11 @@ void CheckCursMove()
 			for (xx = -1; xx < 2; xx++) {
 				for (yy = -1; yy < 2; yy++) {
 					if (dFlags[mx + xx][my + yy] & BFLAG_DEAD_PLAYER) {
-						for (i = 0; i < MAX_PLRS; i++) {
-							if (plr[i]._px == mx + xx && plr[i]._py == my + yy && i != myplr) {
+						for (playerIndex = 0; playerIndex < MAX_PLRS; playerIndex++) {
+							if (plr[playerIndex]._px == mx + xx && plr[playerIndex]._py == my + yy && playerIndex != myplr) {
 								cursmx = mx + xx;
 								cursmy = my + yy;
-								pcursplr = i;
+								pcursplr = playerIndex;
 							}
 						}
 					}
@@ -586,21 +597,21 @@ void CheckCursMove()
 			}
 		}
 		if (dPlayer[mx + 1][my + 1] != 0) {
-			bv = dPlayer[mx + 1][my + 1] > 0 ? dPlayer[mx + 1][my + 1] - 1 : -(dPlayer[mx + 1][my + 1] + 1);
-			if (bv != myplr && plr[bv]._pHitPoints != 0) {
+			targetIndex = dPlayer[mx + 1][my + 1] > 0 ? dPlayer[mx + 1][my + 1] - 1 : -(dPlayer[mx + 1][my + 1] + 1);
+			if (targetIndex != myplr && plr[targetIndex]._pHitPoints != 0) {
 				cursmx = mx + 1;
 				cursmy = my + 1;
-				pcursplr = bv;
+				pcursplr = targetIndex;
 			}
 		}
 	}
 	if (pcursmonst == -1 && pcursplr == -1) {
 		if (!flipflag && dObject[mx + 1][my] != 0) {
-			bv = dObject[mx + 1][my] > 0 ? dObject[mx + 1][my] - 1 : -(dObject[mx + 1][my] + 1);
-			if (object[bv]._oSelFlag >= 2) {
+			targetIndex = dObject[mx + 1][my] > 0 ? dObject[mx + 1][my] - 1 : -(dObject[mx + 1][my] + 1);
+			if (object[targetIndex]._oSelFlag >= 2) {
 				cursmx = mx + 1;
 				cursmy = my;
-				pcursobj = bv;
+				pcursobj = targetIndex;
 			}
 		}
 		if (flipflag && dObject[mx][my + 1] != 0) {
@@ -687,3 +698,6 @@ void CheckCursMove()
 	}
 #endif
 }
+#undef cornerMonst
+#undef playerIndex
+#undef targetIndex
