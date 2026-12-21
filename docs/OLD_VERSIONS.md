@@ -30,9 +30,16 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 
 1.00's release build against retail (2026-12-21): every global in place (1395/1395, 1588/1588); the section layout,
 `.rdata`, `.data` and `.rsrc` identical. What differs: the six functions; the order of the imports within each DLL
-(and with it the call operands of every function that calls Windows, and the thunks at the end of `.text`); `.reloc`'s
-virtual size (0xec84, retail 0xee46: the relocations are the same 26247, so LINK 4.20 probably counts those of code it
-discarded too, and retail had about 225 more there); the header fields that follow from it. The import order needs
+(and with it the call operands of every function that calls Windows, and the thunks at the end of `.text`: fixed with
+`MSVCRT40.DLL`, below); `.reloc`'s
+virtual size (0xec84, retail 0xee46; the relocations are the same 26247) and the header fields that follow from it.
+LINK 4.20 sizes `.reloc` from the absolute (DIR32) relocations of every function it reads, including the ones it then
+discards as unreferenced (tested: an unused function with 10 absolute addresses adds 20 bytes; calls and `/Zi` debug
+relocations add nothing). So retail 1.00's objects held unused functions with about 225 absolute addresses (globals,
+`switch` tables; no strings of their own: every string in retail's data is referenced) that ours lack. Ours discard
+about 54 (`ErrOkDlg`, `DirErrorDlg`, `M_Face`, `IsTransLoaded`, `RoomLocOk`, ...). The same count, retail minus ours:
+1.02 +200, 1.03 +119, 1.04 +125, Spawn 1.00 -257. The debug build's FPO table (1733 functions, VERSIONS.md) may name
+them; it needs a `DIABDAT.MPQ`. The import order needs
 the original `MSVCRT40.DLL` (VC4.2 `REDIST/ANSI`, MakefileVC `MSVCRT40_DIR`): LINK sorts with its `qsort`, which is
 not stable, and Wine's built-in one orders equal keys differently. The riivaaja toolchain does not have it.
 
