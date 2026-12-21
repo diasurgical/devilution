@@ -5596,7 +5596,12 @@ void MAI_Rhino(int i)
 			    && v < 2 * Monst->_mint + 43
 			    && LineClearF1(PosOkMonst, i, Monst->_mx, Monst->_my, fx, fy)) {
 				if (AddMissile(Monst->_mx, Monst->_my, fx, fy, md, MIS_RHINO, Monst->_menemy, i, 0, 0) != -1) {
+#if !defined(SPAWN) && VERSION == 100
+					// Keep VC4.2 from sharing a zero register with AddMissile's last two arguments.
+					if ((DWORD)Monst->MData->snd_special >= 1)
+#else
 					if (Monst->MData->snd_special)
+#endif
 						PlayEffect(i, 3);
 					dMonster[Monst->_mx][Monst->_my] = -1 - i;
 					Monst->_mmode = MM_CHARGE;
@@ -5779,7 +5784,7 @@ void MAI_Counselor(int i)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_MAI_Garbud, 0, 0, 0, 4)
+PAD_NAMES(monster_MAI_Garbud, 0, 0, 0, 3)
 #endif
 void MAI_Garbud(int i)
 {

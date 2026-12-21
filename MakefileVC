@@ -511,7 +511,8 @@ PADPRE_gmenu = $(GENDUNG_FLAGS)
 PADPRE_help = $(GENDUNG_FLAGS)
 PADPRE_init = $(GENDUNG_FLAGS)
 PADPRE_interfac = $(GENDUNG_FLAGS)
-PADPRE_inv = $(GENDUNG_FLAGS)
+# CheckInvPaste needs myplr two names later than GetGoldSeed.
+PADPRE_inv = $(GENDUNG_FLAGS) /D "PAD_INV"
 PADPRE_itemdat = $(GENDUNG_FLAGS)
 PADPRE_items = $(GENDUNG_FLAGS)
 endif

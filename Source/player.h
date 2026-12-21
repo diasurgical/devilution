@@ -9,6 +9,8 @@
 #if !defined(SPAWN) && VERSION == 100
 #ifdef PAD_MISSILES
 PAD_NAMES(player_myplr, 0, 0, 0, 6)
+#elif defined(PAD_INV)
+PAD_NAMES(player_myplr, 0, 0, 0, a)
 #else
 PAD_NAMES(player_myplr, 0, 0, 0, 8)
 #endif
@@ -19,6 +21,8 @@ extern int myplr;
 PAD_NAMES(player_plr, 0, 0, 0, 7)
 #elif defined(PAD_MISSILES)
 PAD_NAMES(player_plr, 0, 0, 1, 1)
+#elif defined(PAD_INV)
+PAD_NAMES(player_plr, 0, 0, 0, 9)
 #else
 PAD_NAMES(player_plr, 0, 0, 0, b)
 #endif
