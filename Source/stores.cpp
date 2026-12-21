@@ -48,7 +48,8 @@ int SStringY[24] = {
 int stextup ZERO;
 int storenumh ZERO;
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_stextlhold, 0, 0, 0, d)
+PAD_NAMES(stores_stextlhold, 0, 0, 0, c)
+extern int stextsval;
 #endif
 int stextlhold ZERO;
 ItemStruct boyitem ZERO;
@@ -79,6 +80,9 @@ int stextsel ZERO;
 char stextscrldbtn ZERO;
 int gossipend ZERO;
 BYTE *pSTextSpinCels ZERO;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(stores_stextsval, 0, 0, 0, 1)
+#endif
 int stextsval ZERO;
 int boylevel ZERO;
 ItemStruct smithitem[SMITH_ITEMS] ZERO;
@@ -837,7 +841,7 @@ BOOL SmithRepairOk(int i)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, 5, f)
+PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, 5, e)
 #endif
 static void AddStoreHoldRepair(ItemStruct *itm, int i)
 {
@@ -873,7 +877,13 @@ void S_StartSRepair()
 	storenumh = 0;
 	for (i = 0; i < 48; i++)
 		storehold[i]._itype = ITYPE_NONE;
+#if !defined(SPAWN) && VERSION == 100
+	// Unsigned subtraction keeps the durability comparison defined and matches the 1.00 load order.
+	if (plr[myplr].InvBody[INVLOC_HEAD]._itype != ITYPE_NONE
+	    && (unsigned)plr[myplr].InvBody[INVLOC_HEAD]._iDurability - plr[myplr].InvBody[INVLOC_HEAD]._iMaxDur != 0) {
+#else
 	if (plr[myplr].InvBody[INVLOC_HEAD]._itype != ITYPE_NONE && plr[myplr].InvBody[INVLOC_HEAD]._iDurability != plr[myplr].InvBody[INVLOC_HEAD]._iMaxDur) {
+#endif
 		repairok = TRUE;
 		AddStoreHoldRepair(plr[myplr].InvBody, -1);
 	}

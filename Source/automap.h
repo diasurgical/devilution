@@ -35,8 +35,13 @@ void AutomapRight();
 void AutomapZoomIn();
 void AutomapZoomOut();
 #if !defined(SPAWN) && VERSION == 100
-// 1.00: setpc_w declared ahead of DrawAutomap (its key: AddPedistal, AddSCambBook)
+#ifdef PAD_MONSTER
+// MAI_SnotSpil needs setpc_x declared before setpc_w.
+extern int setpc_x;
+#else
+// AddPedistal and AddSCambBook need setpc_w declared ahead of DrawAutomap.
 extern int setpc_w;
+#endif
 #endif
 void DrawAutomap();
 void SetAutomapView(int x, int y);

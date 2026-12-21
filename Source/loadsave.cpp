@@ -172,8 +172,8 @@ void LoadGame(BOOL firstflag)
 #endif
 	for (j = 0; j < MAXQUESTS; j++)
 		LoadQuest(j);
-	for (i = 0; i < MAXPORTAL; i++)
-		LoadPortal(i);
+	for (j = 0; j < MAXPORTAL; j++)
+		LoadPortal(j);
 
 	LoadGameLevel(firstflag, ENTRY_LOAD);
 	SyncInitPlr(myplr);
@@ -270,9 +270,9 @@ void LoadGame(BOOL firstflag)
 			for (i = 0; i < MAXDUNX; i++)
 				dSaveLight[i][j] = BLoad();
 		}
-		for (j = 0; j < DMAXY; j++) {
+		for (k = 0; k < DMAXY; k++) {
 			for (i = 0; i < DMAXX; i++)
-				automapview[i][j] = OLoad();
+				automapview[i][k] = OLoad();
 		}
 		for (j = 0; j < MAXDUNY; j++) {
 			for (k = 0; k < MAXDUNX; k++)
@@ -524,9 +524,9 @@ void SaveGame()
 			for (i = 0; i < MAXDUNX; i++)
 				BSave(dLight[i][j]); // BUGFIX: dLight got saved already
 		}
-		for (i = 0; i < MAXDUNY; i++) {
-			for (j = 0; j < MAXDUNX; j++)
-				BSave(dSaveLight[j][i]);
+		for (j = 0; j < MAXDUNY; j++) {
+			for (i = 0; i < MAXDUNX; i++)
+				BSave(dSaveLight[i][j]);
 		}
 		for (j = 0; j < DMAXY; j++) {
 			for (i = 0; i < DMAXX; i++)

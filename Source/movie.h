@@ -6,9 +6,6 @@
 #ifndef __MOVIE_H__
 #define __MOVIE_H__
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(movie_loop_movie, 0, 0, 0, 4)
-#endif
 extern BOOL loop_movie;
 
 void play_movie(const char *pszMovie, BOOL user_can_close);

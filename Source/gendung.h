@@ -12,12 +12,27 @@ PAD_NAMES(gendung_pdungeon, 0, 0, 0, 1)
 #endif
 extern BYTE pdungeon[DMAXX][DMAXY];
 extern BYTE dflags[DMAXX][DMAXY];
+#if !defined(SPAWN) && VERSION == 100 && defined(PAD_OBJECTS)
+PAD_NAMES(gendung_setpc_x, 0, 0, 1, 4)
+#endif
+#ifdef PAD_MONSTER
+extern int setpc_w;
+#else
 extern int setpc_x;
+#endif
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_OBJECTS
+PAD_NAMES(gendung_setpc_y, 0, 0, 0, 9)
+#else
 PAD_NAMES(gendung_setpc_y, 0, 0, 1, d)
 #endif
+#endif
 extern int setpc_y;
+#ifdef PAD_MONSTER
+extern int setpc_x;
+#else
 extern int setpc_w;
+#endif
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_setpc_h, 0, 0, 0, 1)
 #endif
@@ -38,12 +53,21 @@ extern BOOLEAN nBlockTable[MAXTILES + 1];
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_nSolidTable, 0, 0, 1, d)
 #endif
+// Match the order of the collision checks in AddTown and AddGuardian.
+#ifdef PAD_MISSILES
+extern BOOLEAN nMissileTable[MAXTILES + 1];
+#else
 extern BOOLEAN nSolidTable[MAXTILES + 1];
+#endif
 extern BOOLEAN nTransTable[MAXTILES + 1];
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_nMissileTable, 0, 0, 0, 4)
 #endif
+#ifdef PAD_MISSILES
+extern BOOLEAN nSolidTable[MAXTILES + 1];
+#else
 extern BOOLEAN nMissileTable[MAXTILES + 1];
+#endif
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_nTrapTable, 0, 0, 0, 3)
 #endif
@@ -55,6 +79,9 @@ extern int dmaxy;
 extern int gnDifficulty;
 extern BYTE leveltype;
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_SPELLS
+extern BYTE currlevel;
+#endif
 PAD_NAMES(gendung_currlevel, 0, 0, 0, 4)
 #endif
 extern BYTE currlevel;
@@ -100,23 +127,45 @@ PAD_NAMES(gendung_dFlags, 0, 0, 0, d)
 #endif
 extern LEVEL_ARRAY(char, dFlags);
 #endif
+// The declaration order determines the order of loads in AddTeleport, AddTown, AddGuardian and Obj_Door.
+#ifdef PAD_MISSILES
+extern LEVEL_ARRAY(char, dMissile);
+#elif defined(PAD_OBJECTS)
+extern LEVEL_ARRAY(char, dDead);
+#else
 extern LEVEL_ARRAY(char, dPlayer);
+#endif
 extern LEVEL_ARRAY(LEVEL_INT, dMonster);
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_dDead, 0, 0, 1, f)
 #endif
+#ifdef PAD_OBJECTS
+extern LEVEL_ARRAY(char, dPlayer);
+#else
 extern LEVEL_ARRAY(char, dDead);
+#endif
 extern LEVEL_ARRAY(char, dObject);
 extern LEVEL_ARRAY(char, dItem);
+#ifdef PAD_MISSILES
+extern LEVEL_ARRAY(char, dPlayer);
+#else
 extern LEVEL_ARRAY(char, dMissile);
+#endif
 extern LEVEL_ARRAY(char, dSpecial);
+#if !defined(SPAWN) && VERSION == 100 && defined(PAD_GENDUNG)
+PAD_NAMES(gendung_themeCount, 0, 0, 0, 9)
+#endif
 extern int themeCount;
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 extern LEVEL_ARRAY(char, dSaveLight);
 extern LEVEL_ARRAY(char, dFlags);
 #endif
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_GENDUNG
+PAD_NAMES(gendung_themeLoc, 0, 0, 1, 2)
+#else
 PAD_NAMES(gendung_themeLoc, 0, 0, 1, b)
+#endif
 #endif
 #if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
 extern THEME_LOC themeLoc[MAXTHEMES];

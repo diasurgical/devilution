@@ -9,9 +9,16 @@
 extern int missileactive[MAXMISSILES];
 extern int missileavail[MAXMISSILES];
 extern MissileStruct missile[MAXMISSILES];
+#ifdef PAD_MISSILES
+PAD_NAMES(missiles_nummissiles, 0, 0, 0, 3)
+#endif
 extern int nummissiles;
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_MISSILES
+PAD_NAMES(missiles_MissilePreFlag, 0, 0, 1, c)
+#else
 PAD_NAMES(missiles_MissilePreFlag, 0, 0, 1, f)
+#endif
 #endif
 extern BOOL MissilePreFlag;
 

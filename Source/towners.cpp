@@ -423,6 +423,9 @@ void InitDrunk()
 	numtowners++;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(towners_InitCows, 0, 0, 2, 5)
+#endif
 void InitCows()
 {
 	int y, i, dir, x, xo, yo;
@@ -457,6 +460,9 @@ void InitCows()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(towners_InitFarmer, 0, 0, 1, b)
+#endif
 #ifdef HELLFIRE
 void InitFarmer()
 {

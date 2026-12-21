@@ -59,6 +59,9 @@ extern "C" {
 #include "msgcmd.h"
 #include "multi.h"
 #include "nthread.h"
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(all_objdat, 0, 0, 0, 3)
+#endif
 #include "objdat.h"
 #include "objects.h"
 #include "pack.h"

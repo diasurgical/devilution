@@ -1231,6 +1231,9 @@ void DRLG_HoldThemeRooms()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(gendung_SkipThemeRoom, 0, 0, 1, 4)
+#endif
 BOOL SkipThemeRoom(int x, int y)
 {
 	int i;

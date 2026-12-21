@@ -7,11 +7,21 @@
 #define __PLAYER_H__
 
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_MISSILES
+PAD_NAMES(player_myplr, 0, 0, 0, 6)
+#else
 PAD_NAMES(player_myplr, 0, 0, 0, 8)
+#endif
 #endif
 extern int myplr;
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_MONSTER
+PAD_NAMES(player_plr, 0, 0, 0, 7)
+#elif defined(PAD_MISSILES)
+PAD_NAMES(player_plr, 0, 0, 1, 1)
+#else
 PAD_NAMES(player_plr, 0, 0, 0, b)
+#endif
 #elif defined(PLR_LATE)
 // 1.04's files saw plr in different places (MakefileVC): it decides plr + offset or offset + plr
 PAD_NAMES(player_plr, 0, 0, 0, b)
@@ -22,7 +32,13 @@ extern PlayerStruct *plr;
 extern PlayerStruct plr[MAX_PLRS];
 #endif
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_MONSTER
+PAD_NAMES(player_deathflag, 0, 0, 1, 4)
+#elif defined(PAD_MISSILES)
+PAD_NAMES(player_deathflag, 0, 0, 0, c)
+#else
 PAD_NAMES(player_deathflag, 0, 0, 1, 0)
+#endif
 #elif defined(PLR_LATE)
 PAD_NAMES(player_deathflag, 0, 0, 1, 7)
 #endif

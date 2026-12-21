@@ -460,7 +460,7 @@ DiabloUI/hellfrui100.lib: DiabloUI/hellfrui.cpp DiabloUI/hellfrui.def DiabloUI/d
 # Diablo 1.00: one call per file, for the files' own PAD_PRE (written by private/padsweep/pads.py); the
 # compiler state carries over through the PCH and PDB, so the code is the same as from one call
 # pads.py: the 1.00 build's PAD_PRE per file (Source/padpre.h)
-PADPRE_automap = /D "PAD_PRE=98"
+PADPRE_automap = /D "PAD_PRE=124"
 PADPRE_control = /D "PAD_PRE=11"
 PADPRE_drlg_l4 = /D "PAD_PRE=12"
 PADPRE_engine = /D "PAD_PRE=368"
@@ -470,6 +470,51 @@ PADPRE_player = /D "PAD_PRE=58"
 PADPRE_town = /D "PAD_PRE=192"
 PADPRE_track = /D "PAD_PRE=60"
 # pads.py end
+# spells.cpp needs currlevel declared earlier. Keep its header state out of the shared PCH.
+PADPRE_spells = /D "PAD_SPELLS" /D "PAD_PRE=0"
+ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
+# Match the declaration order of offset_x and offset_y for player.cpp.
+PADPRE_player += /D "PAD_PLAYER"
+# AddFirewall needs plr declared 4 names later, AddTown the headers from cursor.h to logging.h 4 names earlier;
+# InitMissiles needs myplr 2 names earlier and nummissiles 3 later. missiles.cpp builds its own PCH.
+PADPRE_missiles += /D "PAD_MISSILES"
+# monster.cpp needs nummonsters declared earlier. Monstdat builds the PCH it uses, the files up to nthread reuse it.
+MONSTER_FLAGS = /D "PAD_MONSTER"
+PADPRE_monstdat = $(MONSTER_FLAGS)
+PADPRE_monster = $(MONSTER_FLAGS)
+PADPRE_movie = $(MONSTER_FLAGS)
+PADPRE_mpqapi = $(MONSTER_FLAGS)
+PADPRE_msg = $(MONSTER_FLAGS)
+PADPRE_msgcmd = $(MONSTER_FLAGS)
+PADPRE_multi = $(MONSTER_FLAGS)
+PADPRE_nthread = $(MONSTER_FLAGS)
+# Keep the setpc_x declaration order for SyncPedistal across the PCH shared by objdat through pfile.
+OBJECTS_FLAGS = /D "PAD_OBJECTS"
+PADPRE_objdat = $(OBJECTS_FLAGS)
+PADPRE_objects = $(OBJECTS_FLAGS)
+PADPRE_pack = $(OBJECTS_FLAGS)
+PADPRE_palette = $(OBJECTS_FLAGS)
+PADPRE_path = $(OBJECTS_FLAGS)
+PADPRE_pfile = $(OBJECTS_FLAGS)
+# Trigs builds the shared PCH used by the final loadsave compile.
+LOADSAVE_FLAGS = /D "PAD_LOADSAVE"
+PADPRE_trigs = $(LOADSAVE_FLAGS)
+PADPRE_wave = $(LOADSAVE_FLAGS)
+PADPRE_render = $(LOADSAVE_FLAGS)
+# SkipThemeRoom needs themeCount declared 9 names later. Error builds the PCH the files up to items reuse.
+GENDUNG_FLAGS = /D "PAD_GENDUNG"
+PADPRE_error = $(GENDUNG_FLAGS)
+PADPRE_fault = $(GENDUNG_FLAGS)
+PADPRE_gamemenu = $(GENDUNG_FLAGS)
+PADPRE_gendung = $(GENDUNG_FLAGS)
+PADPRE_gmenu = $(GENDUNG_FLAGS)
+PADPRE_help = $(GENDUNG_FLAGS)
+PADPRE_init = $(GENDUNG_FLAGS)
+PADPRE_interfac = $(GENDUNG_FLAGS)
+PADPRE_inv = $(GENDUNG_FLAGS)
+PADPRE_itemdat = $(GENDUNG_FLAGS)
+PADPRE_items = $(GENDUNG_FLAGS)
+endif
 PLR_LATE_104 = control gamemenu interfac inv missiles multi spells town
 ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),104)
 # 1.04: no shared precompiled header. VC4.2 generates other code when it reuses the one the previous file left, so with
@@ -479,15 +524,15 @@ CFLAGS := $(filter-out /YX /Fp"Diablo.pch",$(CFLAGS))
 endif
 main_files:
 ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
-	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PADPRE_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
+	$(foreach f,$(CC_SRC),$(CL) $(if $(filter Source/spells.cpp,$(f)),$(filter-out /YX,$(CFLAGS)),$(CFLAGS)) $(PADPRE_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
 else
 	$(CL) $(CFLAGS) /FoSource/ $(CC_SRC)
 endif
 ifneq ($(HELLFIRE),1)
 # 1.09b: appfat.obj was compiled with Diablo.pch already present (its static initialiser comes first)
-	$(CL) $(CFLAGS) /FoSource/ Source/appfat.cpp
+	$(CL) $(CFLAGS) $(LOADSAVE_FLAGS) /FoSource/ Source/appfat.cpp
 # 1.09b: loadsave.obj has no function-level linking: /O1 without /Gy (its identical WLoad/ILoad were not folded)
-	$(CL) $(subst /O1,/Og /Os /Oy /Ob1 /Gs /Gf,$(CFLAGS)) /FoSource/ Source/loadsave.cpp
+	$(CL) $(subst /O1,/Og /Os /Oy /Ob1 /Gs /Gf,$(CFLAGS)) $(LOADSAVE_FLAGS) /FoSource/ Source/loadsave.cpp
 endif
 ifeq ($(VERSION)$(HELLFIRE),104)
 # 1.04: these files have plr later among the names before theirs than the others do (PLR_LATE, player.h). Not a #define

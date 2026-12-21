@@ -57,7 +57,11 @@ PAD_NAMES(cursor_InvItemWidth, 0, 0, 1, 9)
 #endif
 extern const int InvItemWidth[];
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_MISSILES
+PAD_NAMES(cursor_InvItemHeight, 0, 0, 0, f)
+#else
 PAD_NAMES(cursor_InvItemHeight, 0, 0, 1, 3)
+#endif
 #endif
 extern const int InvItemHeight[];
 

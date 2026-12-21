@@ -7,7 +7,11 @@
 #define __LOGGING_H__
 
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_MISSILES
+PAD_NAMES(logging_FileName, 0, 0, 0, d)
+#else
 PAD_NAMES(logging_FileName, 0, 0, 0, 9)
+#endif
 #endif
 extern CHAR FileName[MAX_PATH];
 extern LPCVOID lpAddress;

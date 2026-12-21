@@ -21,12 +21,27 @@ int diabquad2y;
 int diabquad3y;
 int diabquad4y;
 BOOL hallok[20];
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_l4holdx, 0, 0, 3, 8)
+#endif
 int l4holdx;
 int l4holdy;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_SP4x1, 0, 0, 1, d)
+#endif
 int SP4x1;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_SP4y1, 0, 0, 0, 4)
+#endif
 int SP4y1;
 int SP4x2;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_SP4y2, 0, 0, 1, 0)
+#endif
 int SP4y2;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4dungeon, 0, 0, 0, e)
+#endif
 BYTE L4dungeon[80][80];
 BYTE dung[20][20];
 
@@ -145,9 +160,6 @@ const BYTE L4BTYPES[140] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_DRLG_L4Shadows, 0, 0, 1, 2)
-#endif
 static void DRLG_L4Shadows()
 {
 	int x, y;
@@ -310,7 +322,9 @@ static int L4HWallOk(int i, int j)
 	}
 }
 
-#if VERSION == 104
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 0, 1)
+#elif VERSION == 104
 PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
 #elif VERSION == 103
 PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 5, c)
@@ -466,7 +480,7 @@ static void L4VertWall(int i, int j, int dy)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4AddWall, 0, 0, 1, c)
+PAD_NAMES(drlg_l4_L4AddWall, 0, 0, 1, 9)
 #endif
 static void L4AddWall()
 {
@@ -571,6 +585,9 @@ static void L4AddWall()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_L4tileFix, 0, 0, 1, d)
+#endif
 static void L4tileFix()
 {
 	int i, j;
@@ -1008,7 +1025,7 @@ static void L4makeDungeon()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_uShape, 0, 0, 3, 1)
+PAD_NAMES(drlg_l4_uShape, 0, 0, 1, 5)
 #elif VERSION == 104
 PAD_NAMES(drlg_l4_uShape, 0, 0, 1, 9)
 #endif
@@ -1156,7 +1173,7 @@ static BOOL L4checkRoom(int x, int y, int width, int height)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4roomGen, 0, 0, 6, e)
+PAD_NAMES(drlg_l4_L4roomGen, 0, 0, 0, a)
 #endif
 static void L4roomGen(int x, int y, int w, int h, int dir)
 {
@@ -1296,7 +1313,7 @@ static void L4firstRoom()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4SaveQuads, 0, 0, 1, 7)
+PAD_NAMES(drlg_l4_L4SaveQuads, 0, 0, 2, 9)
 #endif
 void L4SaveQuads()
 {
@@ -1315,7 +1332,9 @@ void L4SaveQuads()
 	}
 }
 
-#if VERSION == 104
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_DRLG_L4SetRoom, 0, 0, 7, 8)
+#elif VERSION == 104
 PAD_NAMES(drlg_l4_DRLG_L4SetRoom, 0, 0, 0, 8)
 #endif
 void DRLG_L4SetRoom(BYTE *pSetPiece, int rx1, int ry1)
@@ -1468,6 +1487,9 @@ static BOOL DRLG_L4PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx,
 	return TRUE;
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_DRLG_L4FTVR, 0, 0, 5, 6)
+#endif
 static void DRLG_L4FTVR(int i, int j, int x, int y, int d)
 {
 	if (dTransVal[x][y] != 0 || dungeon[i][j] != 6) {
@@ -1655,6 +1677,7 @@ static void DRLG_L4(int entry)
 {
 	int i, j, spi, spj, ar;
 	BOOL doneflag;
+	int unused;
 
 	do {
 		DRLG_InitTrans();

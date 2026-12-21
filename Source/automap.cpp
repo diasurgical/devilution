@@ -40,6 +40,9 @@ int AutoMapXOfs ZERO;
 int AutoMapYOfs ZERO;
 int AmLine64 ZERO;
 int AmLine32 ZERO;
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(automap_AmLine16, 0, 0, 0, 9)
+#endif
 int AmLine16 ZERO;
 int AmLine8 ZERO;
 int AmLine4 ZERO;
