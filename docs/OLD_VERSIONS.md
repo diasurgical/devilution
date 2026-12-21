@@ -14,13 +14,18 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 
 | Version | Functions | Same-size differences | Size differences | Globals in place (initialised / .bss) |
 |---|---|---|---|---|
-| 1.00 | 1749 / 1773 | 17 | 7 | 1362 / 1362, 1541 / 1543 |
-| Spawn 1.00 | 1186 / 1637 | 306 | 145 | |
-| 1.02 | 1224 / 1778 | 349 | 205 | |
-| 1.03 | 1334 / 1854 | 335 | 185 | |
-| 1.04 | 1689 / 1852 | 94 | 69 | 1128 / 1181, 1111 / 1126 |
+| 1.00 | 1766 / 1773 | 4 | 3 | 1362 / 1362, 1541 / 1543 |
+| Spawn 1.00 | 1207 / 1637 | 287 | 143 | |
+| 1.02 | 1241 / 1778 | 334 | 203 | |
+| 1.03 | 1349 / 1854 | 322 | 183 | |
+| 1.04 | 1703 / 1852 | 81 | 68 | 1128 / 1181, 1111 / 1126 |
 
-(branch `build_104` with master `0c0b6b20` merged, 2026-12-21; rerun the tools for current numbers)
+(branch `build_104` with master `2b3c3d19` merged, 2026-12-21; rerun the tools for current numbers. Up to this date
+`compare.py` counted some matching functions as different: objdump lost the instruction boundaries after a jump table)
+
+1.00's last seven: `DRLG_L4`, `LoadGame`, `SaveGame` (registers swapped in one loop: state), `MAI_Rhino` (retail
+tests `snd_special` with `cmp 0 / je`; master's `(DWORD)... >= 1` gives `cmp 1 / jb`), `CheckCursMove`, `ParseCmd`,
+`OperateShrine` (size differences).
 
 Before that merge 1.02 was at 1332, 1.03 at 1432 and Spawn 1.00 at 1209: their `PAD_NAMES` counts are from then and
 have not been retuned for the merged source. 1.04's were (1362 -> 1447).
@@ -38,8 +43,11 @@ fewest `PAD_NAMES` that satisfy the most functions. Run it after source changes.
 **The precompiled header changes the code.** VC4.2 generates other code when it reuses the `Diablo.pch` of the file
 before (`/YX`) than when it parses the headers itself. 1.04 is therefore built without it (MakefileVC): a file compiles
 the same alone and in the build, and a change in one file no longer moves others. 1.00, 1.02, 1.03 and Spawn 1.00
-still share the header, so `filepads.py` promises more there than the build gives. For 1.02, 1.03 and Spawn 1.00,
-extend that condition in MakefileVC first, then run `filepads.py`; 1.00's pads were placed by hand with the header shared.
+still share the header. `filepads.py` replays every file with the `Diablo.pch` and `vc40.pdb` the build left before
+it, in a tree where it recorded the build: VC4.2 accepts a header only at the path it was made at and otherwise makes a
+new one without a word (`monster.cpp` in 1.00: 144 functions in place, 113 in a copy). So it is exact for these
+versions too, as long as the change is a file's own pads; anything that changes the header a file leaves (below) can
+still move the files after it.
 
 ## Don't tune by hand: start with `classify.py`
 
@@ -148,6 +156,11 @@ release builds with retail (`build.sh 109b`, `build.sh hf101`, `cmp`).
   versions (VC4.2 for 1.00-1.03, VC5 for 1.05-1.08 and Hellfire). Keep 1.09b and Hellfire 1.01 byte-exact.
 - **Parallel builds**: VC5's linker under one Wine prefix can collide on its temp files (`LNK1104 ... lnk3`); rerun
   such a build alone. Every compile in parallel needs its own `/Fd` (`vc40.pdb` collisions).
+- **Nothing right after the `#include`s** in versions with a shared header: an `#if` block there, even one 1.00 does
+  not compile, is part of what `/YX` precompiles, and changes the code of the next file that reuses it (a 1.04 pad at
+  the top of `dthread.cpp` cost 1.00 three functions in `effects.cpp`). Put pads before the first function instead.
+  1.00 runs out of names the same way: a new local name in a function (`gold` in `GoldAutoPlace`) shifts the
+  functions after it, and the next 1.00 pad takes one name less.
 - `DiabloUI/diabloui.res` is not tracked; `build.sh` copies it from the repo when present.
 - `make clean` deletes `vc42lib/` and `vc5lib/`, which hold two tracked `.def` files: restore them with git.
 

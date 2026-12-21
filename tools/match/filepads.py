@@ -12,10 +12,12 @@ names declared before it, mod 32. For every file this
 --apply writes the pads into the repository. Functions left over need another order of names or have a source
 difference: classify.py and shuffle.py.
 
-Files are compiled alone with the build's own commands. For 1.04, which MakefileVC builds without a shared precompiled
-header, that gives exactly the build's code. The other versions reuse Diablo.pch from file to file, and VC4.2 then
-generates different code for some functions, so the counts printed here come out too high for them (1.04 lost 77
-functions that way). Always confirm with build.sh and compare.py.
+Files are compiled alone with the build's own commands, with the Diablo.pch and vc40.pdb the build left before them:
+versions other than 1.04 reuse the precompiled header from file to file, and VC4.2 generates other code with it. It
+takes the header only at the path it was made at (elsewhere it silently makes a new one), so every worker records the
+build in its own tree and compiles there; that gives exactly the build's code. A file's pads do not change the header
+the next files get (the pads come after its #includes), but a change in the lines right after them can: confirm with
+build.sh and compare.py.
 """
 import argparse
 import concurrent.futures as cf
@@ -188,23 +190,25 @@ def main():
     root = '%s/filepads_%s' % (WORK, ver)
     shutil.rmtree(root, ignore_errors=True)
     os.makedirs(root)
-    tree = root + '/tree'
-    last = {}
-    for k, (stem, argv) in enumerate(commands(ver, tree)):
-        snap = '%s/snap%d' % (root, k)
-        os.makedirs(snap)
-        for f in STATE:
-            if os.path.exists(tree + '/' + f):
-                shutil.copy2(tree + '/' + f, snap)
-        subprocess.run(argv, cwd=tree, env=env, capture_output=True)
-        last[stem] = (snap, argv)
-    print('build state recorded (%d calls)' % (k + 1), flush=True)
-    trees = []
-    for k in range(a.jobs):
-        t = '%s/t%03d' % (root, k)
-        os.makedirs(t)
-        subprocess.run('cp -a Source 3rdParty DiabloUI *.h ' + t, shell=True, cwd=tree, check=True)
-        trees.append(t)
+
+    def record(t):
+        """Build in tree t, keeping the state before each file to tune: {stem: (snapshot dir, argv)}."""
+        out = {}
+        for k, (stem, argv) in enumerate(commands(ver, t)):
+            snap = '%s/snap%d' % (t, k)
+            if not a.files or stem in a.files:
+                os.makedirs(snap)
+                for f in STATE:
+                    if os.path.exists(t + '/' + f):
+                        shutil.copy2(t + '/' + f, snap)
+            subprocess.run(argv, cwd=t, env=env, capture_output=True)
+            out[stem] = (snap, argv)
+        return out
+    trees = ['%s/t%03d' % (root, k) for k in range(a.jobs)]
+    with cf.ThreadPoolExecutor(a.jobs) as ex:
+        lasts = dict(zip(trees, ex.map(record, trees)))
+    last = lasts[trees[0]]
+    print('build state recorded (%d calls, %d trees)' % (len(last), len(trees)), flush=True)
     lock = threading.Lock()
     pool = cf.ThreadPoolExecutor(a.jobs)
 
@@ -218,12 +222,12 @@ def main():
             for f in STATE:
                 if os.path.exists(t + '/' + f):
                     os.remove(t + '/' + f)
-                if os.path.exists(last[stem][0] + '/' + f):
-                    shutil.copy2(last[stem][0] + '/' + f, t)
+                if os.path.exists(lasts[t][stem][0] + '/' + f):
+                    shutil.copy2(lasts[t][stem][0] + '/' + f, t)
             if os.path.exists(obj):
                 os.remove(obj)
             open(src, 'wb').write('\r\n'.join(L).encode('latin-1'))
-            subprocess.run(last[stem][1], cwd=t, env=env, capture_output=True)
+            subprocess.run(lasts[t][stem][1], cwd=t, env=env, capture_output=True)
             open(src, 'wb').write(keep)
             if not os.path.exists(obj):
                 return None
