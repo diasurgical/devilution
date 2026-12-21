@@ -4081,6 +4081,18 @@ static
 #endif
 void OperateShrine(int pnum, int i, int sType)
 {
+#if !defined(SPAWN) && VERSION == 100
+	// This local order keeps the functions following CheckCursMove at their retail addresses.
+	int r, v4;
+	DWORD lv;
+	int v3;
+	DWORD t;
+	int yy, v1, v2, j;
+	unsigned __int64 spells;
+	int cnt;
+	unsigned __int64 spell;
+	int xx;
+#else
 	int yy, v4;
 	unsigned __int64 spell;
 	int v3;
@@ -4089,6 +4101,7 @@ void OperateShrine(int pnum, int i, int sType)
 	unsigned __int64 spells;
 	DWORD lv;
 	int v2, r, xx;
+#endif
 
 	if (dropGoldFlag) {
 		dropGoldFlag = FALSE;
