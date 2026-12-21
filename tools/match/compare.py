@@ -30,7 +30,7 @@ def compare(ver, build):
         if key not in syms:
             continue
         oa, obj = syms[key]
-        r, o = function(theirs, addr, size), function(ours, oa, size)
+        r, o = function(theirs, addr, size, exe), function(ours, oa, size, build + '/Diablo.exe')
         if r == o:
             res[name] = None
             continue

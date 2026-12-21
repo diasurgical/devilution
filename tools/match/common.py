@@ -114,10 +114,11 @@ def data_symbols(mapfile):
 _ADDR = re.compile(r'0x[4-7][0-9a-f]{5}\b')
 
 
-def listing(exe):
+def listing(exe, start=None, stop=None):
     """(addresses, instructions) of an exe's .text, with absolute addresses and jump/call targets masked, as the
     CI's accuracy job compares them."""
-    out = subprocess.run(['objdump', '-d', '-M', 'intel', '--no-show-raw-insn', '-j', '.text', exe],
+    rng = ['--start-address=%#x' % start, '--stop-address=%#x' % stop] if start is not None else []
+    out = subprocess.run(['objdump', '-d', '-M', 'intel', '--no-show-raw-insn', '-j', '.text'] + rng + [exe],
                          capture_output=True, text=True).stdout
     ad, ins = [], []
     for line in out.split('\n'):
@@ -130,9 +131,14 @@ def listing(exe):
     return ad, ins
 
 
-def function(lst, addr, size):
+def function(lst, addr, size, exe=None):
+    """The instructions of [addr, addr + size). A jump table right before a function can make the listing of the whole
+    .text start an instruction too early or late; with exe given, such a function is disassembled on its own."""
     ad, ins = lst
-    return ins[bisect.bisect_left(ad, addr):bisect.bisect_left(ad, addr + size)]
+    i = bisect.bisect_left(ad, addr)
+    if exe and (i == len(ad) or ad[i] != addr):
+        return listing(exe, addr, addr + size)[1]
+    return ins[i:bisect.bisect_left(ad, addr + size)]
 
 
 def coff_functions(path):
