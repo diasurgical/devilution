@@ -514,7 +514,7 @@ void town_draw_clipped_town(BYTE *pBuff, int sx, int sy, int dx, int dy, int efl
 }
 
 #if VERSION == 104
-PAD_NAMES(town_town_draw_lower, 0, 0, 1, 5)
+PAD_NAMES(town_town_draw_lower, 0, 0, 1, 7)
 #endif
 /**
  * @brief Render a row of tile
@@ -1197,7 +1197,7 @@ void T_DrawGame(int x, int y)
 }
 
 #if VERSION == 104
-PAD_NAMES(town_T_DrawZoom, 0, 0, 1, 4)
+PAD_NAMES(town_T_DrawZoom, 0, 0, 1, 2)
 #endif
 /**
  * @brief Configure render for zoomed view and process screen rows

@@ -3111,7 +3111,7 @@ void AddFlare(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 }
 
 #if VERSION == 104
-PAD_NAMES(missiles_AddAcid, 0, 0, 0, e)
+PAD_NAMES(missiles_AddAcid, 0, 0, 0, f)
 #endif
 void AddAcid(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3433,7 +3433,7 @@ void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy,
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles_AddIdentify, 0, 0, 0, 1)
 #elif VERSION == 104
-PAD_NAMES(missiles_AddIdentify, 0, 0, 0, 5)
+PAD_NAMES(missiles_AddIdentify, 0, 0, 0, 7)
 #endif
 void AddIdentify(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -3780,7 +3780,7 @@ void AddFlamec(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles_AddCbolt, 0, 0, 0, 1)
 #elif VERSION == 104
-PAD_NAMES(missiles_AddCbolt, 0, 0, 0, 8)
+PAD_NAMES(missiles_AddCbolt, 0, 0, 0, 6)
 #endif
 void AddCbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, int id, int dam)
 {
@@ -3972,7 +3972,7 @@ void AddBoneSpirit(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 }
 
 #if VERSION == 104
-PAD_NAMES(missiles_AddRportal, 0, 0, 0, 9)
+PAD_NAMES(missiles_AddRportal, 0, 0, 0, 7)
 #endif
 void AddRportal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -4233,7 +4233,7 @@ void MI_Golem(int i)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles_MI_SetManashield, 0, 0, 1, c)
 #elif VERSION == 104
-PAD_NAMES(missiles_MI_SetManashield, 0, 0, 0, f)
+PAD_NAMES(missiles_MI_SetManashield, 0, 0, 1, 0)
 #endif
 void MI_SetManashield(int i)
 {
@@ -5007,6 +5007,8 @@ void MI_Lightning(int i)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles_MI_Town, 0, 0, 1, c)
+#elif VERSION == 104
+PAD_NAMES(missiles_MI_Town, 0, 0, 1, 0)
 #endif
 void MI_Town(int i)
 {
@@ -5042,6 +5044,9 @@ void MI_Town(int i)
 	PutMissile(i);
 }
 
+#if VERSION == 104
+PAD_NAMES(missiles_MI_Flash, 0, 0, 1, 0)
+#endif
 void MI_Flash(int i)
 {
 	assert((DWORD)i < MAXMISSILES);
@@ -5329,7 +5334,7 @@ void MI_Firemove(int i)
 }
 
 #if VERSION == 104
-PAD_NAMES(missiles_MI_Guardian, 0, 0, 1, 1)
+PAD_NAMES(missiles_MI_Guardian, 0, 0, 0, e)
 #endif
 void MI_Guardian(int i)
 {
@@ -5573,7 +5578,7 @@ void MI_Teleport(int i)
 }
 
 #if VERSION == 104
-PAD_NAMES(missiles_MI_Stone, 0, 0, 1, c)
+PAD_NAMES(missiles_MI_Stone, 0, 0, 1, f)
 #endif
 void MI_Stone(int i)
 {
@@ -5621,7 +5626,7 @@ void MI_Boom(int i)
 }
 
 #if VERSION == 104
-PAD_NAMES(missiles_MI_Rhino, 0, 0, 1, d)
+PAD_NAMES(missiles_MI_Rhino, 0, 0, 2, 4)
 #endif
 void MI_Rhino(int i)
 {
@@ -6003,7 +6008,7 @@ void MI_Wave(int i)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles_MI_Nova, 0, 0, 6, 9)
 #elif VERSION == 104
-PAD_NAMES(missiles_MI_Nova, 0, 0, 0, d)
+PAD_NAMES(missiles_MI_Nova, 0, 0, 0, 6)
 #endif
 void MI_Nova(int i)
 {
@@ -6425,7 +6430,7 @@ void MI_Element(int i)
 }
 
 #if VERSION == 104
-PAD_NAMES(missiles_MI_Bonespirit, 0, 0, 2, 0)
+PAD_NAMES(missiles_MI_Bonespirit, 0, 0, 2, 1)
 #endif
 void MI_Bonespirit(int i)
 {

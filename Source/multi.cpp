@@ -1215,7 +1215,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 
 #if !defined(HELLFIRE) && VERSION >= 103
 #if VERSION == 104
-PAD_NAMES(multi_multi_init_multi, 0, 0, 0, 3)
+PAD_NAMES(multi_multi_init_multi, 0, 0, 0, 5)
 #endif
 BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, BOOL *pfExitProgram)
 {

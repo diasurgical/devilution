@@ -14,13 +14,13 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 
 | Version | Functions | Same-size differences | Size differences | Globals in place (initialised / .bss) |
 |---|---|---|---|---|
-| 1.00 | 1720 / 1770 | 33 | 17 | 1362 / 1362, 1541 / 1543 |
+| 1.00 | 1749 / 1773 | 17 | 7 | 1362 / 1362, 1541 / 1543 |
 | Spawn 1.00 | 1186 / 1637 | 306 | 145 | |
 | 1.02 | 1224 / 1778 | 349 | 205 | |
 | 1.03 | 1334 / 1854 | 335 | 185 | |
-| 1.04 | 1662 / 1852 | 116 | 74 | 1128 / 1181, 1111 / 1126 |
+| 1.04 | 1689 / 1852 | 94 | 69 | 1128 / 1181, 1111 / 1126 |
 
-(branch `build_104` with master `bfe7fb2f` merged, 2026-12-20; rerun the tools for current numbers)
+(branch `build_104` with master `0c0b6b20` merged, 2026-12-21; rerun the tools for current numbers)
 
 Before that merge 1.02 was at 1332, 1.03 at 1432 and Spawn 1.00 at 1209: their `PAD_NAMES` counts are from then and
 have not been retuned for the merged source. 1.04's were (1362 -> 1447).
@@ -33,7 +33,7 @@ None of them is byte-identical yet. 1.00 and 1.04 have their link order, import 
     tools/match/filepads.py 104 --apply          # every file, about 8 minutes; or name files: filepads.py 104 engine inv
 
 Compiles every file with 0..31 extra names, which shows the counts each function matches retail with, then places the
-fewest `PAD_NAMES` that satisfy the most functions. Run it after source changes. It took 1.04 from 1471 to 1662.
+fewest `PAD_NAMES` that satisfy the most functions. Run it after source changes. It took 1.04 from 1471 to 1662, and back from 1657 to 1689 after the next merge.
 
 **The precompiled header changes the code.** VC4.2 generates other code when it reuses the `Diablo.pch` of the file
 before (`/YX`) than when it parses the headers itself. 1.04 is therefore built without it (MakefileVC): a file compiles

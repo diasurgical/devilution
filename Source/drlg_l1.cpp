@@ -2147,7 +2147,7 @@ static void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l1_DRLG_L5Subs, 0, 0, 1, 5)
 #elif VERSION == 104
-PAD_NAMES(drlg_l1_DRLG_L5Subs, 0, 0, 1, 6)
+PAD_NAMES(drlg_l1_DRLG_L5Subs, 0, 0, 1, 9)
 #endif
 static void DRLG_L5Subs()
 {
@@ -2557,7 +2557,7 @@ static void DRLG_L5FTVR(int i, int j, int x, int y, int d)
 }
 
 #if VERSION == 104
-PAD_NAMES(drlg_l1_DRLG_L5FloodTVal, 0, 0, 0, b)
+PAD_NAMES(drlg_l1_DRLG_L5FloodTVal, 0, 0, 0, 8)
 #endif
 static void DRLG_L5FloodTVal()
 {

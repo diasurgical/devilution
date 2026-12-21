@@ -3310,7 +3310,7 @@ void OperateL2LDoor(int pnum, int oi, BOOL sendflag)
 static
 #endif
 #if VERSION == 104
-PAD_NAMES(objects_OperateL3RDoor, 0, 0, 0, 3)
+PAD_NAMES(objects_OperateL3RDoor, 0, 0, 0, 4)
 #endif
 void OperateL3RDoor(int pnum, int oi, DIABOOL sendflag)
 {
@@ -3755,7 +3755,7 @@ void OperateSChambBk(int pnum, int i)
 static
 #endif
 #if VERSION == 104
-PAD_NAMES(objects_OperateChest, 0, 0, 0, d)
+PAD_NAMES(objects_OperateChest, 0, 0, 0, c)
 #endif
 void OperateChest(int pnum, int i, DIABOOL sendmsg)
 {
@@ -3820,7 +3820,7 @@ void OperateChest(int pnum, int i, DIABOOL sendmsg)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(objects_OperateMushPatch, 0, 0, 0, 5)
 #elif VERSION == 104
-PAD_NAMES(objects_OperateMushPatch, 0, 0, 1, f)
+PAD_NAMES(objects_OperateMushPatch, 0, 0, 2, 3)
 #endif
 #ifdef HELLFIRE
 static
@@ -4077,7 +4077,7 @@ void OperateL3Door(int pnum, int i, DIABOOL sendflag)
 static
 #endif
 #if VERSION == 104
-PAD_NAMES(objects_OperatePedistal, 0, 0, 1, 5)
+PAD_NAMES(objects_OperatePedistal, 0, 0, 1, 3)
 #endif
 void OperatePedistal(int pnum, int i)
 {
@@ -4149,7 +4149,7 @@ void TryDisarm(int pnum, int i)
 }
 
 #if VERSION == 104
-PAD_NAMES(objects_ItemMiscIdIdx, 0, 0, 0, d)
+PAD_NAMES(objects_ItemMiscIdIdx, 0, 0, 0, b)
 #endif
 int ItemMiscIdIdx(int imiscid)
 {
@@ -5313,7 +5313,7 @@ void OperateWeaponRack(int pnum, int i, DIABOOL sendmsg)
 static
 #endif
 #if VERSION == 104
-PAD_NAMES(objects_OperateStoryBook, 0, 0, 1, 9)
+PAD_NAMES(objects_OperateStoryBook, 0, 0, 1, d)
 #endif
 void OperateStoryBook(int pnum, int i)
 {
@@ -5360,7 +5360,7 @@ void OperateLazStand(int pnum, int i)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(objects_OperateObject, 0, 0, 0, c)
 #elif VERSION == 104
-PAD_NAMES(objects_OperateObject, 0, 0, 1, 5)
+PAD_NAMES(objects_OperateObject, 0, 0, 0, c)
 #endif
 void OperateObject(int pnum, int i, BOOL TeleFlag)
 {
@@ -5701,6 +5701,9 @@ void BreakCrux(int i)
 
 #ifdef HELLFIRE
 static
+#endif
+#if VERSION == 104
+PAD_NAMES(objects_BreakBarrel, 0, 0, 0, 5)
 #endif
 void BreakBarrel(int pnum, int i, int dam, BOOL forcebreak, BOOL sendmsg)
 {

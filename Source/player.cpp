@@ -2619,7 +2619,7 @@ void StripTopGold(int pnum)
 
 #endif
 #if VERSION == 104
-PAD_NAMES(player_SyncPlrKill, 0, 0, 2, 9)
+PAD_NAMES(player_SyncPlrKill, 0, 0, 2, c)
 #endif
 void SyncPlrKill(int pnum, int earflag)
 {
@@ -2721,7 +2721,7 @@ void InitLevelChange(int pnum)
 }
 
 #if VERSION == 104
-PAD_NAMES(player_StartNewLvl, 0, 0, 0, 2)
+PAD_NAMES(player_StartNewLvl, 0, 0, 0, 1)
 #endif
 void StartNewLvl(int pnum, int fom, int lvl)
 {
@@ -2812,7 +2812,7 @@ void StartWarpLvl(int pnum, int pidx)
 }
 
 #if VERSION == 104
-PAD_NAMES(player_PM_DoStand, 0, 0, 2, 4)
+PAD_NAMES(player_PM_DoStand, 0, 0, 2, 5)
 #endif
 BOOL PM_DoStand(int pnum)
 {
@@ -3047,7 +3047,7 @@ BOOL PM_DoWalk3(int pnum)
 }
 
 #if VERSION == 104
-PAD_NAMES(player_WeaponDur, 0, 0, 0, 3)
+PAD_NAMES(player_WeaponDur, 0, 0, 0, 0)
 #endif
 BOOL WeaponDur(int pnum, int durrnd)
 {
@@ -4002,7 +4002,7 @@ static void ArmorDur(int pnum)
 }
 
 #if VERSION == 104
-PAD_NAMES(player_PM_DoGotHit, 0, 0, 1, a)
+PAD_NAMES(player_PM_DoGotHit, 0, 0, 1, f)
 #endif
 BOOL PM_DoGotHit(int pnum)
 {
@@ -4659,7 +4659,7 @@ void ProcessPlayers()
 }
 
 #if VERSION == 104
-PAD_NAMES(player_ClrPlrPath, 0, 0, 0, 8)
+PAD_NAMES(player_ClrPlrPath, 0, 0, 0, 3)
 #endif
 void ClrPlrPath(int pnum)
 {
@@ -5019,6 +5019,8 @@ void SyncPlrAnim(int pnum)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_SyncInitPlrPos, 0, 0, 4, 3)
+#elif VERSION == 104
+PAD_NAMES(player_SyncInitPlrPos, 0, 0, 0, 4)
 #endif
 void SyncInitPlrPos(int pnum)
 {
@@ -5188,7 +5190,7 @@ void ModifyPlrStr(int p, int l)
 }
 
 #if VERSION == 104
-PAD_NAMES(player_ModifyPlrMag, 0, 0, 0, 4)
+PAD_NAMES(player_ModifyPlrMag, 0, 0, 0, 0)
 #endif
 void ModifyPlrMag(int p, int l)
 {
@@ -5261,7 +5263,7 @@ void ModifyPlrDex(int p, int l)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_ModifyPlrVit, 0, 0, 1, e)
 #elif VERSION == 104
-PAD_NAMES(player_ModifyPlrVit, 0, 0, 1, b)
+PAD_NAMES(player_ModifyPlrVit, 0, 0, 1, 5)
 #endif
 void ModifyPlrVit(int p, int l)
 {

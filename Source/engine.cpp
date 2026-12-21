@@ -4113,7 +4113,7 @@ PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 9, a)
 #elif defined(SPAWN) && VERSION == 100
 PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 2, 0)
 #elif VERSION == 104
-PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 0, 6)
+PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 0, 9)
 #endif
 /**
  * @brief Blit CL2 sprite, and apply a given lighting, to the back buffer at the given coordianates
@@ -4242,7 +4242,7 @@ void Cl2DrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelS
 }
 
 #if VERSION == 104
-PAD_NAMES(engine_Cl2DrawSafe, 0, 0, 0, b)
+PAD_NAMES(engine_Cl2DrawSafe, 0, 0, 0, 9)
 #endif
 /**
  * @brief Same as Cl2Draw but checks for drawing outside the buffer
@@ -4433,7 +4433,7 @@ void Cl2DrawLightTblSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 }
 
 #if VERSION == 104
-PAD_NAMES(engine_Cl2DrawLightSafe, 0, 0, 1, c)
+PAD_NAMES(engine_Cl2DrawLightSafe, 0, 0, 1, d)
 #endif
 /**
  * @brief Same as Cl2DrawLight but checks for drawing outside the buffer

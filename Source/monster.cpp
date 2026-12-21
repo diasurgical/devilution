@@ -4237,7 +4237,7 @@ BOOL MAI_Path(int i)
 }
 
 #if VERSION == 104
-PAD_NAMES(monster_MAI_Snake, 0, 0, 1, 5)
+PAD_NAMES(monster_MAI_Snake, 0, 0, 1, 2)
 #endif
 void MAI_Snake(int i)
 {
@@ -4794,6 +4794,8 @@ void MAI_Cleaver(int i)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_MAI_Round, 0, 0, 2, c)
+#elif VERSION == 104
+PAD_NAMES(monster_MAI_Round, 0, 0, 0, 5)
 #endif
 void MAI_Round(int i, BOOL special)
 {
@@ -5101,7 +5103,7 @@ void MAI_Scav(int i)
 #if VERSION == 102
 PAD_NAMES(monster_MAI_Garg, 0, 8, d, 0)
 #elif VERSION == 104
-PAD_NAMES(monster_MAI_Garg, 0, 0, 1, 7)
+PAD_NAMES(monster_MAI_Garg, 0, 0, 1, 5)
 #endif
 void MAI_Garg(int i)
 {
@@ -6224,7 +6226,7 @@ void DeleteMonsterList()
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_ProcessMonsters, 0, 0, 5, f)
 #elif VERSION == 104
-PAD_NAMES(monster_ProcessMonsters, 0, 0, 0, 2)
+PAD_NAMES(monster_ProcessMonsters, 0, 0, 0, c)
 #endif
 void ProcessMonsters()
 {
@@ -6443,7 +6445,7 @@ void FreeMonsters()
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_DirOK, 0, 0, 0, f)
 #elif VERSION == 104
-PAD_NAMES(monster_DirOK, 0, 0, 1, c)
+PAD_NAMES(monster_DirOK, 0, 0, 1, 2)
 #endif
 BOOL DirOK(int i, int mdir)
 {
@@ -7338,7 +7340,7 @@ int M_SpawnSkel(int x, int y, int dir)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_ActivateSpawn, 0, 0, 6, 1)
 #elif VERSION == 104
-PAD_NAMES(monster_ActivateSpawn, 0, 0, 1, 4)
+PAD_NAMES(monster_ActivateSpawn, 0, 0, 1, 7)
 #endif
 void ActivateSpawn(int i, int x, int y, int dir)
 {
@@ -7409,7 +7411,7 @@ BOOL SpawnSkeleton(int ii, int x, int y)
 }
 
 #if VERSION == 104
-PAD_NAMES(monster_PreSpawnSkeleton, 0, 0, 1, 2)
+PAD_NAMES(monster_PreSpawnSkeleton, 0, 0, 1, 4)
 #endif
 int PreSpawnSkeleton()
 {
