@@ -14,7 +14,8 @@ where a source difference is likely; the closest variant of each is kept (--json
     shuffle.py VER[,VER...] --variants V.py FUNC [--tries 40]
 
 tests source ideas the same way: V.py defines V = {name: [(old, new), ...]} as for variant.py, every idea is compiled
-with random placements, and its closest result per version is printed. 0 proves the idea.
+with random placements, and its closest result per version is printed. 0 proves the idea. The closest object of each
+idea and version is kept as $MATCH_WORK/best_FUNC/IDEA_VER.obj, to read what still differs.
 
     shuffle.py VER --guards FUNC [--tries 12]
 
@@ -31,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import PE, REPO, WORK, coff_functions, retail, score_object_function, toml  # noqa: E402
@@ -108,7 +110,10 @@ def variants(a):
         w = {n.split('::')[-1]: (x, z) for n, x, z in toml(cfg)}
         if fn in w:
             vers[v] = (PE(exe), w[fn])
-    best = {}
+    best, lock = {}, threading.Lock()
+    keep = '%s/best_%s' % (WORK, fn)  # the closest object of each idea and version
+    shutil.rmtree(keep, ignore_errors=True)
+    os.makedirs(keep)
 
     def one(job):
         k, name, v = job
@@ -126,10 +131,13 @@ def variants(a):
             for x in glob.glob(t + '/o.obj*'):
                 os.remove(x)
             f = coff_functions(t + '/o.obj').get(fn) if compile_one(t, cpp, t + '/o.obj', v) else None
+            s = score_object_function(f, vers[v][0], *vers[v][1]) if f else 10 ** 6
+            with lock:
+                if s < best.get((name, v), 10 ** 6):
+                    best[name, v] = s
+                    shutil.copy(t + '/o.obj', '%s/%s_%s.obj' % (keep, re.sub(r'\W+', '_', name).strip('_'), v))
         finally:
             trees.append(t)
-        s = score_object_function(f, vers[v][0], *vers[v][1]) if f else 10 ** 6
-        best[name, v] = min(best.get((name, v), 10 ** 6), s)
     with cf.ThreadPoolExecutor(a.jobs) as ex:
         list(ex.map(one, [(k, n, v) for k in range(a.tries) for n in V for v in vers]))
     shutil.rmtree(root, ignore_errors=True)
