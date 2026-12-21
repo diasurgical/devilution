@@ -123,6 +123,7 @@ through `TOOLCHAIN` (the riivaaja bundle, default `~/Downloads/toolchain`). Scra
 | `linkorder.py VER BUILD` | Retail's object order from code and data. |
 | `pads.py get/set/shift VER` | Read or change the `PAD_NAMES` counts of one version (CRLF-safe; touches only that version's branch). |
 | `filepads.py VER [FILE...] [--apply]` | Places the `PAD_NAMES` of a version function by function (above). |
+| `headerpads.py VER FUNC --names A,B [--shifts K,...]` | Moves one header declaration among the names, under the file's `PAD_` flag, and rebuilds up to the file for each try (exact, about 3 min of one core a try). |
 | `padsweep.py VER FROM TO [--apply]` | Full builds with every count shifted by each d, best d per object. |
 | `declsearch.py FUNC... [--vers ...] [--apply]` | Pairwise-swap search of a function's leading local declarations, single-file compiles scored against every version's retail. |
 | `classify.py VER BUILD [--json FILE]` | Sorts the failing functions into right source (state), order and real code differences. |
@@ -166,6 +167,11 @@ release builds with retail (`build.sh 109b`, `build.sh hf101`, `cmp`).
 
 ## Search log
 
+- 1.00, 2026-12-21: `DRLG_L4`, `LoadGame`, `SaveGame` swap the pointer and the down-counter of one inner loop
+  (`pdungeon = dungeon` for level 16; the `dDead` and `automapview` loads; `SaveMonster(monstactive[i])`). Not found
+  with: 32 shifts of the whole file, 200 random pads in the .cpp (exact replay), every order of the leading locals
+  (`DRLG_L4`, `SaveGame`), every `i`/`j`/`k` for those loops, moving `nummonsters` or `monstactive` in monster.h
+  (`headerpads.py`: no effect at all). The first `pdungeon` copy of `DRLG_L4` matches; the second, same code, does not.
 - Found this way on 2026-12-19, all holding for 1.00-1.04: `S_SSellEnter`/`S_WSellEnter` compute `idx` last; `CowSFX`
   has an `if`/`else`; `SetPlrAnims` sets `_pSFNum` in both branches; the Draw functions of scrollrt.cpp read the frame
   count once as `DWORD` and once as `int`; `scrollrt_draw_cursor_item` computes width and height in one expression;
