@@ -511,6 +511,9 @@ PADPRE_gmenu = $(GENDUNG_FLAGS)
 PADPRE_help = $(GENDUNG_FLAGS)
 PADPRE_init = $(GENDUNG_FLAGS)
 PADPRE_interfac = $(GENDUNG_FLAGS)
+# CheckCursMove needs myplr declared five names earlier for the player comparisons (not a #define in cursor.cpp: a
+# line before its #include changes Hellfire 1.01's code).
+PADPRE_cursor = /D "PAD_CURSOR"
 # CheckInvPaste needs myplr two names later than GetGoldSeed.
 PADPRE_inv = $(GENDUNG_FLAGS) /D "PAD_INV"
 PADPRE_itemdat = $(GENDUNG_FLAGS)
