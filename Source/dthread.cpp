@@ -6,10 +6,6 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-#if VERSION == 104
-PAD_NAMES(dthread, 0, 0, 0, 1)
-#endif
-
 static CCritSect sgMemCrit;
 static unsigned int glpDThreadId ZERO;
 static TMegaPkt *sgpDataQueue ZERO; /* may not be right struct */
@@ -21,6 +17,9 @@ static HANDLE sghWorkToDoEvent = 0;
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(dthread_dthread_handler, 0, 0, 1, 4)
+#elif VERSION == 104
+// not above the globals: a #if right after the #includes changes the precompiled header 1.00's next files reuse
+PAD_NAMES(dthread, 0, 0, 0, 1)
 #endif
 static unsigned int __stdcall dthread_handler(void *data)
 {

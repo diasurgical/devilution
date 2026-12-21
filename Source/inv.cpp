@@ -1101,7 +1101,7 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(inv_CheckInvPaste, 0, 0, 8, 0)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_CheckInvPaste, 0, 0, 6, 0)
+PAD_NAMES(inv_CheckInvPaste, 0, 0, 5, f)
 #endif
 void CheckInvPaste(int pnum, int mx, int my)
 {
