@@ -14,18 +14,19 @@ Functions that match, scored like the CI's accuracy job (instructions with addre
 
 | Version | Functions | Same-size differences | Size differences | Globals in place (initialised / .bss) |
 |---|---|---|---|---|
-| 1.00 | 1766 / 1773 | 4 | 3 | 1362 / 1362, 1541 / 1543 |
+| 1.00 | 1767 / 1773 | 4 | 2 | 1362 / 1362, 1541 / 1543 |
 | Spawn 1.00 | 1207 / 1637 | 287 | 143 | |
 | 1.02 | 1241 / 1778 | 334 | 203 | |
 | 1.03 | 1349 / 1854 | 322 | 183 | |
 | 1.04 | 1703 / 1852 | 81 | 68 | 1128 / 1181, 1111 / 1126 |
 
-(branch `build_104` with master `2b3c3d19` merged, 2026-12-21; rerun the tools for current numbers. Up to this date
+(branch `build_104` with master `7461575a` merged, 2026-12-21; rerun the tools for current numbers. Up to this date
 `compare.py` counted some matching functions as different: objdump lost the instruction boundaries after a jump table)
 
-1.00's last seven: `DRLG_L4`, `LoadGame`, `SaveGame` (registers swapped in one loop: state), `MAI_Rhino` (retail
-tests `snd_special` with `cmp 0 / je`; master's `(DWORD)... >= 1` gives `cmp 1 / jb`), `CheckCursMove`, `ParseCmd`,
-`OperateShrine` (size differences).
+1.00's last six: `DRLG_L4`, `LoadGame`, `SaveGame` (registers swapped in one loop), `MAI_Rhino` (retail tests
+`snd_special` with `cmp 0 / je`; master's `(DWORD)... >= 1` gives `cmp 1 / jb`), `ParseCmd` (registers swapped in the
+`MIS_TOWN` and `MIS_MANASHIELD` loops; its size only differs by the jump table), `OperateShrine` (being worked on).
+`CheckCursMove` was a source difference: retail reuses `sx`/`sy` and a second `char` (master `7461575a`).
 
 Before that merge 1.02 was at 1332, 1.03 at 1432 and Spawn 1.00 at 1209: their `PAD_NAMES` counts are from then and
 have not been retuned for the merged source. 1.04's were (1362 -> 1447).
@@ -172,6 +173,9 @@ release builds with retail (`build.sh 109b`, `build.sh hf101`, `cmp`).
   with: 32 shifts of the whole file, 200 random pads in the .cpp (exact replay), every order of the leading locals
   (`DRLG_L4`, `SaveGame`), every `i`/`j`/`k` for those loops, moving `nummonsters` or `monstactive` in monster.h
   (`headerpads.py`: no effect at all). The first `pdungeon` copy of `DRLG_L4` matches; the second, same code, does not.
+  `ParseCmd` (1.00): not with the function's own `mi`/`addGolem` in those loops, nor 200 random pads in msg.cpp.
+  `CheckCursMove`: pads and local orders got from 20 differing instructions to 12, never 0; the answer was reused
+  variables (above). When a function resists every pad, look for variables the original shares.
 - Found this way on 2026-12-19, all holding for 1.00-1.04: `S_SSellEnter`/`S_WSellEnter` compute `idx` last; `CowSFX`
   has an `if`/`else`; `SetPlrAnims` sets `_pSFNum` in both branches; the Draw functions of scrollrt.cpp read the frame
   count once as `DWORD` and once as `int`; `scrollrt_draw_cursor_item` computes width and height in one expression;
