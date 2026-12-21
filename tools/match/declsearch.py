@@ -45,6 +45,8 @@ def compile_one(tree, cpp, obj, ver):
         args += ['/D', 'SPAWN']
     if ver == '104' and cpp[:-4] in plr_late():
         args += ['/D', 'PLR_LATE']
+    if ver == '104':     # MakefileVC builds 1.04 without the shared precompiled header
+        args = [x for x in args if x != '/YX' and not x.startswith('/Fp')]
     if os.path.exists(obj):
         os.remove(obj)
     subprocess.run(args + ['/Fo' + obj, 'Source/' + cpp], cwd=tree, env=env, capture_output=True)
