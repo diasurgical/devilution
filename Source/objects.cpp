@@ -4171,6 +4171,18 @@ static
 #endif
 void OperateShrine(int pnum, int i, int sType)
 {
+#if !defined(SPAWN) && VERSION == 100
+	// VC4.2 needs this declaration order to match the size of OperateShrine.
+	int j, v4;
+	unsigned __int64 spells;
+	int v3;
+	DWORD t;
+	int yy, v1, v2, r;
+	DWORD lv;
+	int cnt;
+	unsigned __int64 spell;
+	int xx;
+#else
 	int yy, v4;
 	unsigned __int64 spell;
 	int v3;
@@ -4179,6 +4191,7 @@ void OperateShrine(int pnum, int i, int sType)
 	unsigned __int64 spells;
 	DWORD lv;
 	int v2, r, xx;
+#endif
 
 	if (dropGoldFlag) {
 		dropGoldFlag = FALSE;
