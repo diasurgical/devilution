@@ -1086,10 +1086,20 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(inv_CheckInvPaste, 0, 0, 8, 0)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_CheckInvPaste, 0, 0, 6, 2)
+PAD_NAMES(inv_CheckInvPaste, 0, 0, 6, 0)
 #endif
 void CheckInvPaste(int pnum, int mx, int my)
 {
+#if !defined(SPAWN) && VERSION == 100
+	int yy, j;
+	BOOL done;
+	int ig;
+	BOOL done2h;
+	int i, r, ii, sy, il;
+	ItemStruct tempitem;
+	int cn, it, iv;
+	int xx, gt, sx;
+#else
 	int it, j, gt, ig;
 	BOOL done2h;
 	int ii, r, i, sy, il;
@@ -1097,6 +1107,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 	int cn, iv;
 	BOOL done;
 	int xx, yy, sx;
+#endif
 
 	SetICursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	i = mx + (icursW >> 1);
@@ -1209,6 +1220,9 @@ void CheckInvPaste(int pnum, int mx, int my)
 		}
 	}
 
+#if !defined(SPAWN) && VERSION == 100
+	if (done && il != ILOC_UNEQUIPABLE && il != ILOC_BELT && !plr[pnum].HoldItem._iStatFlag) {
+#else
 	if (!done)
 		return;
 
@@ -1216,6 +1230,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 	if (*(volatile int *)&il != ILOC_UNEQUIPABLE && il != ILOC_BELT && !plr[pnum].HoldItem._iStatFlag) {
 #else
 	if (il != ILOC_UNEQUIPABLE && il != ILOC_BELT && !plr[pnum].HoldItem._iStatFlag) {
+#endif
 #endif
 		done = FALSE;
 		if (plr[pnum]._pClass == PC_WARRIOR)
@@ -1579,6 +1594,9 @@ void CheckInvPaste(int pnum, int mx, int my)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_CheckInvSwap, 0, 0, 0, 1)
+#endif
 #if defined(HELLFIRE) || VERSION >= 102
 void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed, BOOL bId)
 #else
@@ -1614,7 +1632,7 @@ void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(inv_CheckInvCut, 0, 0, 4, c)
+PAD_NAMES(inv_CheckInvCut, 0, 0, 4, e)
 #endif
 void CheckInvCut(int pnum, int mx, int my)
 {
