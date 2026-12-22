@@ -131,6 +131,14 @@ For the VC4.2 versions, beyond MATCHING.md:
   headers had. VC4.2 numbers symbols in declaration order and breaks ties with those numbers, so the count changes
   register allocation across the whole file. `tools/match/padsweep.py VER -16 16` finds the best count per object
   with full builds. The effect repeats every 32 names, so `-16 16` covers everything.
+- **How the loop ties work** (2026-12-22, measured on a small file with VC4.2 alone, `/O1 /Gr /G5`): a loop that
+  walks an array with a counter (`for (i = 0; i < n; i++) f(a[i])`) gets its two registers from comparing two symbol
+  numbers mod 32: the counter variable's and a temporary made for that loop. Every strength-reduced loop before it
+  moves the temporary 4 names on, and so does every local declared in the function; calls, dead statements and
+  block-scope prototypes move nothing. So one pad slides every loop of a function at once, and loops with the same
+  counter keep fixed distances. That is why `SaveGame` (only the `SaveMissile` loop swapped: at pad 0x23 that loop is
+  right and the 112x112 loops go wrong) and `ParseCmd` (its two `missileactive` loops) stay at 7 and 13 under every pad,
+  local order, unused-local count (0-7), `i`/`j` choice per loop, loop form and header position tried.
 - **Local declaration order** decides register and operand ties within a function. `tools/match/declsearch.py` searches
   it for all four versions at once. It found 6 matches for 1.04 (plus 4 for 1.02 and 5 for 1.03), and `PlaceGroup` for 1.03.
 
