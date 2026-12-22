@@ -45,8 +45,10 @@ section but `.text` identical to retail: then only the six functions differ (and
 `OperateShrine`'s relocations). The missing code had no strings (retail has none unreferenced) and no `app_fatal`
 checks (those keep their messages in release: 68 "illegal player" strings). Candidates from the debug build
 (`DIABDAT.MPQ` > `D1221A.MPQ` > `diablo.exe`, strip 0x24 bytes): the cheats in debug.cpp (32) and `ToggleLighting`/
-`ToggleLighting_2` (14) if 1.00 compiled them outside `_DEBUG`; the rest is not identified. A dummy is not committed:
-unlike `PAD_NAMES`, a function would claim code the original had. The import order needs
+`ToggleLighting_2` (14) if 1.00 compiled them outside `_DEBUG`; the rest is not identified. Until it is,
+`unused_reloc_pad` at the end of debug.cpp (1.00 only, labelled as a placeholder, not original code) carries the 225:
+with it 1.00's exe differs from retail by 198 bytes, all in the six functions and `.reloc`'s 7. Replace it with the
+real functions when they are found (each DIR32 they bring takes one off its count). The import order needs
 the original `MSVCRT40.DLL` (VC4.2 `REDIST/ANSI`, MakefileVC `MSVCRT40_DIR`): LINK sorts with its `qsort`, which is
 not stable, and Wine's built-in one orders equal keys differently. The riivaaja toolchain does not have it.
 
