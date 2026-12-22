@@ -38,8 +38,15 @@ discards as unreferenced (tested: an unused function with 10 absolute addresses 
 relocations add nothing). So retail 1.00's objects held unused functions with about 225 absolute addresses (globals,
 `switch` tables; no strings of their own: every string in retail's data is referenced) that ours lack. Ours discard
 about 54 (`ErrOkDlg`, `DirErrorDlg`, `M_Face`, `IsTransLoaded`, `RoomLocOk`, ...). The same count, retail minus ours:
-1.02 +200, 1.03 +119, 1.04 +125, Spawn 1.00 -257. The debug build's FPO table (1733 functions, VERSIONS.md) may name
-them; it needs a `DIABDAT.MPQ`. The import order needs
+1.02 +200, 1.03 +119, 1.04 +125, Spawn 1.00 -257. Measured more exactly (2026-12-22): every DIR32 relocation LINK reads
+counts 2 bytes, live or discarded, data or code; objects without them add nothing. A dummy unused function with 225
+absolute addresses (to an existing global, so the data does not move) makes the header, the file size and every
+section but `.text` identical to retail: then only the six functions differ (and 7 `.reloc` bytes around
+`OperateShrine`'s relocations). The missing code had no strings (retail has none unreferenced) and no `app_fatal`
+checks (those keep their messages in release: 68 "illegal player" strings). Candidates from the debug build
+(`DIABDAT.MPQ` > `D1221A.MPQ` > `diablo.exe`, strip 0x24 bytes): the cheats in debug.cpp (32) and `ToggleLighting`/
+`ToggleLighting_2` (14) if 1.00 compiled them outside `_DEBUG`; the rest is not identified. A dummy is not committed:
+unlike `PAD_NAMES`, a function would claim code the original had. The import order needs
 the original `MSVCRT40.DLL` (VC4.2 `REDIST/ANSI`, MakefileVC `MSVCRT40_DIR`): LINK sorts with its `qsort`, which is
 not stable, and Wine's built-in one orders equal keys differently. The riivaaja toolchain does not have it.
 
