@@ -886,7 +886,11 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 	if (uniqindex == UMT_ZHAR) {
 		zharflag = TRUE;
 		for (i = 0; i < themeCount; i++) {
+#if !defined(HELLFIRE) && VERSION < 105
+			if (zharlib == i && zharflag == TRUE) {
+#else
 			if (i == zharlib && zharflag == TRUE) {
+#endif
 				zharflag = FALSE;
 				xp = 2 * themeLoc[i].x + 20;
 				yp = 2 * themeLoc[i].y + 20;
