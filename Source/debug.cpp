@@ -313,3 +313,13 @@ void NextDebugMonster()
 	NetSendCmdString(1 << myplr, dstr);
 }
 #endif
+
+#if !defined(SPAWN) && VERSION == 100
+#define REFS3(x) x x x
+#define REFS5(x) x x x x x
+/** unused, stands in for the functions the linker dropped: their 225 addresses still count in the size of .reloc */
+void unused_debug_3()
+{
+	REFS3(REFS3(REFS5(REFS5(*(volatile int *)&unused_debug_1;))))
+}
+#endif
