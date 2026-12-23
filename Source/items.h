@@ -120,5 +120,8 @@ extern int MaxGold;
 
 extern BYTE ItemCAnimTbl[];
 extern int ItemInvSnds[];
+#ifdef PAD_LOADSAVE
+extern int numlights;
+#endif
 
 #endif /* __ITEMS_H__ */

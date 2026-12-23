@@ -1472,13 +1472,12 @@ static void __cdecl msg_errorf(const char *pszFmt, ...)
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(msg_ParseCmd, 0, 0, c, 9)
+PAD_NAMES(msg_ParseCmd, 0, 0, a, 6)
 #endif
 #if !defined(HELLFIRE) && VERSION < 103
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
-	int i, mi;
-	BOOL addGolem;
+	int i, unused1, unused2; // VC4.2 needs the extra locals for register allocation
 
 	assert((DWORD)pnum < MAX_PLRS);
 	assert(pCmd != NULL);
@@ -2268,10 +2267,11 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 		else if (currlevel != plr[pnum].plrlevel)
 			delta_sync_golem(p, pnum, p->_currlevel);
 		else if (pnum != myplr) {
+			int i;
 			// check if this player already has an active golem
-			addGolem = TRUE;
+			BOOL addGolem = TRUE;
 			for (i = 0; i < nummissiles; i++) {
-				mi = missileactive[i];
+				int mi = missileactive[i];
 				if (missile[mi]._mitype == MIS_GOLEM && missile[mi]._misource == pnum) {
 					addGolem = FALSE;
 					// CODEFIX: break, don't need to check the rest
@@ -2512,10 +2512,10 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 				if (currlevel == 0)
 					AddInTownPortal(pnum);
 				else if (currlevel == plr[pnum].plrlevel) {
+					int i;
 					BOOL addPortal = TRUE;
 					for (i = 0; i < nummissiles; i++) {
-						int mi = missileactive[i];
-						if (missile[mi]._mitype == MIS_TOWN && missile[mi]._misource == pnum) {
+						if (missile[missileactive[i]]._mitype == MIS_TOWN && missile[missileactive[i]]._misource == pnum) {
 							addPortal = FALSE;
 							// CODEFIX: break
 						}

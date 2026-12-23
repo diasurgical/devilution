@@ -4353,12 +4353,12 @@ void OperateShrine(int pnum, int i, int sType)
 				spell <<= 1;
 			}
 			do {
-				r = random_(0, MAX_SPELLS);
-			} while (!(plr[pnum]._pMemSpells & SPELLBIT(r + 1)));
-			if (plr[pnum]._pSplLvl[r + 1] >= 2)
-				plr[pnum]._pSplLvl[r + 1] -= 2;
+				v1 = random_(0, MAX_SPELLS);
+			} while (!(plr[pnum]._pMemSpells & SPELLBIT(v1 + 1)));
+			if (plr[pnum]._pSplLvl[v1 + 1] >= 2)
+				plr[pnum]._pSplLvl[v1 + 1] -= 2;
 			else
-				plr[pnum]._pSplLvl[r + 1] = 0;
+				plr[pnum]._pSplLvl[v1 + 1] = 0;
 		}
 		InitDiabloMsg(EMSG_SHRINE_ENCHANTED);
 		break;
@@ -4391,19 +4391,19 @@ void OperateShrine(int pnum, int i, int sType)
 		if (plr[pnum]._pSplLvl[SPL_FIREBOLT] < MAX_SPELL_LEVEL)
 			plr[pnum]._pSplLvl[SPL_FIREBOLT]++;
 		t = plr[pnum]._pMaxManaBase / 10;
-		v1 = plr[pnum]._pMana - plr[pnum]._pManaBase;
-		v2 = plr[pnum]._pMaxMana - plr[pnum]._pMaxManaBase;
+		r = plr[pnum]._pMana - plr[pnum]._pManaBase;
+		v1 = plr[pnum]._pMaxMana - plr[pnum]._pMaxManaBase;
 
 		plr[pnum]._pManaBase -= t;
 		plr[pnum]._pMana -= t;
 		plr[pnum]._pMaxMana -= t;
 		plr[pnum]._pMaxManaBase -= t;
 		if (plr[pnum]._pMana >> 6 <= 0) {
-			plr[pnum]._pMana = v1;
+			plr[pnum]._pMana = r;
 			plr[pnum]._pManaBase = 0;
 		}
 		if (plr[pnum]._pMaxMana >> 6 <= 0) {
-			plr[pnum]._pMaxMana = v2;
+			plr[pnum]._pMaxMana = v1;
 			plr[pnum]._pMaxManaBase = 0;
 		}
 		InitDiabloMsg(EMSG_SHRINE_FASCINATING);
@@ -4534,18 +4534,18 @@ void OperateShrine(int pnum, int i, int sType)
 		if (plr[pnum]._pSplLvl[SPL_CBOLT] < MAX_SPELL_LEVEL)
 			plr[pnum]._pSplLvl[SPL_CBOLT]++;
 		t = plr[pnum]._pMaxManaBase / 10;
-		v1 = plr[pnum]._pMana - plr[pnum]._pManaBase;
-		v2 = plr[pnum]._pMaxMana - plr[pnum]._pMaxManaBase;
+		r = plr[pnum]._pMana - plr[pnum]._pManaBase;
+		v1 = plr[pnum]._pMaxMana - plr[pnum]._pMaxManaBase;
 		plr[pnum]._pManaBase -= t;
 		plr[pnum]._pMana -= t;
 		plr[pnum]._pMaxMana -= t;
 		plr[pnum]._pMaxManaBase -= t;
 		if (plr[pnum]._pMana >> 6 <= 0) {
-			plr[pnum]._pMana = v1;
+			plr[pnum]._pMana = r;
 			plr[pnum]._pManaBase = 0;
 		}
 		if (plr[pnum]._pMaxMana >> 6 <= 0) {
-			plr[pnum]._pMaxMana = v2;
+			plr[pnum]._pMaxMana = v1;
 			plr[pnum]._pMaxManaBase = 0;
 		}
 		InitDiabloMsg(EMSG_SHRINE_SACRED);
@@ -4642,18 +4642,18 @@ void OperateShrine(int pnum, int i, int sType)
 		if (plr[pnum]._pSplLvl[SPL_HBOLT] < MAX_SPELL_LEVEL)
 			plr[pnum]._pSplLvl[SPL_HBOLT]++;
 		t = plr[pnum]._pMaxManaBase / 10;
-		v1 = plr[pnum]._pMana - plr[pnum]._pManaBase;
-		v2 = plr[pnum]._pMaxMana - plr[pnum]._pMaxManaBase;
+		r = plr[pnum]._pMana - plr[pnum]._pManaBase;
+		v1 = plr[pnum]._pMaxMana - plr[pnum]._pMaxManaBase;
 		plr[pnum]._pManaBase -= t;
 		plr[pnum]._pMana -= t;
 		plr[pnum]._pMaxMana -= t;
 		plr[pnum]._pMaxManaBase -= t;
 		if (plr[pnum]._pMana >> 6 <= 0) {
-			plr[pnum]._pMana = v1;
+			plr[pnum]._pMana = r;
 			plr[pnum]._pManaBase = 0;
 		}
 		if (plr[pnum]._pMaxMana >> 6 <= 0) {
-			plr[pnum]._pMaxMana = v2;
+			plr[pnum]._pMaxMana = v1;
 			plr[pnum]._pMaxManaBase = 0;
 		}
 		InitDiabloMsg(EMSG_SHRINE_ORNATE);

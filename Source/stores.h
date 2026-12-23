@@ -16,14 +16,22 @@ extern int premiumlevel;
 extern int talker;
 extern ItemStruct witchitem[WITCH_ITEMS];
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_LOADSAVE
+PAD_NAMES(stores_numpremium, 0, 0, 2, 6)
+#else
 PAD_NAMES(stores_numpremium, 0, 0, 2, 4)
+#endif
 #endif
 extern int numpremium;
 extern ItemStruct healitem[20];
 extern ItemStruct golditem;
 extern BYTE *pSTextSlidCels;
 #if !defined(SPAWN) && VERSION == 100
+#ifdef PAD_LOADSAVE
+PAD_NAMES(stores_pSTextSpinCels, 0, 0, 0, 5)
+#else
 PAD_NAMES(stores_pSTextSpinCels, 0, 0, 0, 7)
+#endif
 #endif
 extern BYTE *pSTextSpinCels;
 extern int boylevel;

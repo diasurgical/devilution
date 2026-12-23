@@ -166,7 +166,7 @@ layout in functions you didn't touch:
 - **VC4.2** (1.00-1.04) is worse. It orders the operands of commutative operations and comparisons, and from that
   often the registers, by the number of names declared before each symbol, modulo 32: header globals, the file's own
   globals, parameters and locals all count. Swapping a comparison's operands in the source does nothing; reordering a
-  function's leading declarations does. It also depends on the state of the compiler's heap: what the same process
+  function's leading declarations does. It also depends on running numbers the compiler does not reset: what the same process
   compiled before, and source position (pasting a header in instead of including it changes code). So a function that
   differs only in registers may be right already: try it with different numbers of unused names before it, in the
   headers and between the file's globals, before changing it. `PAD_NAMES` (defs.h) declares such names for 1.00 and

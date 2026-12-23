@@ -1445,6 +1445,10 @@ void DeleteMonster(int i)
 {
 	int temp;
 
+#ifndef HELLFIRE
+	assert((DWORD)(nummonsters - 1) < MAXMONSTERS);
+	assert((DWORD)i < MAXMONSTERS);
+#endif
 	nummonsters--;
 	temp = monstactive[nummonsters];
 	monstactive[nummonsters] = monstactive[i];
@@ -1516,7 +1520,7 @@ void NewMonsterAnim(int i, AnimStruct &anim, int md)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_M_Ranged, 0, 0, 0, 4)
+PAD_NAMES(monster_M_Ranged, 0, 0, 0, 2)
 #endif
 BOOL M_Ranged(int i)
 {
@@ -2490,6 +2494,9 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 #endif
 
 	if (monster[i]._mhitpoints != 0 && monster[i]._mmode != MM_DEATH) {
+#ifndef HELLFIRE
+		assert(pnum != myplr);
+#endif
 		if (dMonster[x][y] == 0) {
 			M_ClearSquares(i);
 			monster[i]._mx = x;
@@ -2507,6 +2514,9 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 		} else {
 			MonstStartKill(i, pnum, FALSE);
 		}
+#endif
+#ifndef HELLFIRE
+		assert(dMonster[monster[i]._mx][monster[i]._my] == i + 1 || dMonster[monster[i]._mx][monster[i]._my] == -(i + 1));
 #endif
 	}
 }
@@ -3618,6 +3628,9 @@ void PrepDoEnding()
 {
 	int i;
 
+#ifndef HELLFIRE
+	assert((DWORD)myplr < MAX_PLRS);
+#endif
 	gbSoundOn = sgbSaveSoundOn;
 	gbRunGame = FALSE;
 	deathflag = FALSE;
@@ -3819,7 +3832,7 @@ void M_WalkDir(int i, int md)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_GroupUnity, 0, 0, 3, 2)
+PAD_NAMES(monster_GroupUnity, 0, 0, 3, 1)
 #endif
 void GroupUnity(int i)
 {
@@ -5393,7 +5406,25 @@ void MAI_Golum(int i)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(monster_MAI_SkelKing, 0, 0, 0, 3)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_MAI_SkelKing, 0, 0, 1, 7)
+PAD_NAMES(monster_MAI_SkelKing, 0, 0, 0, 8)
+
+// Filler: VC4.2 numbers something through the whole file, and MAI_Rhino only matches when the code
+// before it uses 12 more numbers than ours does. Nothing calls this, so the linker drops it.
+void monster_unused()
+{
+	int i, j;
+
+	for (j = 0; j < MAXDUNY; j++) {
+		for (i = 0; i < MAXDUNX; i++) {
+			if (dMonster[i][j] == 0)
+				dFlags[i][j] = 0;
+		}
+	}
+	for (i = 0; i < nummonsters; i++) {
+		if (monster[monstactive[i]]._mhitpoints != 0)
+			monster[monstactive[i]]._mhitpoints = 0;
+	}
+}
 #endif
 void MAI_SkelKing(int i)
 {
@@ -5518,12 +5549,7 @@ void MAI_Rhino(int i)
 			    && v < 2 * Monst->_mint + 43
 			    && LineClearF1(PosOkMonst, i, Monst->_mx, Monst->_my, fx, fy)) {
 				if (AddMissile(Monst->_mx, Monst->_my, fx, fy, md, MIS_RHINO, Monst->_menemy, i, 0, 0) != -1) {
-#if !defined(SPAWN) && VERSION == 100
-					// Keep VC4.2 from sharing a zero register with AddMissile's last two arguments.
-					if ((DWORD)Monst->MData->snd_special >= 1)
-#else
 					if (Monst->MData->snd_special)
-#endif
 						PlayEffect(i, 3);
 					dMonster[Monst->_mx][Monst->_my] = -1 - i;
 					Monst->_mmode = MM_CHARGE;
@@ -5706,7 +5732,7 @@ void MAI_Counselor(int i)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(monster_MAI_Garbud, 0, 0, 0, 3)
+PAD_NAMES(monster_MAI_Garbud, 0, 0, 0, 4)
 #endif
 void MAI_Garbud(int i)
 {
