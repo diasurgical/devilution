@@ -123,6 +123,11 @@ addr = 0x401F2A
 size = 0xD
 
 [[func]]
+name = "AutomapDown"
+addr = 0x401F37
+size = 0xD
+
+[[func]]
 name = "AutomapLeft"
 addr = 0x401F44
 size = 0xD
@@ -663,6 +668,11 @@ addr = 0x408B44
 size = 0x2C
 
 [[func]]
+name = "WinMain"
+addr = 0x408B70
+size = 0x11A
+
+[[func]]
 name = "diablo_parse_flags"
 addr = 0x408C8A
 size = 0xB2
@@ -685,7 +695,17 @@ size = 0x1E0
 [[func]]
 name = "PressEscKey"
 addr = 0x408FAF
-size = 0x3E5
+size = 0x8F
+
+[[func]]
+name = "DisableInputWndProc"
+addr = 0x40903E
+size = 0xD3
+
+[[func]]
+name = "GM_Game"
+addr = 0x409111
+size = 0x283
 
 [[func]]
 name = "LeftMouseDown"
@@ -728,9 +748,19 @@ addr = 0x409B6A
 size = 0xB
 
 [[func]]
+name = "PressKey"
+addr = 0x409B75
+size = 0x42F
+
+[[func]]
 name = "diablo_pause_game"
 addr = 0x409FA4
 size = 0x3C
+
+[[func]]
+name = "PressChar"
+addr = 0x409FE0
+size = 0x49F
 
 [[func]]
 name = "LoadLvlGFX"
@@ -1153,6 +1183,11 @@ addr = 0x40DF29
 size = 0x57
 
 [[func]]
+name = "ui_sound_init"
+addr = 0x40DF80
+size = 0x7
+
+[[func]]
 name = "effects_play_sound"
 addr = 0x40DF87
 size = 0x65
@@ -1495,7 +1530,12 @@ size = 0x29
 [[func]]
 name = "gamemenu_update_single"
 addr = 0x410999
-size = 0x4B
+size = 0x3B
+
+[[func]]
+name = "gamemenu_update_multi"
+addr = 0x4109D4
+size = 0x10
 
 [[func]]
 name = "gamemenu_off"
@@ -1873,6 +1913,11 @@ addr = 0x4128F5
 size = 0xA0
 
 [[func]]
+name = "MainWndProc"
+addr = 0x412995
+size = 0x9C
+
+[[func]]
 name = "init_activate_window"
 addr = 0x412A31
 size = 0x5A
@@ -1985,7 +2030,7 @@ size = 0xA9
 [[func]]
 name = "CheckInvCut"
 addr = 0x414DC8
-size = 0x7D
+size = 0x390
 
 [[func]]
 name = "inv_update_rem_item"
@@ -2206,6 +2251,11 @@ size = 0x3
 name = "SetPlrHandGoldCurs"
 addr = 0x41778E
 size = 0x35
+
+[[func]]
+name = "CreatePlrItems"
+addr = 0x4177C3
+size = 0x153
 
 [[func]]
 name = "ItemSpaceOk"
@@ -2973,9 +3023,24 @@ addr = 0x41F784
 size = 0x99
 
 [[func]]
+name = "mainmenu_refresh_music"
+addr = 0x41F81D
+size = 0xB
+
+[[func]]
 name = "mainmenu_change_name"
 addr = 0x41F828
-size = 0x131
+size = 0x1D
+
+[[func]]
+name = "mainmenu_select_hero_dialog"
+addr = 0x41F845
+size = 0x114
+
+[[func]]
+name = "mainmenu_loop"
+addr = 0x41F959
+size = 0x67
 
 [[func]]
 name = "mainmenu_single_player"
@@ -4385,7 +4450,12 @@ size = 0x6B
 [[func]]
 name = "play_movie"
 addr = 0x43205B
-size = 0x14F
+size = 0xFB
+
+[[func]]
+name = "MovieWndProc"
+addr = 0x432156
+size = 0x54
 
 [[func]]
 name = "mpqapi_set_hidden"
@@ -6268,6 +6338,16 @@ addr = 0x4409ED
 size = 0x12B
 
 [[func]]
+name = "path_get_node1"
+addr = 0x440B18
+size = 0x1A
+
+[[func]]
+name = "path_get_node2"
+addr = 0x440B32
+size = 0x1A
+
+[[func]]
 name = "path_next_node"
 addr = 0x440B4C
 size = 0x31
@@ -6355,7 +6435,12 @@ size = 0x90
 [[func]]
 name = "game_2_ui_class"
 addr = 0x441155
-size = 0x1DC
+size = 0x12
+
+[[func]]
+name = "pfile_ui_set_hero_infos"
+addr = 0x441167
+size = 0x1CA
 
 [[func]]
 name = "GetSaveDirectory"
@@ -6380,17 +6465,32 @@ size = 0x7
 [[func]]
 name = "pfile_archive_contains_game"
 addr = 0x441526
-size = 0x77
+size = 0x33
+
+[[func]]
+name = "pfile_ui_set_class_stats"
+addr = 0x441559
+size = 0x44
 
 [[func]]
 name = "pfile_get_player_class"
 addr = 0x44159D
-size = 0xF0
+size = 0xF
+
+[[func]]
+name = "pfile_ui_save_create"
+addr = 0x4415AC
+size = 0xE1
 
 [[func]]
 name = "pfile_get_file_name"
 addr = 0x44168D
-size = 0xA1
+size = 0x57
+
+[[func]]
+name = "pfile_delete_save"
+addr = 0x4416E4
+size = 0x4A
 
 [[func]]
 name = "pfile_read_player_from_save"
@@ -6418,9 +6518,19 @@ addr = 0x4418A0
 size = 0x51
 
 [[func]]
+name = "GetTempSaveNames"
+addr = 0x4418F1
+size = 0x35
+
+[[func]]
 name = "pfile_rename_temp_to_perm"
 addr = 0x441926
 size = 0xAC
+
+[[func]]
+name = "GetPermSaveNames"
+addr = 0x4419D2
+size = 0x35
 
 [[func]]
 name = "pfile_write_save_file"
@@ -6491,6 +6601,11 @@ size = 0x175
 name = "ClearPlrRVars"
 addr = 0x442527
 size = 0x77
+
+[[func]]
+name = "CreatePlayer"
+addr = 0x44259E
+size = 0x2F2
 
 [[func]]
 name = "CalcStatDiff"
@@ -6843,9 +6958,19 @@ addr = 0x447DB8
 size = 0x4F
 
 [[func]]
+name = "SetPlrStr"
+addr = 0x447E07
+size = 0x76
+
+[[func]]
 name = "SetPlrMag"
 addr = 0x447E7D
 size = 0x4C
+
+[[func]]
+name = "SetPlrDex"
+addr = 0x447EC9
+size = 0x76
 
 [[func]]
 name = "SetPlrVit"
@@ -7071,6 +7196,11 @@ size = 0x42
 name = "QuestlogESC"
 addr = 0x4491DE
 size = 0x55
+
+[[func]]
+name = "SetMultiQuest"
+addr = 0x449233
+size = 0x3
 
 [[func]]
 name = "SystemSupported"
@@ -8411,6 +8541,21 @@ size = 0x249
 name = "Freeupstairs"
 addr = 0x458C74
 size = 0x48
+
+[[func]]
+name = "ForceSKingTrig"
+addr = 0x458CBC
+size = 0x69
+
+[[func]]
+name = "ForceSChambTrig"
+addr = 0x458D25
+size = 0x69
+
+[[func]]
+name = "ForcePWaterTrig"
+addr = 0x458D8E
+size = 0x69
 
 [[func]]
 name = "CheckTrigForce"

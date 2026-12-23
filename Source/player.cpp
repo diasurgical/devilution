@@ -233,7 +233,7 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 #endif
 static int sgnLFrame;
 static int sgnWFrame;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 109)
 static int sgnAFrame;
 #else
 static BYTE sgnGfxFlag;
@@ -257,17 +257,17 @@ int unused_player4;
 #endif
 static int plr_fframeSize ZERO;
 static int plr_qframesizes ZERO;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 109)
 static BYTE sgnGfxFlag = 0;
 #endif
 BOOL deathflag ZERO;
 static int plr_hframes_size ZERO;
 static int plr_bframesize ZERO;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 109)
 static int plr_sframe_sizes = 0;
 #endif
 static BYTE plr_gfx_bflag ZERO;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && (VERSION < 105 || VERSION >= 109)
 static int plr_sframe_sizes ZERO;
 #endif
 #if !defined(SPAWN) && VERSION == 100
@@ -4024,7 +4024,7 @@ BOOL PM_DoNewLvl(int pnum)
 
 void CheckNewPath(int pnum)
 {
-	int unused; // the original has one more local here
+	int oi;
 	int xvel, d, y, i, x, xvel3, yvel;
 
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -4194,42 +4194,42 @@ void CheckNewPath(int pnum)
 			plr[pnum]._pVar4 = plr[pnum].destParam2;
 			break;
 		case ACTION_OPERATE:
-			i = plr[pnum].destParam1;
-			x = abs(plr[pnum]._px - object[i]._ox);
-			y = abs(plr[pnum]._py - object[i]._oy);
-			if (y > 1 && dObject[object[i]._ox][object[i]._oy - 1] == -1 - i) {
-				y = abs(plr[pnum]._py - object[i]._oy + 1);
+			oi = plr[pnum].destParam1;
+			x = abs(plr[pnum]._px - object[oi]._ox);
+			y = abs(plr[pnum]._py - object[oi]._oy);
+			if (y > 1 && dObject[object[oi]._ox][object[oi]._oy - 1] == -1 - oi) {
+				y = abs(plr[pnum]._py - object[oi]._oy + 1);
 			}
 			if (x <= 1 && y <= 1) {
-				if (object[i]._oBreak == 1) {
-					d = GetDirection(plr[pnum]._px, plr[pnum]._py, object[i]._ox, object[i]._oy);
+				if (object[oi]._oBreak == 1) {
+					d = GetDirection(plr[pnum]._px, plr[pnum]._py, object[oi]._ox, object[oi]._oy);
 					StartAttack(pnum, d);
 				} else {
-					OperateObject(pnum, i, FALSE);
+					OperateObject(pnum, oi, FALSE);
 				}
 			}
 			break;
 		case ACTION_DISARM:
-			i = plr[pnum].destParam1;
-			x = abs(plr[pnum]._px - object[i]._ox);
-			y = abs(plr[pnum]._py - object[i]._oy);
-			if (y > 1 && dObject[object[i]._ox][object[i]._oy - 1] == -1 - i) {
-				y = abs(plr[pnum]._py - object[i]._oy + 1);
+			oi = plr[pnum].destParam1;
+			x = abs(plr[pnum]._px - object[oi]._ox);
+			y = abs(plr[pnum]._py - object[oi]._oy);
+			if (y > 1 && dObject[object[oi]._ox][object[oi]._oy - 1] == -1 - oi) {
+				y = abs(plr[pnum]._py - object[oi]._oy + 1);
 			}
 			if (x <= 1 && y <= 1) {
-				if (object[i]._oBreak == 1) {
-					d = GetDirection(plr[pnum]._px, plr[pnum]._py, object[i]._ox, object[i]._oy);
+				if (object[oi]._oBreak == 1) {
+					d = GetDirection(plr[pnum]._px, plr[pnum]._py, object[oi]._ox, object[oi]._oy);
 					StartAttack(pnum, d);
 				} else {
-					TryDisarm(pnum, i);
-					OperateObject(pnum, i, FALSE);
+					TryDisarm(pnum, oi);
+					OperateObject(pnum, oi, FALSE);
 				}
 			}
 			break;
 		case ACTION_OPERATETK:
-			i = plr[pnum].destParam1;
-			if (object[i]._oBreak != 1) {
-				OperateObject(pnum, i, TRUE);
+			oi = plr[pnum].destParam1;
+			if (object[oi]._oBreak != 1) {
+				OperateObject(pnum, oi, TRUE);
 			}
 			break;
 		case ACTION_PICKUPITEM:
@@ -4294,18 +4294,18 @@ void CheckNewPath(int pnum)
 			}
 			plr[pnum].destAction = ACTION_NONE;
 		} else if (plr[pnum].destAction == ACTION_OPERATE) {
-			i = plr[pnum].destParam1;
-			x = abs(plr[pnum]._px - object[i]._ox);
-			y = abs(plr[pnum]._py - object[i]._oy);
-			if (y > 1 && dObject[object[i]._ox][object[i]._oy - 1] == -1 - i) {
-				y = abs(plr[pnum]._py - object[i]._oy + 1);
+			oi = plr[pnum].destParam1;
+			x = abs(plr[pnum]._px - object[oi]._ox);
+			y = abs(plr[pnum]._py - object[oi]._oy);
+			if (y > 1 && dObject[object[oi]._ox][object[oi]._oy - 1] == -1 - oi) {
+				y = abs(plr[pnum]._py - object[oi]._oy + 1);
 			}
 			if (x <= 1 && y <= 1) {
-				if (object[i]._oBreak == 1) {
-					d = GetDirection(plr[pnum]._px, plr[pnum]._py, object[i]._ox, object[i]._oy);
+				if (object[oi]._oBreak == 1) {
+					d = GetDirection(plr[pnum]._px, plr[pnum]._py, object[oi]._ox, object[oi]._oy);
 					StartAttack(pnum, d);
 				} else {
-					OperateObject(pnum, i, FALSE);
+					OperateObject(pnum, oi, FALSE);
 				}
 			}
 		}

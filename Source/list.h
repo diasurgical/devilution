@@ -93,7 +93,7 @@ public:
 	{
 		for (;;) {
 			T *node = m_link.Next();
-			if ((int)node <= 0)
+			if (node == NULL)
 				break;
 			node->m_Link.Unlink();
 		}

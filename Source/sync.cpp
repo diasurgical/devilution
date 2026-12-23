@@ -14,6 +14,10 @@ PAD_NAMES(sync, 0, 0, 0, 2)
 WORD sgwDelta[MAXMONSTERS];
 WORD sgwLRU[MAXMONSTERS];
 static int sgnLRUScan;
+#if !defined(HELLFIRE) && VERSION == 108
+/** unused */
+int sync_unused;
+#endif
 static int sgnSyncItem = 0;
 /** unused */
 int sgnSyncObj = 0;

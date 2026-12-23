@@ -50,6 +50,10 @@ static HANDLE hfArchive;
 #endif
 /** Specifies the path to patch_rt.mpq. */
 char sgszPatchArchiveName[MAX_PATH];
+#if !defined(HELLFIRE) && VERSION == 108
+/** Specifies the path to the unused MPQ archive. */
+char hfArchiveName[MAX_PATH];
+#endif
 /** A handle to the diabdat.mpq archive. */
 HANDLE ghsMainArchive;
 /** Specifies the path to diabdat.mpq. */

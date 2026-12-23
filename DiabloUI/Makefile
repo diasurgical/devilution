@@ -50,6 +50,11 @@ DIABLOUI_OBJS=$(DIABLOUI_SRC:.cpp=.obj)
 diabloui.lib: $(DIABLOUI_OBJS) ../3rdParty/Storm/storm.lib
 	$(VC5_LINK) $^ /nologo /dll /subsystem:windows /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /LIBPATH:../3rdParty/Storm diabloui.res advapi32.lib gdi32.lib shell32.lib user32.lib version.lib storm.lib /def:"diabloui.def" /out:diabloui.dll
 
+# Diablo 1.08's: named in lower case, without UiSelectRegion (as 1.07's diabloui.dll)
+diabloui108.lib: $(DIABLOUI_OBJS) ../3rdParty/Storm/storm.lib
+	sed -e 's/^LIBRARY "DiabloUI"/LIBRARY "diabloui"/' -e '/UiSelectRegion/d' diabloui.def >diabloui108.def
+	$(VC5_LINK) $^ /nologo /dll /subsystem:windows /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /LIBPATH:../3rdParty/Storm diabloui.res advapi32.lib gdi32.lib shell32.lib user32.lib version.lib storm.lib /def:"diabloui108.def" /out:diabloui108.dll
+
 # Hellfire's hellfrui.dll: an import stub with the exports Hellfire 1.01 uses (its own arguments)
 hellfrui.lib: hellfrui.obj
 	$(VC5_LINK) $^ /nologo /dll /subsystem:windows /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /def:"hellfrui.def" /out:hellfrui.dll
@@ -71,6 +76,6 @@ hellfrui100.obj: hellfrui.cpp diabloui.h
 	$(CL) $(CFLAGS) /Fo$@ $<
 
 clean:
-	@$(RM) -v $(DIABLOUI_OBJS) diabloui.{exp,lib,dll} hellfrui.{obj,exp,lib,dll} hellfrui100.{obj,exp,lib,dll} vc50.{idb,pch,pdb}
+	@$(RM) -v $(DIABLOUI_OBJS) diabloui.{exp,lib,dll} diabloui108.{def,exp,lib,dll} hellfrui.{obj,exp,lib,dll} hellfrui100.{obj,exp,lib,dll} vc50.{idb,pch,pdb}
 
 .PHONY: clean all

@@ -970,28 +970,26 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	if (gbMaxPlayers > 1)
 #if defined(HELLFIRE) || VERSION < 108
 		GetComputerName(password, &nSize);
-	{
-		{
 #else
 		strcpy(password, PASSWORD_MULTI);
+#endif
 
 	*pdwLen = codec_decode(buf, *pdwLen, password);
-	if (*pdwLen == 0) {
-		// BUGFIFX: *pdwLen has already been overwritten with zero and the savefile has been closed
+#if !defined(HELLFIRE) && VERSION >= 108
+	if (*pdwLen == 0 && gbMaxPlayers > 1) {
+		// BUGFIX: *pdwLen has already been overwritten with zero and the savefile has been closed
 		// there is no way this can work correctly
-		if (gbMaxPlayers > 1) {
-			GetComputerName(password, &nSize);
-			if (SFileSetFilePointer(save, 0, NULL, FILE_BEGIN))
-				app_fatal("Unable to read save file");
+		GetComputerName(password, &nSize);
+		if (SFileSetFilePointer(save, 0, NULL, FILE_BEGIN))
+			app_fatal("Unable to read save file");
 
-			if (!SFileReadFile(save, buf, *pdwLen, &nread, NULL))
-				app_fatal("Unable to read save file");
-#endif
-			*pdwLen = codec_decode(buf, *pdwLen, password);
-		}
-		if (*pdwLen == 0)
-			app_fatal("Invalid save file");
+		if (!SFileReadFile(save, buf, *pdwLen, &nread, NULL))
+			app_fatal("Unable to read save file");
+		*pdwLen = codec_decode(buf, *pdwLen, password);
 	}
+#endif
+	if (*pdwLen == 0)
+		app_fatal("Invalid save file");
 	return buf;
 }
 

@@ -63,7 +63,7 @@ From the PE and Rich headers, and confirmed by rebuilding.
 | Hellfire 1.01 | Visual C++ 5.0 SP3 (11.00.7303) | LINK 5.10.7303 |
 | 1.05 | Visual C++ 5.0 SP3, **`/O2 /Ob2`** | LINK 5.10.7303 |
 | 1.07 | VC5 front end and an unknown back end (see below) | LINK 5.10.7303 |
-| 1.08, Spawn 1.08 | VC5 SP3 front end (C1XX 11.00.7303) with the VC6 SP3 back end (C2 12.00.8447) | LINK 5.10.7303, VC5 LIBCMT |
+| 1.08, Spawn 1.08 | VC5 SP3 front end (C1XX 11.00.7303) with the VC6 SP3 back end (C2 12.00.8447) | LINK 5.10.7303, VC5 LIBCMT and import libraries |
 | 1.09, 1.09b, Spawn 1.09/1.09b | VC5 SP3 front end with the VC6 Processor Pack back end (C2 13.00.9044) | LINK 5.10.7303, VC5 LIBCMT, import libraries from the Platform SDK November 2000 (LIB 5.12.9049) |
 
 - Only the VC6 back end writes a Rich ID: 72 objects in 1.08 (b8447) and 1.09b (b9044). The IDs are VC6's C

@@ -1451,12 +1451,16 @@ static void PressKey(int vkey)
 		return;
 	} else if (vkey == VK_F9) {
 		diablo_hotkey_msg(0);
+		return;
 	} else if (vkey == VK_F10) {
 		diablo_hotkey_msg(1);
+		return;
 	} else if (vkey == VK_F11) {
 		diablo_hotkey_msg(2);
+		return;
 	} else if (vkey == VK_F12) {
 		diablo_hotkey_msg(3);
+		return;
 	} else if (vkey == VK_UP) {
 		if (stextflag) {
 			STextUp();
@@ -1654,7 +1658,7 @@ static void PressChar(WPARAM vkey)
 		sprintf(pszStr, "%s, mode = %s", gszProductName, local_10[gnDifficulty]);
 		NetSendCmdString(1 << myplr, pszStr);
 #endif
-		return;
+		break;
 	case 'V':
 		NetSendCmdString(1 << myplr, gszVersionNumber);
 		return;
@@ -1848,9 +1852,8 @@ LRESULT CALLBACK DisableInputWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM
 		ReleaseCapture();
 		return 0;
 	case WM_CAPTURECHANGED:
-		if (hWnd == (HWND)lParam)
-			return 0;
-		sgbMouseDown = CLICK_NONE;
+		if (hWnd != (HWND)lParam)
+			sgbMouseDown = CLICK_NONE;
 		return 0;
 	}
 

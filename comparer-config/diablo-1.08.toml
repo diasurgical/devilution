@@ -122,6 +122,11 @@ addr = 0x401F2A
 size = 0xD
 
 [[func]]
+name = "AutomapDown"
+addr = 0x401F37
+size = 0xD
+
+[[func]]
 name = "AutomapLeft"
 addr = 0x401F44
 size = 0xD
@@ -662,6 +667,11 @@ addr = 0x408B7E
 size = 0x2C
 
 [[func]]
+name = "WinMain"
+addr = 0x408BAA
+size = 0x167
+
+[[func]]
 name = "diablo_parse_flags"
 addr = 0x408D11
 size = 0xB2
@@ -685,6 +695,16 @@ size = 0x1E0
 name = "PressEscKey"
 addr = 0x409036
 size = 0x8F
+
+[[func]]
+name = "DisableInputWndProc"
+addr = 0x4090C5
+size = 0xD3
+
+[[func]]
+name = "GM_Game"
+addr = 0x409198
+size = 0x283
 
 [[func]]
 name = "LeftMouseDown"
@@ -727,9 +747,19 @@ addr = 0x409BF1
 size = 0xB
 
 [[func]]
+name = "PressKey"
+addr = 0x409BFC
+size = 0x42F
+
+[[func]]
 name = "diablo_pause_game"
 addr = 0x40A02B
 size = 0x3C
+
+[[func]]
+name = "PressChar"
+addr = 0x40A067
+size = 0x49F
 
 [[func]]
 name = "LoadLvlGFX"
@@ -1035,6 +1065,11 @@ size = 0xCA
 name = "DRLG_LoadL2SP"
 addr = 0x40DBD3
 size = 0x59
+
+[[func]]
+name = "DRLG_FreeL2SP"
+addr = 0x40DC2C
+size = 0x12
 
 [[func]]
 name = "DRLG_L2"
@@ -1677,6 +1712,11 @@ addr = 0x416458
 size = 0x57
 
 [[func]]
+name = "ui_sound_init"
+addr = 0x4164AF
+size = 0x7
+
+[[func]]
 name = "effects_play_sound"
 addr = 0x4164B6
 size = 0x65
@@ -2020,6 +2060,11 @@ size = 0x29
 name = "gamemenu_update_single"
 addr = 0x418EC8
 size = 0x3B
+
+[[func]]
+name = "gamemenu_update_multi"
+addr = 0x418F03
+size = 0x10
 
 [[func]]
 name = "gamemenu_off"
@@ -2425,6 +2470,11 @@ size = 0x94
 name = "init_get_file_info"
 addr = 0x41B647
 size = 0xA0
+
+[[func]]
+name = "MainWndProc"
+addr = 0x41B6E7
+size = 0x9C
 
 [[func]]
 name = "init_activate_window"
@@ -3539,7 +3589,12 @@ size = 0x27
 [[func]]
 name = "mainmenu_change_name"
 addr = 0x4288CE
-size = 0x131
+size = 0x1D
+
+[[func]]
+name = "mainmenu_select_hero_dialog"
+addr = 0x4288EB
+size = 0x114
 
 [[func]]
 name = "mainmenu_loop"
@@ -4984,7 +5039,12 @@ size = 0x6B
 [[func]]
 name = "play_movie"
 addr = 0x43BEC4
-size = 0x14F
+size = 0xFB
+
+[[func]]
+name = "MovieWndProc"
+addr = 0x43BFBF
+size = 0x54
 
 [[func]]
 name = "mpqapi_set_hidden"
@@ -6872,6 +6932,16 @@ addr = 0x44AAAE
 size = 0x12B
 
 [[func]]
+name = "path_get_node1"
+addr = 0x44ABD9
+size = 0x1A
+
+[[func]]
+name = "path_get_node2"
+addr = 0x44ABF3
+size = 0x1A
+
+[[func]]
 name = "path_next_node"
 addr = 0x44AC0D
 size = 0x31
@@ -6959,7 +7029,12 @@ size = 0x8D
 [[func]]
 name = "game_2_ui_class"
 addr = 0x44B213
-size = 0x1DC
+size = 0x12
+
+[[func]]
+name = "pfile_ui_set_hero_infos"
+addr = 0x44B225
+size = 0x1CA
 
 [[func]]
 name = "GetSaveDirectory"
@@ -6984,7 +7059,12 @@ size = 0x7
 [[func]]
 name = "pfile_archive_contains_game"
 addr = 0x44B5E4
-size = 0x77
+size = 0x33
+
+[[func]]
+name = "pfile_ui_set_class_stats"
+addr = 0x44B617
+size = 0x44
 
 [[func]]
 name = "pfile_get_player_class"
@@ -6992,9 +7072,19 @@ addr = 0x44B65B
 size = 0xF
 
 [[func]]
+name = "pfile_ui_save_create"
+addr = 0x44B66A
+size = 0xE1
+
+[[func]]
 name = "pfile_get_file_name"
 addr = 0x44B74B
 size = 0x57
+
+[[func]]
+name = "pfile_delete_save"
+addr = 0x44B7A2
+size = 0x4A
 
 [[func]]
 name = "pfile_read_player_from_save"
@@ -7022,9 +7112,19 @@ addr = 0x44B95E
 size = 0x51
 
 [[func]]
+name = "GetTempSaveNames"
+addr = 0x44B9AF
+size = 0x35
+
+[[func]]
 name = "pfile_rename_temp_to_perm"
 addr = 0x44B9E4
 size = 0xAC
+
+[[func]]
+name = "GetPermSaveNames"
+addr = 0x44BA90
+size = 0x35
 
 [[func]]
 name = "pfile_write_save_file"
@@ -7457,9 +7557,19 @@ addr = 0x452025
 size = 0x4F
 
 [[func]]
+name = "SetPlrStr"
+addr = 0x452074
+size = 0x76
+
+[[func]]
 name = "SetPlrMag"
 addr = 0x4520EA
 size = 0x4C
+
+[[func]]
+name = "SetPlrDex"
+addr = 0x452136
+size = 0x76
 
 [[func]]
 name = "SetPlrVit"
@@ -9117,6 +9227,21 @@ addr = 0x464453
 size = 0x48
 
 [[func]]
+name = "ForceSKingTrig"
+addr = 0x46449B
+size = 0x69
+
+[[func]]
+name = "ForceSChambTrig"
+addr = 0x464504
+size = 0x69
+
+[[func]]
+name = "ForcePWaterTrig"
+addr = 0x46456D
+size = 0x69
+
+[[func]]
 name = "CheckTrigForce"
 addr = 0x4645D6
 size = 0xAD
@@ -9235,4 +9360,3 @@ size = 0xE53
 name = "world_draw_black_tile"
 addr = 0x46B29A
 size = 0x5C
-

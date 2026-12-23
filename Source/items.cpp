@@ -6,6 +6,8 @@
 #include "../types.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(items, 0, 0, 1, 4)
+#elif VERSION == 108
+PAD_NAMES(items, 0, 0, 1, 5)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(items, 0, 0, 0, 2)
 #endif

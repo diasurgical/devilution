@@ -97,7 +97,6 @@ static void PrintPlrMsg(DWORD x, DWORD y, DWORD width, const char *str, BYTE col
 	int line = 0;
 
 	while (*str) {
-		BYTE c;
 		int screen = nBuffWTbl[y] + x;
 		DWORD len = 0;
 		const char *sstr = str;
@@ -105,7 +104,7 @@ static void PrintPlrMsg(DWORD x, DWORD y, DWORD width, const char *str, BYTE col
 
 		while (1) {
 			if (*sstr) {
-				c = gbFontTransTbl[(BYTE)*sstr++];
+				BYTE c = gbFontTransTbl[(BYTE)*sstr++];
 				c = fontframe[c];
 				len += fontkern[c] + 1;
 				if (!c) // allow wordwrap on blank glyph
@@ -119,7 +118,7 @@ static void PrintPlrMsg(DWORD x, DWORD y, DWORD width, const char *str, BYTE col
 		}
 
 		while (str < endstr) {
-			c = gbFontTransTbl[(BYTE)*str++];
+			BYTE c = gbFontTransTbl[(BYTE)*str++];
 			c = fontframe[c];
 			if (c)
 				PrintChar(screen, c, col);

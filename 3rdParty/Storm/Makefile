@@ -50,10 +50,15 @@ STORM_OBJS=$(STORM_SRC:.cpp=.obj)
 storm.lib: $(STORM_OBJS)
 	$(CL) $^ /link /nologo /dll /subsystem:windows /machine:I386 /LIBPATH:$(VC6_LIB_DIR) /def:"Source/storm.def" /out:storm.dll
 
+# 1.08 imports storm.dll in lower case
+storm108.lib: $(STORM_OBJS)
+	sed 's/^LIBRARY *"Storm"/LIBRARY "storm"/' Source/storm.def >storm108.def
+	$(CL) $^ /link /nologo /dll /subsystem:windows /machine:I386 /LIBPATH:$(VC6_LIB_DIR) /def:"storm108.def" /out:storm108.dll
+
 %.obj: %.cpp
 	$(CL) $(CFLAGS) /Fo$@ $<
 
 clean:
-	@$(RM) -v $(STORM_OBJS) storm.{exp,lib,dll} vc60.{idb,pch,pdb}
+	@$(RM) -v $(STORM_OBJS) storm.{exp,lib,dll} storm108.{def,exp,lib,dll} vc60.{idb,pch,pdb}
 
 .PHONY: clean all

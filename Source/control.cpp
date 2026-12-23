@@ -4,7 +4,9 @@
  * Implementation of the character and main control panels
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 108
+PAD_NAMES(control, 0, 0, 0, 6)
+#elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(control, 0, 0, 0, b)
 #endif
 
