@@ -1,7 +1,7 @@
 # Matching the original builds
 
 The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo and Spawn 1.09b and 1.09
-[build byte-identical](#byte-identical-builds), and so does Hellfire 1.01; Diablo 1.00 is close. The other versions
+[build byte-identical](#byte-identical-builds), and so do Diablo 1.00 and Hellfire 1.01. The other versions
 build with their own compilers and are measured function by function against the retail executables. This document is what you need to carry on that work. Facts about the
 versions themselves (hashes, toolchains, what changed) are in [VERSIONS.md](VERSIONS.md).
 
@@ -51,7 +51,7 @@ library for VC4.2) in `vc42lib/` and `vc50lib/`. Hellfire links a `hellfrui.dll`
 
 ## Byte-identical builds
 
-A release build (no `MAKE_BUILD`) of 1.09b, 1.09, Spawn 1.09b/1.09 or Hellfire 1.01 has retail's md5
+A release build (no `MAKE_BUILD`) of 1.09b, 1.09, 1.00, Spawn 1.09b/1.09 or Hellfire 1.01 has retail's md5
 ([VERSIONS.md](VERSIONS.md#executables)) when it gets the original inputs:
 
 ```
