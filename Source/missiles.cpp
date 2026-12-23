@@ -371,10 +371,10 @@ int GetDirection8(int x1, int y1, int x2, int y2)
 		{ 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
 	};
 	int mx, my, md;
-	ALIGN_BY_1 BYTE urtoll[] = { 3, 4, 5 },
-	                ultolr[] = { 3, 2, 1 },
-	                lrtoul[] = { 7, 6, 5 },
-	                lltour[] = { 7, 0, 1 };
+	BYTE urtoll[] = { 3, 4, 5 },
+	     ultolr[] = { 3, 2, 1 },
+	     lrtoul[] = { 7, 6, 5 },
+	     lltour[] = { 7, 0, 1 };
 
 	mx = abs(x2 - x1);
 	if (mx > 15)

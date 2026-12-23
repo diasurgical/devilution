@@ -61,7 +61,7 @@ make -f MakefileVC MSVCRT_DIR=... SDK_LIB_DIR=... PKWARE_LIB=.../IMPLODE.LIB PE_
 | Option | Input | Without it |
 |---|---|---|
 | `MSVCRT_DIR` | directory with Visual C++ 5.0's `MSVCRT.DLL` (5.00.7022, `VC/REDIST` on its discs), for the linker to run against | under Wine, import tables and folded functions differ |
-| `SDK_LIB_DIR` | directory with the Win32 import libraries of the Platform SDK, November 2000 (Hellfire uses VC5's own and ignores this) | import tables differ |
+| `SDK_LIB_DIR` | directory with the Win32 import libraries of the Platform SDK, November 2000 (1.00 and Hellfire use their compiler's own and ignore this) | import tables differ |
 | `PKWARE_LIB` | PKWARE's Data Compression Library, `IMPLODE.LIB` | links the C version in `3rdParty/PKWare` |
 | `PE_TIMESTAMP=1` | writes retail's link time into the header | the current time |
 | `SDK_INC_DIR` | 1.09 and Spawn 1.09 only, required: directory with the DirectX 8.0 SDK's `dsound.h` and the DirectX 7 `ddraw.h` of the same Platform SDK | |
