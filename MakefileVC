@@ -478,6 +478,8 @@ PADPRE_player += /D "PAD_PLAYER"
 # AddFirewall needs plr declared 4 names later, AddTown the headers from cursor.h to logging.h 4 names earlier;
 # InitMissiles needs myplr 2 names earlier and nummissiles 3 later. missiles.cpp builds its own PCH.
 PADPRE_missiles += /D "PAD_MISSILES"
+# CheckCursMove needs myplr declared five names earlier. Kept out of cursor.cpp, where it would change VC5's PCH.
+PADPRE_cursor = /D "PAD_CURSOR"
 # monster.cpp needs nummonsters declared earlier. Monstdat builds the PCH it uses, the files up to nthread reuse it.
 MONSTER_FLAGS = /D "PAD_MONSTER"
 PADPRE_monstdat = $(MONSTER_FLAGS)

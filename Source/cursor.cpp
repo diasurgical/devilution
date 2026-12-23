@@ -3,10 +3,6 @@
  *
  * Implementation of cursor tracking functionality.
  */
-// VC4.2 needs myplr declared five names earlier for the player comparisons in CheckCursMove.
-#if !defined(SPAWN) && VERSION == 100
-#define PAD_CURSOR
-#endif
 #include "all.h"
 
 /** Maps from objcurs.cel frame number to frame width. */
