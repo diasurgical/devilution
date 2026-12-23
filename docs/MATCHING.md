@@ -1,8 +1,8 @@
 # Matching the original builds
 
 The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo and Spawn 1.09b and 1.09
-build byte-identical ([BUILD_109b.md](BUILD_109b.md)), and so does Hellfire 1.01; Diablo 1.00 is close. The other versions build with their own compilers and are measured function by
-function against the retail executables. This document is what you need to carry on that work. Facts about the
+[build byte-identical](#byte-identical-builds), and so does Hellfire 1.01; Diablo 1.00 is close. The other versions
+build with their own compilers and are measured function by function against the retail executables. This document is what you need to carry on that work. Facts about the
 versions themselves (hashes, toolchains, what changed) are in [VERSIONS.md](VERSIONS.md).
 
 ## The bar
@@ -26,7 +26,7 @@ What gets accepted is in [CONTRIBUTING.md](CONTRIBUTING.md#what-gets-accepted). 
 | Variables | Builds | Compiler |
 |---|---|---|
 | (none) | Diablo 1.09b | VC5 SP3 front end + VC6 PP back end |
-| `VERSION=109 SDK_INC_DIR=...` | Diablo 1.09 (needs the DirectX 8 `dsound.h` and a DirectX 7 `ddraw.h`; [BUILD_109b.md](BUILD_109b.md#diablo-109)) | same |
+| `VERSION=109 SDK_INC_DIR=...` | Diablo 1.09 (needs [two DirectX headers](#byte-identical-builds)) | same |
 | `VERSION=108` | Diablo 1.08 | VC5 SP3 front end + VC6 SP3 back end (`C2_DLL`, default `$(VS6_DIR)/VC98/Bin/C2_8447.DLL`) |
 | `VERSION=107` | Diablo 1.07 | VC5 SP3 (closest known, see VERSIONS.md) |
 | `VERSION=105` | Diablo 1.05 | VC5 SP3, `/O2 /Ob2` |
@@ -36,8 +36,8 @@ What gets accepted is in [CONTRIBUTING.md](CONTRIBUTING.md#what-gets-accepted). 
 | `HELLFIRE=1 HELLFIRE_VERSION=100 VC50_DIR=...` | Hellfire 1.00 | VC5 RTM, LINK 5.00 |
 | `MAKE_BUILD=pdb` | any of the above with a PDB, for the comparers | |
 
-Toolchain locations: `VS6_DIR`, `VC5_DIR` (VC5 SP3's `VC`), `VC50_DIR` (VC5 RTM), `VC42_DIR`. Byte-identical
-1.09b inputs: `MSVCRT_DIR`, `SDK_LIB_DIR`, `PKWARE_LIB`, `PE_TIMESTAMP=1` (BUILD_109b.md).
+Toolchain locations: `VS6_DIR`, `VC5_DIR` (VC5 SP3's `VC`), `VC50_DIR` (VC5 RTM), `VC42_DIR`. The notes at
+the top of `MakefileVC` list the DLLs a copied ("portable") installation needs. `MAP=1` also writes a link map.
 
 In the source, `VERSION` is 100..109 (defs.h defaults to 109; 1.09 and 1.09b are the same code),
 `HELLFIRE_VERSION` 100 or 101, and `GAME_VERSION` follows from them. The MinGW, `.dsp` and `.vcxproj`
@@ -48,6 +48,34 @@ appfat.cpp maps `_FACDD` to VC4.2's `_FAC`, list.h has `typedef int bool` for VC
 read neither VC6's import libraries nor its objects, so those builds make their own Storm stub (and PKWARE
 library for VC4.2) in `vc42lib/` and `vc50lib/`. Hellfire links a `hellfrui.dll` stub
 (`DiabloUI/hellfrui.cpp`/`.def`, the 22 exports Hellfire imports, with Hellfire's arguments).
+
+## Byte-identical builds
+
+A release build (no `MAKE_BUILD`) of 1.09b, 1.09, Spawn 1.09b/1.09 or Hellfire 1.01 has retail's md5
+([VERSIONS.md](VERSIONS.md#executables)) when it gets the original inputs:
+
+```
+make -f MakefileVC MSVCRT_DIR=... SDK_LIB_DIR=... PKWARE_LIB=.../IMPLODE.LIB PE_TIMESTAMP=1
+```
+
+| Option | Input | Without it |
+|---|---|---|
+| `MSVCRT_DIR` | directory with Visual C++ 5.0's `MSVCRT.DLL` (5.00.7022, `VC/REDIST` on its discs), for the linker to run against | under Wine, import tables and folded functions differ |
+| `SDK_LIB_DIR` | directory with the Win32 import libraries of the Platform SDK, November 2000 (Hellfire uses VC5's own and ignores this) | import tables differ |
+| `PKWARE_LIB` | PKWARE's Data Compression Library, `IMPLODE.LIB` | links the C version in `3rdParty/PKWare` |
+| `PE_TIMESTAMP=1` | writes retail's link time into the header | the current time |
+| `SDK_INC_DIR` | 1.09 and Spawn 1.09 only, required: directory with the DirectX 8.0 SDK's `dsound.h` and the DirectX 7 `ddraw.h` of the same Platform SDK | |
+| `PYTHON` | python3 (the default), for `tools/render_asm.py`, which makes the renderer's assembler source | compiles `render.cpp`: runs the same, other bytes |
+
+Riivaaja's bundle has all of these files. Start from a clean tree (no `*.obj`, `Diablo.pch`, `vc50.*` or `vc60.*`
+left over).
+
+What breaks it: the linker folds identical functions into one copy, and which copy it keeps depends on every function
+it sees, including unused ones it then drops. It sorts all candidates by size with the C runtime's `qsort`, which is
+not stable (hence `MSVCRT_DIR`), and keeps the first of each identical set. The unused functions at the end of
+`appfat.cpp` stand in for unknown unused code of the original; their count and sizes, different for Diablo, Spawn and
+Hellfire, pick the copies retail kept. Adding or removing any function, or changing one's size, can change the
+result: if the md5 stops matching after a change that shouldn't affect the code, suspect the folding first.
 
 ## Toolchains: riivaaja
 
@@ -143,7 +171,7 @@ layout in functions you didn't touch:
 - **VC4.2** (1.00-1.04) is worse. It orders the operands of commutative operations and comparisons, and from that
   often the registers, by the number of names declared before each symbol, modulo 32: header globals, the file's own
   globals, parameters and locals all count. Swapping a comparison's operands in the source does nothing; reordering a
-  function's leading declarations does. It also depends on the state of the compiler's heap: what the same process
+  function's leading declarations does. It also depends on running numbers the compiler does not reset: what the same process
   compiled before, and source position (pasting a header in instead of including it changes code). So a function that
   differs only in registers may be right already: try it with different numbers of unused names before it, in the
   headers and between the file's globals, before changing it. `PAD_NAMES` (defs.h) declares such names for 1.00 and

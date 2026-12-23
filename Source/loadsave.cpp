@@ -398,14 +398,13 @@ static void SavePortal(int i)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(loadsave_SaveGame, 0, 0, 1, 5)
+PAD_NAMES(loadsave_SaveGame, 0, 0, 1, 6)
 #endif
 void SaveGame()
 {
 	BYTE *SaveBuff;
-	char szName[MAX_PATH];
 	int j;
-	DWORD dwLen;
+	char szName[MAX_PATH];
 	int i;
 
 	assert(gbMaxPlayers == 1);
@@ -507,6 +506,7 @@ void SaveGame()
 			BSave(dItem[i][j]);
 	}
 
+	DWORD dwLen; // VC4.2 needs it declared here for register allocation
 	if (leveltype != DTYPE_TOWN) {
 		for (i = 0; i < MAXDUNY; i++) {
 			for (j = 0; j < MAXDUNX; j++)
@@ -561,7 +561,7 @@ void SaveGame()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(loadsave_SaveLevel, 0, 0, 4, 9)
+PAD_NAMES(loadsave_SaveLevel, 0, 0, 4, 8)
 #endif
 void SaveLevel()
 {

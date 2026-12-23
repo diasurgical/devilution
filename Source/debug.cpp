@@ -4,15 +4,6 @@
  * Implementation of debug functions.
  */
 #include "all.h"
-#if VERSION == 104
-PAD_NAMES(debug, 0, 0, 0, 7)
-#elif VERSION == 103
-PAD_NAMES(debug, 0, 0, 0, 7)
-#elif VERSION == 102
-PAD_NAMES(debug, 0, 0, 0, 7)
-#elif defined(SPAWN) && VERSION == 100
-PAD_NAMES(debug, 0, 0, 0, 4)
-#endif
 
 #if VERSION < 102
 /** unused */
@@ -324,25 +315,11 @@ void NextDebugMonster()
 #endif
 
 #if !defined(SPAWN) && VERSION == 100
-/*
- * Placeholder, not original code: retail 1.00 linked unused functions that /OPT:REF discarded. LINK 4.20 sizes .reloc
- * from every absolute (DIR32) relocation it reads, discarded ones included, and 1.00's .reloc is 512 bytes larger than
- * our build's: 225 such references more than we have. Which functions they were is unknown (see docs/OLD_VERSIONS.md),
- * so this unreferenced function carries 225 of them. It is discarded like the originals and adds nothing else.
- */
-#define RELOC_PAD(i) p[(i) % 7] = dungeon[(i) / 40][(i) % 40];
-#define RELOC_PAD5(i) RELOC_PAD(i) RELOC_PAD(i + 1) RELOC_PAD(i + 2) RELOC_PAD(i + 3) RELOC_PAD(i + 4)
-#define RELOC_PAD25(i) RELOC_PAD5(i) RELOC_PAD5(i + 5) RELOC_PAD5(i + 10) RELOC_PAD5(i + 15) RELOC_PAD5(i + 20)
-void unused_reloc_pad(BYTE *p)
+#define REFS3(x) x x x
+#define REFS5(x) x x x x x
+/** unused, stands in for the functions the linker dropped: their 225 addresses still count in the size of .reloc */
+void unused_debug_3()
 {
-	RELOC_PAD25(0)
-	RELOC_PAD25(25)
-	RELOC_PAD25(50)
-	RELOC_PAD25(75)
-	RELOC_PAD25(100)
-	RELOC_PAD25(125)
-	RELOC_PAD25(150)
-	RELOC_PAD25(175)
-	RELOC_PAD25(200)
+	REFS3(REFS3(REFS5(REFS5(*(volatile int *)&unused_debug_1;))))
 }
 #endif

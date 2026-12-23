@@ -7,7 +7,7 @@
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(drlg_l4, 0, 0, 0, 7)
 #elif !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4, 0, 0, 0, 7)
+PAD_NAMES(drlg_l4, 0, 0, 0, b)
 #elif VERSION == 104
 PAD_NAMES(drlg_l4, 0, 0, 0, 0)
 #endif
@@ -36,11 +36,11 @@ PAD_NAMES(drlg_l4_SP4y1, 0, 0, 0, 4)
 int SP4y1;
 int SP4x2;
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_SP4y2, 0, 0, 1, 0)
+PAD_NAMES(drlg_l4_SP4y2, 0, 0, 1, 3)
 #endif
 int SP4y2;
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l4_L4dungeon, 0, 0, 0, e)
+PAD_NAMES(drlg_l4_L4dungeon, 0, 0, 0, b)
 #endif
 BYTE L4dungeon[80][80];
 BYTE dung[20][20];
@@ -1673,11 +1673,14 @@ void DRLG_L4GeneralFix()
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_DRLG_L4, 0, 0, 0, 8)
+#endif
 static void DRLG_L4(int entry)
 {
-	int i, j, spi, spj, ar;
+	int i, unused1, unused2; // VC4.2 needs the extra locals for register allocation
 	BOOL doneflag;
-	int unused;
+	int j, unused3, ar;
 
 	do {
 		DRLG_InitTrans();
@@ -1697,9 +1700,9 @@ static void DRLG_L4(int entry)
 			L4SaveQuads();
 		}
 		if (QuestStatus(Q_WARLORD) || currlevel == quests[Q_BETRAYER]._qlevel && gbMaxPlayers != 1) {
-			for (spi = SP4x1; spi < SP4x2; spi++) {
-				for (spj = SP4y1; spj < SP4y2; spj++) {
-					dflags[spi][spj] = 1;
+			for (i = SP4x1; i < SP4x2; i++) {
+				for (j = SP4y1; j < SP4y2; j++) {
+					dflags[i][j] = 1;
 				}
 			}
 		}
@@ -1830,6 +1833,9 @@ static void DRLG_L4(int entry)
 	}
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(drlg_l4_DRLG_L4Pass3, 0, 0, 1, 8)
+#endif
 static void DRLG_L4Pass3()
 {
 	long v2, v3, v4, v1;

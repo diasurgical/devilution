@@ -187,7 +187,7 @@ ifeq ($(SPAWN),1)
 endif
 
 # 1.09 (and Spawn 1.09) were compiled against the DirectX 8.0 SDK's dsound.h and a DirectX 7 ddraw.h: set
-# SDK_INC_DIR to a directory holding both (docs/BUILD_109b.md).
+# SDK_INC_DIR to a directory holding both (docs/MATCHING.md).
 ifeq ($(VERSION),109)
 ifeq ($(SDK_INC_DIR),)
 $(error VERSION=109 needs SDK_INC_DIR: a directory with the DirectX 8 dsound.h and a DirectX 7 ddraw.h)
@@ -462,7 +462,7 @@ DiabloUI/hellfrui100.lib: DiabloUI/hellfrui.cpp DiabloUI/hellfrui.def DiabloUI/d
 # pads.py: the 1.00 build's PAD_PRE per file (Source/padpre.h)
 PADPRE_automap = /D "PAD_PRE=124"
 PADPRE_control = /D "PAD_PRE=11"
-PADPRE_drlg_l4 = /D "PAD_PRE=12"
+PADPRE_drlg_l4 = /D "PAD_PRE=10"
 PADPRE_engine = /D "PAD_PRE=368"
 PADPRE_lighting = /D "PAD_PRE=62"
 PADPRE_missiles = /D "PAD_PRE=15"
@@ -478,6 +478,8 @@ PADPRE_player += /D "PAD_PLAYER"
 # AddFirewall needs plr declared 4 names later, AddTown the headers from cursor.h to logging.h 4 names earlier;
 # InitMissiles needs myplr 2 names earlier and nummissiles 3 later. missiles.cpp builds its own PCH.
 PADPRE_missiles += /D "PAD_MISSILES"
+# CheckCursMove needs myplr declared five names earlier. Kept out of cursor.cpp, where it would change VC5's PCH.
+PADPRE_cursor = /D "PAD_CURSOR"
 # monster.cpp needs nummonsters declared earlier. Monstdat builds the PCH it uses, the files up to nthread reuse it.
 MONSTER_FLAGS = /D "PAD_MONSTER"
 PADPRE_monstdat = $(MONSTER_FLAGS)
