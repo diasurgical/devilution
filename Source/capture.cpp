@@ -6,6 +6,12 @@
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(capture, 0, 0, 3, f)
+#elif VERSION == 104
+PAD_NAMES(capture, 0, 0, 1, 7)
+#elif VERSION == 103
+PAD_NAMES(capture, 0, 0, 0, 7)
+#elif VERSION == 102
+PAD_NAMES(capture, 0, 0, 0, 7)
 #endif
 
 static const char szScreenFind[] = "screen??.PCX";
@@ -112,6 +118,8 @@ static BYTE *CaptureEnc(BYTE *src, BYTE *dst, int width)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(capture_CapturePix, 0, 0, 0, f)
+#elif VERSION == 104
+PAD_NAMES(capture_CapturePix, 0, 0, 1, 0)
 #endif
 /**
  * @brief Write the pixel data to the PCX file

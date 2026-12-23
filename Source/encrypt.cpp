@@ -9,6 +9,8 @@
 PAD_NAMES(encrypt, 7, 0, 0, 0)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(encrypt, 0, 0, 1, 9)
+#elif VERSION == 104
+PAD_NAMES(encrypt, 0, 0, 0, 3)
 #endif
 
 DWORD hashtable[5][256] ZERO;
@@ -31,6 +33,9 @@ void Decrypt(DWORD *castBlock, DWORD size, DWORD key)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(encrypt_Encrypt, 0, 0, 0, 7)
+#endif
 void Encrypt(DWORD *castBlock, DWORD size, DWORD key)
 {
 	DWORD seed, i, ch;
@@ -82,6 +87,9 @@ void InitHash()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(encrypt_PkwareBufferRead, 0, 0, 1, a)
+#endif
 static unsigned int __cdecl PkwareBufferRead(char *buf, unsigned int *size, void *param)
 {
 	TDataInfo *pInfo;

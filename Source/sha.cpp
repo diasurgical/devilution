@@ -6,6 +6,8 @@
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(sha, 0, 0, 0, 1)
+#elif VERSION == 104
+PAD_NAMES(sha, 0, 0, 0, 1)
 #endif
 
 /**
@@ -39,6 +41,8 @@ static void SHA1Init(SHA1Context *context)
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(sha_SHA1ProcessMessageBlock, 0, 0, 7, 8)
+#elif VERSION == 104
+PAD_NAMES(sha_SHA1ProcessMessageBlock, 0, 0, 0, 1)
 #endif
 static void SHA1ProcessMessageBlock(SHA1Context *context)
 {
@@ -121,6 +125,9 @@ static void SHA1ProcessMessageBlock(SHA1Context *context)
 #pragma optimize("g", on)
 #endif
 
+#if VERSION == 104
+PAD_NAMES(sha_SHA1Input, 0, 0, 0, 3)
+#endif
 static void SHA1Input(SHA1Context *context, const char *message_array, int len)
 {
 	if (context->count[0] + 8 * len < context->count[0])

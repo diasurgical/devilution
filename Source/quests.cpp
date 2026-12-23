@@ -9,6 +9,15 @@ extern "C" int setpc_h;
 int zzquests_pre_0(int); int zzquests_pre_1(int); int zzquests_pre_2(int); int zzquests_pre_3(int); int zzquests_pre_4(int); int zzquests_pre_5(int); int zzquests_pre_6(int); int zzquests_pre_7(int); int zzquests_pre_8(int); int zzquests_pre_9(int); int zzquests_pre_a(int); int zzquests_pre_b(int); int zzquests_pre_c(int); int zzquests_pre_d(int); int zzquests_pre_e(int); int zzquests_pre_f(int); int zzquests_pre_10(int); int zzquests_pre_11(int); int zzquests_pre_12(int); int zzquests_pre_13(int); int zzquests_pre_14(int); int zzquests_pre_15(int); int zzquests_pre_16(int); int zzquests_pre_17(int); int zzquests_pre_18(int); int zzquests_pre_19(int); int zzquests_pre_1a(int); int zzquests_pre_1b(int); int zzquests_pre_1c(int); int zzquests_pre_1d(int); int zzquests_pre_1e(int); int zzquests_pre_1f(int); int zzquests_pre_20(int);
 #endif
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(quests, 0, 0, 6, 5)
+#elif VERSION == 103
+PAD_NAMES(quests, 0, 0, 5, 0)
+#elif VERSION == 102
+PAD_NAMES(quests, 0, 0, 5, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(quests, 0, 1, 4, 9)
+#endif
 
 /** Contains the data related to each quest_id. */
 QuestData questlist[MAXQUESTS] = {
@@ -638,6 +647,12 @@ void DrawSChamber(int q, int x, int y)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(quests_DrawLTBanner, 0, 0, 8, a)
+#elif VERSION == 104
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 2)
+#elif VERSION == 103
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
+#elif VERSION == 102
+PAD_NAMES(quests_DrawLTBanner, 0, 0, 1, 8)
 #endif
 void DrawLTBanner(int x, int y)
 {
@@ -723,6 +738,12 @@ void DrawBlood(int x, int y)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(quests_DRLG_CheckQuests, 0, 0, 0, 2)
+#elif VERSION == 104
+PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 1)
+#elif VERSION == 103
+PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
+#elif VERSION == 102
+PAD_NAMES(quests_DRLG_CheckQuests, 1, f, 9, 8)
 #endif
 void DRLG_CheckQuests(int x, int y)
 {

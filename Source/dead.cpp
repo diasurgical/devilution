@@ -6,6 +6,12 @@
 #include "all.h"
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(dead, 0, 0, 1, 9)
+#elif VERSION == 104
+PAD_NAMES(dead, 0, 0, 0, 8)
+#elif VERSION == 103
+PAD_NAMES(dead, 0, 0, 0, 7)
+#elif VERSION == 102
+PAD_NAMES(dead, 0, 0, 0, 7)
 #endif
 
 /** unused, this was probably for blood boil/burn */

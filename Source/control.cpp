@@ -6,6 +6,14 @@
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(control, 0, 0, 0, b)
+#elif VERSION == 104
+PAD_NAMES(control, 1, 4, 5, 3)
+#elif VERSION == 103
+PAD_NAMES(control, 0, 3, 2, f)
+#elif VERSION == 102
+PAD_NAMES(control, 0, 3, 2, f)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(control, 0, 0, 1, 8)
 #endif
 
 /** unused */
@@ -1438,6 +1446,9 @@ void DrawCtrlPan()
 	DrawInfoBox();
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(control_DrawCtrlBtns, 0, 0, a, 9)
+#endif
 /**
  * Draws the control panel buttons in their current state. If the button is in the default
  * state draw it from the panel cel(extract its sub-rect). Else draw it from the buttons cel.
@@ -1767,6 +1778,8 @@ void CheckBtnUp()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(control_FreeControlPan, 0, 0, 3, 5)
+#elif VERSION == 104
+PAD_NAMES(control_FreeControlPan, 0, 0, 1, 2)
 #endif
 void FreeControlPan()
 {
@@ -1837,6 +1850,9 @@ static void CPrintString(int y, const char *str, BOOL center, int lines)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(control_PrintInfo, 0, 1, e, 6)
+#endif
 static void PrintInfo()
 {
 	int yo, lo, i;
@@ -1933,9 +1949,15 @@ void DrawInfoBox()
 static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char col)
 {
 	BYTE c;
+#if VERSION < 102 || VERSION >= 105
 	int nOffset, widthOffset, screen_x;
 	const char *tmp;
 	int line;
+#else
+	int nOffset, line, screen_x;
+	const char *tmp;
+	int widthOffset;
+#endif
 
 	nOffset = x + nBuffWTbl[y + SCREEN_Y] + SCREEN_X;
 	widthOffset = width - x + 1;
@@ -1961,6 +1983,9 @@ static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char co
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(control_PrintGameStr, 1, f, a, b)
+#endif
 void PrintGameStr(int x, int y, const char *str, int color)
 {
 	BYTE c;
@@ -1975,6 +2000,9 @@ void PrintGameStr(int x, int y, const char *str, int color)
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(control_MY_PlrStringXY, 0, 0, 1, d)
+#endif
 /**
  * @brief Render text string to back buffer
  * @param x Screen coordinate
@@ -2485,6 +2513,11 @@ void RedBack()
 #endif
 }
 
+#if VERSION == 103
+PAD_NAMES(control_PrintSBookStr, 0, 0, 5, e)
+#elif VERSION == 102
+PAD_NAMES(control_PrintSBookStr, 0, 0, 5, e)
+#endif
 static void PrintSBookStr(int x, int y, BOOL cjustflag, const char *pszStr, char col)
 {
 	BYTE c;
@@ -2623,6 +2656,9 @@ void DrawSpellBook()
 	}
 }
 
+#if VERSION == 104
+PAD_NAMES(control_CheckSBook, 0, 0, 0, 2)
+#endif
 void CheckSBook()
 {
 	int sn;
@@ -2802,6 +2838,8 @@ static char *control_print_talk_msg(char *msg, int x, int y, int *nOffset, int c
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(control_DrawTalkPan, 0, 0, 7, 9)
+#elif VERSION == 104
+PAD_NAMES(control_DrawTalkPan, 0, 0, 0, 6)
 #endif
 void DrawTalkPan()
 {

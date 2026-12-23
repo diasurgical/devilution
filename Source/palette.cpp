@@ -7,6 +7,14 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(palette, 0, 0, 0, e)
+#elif VERSION == 104
+PAD_NAMES(palette, 0, 0, 1, 0)
+#elif VERSION == 103
+PAD_NAMES(palette, 0, 0, 0, 4)
+#elif VERSION == 102
+PAD_NAMES(palette, 0, 0, 0, 3)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(palette, 0, 0, 0, b)
 #endif
 
 // Line numbers of the error reports: PALETTE.CPP was 14 lines shorter above palette_init before 1.08,

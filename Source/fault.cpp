@@ -5,6 +5,10 @@
  */
 #include "all.h"
 
+#if VERSION == 104
+PAD_NAMES(fault, 0, 0, 1, 8)
+#endif
+
 #if defined(HELLFIRE) || VERSION >= 103
 static const char szUnknown[] = "*unknown*";
 

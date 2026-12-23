@@ -4,6 +4,15 @@
  * Implementation of the in-game navigation and interaction.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(gmenu, 0, 0, 0, 3)
+#elif VERSION == 103
+PAD_NAMES(gmenu, 0, 0, 0, 4)
+#elif VERSION == 102
+PAD_NAMES(gmenu, 0, 0, 0, 4)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(gmenu, 0, 0, 0, 1)
+#endif
 
 static BYTE sgbGameSpin;
 static BYTE *sgpLogo;
@@ -72,6 +81,8 @@ static void gmenu_print_text(int x, int y, const char *pszStr)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 1, a)
+#elif VERSION == 104
+PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 0, 3)
 #endif
 void gmenu_draw_pause()
 {

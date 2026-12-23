@@ -65,6 +65,16 @@ const char *quest_level_names[] = {
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(setmaps_ObjIndex, 0, 0, 1, c)
 #endif
+// (here, not after the include: there the extra lines change Hellfire 1.01's SHA1ProcessMessageBlock)
+#if VERSION == 104
+PAD_NAMES(setmaps, 0, 0, 9, 2)
+#elif VERSION == 103
+PAD_NAMES(setmaps, 0, 0, 9, 2)
+#elif VERSION == 102
+PAD_NAMES(setmaps, 0, 0, 9, 2)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(setmaps, 0, 0, 1, 3)
+#endif
 int ObjIndex(int x, int y)
 {
 	int i;

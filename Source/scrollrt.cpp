@@ -7,6 +7,14 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(scrollrt, 0, 0, 0, 9)
+#elif VERSION == 104
+PAD_NAMES(scrollrt, 0, 0, 5, a)
+#elif VERSION == 103
+PAD_NAMES(scrollrt, 0, 0, 1, 0)
+#elif VERSION == 102
+PAD_NAMES(scrollrt, 0, 0, b, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt, 0, 0, 0, 1)
 #endif
 
 // Line numbers of the error reports: SCROLLRT.CPP was 704 lines shorter above DoBlitScreen in 1.00,
@@ -161,6 +169,9 @@ static void scrollrt_draw_cursor_back_buffer()
 	sgdwCursWdt = 0;
 }
 
+#if VERSION == 104
+PAD_NAMES(scrollrt_scrollrt_draw_cursor_item, 0, 0, 1, 5)
+#endif
 /**
  * @brief Draw the cursor on the back buffer
  */
@@ -255,6 +266,8 @@ static void scrollrt_draw_cursor_item()
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(scrollrt_DrawMissile, 0, 0, 0, d)
+#elif VERSION == 104
+PAD_NAMES(scrollrt_DrawMissile, 0, 0, 0, 9)
 #endif
 /**
  * @brief Render a missile sprites for a given tile
@@ -998,6 +1011,11 @@ static void DrawObject(int x, int y, int ox, int oy, BOOL pre, int CelSkip, int 
 	}
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_DrawClippedObject, 0, 0, 2, 7)
+#elif VERSION == 104
+PAD_NAMES(scrollrt_DrawClippedObject, 0, 0, 0, 1)
+#endif
 /**
  * @brief Render an object sprite, check for overdraw on lower screen
  * @param x dPiece coordinate
@@ -1071,6 +1089,9 @@ static void DrawClippedObject(int x, int y, int ox, int oy, BOOL pre, int CelSki
 
 static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, int dy, BOOL eflag);
 
+#if VERSION == 103
+PAD_NAMES(scrollrt_scrollrt_draw_clipped_e_flag, 0, 0, 7, e)
+#endif
 /**
  * This variant checks for of screen element on the lower screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -1130,6 +1151,9 @@ static void scrollrt_draw_clipped_e_flag(BYTE *pBuff, int x, int y, int sx, int 
 	gnPieceNum = lpi_old;
 }
 
+#if VERSION == 104
+PAD_NAMES(scrollrt_scrollrt_draw_clipped_dungeon, 0, 0, 1, 8)
+#endif
 /**
  * @brief Render object sprites
  * @param pBuff where to render to with sx,sy already applied
@@ -1451,6 +1475,9 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 	}
 }
 
+#if VERSION == 103
+PAD_NAMES(scrollrt_scrollrt_draw_lower, 0, 0, 3, 9)
+#endif
 /**
  * @brief Render a row of tiles
  * @param x dPiece coordinate
@@ -1610,6 +1637,9 @@ static void scrollrt_draw_lower(int x, int y, int sx, int sy, int chunks, BOOL e
 
 static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row, int CelSkip, int dx, int dy, BOOL eflag);
 
+#if VERSION == 104
+PAD_NAMES(scrollrt_scrollrt_draw_clipped_e_flag_2, 0, 0, 0, 5)
+#endif
 /**
  * This variant checks for of screen element on the lower screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -2131,6 +2161,11 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 
 static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelCap, int dx, int dy, BOOL eflag);
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(scrollrt_scrollrt_draw_e_flag, 0, 0, 9, a)
+#elif VERSION == 104
+PAD_NAMES(scrollrt_scrollrt_draw_e_flag, 0, 0, 1, 5)
+#endif
 /**
  * This variant checks for of screen element on the upper screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls

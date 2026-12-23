@@ -9,6 +9,14 @@ int zzinv_pre_0(int); int zzinv_pre_1(int); int zzinv_pre_2(int); int zzinv_pre_
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(inv, 0, 0, 0, b)
+#elif VERSION == 104
+PAD_NAMES(inv, 0, 6, e, 4)
+#elif VERSION == 103
+PAD_NAMES(inv, 0, 6, f, 0)
+#elif VERSION == 102
+PAD_NAMES(inv, 0, 6, f, 0)
+#elif defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv, 0, 5, a, 0)
 #endif
 
 /** Specifies the starting inventory slots for placement of 2x2 items. */
@@ -1073,6 +1081,13 @@ BOOL WeaponAutoPlace(int pnum)
 	return FALSE;
 }
 
+#if VERSION == 104
+PAD_NAMES(inv_SwapItem, 0, 0, f, e)
+#elif VERSION == 103
+PAD_NAMES(inv_SwapItem, 0, 0, f, e)
+#elif VERSION == 102
+PAD_NAMES(inv_SwapItem, 0, 0, f, e)
+#endif
 int SwapItem(ItemStruct *a, ItemStruct *b)
 {
 	ItemStruct h;
@@ -1937,6 +1952,9 @@ void CheckInvScrn()
 	}
 }
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_CheckItemStats, 0, 0, 5, e)
+#endif
 void CheckItemStats(int pnum)
 {
 	PlayerStruct *p = &plr[pnum];
@@ -2492,6 +2510,13 @@ int FindGetItem(int idx, WORD ci, int iseed)
 	return ii;
 }
 
+#if VERSION == 104
+PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
+#elif VERSION == 103
+PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
+#elif VERSION == 102
+PAD_NAMES(inv_SyncGetItem, 0, 0, 0, 6)
+#endif
 void SyncGetItem(int x, int y, int idx, WORD ci, int iseed)
 {
 	int i, ii;
@@ -2625,6 +2650,9 @@ void DrawInvMsg(const char *msg)
 }
 #endif
 
+#if defined(SPAWN) && VERSION == 100
+PAD_NAMES(inv_InvPutItem, 1, f, e, 8)
+#endif
 int InvPutItem(int pnum, int x, int y)
 {
 	int d, xp, l, yy, j, ii, yp, xx, i;
@@ -2845,6 +2873,13 @@ int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, in
 	return ii;
 }
 
+#if VERSION == 104
+PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
+#elif VERSION == 103
+PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
+#elif VERSION == 102
+PAD_NAMES(inv_CheckInvHLight, 0, 0, 0, f)
+#endif
 char CheckInvHLight()
 {
 	int r, ii, nGold;

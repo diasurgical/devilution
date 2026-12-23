@@ -6,6 +6,12 @@
 #include "all.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(help, 0, 0, 0, 5)
+#elif VERSION == 104
+PAD_NAMES(help, 0, 0, 1, b)
+#elif VERSION == 103
+PAD_NAMES(help, 0, 0, 1, b)
+#elif VERSION == 102
+PAD_NAMES(help, 0, 0, 1, b)
 #endif
 
 #if VERSION < 105

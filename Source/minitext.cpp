@@ -4,6 +4,9 @@
  * Implementation of scrolling dialog text.
  */
 #include "all.h"
+#if VERSION == 104
+PAD_NAMES(minitext, 0, 0, 0, 9)
+#endif
 
 extern const DWORD gdwAllTextEntries;
 

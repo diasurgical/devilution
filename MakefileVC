@@ -514,10 +514,20 @@ PADPRE_gmenu = $(GENDUNG_FLAGS)
 PADPRE_help = $(GENDUNG_FLAGS)
 PADPRE_init = $(GENDUNG_FLAGS)
 PADPRE_interfac = $(GENDUNG_FLAGS)
+# CheckCursMove needs myplr declared five names earlier for the player comparisons (not a #define in cursor.cpp: a
+# line before its #include changes Hellfire 1.01's code).
+PADPRE_cursor = /D "PAD_CURSOR"
 # CheckInvPaste needs myplr two names later than GetGoldSeed.
 PADPRE_inv = $(GENDUNG_FLAGS) /D "PAD_INV"
 PADPRE_itemdat = $(GENDUNG_FLAGS)
 PADPRE_items = $(GENDUNG_FLAGS)
+endif
+PLR_LATE_104 = control gamemenu interfac inv missiles multi spells town
+ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),104)
+# 1.04: no shared precompiled header. VC4.2 generates other code when it reuses the one the previous file left, so with
+# it a change in one file moves others; without it a file compiles the same alone and in the build (its PAD_NAMES are
+# placed for that, tools/match/filepads.py)
+CFLAGS := $(filter-out /YX /Fp"Diablo.pch",$(CFLAGS))
 endif
 main_files:
 ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
@@ -530,6 +540,11 @@ ifneq ($(HELLFIRE),1)
 	$(CL) $(CFLAGS) $(LOADSAVE_FLAGS) /FoSource/ Source/appfat.cpp
 # 1.09b: loadsave.obj has no function-level linking: /O1 without /Gy (its identical WLoad/ILoad were not folded)
 	$(CL) $(subst /O1,/Og /Os /Oy /Ob1 /Gs /Gf,$(CFLAGS)) $(LOADSAVE_FLAGS) /FoSource/ Source/loadsave.cpp
+endif
+ifeq ($(VERSION)$(HELLFIRE),104)
+# 1.04: these files have plr later among the names before theirs than the others do (PLR_LATE, player.h). Not a #define
+# in the files: a line before their #include changes 1.09b's and Hellfire 1.01's code
+	$(foreach f,$(PLR_LATE_104),$(CL) $(CFLAGS) /D "PLR_LATE" /FoSource/ Source/$(f).cpp &&) true
 endif
 ifeq ($(VERSION),105)
 # 1.05: engine.obj was compiled without auto-inlining (random_ calls GetRndSeed, the Cel functions their blitters)
