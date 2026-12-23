@@ -227,6 +227,15 @@ release builds with retail (`build.sh 109b`, `build.sh hf101`, `cmp`).
 
 So nobody repeats work:
 
+- `OperateShrine` in 1.00 (2026-12-23, exact single-file compiles in recorded trees, 107 bytes / 6 regions off): all
+  six differences are register or address choices between equally used values (e.g. Sacred: which two of `_pMana`,
+  `_pMaxMana`, `_pMaxManaBase` stay in registers; retail, the 1996-12-21 debug build and ours each pick another pair).
+  The debug build has retail's structure case for case (only its asserts differ), so no statement is missing. Tried,
+  none below 107: the pad's count 0-2047 (only the count matters, mod 32 is not enough but 27 + 32k is best; the pad's
+  id and splitting it change nothing; extern variables, enum constants, struct tags and typedefs count like
+  prototypes), counts 0-255 x 1-7 extra locals, a full move/insert climb of the 13 locals and 2432 random orders,
+  block-scope unused locals (only their number matters), 157 single comparison/`++` rewrites and six forms of
+  Gloomy's damage clamp (all compile identically). Gloomy's tie is never right in any count x locals combination.
 - `declsearch.py` over all 436 functions that are the same size as retail in at least one of 1.00-1.04 was started on
   2026-12-13, ordered by the number of versions they fail in; the first 19 gave `PlaceGroup` (1.03). Close but not
   exact (single-file scores per version 1.00/1.02/1.03/1.04 after the search): `PlaceUniqueMonst` 12/2/1/1,
