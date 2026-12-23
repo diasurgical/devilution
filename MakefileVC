@@ -187,7 +187,7 @@ ifeq ($(SPAWN),1)
 endif
 
 # 1.09 (and Spawn 1.09) were compiled against the DirectX 8.0 SDK's dsound.h and a DirectX 7 ddraw.h: set
-# SDK_INC_DIR to a directory holding both (docs/BUILD_109b.md).
+# SDK_INC_DIR to a directory holding both (docs/MATCHING.md).
 ifeq ($(VERSION),109)
 ifeq ($(SDK_INC_DIR),)
 $(error VERSION=109 needs SDK_INC_DIR: a directory with the DirectX 8 dsound.h and a DirectX 7 ddraw.h)
