@@ -6079,10 +6079,9 @@ void MAI_Lazurus(int i)
 
 void MAI_Lazhelp(int i)
 {
-	int _mx, _my;
-	int tmp;
-	volatile int md; // BUGFIX: very questionable volatile
+	int md;
 	MonsterStruct *Monst;
+	int _mx, _my;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
@@ -6090,46 +6089,48 @@ void MAI_Lazhelp(int i)
 #else
 		app_fatal("MAI_Lazhelp: Invalid monster %d", i);
 #endif
-#if !defined(HELLFIRE) && VERSION < 105
-	Monst = &monster[i];
-	if (Monst->_mmode != MM_STAND)
-		return;
 
+	Monst = &monster[i];
+#if !defined(HELLFIRE) && VERSION < 105
+	if (Monst->_mmode == MM_STAND) {
 #else
-	if (monster[i]._mmode != MM_STAND)
-		return;
-
-	Monst = &monster[i];
+	if (monster[i]._mmode == MM_STAND) {
 #endif
-	_mx = Monst->_mx;
-	_my = Monst->_my;
-	md = M_GetDir(i);
+		_mx = Monst->_mx;
+		_my = Monst->_my;
+		md = M_GetDir(i);
 
-	if (dFlags[_mx][_my] & BFLAG_VISIBLE) {
-		if (gbMaxPlayers == 1) {
-			if (Monst->_mmode != MM_STAND)
-				tmp = 0; // dead, but the test is needed to match the original
-			if (quests[Q_BETRAYER]._qvar1 <= 5) {
-				Monst->_mgoal = MGOAL_INQUIRING;
-			} else {
+		if (dFlags[_mx][_my] & BFLAG_VISIBLE) {
+			if (gbMaxPlayers == 1) {
+				if (quests[Q_BETRAYER]._qvar1 <= 5) {
+					Monst->_mgoal = MGOAL_INQUIRING;
+				} else {
+					Monst->_mgoal = MGOAL_NORMAL;
+					Monst->mtalkmsg = 0;
+				}
+			} else
 				Monst->_mgoal = MGOAL_NORMAL;
-				Monst->mtalkmsg = 0;
-			}
-		} else
-			Monst->_mgoal = MGOAL_NORMAL;
-	}
-	if (Monst->_mgoal == MGOAL_NORMAL)
-		MAI_Succ(i);
+		}
+		if (Monst->_mgoal == MGOAL_NORMAL)
+			MAI_Succ(i);
 #if !defined(HELLFIRE) && VERSION < 105
-	monster[i]._mdir = md;
+		monster[i]._mdir = md;
+#else
+		Monst->_mdir = md;
+#endif
+	}
+
+#if !defined(HELLFIRE) && VERSION < 105
 	if (Monst->_mmode == MM_STAND)
 #else
-	Monst->_mdir = md;
 	if (monster[i]._mmode == MM_STAND)
 #endif
 		Monst->_mAnimData = Monst->MType->Anims[MA_STAND].Data[md];
 }
 
+#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101 || !defined(SPAWN) && VERSION == 100
+PAD_NAMES(monster_MAI_Lachdanan, 0, 0, 0, 2)
+#endif
 void MAI_Lachdanan(int i)
 {
 	int _mx, _my, md;
