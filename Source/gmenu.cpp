@@ -71,7 +71,7 @@ static void gmenu_print_text(int x, int y, const char *pszStr)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 1, a)
+PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 1, b)
 #endif
 void gmenu_draw_pause()
 {
@@ -199,28 +199,24 @@ static int gmenu_get_lfont(TMenuItem *pItem)
 
 static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 {
-	DWORD w, x, nSteps, step, pos, t;
-#if !defined(HELLFIRE) && VERSION >= 108
-	t = y - 2;
-#endif
+	DWORD w, x, nSteps, step, pos;
+
 	w = gmenu_get_lfont(pItem);
 	if (pItem->dwFlags & GMENU_SLIDER) {
-		x = 16 + w / 2 + SCREEN_X;
-#if defined(HELLFIRE) || VERSION < 108
-		CelDraw(x + PANEL_LEFT, y - 10, sgpBarCels, 1, 287);
-#else
-		CelDraw(x + PANEL_LEFT, t - 8, sgpBarCels, 1, 287);
+#if !defined(HELLFIRE) && VERSION >= 108
+		int yy = y - 2;
 #endif
+		x = 16 + w / 2 + SCREEN_X;
+		CelDraw(x + PANEL_LEFT, y - 10, sgpBarCels, 1, 287);
 		step = pItem->dwFlags & 0xFFF;
 		nSteps = (pItem->dwFlags & 0xFFF000) >> 12;
 		if (nSteps < 2)
 			nSteps = 2;
 		pos = step * 256 / nSteps;
 #if defined(HELLFIRE) || VERSION < 108
-		t = pos + 13;
-		gmenu_clear_buffer(x + 2 + PANEL_LEFT, y - 12, t, 28);
+		gmenu_clear_buffer(x + 2 + PANEL_LEFT, y - 12, pos + 13, 28);
 #else
-		gmenu_clear_buffer(x + 2 + PANEL_LEFT, t - 10, pos + 13, 28);
+		gmenu_clear_buffer(x + 2 + PANEL_LEFT, yy - 10, pos + 13, 28); // y - 12
 #endif
 		x += pos;
 		CelDraw(x + 2 + PANEL_LEFT, y - 12, sgpSliderCels, 1, 27);

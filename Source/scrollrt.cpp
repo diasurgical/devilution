@@ -2205,23 +2205,14 @@ static void scrollrt_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap,
  */
 static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelCap, int dx, int dy, BOOL eflag)
 {
-	int nMon, p;
-	char bFlag, dd;
-	ItemStruct *pItem;
-	char negPlr, bArch;
+	char bFlag, bDead, bObj, bItem, bPlr, bArch, bMap, negPlr, dd;
+	int nMon, negMon, p, px, py, nCel;
 	DeadStruct *pDeadGuy;
-	char bItem;
-	int px;
-	BYTE *pCelBuff;
-	char bPlr, bDead;
-	MonsterStruct *pMonster;
-	int nCel;
-	char bObj;
-	DWORD *pFrameTable;
-	int py;
+	ItemStruct *pItem;
 	PlayerStruct *pPlayer;
-	int negMon;
-	char bMap;
+	MonsterStruct *pMonster;
+	BYTE *pCelBuff;
+	DWORD *pFrameTable;
 
 	assert((DWORD)sx < MAXDUNX);
 	assert((DWORD)sy < MAXDUNY);
@@ -2491,7 +2482,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 				}
 				pFrameTable = (DWORD *)pCelBuff;
 				nCel = pItem->_iAnimFrame;
-				if (nCel < 1 || ((DWORD *)pCelBuff)[0] > 50 || pItem->_iAnimFrame > ((int *)pCelBuff)[0]) {
+				if (nCel < 1 || pFrameTable[0] > 50 || pItem->_iAnimFrame > (int)pFrameTable[0]) {
 					// app_fatal("Draw \"%s\" Item 2: frame %d of %d, item type==%d", pItem->_iIName, nCel, pFrameTable[0], pItem->_itype);
 					break;
 				}

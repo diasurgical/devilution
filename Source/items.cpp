@@ -5520,7 +5520,9 @@ void SpawnWitch(int lvl)
 		    && lvl >= AllItemsList[i].iMinMLvl) {
 			item[0]._iSeed = GetRndSeed();
 			SetRndSeed(item[0]._iSeed);
-			volatile int junk = random_(0, 1);
+			int cnt = random_(0, 1);
+			for (int k = 0; k < cnt; k++) {
+			}
 
 			GetItemAttrs(0, i, lvl);
 			witchitem[j] = item[0];
@@ -5976,9 +5978,10 @@ void RecreateWitchItem(int ii, int idx, int lvl, int iseed)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 		if (idx >= 114 && idx <= 117) {
 			SetRndSeed(iseed);
-			volatile int hi_predelnik = random_(0, 1);
-			iblvl = lvl;
-			GetItemAttrs(ii, idx, iblvl);
+			int cnt = random_(0, 1);
+			for (int k = 0; k < cnt; k++) {
+			}
+			GetItemAttrs(ii, idx, lvl);
 		} else {
 #endif
 			SetRndSeed(iseed);

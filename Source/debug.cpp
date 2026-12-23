@@ -321,6 +321,6 @@ void NextDebugMonster()
 /** unused, stands in for the functions the linker dropped: their 220 addresses still count in the size of .reloc */
 void unused_debug_3()
 {
-	REFS4(REFS5(REFS11(*(volatile int *)&unused_debug_1;)))
+	REFS4(REFS5(REFS11(unused_debug_1 = GetRndSeed();)))
 }
 #endif

@@ -1091,24 +1091,10 @@ PAD_NAMES(inv_CheckInvPaste, 0, 0, 5, f)
 #endif
 void CheckInvPaste(int pnum, int mx, int my)
 {
-#if !defined(SPAWN) && VERSION == 100
-	int yy, j;
-	BOOL done;
-	int ig;
-	BOOL done2h;
-	int i, r, ii, sy, il;
+	int il, j, ig, it, i, sy, ii, r;
+	BOOL done2h, done;
 	ItemStruct tempitem;
-	int cn, it, iv;
-	int xx, gt, sx;
-#else
-	int it, j, gt, ig;
-	BOOL done2h;
-	int ii, r, i, sy, il;
-	ItemStruct tempitem;
-	int cn, iv;
-	BOOL done;
-	int xx, yy, sx;
-#endif
+	int gt, cn, iv, xx, yy, sx;
 
 	SetICursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
 	i = mx + (icursW >> 1);
@@ -1221,18 +1207,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 		}
 	}
 
-#if !defined(SPAWN) && VERSION == 100
 	if (done && il != ILOC_UNEQUIPABLE && il != ILOC_BELT && !plr[pnum].HoldItem._iStatFlag) {
-#else
-	if (!done)
-		return;
-
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-	if (*(volatile int *)&il != ILOC_UNEQUIPABLE && il != ILOC_BELT && !plr[pnum].HoldItem._iStatFlag) {
-#else
-	if (il != ILOC_UNEQUIPABLE && il != ILOC_BELT && !plr[pnum].HoldItem._iStatFlag) {
-#endif
-#endif
 		done = FALSE;
 		if (plr[pnum]._pClass == PC_WARRIOR)
 			PlaySFX(PS_WARR13);
