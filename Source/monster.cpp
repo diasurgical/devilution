@@ -1461,7 +1461,7 @@ void SetMapMonsters(BYTE *pMap, int startx, int starty)
 }
 
 #if VERSION == 104
-PAD_NAMES(monster_DeleteMonster, 0, 0, 0, d)
+PAD_NAMES(monster_DeleteMonster, 0, 0, 0, b)
 #endif
 void DeleteMonster(int i)
 {
@@ -1987,7 +1987,7 @@ void M_StartRSpAttack(int i, int missile_type, int dam)
 }
 
 #if VERSION == 104
-PAD_NAMES(monster_M_StartSpAttack, 0, 6, e, 7)
+PAD_NAMES(monster_M_StartSpAttack, 0, 6, e, 9)
 #endif
 #ifdef HELLFIRE
 static
@@ -2029,6 +2029,9 @@ void M_StartEat(int i)
 	M_CheckEFlag(i);
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_M_ClearSquares, 0, 0, 1, 0)
+#endif
 void M_ClearSquares(int i)
 {
 	int x, y, mx, my, m1, m2;
@@ -2068,6 +2071,9 @@ void M_ClearSquares(int i)
 #endif
 }
 
+#if VERSION == 104
+PAD_NAMES(monster_M_GetKnockback, 0, 0, 1, 1)
+#endif
 void M_GetKnockback(int i)
 {
 	int d = (monster[i]._mdir + 4) & 7;
@@ -2260,7 +2266,7 @@ void SpawnLoot(int i, BOOL sendmsg)
 static
 #endif
 #if VERSION == 104
-PAD_NAMES(monster_M2MStartHit, 0, 0, 0, 4)
+PAD_NAMES(monster_M2MStartHit, 0, 0, 0, 1)
 #endif
 void M2MStartHit(int mid, int i, int dam)
 {
@@ -2564,7 +2570,7 @@ void M_SyncStartKill(int i, int x, int y, int pnum)
 static
 #endif
 #if VERSION == 104
-PAD_NAMES(monster_M_StartFadein, 0, 0, 0, 3)
+PAD_NAMES(monster_M_StartFadein, 0, 0, 0, 1)
 #endif
 void M_StartFadein(int i, int md, BOOL backwards)
 {
@@ -2906,7 +2912,7 @@ BOOL M_DoWalk3(int i)
 #if defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_M_TryM2MHit, 0, 0, 1, 8)
 #elif VERSION == 104
-PAD_NAMES(monster_M_TryM2MHit, 0, 0, 1, 6)
+PAD_NAMES(monster_M_TryM2MHit, 0, 0, 1, b)
 #endif
 void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 {
@@ -2954,7 +2960,7 @@ void M_TryM2MHit(int i, int mid, int hper, int mind, int maxd)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_M_TryH2HHit, 0, 0, 0, 6)
 #elif VERSION == 104
-PAD_NAMES(monster_M_TryH2HHit, 0, 0, 0, e)
+PAD_NAMES(monster_M_TryH2HHit, 0, 0, 0, d)
 #endif
 #ifdef HELLFIRE
 static
@@ -3208,7 +3214,7 @@ BOOL M_DoAttack(int i)
 }
 
 #if VERSION == 104
-PAD_NAMES(monster_M_DoRAttack, 1, 7, 2, 1)
+PAD_NAMES(monster_M_DoRAttack, 1, 7, 1, 8)
 #elif VERSION == 103
 PAD_NAMES(monster_M_DoRAttack, 0, 1, 8, 8)
 #elif VERSION == 102
@@ -3970,6 +3976,8 @@ void GroupUnity(int i)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_M_CallWalk, 0, 0, 0, b)
+#elif VERSION == 104
+PAD_NAMES(monster_M_CallWalk, 0, 0, 0, 6)
 #endif
 BOOL M_CallWalk(int i, int md)
 {
@@ -4812,7 +4820,7 @@ void MAI_Cleaver(int i)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_MAI_Round, 0, 0, 2, c)
 #elif VERSION == 104
-PAD_NAMES(monster_MAI_Round, 0, 0, 0, 5)
+PAD_NAMES(monster_MAI_Round, 0, 0, 1, 8)
 #endif
 void MAI_Round(int i, BOOL special)
 {
@@ -5120,7 +5128,7 @@ void MAI_Scav(int i)
 #if VERSION == 102
 PAD_NAMES(monster_MAI_Garg, 0, 8, d, 0)
 #elif VERSION == 104
-PAD_NAMES(monster_MAI_Garg, 0, 0, 1, 5)
+PAD_NAMES(monster_MAI_Garg, 0, 0, 2, 2)
 #endif
 void MAI_Garg(int i)
 {
@@ -5171,7 +5179,7 @@ void MAI_Garg(int i)
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, 4)
 #elif VERSION == 104
-PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 1, 2)
+PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, d)
 #endif
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 2, 1)
@@ -5507,6 +5515,8 @@ void monster_unused()
 			monster[monstactive[i]]._mhitpoints = 0;
 	}
 }
+#elif VERSION == 104
+PAD_NAMES(monster_MAI_SkelKing, 0, 0, 0, 7)
 #endif
 void MAI_SkelKing(int i)
 {
@@ -6261,7 +6271,7 @@ void DeleteMonsterList()
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_ProcessMonsters, 0, 0, 5, f)
 #elif VERSION == 104
-PAD_NAMES(monster_ProcessMonsters, 0, 0, 0, c)
+PAD_NAMES(monster_ProcessMonsters, 0, 0, 0, b)
 #endif
 void ProcessMonsters()
 {
@@ -6907,7 +6917,7 @@ void M_FallenFear(int x, int y)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_PrintMonstHistory, 0, 0, 0, 7)
 #elif VERSION == 104
-PAD_NAMES(monster_PrintMonstHistory, 0, 0, 1, b)
+PAD_NAMES(monster_PrintMonstHistory, 0, 0, 1, a)
 #endif
 void PrintMonstHistory(int mt)
 {
@@ -7375,7 +7385,7 @@ int M_SpawnSkel(int x, int y, int dir)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_ActivateSpawn, 0, 0, 6, 1)
 #elif VERSION == 104
-PAD_NAMES(monster_ActivateSpawn, 0, 0, 1, 7)
+PAD_NAMES(monster_ActivateSpawn, 0, 0, 0, b)
 #endif
 void ActivateSpawn(int i, int x, int y, int dir)
 {
