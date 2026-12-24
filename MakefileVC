@@ -60,6 +60,7 @@ ifeq ($(OS),Windows_NT)
 	RC = $(IDE_BIN_DIR)/RC.EXE
 	VC42_LINK = $(VC42_BIN_DIR)/LINK.EXE
 	VC42_LIB = $(VC42_BIN_DIR)/LIB.EXE
+	VC5_LIB = $(VC5_BIN_DIR)/LIB.EXE
 	VC5_LINK = $(VC5_BIN_DIR)/link.exe
 	VC6_LINK = $(VC6_BIN_DIR)/link.exe
 else
@@ -70,6 +71,7 @@ else
 	RC = wine $(IDE_BIN_DIR)/RC.EXE
 	VC42_LINK = wine $(VC42_BIN_DIR)/LINK.EXE
 	VC42_LIB = wine $(VC42_BIN_DIR)/LIB.EXE
+	VC5_LIB = wine $(VC5_BIN_DIR)/LIB.EXE
 	VC5_LINK = wine $(VC5_BIN_DIR)/link.exe
 	VC6_LINK = wine $(VC6_BIN_DIR)/link.exe
 endif
@@ -102,6 +104,8 @@ else ifeq ($(HELLFIRE),101)
 	UI_LIB = vc42lib/hellfire/hellfrui.lib
 else ifeq ($(VC42_BUILD),1)
 	UI_LIB = vc42lib/$(C_VERSION)/diabloui.lib
+else ifeq ($(VERSION),105)
+	UI_LIB = vc5lib/105/diabloui.lib
 else ifeq ($(VERSION),107)
 	UI_LIB = vc42lib/107/diabloui.lib
 else ifeq ($(VERSION)$(SPAWN),108)
@@ -161,10 +165,10 @@ LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
 # Win32 import libraries of 1.09b: built by LIB 5.12.9049 (Rich header: Linker512 b9049 x12), from the
 # "Platform SDK November 2000" (MSDN disc 0004, January 2001). Set SDK_LIB_DIR to a directory holding
 # kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib from it. Hellfire's are VC5's own
-# (the import hints differ), 1.07's and 1.08's too, and 1.00-1.04's are VC4.2's (its LINK can't read the newer format), so
+# (the import hints differ), 1.05's, 1.07's and 1.08's too, and 1.00-1.04's are VC4.2's (its LINK can't read the newer format), so
 # they ignore SDK_LIB_DIR.
 ifneq ($(SDK_LIB_DIR),)
-ifeq ($(HELLFIRE)$(filter 1 107 108,$(VC42_BUILD) $(VERSION)),)
+ifeq ($(HELLFIRE)$(filter 1 105 107 108,$(VC42_BUILD) $(VERSION)),)
 	LINKFLAGS += /LIBPATH:$(SDK_LIB_DIR)
 endif
 endif
@@ -287,8 +291,8 @@ PKWARE_DEP = 3rdParty/PKWare/pkware.lib
 endif
 
 # The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
-# into the header (e_lfanew + 8; 1.07-1.09b, 1.00, 1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
-# 1.09b 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, 1.07 1998-09-17 17:59:12, 1.08 2000-05-24 01:16:00, Spawn 1.08 01:17:28, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
+# into the header (e_lfanew + 8; 1.05-1.09b, 1.00, 1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
+# 1.09b 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, 1.07 1998-09-17 17:59:12, 1.05 1998-06-06 02:32:38, 1.08 2000-05-24 01:16:00, Spawn 1.08 01:17:28, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
 # 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
 # directory, one second earlier in 1.00, the same time in 1.04 (tools/rsrc_stamp.py).
 ifneq ($(PE_TIMESTAMP),)
@@ -311,6 +315,8 @@ else ifeq ($(VERSION)$(SPAWN),1081)
 STAMP = \250\055\053\071
 else ifeq ($(VERSION),107)
 STAMP = \360\115\001\066
+else ifeq ($(VERSION),105)
+STAMP = \106\252\170\065
 else ifeq ($(VERSION)$(SPAWN),100)
 STAMP = \253\222\303\062
 RSRC_STAMP = 0x32c392aa
@@ -335,8 +341,8 @@ debug: Diablo.exe
 # objects more in the Rich header than retail Hellfire 1.01 has
 ifneq ($(HELLFIRE),)
 NO_SRC = Source/logging.cpp Source/msgcmd.cpp Source/restrict.cpp
-else ifeq ($(VERSION),107)
-# 1.07 has no restrict.obj either
+else ifneq ($(filter 105 107,$(VERSION)),)
+# 1.05 and 1.07 have no restrict.obj either
 NO_SRC = Source/restrict.cpp
 endif
 
@@ -376,7 +382,7 @@ STORM_LIB = vc50lib/storm.lib
 else ifneq ($(HELLFIRE),)
 # Hellfire imports storm.dll in lower case
 STORM_LIB = vc42lib/hellfire/storm.lib
-else ifeq ($(VERSION),107)
+else ifneq ($(filter 105 107,$(VERSION)),)
 STORM_LIB = vc42lib/107/storm.lib
 else ifeq ($(VERSION),108)
 # so does 1.08
@@ -466,7 +472,7 @@ vc42lib/hellfire/hellfrui.lib: DiabloUI/hellfrui.lib
 	mkdir -p $(@D)
 	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:DiabloUI/hellfrui.def /out:$@ DiabloUI/hellfrui.obj
 
-# 1.07's have no Rich IDs either. It imports STORM.dll in upper case.
+# 1.05's and 1.07's have no Rich IDs either. They import STORM.dll in upper case.
 vc42lib/107/storm.lib: vc5lib/storm.lib
 	mkdir -p $(@D)
 	sed 's/^LIBRARY *"Storm"/LIBRARY "STORM"/' 3rdParty/Storm/Source/storm.def >$(@D)/storm.def
@@ -475,6 +481,11 @@ vc42lib/107/storm.lib: vc5lib/storm.lib
 vc42lib/107/diabloui.lib: DiabloUI/diabloui108.lib
 	mkdir -p $(@D)
 	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:DiabloUI/diabloui108.def /out:$@ DiabloUI/diabloui.obj
+
+# 1.05's diabloui.lib is from VC5's LIB: its 28 objects have the Rich ID of build 7303
+vc5lib/105/diabloui.lib: DiabloUI/diabloui108.lib
+	mkdir -p $(@D)
+	$(VC5_LIB) /nologo /machine:IX86 /nodefaultlib /def:DiabloUI/diabloui108.def /out:$@ DiabloUI/diabloui.obj
 
 # (1.00-1.04's diabloui.dll: UiSelHeroMultDialog takes 6 arguments there; the import hints count every export,
 # and 1.00's and 1.02's have no UiCategoryCallback)
@@ -596,18 +607,21 @@ PAD107_town = /D "PAD_HDR=11"
 # Diablo 1.05: the same, without a common part.
 PAD105_automap = /D "PAD_HDR=5"
 PAD105_drlg_l1 = /D "PAD_HDR=240"
-PAD105_drlg_l4 = /D "PAD_HDR=235"
+PAD105_drlg_l4 = /D "PAD_HDR=239"
 PAD105_gendung = /D "PAD_HDR=190"
-PAD105_inv = /D "PAD_HDR=225"
+PAD105_gmenu = /D "PAD_HDR=3072"
+PAD105_inv = /D "PAD_BUFFWTBL_EARLY" /D "PAD_HDR=3297"
 PAD105_items = /D "PAD_HDR=240"
-PAD105_missiles = /D "PAD_HDR=1987"
-PAD105_monster = /D "PAD_HDR=436"
-PAD105_msg = /D "PAD_HDR=582"
+PAD105_missiles = /D "PAD_MONSTER_LATE" /D "PAD_PLAYER_GAP" /D "PAD_HDR=4039"
+PAD105_monster = /D "PAD_MISSILES_LATE" /D "PAD_HDR=429"
+PAD105_msg = /D "PAD_PLAYER_FIRST" /D "PAD_HDR=2620"
 PAD105_objects = /D "PAD_HDR=471"
 PAD105_pack = /D "PAD_HDR=582"
-PAD105_player = /D "PAD_HDR=40"
+PAD105_pfile = /D "PAD_HDR=1"
+PAD105_player = /D "PAD_PLAYER_FIRST" /D "PAD_HDR=472"
 PAD105_spells = /D "PAD_HDR=215"
-PAD105_stores = /D "PAD_HDR=1996"
+PAD105_stores = /D "PAD_HDR=1995"
+PAD105_sync = /D "PAD_HDR=576"
 main_files:
 ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
 	$(foreach f,$(CC_SRC),$(CL) $(if $(filter Source/spells.cpp,$(f)),$(filter-out /YX,$(CFLAGS)),$(CFLAGS)) $(PADPRE_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true

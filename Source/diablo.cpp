@@ -746,9 +746,7 @@ static void diablo_reload_process(HINSTANCE hInstance)
 	long *plMap;
 	HWND hWnd, hPrev;
 	HANDLE hMap;
-	STARTUPINFO si;
 	SYSTEM_INFO sinf;
-	PROCESS_INFORMATION pi;
 	char szReload[MAX_PATH + 16];
 	char szFileName[MAX_PATH] = "";
 #ifdef HELLFIRE
@@ -796,6 +794,8 @@ static void diablo_reload_process(HINSTANCE hInstance)
 	}
 
 	if (bNoExist) {
+		STARTUPINFO si;
+		PROCESS_INFORMATION pi;
 		plMap[0] = -1;
 		plMap[1] = 0;
 		memset(&si, 0, sizeof(si));
@@ -815,13 +815,8 @@ static void diablo_reload_process(HINSTANCE hInstance)
 	if (InterlockedIncrement(&plMap[0]) == 0) {
 		plMap[1] = GetCurrentProcessId();
 	} else {
-		hPrev = GetForegroundWindow();
-		hWnd = hPrev;
-		while (1) {
-			hPrev = GetWindow(hPrev, GW_HWNDPREV);
-			if (hPrev == NULL) {
-				break;
-			}
+		hWnd = GetForegroundWindow();
+		while ((hPrev = GetWindow(hWnd, GW_HWNDPREV)) != NULL) {
 			hWnd = hPrev;
 		}
 		do {
@@ -934,7 +929,6 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 		play_movie("gendata\\logo.smk", TRUE);
 
 #ifndef SPAWN
-	{
 		char szValueName[] = "Intro";
 		if (!SRegLoadValue(gszProgKey, szValueName, 0, &nData))
 			nData = 1;
@@ -945,7 +939,6 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 		play_movie("gendata\\Hellfire.smk", TRUE);
 #endif
 		SRegSaveValue(gszProgKey, szValueName, 0, 0);
-	}
 #endif
 
 #ifdef _DEBUG

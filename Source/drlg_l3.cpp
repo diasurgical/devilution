@@ -1224,6 +1224,7 @@ static void DRLG_L3River()
 			trys++;
 			rx = 0;
 			ry = 0;
+			riveramt = 0;
 			i = 0;
 			// BUGFIX: Replace with `(ry >= DMAXY || dungeon[rx][ry] < 25 || dungeon[rx][ry] > 28) && i < 100`
 			while ((dungeon[rx][ry] < 25 || dungeon[rx][ry] > 28) && i < 100) {
@@ -1247,27 +1248,27 @@ static void DRLG_L3River()
 			case 25:
 				dir = 3;
 				nodir = 2;
-				river[2][0] = 40;
+				river[2][riveramt] = 40;
 				break;
 			case 26:
 				dir = 0;
 				nodir = 1;
-				river[2][0] = 38;
+				river[2][riveramt] = 38;
 				break;
 			case 27:
 				dir = 1;
 				nodir = 0;
-				river[2][0] = 41;
+				river[2][riveramt] = 41;
 				break;
 			case 28:
 				dir = 2;
 				nodir = 3;
-				river[2][0] = 39;
+				river[2][riveramt] = 39;
 				break;
 			}
-			river[0][0] = rx;
-			river[1][0] = ry;
-			riveramt = 1;
+			river[0][riveramt] = rx;
+			river[1][riveramt] = ry;
+			riveramt++;
 			nodir2 = 4;
 			dircheck = 0;
 			while (dircheck < 4 && riveramt < 100) {

@@ -83,37 +83,32 @@ BOOL nthread_recv_turns(BOOL *pfSendAsync)
 	*pfSendAsync = FALSE;
 	assert(sgbPacketCountdown);
 	sgbPacketCountdown--;
-	if (sgbPacketCountdown) {
+	if (sgbPacketCountdown != 0) {
 		sglGameClock += 50;
 		return TRUE;
 	}
 	assert(sgbSyncCountdown);
-	sgbSyncCountdown--;
 	sgbPacketCountdown = gbGameLoopsPerPacket;
-	if (sgbSyncCountdown != 0) {
-
-		*pfSendAsync = TRUE;
-		sglGameClock += 50;
-		return TRUE;
-	}
-	if (!SNetReceiveTurns(0, MAX_PLRS, (char **)glpMsgTbl, gdwMsgLenTbl, (LPDWORD)player_state)) {
-		if (DERROR() != STORM_ERROR_NO_MESSAGES_WAITING)
-			nthread_terminate_game("SNetReceiveTurns");
-		sgbSyncCountdown = 1;
-		sgbPacketCountdown = 1;
-		sgbGotPacketOK = FALSE;
-		return FALSE;
-	} else {
-		if (!sgbGotPacketOK) {
+	sgbSyncCountdown--;
+	if (sgbSyncCountdown == 0) {
+		if (!SNetReceiveTurns(0, MAX_PLRS, (char **)glpMsgTbl, gdwMsgLenTbl, (LPDWORD)player_state)) {
+			if (DERROR() != STORM_ERROR_NO_MESSAGES_WAITING)
+				nthread_terminate_game("SNetReceiveTurns");
+			sgbSyncCountdown = 1;
+			sgbPacketCountdown = 1;
+			sgbGotPacketOK = FALSE;
+			return FALSE;
+		}
+		if (sgbGotPacketOK == FALSE) {
 			sgbGotPacketOK = TRUE;
 			sglGameClock = GetTickCount();
 		}
 		sgbSyncCountdown = 4;
 		multi_msg_countdown();
-		*pfSendAsync = TRUE;
-		sglGameClock += 50;
-		return TRUE;
 	}
+	*pfSendAsync = TRUE;
+	sglGameClock += 50;
+	return TRUE;
 }
 
 static unsigned int __stdcall nthread_handler(void *data)

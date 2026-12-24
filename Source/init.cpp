@@ -139,10 +139,12 @@ static HWND init_find_mom_parent()
 	HWND handle;
 	char ClassName[256];
 
-	for (handle = GetForegroundWindow(); handle; handle = GetWindow(handle, GW_HWNDNEXT)) {
+	handle = GetForegroundWindow();
+	while (handle) {
 		GetClassName(handle, ClassName, 255);
 		if (!_strcmpi(ClassName, "MOM Parent"))
 			break;
+		handle = GetWindow(handle, GW_HWNDNEXT);
 	}
 	return handle;
 }
@@ -218,12 +220,20 @@ static void init_disable_screensaver(BOOLEAN disable)
 		success = RegQueryValueEx(phkResult, szScreenSaveActive, NULL, &Type, (LPBYTE)Data, &cbData);
 		if (success == ERROR_SUCCESS)
 			gbSaveActive = Data[0] != '0';
+#if VERSION == 105
+		Data[0] = '0';
+	} else {
+		Data[0] = gbSaveActive ? '1' : '0';
+	}
+
+#else
 		enabled = FALSE;
 	} else {
 		enabled = gbSaveActive;
 	}
 
 	Data[0] = enabled ? '1' : '0';
+#endif
 	Data[1] = 0;
 	RegSetValueEx(phkResult, szScreenSaveActive, NULL, REG_SZ, (const BYTE *)Data, 2);
 	RegCloseKey(phkResult);
@@ -450,9 +460,6 @@ static void init_get_file_info()
 static void init_archives()
 {
 	HANDLE fh;
-#ifdef COPYPROT
-	int result;
-#endif
 	ZeroMemory(&gVersion, sizeof(gVersion));
 	gVersion.size = sizeof(gVersion);
 	gVersion.versionstring = gszVersionNumber;
@@ -475,6 +482,7 @@ static void init_archives()
 #ifdef COPYPROT
 		if (ghsMainArchive != NULL)
 			break;
+		int result;
 		UiCopyProtError(&result);
 		if (result == COPYPROT_CANCEL)
 			FileErrDlg("diabdat.mpq");

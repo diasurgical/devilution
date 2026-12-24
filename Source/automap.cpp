@@ -105,35 +105,44 @@ void InitAutomap()
 	switch (leveltype) {
 	case DTYPE_CATHEDRAL:
 #ifdef HELLFIRE
-		if (currlevel < 21)
+		if (currlevel < 21) {
 			pAFile = LoadFileInMem("Levels\\L1Data\\L1.AMP", &dwTiles);
-		else
+			dwTiles /= 2;
+		} else {
 			pAFile = LoadFileInMem("NLevels\\L5Data\\L5.AMP", &dwTiles);
+			dwTiles /= 2;
+		}
 #else
 		pAFile = LoadFileInMem("Levels\\L1Data\\L1.AMP", &dwTiles);
+		dwTiles /= 2;
 #endif
 		break;
 	case DTYPE_CATACOMBS:
 		pAFile = LoadFileInMem("Levels\\L2Data\\L2.AMP", &dwTiles);
+		dwTiles /= 2;
 		break;
 	case DTYPE_CAVES:
 #ifdef HELLFIRE
-		if (currlevel < 17)
+		if (currlevel < 17) {
 			pAFile = LoadFileInMem("Levels\\L3Data\\L3.AMP", &dwTiles);
-		else
+			dwTiles /= 2;
+		} else {
 			pAFile = LoadFileInMem("NLevels\\L6Data\\L6.AMP", &dwTiles);
+			dwTiles /= 2;
+		}
 #else
 		pAFile = LoadFileInMem("Levels\\L3Data\\L3.AMP", &dwTiles);
+		dwTiles /= 2;
 #endif
 		break;
 	case DTYPE_HELL:
 		pAFile = LoadFileInMem("Levels\\L4Data\\L4.AMP", &dwTiles);
+		dwTiles /= 2;
 		break;
 	default:
 		return;
 	}
 
-	dwTiles /= 2;
 	pTmp = pAFile;
 
 	for (DWORD t = 1; t <= dwTiles; t++) {

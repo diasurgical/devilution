@@ -54,8 +54,14 @@ static HANDLE log_create()
 	char *last_slash_pos;
 	HANDLE fh;
 	VS_FIXEDFILEINFO file_info;
+#if VERSION >= 107
 	DWORD i;
 	char buf[32];
+#else
+	int i;
+	char buf[32];
+	DWORD size;
+#endif
 
 	if (log_not_created) {
 		char filename_tmp[MAX_PATH];
@@ -68,8 +74,13 @@ static HANDLE log_create()
 			else
 				*(last_slash_pos + 1) = '\0';
 		}
+#if VERSION >= 107
 		i = 32;
 		if (!GetUserName(buf, &i))
+#else
+		size = 32;
+		if (!GetUserName(buf, &size))
+#endif
 			buf[0] = '\0';
 		log_get_version(&file_info);
 		_snprintf(

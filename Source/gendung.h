@@ -6,6 +6,9 @@
 #ifndef __GENDUNG_H__
 #define __GENDUNG_H__
 
+#ifdef PAD_BUFFWTBL_EARLY
+extern int nBuffWTbl[1024];
+#endif
 extern BYTE dungeon[DMAXX][DMAXY];
 #if VERSION == 100
 PAD_NAMES(gendung_pdungeon, 0, 0, 0, 1)

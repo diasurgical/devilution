@@ -38,9 +38,10 @@ PAD_NAMES(pfile_pfile_check_available_space, 0, 0, 0, 3)
 #endif
 static void pfile_check_available_space(char *pszDir)
 {
+	DWORD SectorsPerCluster;
 	char *s;
 	BOOL hasSpace;
-	DWORD TotalNumberOfClusters, SectorsPerCluster, BytesPerSector, NumberOfFreeClusters;
+	DWORD TotalNumberOfClusters, BytesPerSector, NumberOfFreeClusters;
 
 	assert(pszDir);
 	s = pszDir;
@@ -67,6 +68,19 @@ void pfile_init_save_directory()
 	DWORD len;
 	char Buffer[MAX_PATH];
 
+#if VERSION >= 105
+	len = GetWindowsDirectory(Buffer, sizeof(Buffer));
+	if (!len)
+		goto fail;
+	pfile_check_available_space(Buffer);
+	len = GetModuleFileName(ghInst, Buffer, sizeof(Buffer));
+	if (!len) {
+	fail:
+		app_fatal("Unable to initialize save directory");
+		return;
+	}
+	pfile_check_available_space(Buffer);
+#else
 	len = GetWindowsDirectory(Buffer, sizeof(Buffer));
 	if (len) {
 		pfile_check_available_space(Buffer);
@@ -77,6 +91,7 @@ void pfile_init_save_directory()
 		app_fatal("Unable to initialize save directory");
 	else
 		pfile_check_available_space(Buffer);
+#endif
 }
 
 static char *GetSaveDirectory(char *dst, int dst_size, DWORD save_num)
@@ -516,6 +531,7 @@ BOOL pfile_rename_hero(const char *name_1, const char *name_2)
 	_uiheroinfo uihero;
 #if VERSION < 108
 
+#if VERSION >= 107
 	if (pfile_get_save_num_from_name(name_2) != MAX_CHARACTERS)
 		return FALSE;
 
@@ -525,6 +541,14 @@ BOOL pfile_rename_hero(const char *name_1, const char *name_2)
 		if (!_strcmpi(name_1, plr[i]._pName))
 			break;
 	}
+#else
+	for (i = 0; i < MAX_PLRS; i++) {
+		if (!_strcmpi(name_1, plr[i]._pName))
+			break;
+	}
+	if (i == MAX_PLRS)
+		return FALSE;
+#endif
 #else
 	BOOL found = FALSE;
 
@@ -541,8 +565,10 @@ BOOL pfile_rename_hero(const char *name_1, const char *name_2)
 		return FALSE;
 #endif
 	save_num = pfile_get_save_num_from_name(name_1);
+#if VERSION >= 107
 	if (save_num == MAX_CHARACTERS)
 		return FALSE;
+#endif
 
 	SStrCopy(hero_names[save_num], name_2, PLR_NAME_LEN);
 	SStrCopy(plr[i]._pName, name_2, PLR_NAME_LEN);
@@ -673,7 +699,8 @@ BOOL __stdcall pfile_ui_set_hero_infos(BOOL(__stdcall *ui_add_hero_info)(_uihero
 		PkPlayerStruct pkplr;
 		HANDLE archive = pfile_open_save_archive(&showFixedMsg, i);
 		if (archive) {
-			if (pfile_read_hero(archive, &pkplr)) {
+			BOOL loaded = pfile_read_hero(archive, &pkplr);
+			if (loaded) {
 				_uiheroinfo uihero;
 				strcpy(hero_names[i], pkplr.pName);
 				UnPackPlayer(&pkplr, 0, FALSE);
@@ -717,13 +744,13 @@ BOOL __stdcall pfile_ui_save_create(_uiheroinfo *heroinfo)
 			if (!hero_names[save_num][0])
 				break;
 		}
-#ifdef HELLFIRE
-		if (save_num >= MAX_CHARACTERS)
-#else
-		if (save_num == MAX_CHARACTERS)
-#endif
-			return FALSE;
 	}
+#ifdef HELLFIRE
+	if (save_num >= MAX_CHARACTERS)
+#else
+	if (save_num == MAX_CHARACTERS)
+#endif
+		return FALSE;
 	if (!pfile_open_archive(FALSE, save_num))
 		return FALSE;
 	mpqapi_remove_hash_entries(pfile_get_file_name);

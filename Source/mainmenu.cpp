@@ -44,7 +44,9 @@ static BOOL mainmenu_init_menu(int type)
 #if VERSION >= 105
 void __stdcall mainmenu_change_name(int arg1, int arg2, int arg3, int arg4, char *name_1, char *name_2)
 {
+#if VERSION >= 107
 	if (UiValidPlayerName(name_2))
+#endif
 		pfile_rename_hero(name_1, name_2);
 }
 

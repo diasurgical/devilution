@@ -8,6 +8,8 @@
 PAD_NAMES(missiles, 0, 1, f, 8)
 #elif VERSION == 100
 PAD_NAMES(missiles, 0, 0, 0, 8)
+#elif VERSION == 105
+PAD_NAMES(missiles, 0, 0, 3, b)
 #endif
 
 /** Maps from direction to X-offset. */
@@ -316,6 +318,12 @@ int FindClosest(int sx, int sy, int rad)
 		rad = 19;
 
 	for (i = 1; i < rad; i++) {
+#if VERSION >= 105
+		cr = CrawlNum[i];
+		for (j = (BYTE)CrawlTable[cr]; j > 0; j--) {
+			tx = sx + CrawlTable[cr + 1];
+			ty = sy + CrawlTable[cr + 2];
+#else
 		cr = CrawlNum[i] + 1;
 #ifdef HELLFIRE
 		for (j = CrawlTable[CrawlNum[i]]; j > 0; j--) { // BUGFIX: should cast to BYTE or CrawlTable header will be wrong
@@ -324,6 +332,7 @@ int FindClosest(int sx, int sy, int rad)
 #endif
 			tx = sx + CrawlTable[cr];
 			ty = sy + CrawlTable[cr + 1];
+#endif
 			if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
 				mid = dMonster[tx][ty];
 				if (mid > 0 && !CheckBlock(sx, sy, tx, ty))
@@ -342,7 +351,7 @@ int GetSpellLevel(int id, int sn)
 	assert((DWORD)id < MAX_PLRS);
 	assert((DWORD)sn < 64);
 	if (id == myplr)
-		result = plr[id]._pISplLvlAdd + plr[id]._pSplLvl[sn];
+		result = plr[id]._pSplLvl[sn] + plr[id]._pISplLvlAdd;
 	else
 		result = 1;
 
@@ -487,6 +496,9 @@ void DeleteMissile(int mi, int i)
 		missileactive[i] = missileactive[nummissiles];
 }
 
+#if VERSION == 105
+PAD_NAMES(missiles_GetMissileVel, 0, 0, 0, 2)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -497,24 +509,24 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 #if VERSION >= 105
 	if (dx != sx || dy != sy) {
 #endif
-		dxp = (dx + sy - sx - dy) << 21;
-		dyp = (dy + dx - sx - sy) << 21;
+		dxp = ((dx - sx) * 32 - (dy - sy) * 32) << 16;
+		dyp = ((dx - sx) * 32 + (dy - sy) * 32) << 16;
 		dr = sqrt(dxp * dxp + dyp * dyp);
 		assert((DWORD)i < MAXMISSILES);
-		missile[i]._mixvel = (dxp * (v << 16)) / dr;
-		missile[i]._miyvel = (dyp * (v << 15)) / dr;
+		missile[i]._mixvel = ((v << 16) * dxp) / dr;
+		missile[i]._miyvel = ((v << 15) * dyp) / dr;
 #if VERSION >= 105
 	} else {
-		dxp = 0;
-		dyp = 0;
-		missile[i]._mixvel = dxp;
-		missile[i]._miyvel = dyp;
+		missile[i]._mixvel = 0;
+		missile[i]._miyvel = 0;
 	}
 #endif
 }
 
 #if VERSION == 100
 PAD_NAMES(missiles_PutMissile, 0, 0, 7, a)
+#elif VERSION == 105
+PAD_NAMES(missiles_PutMissile, 0, 0, 3, c)
 #endif
 #ifdef HELLFIRE
 static
@@ -780,7 +792,7 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 	if (pnum != -1) {
 #endif
 		if (missiledata[t].mType == 0) {
-#if VERSION < 107
+#if VERSION < 105
 			hper = plr[pnum]._pDexterity;
 			hper += plr[pnum]._pIBonusToHit;
 			hper += plr[pnum]._pLevel;
@@ -793,7 +805,11 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 			    + plr[pnum]._pLevel
 			    - monster[m].mArmorClass
 			    - ((dist * dist) >> 1)
+#if VERSION < 107
+			    - plr[pnum]._pIEnAc; // BUGFIX: armor piercing DECREASES hit chance here, fixed in 1.07, go with +=
+#else
 			    + plr[pnum]._pIEnAc;
+#endif
 #else
 			hper = plr[pnum]._pIEnAc;
 			hper += plr[pnum]._pDexterity;
@@ -1013,6 +1029,10 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 					if (plr[pnum]._pIFlags & ISPL_ABSHALFTRAP)
 						dam >>= 1;
 				dam += (plr[pnum]._pIGetHit << 6);
+#if VERSION >= 105
+				if (dam < 64)
+					dam = 64;
+#endif
 			} else {
 				dam = mind + random_(75, maxd - mind + 1);
 #if VERSION >= 107
@@ -1021,10 +1041,16 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 					if (plr[pnum]._pIFlags & ISPL_ABSHALFTRAP)
 						dam >>= 1;
 				dam += plr[pnum]._pIGetHit;
+#if VERSION >= 105
+				if (dam < 64)
+					dam = 64;
+#endif
 			}
 
+#if VERSION < 105
 			if (dam < 64)
 				dam = 64;
+#endif
 		}
 #ifdef HELLFIRE
 		if (blk < blkper) {
@@ -1274,13 +1300,16 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 
 #if VERSION == 100
 PAD_NAMES(missiles_CheckMissileCol, 0, 0, 0, 7)
+#elif HELLFIRE >= 101 || VERSION == 107
+PAD_NAMES(missiles_CheckMissileCol, 0, 0, 0, 5)
 #endif
 #ifdef HELLFIRE
 static
 #endif
-void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, BOOLEAN nodel)
+void CheckMissileCol(int i, int mindam, int maxdam, BOOLEAN shift, int mx, int my, BOOLEAN nodel)
 {
 	int oi, pn;
+	BOOL earflag;
 #ifdef HELLFIRE
 	int dir, mAnimFAmt;
 	BOOLEAN blocked;
@@ -1291,13 +1320,77 @@ void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, 
 		return;
 	if (my >= MAXDUNY || my < 0)
 		return;
-	if (missile[i]._micaster != TARGET_BOTH && missile[i]._misource != -1) {
+	if (missile[i]._micaster == TARGET_BOTH || missile[i]._misource == -1) {
 #else
 	assert((DWORD)i < MAXMISSILES);
 	assert((DWORD)mx < MAXDUNX);
 	assert((DWORD)my < MAXDUNY);
-	if (missile[i]._miAnimType != MFILE_FIREWAL && missile[i]._misource != -1) {
+	if (missile[i]._miAnimType == MFILE_FIREWAL || missile[i]._misource == -1) {
 #endif
+		if (dMonster[mx][my] > 0) {
+#ifdef HELLFIRE
+			if (missile[i]._micaster == TARGET_BOTH) {
+#else
+			if (missile[i]._miAnimType == MFILE_FIREWAL) {
+#endif
+				if (MonsterMHit(
+				        missile[i]._misource,
+				        dMonster[mx][my] - 1,
+				        mindam,
+				        maxdam,
+				        missile[i]._midist,
+				        missile[i]._mitype,
+				        shift)) {
+					if (!nodel)
+						missile[i]._mirange = 0;
+					missile[i]._miHitFlag = TRUE;
+				}
+			} else if (MonsterTrapHit(dMonster[mx][my] - 1, mindam, maxdam, missile[i]._midist, missile[i]._mitype, shift)) {
+				if (!nodel)
+					missile[i]._mirange = 0;
+				missile[i]._miHitFlag = TRUE;
+			}
+		}
+		if (dPlayer[mx][my] > 0) {
+#ifdef HELLFIRE
+			earflag = missile[i]._miAnimType == MFILE_FIREWAL || missile[i]._miAnimType == MFILE_LGHNING;
+#else
+			earflag = missile[i]._miAnimType == MFILE_FIREWAL ? TRUE : FALSE;
+#endif
+			if (PlayerMHit(
+			        dPlayer[mx][my] - 1,
+			        -1,
+			        missile[i]._midist,
+			        mindam,
+			        maxdam,
+			        missile[i]._mitype,
+			        shift,
+			        earflag
+#ifdef HELLFIRE
+			        ,
+			        &blocked
+#endif
+			        )) {
+#ifdef HELLFIRE
+				if (blocked) {
+					dir = missile[i]._mimfnum + (random_(10, 2) ? 1 : -1);
+					mAnimFAmt = misfiledata[missile[i]._miAnimType].mAnimFAmt;
+					if (dir < 0)
+						dir = mAnimFAmt - 1;
+					else if (dir > mAnimFAmt)
+						dir = 0;
+
+					SetMissDir(i, dir);
+				} else
+#endif
+				{
+					if (!nodel)
+						missile[i]._mirange = 0;
+				}
+				missile[i]._miHitFlag = TRUE;
+			}
+		}
+	} else {
 		if (missile[i]._micaster == TARGET_MONSTERS) {
 			if (dMonster[mx][my] > 0) {
 				if (MonsterMHit(
@@ -1365,11 +1458,21 @@ void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, 
 			if (monster[missile[i]._misource]._mFlags & MFLAG_TARGETS_MONSTER
 			    && dMonster[mx][my] > 0
 			    && monster[dMonster[mx][my] - 1]._mFlags & MFLAG_GOLEM
+#if VERSION == 105
+			) {
+				if (MonsterTrapHit(dMonster[mx][my] - 1, mindam, maxdam, missile[i]._midist, missile[i]._mitype, shift)) {
+					if (!nodel)
+						missile[i]._mirange = 0;
+					missile[i]._miHitFlag = TRUE;
+				}
+			}
+#else
 			    && MonsterTrapHit(dMonster[mx][my] - 1, mindam, maxdam, missile[i]._midist, missile[i]._mitype, shift)) {
 				if (!nodel)
 					missile[i]._mirange = 0;
 				missile[i]._miHitFlag = TRUE;
 			}
+#endif
 			if (dPlayer[mx][my] > 0
 			    && PlayerMHit(
 			        dPlayer[mx][my] - 1,
@@ -1403,56 +1506,6 @@ void CheckMissileCol(int i, int mindam, int maxdam, BOOL shift, int mx, int my, 
 				}
 				missile[i]._miHitFlag = TRUE;
 			}
-		}
-	} else {
-		if (dMonster[mx][my] > 0) {
-#ifdef HELLFIRE
-			if (missile[i]._micaster == TARGET_BOTH) {
-#else
-			if (missile[i]._miAnimType == MFILE_FIREWAL) {
-#endif
-				if (MonsterMHit(
-				        missile[i]._misource,
-				        dMonster[mx][my] - 1,
-				        mindam,
-				        maxdam,
-				        missile[i]._midist,
-				        missile[i]._mitype,
-				        shift)) {
-					if (!nodel)
-						missile[i]._mirange = 0;
-					missile[i]._miHitFlag = TRUE;
-				}
-			} else if (MonsterTrapHit(dMonster[mx][my] - 1, mindam, maxdam, missile[i]._midist, missile[i]._mitype, shift)) {
-				if (!nodel)
-					missile[i]._mirange = 0;
-				missile[i]._miHitFlag = TRUE;
-			}
-		}
-		if (dPlayer[mx][my] > 0
-		    && PlayerMHit(dPlayer[mx][my] - 1, -1, missile[i]._midist, mindam, maxdam, missile[i]._mitype, shift, missile[i]._miAnimType == MFILE_FIREWAL
-#ifdef HELLFIRE
-		            || missile[i]._miAnimType == MFILE_LGHNING,
-		        &blocked
-#endif
-		        )) {
-#ifdef HELLFIRE
-			if (blocked) {
-				dir = missile[i]._mimfnum + (random_(10, 2) ? 1 : -1);
-				mAnimFAmt = misfiledata[missile[i]._miAnimType].mAnimFAmt;
-				if (dir < 0)
-					dir = mAnimFAmt - 1;
-				else if (dir > mAnimFAmt)
-					dir = 0;
-
-				SetMissDir(i, dir);
-			} else
-#endif
-			{
-				if (!nodel)
-					missile[i]._mirange = 0;
-			}
-			missile[i]._miHitFlag = TRUE;
 		}
 	}
 	if (dObject[mx][my] != 0) {
@@ -1522,10 +1575,8 @@ void LoadMissileGFX(BYTE mi)
 	} else {
 		for (i = 0; i < mfd->mAnimFAmt; i++) {
 			sprintf(pszName, "Missiles\\%s%i.CL2", mfd->mName, i + 1);
-			if (!mfd->mAnimData[i]) {
-				file = LoadFileInMem(pszName, NULL);
-				mfd->mAnimData[i] = file;
-			}
+			if (!mfd->mAnimData[i])
+				mfd->mAnimData[i] = LoadFileInMem(pszName, NULL);
 		}
 	}
 }
@@ -1566,7 +1617,7 @@ void FreeMissileGFX(int mi)
 }
 
 #if VERSION == 100
-PAD_NAMES(missiles_FreeMissiles, 0, 0, 0, 9)
+PAD_NAMES(missiles_FreeMissiles, 0, 0, 0, 6)
 #endif
 void FreeMissiles()
 {

@@ -53,7 +53,11 @@ extern "C" {
 #ifdef PAD_PLAYER_FIRST
 #include "player.h"
 #endif
+#ifndef PAD_MISSILES_LATE
 #include "missiles.h"
+#else
+PAD_NAMES(all_missiles, 0, 4, 0, 7)
+#endif
 #include "monstdat.h"
 #if !defined(PAD_MONSTER_LATE) && !defined(PAD_MONSTER_LAST)
 #include "monster.h"
@@ -68,6 +72,8 @@ extern "C" {
 PAD_NAMES(all_objdat, 0, 0, 0, 3)
 #elif VERSION == 107 && !defined(PAD_NOGAP)
 PAD_NAMES(all_objdat, 0, 0, d, 0)
+#elif defined(PAD_PLAYER_GAP)
+PAD_NAMES(all_objdat, 0, 3, 2, 1)
 #endif
 #include "objdat.h"
 #ifdef PAD_MONSTER_LATE
@@ -77,6 +83,9 @@ PAD_NAMES(all_objdat, 0, 0, d, 0)
 #include "pack.h"
 #include "palette.h"
 #include "path.h"
+#ifdef PAD_PLAYER_GAP
+PAD_NAMES(all_player, 0, 0, 5, 1)
+#endif
 #include "pfile.h"
 #ifndef PAD_MONSTER_LAST
 #include "player.h"
@@ -86,6 +95,10 @@ PAD_NAMES(all_objdat, 0, 0, d, 0)
 #ifdef PAD_MONSTER_LAST
 #include "player.h"
 #include "monster.h"
+#endif
+#ifdef PAD_MISSILES_LATE
+PAD_NAMES(all_quests, 0, e, 1, 9)
+#include "missiles.h"
 #endif
 #include "quests.h"
 #include "restrict.h"

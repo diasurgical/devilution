@@ -265,11 +265,11 @@ void DrawQText()
 		s = p;
 		l = 0;
 		while (*s != '\n' && *s != '|' && w < 543) {
-			c = gbFontTransTbl[(BYTE)*s];
+			BYTE ch = gbFontTransTbl[(BYTE)*s];
 			s++;
-			if (c != '\0') {
-				tempstr[l] = c;
-				w += mfontkern[mfontframe[c]] + 2;
+			if (ch != '\0') {
+				tempstr[l] = ch;
+				w += mfontkern[mfontframe[ch]] + 2;
 			} else {
 				l--;
 			}
@@ -286,8 +286,9 @@ void DrawQText()
 			}
 		}
 		for (i = 0; tempstr[i]; i++) {
+			c = gbFontTransTbl[(BYTE)tempstr[i]];
+			c = mfontframe[c];
 			p++;
-			c = mfontframe[gbFontTransTbl[(BYTE)tempstr[i]]];
 			if (*p == '\n') {
 				p++;
 			}

@@ -474,8 +474,13 @@ void sound_cleanup()
 
 	if (gbSndInited) {
 		gbSndInited = FALSE;
+#if VERSION == 105
+		SRegSaveValue(sgszAppName, szSoundVolume, 0, sglSoundVolume);
+		SRegSaveValue(sgszAppName, szMusicVolume, 0, sglMusicVolume);
+#else
 		snd_set_volume(szSoundVolume, sglSoundVolume);
 		snd_set_volume(szMusicVolume, sglMusicVolume);
+#endif
 	}
 }
 

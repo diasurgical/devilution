@@ -1266,7 +1266,7 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 		newLvl++;
 	}
 	if (newLvl != plr[pnum]._pLevel) {
-		for (i = newLvl - plr[pnum]._pLevel; i > 0; i--) {
+		for (newLvl -= plr[pnum]._pLevel; newLvl > 0; newLvl--) {
 			NextPlrLevel(pnum);
 		}
 	}
@@ -1500,9 +1500,10 @@ void CheckEFlag(int pnum, BOOL flag)
 BOOL SolidLoc(int x, int y)
 {
 #if VERSION >= 105
-	if (x < 0 || y < 0 || x >= MAXDUNX || y >= MAXDUNY) {
+	if (x < 0 || y < 0)
 		return FALSE;
-	}
+	if (x >= MAXDUNX || y >= MAXDUNY)
+		return FALSE;
 #endif
 
 	return nSolidTable[dPiece[x][y]];
@@ -4594,12 +4595,17 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 	DWORD p;
 	char bv;
 
-#if VERSION >= 105
+#if VERSION >= 107
 	if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY && !SolidLoc(x, y) && dPiece[x][y] != 0)
 		PosOK = TRUE;
 	else
 		PosOK = FALSE;
 	if (!PosOK)
+		return FALSE;
+#elif VERSION >= 105
+	if (SolidLoc(x, y))
+		return FALSE;
+	if (dPiece[x][y] == 0)
 		return FALSE;
 #else
 	if (dPiece[x][y] == 0)
@@ -4713,14 +4719,13 @@ void MakePlrPath(int pnum, int xx, int yy, BOOL endspace)
 void CheckPlrSpell()
 {
 	BOOL addflag = FALSE;
-	int rspell, sd, sl;
+	int sd, sl;
 
 	if ((DWORD)myplr >= MAX_PLRS) {
 		app_fatal("CheckPlrSpell: illegal player %d", myplr);
 	}
 
-	rspell = plr[myplr]._pRSpell;
-	if (rspell == SPL_INVALID) {
+	if (plr[myplr]._pRSpell == SPL_INVALID) {
 		if (plr[myplr]._pClass == PC_WARRIOR) {
 			PlaySFX(PS_WARR34);
 #ifndef SPAWN
@@ -4747,7 +4752,7 @@ void CheckPlrSpell()
 		return;
 	}
 
-	if (leveltype == DTYPE_TOWN && !spelldata[rspell].sTownSpell) {
+	if (leveltype == DTYPE_TOWN && !spelldata[plr[myplr]._pRSpell].sTownSpell) {
 		if (plr[myplr]._pClass == PC_WARRIOR) {
 			PlaySFX(PS_WARR27);
 #ifndef SPAWN
@@ -4779,14 +4784,14 @@ void CheckPlrSpell()
 
 	if (((MouseY >= PANEL_TOP)
 	        || (chrflag && MouseX < SPANEL_WIDTH) || (invflag && MouseX > RIGHT_PANEL))
-	    && ((MouseY >= PANEL_TOP) || (rspell != SPL_HEAL && rspell != SPL_IDENTIFY && rspell != SPL_REPAIR && rspell != SPL_INFRA && rspell != SPL_RECHARGE))) {
+	    && ((MouseY >= PANEL_TOP) || (plr[myplr]._pRSpell != SPL_HEAL && plr[myplr]._pRSpell != SPL_IDENTIFY && plr[myplr]._pRSpell != SPL_REPAIR && plr[myplr]._pRSpell != SPL_INFRA && plr[myplr]._pRSpell != SPL_RECHARGE))) {
 		return;
 	}
 
 	switch (plr[myplr]._pRSplType) {
 	case RSPLTYPE_SKILL:
 	case RSPLTYPE_SPELL:
-		addflag = CheckSpell(myplr, rspell, plr[myplr]._pRSplType, FALSE);
+		addflag = CheckSpell(myplr, plr[myplr]._pRSpell, plr[myplr]._pRSplType, FALSE);
 		break;
 	case RSPLTYPE_SCROLL:
 		addflag = UseScroll();
@@ -4858,6 +4863,9 @@ void CheckPlrSpell()
 	}
 }
 
+#if VERSION == 100
+PAD_NAMES(player_SyncPlrAnim, 0, 0, 0, 1)
+#endif
 void SyncPlrAnim(int pnum)
 {
 	int dir, sType;

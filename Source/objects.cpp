@@ -5077,24 +5077,6 @@ DIABOOL OperateFountains(int pnum, int i)
 	applied = FALSE;
 	SetRndSeed(object[i]._oRndSeed);
 	switch (object[i]._otype) {
-	case OBJ_BLOODFTN:
-		if (deltaload)
-			return FALSE;
-		if (pnum != myplr)
-			return FALSE;
-
-		if (plr[pnum]._pHitPoints < plr[pnum]._pMaxHP) {
-			PlaySfxLoc(LS_FOUNTAIN, object[i]._ox, object[i]._oy);
-			plr[pnum]._pHitPoints += 64;
-			plr[pnum]._pHPBase += 64;
-			if (plr[pnum]._pHitPoints > plr[pnum]._pMaxHP) {
-				plr[pnum]._pHitPoints = plr[pnum]._pMaxHP;
-				plr[pnum]._pHPBase = plr[pnum]._pMaxHPBase;
-			}
-			applied = TRUE;
-		} else if (!deltaload)
-			PlaySfxLoc(LS_FOUNTAIN, object[i]._ox, object[i]._oy);
-		break;
 	case OBJ_PURIFYINGFTN:
 		if (deltaload)
 			return FALSE;
@@ -5111,6 +5093,24 @@ DIABOOL OperateFountains(int pnum, int i)
 				plr[pnum]._pManaBase = plr[pnum]._pMaxManaBase;
 			}
 
+			applied = TRUE;
+		} else if (!deltaload)
+			PlaySfxLoc(LS_FOUNTAIN, object[i]._ox, object[i]._oy);
+		break;
+	case OBJ_BLOODFTN:
+		if (deltaload)
+			return FALSE;
+		if (pnum != myplr)
+			return FALSE;
+
+		if (plr[pnum]._pHitPoints < plr[pnum]._pMaxHP) {
+			PlaySfxLoc(LS_FOUNTAIN, object[i]._ox, object[i]._oy);
+			plr[pnum]._pHitPoints += 64;
+			plr[pnum]._pHPBase += 64;
+			if (plr[pnum]._pHitPoints > plr[pnum]._pMaxHP) {
+				plr[pnum]._pHitPoints = plr[pnum]._pMaxHP;
+				plr[pnum]._pHPBase = plr[pnum]._pMaxHPBase;
+			}
 			applied = TRUE;
 		} else if (!deltaload)
 			PlaySfxLoc(LS_FOUNTAIN, object[i]._ox, object[i]._oy);

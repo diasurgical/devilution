@@ -13,6 +13,10 @@
 
 /** Buffer used by GetErrorStr for its return value */
 char sz_error_buf[256] ZERO;
+#if VERSION == 105
+/** Buffer used by MsgBox for the formatted message */
+static char sgszMsgText[256] = { 0 };
+#endif
 /** Set to true when a fatal error is encountered and the application should shut down. */
 static BOOL terminating = 0;
 /** Thread id of the last callee to FreeDlg(). */
@@ -528,12 +532,10 @@ const char *TraceLastError()
 static void MsgBox(const char *pszFmt, va_list va)
 {
 #if VERSION == 105
-	static char Text[256];
-
-	_vsnprintf(Text, sizeof(Text), pszFmt, va);
-	Text[sizeof(Text) - 1] = '\0';
+	_vsnprintf(sgszMsgText, sizeof(sgszMsgText), pszFmt, va);
+	sgszMsgText[sizeof(sgszMsgText) - 1] = '\0';
 	log_dump_computer_info();
-	log_printf("%s", Text);
+	log_printf("%s", sgszMsgText);
 	log_printf("\r\n");
 	fault_log_stack(NULL);
 	log_flush(TRUE);
@@ -544,7 +546,11 @@ static void MsgBox(const char *pszFmt, va_list va)
 #endif
 	if (ghMainWnd)
 		SetWindowPos(ghMainWnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE);
+#if VERSION == 105
+	MessageBox(ghMainWnd, sgszMsgText, "ERROR", MB_TASKMODAL | MB_ICONHAND);
+#else
 	MessageBox(ghMainWnd, Text, "ERROR", MB_TASKMODAL | MB_ICONHAND);
+#endif
 }
 
 /**
@@ -821,7 +827,7 @@ void DirErrorDlg(const char *error)
 /*
  * unused: stand-ins for code of the original build. LINK sorts the COMDATs for
  * /OPT:ICF by size with an unstable qsort, so the count and sizes of these
- * (100 bytes; Diablo: 80, 100, 23, 8, 8, 55; Diablo 1.07: 59, 51, 58, 80, 9;
+ * (100 bytes; Diablo: 80, 100, 23, 8, 8, 55; Diablo 1.05: 16, 16, 64, 64, 16, 64, 16, 64, 16, 80; Diablo 1.07: 59, 51, 58, 80, 9;
  * Diablo 1.08: 5, 49, 5, 42, 57, 27; Spawn 1.08: 55, 61, 9, 29, 55; Hellfire 1.01: 22, 14, 56, 9, 60, 34) pick the
  * copy of each set of identical functions that survives.
  */
@@ -838,6 +844,17 @@ extern "C" int zzdummy1(int a) { int x = a; x ^= x >> 5; x ^= x >> 17; x ^= x >>
 extern "C" int zzdummy2(int a) { int x = a; x = x * 0x57fd83b; return x; }
 extern "C" int zzdummy3(int a) { int x = a; x ^= 0x6f0661d; x = x * 0x20 + a; x -= a << 10; x ^= x >> 7; return x; }
 extern "C" int zzdummy4(int a) { int x = a; x ^= x >> 7; x ^= x >> 6; x ^= x >> 24; x = x * 0x1dc18798; x = x * 0x2d; x ^= 0x33; x -= a << 18; x = x * 0x39d75e1a; x -= a << 17; x += 0x4c; return x; }
+#elif VERSION == 105
+extern "C" int zzdummy0(int a) { int x = a; x ^= 0x1e; return x; }
+extern "C" int zzdummy1(int a) { int x = a; x ^= 0xa; return x; }
+extern "C" int zzdummy2(int a) { int x = a; x -= a << 23; x ^= x >> 13; x -= a << 13; x = x * 0x46659d23; return x; }
+extern "C" int zzdummy3(int a) { int x = a; x ^= 0x49bdeda9; x -= a << 14; x = x * 0x4354a2b7; x = x * 0x3d + a; x ^= x >> 30; return x; }
+extern "C" int zzdummy4(int a) { int x = a; x ^= 0x6f; return x; }
+extern "C" int zzdummy5(int a) { int x = a; x ^= x >> 28; x = x * 0x49 + a; x += 0x5e8811b9; x = x * 0x62 + a; x += 0x5a; x -= a << 18; return x; }
+extern "C" int zzdummy6(int a) { int x = a; x += 0x63; return x; }
+extern "C" int zzdummy7(int a) { int x = a; x += 0x5ec6d173; x += 0x2e7bfc41; x ^= 0x102246a5; x -= a << 24; x = x * 0x6a + a; x -= a << 16; return x; }
+extern "C" int zzdummy8(int a) { int x = a; x += 0x51; return x; }
+extern "C" int zzdummy9(int a) { int x = a; x -= a << 9; x = x * 0x3e + a; x ^= x >> 7; x ^= x >> 13; x -= a << 25; x = x * 0x1a + a; x = x * 0x32; return x; }
 #elif VERSION == 107
 extern "C" int zzdummy0(int a) { int x = a; x -= a << 13; x ^= x >> 28; x ^= 0x1ee887cd; x ^= x >> 19; x = x * 0x62 + a; x -= a << 13; x ^= 0x55; x += 0x20237c81; x -= a << 5; x ^= x >> 27; return x; }
 extern "C" int zzdummy1(int a) { int x = a; x -= a << 3; x += 0x704a01d9; x ^= 0x7e070e55; x += 0x46f328f7; x ^= x >> 12; x -= a << 2; x = x * 0x1ae9fd37; x ^= 0x62c46c39; return x; }

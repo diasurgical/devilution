@@ -535,10 +535,12 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
 				town_draw_clipped_town(dst, x, y, sx, sy, 0);
 			} else {
-				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_low_buf(dst);
 			}
 		} else {
-			town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_low_buf(dst);
 		}
 		x++;
 		y--;
@@ -563,10 +565,12 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
 				town_draw_clipped_town(dst, x, y, sx, sy, 1);
 			} else {
-				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_low_buf(dst);
 			}
 		} else {
-			town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_low_buf(dst);
 		}
 		x++;
 		y--;
@@ -588,10 +592,12 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
 				town_draw_clipped_town(dst, x, y, sx, sy, 0);
 			} else {
-				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_low_buf(dst);
 			}
 		} else {
-			town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_low_buf(dst);
 		}
 	}
 }
@@ -753,10 +759,12 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 					town_draw_clipped_town_2(dst, x, y, row, CelSkip, sx, sy, 0);
 				}
 			} else {
-				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_low_buf(dst);
 			}
 		} else {
-			town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_low_buf(dst);
 		}
 		x++;
 		y--;
@@ -785,10 +793,12 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 					town_draw_clipped_town_2(dst, x, y, row, CelSkip, sx, sy, 1);
 				}
 			} else {
-				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_low_buf(dst);
 			}
 		} else {
-			town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_low_buf(dst);
 		}
 		x++;
 		y--;
@@ -814,10 +824,12 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 					town_draw_clipped_town_2(dst, x, y, row, CelSkip, sx, sy, 0);
 				}
 			} else {
-				town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_low_buf(dst);
 			}
 		} else {
-			town_clear_low_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_low_buf(dst);
 		}
 	}
 }
@@ -981,10 +993,12 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
 				town_draw_town_all(dst, x, y, row, CelCap, sx, sy, 0);
 			} else {
-				town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_upper_buf(dst);
 			}
 		} else {
-			town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_upper_buf(dst);
 		}
 		x++;
 		y--;
@@ -1011,10 +1025,12 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
 				town_draw_town_all(dst, x, y, row, CelCap, sx, sy, 1);
 			} else {
-				town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_upper_buf(dst);
 			}
 		} else {
-			town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_upper_buf(dst);
 		}
 		x++;
 		y--;
@@ -1038,10 +1054,12 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
 				town_draw_town_all(dst, x, y, row, CelCap, sx, sy, 0);
 			} else {
-				town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+				dst = &gpBuffer[sx + nBuffWTbl[sy]];
+				town_clear_upper_buf(dst);
 			}
 		} else {
-			town_clear_upper_buf(&gpBuffer[sx + nBuffWTbl[sy]]);
+			dst = &gpBuffer[sx + nBuffWTbl[sy]];
+			town_clear_upper_buf(dst);
 		}
 	}
 }

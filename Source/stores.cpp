@@ -615,7 +615,7 @@ void S_ScrollSPBuy(int idx)
 }
 
 #if VERSION == 100
-PAD_NAMES(stores_S_StartSPBuy, 0, 0, 0, c)
+PAD_NAMES(stores_S_StartSPBuy, 0, 0, 0, b)
 #endif
 BOOL S_StartSPBuy()
 {
@@ -701,7 +701,7 @@ BOOL SmithSellOk(int i)
 
 void S_ScrollSSell(int idx)
 {
-	int l;
+	int l, val;
 	char iclr;
 
 	ClearSText(5, 21);
@@ -722,12 +722,13 @@ void S_ScrollSSell(int idx)
 
 			if (storehold[idx]._iMagical && storehold[idx]._iIdentified) {
 				AddSText(20, l, FALSE, storehold[idx]._iIName, iclr, TRUE);
-				AddSTextVal(l, storehold[idx]._iIvalue);
+				val = storehold[idx]._iIvalue;
 			} else {
 				AddSText(20, l, FALSE, storehold[idx]._iName, iclr, TRUE);
-				AddSTextVal(l, storehold[idx]._ivalue);
+				val = storehold[idx]._ivalue;
 			}
 
+			AddSTextVal(l, val);
 			PrintStoreItem(&storehold[idx], l + 1, iclr);
 			stextdown = l;
 		}
@@ -1127,7 +1128,12 @@ void AddStoreHoldRecharge(ItemStruct itm, int i)
 {
 	storehold[storenumh] = itm;
 	storehold[storenumh]._ivalue += spelldata[itm._iSpell].sStaffCost;
+#if VERSION < 105
 	storehold[storenumh]._ivalue = storehold[storenumh]._ivalue * (100 * (storehold[storenumh]._iMaxCharges - storehold[storenumh]._iCharges) / storehold[storenumh]._iMaxCharges) / 100 >> 1;
+#else
+	int v = 100 * (storehold[storenumh]._iMaxCharges - storehold[storenumh]._iCharges) / storehold[storenumh]._iMaxCharges;
+	storehold[storenumh]._ivalue = storehold[storenumh]._ivalue * v / 100 >> 1;
+#endif
 	storehold[storenumh]._iIvalue = storehold[storenumh]._ivalue;
 	storehidx[storenumh] = i;
 	storenumh++;
@@ -1725,6 +1731,9 @@ void DrawSText()
 		case STORE_SBUY:
 			S_ScrollSBuy(stextsval);
 			break;
+		case STORE_SPBUY:
+			S_ScrollSPBuy(stextsval);
+			break;
 		case STORE_SSELL:
 		case STORE_SREPAIR:
 		case STORE_WSELL:
@@ -1737,9 +1746,6 @@ void DrawSText()
 			break;
 		case STORE_HBUY:
 			S_ScrollHBuy(stextsval);
-			break;
-		case STORE_SPBUY:
-			S_ScrollSPBuy(stextsval);
 			break;
 		}
 	}

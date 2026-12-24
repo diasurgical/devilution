@@ -3545,7 +3545,7 @@ void SpawnRock()
 		yy = object[ii]._oy;
 		item[i]._ix = xx;
 		item[i]._iy = yy;
-		dItem[xx][item[i]._iy] = i + 1;
+		dItem[object[ii]._ox][object[ii]._oy] = i + 1;
 #ifdef HELLFIRE
 		GetItemAttrs(i, IDI_ROCK, curlv);
 #else
@@ -3677,8 +3677,8 @@ void ProcessItems()
 					item[ii]._iAnimFrame = 11;
 			} else {
 				if (item[ii]._iAnimFrame == item[ii]._iAnimLen >> 1) {
-					sfx = ItemDropSnds[ItemCAnimTbl[item[ii]._iCurs]];
-					PlaySfxLoc(sfx, item[ii]._ix, item[ii]._iy);
+					sfx = ItemCAnimTbl[item[ii]._iCurs];
+					PlaySfxLoc(ItemDropSnds[sfx], item[ii]._ix, item[ii]._iy);
 				}
 
 				if (item[ii]._iAnimFrame >= item[ii]._iAnimLen) {

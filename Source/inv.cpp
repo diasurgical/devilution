@@ -778,15 +778,14 @@ void DrawInvBelt()
 		    && plr[myplr].SpdList[i]._iStatFlag
 		    && plr[myplr].SpdList[i]._itype != ITYPE_GOLD) {
 			fi = i + 49;
-			ff = fontframe[gbFontTransTbl[fi]];
+			ff = gbFontTransTbl[fi];
+			ff = fontframe[ff];
 #if VERSION == 107
 			// matches 1.07, 1.08 is back to the plain form
 			int kern = fontkern[ff];
-			if (kern != 0) {
-			}
-			PrintChar(InvRect[i + SLOTXY_BELT_FIRST].X + SCREEN_X + nBuffWTbl[InvRect[i + SLOTXY_BELT_FIRST].Y + SCREEN_Y - 1] - kern + INV_SLOT_SIZE_PX, ff, 0);
+			PrintChar(nBuffWTbl[InvRect[i + SLOTXY_BELT_FIRST].Y + SCREEN_Y - 1] + InvRect[i + SLOTXY_BELT_FIRST].X + SCREEN_X + INV_SLOT_SIZE_PX - kern, ff, 0);
 #else
-			PrintChar(InvRect[i + SLOTXY_BELT_FIRST].X + SCREEN_X + nBuffWTbl[InvRect[i + SLOTXY_BELT_FIRST].Y + SCREEN_Y - 1] - fontkern[ff] + INV_SLOT_SIZE_PX, ff, 0);
+			PrintChar(nBuffWTbl[InvRect[i + SLOTXY_BELT_FIRST].Y + SCREEN_Y - 1] + InvRect[i + SLOTXY_BELT_FIRST].X + SCREEN_X + INV_SLOT_SIZE_PX - fontkern[ff], ff, 0);
 #endif
 		}
 	}
@@ -2436,6 +2435,7 @@ int FindGetItem(int idx, WORD ci, int iseed)
 {
 	int i, ii;
 
+#if VERSION < 105
 	i = 0;
 	if (numitems <= 0)
 		return -1;
@@ -2452,6 +2452,15 @@ int FindGetItem(int idx, WORD ci, int iseed)
 	}
 
 	return ii;
+#else
+	for (i = 0; i < numitems; i++) {
+		ii = itemactive[i];
+		if (item[ii].IDidx == idx && item[ii]._iSeed == iseed && item[ii]._iCreateInfo == ci)
+			return ii;
+	}
+
+	return -1;
+#endif
 }
 
 void SyncGetItem(int x, int y, int idx, WORD ci, int iseed)

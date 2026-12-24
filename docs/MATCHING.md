@@ -54,7 +54,7 @@ library for VC4.2) in `vc42lib/` and `vc50lib/`. Hellfire links a `hellfrui.dll`
 
 ## Byte-identical builds
 
-A release build (no `MAKE_BUILD`) of 1.09b, 1.09, 1.08, 1.07, 1.00, Spawn 1.09b/1.09/1.08 or Hellfire 1.01 has retail's md5
+A release build (no `MAKE_BUILD`) of 1.09b, 1.09, 1.08, 1.07, 1.05, 1.00, Spawn 1.09b/1.09/1.08 or Hellfire 1.01 has retail's md5
 ([VERSIONS.md](VERSIONS.md#executables)) when it gets the original inputs:
 
 ```
@@ -64,7 +64,7 @@ make -f MakefileVC MSVCRT_DIR=... SDK_LIB_DIR=... PKWARE_LIB=.../IMPLODE.LIB PE_
 | Option | Input | Without it |
 |---|---|---|
 | `MSVCRT_DIR` | directory with Visual C++ 5.0's `MSVCRT.DLL` (5.00.7022, `VC/REDIST` on its discs), for the linker to run against | under Wine, import tables and folded functions differ |
-| `SDK_LIB_DIR` | directory with the Win32 import libraries of the Platform SDK, November 2000 (1.00, 1.07, 1.08 and Hellfire use their compiler's own and ignore this) | import tables differ |
+| `SDK_LIB_DIR` | directory with the Win32 import libraries of the Platform SDK, November 2000 (1.00, 1.05, 1.07, 1.08 and Hellfire use their compiler's own and ignore this) | import tables differ |
 | `PKWARE_LIB` | PKWARE's Data Compression Library, `IMPLODE.LIB` | links the C version in `3rdParty/PKWare` |
 | `PE_TIMESTAMP=1` | writes retail's link time into the header | the current time |
 | `SDK_INC_DIR` | 1.09 and Spawn 1.09 only, required: directory with the DirectX 8.0 SDK's `dsound.h` and the DirectX 7 `ddraw.h` of the same Platform SDK | |
@@ -77,7 +77,7 @@ What breaks it: the linker folds identical functions into one copy, and which co
 it sees, including unused ones it then drops. It sorts all candidates by size with the C runtime's `qsort`, which is
 not stable (hence `MSVCRT_DIR`), and keeps the first of each identical set. The unused functions at the end of
 `appfat.cpp` stand in for unknown unused code of the original; their count and sizes, different for Diablo, Spawn,
-1.07, both 1.08 builds and Hellfire, pick the copies retail kept. Adding or removing any function, or changing one's size, can change the
+1.05, 1.07, both 1.08 builds and Hellfire, pick the copies retail kept. Adding or removing any function, or changing one's size, can change the
 result: if the md5 stops matching after a change that shouldn't affect the code, suspect the folding first.
 
 ## Toolchains: riivaaja
@@ -142,8 +142,7 @@ were generated. How:
 Known traps:
 - **Fused entries**: a size that runs to the next call target swallows a function only reached through a
   pointer or a tail jump (`msg_free_packets`/`msg_wait_for_turns`, `dthread_start`/`dthread_handler`,
-  `WindowProc`, ...). Fixed in 1.00-1.04, 1.07, 1.08, Spawn 1.00, Spawn 1.08 and Hellfire 1.00; 1.05
-  is still to check ([TODO.md](TODO.md)).
+  `WindowProc`, ...). Fixed in 1.00-1.05, 1.07, 1.08, Spawn 1.00, Spawn 1.08 and Hellfire 1.00.
 - **Byte tables** in `.data` that look like code addresses can cut a function short. A config size that
   stops before a jump table hides the table from listing-based comparisons.
 - **Folded functions**: retail keeps one copy of identical functions under every caller; the toml names

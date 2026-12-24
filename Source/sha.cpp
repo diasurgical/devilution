@@ -51,11 +51,19 @@ static void SHA1ProcessMessageBlock(SHA1Context *context)
 	int W[80];
 
 	buf = (int *)context->buffer;
-#elif VERSION >= 105
+#elif VERSION >= 107
 	int W[80];
 	int A, B, C, D, E;
 	int temp;
 	int i;
+	int *buf;
+
+	buf = (int *)context->buffer;
+#elif VERSION >= 105
+	int W[80];
+	int temp;
+	int i;
+	int A, B, C, D, E;
 	int *buf;
 
 	buf = (int *)context->buffer;

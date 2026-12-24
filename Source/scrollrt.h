@@ -7,7 +7,11 @@
 #define __SCROLLRT_H__
 
 extern int nLVal;
+#ifdef PAD_BUFFWTBL_EARLY
+PAD_NAMES(scrollrt_nBuffWTbl, 0, 0, 0, 1)
+#else
 extern int nBuffWTbl[1024];
+#endif
 extern BYTE *glClipY;
 extern DWORD gdwPNum;
 #if VERSION == 100

@@ -547,7 +547,7 @@ addr = 0x40C350
 size = 0x724
 
 [[func]]
-name = "LeftMouseDown"
+name = "LeftMouseCmd"
 addr = 0x40CAA0
 size = 0x2A0
 
@@ -1477,6 +1477,11 @@ addr = 0x41E3F0
 size = 0x260
 
 [[func]]
+name = "fault_cleanup_filter"
+addr = 0x41E680
+size = 0x10
+
+[[func]]
 name = "TopLevelExceptionFilter"
 addr = 0x41E690
 size = 0x1C0
@@ -1502,7 +1507,7 @@ addr = 0x41EAD0
 size = 0x258
 
 [[func]]
-name = "fault_cleanup_filter"
+name = "fault_reset_filter"
 addr = 0x41EEA0
 size = 0x10
 
@@ -2589,7 +2594,12 @@ size = 0xC0
 [[func]]
 name = "log_dump_computer_info"
 addr = 0x4353D0
-size = 0x190
+size = 0x180
+
+[[func]]
+name = "mainmenu_change_name"
+addr = 0x435550
+size = 0x10
 
 [[func]]
 name = "mainmenu_select_hero_dialog"
@@ -4197,12 +4207,12 @@ addr = 0x4518C0
 size = 0x50
 
 [[func]]
-name = "On_REQUESTGITEM"
+name = "On_REQUESTAGITEM"
 addr = 0x451910
 size = 0x1E0
 
 [[func]]
-name = "On_GETITEM"
+name = "On_AGETITEM"
 addr = 0x451AF0
 size = 0x240
 
@@ -5187,7 +5197,7 @@ addr = 0x462720
 size = 0x1F0
 
 [[func]]
-name = "pfile_get_save_path"
+name = "GetSaveDirectory"
 addr = 0x462910
 size = 0xC0
 
@@ -5204,7 +5214,12 @@ size = 0x430
 [[func]]
 name = "pfile_flush_W"
 addr = 0x462EF0
-size = 0x380
+size = 0x120
+
+[[func]]
+name = "pfile_ui_set_hero_infos"
+addr = 0x463010
+size = 0x260
 
 [[func]]
 name = "pfile_ui_set_class_stats"
@@ -6527,7 +6542,7 @@ addr = 0x47CAA0
 size = 0x3D0
 
 [[func]]
-name = "sync_monster_active"
+name = "sync_monster_pos"
 addr = 0x47CE70
 size = 0x80
 

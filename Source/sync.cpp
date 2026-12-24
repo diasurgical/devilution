@@ -37,7 +37,7 @@ static void sync_one_monster()
 	for (i = 0; i < nummonsters; i++) {
 		m = monstactive[i];
 		sgwDelta[m] = abs(plr[myplr]._px - monster[m]._mx) + abs(plr[myplr]._py - monster[m]._my);
-		if (monster[m]._msquelch == 0) {
+		if (!monster[m]._msquelch) {
 			sgwDelta[m] += 0x1000;
 		} else if (sgwLRU[m] != 0) {
 			sgwLRU[m]--;
@@ -127,15 +127,15 @@ static void SyncPlrInv(TSyncHeader *pHdr)
 		pHdr->bItemY = item[ii]._iy;
 		pHdr->wItemIndx = item[ii].IDidx;
 		if (item[ii].IDidx == IDI_EAR) {
-			pHdr->wItemCI = (item[ii]._iName[7] << 8) | item[ii]._iName[8];
-			pHdr->dwItemSeed = (item[ii]._iName[9] << 24) | (item[ii]._iName[10] << 16) | (item[ii]._iName[11] << 8) | item[ii]._iName[12];
+			pHdr->wItemCI = item[ii]._iName[8] | (item[ii]._iName[7] << 8);
+			pHdr->dwItemSeed = item[ii]._iName[12] | ((item[ii]._iName[11] | ((item[ii]._iName[10] | (item[ii]._iName[9] << 8)) << 8)) << 8);
 			pHdr->bItemId = item[ii]._iName[13];
 			pHdr->bItemDur = item[ii]._iName[14];
 			pHdr->bItemMDur = item[ii]._iName[15];
 			pHdr->bItemCh = item[ii]._iName[16];
 			pHdr->bItemMCh = item[ii]._iName[17];
-			pHdr->wItemVal = (item[ii]._iName[18] << 8) | ((item[ii]._iCurs - ICURS_EAR_SORCEROR) << 6) | item[ii]._ivalue;
-			pHdr->dwItemBuff = (item[ii]._iName[19] << 24) | (item[ii]._iName[20] << 16) | (item[ii]._iName[21] << 8) | item[ii]._iName[22];
+			pHdr->wItemVal = item[ii]._ivalue | (item[ii]._iName[18] << 8) | ((item[ii]._iCurs - ICURS_EAR_SORCEROR) << 6);
+			pHdr->dwItemBuff = item[ii]._iName[22] | ((item[ii]._iName[21] | ((item[ii]._iName[20] | (item[ii]._iName[19] << 8)) << 8)) << 8);
 		} else {
 			pHdr->wItemCI = item[ii]._iCreateInfo;
 			pHdr->dwItemSeed = item[ii]._iSeed;
@@ -166,8 +166,7 @@ static void SyncPlrInv(TSyncHeader *pHdr)
 		pHdr->bPInvLoc = -1;
 	}
 
-	sgnSyncPInv++;
-	if (sgnSyncPInv >= NUM_INVLOC) {
+	if (++sgnSyncPInv >= NUM_INVLOC) {
 		sgnSyncPInv = 0;
 	}
 }
@@ -269,8 +268,7 @@ static void sync_monster(int pnum, const TSyncMonster *p)
 		monster[ndx]._mx = p->_mx;
 		monster[ndx]._my = p->_my;
 		decode_enemy(ndx, p->_menemy);
-		md = GetDirection(p->_mx, p->_my, monster[ndx]._menemyx, monster[ndx]._menemyy);
-		M_StartStand(ndx, md);
+		M_StartStand(ndx, GetDirection(p->_mx, p->_my, monster[ndx]._menemyx, monster[ndx]._menemyy));
 		monster[ndx]._msquelch = UCHAR_MAX;
 	}
 

@@ -2277,11 +2277,19 @@ static void ConnectHall(int nX1, int nY1, int nX2, int nY2, int nHd)
 				nRp = 80;
 			}
 			if (random_(0, 100) < nRp) {
+#if VERSION >= 105
+				if (nY2 > nY1 && nY1 < DMAXY) {
+					nCurrd = 3;
+				} else {
+					nCurrd = 1;
+				}
+#else
 				if (nY2 <= nY1 || nY1 >= DMAXY) {
 					nCurrd = 1;
 				} else {
 					nCurrd = 3;
 				}
+#endif
 			}
 		}
 		if (nDy < 10 && nX1 == nX2 && (nCurrd == 2 || nCurrd == 4)) {

@@ -99,12 +99,11 @@ static BYTE *CaptureEnc(BYTE *src, BYTE *dst, int width)
 		}
 
 		if (rleLength > 1 || rlePixel > 0xBF) {
-			*dst = rleLength | 0xC0;
-			*dst++;
+			rleLength |= 0xC0;
+			*dst++ = rleLength;
 		}
 
-		*dst = rlePixel;
-		*dst++;
+		*dst++ = rlePixel;
 	} while (width);
 
 	return dst;

@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #if HELLFIRE >= 101
-PAD_NAMES(drlg_l4, 0, 0, 0, 7)
+PAD_NAMES(drlg_l4, 0, 0, 0, b)
 #elif VERSION == 100
 PAD_NAMES(drlg_l4, 0, 0, 0, b)
 #endif
@@ -1153,7 +1153,7 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 {
 	int xx, yy, ww, hh;
 	BOOL ran, ran2;
-	int rx, ry, ry2, height, width, cx1, cy1, cw, ch, cx2;
+	int cx1, cy1, cx2, cy2, cw, ch;
 	int num;
 	int dirProb;
 
@@ -1192,37 +1192,37 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 	case TRUE:
 		num = 0;
 		do {
-			width = (random_(0, 5) + 2) & ~1;
-			height = (random_(0, 5) + 2) & ~1;
-			rx = w / 2 + x - width / 2;
-			ry = y - height;
-			xx = rx - 1;
-			yy = ry - 1;
-			hh = height + 1;
-			ww = width + 2;
+			cw = (random_(0, 5) + 2) & ~1;
+			ch = (random_(0, 5) + 2) & ~1;
+			cx1 = w / 2 + x - cw / 2;
+			cy1 = y - ch;
+			xx = cx1 - 1;
+			yy = cy1 - 1;
+			hh = ch + 1;
+			ww = cw + 2;
 			ran = L4checkRoom(xx, yy, ww, hh);
 			num++;
 		} while (ran == FALSE && num < 20);
 
 		if (ran == TRUE)
-			L4drawRoom(rx, ry, width, height);
-		ry2 = y + h;
-		xx = rx - 1;
-		hh = height + 1;
-		ww = width + 2;
-		ran2 = L4checkRoom(xx, ry2, ww, hh);
+			L4drawRoom(cx1, cy1, cw, ch);
+		cy2 = y + h;
+		xx = cx1 - 1;
+		hh = ch + 1;
+		ww = cw + 2;
+		ran2 = L4checkRoom(xx, cy2, ww, hh);
 		if (ran2 == TRUE)
-			L4drawRoom(rx, ry2, width, height);
+			L4drawRoom(cx1, cy2, cw, ch);
 		if (ran == TRUE)
-			L4roomGen(rx, ry, width, height, 0);
+			L4roomGen(cx1, cy1, cw, ch, 0);
 		if (ran2 == TRUE)
-			L4roomGen(rx, ry2, width, height, 0);
+			L4roomGen(cx1, cy2, cw, ch, 0);
 		break;
 	}
 }
 
 #if VERSION == 100
-PAD_NAMES(drlg_l4_L4firstRoom, 0, 0, 0, c)
+PAD_NAMES(drlg_l4_L4firstRoom, 0, 0, 1, 0)
 #endif
 static void L4firstRoom()
 {

@@ -328,8 +328,10 @@ void MakeSpeedCels()
 		mov		nDataSize, eax
 	}
 #else
+#ifndef USE_ASM
 	pFrameTable = (DWORD *)pDungeonCels;
-	nDataSize = pFrameTable[0];
+#endif
+	nDataSize = *(DWORD *)pDungeonCels;
 #endif
 	lvlframecnt = nDataSize & 0xFFFF;
 
@@ -1157,12 +1159,14 @@ void DRLG_PlaceThemeRooms(int minSize, int maxSize, int floor, int freq, int rnd
 				if (rndSize) {
 					min = minSize - 2;
 					max = maxSize - 2;
-					rv2 = min + random_(0, random_(0, themeW - min + 1));
+					rv2 = random_(0, themeW - min + 1);
+					rv2 = min + random_(0, rv2);
 					if (rv2 >= min && rv2 <= max)
 						themeW = rv2;
 					else
 						themeW = min;
-					rv2 = min + random_(0, random_(0, themeH - min + 1));
+					rv2 = random_(0, themeH - min + 1);
+					rv2 = min + random_(0, rv2);
 					if (rv2 >= min && rv2 <= max)
 						themeH = rv2;
 					else

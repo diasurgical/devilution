@@ -38,8 +38,8 @@ public:
 	TList()
 	{
 		// Mark this node as the end of the list, with the link offset set
-		m_link.m_prevLink = &m_link;
 		m_offset = offsetof(T, m_Link);
+		m_link.m_prevLink = &m_link;
 		m_link.m_nextNode = (T *)~((size_t)&m_link - offsetof(T, m_Link));
 	}
 	~TList()
@@ -209,6 +209,7 @@ public:
 #endif
 			return (TLink<T> *)~((size_t)m_nextNode);
 
+#if VERSION >= 107
 		if ((int)offset < 0) {
 			// Calculate the offset from a node pointer to a link structure
 			offset = (size_t)this - (size_t)m_prevLink->m_nextNode;
@@ -216,6 +217,10 @@ public:
 
 		// Get the link field for the next node
 		return (TLink<T> *)((size_t)m_nextNode + offset);
+#else
+		// Get the link field for the next node, a negative offset is calculated from a node pointer to a link structure
+		return (TLink<T> *)((size_t)m_nextNode + ((int)offset < 0 ? (size_t)this - (size_t)m_prevLink->m_nextNode : offset));
+#endif
 	}
 
 	void InsertBefore(T *node, TLink<T> *nextLink)

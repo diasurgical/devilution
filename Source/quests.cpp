@@ -740,14 +740,14 @@ void DRLG_CheckQuests(int x, int y)
 			case Q_SCHAMB:
 				DrawSChamber(i, x, y);
 				break;
-			case Q_LTBANNER:
-				DrawLTBanner(x, y);
-				break;
 			case Q_BLIND:
 				DrawBlind(x, y);
 				break;
 			case Q_BLOOD:
 				DrawBlood(x, y);
+				break;
+			case Q_LTBANNER:
+				DrawLTBanner(x, y);
 				break;
 			case Q_WARLORD:
 				DrawWarLord(x, y);

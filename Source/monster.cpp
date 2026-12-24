@@ -743,30 +743,25 @@ void ClrAllMonsters()
 }
 
 #if VERSION == 100
-PAD_NAMES(monster_MonstPlace, 0, 0, 0, 2)
+PAD_NAMES(monster_MonstPlace, 0, 0, 0, 1)
 #endif
 BOOL MonstPlace(int xp, int yp)
 {
 	char f;
 
-	if (xp < 0 || xp >= MAXDUNX
-	    || yp < 0 || yp >= MAXDUNY
-	    || dMonster[xp][yp] != 0
-	    || dPlayer[xp][yp] != 0) {
+	if (xp < 0 || xp >= MAXDUNX || yp < 0 || yp >= MAXDUNY || dMonster[xp][yp] != 0 || dPlayer[xp][yp] != 0) {
 		return FALSE;
 	}
-
 	f = dFlags[xp][yp];
-
 	if (f & BFLAG_VISIBLE) {
 		return FALSE;
 	}
-
 	if (f & BFLAG_POPULATED) {
 		return FALSE;
 	}
-
-	return !SolidLoc(xp, yp);
+	if (SolidLoc(xp, yp))
+		return FALSE;
+	return TRUE;
 }
 
 #ifdef HELLFIRE
@@ -844,29 +839,19 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 	}
 	assert(uniqtype < nummtypes);
 
-	while (1) {
+	do {
 		xp = random_(91, 80) + 16;
 		yp = random_(91, 80) + 16;
 		count2 = 0;
 		for (x = xp - 3; x < xp + 3; x++) {
 			for (y = yp - 3; y < yp + 3; y++) {
-				if (y >= 0 && y < MAXDUNY && x >= 0 && x < MAXDUNX && MonstPlace(x, y)) {
+				if (0 <= y && y < MAXDUNY && 0 <= x && x < MAXDUNX && MonstPlace(x, y)) {
 					count2++;
 				}
 			}
 		}
 
-		if (count2 < 9) {
-			count++;
-			if (count < 1000) {
-				continue;
-			}
-		}
-
-		if (MonstPlace(xp, yp)) {
-			break;
-		}
-	}
+	} while (count2 < 9 && ++count < 1000 || !MonstPlace(xp, yp));
 
 	if (uniqindex == UMT_SNOTSPIL) {
 		xp = 2 * setpc_x + 24;
@@ -1053,7 +1038,7 @@ void PlaceUniqueMonst(int uniqindex, int miniontype, int bosspacksize)
 }
 
 #if VERSION == 100
-PAD_NAMES(monster_PlaceUniques, 0, 0, 0, 4)
+PAD_NAMES(monster_PlaceUniques, 0, 0, 0, 6)
 #endif
 static void PlaceUniques()
 {
@@ -1186,11 +1171,11 @@ void PlaceQuestMonsters()
 #endif
 
 #if HELLFIRE >= 101
-PAD_NAMES(monster_PlaceGroup, 0, 0, 0, 3)
+PAD_NAMES(monster_PlaceGroup, 0, 0, 0, 4)
 #elif VERSION == 100
 PAD_NAMES(monster_PlaceGroup, 0, 0, 0, b)
 #elif VERSION == 107
-PAD_NAMES(monster_PlaceGroup, 0, 0, 1, 9)
+PAD_NAMES(monster_PlaceGroup, 0, 0, 1, a)
 #endif
 #ifdef HELLFIRE
 static
@@ -1553,8 +1538,9 @@ PAD_NAMES(monster_M_Enemy, 0, 0, 0, 1)
 #endif
 void M_Enemy(int i)
 {
+	int pnum;
+	int mi;
 	int j;
-	int mi, pnum;
 	int dist, best_dist;
 	int _menemy;
 	DIABOOL sameroom, bestsameroom;
@@ -1589,10 +1575,16 @@ void M_Enemy(int i)
 				sameroom = FALSE;
 #endif
 			if (abs(Monst->_mx - plr[pnum]._px) > abs(Monst->_my - plr[pnum]._py))
+#if VERSION < 107
+				dist = abs(Monst->_mx - plr[pnum]._px);
+			else
+				dist = abs(Monst->_my - plr[pnum]._py);
+#else
 				dist = Monst->_mx - plr[pnum]._px;
 			else
 				dist = Monst->_my - plr[pnum]._py;
 			dist = abs(dist);
+#endif
 			if ((sameroom && !bestsameroom)
 			    || ((sameroom || !bestsameroom) && dist < best_dist)
 			    || (_menemy == -1)) {
@@ -1633,10 +1625,16 @@ void M_Enemy(int i)
 		}
 		sameroom = dTransVal[Monst->_mx][Monst->_my] == dTransVal[monster[mi]._mx][monster[mi]._my];
 		if (abs(Monst->_mx - monster[mi]._mx) > abs(Monst->_my - monster[mi]._my))
+#if VERSION < 107
+			dist = abs(Monst->_mx - monster[mi]._mx);
+		else
+			dist = abs(Monst->_my - monster[mi]._my);
+#else
 			dist = Monst->_mx - monster[mi]._mx;
 		else
 			dist = Monst->_my - monster[mi]._my;
 		dist = abs(dist);
+#endif
 		if ((sameroom && !bestsameroom)
 		    || ((sameroom || !bestsameroom) && dist < best_dist)
 		    || (_menemy == -1)) {
@@ -2033,9 +2031,13 @@ void M_ClearSquares(int i)
 		}
 	}
 
+#if VERSION >= 107
 	if (mx + 1 < MAXDUNX)
+#endif
 		dFlags[mx + 1][my] &= ~BFLAG_MONSTLR;
+#if VERSION >= 107
 	if (my + 1 < MAXDUNY)
+#endif
 		dFlags[mx][my + 1] &= ~BFLAG_MONSTLR;
 #endif
 }
@@ -5071,10 +5073,9 @@ PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 2, 1)
 #endif
 void MAI_RoundRanged(int i, int missile_type, BOOL checkdoors, int dam, int lessmissiles)
 {
-	MonsterStruct *Monst;
-	int mx, my;
-	int fx, fy;
+	int fy, mx, my, fx;
 	int md, dist, v;
+	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
 #if HELLFIRE >= 101
@@ -5334,11 +5335,17 @@ void MAI_Golum(int i)
 	}
 
 	_menemy = monster[i]._menemy;
-
+#if VERSION >= 108
 	mx = monster[i]._mx;
 	my = monster[i]._my;
 	_mex = mx - monster[_menemy]._mfutx;
 	_mey = my - monster[_menemy]._mfuty;
+#else
+	_mex = monster[i]._mx - monster[_menemy]._mfutx;
+	_mey = monster[i]._my - monster[_menemy]._mfuty;
+	mx = monster[i]._mx;
+	my = monster[i]._my;
+#endif
 	md = GetDirection(mx, my, monster[_menemy]._mx, monster[_menemy]._my);
 	monster[i]._mdir = md;
 	if (abs(_mex) < 2 && abs(_mey) < 2 && have_enemy) {
@@ -5486,6 +5493,8 @@ PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, a)
 PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 1)
 #elif VERSION == 107
 PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, d)
+#elif VERSION == 105
+PAD_NAMES(monster_MAI_Rhino, 0, 1, 6, 8)
 #endif
 void MAI_Rhino(int i)
 {
@@ -5646,7 +5655,13 @@ PAD_NAMES(monster_MAI_Counselor, 0, 0, 0, 5)
 #endif
 void MAI_Counselor(int i)
 {
+#ifdef HELLFIRE
 	int dist, fx, mx, fy, my, md, v;
+#else
+	int mx, my;
+	int md, dist, v;
+	int fx, fy;
+#endif
 	MonsterStruct *Monst;
 
 	if ((DWORD)i >= MAXMONSTERS)
@@ -6423,8 +6438,9 @@ BOOL LineClearF(BOOL (*Clear)(int, int), int x1, int y1, int x2, int y2)
 	int xorg, yorg;
 	int dx, dy;
 	int d;
-	int xincD, yincD, dincD, dincH;
 	int tmp;
+	int xincD, yincD;
+	int dincD, dincH;
 	BOOL done = FALSE;
 
 	xorg = x1;
@@ -6512,9 +6528,19 @@ PAD_NAMES(monster_LineClearF1, 0, 0, 2, 3)
 #endif
 BOOL LineClearF1(BOOL (*Clear)(int, int, int), int monst, int x1, int y1, int x2, int y2)
 {
+#if VERSION == 105
+	int xorg, yorg;
+	int dx, dy;
+	BOOL done = FALSE;
+	int d;
+	int dincD, dincH;
+	int yincD, xincD;
+	int tmp;
+#else
 	int tmp, d, dincD, dincH, dy, xincD, yincD;
 	BOOL done = FALSE;
 	int dx, xorg, yorg;
+#endif
 
 	xorg = x1;
 	yorg = y1;
@@ -7259,7 +7285,8 @@ BOOL SpawnSkeleton(int ii, int x, int y)
 	if (ii == -1)
 		return FALSE;
 
-	if (PosOkMonst(-1, x, y)) {
+	savail = PosOkMonst(-1, x, y);
+	if (savail) {
 		dir = GetDirection(x, y, x, y);
 		ActivateSpawn(ii, x, y, dir);
 		return TRUE;

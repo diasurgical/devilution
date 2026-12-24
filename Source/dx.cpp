@@ -196,29 +196,19 @@ static void lock_buf_priv()
 	sgMemCrit.Enter();
 	if (sgpBackBuf != NULL) {
 		gpBuffer = sgpBackBuf;
-		sgdwLockCount++;
-		return;
-	}
-
-	if (lpDDSBackBuf == NULL) {
+	} else if (lpDDSBackBuf == NULL) {
 		Sleep(20000);
 		app_fatal("lock_buf_priv");
-		sgdwLockCount++;
-		return;
-	}
+	} else if (sgdwLockCount == 0) {
+		ddsd.dwSize = sizeof(ddsd);
+		error_code = lpDDSBackBuf->Lock(NULL, &ddsd, DDLOCK_WAIT, NULL);
+		if (error_code != DD_OK)
+			DDErrMsg(error_code, DX_LINE(235), DX_FILE);
 
-	if (sgdwLockCount != 0) {
-		sgdwLockCount++;
-		return;
+		assert(gpBuffer);
+		gpBuffer = (BYTE *)ddsd.lpSurface;
+		glClipY += (size_t)ddsd.lpSurface;
 	}
-	ddsd.dwSize = sizeof(ddsd);
-	error_code = lpDDSBackBuf->Lock(NULL, &ddsd, DDLOCK_WAIT, NULL);
-	if (error_code != DD_OK)
-		DDErrMsg(error_code, DX_LINE(235), DX_FILE);
-
-	assert(gpBuffer);
-	gpBuffer = (BYTE *)ddsd.lpSurface;
-	glClipY += (size_t)ddsd.lpSurface;
 	sgdwLockCount++;
 }
 

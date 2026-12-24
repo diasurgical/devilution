@@ -106,6 +106,12 @@ PAD_NAMES(types_512, 0, 2, 0, 0)
 #if PAD_HDR & 1024
 PAD_NAMES(types_1024, 0, 4, 0, 0)
 #endif
+#if PAD_HDR & 2048
+PAD_NAMES(types_2048, 0, 8, 0, 0)
+#endif
+#if PAD_HDR & 4096
+PAD_NAMES(types_4096, 1, 0, 0, 0)
+#endif
 #endif
 #include "enums.h"
 #include "structs.h"

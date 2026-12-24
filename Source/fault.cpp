@@ -30,11 +30,7 @@ static char sgszExceptionName[512];
 struct FaultFilter {
 	FaultFilter();
 };
-#if VERSION == 105
-static __inline LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused);
-#else
 static LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused);
-#endif
 
 static LPTOP_LEVEL_EXCEPTION_FILTER __cdecl fault_cleanup_filter()
 {
@@ -398,6 +394,74 @@ static char *fault_get_error_type(DWORD dwMessageId, LPSTR lpString1, DWORD nSiz
 	const char *s;
 
 	switch (dwMessageId) {
+#if VERSION == 105
+	case EXCEPTION_DATATYPE_MISALIGNMENT:
+		s = "DATATYPE_MISALIGNMENT";
+		break;
+	case EXCEPTION_BREAKPOINT:
+		s = "BREAKPOINT";
+		break;
+	case EXCEPTION_SINGLE_STEP:
+		s = "SINGLE_STEP";
+		break;
+	case EXCEPTION_GUARD_PAGE:
+		s = "GUARD_PAGE";
+		break;
+	case EXCEPTION_ACCESS_VIOLATION:
+		s = "ACCESS_VIOLATION";
+		break;
+	case EXCEPTION_ARRAY_BOUNDS_EXCEEDED:
+		s = "ARRAY_BOUNDS_EXCEEDED";
+		break;
+	case EXCEPTION_FLT_DENORMAL_OPERAND:
+		s = "FLT_DENORMAL_OPERAND";
+		break;
+	case EXCEPTION_FLT_DIVIDE_BY_ZERO:
+		s = "FLT_DIVIDE_BY_ZERO";
+		break;
+	case EXCEPTION_FLT_INEXACT_RESULT:
+		s = "FLT_INEXACT_RESULT";
+		break;
+	case EXCEPTION_FLT_INVALID_OPERATION:
+		s = "FLT_INVALID_OPERATION";
+		break;
+	case EXCEPTION_FLT_OVERFLOW:
+		s = "FLT_OVERFLOW";
+		break;
+	case EXCEPTION_FLT_STACK_CHECK:
+		s = "FLT_STACK_CHECK";
+		break;
+	case EXCEPTION_FLT_UNDERFLOW:
+		s = "FLT_UNDERFLOW";
+		break;
+	case EXCEPTION_INT_DIVIDE_BY_ZERO:
+		s = "INT_DIVIDE_BY_ZERO";
+		break;
+	case EXCEPTION_INT_OVERFLOW:
+		s = "INT_OVERFLOW";
+		break;
+	case EXCEPTION_PRIV_INSTRUCTION:
+		s = "PRIV_INSTRUCTION";
+		break;
+	case EXCEPTION_IN_PAGE_ERROR:
+		s = "IN_PAGE_ERROR";
+		break;
+	case EXCEPTION_ILLEGAL_INSTRUCTION:
+		s = "ILLEGAL_INSTRUCTION";
+		break;
+	case EXCEPTION_NONCONTINUABLE_EXCEPTION:
+		s = "NONCONTINUABLE_EXCEPTION";
+		break;
+	case EXCEPTION_STACK_OVERFLOW:
+		s = "STACK_OVERFLOW";
+		break;
+	case EXCEPTION_INVALID_DISPOSITION:
+		s = "INVALID_DISPOSITION";
+		break;
+	case EXCEPTION_INVALID_HANDLE:
+		s = "INVALID_HANDLE";
+		break;
+#else
 	case EXCEPTION_STACK_OVERFLOW:
 		s = "STACK_OVERFLOW";
 		break;
@@ -471,6 +535,7 @@ static char *fault_get_error_type(DWORD dwMessageId, LPSTR lpString1, DWORD nSiz
 	case EXCEPTION_ACCESS_VIOLATION:
 		s = "ACCESS_VIOLATION";
 		break;
+#endif
 	default:
 		if (FormatMessage(FORMAT_MESSAGE_FROM_HMODULE | FORMAT_MESSAGE_IGNORE_INSERTS, (LPCVOID)GetModuleHandle("NTDLL.DLL"), dwMessageId, 0, lpString1, nSize, NULL)) {
 			return lpString1;

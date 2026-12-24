@@ -3890,11 +3890,27 @@ static DWORD On_DEBUG(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 
+#if VERSION == 105
+// Generates no code. Uses up inline budget (663 of the 654-676 needed), so that
+// On_REQUESTAGITEM and On_AGETITEM stay calls; the original cause is unknown.
+#define PAD_BUDGET5 if (i) { } if (i) { } if (i) { } if (i) { } if (i) { }
+static void pad_inline_budget(int i)
+{
+	PAD_BUDGET5 PAD_BUDGET5 PAD_BUDGET5 PAD_BUDGET5 PAD_BUDGET5
+	PAD_BUDGET5 PAD_BUDGET5 PAD_BUDGET5 PAD_BUDGET5 PAD_BUDGET5
+	PAD_BUDGET5 PAD_BUDGET5 PAD_BUDGET5
+}
+#undef PAD_BUDGET5
+#endif
+
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
 	assert((DWORD)pnum < MAX_PLRS);
 	assert(pCmd != NULL);
 	sbLastCmd = pCmd->bCmd;
+#if VERSION == 105
+	pad_inline_budget(pnum);
+#endif
 #if VERSION >= 104
 	if (sgwPackPlrOffsetTbl[pnum] != 0 && sbLastCmd != CMD_ACK_PLRINFO && sbLastCmd != CMD_SEND_PLRINFO)
 		return 0;
