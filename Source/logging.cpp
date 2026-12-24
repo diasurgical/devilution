@@ -149,7 +149,7 @@ void __cdecl log_printf(const char *pszFmt, ...)
 	}
 	if (lpAddress != NULL) {
 		pBuffer = (char *)lpAddress;
-		memcpy(&pBuffer[nNumberOfBytesToWrite], msg, size);
+		memcpy((char *)lpAddress + nNumberOfBytesToWrite, msg, size);
 		nNumberOfBytesToWrite += size;
 	}
 	sgMemCrit.Leave();

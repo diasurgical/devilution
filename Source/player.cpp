@@ -2272,6 +2272,8 @@ static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_StartPlayerKill, 0, 0, 0, d)
+#elif !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(player_StartPlayerKill, 0, 0, c, 5)
 #endif
 void StartPlayerKill(int pnum, int earflag)
 {
@@ -2622,9 +2624,7 @@ void RemovePlrMissiles(int pnum)
 	if (currlevel != 0 && pnum == myplr && (monster[myplr]._mx != 1 || monster[myplr]._my != 0)) {
 		M_StartKill(myplr, myplr);
 		AddDead(monster[myplr]._mx, monster[myplr]._my, (monster[myplr].MType)->mdeadval, monster[myplr]._mdir);
-		mx = monster[myplr]._mx;
-		my = monster[myplr]._my;
-		dMonster[mx][my] = 0;
+		dMonster[monster[myplr]._mx][monster[myplr]._my] = 0;
 		monster[myplr]._mDelFlag = TRUE;
 		DeleteMonsterList();
 	}
@@ -3558,7 +3558,7 @@ BOOL PM_DoAttack(int pnum)
 			}
 			didhit = PlrHitMonst(pnum, m);
 		} else if (dPlayer[dx][dy] != 0 && !FriendlyMode) {
-			BYTE p = dPlayer[dx][dy];
+			char p;
 			if (dPlayer[dx][dy] > 0) {
 				p = dPlayer[dx][dy] - 1;
 			} else {
@@ -4601,60 +4601,58 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 	char bv;
 
 #if !defined(HELLFIRE) && VERSION >= 105
-	PosOK = FALSE;
-	if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY && !SolidLoc(x, y) && dPiece[x][y] != 0) {
+	if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY && !SolidLoc(x, y) && dPiece[x][y] != 0)
+		PosOK = TRUE;
+	else
+		PosOK = FALSE;
+	if (!PosOK)
+		return FALSE;
 #else
 	if (dPiece[x][y] == 0)
 		return FALSE;
 	if (SolidLoc(x, y))
 		return FALSE;
 #endif
-		if (dPlayer[x][y] != 0) {
-			if (dPlayer[x][y] > 0) {
-				p = dPlayer[x][y] - 1;
-			} else {
-				p = -(dPlayer[x][y] + 1);
-			}
-			if (p != pnum
+
+	if (dPlayer[x][y] != 0) {
+		if (dPlayer[x][y] > 0) {
+			p = dPlayer[x][y] - 1;
+		} else {
+			p = -(dPlayer[x][y] + 1);
+		}
+		if (p != pnum
 #if !defined(HELLFIRE) && VERSION >= 105
-			    && p < MAX_PLRS
+		    && p < MAX_PLRS
 #endif
-			    && plr[p]._pHitPoints != 0) {
-				return FALSE;
-			}
+		    && plr[p]._pHitPoints != 0) {
+			return FALSE;
 		}
-
-		if (dMonster[x][y] != 0) {
-			if (currlevel == 0) {
-				return FALSE;
-			}
-			if (dMonster[x][y] > 0) {
-				if ((monster[dMonster[x][y] - 1]._mhitpoints >> 6) > 0) {
-					return FALSE;
-				}
-			} else {
-				return FALSE;
-			}
-		}
-
-		if (dObject[x][y] != 0) {
-			if (dObject[x][y] > 0) {
-				bv = dObject[x][y] - 1;
-			} else {
-				bv = -(dObject[x][y] + 1);
-			}
-			if (object[bv]._oSolidFlag) {
-				return FALSE;
-			}
-		}
-
-#if !defined(HELLFIRE) && VERSION >= 105
-		PosOK = TRUE;
 	}
 
-	if (!PosOK)
-		return FALSE;
-#endif
+	if (dMonster[x][y] != 0) {
+		if (currlevel == 0) {
+			return FALSE;
+		}
+		if (dMonster[x][y] > 0) {
+			if ((monster[dMonster[x][y] - 1]._mhitpoints >> 6) > 0) {
+				return FALSE;
+			}
+		} else {
+			return FALSE;
+		}
+	}
+
+	if (dObject[x][y] != 0) {
+		if (dObject[x][y] > 0) {
+			bv = dObject[x][y] - 1;
+		} else {
+			bv = -(dObject[x][y] + 1);
+		}
+		if (object[bv]._oSolidFlag) {
+			return FALSE;
+		}
+	}
+
 	return TRUE;
 }
 

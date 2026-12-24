@@ -509,12 +509,12 @@ void DrawSpell()
 void DrawSpellList()
 {
 	int ly, y;
-#ifndef HELLFIRE
+#if !defined(HELLFIRE) && VERSION < 105
 	unsigned __int64 mask;
 #endif
 	int v, unused, j, trans, s, i;
 	unsigned __int64 spl;
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION >= 105
 	unsigned __int64 mask;
 #endif
 	int lx, t, c, x;
@@ -1218,7 +1218,7 @@ void DrawLifeFlask()
 #endif
 	filled = plr[myplr]._pHPPer;
 
-#if !defined(HELLFIRE) && VERSION >= 107
+#if !defined(HELLFIRE) && VERSION >= 108
 	if (filled > 80)
 		filled = 80;
 #endif
@@ -1257,7 +1257,7 @@ void UpdateLifeFlask()
 
 	if (filled > 69)
 		filled = 69;
-#if !defined(HELLFIRE) && VERSION >= 107
+#if !defined(HELLFIRE) && VERSION >= 108
 	else if (filled < 0)
 		filled = 0;
 #endif
@@ -1270,7 +1270,7 @@ void UpdateLifeFlask()
 void DrawManaFlask()
 {
 	int filled = plr[myplr]._pManaPer;
-#if !defined(HELLFIRE) && VERSION >= 107
+#if !defined(HELLFIRE) && VERSION >= 108
 	if (filled > 80)
 		filled = 80;
 #endif

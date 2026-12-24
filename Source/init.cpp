@@ -4,6 +4,9 @@
  * Implementation of routines for initializing the environment, disable screen saver, load MPQ.
  */
 #include "all.h"
+#if !defined(HELLFIRE) && VERSION >= 105 && VERSION < 108
+#include <shlobj.h>
+#endif
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 

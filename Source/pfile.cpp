@@ -514,6 +514,18 @@ BOOL pfile_rename_hero(const char *name_1, const char *name_2)
 	int i;
 	DWORD save_num;
 	_uiheroinfo uihero;
+#if VERSION < 108
+
+	if (pfile_get_save_num_from_name(name_2) != MAX_CHARACTERS)
+		return FALSE;
+
+	for (i = 0;; i++) {
+		if (i == MAX_PLRS)
+			return FALSE;
+		if (!_strcmpi(name_1, plr[i]._pName))
+			break;
+	}
+#else
 	BOOL found = FALSE;
 
 	if (pfile_get_save_num_from_name(name_2) == MAX_CHARACTERS) {
@@ -527,6 +539,7 @@ BOOL pfile_rename_hero(const char *name_1, const char *name_2)
 
 	if (!found)
 		return FALSE;
+#endif
 	save_num = pfile_get_save_num_from_name(name_1);
 	if (save_num == MAX_CHARACTERS)
 		return FALSE;

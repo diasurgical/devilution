@@ -1028,8 +1028,11 @@ static void DRLG_L3FillDiags()
 
 static void DRLG_L3FillSingles()
 {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#ifdef HELLFIRE
 	int i, j, above, beside, below;
+#else
+	int i, j, above, beside;
+#endif
 
 	for (j = 1; j < DMAXY - 1; j++) {
 		for (i = 1; i < DMAXX - 1; i++) {
@@ -1038,8 +1041,12 @@ static void DRLG_L3FillSingles()
 				if (above == 3) {
 					beside = dungeon[i + 1][j] + dungeon[i - 1][j];
 					if (beside == 2) {
+#ifdef HELLFIRE
 						below = dungeon[i][j + 1] + dungeon[i - 1][j + 1] + dungeon[i + 1][j + 1];
 						if (below == 3) {
+#else
+						if (dungeon[i][j + 1] + dungeon[i - 1][j + 1] + dungeon[i + 1][j + 1] == 3) {
+#endif
 							dungeon[i][j] = 1;
 						}
 					}
@@ -1047,24 +1054,10 @@ static void DRLG_L3FillSingles()
 			}
 		}
 	}
-#else
-	int i, j;
-
-	for (j = 1; j < DMAXY - 1; j++) {
-		for (i = 1; i < DMAXX - 1; i++) {
-			if (dungeon[i][j] == 0
-			    && dungeon[i][j - 1] + dungeon[i - 1][j - 1] + dungeon[i + 1][j - 1] == 3
-			    && dungeon[i + 1][j] + dungeon[i - 1][j] == 2
-			    && dungeon[i][j + 1] + dungeon[i - 1][j + 1] + dungeon[i + 1][j + 1] == 3) {
-				dungeon[i][j] = 1;
-			}
-		}
-	}
-#endif
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l3_DRLG_L3FillStraights, 0, 0, 5, 6)
+PAD_NAMES(drlg_l3_DRLG_L3FillStraights, 0, 0, 5, 1)
 #endif
 static void DRLG_L3FillStraights()
 {

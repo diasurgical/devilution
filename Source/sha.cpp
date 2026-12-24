@@ -42,13 +42,21 @@ PAD_NAMES(sha_SHA1ProcessMessageBlock, 0, 0, 7, 8)
 #endif
 static void SHA1ProcessMessageBlock(SHA1Context *context)
 {
-#if defined(HELLFIRE) || VERSION >= 105
+#ifdef HELLFIRE
 	int A, B, C, D, E;
 	int *buf;
 	int i;
 	int unused;
 	int temp;
 	int W[80];
+
+	buf = (int *)context->buffer;
+#elif VERSION >= 105
+	int W[80];
+	int A, B, C, D, E;
+	int temp;
+	int i;
+	int *buf;
 
 	buf = (int *)context->buffer;
 #else

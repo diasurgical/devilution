@@ -202,6 +202,21 @@
 
 #define PMSG_COUNT				8
 
+// Directory each release was compiled in, for the file names in error reports
+#if VERSION == 100
+#define SRC_DIR					"C:\\DIABLO\\retail\\"
+#elif VERSION == 103
+#define SRC_DIR					"C:\\diablo\\retail\\"
+#elif VERSION < 105
+#define SRC_DIR					"C:\\DIABLO\\"
+#elif VERSION == 105
+#define SRC_DIR					"D:\\Diablo\\Source\\"
+#elif VERSION == 107
+#define SRC_DIR					"U:\\projects\\diablo\\Source\\"
+#else
+#define SRC_DIR					"C:\\Src\\Diablo\\Source\\"
+#endif
+
 // Diablo Retail Version Game ID
 #ifdef HELLFIRE
 #define GAME_ID					((int)'HRTL')

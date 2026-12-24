@@ -273,7 +273,12 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		*maxd = -1;
 		break;
 	case SPL_FLARE:
+#if VERSION < 108
+		k = plr[myplr]._pMagic;
+		*mind = (k >> 1) + 3 * sl - (k >> 3);
+#else
 		*mind = (plr[myplr]._pMagic >> 1) + 3 * sl - (plr[myplr]._pMagic >> 3);
+#endif
 		*maxd = *mind;
 		break;
 	}
@@ -586,6 +591,9 @@ void GetMissilePos(int i)
 	ChangeLightOff(missile[i]._mlid, lx - (dx << 3), ly - (dy << 3));
 }
 
+#if !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(missiles_MoveMissilePos, 0, 0, 2, 7)
+#endif
 #ifdef HELLFIRE
 static
 #endif
@@ -779,6 +787,13 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 			hper -= monster[m].mArmorClass;
 			hper -= (dist * dist) >> 1;
 			hper -= plr[pnum]._pIEnAc; // BUGFIX: armor piercing DECREASES hit chance here, fixed in 1.07, go with +=
+#elif VERSION < 108
+			hper = plr[pnum]._pDexterity
+			    + plr[pnum]._pIBonusToHit
+			    + plr[pnum]._pLevel
+			    - monster[m].mArmorClass
+			    - ((dist * dist) >> 1)
+			    + plr[pnum]._pIEnAc;
 #else
 			hper = plr[pnum]._pIEnAc;
 			hper += plr[pnum]._pDexterity;
@@ -1184,7 +1199,7 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 		}
 		if (shift == TRUE)
 			blkper = 100;
-		blk = plr[p]._pDexterity + plr[p]._pBaseToBlk + (plr[p]._pLevel << 1) - (plr[pnum]._pLevel << 1);
+		blk = plr[p]._pBaseToBlk + plr[p]._pDexterity + (plr[p]._pLevel << 1) - (plr[pnum]._pLevel << 1);
 
 		if (blk < 0) {
 			blk = 0;
@@ -2864,6 +2879,8 @@ void AddFiremove(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
 PAD_NAMES(missiles_AddGuardian, 0, 0, 0, 3)
+#elif !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(missiles_AddGuardian, 0, 0, 0, 2)
 #endif
 void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
@@ -5248,7 +5265,7 @@ void MI_Guardian(int i)
 
 	assert((DWORD)i < MAXMISSILES);
 
-#if !defined(HELLFIRE) && VERSION >= 107
+#if !defined(HELLFIRE) && VERSION >= 108
 	sx1 = 0;
 	sy1 = 0;
 #endif

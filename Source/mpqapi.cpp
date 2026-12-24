@@ -16,7 +16,13 @@ static _HASHENTRY *sgpHashTbl ZERO;
 /** Has the savegame-file been modified in memory. */
 static BOOL save_archive_modified ZERO;
 static _BLOCKENTRY *sgpBlockTbl ZERO;
+#if !defined(HELLFIRE) && VERSION >= 105 && VERSION < 108
+// 1.05 and 1.07 have eight bytes here, only the first four are used
+static HANDLE sghArchives[2] = { INVALID_HANDLE_VALUE, NULL };
+#define sghArchive sghArchives[0]
+#else
 static HANDLE sghArchive = INVALID_HANDLE_VALUE;
+#endif
 /** Is the savegame-file currently open. */
 static BOOLEAN save_archive_open = 0;
 

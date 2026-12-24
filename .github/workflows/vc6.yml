@@ -55,7 +55,7 @@ jobs:
           - name: Diablo 1.05
             make_env: "-e VERSION=105"
             artifact: Diablo-1.05.exe
-          # Visual C++ 5.0 SP3, the closest found so far: the original back end is unknown
+          # Visual C++ 5.0 SP3
           - name: Diablo 1.07
             make_env: "-e VERSION=107"
             artifact: Diablo-1.07.exe

@@ -62,7 +62,7 @@ From the PE and Rich headers, and confirmed by rebuilding.
 | Hellfire 1.00 | Visual C++ 5.0 RTM (11.00.7022) | LINK 5.00 (writes no Rich header), separate `.idata` section |
 | Hellfire 1.01 | Visual C++ 5.0 SP3 (11.00.7303) | LINK 5.10.7303 |
 | 1.05 | Visual C++ 5.0 SP3, **`/O2 /Ob2`** | LINK 5.10.7303 |
-| 1.07 | VC5 front end and an unknown back end (see below) | LINK 5.10.7303 |
+| 1.07 | Visual C++ 5.0 SP3, without `/GX` and without a precompiled header | LINK 5.10.7303, VC5 LIBCMT and import libraries |
 | 1.08, Spawn 1.08 | VC5 SP3 front end (C1XX 11.00.7303) with the VC6 SP3 back end (C2 12.00.8447) | LINK 5.10.7303, VC5 LIBCMT and import libraries |
 | 1.09, 1.09b, Spawn 1.09/1.09b | VC5 SP3 front end with the VC6 Processor Pack back end (C2 13.00.9044) | LINK 5.10.7303, VC5 LIBCMT, import libraries from the Platform SDK November 2000 (LIB 5.12.9049) |
 
@@ -74,9 +74,9 @@ From the PE and Rich headers, and confirmed by rebuilding.
 - **1.05** is the first Diablo patch built with VC5, and the only version built with `/O2 /Ob2` (all others
   are `/O1`), hence its 135 KB larger `.text`.
 - **Hellfire 1.01**'s back end appears to be SP3's; Hellfire 1.00 matches RTM.
-- **1.07**'s back end is still unknown; none of the other compilers match it, VC5 SP3's comes closest. It is
-  probably a `C2.DLL` that a VC5 front end can drive, dated before 1.07's link (1998-09-17) and older than
-  VC6 (it writes no Rich ID).
+- **1.07** is plain VC5 SP3: rebuilt byte for byte. Each file was compiled on its own, so the number of names declared
+  before the game's headers differs per file (`PAD107_*` in `MakefileVC`). Its Storm and DiabloUI import libraries
+  have no Rich ID, as Hellfire 1.01's.
 - **The VC6 SP3 back end** (`C2.DLL` 12.00.8447) is on the Visual Studio 6.0 SP3 disc as
   `os/system/msvcep.dll`; the SP3 installer renames it to `VC98\BIN\C2.DLL`.
 - Which import library version 1.00-1.04 linked hasn't been checked.

@@ -8,6 +8,8 @@
 PAD_NAMES(items, 0, 0, 1, 4)
 #elif VERSION == 108
 PAD_NAMES(items, 0, 0, 1, 5)
+#elif !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(items, 0, 2, 3, 8)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(items, 0, 0, 0, 2)
 #endif
@@ -799,8 +801,13 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 				bdam += itm->_iPLDam;
 				btohit += itm->_iPLToHit;
 				if (itm->_iPLAC) {
+#ifdef HELLFIRE
 					int tmpac = itm->_iAC;
 					tmpac *= itm->_iPLAC;
+#else
+					int tmpac = itm->_iPLAC;
+					tmpac *= itm->_iAC;
+#endif
 					tmpac /= 100;
 					if (tmpac == 0)
 						tmpac = 1;
@@ -2923,7 +2930,8 @@ int RndAllItems()
 			ri--;
 	}
 
-	return ril[random_(26, ri)];
+	i = random_(26, ri);
+	return ril[i];
 }
 
 #ifdef HELLFIRE
@@ -4702,10 +4710,7 @@ void PrintItemDetails(ItemStruct *x)
 		curruitem = *x;
 	}
 	PrintItemMisc(x);
-	mag = x->_iMinMag;
-	dex = x->_iMinDex;
-	str = x->_iMinStr;
-	if (mag + dex + str) {
+	if (x->_iMinStr + x->_iMinMag + x->_iMinDex) {
 		strcpy(tempstr, "Required:");
 		if (x->_iMinStr)
 			sprintf(tempstr, "%s %i Str", tempstr, x->_iMinStr);
@@ -4760,9 +4765,15 @@ void PrintItemDur(ItemStruct *x)
 	if (x->_itype == ITYPE_RING || x->_itype == ITYPE_AMULET)
 		AddPanelString("Not Identified", TRUE);
 	PrintItemMisc(x);
+#ifdef HELLFIRE
 	str = x->_iMinStr;
 	mag = x->_iMinMag;
 	dex = x->_iMinDex;
+#else
+	dex = x->_iMinDex;
+	str = x->_iMinStr;
+	mag = x->_iMinMag;
+#endif
 	if (str + mag + dex) {
 		strcpy(tempstr, "Required:");
 		if (x->_iMinStr)

@@ -2,6 +2,11 @@
 address_offset = 0x400C00
 
 [[func]]
+name = "operator delete"
+addr = 0x401000
+size = 0x1D
+
+[[func]]
 name = "GetErrorStr"
 addr = 0x40101D
 size = 0xAE
@@ -107,6 +112,11 @@ addr = 0x401EC1
 size = 0xD
 
 [[func]]
+name = "AutomapDown"
+addr = 0x401ECE
+size = 0xD
+
+[[func]]
 name = "AutomapLeft"
 addr = 0x401EDB
 size = 0xD
@@ -140,6 +150,11 @@ size = 0x781
 name = "DrawAutomapPlr"
 addr = 0x402998
 size = 0x3C7
+
+[[func]]
+name = "GetAutomapType"
+addr = 0x402D7F
+size = 0xD4
 
 [[func]]
 name = "DrawAutomapText"
@@ -642,6 +657,11 @@ addr = 0x408BB2
 size = 0x2C
 
 [[func]]
+name = "WinMain"
+addr = 0x408BDE
+size = 0x110
+
+[[func]]
 name = "diablo_parse_flags"
 addr = 0x408CEE
 size = 0xB5
@@ -665,6 +685,16 @@ size = 0x1E0
 name = "PressEscKey"
 addr = 0x409016
 size = 0x8F
+
+[[func]]
+name = "DisableInputWndProc"
+addr = 0x4090A5
+size = 0xC9
+
+[[func]]
+name = "GM_Game"
+addr = 0x40916E
+size = 0x278
 
 [[func]]
 name = "LeftMouseDown"
@@ -837,6 +867,11 @@ addr = 0x40B3CF
 size = 0x7E
 
 [[func]]
+name = "DRLG_FreeL1SP"
+addr = 0x40B44D
+size = 0x12
+
+[[func]]
 name = "DRLG_L5"
 addr = 0x40B45F
 size = 0x27B
@@ -857,6 +892,11 @@ addr = 0x40BA57
 size = 0x291
 
 [[func]]
+name = "InitL5Dungeon"
+addr = 0x40BCE8
+size = 0x22
+
+[[func]]
 name = "L5ClearFlags"
 addr = 0x40BD0A
 size = 0x1B
@@ -870,6 +910,11 @@ size = 0x237
 name = "L5drawRoom"
 addr = 0x40BF5C
 size = 0x37
+
+[[func]]
+name = "L5roomGen"
+addr = 0x40BF93
+size = 0x209
 
 [[func]]
 name = "L5checkRoom"
@@ -1010,6 +1055,11 @@ size = 0xCB
 name = "DRLG_LoadL2SP"
 addr = 0x40DC3F
 size = 0x59
+
+[[func]]
+name = "DRLG_FreeL2SP"
+addr = 0x40DC98
+size = 0x12
 
 [[func]]
 name = "DRLG_L2"
@@ -1182,6 +1232,11 @@ addr = 0x410715
 size = 0xAD
 
 [[func]]
+name = "DRLG_L3"
+addr = 0x4107C2
+size = 0x465
+
+[[func]]
 name = "InitL3Dungeon"
 addr = 0x410C27
 size = 0x36
@@ -1205,6 +1260,11 @@ size = 0x34
 name = "DRLG_L3FillDiags"
 addr = 0x410FB7
 size = 0x71
+
+[[func]]
+name = "DRLG_L3FillSingles"
+addr = 0x411028
+size = 0x5E
 
 [[func]]
 name = "DRLG_L3FillStraights"
@@ -1305,6 +1365,11 @@ size = 0xA6
 name = "DRLG_LoadL4SP"
 addr = 0x4129B8
 size = 0x58
+
+[[func]]
+name = "DRLG_FreeL4SP"
+addr = 0x412A10
+size = 0x12
 
 [[func]]
 name = "DRLG_L4SetSPRoom"
@@ -1430,6 +1495,11 @@ size = 0x131
 name = "L4drawRoom"
 addr = 0x414E20
 size = 0x37
+
+[[func]]
+name = "L4roomGen"
+addr = 0x414E57
+size = 0x209
 
 [[func]]
 name = "L4checkRoom"
@@ -1632,6 +1702,11 @@ addr = 0x41656A
 size = 0x57
 
 [[func]]
+name = "ui_sound_init"
+addr = 0x4165C1
+size = 0x7
+
+[[func]]
 name = "effects_play_sound"
 addr = 0x4165C8
 size = 0x65
@@ -1704,7 +1779,7 @@ size = 0x57
 [[func]]
 name = "CelBlitLight"
 addr = 0x416AA5
-size = 0x77
+size = 0xDC
 
 [[func]]
 name = "CelBlitLightTrans"
@@ -1749,7 +1824,7 @@ size = 0x55
 [[func]]
 name = "CelBlitLightSafe"
 addr = 0x417037
-size = 0x92
+size = 0xF7
 
 [[func]]
 name = "CelBlitLightTransSafe"
@@ -1937,9 +2012,19 @@ addr = 0x418819
 size = 0x203
 
 [[func]]
+name = "TopLevelExceptionFilter"
+addr = 0x418A46
+size = 0x18A
+
+[[func]]
 name = "fault_hex_format"
 addr = 0x418BD0
 size = 0xC3
+
+[[func]]
+name = "fault_unknown_module"
+addr = 0x418C93
+size = 0xE7
 
 [[func]]
 name = "fault_call_stack"
@@ -1967,6 +2052,11 @@ addr = 0x419002
 size = 0x3B
 
 [[func]]
+name = "gamemenu_update_multi"
+addr = 0x41903D
+size = 0x10
+
+[[func]]
 name = "gamemenu_off"
 addr = 0x41904D
 size = 0x9
@@ -1977,9 +2067,19 @@ addr = 0x419056
 size = 0x13
 
 [[func]]
+name = "gamemenu_previous"
+addr = 0x419069
+size = 0x5
+
+[[func]]
 name = "gamemenu_new_game"
 addr = 0x41906E
 size = 0x42
+
+[[func]]
+name = "gamemenu_quit_game"
+addr = 0x4190B0
+size = 0xD
 
 [[func]]
 name = "gamemenu_load_game"
@@ -1997,9 +2097,24 @@ addr = 0x4191BA
 size = 0xA
 
 [[func]]
+name = "gamemenu_options"
+addr = 0x4191C4
+size = 0x1B
+
+[[func]]
+name = "gamemenu_get_music"
+addr = 0x4191DF
+size = 0x19
+
+[[func]]
 name = "gamemenu_sound_music_toggle"
 addr = 0x4191F8
 size = 0x41
+
+[[func]]
+name = "gamemenu_get_sound"
+addr = 0x419239
+size = 0x19
 
 [[func]]
 name = "gamemenu_get_gamma"
@@ -2115,6 +2230,11 @@ size = 0x4F
 name = "DRLG_WillThemeRoomFit"
 addr = 0x419DDE
 size = 0x19C
+
+[[func]]
+name = "DRLG_CreateThemeRoom"
+addr = 0x419F7A
+size = 0x403
 
 [[func]]
 name = "DRLG_PlaceThemeRooms"
@@ -2267,6 +2387,11 @@ addr = 0x41AF23
 size = 0x14
 
 [[func]]
+name = "init_cleanup"
+addr = 0x41AF37
+size = 0x73
+
+[[func]]
 name = "init_run_office_from_start_menu"
 addr = 0x41AFAA
 size = 0x6D
@@ -2325,6 +2450,11 @@ size = 0x95
 name = "init_get_file_info"
 addr = 0x41B737
 size = 0xA0
+
+[[func]]
+name = "MainWndProc"
+addr = 0x41B7D7
+size = 0x9E
 
 [[func]]
 name = "init_activate_window"
@@ -2932,6 +3062,16 @@ addr = 0x424309
 size = 0xF9
 
 [[func]]
+name = "PrintItemDetails"
+addr = 0x424402
+size = 0x210
+
+[[func]]
+name = "PrintItemDur"
+addr = 0x424612
+size = 0x1FF
+
+[[func]]
 name = "UseItem"
 addr = 0x424811
 size = 0x542
@@ -2989,7 +3129,7 @@ size = 0xCF
 [[func]]
 name = "WitchItemOk"
 addr = 0x4251FA
-size = 0x4C
+size = 0x68
 
 [[func]]
 name = "RndWitchItem"
@@ -3312,6 +3452,11 @@ addr = 0x427935
 size = 0x23
 
 [[func]]
+name = "SaveGame"
+addr = 0x427958
+size = 0x4B2
+
+[[func]]
 name = "BSave"
 addr = 0x427E0A
 size = 0xE
@@ -3319,6 +3464,11 @@ size = 0xE
 [[func]]
 name = "WSave"
 addr = 0x427E18
+size = 0x47
+
+[[func]]
+name = "ISave"
+addr = 0x427E5F
 size = 0x47
 
 [[func]]
@@ -3352,9 +3502,24 @@ addr = 0x427F5E
 size = 0x2A
 
 [[func]]
+name = "SavePremium"
+addr = 0x427F88
+size = 0x2A
+
+[[func]]
 name = "SaveQuest"
 addr = 0x427FB2
 size = 0x59
+
+[[func]]
+name = "SaveLighting"
+addr = 0x42800B
+size = 0x22
+
+[[func]]
+name = "SaveVision"
+addr = 0x42802D
+size = 0x22
 
 [[func]]
 name = "SavePortal"
@@ -3404,7 +3569,12 @@ size = 0x27
 [[func]]
 name = "mainmenu_change_name"
 addr = 0x428A6A
-size = 0x12A
+size = 0x1D
+
+[[func]]
+name = "mainmenu_select_hero_dialog"
+addr = 0x428A87
+size = 0x10D
 
 [[func]]
 name = "mainmenu_loop"
@@ -3984,7 +4154,7 @@ size = 0x1D7
 [[func]]
 name = "MI_Guardian"
 addr = 0x42FED6
-size = 0x16D
+size = 0x1FD
 
 [[func]]
 name = "MI_Chain"
@@ -4637,6 +4807,11 @@ addr = 0x438FEA
 size = 0xF
 
 [[func]]
+name = "MAI_RR2"
+addr = 0x438FF9
+size = 0x311
+
+[[func]]
 name = "MAI_Mega"
 addr = 0x43930A
 size = 0xB
@@ -4704,7 +4879,7 @@ size = 0x65
 [[func]]
 name = "ProcessMonsters"
 addr = 0x43A6F4
-size = 0x2AD
+size = 0x343
 
 [[func]]
 name = "FreeMonsters"
@@ -4844,7 +5019,12 @@ size = 0x6B
 [[func]]
 name = "play_movie"
 addr = 0x43C130
-size = 0x14F
+size = 0xFB
+
+[[func]]
+name = "MovieWndProc"
+addr = 0x43C22B
+size = 0x54
 
 [[func]]
 name = "mpqapi_set_hidden"
@@ -5062,6 +5242,11 @@ addr = 0x43D49F
 size = 0x34
 
 [[func]]
+name = "delta_sync_monster"
+addr = 0x43D4D3
+size = 0x46
+
+[[func]]
 name = "delta_sync_golem"
 addr = 0x43D519
 size = 0x49
@@ -5145,6 +5330,11 @@ size = 0x39
 name = "NetSendCmdQuest"
 addr = 0x43DE4A
 size = 0x47
+
+[[func]]
+name = "NetSendCmdGItem"
+addr = 0x43DE91
+size = 0x18F
 
 [[func]]
 name = "NetSendCmdGItem2"
@@ -5667,6 +5857,26 @@ addr = 0x440DD4
 size = 0x23
 
 [[func]]
+name = "TList<EXTERNMESSAGE>::Create"
+addr = 0x440DF7
+size = 0x4C
+
+[[func]]
+name = "EXTERNMESSAGE::`scalar deleting destructor'"
+addr = 0x440E43
+size = 0x32
+
+[[func]]
+name = "TList<EXTERNMESSAGE>::Insert"
+addr = 0x440E75
+size = 0x66
+
+[[func]]
+name = "TLink<EXTERNMESSAGE>::Unlink"
+addr = 0x440EF6
+size = 0x2C
+
+[[func]]
 name = "multi_msg_add"
 addr = 0x440F22
 size = 0xE
@@ -6157,6 +6367,11 @@ addr = 0x444526
 size = 0xA9
 
 [[func]]
+name = "AddWeaponRack"
+addr = 0x4445CF
+size = 0x32
+
+[[func]]
 name = "AddTorturedBody"
 addr = 0x444601
 size = 0x2E
@@ -6197,6 +6412,11 @@ addr = 0x444CA2
 size = 0x23
 
 [[func]]
+name = "Obj_Door"
+addr = 0x444CC5
+size = 0x83
+
+[[func]]
 name = "Obj_Sarc"
 addr = 0x444D48
 size = 0x19
@@ -6224,7 +6444,7 @@ size = 0x11D
 [[func]]
 name = "ProcessObjects"
 addr = 0x445185
-size = 0x119
+size = 0x1BF
 
 [[func]]
 name = "ObjSetMicro"
@@ -6305,6 +6525,11 @@ size = 0xE1
 name = "ObjChangeMapResync"
 addr = 0x44648E
 size = 0xB5
+
+[[func]]
+name = "OperateL1Door"
+addr = 0x446543
+size = 0x8F
 
 [[func]]
 name = "OperateLever"
@@ -6557,6 +6782,21 @@ addr = 0x44A4AF
 size = 0xAD
 
 [[func]]
+name = "SaveGamma"
+addr = 0x44A55C
+size = 0x18
+
+[[func]]
+name = "palette_init"
+addr = 0x44A574
+size = 0x78
+
+[[func]]
+name = "LoadGamma"
+addr = 0x44A5EC
+size = 0x52
+
+[[func]]
 name = "LoadSysPal"
 addr = 0x44A63E
 size = 0xB3
@@ -6667,6 +6907,16 @@ addr = 0x44AD95
 size = 0x12B
 
 [[func]]
+name = "path_get_node1"
+addr = 0x44AEC0
+size = 0x1A
+
+[[func]]
+name = "path_get_node2"
+addr = 0x44AEDA
+size = 0x1A
+
+[[func]]
 name = "path_next_node"
 addr = 0x44AEF4
 size = 0x31
@@ -6737,6 +6987,11 @@ addr = 0x44B330
 size = 0x76
 
 [[func]]
+name = "pfile_rename_hero"
+addr = 0x44B3A6
+size = 0xC8
+
+[[func]]
 name = "pfile_flush_W"
 addr = 0x44B46E
 size = 0x21
@@ -6749,7 +7004,12 @@ size = 0x90
 [[func]]
 name = "game_2_ui_class"
 addr = 0x44B51F
-size = 0xB5
+size = 0x12
+
+[[func]]
+name = "pfile_ui_set_hero_infos"
+addr = 0x44B531
+size = 0xA3
 
 [[func]]
 name = "pfile_read_hero"
@@ -6769,7 +7029,12 @@ size = 0x7
 [[func]]
 name = "pfile_archive_contains_game"
 addr = 0x44B6E6
-size = 0x77
+size = 0x33
+
+[[func]]
+name = "pfile_ui_set_class_stats"
+addr = 0x44B719
+size = 0x44
 
 [[func]]
 name = "pfile_get_player_class"
@@ -6777,9 +7042,19 @@ addr = 0x44B75D
 size = 0xF
 
 [[func]]
+name = "pfile_ui_save_create"
+addr = 0x44B76C
+size = 0xE1
+
+[[func]]
 name = "pfile_get_file_name"
 addr = 0x44B84D
 size = 0x57
+
+[[func]]
+name = "pfile_delete_save"
+addr = 0x44B8A4
+size = 0x4A
 
 [[func]]
 name = "pfile_read_player_from_save"
@@ -6807,9 +7082,19 @@ addr = 0x44BA60
 size = 0x51
 
 [[func]]
+name = "GetTempSaveNames"
+addr = 0x44BAB1
+size = 0x35
+
+[[func]]
 name = "pfile_rename_temp_to_perm"
 addr = 0x44BAE6
 size = 0xAC
+
+[[func]]
+name = "GetPermSaveNames"
+addr = 0x44BB92
+size = 0x35
 
 [[func]]
 name = "pfile_write_save_file"
@@ -8607,6 +8892,11 @@ addr = 0x461579
 size = 0x12D
 
 [[func]]
+name = "SetTownMicros"
+addr = 0x4616A6
+size = 0xE9
+
+[[func]]
 name = "T_FillSector"
 addr = 0x46178F
 size = 0xB6
@@ -8887,6 +9177,21 @@ addr = 0x464416
 size = 0x48
 
 [[func]]
+name = "ForceSKingTrig"
+addr = 0x46445E
+size = 0x69
+
+[[func]]
+name = "ForceSChambTrig"
+addr = 0x4644C7
+size = 0x69
+
+[[func]]
+name = "ForcePWaterTrig"
+addr = 0x464530
+size = 0x69
+
+[[func]]
 name = "CheckTrigForce"
 addr = 0x464599
 size = 0xAD
@@ -8974,7 +9279,7 @@ size = 0x38
 [[func]]
 name = "drawTopArchesUpperScreen"
 addr = 0x464C00
-size = 0xA53
+size = 0x162D
 
 [[func]]
 name = "drawBottomArchesUpperScreen"
@@ -9004,5 +9309,4 @@ size = 0xE53
 [[func]]
 name = "world_draw_black_tile"
 addr = 0x46B25E
-size = 0x62
-
+size = 0x5C

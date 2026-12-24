@@ -26,6 +26,8 @@ char help_unused[0x468] = { 0 };
 #elif VERSION < 105
 int unused_help2;
 char help_unused[0x468];
+#elif VERSION < 108
+char help_unused[0x468] ZERO;
 #else
 char help_unused[0x46C] ZERO;
 #endif

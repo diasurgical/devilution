@@ -22,10 +22,8 @@ PAD_NAMES(scrollrt, 0, 0, 0, 9)
 #endif
 #ifdef HELLFIRE
 #define SCRL_FILE "SCROLLRT.cpp"
-#elif VERSION == 100
-#define SCRL_FILE "C:\\DIABLO\\retail\\SCROLLRT.CPP"
 #else
-#define SCRL_FILE "C:\\Src\\Diablo\\Source\\SCROLLRT.CPP"
+#define SCRL_FILE SRC_DIR "SCROLLRT.CPP"
 #endif
 
 /** unused */

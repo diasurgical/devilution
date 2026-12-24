@@ -42,7 +42,7 @@ static int sglTimeoutStart;
 TBuffer sgLoPriBuf;
 TBuffer sgHiPriBuf;
 static BOOL sgbNetInited = 0;
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 108
 /** unused */
 int multi_unused ZERO;
 #endif

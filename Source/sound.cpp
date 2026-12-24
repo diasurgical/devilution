@@ -24,10 +24,8 @@ PAD_NAMES(sound, 0, 0, 0, 1)
 #endif
 #ifdef HELLFIRE
 #define SND_FILE "SOUND.cpp"
-#elif VERSION == 100
-#define SND_FILE "C:\\DIABLO\\retail\\SOUND.CPP"
 #else
-#define SND_FILE "C:\\Src\\Diablo\\Source\\SOUND.CPP"
+#define SND_FILE SRC_DIR "SOUND.CPP"
 #endif
 
 static const char szSoundVolume[] = "Sound Volume";

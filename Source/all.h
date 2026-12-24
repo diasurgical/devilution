@@ -50,9 +50,14 @@ extern "C" {
 #include "mainmenu.h"
 #include "minitext.h"
 #include "misdat.h"
+#ifdef PAD_PLAYER_FIRST
+#include "player.h"
+#endif
 #include "missiles.h"
 #include "monstdat.h"
+#if !defined(PAD_MONSTER_LATE) && !defined(PAD_MONSTER_LAST)
 #include "monster.h"
+#endif
 #include "movie.h"
 #include "mpqapi.h"
 #include "msg.h"
@@ -61,16 +66,27 @@ extern "C" {
 #include "nthread.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(all_objdat, 0, 0, 0, 3)
+#elif !defined(HELLFIRE) && VERSION == 107 && !defined(PAD_NOGAP)
+PAD_NAMES(all_objdat, 0, 0, d, 0)
 #endif
 #include "objdat.h"
+#ifdef PAD_MONSTER_LATE
+#include "monster.h"
+#endif
 #include "objects.h"
 #include "pack.h"
 #include "palette.h"
 #include "path.h"
 #include "pfile.h"
+#ifndef PAD_MONSTER_LAST
 #include "player.h"
+#endif
 #include "plrmsg.h"
 #include "portal.h"
+#ifdef PAD_MONSTER_LAST
+#include "player.h"
+#include "monster.h"
+#endif
 #include "quests.h"
 #include "restrict.h"
 #include "scrollrt.h"

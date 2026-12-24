@@ -15,10 +15,8 @@
 #endif
 #ifdef HELLFIRE
 #define DX_FILE "dx.cpp"
-#elif VERSION == 100
-#define DX_FILE "C:\\DIABLO\\retail\\dx.cpp"
 #else
-#define DX_FILE "C:\\Src\\Diablo\\Source\\dx.cpp"
+#define DX_FILE SRC_DIR "dx.cpp"
 #endif
 
 BYTE *sgpBackBuf;

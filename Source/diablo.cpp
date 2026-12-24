@@ -22,7 +22,7 @@ PAD_NAMES(diablo_ghMainWnd, 0, 0, 1, a)
 #endif
 HWND ghMainWnd;
 /** unused */
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 108)
 DWORD sgdwUnused1[6];
 #elif VERSION >= 105
 DWORD sgdwUnused1[5];
@@ -871,7 +871,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 
 #if !defined(HELLFIRE) && VERSION >= 108
 	if (RestrictedTest())
-		ErrOkDlg(IDD_DIALOG10, 0, "C:\\Src\\Diablo\\Source\\DIABLO.CPP", 877);
+		ErrOkDlg(IDD_DIALOG10, 0, SRC_DIR "DIABLO.CPP", 877);
 	if (ReadOnlyTest()) {
 		if (!GetModuleFileName(ghInst, szFileName, sizeof(szFileName)))
 			szFileName[0] = '\0';

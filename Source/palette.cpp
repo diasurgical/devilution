@@ -20,17 +20,15 @@ PAD_NAMES(palette, 0, 0, 0, e)
 #endif
 #ifdef HELLFIRE
 #define PAL_FILE "PALETTE.cpp"
-#elif VERSION == 100
-#define PAL_FILE "C:\\DIABLO\\retail\\PALETTE.CPP"
 #else
-#define PAL_FILE "C:\\Src\\Diablo\\Source\\PALETTE.CPP"
+#define PAL_FILE SRC_DIR "PALETTE.CPP"
 #endif
 
 extern int gdwPalEntries;
 
 /** Specifies the gamma correction level. */
 static int gamma_correction = 100;
-#if !defined(HELLFIRE) && VERSION >= 102
+#if !defined(HELLFIRE) && VERSION >= 108
 /** Specifies whether colour cycling is enabled. */
 static BOOL color_cycling_enabled = TRUE;
 #endif
@@ -413,7 +411,7 @@ void palette_update_quest_palette(int n)
 	palette_update();
 }
 
-#if !defined(HELLFIRE) && VERSION >= 102
+#if !defined(HELLFIRE) && VERSION >= 108
 BOOL palette_get_color_cycling()
 {
 	return color_cycling_enabled;

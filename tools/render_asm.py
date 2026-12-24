@@ -62,13 +62,11 @@ else:
         packed = ("\n_DATA\tSEGMENT\r\n_WorldBoolFlag DD 00H\r\n_gdwCurrentMask DD 00H\r\n\tDB\t00H\t\t\t\t\t; unused\r\n"
                   "_gpCelFrame DD 00H\r\n_gpDrawMask DD 00H\r\n\tDD\t04H DUP (00H)\t\t\t; unused\r\n")
         txt = txt[:head.start()] + packed + txt[head.end():]
-        # ... and packs the tables (no gap before WorldTbl17_2)
-        txt = re.sub(r"\n\tORG \$\+\d+\r?(?=\n_WorldTbl)", "", txt)
-# Hellfire 1.01's object (Cvtomf510 too) starts its data at the next DWORD and packs the tables (no gap before
-# WorldTbl17_2)
+# every build packs the tables, VC4.2 and VC5 leave a gap before WorldTbl17_2
+txt = re.sub(r"\n\tORG \$\+\d+\r?(?=\n_WorldTbl)", "", txt)
+# Hellfire 1.01's object (Cvtomf510 too) starts its data at the next DWORD
 if hellfire:
     txt = txt.replace("_DATA\tSEGMENT BYTE USE32 PUBLIC 'DATA'", "_DATA\tSEGMENT DWORD USE32 PUBLIC 'DATA'", 1)
-    txt = re.sub(r"\n\tORG \$\+\d+\r?(?=\n_WorldTbl)", "", txt)
 # 1.09b (TASM) encodes "cmp ax, imm" in the accumulator form 66 3D iw; MASM would pick 66 83 F8 ib (same length)
 txt = re.sub(r"\tcmp\tax, (\d+)[^\r\n]*(\r?)\n", lambda m: f"\tDB\t066H, 03dH\t\t\t\t; cmp ax, {m.group(1)}{m.group(2)}\n\tDW\t{int(m.group(1)):05X}H{m.group(2)}\n", txt)
 res = txt.split("\n")

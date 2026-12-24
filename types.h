@@ -34,7 +34,9 @@ extern int myplr;
 #include <math.h>
 #include <time.h>
 #include <process.h>
+#if defined(HELLFIRE) || VERSION < 105 || VERSION >= 108
 #include <shlobj.h>
+#endif
 #include <shellapi.h>
 
 #ifdef __GNUC__
@@ -63,6 +65,40 @@ extern int myplr;
 #endif
 
 #include "defs.h"
+#if !defined(HELLFIRE) && VERSION == 107
+// The names of the headers 1.07 had before ours, MakefileVC adds each file's own (PAD_HDR)
+PAD_NAMES(types, 0, 5, 8, 0)
+#ifndef PAD_LOW
+PAD_NAMES(types_main, 0, 6, 0, 0)
+#endif
+#if PAD_HDR & 1
+PAD_NAMES(types_1, 0, 0, 0, 1)
+#endif
+#if PAD_HDR & 2
+PAD_NAMES(types_2, 0, 0, 0, 2)
+#endif
+#if PAD_HDR & 4
+PAD_NAMES(types_4, 0, 0, 0, 4)
+#endif
+#if PAD_HDR & 8
+PAD_NAMES(types_8, 0, 0, 0, 8)
+#endif
+#if PAD_HDR & 16
+PAD_NAMES(types_16, 0, 0, 1, 0)
+#endif
+#if PAD_HDR & 32
+PAD_NAMES(types_32, 0, 0, 2, 0)
+#endif
+#if PAD_HDR & 64
+PAD_NAMES(types_64, 0, 0, 4, 0)
+#endif
+#if PAD_HDR & 128
+PAD_NAMES(types_128, 0, 0, 8, 0)
+#endif
+#if PAD_HDR & 256
+PAD_NAMES(types_256, 0, 1, 0, 0)
+#endif
+#endif
 #include "enums.h"
 #include "structs.h"
 

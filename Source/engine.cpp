@@ -2795,23 +2795,23 @@ BYTE *DiabloAllocPtr(DWORD dwBytes)
 
 	sgMemCrit.Enter();
 #if VERSION == 100
-	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\DIABLO\\retail\\ENGINE.CPP", 2104);
+	buf = (BYTE *)SMemAlloc(dwBytes, SRC_DIR "ENGINE.CPP", 2104);
 #elif VERSION < 103
-	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2236);
+	buf = (BYTE *)SMemAlloc(dwBytes, SRC_DIR "ENGINE.CPP", 2236);
 #elif defined(HELLFIRE)
 	buf = (BYTE *)SMemAlloc(dwBytes, "ENGINE.cpp", 2242, 0);
 #else
-	buf = (BYTE *)SMemAlloc(dwBytes, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2236, 0);
+	buf = (BYTE *)SMemAlloc(dwBytes, SRC_DIR "ENGINE.CPP", 2236, 0);
 #endif
 	sgMemCrit.Leave();
 
 	if (buf == NULL) {
 #if VERSION == 100
-		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\DIABLO\\retail\\ENGINE.CPP", 2137);
+		ErrDlg(IDD_DIALOG2, GetLastError(), SRC_DIR "ENGINE.CPP", 2137);
 #elif defined(HELLFIRE)
 		ErrDlg(IDD_DIALOG2, GetLastError(), "ENGINE.cpp", 2275);
 #else
-		ErrDlg(IDD_DIALOG2, GetLastError(), "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2269);
+		ErrDlg(IDD_DIALOG2, GetLastError(), SRC_DIR "ENGINE.CPP", 2269);
 #endif
 	}
 
@@ -2827,13 +2827,13 @@ void mem_free_dbg(void *p)
 	if (p) {
 		sgMemCrit.Enter();
 #if VERSION == 100
-		SMemFree(p, "C:\\DIABLO\\retail\\ENGINE.CPP", 2185);
+		SMemFree(p, SRC_DIR "ENGINE.CPP", 2185);
 #elif VERSION < 103
-		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2317);
+		SMemFree(p, SRC_DIR "ENGINE.CPP", 2317);
 #elif defined(HELLFIRE)
 		SMemFree(p, "ENGINE.cpp", 2333, 0);
 #else
-		SMemFree(p, "C:\\Src\\Diablo\\Source\\ENGINE.CPP", 2317, 0);
+		SMemFree(p, SRC_DIR "ENGINE.CPP", 2317, 0);
 #endif
 		sgMemCrit.Leave();
 	}
@@ -4004,17 +4004,17 @@ PAD_NAMES(engine_Cl2DrawOutline, 0, 0, 0, d)
  */
 void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, int CelCap)
 {
-#ifdef HELLFIRE
-	BYTE *pRLEBytes, *pDecodeTo;
-	int nSize, nDataSize, nDataCap;
-	DWORD *pFrameTable;
-	int nDataStart;
-#else
+#if !defined(HELLFIRE) && VERSION < 105
 	int nDataStart, nDataCap;
 	BYTE *pRLEBytes;
 	int nDataSize, nSize;
 	BYTE *pDecodeTo;
 	DWORD *pFrameTable;
+#else
+	BYTE *pRLEBytes, *pDecodeTo;
+	int nSize, nDataSize, nDataCap;
+	DWORD *pFrameTable;
+	int nDataStart;
 #endif
 
 	assert(pCelBuff != NULL);

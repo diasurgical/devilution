@@ -324,7 +324,7 @@ static void fault_unknown_module(LPCVOID lpAddress, LPSTR lpModuleName, int iMax
 	LONG ntOffset;
 	PIMAGE_NT_HEADERS ntHeader;
 	PIMAGE_SECTION_HEADER section;
-	DWORD numSections, moduleOffset, sectionSize, sectionAddress;
+	DWORD numSections, moduleOffset, sectionAddress, sectionEnd;
 	int i;
 
 	lstrcpyn(lpModuleName, szUnknown, iMaxLength);
@@ -352,12 +352,9 @@ static void fault_unknown_module(LPCVOID lpAddress, LPSTR lpModuleName, int iMax
 				numSections = ntHeader->FileHeader.NumberOfSections;
 				moduleOffset = (BYTE *)lpAddress - (BYTE *)dosHeader;
 				for (i = 0; i < numSections; i++, section++) {
-					sectionSize = section->SizeOfRawData;
 					sectionAddress = section->VirtualAddress;
-					if (section->SizeOfRawData <= section->Misc.VirtualSize)
-						sectionSize = section->Misc.VirtualSize;
-
-					if (moduleOffset >= sectionAddress && moduleOffset <= sectionAddress + sectionSize) {
+					sectionEnd = sectionAddress + max(section->SizeOfRawData, section->Misc.VirtualSize);
+					if (moduleOffset >= sectionAddress && moduleOffset <= sectionEnd) {
 						*sectionNum = i + 1;
 						*sectionOffset = moduleOffset - sectionAddress;
 						return;
@@ -405,6 +402,11 @@ static char *fault_get_error_type(DWORD dwMessageId, LPSTR lpString1, DWORD nSiz
 	case EXCEPTION_STACK_OVERFLOW:
 		s = "STACK_OVERFLOW";
 		break;
+#if VERSION < 108
+	case EXCEPTION_FLT_DENORMAL_OPERAND:
+		s = "FLT_DENORMAL_OPERAND";
+		break;
+#endif
 	case EXCEPTION_FLT_DIVIDE_BY_ZERO:
 		s = "FLT_DIVIDE_BY_ZERO";
 		break;
@@ -432,9 +434,11 @@ static char *fault_get_error_type(DWORD dwMessageId, LPSTR lpString1, DWORD nSiz
 	case EXCEPTION_PRIV_INSTRUCTION:
 		s = "PRIV_INSTRUCTION";
 		break;
+#if VERSION >= 108
 	case EXCEPTION_FLT_DENORMAL_OPERAND:
 		s = "FLT_DENORMAL_OPERAND";
 		break;
+#endif
 	case EXCEPTION_INVALID_HANDLE:
 		s = "INVALID_HANDLE";
 		break;

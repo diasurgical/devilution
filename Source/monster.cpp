@@ -1188,6 +1188,8 @@ void PlaceQuestMonsters()
 PAD_NAMES(monster_PlaceGroup, 0, 0, 0, 3)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_PlaceGroup, 0, 0, 0, b)
+#elif !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(monster_PlaceGroup, 0, 0, 1, 9)
 #endif
 #ifdef HELLFIRE
 static
@@ -1577,7 +1579,7 @@ void M_Enemy(int i)
 #endif
 			)
 				continue;
-#if defined(HELLFIRE) || VERSION < 108
+#if defined(HELLFIRE) || VERSION < 107
 			sameroom = (dTransVal[Monst->_mx][Monst->_my] == dTransVal[plr[pnum]._px][plr[pnum]._py]);
 #else
 			if (dTransVal[Monst->_mx][Monst->_my] == dTransVal[plr[pnum]._px][plr[pnum]._py])
@@ -4737,6 +4739,8 @@ void MAI_Cleaver(int i)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_MAI_Round, 0, 0, 2, c)
+#elif !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(monster_MAI_Round, 0, 0, 8, 6)
 #endif
 void MAI_Round(int i, BOOL special)
 {
@@ -5192,6 +5196,9 @@ void MAI_Diablo(int i)
 	MAI_RoundRanged(i, MIS_DIABAPOCA, FALSE, 40, 0);
 }
 
+#if !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(monster_MAI_RR2, 0, 0, 0, 5)
+#endif
 void MAI_RR2(int i, int mistype, int dam)
 {
 	MonsterStruct *Monst;
@@ -5426,6 +5433,9 @@ void monster_unused()
 	}
 }
 #endif
+#if !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(monster_MAI_SkelKing, 0, 0, 0, 3)
+#endif
 void MAI_SkelKing(int i)
 {
 	MonsterStruct *Monst;
@@ -5502,6 +5512,8 @@ void MAI_SkelKing(int i)
 PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, a)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, 1)
+#elif !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(monster_MAI_Rhino, 0, 0, 0, d)
 #endif
 void MAI_Rhino(int i)
 {
@@ -5657,6 +5669,9 @@ void MAI_HorkDemon(int i)
 }
 #endif
 
+#if !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(monster_MAI_Counselor, 0, 0, 0, 5)
+#endif
 void MAI_Counselor(int i)
 {
 	int dist, fx, mx, fy, my, md, v;
@@ -5917,6 +5932,9 @@ void MAI_SnotSpil(int i)
 		Monst->_mAnimData = Monst->MType->Anims[MA_STAND].Data[md];
 }
 
+#if !defined(HELLFIRE) && VERSION == 107
+PAD_NAMES(monster_MAI_Lazurus, 0, 0, 0, 1)
+#endif
 void MAI_Lazurus(int i)
 {
 	int mx, my, md;
@@ -7202,8 +7220,8 @@ BOOL PosOkMonst3(int i, int x, int y)
 	BOOL ret, fire, isdoor;
 	int m;
 
-	fire = FALSE;
 	ret = TRUE;
+	fire = FALSE;
 	isdoor = FALSE;
 
 	if (ret && dObject[x][y] != 0) {

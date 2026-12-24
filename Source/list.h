@@ -52,8 +52,12 @@ public:
 	{
 		T *node;
 		while ((node = m_link.Next()) != NULL) {
+#if VERSION < 108
+			delete node;
+#else
 			node->Delete(0x0);
 			SDelete(node);
+#endif
 		}
 	}
 
@@ -71,7 +75,11 @@ public:
 	void Insert(T *node, InsertPos pos, T *ref)
 	{
 		TLink<T> *reflink;
+#if VERSION < 108
+		TLink<T> *i = GetLinkFromNode(node);
+#else
 		TLink<T> *i = node ? GetLinkFromNode(node) : &m_link;
+#endif
 		if (i->IsLinked())
 			i->Unlink();
 
@@ -100,10 +108,15 @@ public:
 	}
 	T *Remove(T *node)
 	{
+#if VERSION < 108
+		T *next = node->m_Link.Next();
+		delete node;
+#else
 		TLink<T> *link = node ? &node->m_Link : &m_link;
 		T *next = link->Next();
 		node->Delete(0x0);
 		SDelete(node);
+#endif
 		return next;
 	}
 	T *Create(InsertPos pos = BEFORE, size_t extra = 0, int memflags = 0)
@@ -164,7 +177,11 @@ public:
 		Unlink();
 	}
 
+#if VERSION < 108
+	BOOL IsLinked() const
+#else
 	bool IsLinked() const
+#endif
 	{
 		return m_prevLink != NULL;
 	}

@@ -31,6 +31,14 @@ private:
 // static float msgcmd_init_cpp_value = 0x7F800000;
 
 struct EXTERNMESSAGE;
+#if VERSION < 108
+struct EXTERNMESSAGE {
+	~EXTERNMESSAGE()
+	{
+		// BUGFIX: this is already called by m_Link's destructor
+		m_Link.Unlink();
+	}
+#else
 template <class T>
 struct TDeletable {
 	void *Delete(DWORD flags)
@@ -47,6 +55,7 @@ struct TDeletable {
 };
 
 struct EXTERNMESSAGE : TDeletable<EXTERNMESSAGE> {
+#endif
 	LIST_LINK(EXTERNMESSAGE)
 	m_Link;
 	char command[COMMAND_LEN];
@@ -56,6 +65,13 @@ struct EXTERNMESSAGE : TDeletable<EXTERNMESSAGE> {
 	}
 	void operator delete(void *address)
 	{
+#if VERSION == 105
+		if (address != NULL)
+			SMemFree(address, "..\\h\\storm.h", 994, 0);
+#elif VERSION < 108
+		if (address != NULL)
+			SMemFree(address, "p:\\dev\\h\\sapi.h", 673, 0);
+#endif
 	}
 };
 

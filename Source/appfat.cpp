@@ -23,7 +23,13 @@ static int cleanup_thread_id = 0;
 void __cdecl operator delete(void *ptr)
 {
 	if (ptr != NULL) {
+#if VERSION == 105
+		SMemFree(ptr, "..\\h\\storm.h", 994, 0);
+#elif VERSION == 107
+		SMemFree(ptr, "p:\\dev\\h\\sapi.h", 673, 0);
+#else
 		SMemFree(ptr, "delete", -1, 0);
+#endif
 	}
 }
 
@@ -803,8 +809,8 @@ void DirErrorDlg(const char *error)
 /*
  * unused: stand-ins for code of the original build. LINK sorts the COMDATs for
  * /OPT:ICF by size with an unstable qsort, so the count and sizes of these
- * (100 bytes; Diablo: 80, 100, 23, 8, 8, 55; Diablo 1.08: 5, 49, 5, 42, 57, 27;
- * Spawn 1.08: 55, 61, 9, 29, 55; Hellfire 1.01: 22, 14, 56, 9, 60, 34) pick the
+ * (100 bytes; Diablo: 80, 100, 23, 8, 8, 55; Diablo 1.07: 59, 51, 58, 80, 9;
+ * Diablo 1.08: 5, 49, 5, 42, 57, 27; Spawn 1.08: 55, 61, 9, 29, 55; Hellfire 1.01: 22, 14, 56, 9, 60, 34) pick the
  * copy of each set of identical functions that survives.
  */
 #ifdef HELLFIRE
@@ -820,6 +826,12 @@ extern "C" int zzdummy1(int a) { int x = a; x ^= x >> 5; x ^= x >> 17; x ^= x >>
 extern "C" int zzdummy2(int a) { int x = a; x = x * 0x57fd83b; return x; }
 extern "C" int zzdummy3(int a) { int x = a; x ^= 0x6f0661d; x = x * 0x20 + a; x -= a << 10; x ^= x >> 7; return x; }
 extern "C" int zzdummy4(int a) { int x = a; x ^= x >> 7; x ^= x >> 6; x ^= x >> 24; x = x * 0x1dc18798; x = x * 0x2d; x ^= 0x33; x -= a << 18; x = x * 0x39d75e1a; x -= a << 17; x += 0x4c; return x; }
+#elif VERSION == 107
+extern "C" int zzdummy0(int a) { int x = a; x -= a << 13; x ^= x >> 28; x ^= 0x1ee887cd; x ^= x >> 19; x = x * 0x62 + a; x -= a << 13; x ^= 0x55; x += 0x20237c81; x -= a << 5; x ^= x >> 27; return x; }
+extern "C" int zzdummy1(int a) { int x = a; x -= a << 3; x += 0x704a01d9; x ^= 0x7e070e55; x += 0x46f328f7; x ^= x >> 12; x -= a << 2; x = x * 0x1ae9fd37; x ^= 0x62c46c39; return x; }
+extern "C" int zzdummy2(int a) { int x = a; x ^= 0x423e93d3; x ^= x >> 17; x ^= x >> 29; x = x * 0x73; x -= a << 24; x ^= x >> 5; x ^= 0x297d844d; x -= a << 21; x = x * 0x1abbf163; return x; }
+extern "C" int zzdummy3(int a) { int x = a; x += 0x366a1f19; x ^= x >> 3; x ^= x >> 13; x ^= 0x5f; x ^= x >> 30; x = x * 0x3 + a; x ^= x >> 4; x ^= 0x34ee133f; x = x * 0x2c + a; x += 0x29fb1ec7; x = x * 0x55 + a; x ^= 0x5fed6e0d; x ^= x >> 16; return x; }
+extern "C" int zzdummy4(int a) { int x = a; x = x * 0x627834f; return x; }
 #elif VERSION == 108
 extern "C" int zzdummy0(int a) { int x = a; x = x * 3 + 0x3; return x; }
 extern "C" int zzdummy1(int a) { int x = a; x ^= x >> 9; x ^= x >> 22; x ^= 0x252c311d; x ^= x >> 24; x = x * 0x22 + a; x ^= x >> 8; x -= a << 15; x ^= 0xee994fc; return x; }
