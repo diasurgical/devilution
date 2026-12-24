@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(palette, 0, 0, 0, e)
 #endif
 
@@ -158,7 +158,7 @@ static void LoadSysPal()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(palette_palette_init, 0, 0, 1, 5)
 #endif
 void palette_init()

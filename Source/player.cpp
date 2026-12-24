@@ -4930,7 +4930,7 @@ void SyncPlrAnim(int pnum)
 	assert(plr[pnum]._pAnimData);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_SyncInitPlrPos, 0, 0, 4, 3)
 #endif
 void SyncInitPlrPos(int pnum)
@@ -5168,7 +5168,7 @@ void ModifyPlrDex(int p, int l)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_ModifyPlrVit, 0, 0, 1, e)
 #endif
 void ModifyPlrVit(int p, int l)

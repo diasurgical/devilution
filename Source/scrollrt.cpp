@@ -127,7 +127,7 @@ void ClearCursor() // CODE_FIX: this was supposed to be in cursor.cpp
 	sgdwOldWdt = 0;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 1, d)
 #endif
 /**

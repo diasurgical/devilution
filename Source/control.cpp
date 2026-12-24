@@ -647,7 +647,7 @@ void DrawSpellList()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_SetSpell, 0, 0, 7, 8)
 #endif
 void SetSpell()
@@ -1585,7 +1585,7 @@ void DoAutoMap()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_CheckPanelInfo, 0, 0, 7, b)
 #endif
 /**

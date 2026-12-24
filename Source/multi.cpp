@@ -95,7 +95,7 @@ void __cdecl dumphist(const char *pszFmt, ...)
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(multi_buffer_init, 0, 0, 1, 1)
 #endif
 static void buffer_init(TBuffer *pBuf)
@@ -378,7 +378,7 @@ static void multi_clear_left_tbl()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(multi_multi_player_left, 0, 0, 1, 1)
 #endif
 void multi_player_left(int pnum, int reason)

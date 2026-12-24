@@ -35,7 +35,7 @@ static BOOLEAN save_archive_open = 0;
 
 /* data */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(mpqapi_mpqapi_xor_buf, 0, 0, 2, 9)
 #endif
 static void mpqapi_xor_buf(char *pbData)
@@ -120,7 +120,7 @@ static BOOLEAN mpqapi_reg_store_modification_time(char *pbData, DWORD dwLen)
 #endif
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(mpqapi_mpqapi_set_hidden, 0, 0, 0, 5)
 #endif
 BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
@@ -139,7 +139,7 @@ BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
 		return SetFileAttributes(pszArchive, dwFileAttributesToSet);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(mpqapi_mpqapi_time_equal, 0, 0, 0, 1)
 #endif
 #if VERSION == 100
@@ -401,7 +401,7 @@ static BOOL mpqapi_can_seek()
 	return SetFilePointer(sghArchive, sgdwMpqoffset, NULL, FILE_BEGIN) == -1 ? FALSE : SetEndOfFile(sghArchive);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(mpqapi_ParseMPQHeader, 0, 0, 0, 1)
 #endif
 static BOOL ParseMPQHeader(_FILEHEADER *pHdr, DWORD *pdwNextFileStart)

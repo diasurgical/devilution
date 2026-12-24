@@ -5,7 +5,7 @@
  */
 #include "all.h"
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(spells_GetManaAmount, 0, 0, 0, e)
 #endif
 int GetManaAmount(int id, int sn)
@@ -220,7 +220,7 @@ static void PlacePlayer(int pnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(spells_DoResurrect, 0, 0, 0, 7)
 #endif
 /**

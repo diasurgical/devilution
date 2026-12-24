@@ -4,7 +4,7 @@
  * Implementation of light and vision.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(lighting, 0, 0, 1, 4)
 #endif
 
@@ -493,7 +493,7 @@ int lighting_unused ZERO;
 BOOL lightflag = 0;
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(lighting_RotateRadius, 0, 0, 6, 2)
 #endif
 void RotateRadius(int &x, int &y, int &dx, int &dy, int &lx, int &ly, int &bx, int &by)
@@ -815,7 +815,7 @@ void DoVision(int nXPos, int nYPos, int nRadius, BOOL doautomap, BOOL visible)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(lighting_FreeLightTable, 0, 0, 9, 5)
 #endif
 void FreeLightTable()

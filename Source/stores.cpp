@@ -71,7 +71,7 @@ int stextsel ZERO;
 char stextscrldbtn ZERO;
 int gossipend ZERO;
 BYTE *pSTextSpinCels ZERO;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_stextsval, 0, 0, 0, 1)
 #endif
 int stextsval ZERO;
@@ -149,7 +149,7 @@ void SetupTownStores()
 #endif
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_FreeStoreMem, 0, 0, 1, 5)
 #endif
 void FreeStoreMem()
@@ -831,7 +831,7 @@ BOOL SmithRepairOk(int i)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, 5, e)
 #endif
 static void AddStoreHoldRepair(ItemStruct *itm, int i)
@@ -868,7 +868,7 @@ void S_StartSRepair()
 	storenumh = 0;
 	for (i = 0; i < 48; i++)
 		storehold[i]._itype = ITYPE_NONE;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 	// Unsigned subtraction keeps the durability comparison defined and matches the 1.00 load order.
 	if (plr[myplr].InvBody[INVLOC_HEAD]._itype != ITYPE_NONE
 	    && (unsigned)plr[myplr].InvBody[INVLOC_HEAD]._iDurability - plr[myplr].InvBody[INVLOC_HEAD]._iMaxDur != 0) {

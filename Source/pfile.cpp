@@ -33,7 +33,7 @@ BOOL gbValidSaveFile ZERO;
 BOOL gbLoadGame = 0;
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(pfile_pfile_check_available_space, 0, 0, 0, 3)
 #endif
 static void pfile_check_available_space(char *pszDir)
@@ -208,7 +208,7 @@ static BOOL __stdcall pfile_get_file_name(DWORD lvl, char *dst)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(pfile_pfile_read_hero, 0, 0, 1, 5)
 #endif
 static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)

@@ -110,7 +110,7 @@ static BYTE *CaptureEnc(BYTE *src, BYTE *dst, int width)
 	return dst;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(capture_CapturePix, 0, 0, 0, f)
 #endif
 /**

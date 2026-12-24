@@ -3,7 +3,7 @@
  *
  * Implementation of the catacombs level generation algorithms.
  */
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 int zzdrlg_l2_pre_0(int);
 #endif
 #include "all.h"
@@ -1629,7 +1629,7 @@ int Patterns[100][10] = {
 	{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 };
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l2_DRLG_L2PlaceMiniSet, 0, 0, 1, 8)
 #endif
 static BOOL DRLG_L2PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int ldir)

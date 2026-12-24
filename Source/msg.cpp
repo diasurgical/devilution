@@ -27,7 +27,7 @@ BOOL deltaload = 0;
 BYTE gbBufferMsgs = 0;
 int dwRecCount ZERO;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_msg_get_next_packet, 0, 0, 0, 1)
 #endif
 static void msg_get_next_packet()
@@ -225,7 +225,7 @@ static BYTE *DeltaExportItem(BYTE *dst, TCmdPItem *src)
 	return dst;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_DeltaImportItem, 0, 0, 1, 8)
 #endif
 static BYTE *DeltaImportItem(BYTE *src, TCmdPItem *dst)
@@ -406,7 +406,7 @@ void DeltaExportData(int pnum)
 	dthread_send_delta(pnum, CMD_DLEVEL_END, &src, 1);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_DeltaImportData, 0, 0, 0, d)
 #endif
 static void DeltaImportData(BYTE cmd, DWORD recv_offset)
@@ -582,7 +582,7 @@ void delta_leave_sync(BYTE bLevel)
 	memcpy(&sgLocals[bLevel].automapsv, automapview, sizeof(automapview));
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_delta_sync_object, 0, 0, 1, 1)
 #endif
 static void delta_sync_object(int oi, BYTE bCmd, BYTE bLevel)
@@ -701,7 +701,7 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_delta_portal_inited, 0, 0, 1, 0)
 #endif
 BOOL delta_portal_inited(int i)
@@ -764,7 +764,7 @@ void DeltaAddItem(int ii)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 6, c)
 #endif
 void DeltaSaveLevel()
@@ -945,7 +945,7 @@ void DeltaLoadLevel()
 	deltaload = FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_NetSendCmd, 0, 0, 2, 4)
 #endif
 void NetSendCmd(BOOL bHiPri, BYTE bCmd)
@@ -1454,7 +1454,7 @@ static void __cdecl msg_errorf(const char *pszFmt, ...)
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_ParseCmd, 0, 0, a, 6)
 #endif
 #if VERSION < 103

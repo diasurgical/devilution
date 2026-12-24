@@ -109,7 +109,7 @@ int pcurs ZERO;
 
 /* rdata */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(cursor_InitCursor, 0, 0, 1, 5)
 #endif
 void InitCursor()

@@ -92,7 +92,7 @@ WNDPROC CurrentProc;
 
 /* data */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(init_init_run_office, 0, 0, 0, 1)
 #endif
 static void init_run_office(char *dir)

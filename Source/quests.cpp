@@ -101,7 +101,7 @@ int qlist[MAXQUESTS];
 int qfade;
 BYTE *pQLogCel;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(quests_InitQuests, 0, 0, 0, 8)
 #endif
 void InitQuests()
@@ -290,7 +290,7 @@ BOOL ForceQuests()
 	return FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(quests_QuestStatus, 0, 0, d, d)
 #endif
 BOOL QuestStatus(int i)
@@ -636,7 +636,7 @@ void DrawSChamber(int q, int x, int y)
 	mem_free_dbg(setp);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(quests_DrawLTBanner, 0, 0, 8, a)
 #endif
 void DrawLTBanner(int x, int y)
@@ -972,7 +972,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(quests_DrawQuestLog, 0, 0, 0, a)
 #endif
 void DrawQuestLog()

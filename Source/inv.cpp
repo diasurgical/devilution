@@ -3,18 +3,18 @@
  *
  * Implementation of player inventory.
  */
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 int zzinv_pre_0(int); int zzinv_pre_1(int); int zzinv_pre_2(int); int zzinv_pre_3(int); int zzinv_pre_4(int); int zzinv_pre_5(int); int zzinv_pre_6(int); int zzinv_pre_7(int); int zzinv_pre_8(int); int zzinv_pre_9(int); int zzinv_pre_a(int); int zzinv_pre_b(int); int zzinv_pre_c(int); int zzinv_pre_d(int); int zzinv_pre_e(int); int zzinv_pre_f(int); int zzinv_pre_10(int); int zzinv_pre_11(int); int zzinv_pre_12(int); int zzinv_pre_13(int); int zzinv_pre_14(int); int zzinv_pre_15(int); int zzinv_pre_16(int); int zzinv_pre_17(int); int zzinv_pre_18(int); int zzinv_pre_19(int); int zzinv_pre_1a(int); int zzinv_pre_1b(int); int zzinv_pre_1c(int); int zzinv_pre_1d(int); int zzinv_pre_1e(int); int zzinv_pre_1f(int); int zzinv_pre_20(int); int zzinv_pre_21(int); int zzinv_pre_22(int); int zzinv_pre_23(int); int zzinv_pre_24(int); int zzinv_pre_25(int); int zzinv_pre_26(int); int zzinv_pre_27(int); int zzinv_pre_28(int); int zzinv_pre_29(int); int zzinv_pre_2a(int); int zzinv_pre_2b(int); int zzinv_pre_2c(int); int zzinv_pre_2d(int); int zzinv_pre_2e(int); int zzinv_pre_2f(int); int zzinv_pre_30(int); int zzinv_pre_31(int); int zzinv_pre_32(int); int zzinv_pre_33(int); int zzinv_pre_34(int); int zzinv_pre_35(int);
 #endif
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv, 0, 0, 0, b)
 #endif
 
 /** Specifies the starting inventory slots for placement of 2x2 items. */
 int AP2x2Tbl[10] = { 8, 28, 6, 26, 4, 24, 2, 22, 0, 20 };
 BOOL invflag ZERO;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_pInvCels, 0, 0, 1, 9)
 #endif
 static BYTE *pInvCels ZERO;
@@ -121,7 +121,7 @@ static DWORD sgdwLastTime ZERO; // check name
 
 /* data */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_FreeInvGFX, 0, 0, 0, c)
 #endif
 void FreeInvGFX()
@@ -214,7 +214,7 @@ void InvDrawSlotBack(int X, int Y, int W, int H)
 #endif
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_DrawInv, 0, 0, 0, 3)
 #endif
 /**
@@ -792,7 +792,7 @@ void DrawInvBelt()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_AutoPlace, 0, 0, 0, e)
 #endif
 BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
@@ -850,7 +850,7 @@ BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 	return done;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_SpecialAutoPlace, 0, 0, 4, 3)
 #endif
 BOOL SpecialAutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
@@ -1034,7 +1034,7 @@ BOOL GoldAutoPlace(int pnum)
 	return done;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_WeaponAutoPlace, 0, 0, 0, d)
 #endif
 BOOL WeaponAutoPlace(int pnum)
@@ -1090,7 +1090,7 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 
 #if HELLFIRE >= 101
 PAD_NAMES(inv_CheckInvPaste, 0, 0, 8, 0)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(inv_CheckInvPaste, 0, 0, 5, f)
 #endif
 void CheckInvPaste(int pnum, int mx, int my)
@@ -1604,7 +1604,7 @@ void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed)
 	CalcPlrInv(pnum, TRUE);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_CheckInvCut, 0, 0, 4, 8)
 #endif
 void CheckInvCut(int pnum, int mx, int my)
@@ -2246,7 +2246,7 @@ void InvGetItem(int pnum, int ii)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_AutoGetItem, 0, 0, 4, 9)
 #endif
 void AutoGetItem(int pnum, int ii)
@@ -2699,7 +2699,7 @@ int InvPutItem(int pnum, int x, int y)
 	return ii;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_SyncPutItem, 0, 0, a, 5)
 #endif
 int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, int Id, int dur, int mdur, int ch, int mch, int ivalue, DWORD ibuff

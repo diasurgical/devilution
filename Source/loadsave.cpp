@@ -397,7 +397,7 @@ static void SavePortal(int i)
 	tbuff += sizeof(*portal);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(loadsave_SaveGame, 0, 0, 1, 6)
 #endif
 void SaveGame()

@@ -8,7 +8,7 @@
 PAD_NAMES(town, 0, 0, 0, 1)
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(town_town_clear_upper_buf, 0, 2, 8, 2)
 #endif
 /**
@@ -938,7 +938,7 @@ void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, 
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(town_town_draw_upper, 0, 0, 6, 8)
 #endif
 /**
@@ -1442,7 +1442,7 @@ void SetTownMicros()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(town_T_FillSector, 0, 0, 1, 0)
 #endif
 /**

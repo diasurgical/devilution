@@ -7,13 +7,13 @@
 #include "../3rdParty/PKWare/pkware.h"
 #if HELLFIRE >= 101
 PAD_NAMES(encrypt, 7, 0, 0, 0)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(encrypt, 0, 0, 1, 9)
 #endif
 
 DWORD hashtable[5][256] ZERO;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(encrypt_Decrypt, 0, 0, 0, 2)
 #endif
 void Decrypt(DWORD *castBlock, DWORD size, DWORD key)
@@ -47,7 +47,7 @@ void Encrypt(DWORD *castBlock, DWORD size, DWORD key)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(encrypt_Hash, 0, 0, 1, b)
 #endif
 DWORD Hash(const char *s, int type)

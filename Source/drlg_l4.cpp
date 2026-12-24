@@ -19,7 +19,7 @@ int diabquad2y;
 int diabquad3y;
 int diabquad4y;
 BOOL hallok[20];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_l4holdx, 0, 0, 3, 8)
 #endif
 int l4holdx;
@@ -28,16 +28,16 @@ int l4holdy;
 PAD_NAMES(drlg_l4_SP4x1, 0, 0, 1, d)
 #endif
 int SP4x1;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_SP4y1, 0, 0, 0, 4)
 #endif
 int SP4y1;
 int SP4x2;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_SP4y2, 0, 0, 1, 3)
 #endif
 int SP4y2;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_L4dungeon, 0, 0, 0, b)
 #endif
 BYTE L4dungeon[80][80];
@@ -468,7 +468,7 @@ static void L4VertWall(int i, int j, int dy)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_L4AddWall, 0, 0, 1, 9)
 #endif
 static void L4AddWall()
@@ -574,7 +574,7 @@ static void L4AddWall()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_L4tileFix, 0, 0, 1, d)
 #endif
 static void L4tileFix()
@@ -1013,7 +1013,7 @@ static void L4makeDungeon()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_uShape, 0, 0, 1, 5)
 #endif
 static void uShape()
@@ -1146,7 +1146,7 @@ static BOOL L4checkRoom(int x, int y, int width, int height)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_L4roomGen, 0, 0, 0, a)
 #endif
 static void L4roomGen(int x, int y, int w, int h, int dir)
@@ -1221,7 +1221,7 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_L4firstRoom, 0, 0, 0, c)
 #endif
 static void L4firstRoom()
@@ -1284,7 +1284,7 @@ static void L4firstRoom()
 	L4roomGen(x, y, w, h, random_(0, 2));
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_L4SaveQuads, 0, 0, 2, 9)
 #endif
 void L4SaveQuads()
@@ -1304,7 +1304,7 @@ void L4SaveQuads()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_DRLG_L4SetRoom, 0, 0, 7, 8)
 #endif
 void DRLG_L4SetRoom(BYTE *pSetPiece, int rx1, int ry1)
@@ -1457,7 +1457,7 @@ static BOOL DRLG_L4PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx,
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_DRLG_L4FTVR, 0, 0, 5, 6)
 #endif
 static void DRLG_L4FTVR(int i, int j, int x, int y, int d)
@@ -1640,7 +1640,7 @@ void DRLG_L4GeneralFix()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_DRLG_L4, 0, 0, 0, 8)
 #endif
 static void DRLG_L4(int entry)
@@ -1802,7 +1802,7 @@ static void DRLG_L4(int entry)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_DRLG_L4Pass3, 0, 0, 1, 8)
 #endif
 static void DRLG_L4Pass3()

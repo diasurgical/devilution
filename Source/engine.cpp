@@ -12,7 +12,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine, 0, 0, 0, 5)
 #endif
 
@@ -268,7 +268,7 @@ void CelBlitFrame(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth)
 	CelBlit(pBuff, pRLEBytes, nDataSize, nWidth);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_CelClippedDraw, 0, 0, 0, 3)
 #endif
 /**
@@ -1876,7 +1876,7 @@ void CelDrawLightRedSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 #endif
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_CelBlitWidth, 0, 0, 0, d)
 #endif
 /**
@@ -2007,7 +2007,7 @@ void CelBlitWidth(BYTE *pBuff, int x, int y, int wdt, BYTE *pCelBuff, int nCel, 
 #endif
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_CelBlitOutline, 0, 0, 0, 4)
 #endif
 /**

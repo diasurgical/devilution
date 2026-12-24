@@ -278,7 +278,7 @@ static void SortTiles(int frames)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_MakeSpeedCels, 0, 0, 1, 5)
 #endif
 void MakeSpeedCels()

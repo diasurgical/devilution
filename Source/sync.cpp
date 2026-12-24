@@ -27,7 +27,7 @@ static int sgnSyncPInv = 0;
 int sgnSyncPInv = 0;
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(sync_sync_one_monster, 0, 0, 1, 2)
 #endif
 static void sync_one_monster()

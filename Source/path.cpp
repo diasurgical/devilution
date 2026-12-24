@@ -39,7 +39,7 @@ int numstack;
 
 /* data */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(path_FindPath, 0, 0, 1, 8)
 #endif
 /**

@@ -4,7 +4,7 @@
  * Implementation of functionality for triggering events when the player enters an area.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(trigs, 0, 0, 1, b)
 #endif
 
@@ -57,7 +57,7 @@ int L6UpList[] = { 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, -1 };
 int L6DownList[] = { 57, 58, 59, 60, 61, 62, 63, 64, -1 };
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(trigs_InitNoTriggers, 0, 0, 1, 0)
 #endif
 void InitNoTriggers()

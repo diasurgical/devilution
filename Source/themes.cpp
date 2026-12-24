@@ -606,7 +606,7 @@ void Theme_Barrel(int t)
 	PlaceThemeMonsts(t, monstrnd[leveltype - 1]);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(themes_Theme_Shrine, 0, 0, 0, a)
 #endif
 /**
@@ -828,7 +828,7 @@ void Theme_Library(int t)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 6)
 #endif
 /**
