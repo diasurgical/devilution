@@ -583,7 +583,7 @@ void TownBlackSmith()
 
 	i = GetActiveTowner(TOWN_SMITH);
 	TownCtrlMsg(i);
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 	// The compiler drops the assignment but leaves the outer test in place
 	if (!qtextflag && gbMaxPlayers == 1) {
 		if (towner[i]._tSelFlag)
@@ -604,6 +604,13 @@ void TownBarOwner()
 	if (!qtextflag) {
 		if (quests[Q_LTBANNER]._qactive == QUEST_DONE && !plr[towner[i]._tVar1]._pLvlVisited[currlevel]) {
 			if (!quests[Q_LTBANNER]._qlog)
+				i = 0;
+		}
+	}
+#elif !defined(HELLFIRE) && VERSION < 107
+	if (!qtextflag) {
+		if (quests[Q_LTBANNER]._qactive == QUEST_DONE && !quests[Q_LTBANNER]._qlog) {
+			if (towner[i]._tSelFlag)
 				i = 0;
 		}
 	}

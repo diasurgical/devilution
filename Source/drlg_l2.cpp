@@ -1632,7 +1632,7 @@ int Patterns[100][10] = {
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l2_DRLG_L2PlaceMiniSet, 0, 0, 1, 8)
 #endif
-static BOOL DRLG_L2PlaceMiniSet(BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int ldir)
+static BOOL DRLG_L2PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int ldir)
 {
 	int i, sx, sy, sw, sh, bailcnt, numt;
 	int ii, yy, xx;
@@ -1718,7 +1718,7 @@ static BOOL DRLG_L2PlaceMiniSet(BYTE *miniset, int tmin, int tmax, int cx, int c
 	return TRUE;
 }
 
-static void DRLG_L2PlaceRndSet(BYTE *miniset, int rndper)
+static void DRLG_L2PlaceRndSet(const BYTE *miniset, int rndper)
 {
 	int sx, sy, sw, sh, xx, yy, ii, kk;
 	BOOL found;

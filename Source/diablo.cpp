@@ -136,7 +136,7 @@ int MouseY;
 /* rdata */
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(diablo_diablo_parse_flags, 0, 0, 0, 3)
+PAD_NAMES(diablo_diablo_parse_flags, 0, 0, 0, 2)
 #endif
 static void diablo_parse_flags(char *args)
 {
@@ -388,8 +388,8 @@ void FreeGameMem()
 
 static void start_game(unsigned int uMsg)
 {
-	svgamode = TRUE;
 	cineflag = FALSE;
+	svgamode = TRUE;
 	InitCursor();
 	InitLightTable();
 	LoadDebugGFX();
@@ -595,7 +595,7 @@ BOOL StartGame(BOOL bNewGame, BOOL bSinglePlayer)
 
 	gbSelectProvider = TRUE;
 
-	do {
+	while (1) {
 		fExitProgram = FALSE;
 #if !defined(HELLFIRE) && VERSION >= 105
 		gbLoadGame = FALSE;
@@ -632,7 +632,9 @@ BOOL StartGame(BOOL bNewGame, BOOL bSinglePlayer)
 #else
 		pfile_create_player_description(NULL, 0);
 #endif
-	} while (gbRunGameResult);
+		if (!gbRunGameResult)
+			break;
+	}
 
 	SNetDestroy();
 	return gbRunGameResult;
@@ -1255,7 +1257,7 @@ static void diablo_hotkey_msg(DWORD dwMsg)
 
 static BOOL PressSysKey(int wParam)
 {
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 	if (gmenu_is_active())
 		return FALSE;
 	if (wParam != VK_F10)
@@ -1561,7 +1563,7 @@ static void PressChar(WPARAM vkey)
 		if (stextflag == STORE_NONE) {
 			sbookflag = FALSE;
 			invflag = !invflag;
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 			if (dropGoldFlag) {
 				dropGoldFlag = FALSE;
 				dropGoldValue = 0;
@@ -1625,7 +1627,7 @@ static void PressChar(WPARAM vkey)
 	case 'b':
 		if (stextflag == STORE_NONE) {
 			invflag = FALSE;
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 			if (dropGoldFlag) {
 				dropGoldFlag = FALSE;
 				dropGoldValue = 0;
@@ -1863,19 +1865,19 @@ LRESULT CALLBACK DisableInputWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM
 LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {
-	case WM_KEYDOWN:
-		PressKey(wParam);
-		return 0;
-	case WM_KEYUP:
-		ReleaseKey(wParam);
-		return 0;
-	case WM_CHAR:
-		PressChar(wParam);
-		return 0;
 	case WM_SYSKEYDOWN:
 		if (PressSysKey(wParam))
 			return 0;
 		break;
+	case WM_KEYUP:
+		ReleaseKey(wParam);
+		return 0;
+	case WM_KEYDOWN:
+		PressKey(wParam);
+		return 0;
+	case WM_CHAR:
+		PressChar(wParam);
+		return 0;
 	case WM_SYSCOMMAND:
 		if (wParam == SC_CLOSE) {
 			gbRunGame = FALSE;
@@ -1888,7 +1890,7 @@ LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		MouseY = HIWORD(lParam); // BUGFIX (short)HIWORD coords are signed
 		j_gmenu_on_mouse_move();
 		return 0;
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 	case WM_LBUTTONDOWN:
 		MouseX = LOWORD(lParam);
 		MouseY = HIWORD(lParam);

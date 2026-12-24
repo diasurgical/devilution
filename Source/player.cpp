@@ -868,13 +868,13 @@ void ClearPlrRVars(PlayerStruct *p)
 #ifndef HELLFIRE
 	p->wReflections = 0;
 #endif
-	p->wReserved[0] = 0;
-	p->wReserved[1] = 0;
-	p->wReserved[2] = 0;
-	p->wReserved[3] = 0;
-	p->wReserved[4] = 0;
-	p->wReserved[5] = 0;
-	p->wReserved[6] = 0;
+	p->wReserved2 = 0;
+	p->wReserved3 = 0;
+	p->wReserved4 = 0;
+	p->wReserved5 = 0;
+	p->wReserved6 = 0;
+	p->wReserved7 = 0;
+	p->wReserved8 = 0;
 
 #ifndef HELLFIRE
 	p->pDifficulty = 0;
@@ -1108,6 +1108,8 @@ void CreatePlayer(int pnum, char c)
 #ifndef HELLFIRE
 #if VERSION >= 105
 	plr[pnum].pBattleNet = FALSE;
+#endif
+#if VERSION >= 107
 	plr[pnum].pManaShield = FALSE;
 #endif
 #else
@@ -2326,7 +2328,7 @@ void StartPlayerKill(int pnum, int earflag)
 #endif
 	}
 
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 	if (p->_pgfxnum) {
 		p->_pgfxnum = 0;
 		p->_pGFXLoad = 0;
@@ -3867,7 +3869,7 @@ BOOL PM_DoSpell(int pnum)
 			StartWalkStand(pnum);
 			ClearPlrPVars(pnum);
 			return TRUE;
-#if VERSION < 105
+#if VERSION < 107
 		} else {
 			return FALSE;
 #endif
@@ -3954,7 +3956,7 @@ BOOL PM_DoGotHit(int pnum)
 	}
 #endif
 
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 	if (plr[pnum]._pVar8 == plr[pnum]._pHFrames) {
 #else
 	frame = plr[pnum]._pAnimFrame;
@@ -3979,7 +3981,7 @@ BOOL PM_DoGotHit(int pnum)
 		return TRUE;
 	}
 
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 	plr[pnum]._pVar8++;
 #endif
 	return FALSE;
@@ -4567,7 +4569,11 @@ void ProcessPlayers()
 					tplayer = PM_DoDeath(pnum);
 					break;
 				case PM_NEWLVL:
+#if !defined(HELLFIRE) && VERSION == 105
+					tplayer = FALSE;
+#else
 					tplayer = PM_DoNewLvl(pnum);
+#endif
 					break;
 				}
 				CheckNewPath(pnum);

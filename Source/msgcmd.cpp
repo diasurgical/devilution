@@ -67,7 +67,7 @@ struct EXTERNMESSAGE : TDeletable<EXTERNMESSAGE> {
 	{
 #if VERSION == 105
 		if (address != NULL)
-			SMemFree(address, "..\\h\\storm.h", 994, 0);
+			SMemFree(address, "..\\h\\storm.h", 2784, 0);
 #elif VERSION < 108
 		if (address != NULL)
 			SMemFree(address, "p:\\dev\\h\\sapi.h", 673, 0);

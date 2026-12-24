@@ -837,7 +837,7 @@ static BOOL multi_upgrade(BOOL *pfExitProgram)
 	int status;
 
 	SNetPerformUpgrade((LPDWORD)&status);
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 	switch ((DWORD)status) {
 	case 0:
 		return TRUE;
@@ -1026,7 +1026,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 #else
 		ProgramData.optcategorybits = 15;
 #endif
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 		ProgramData.lcid = 1033; /* LANG_ENGLISH */
 #endif
 		ZeroMemory(&plrdata, sizeof(plrdata));
@@ -1189,7 +1189,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 }
 
 #if !defined(HELLFIRE) && VERSION >= 103
-BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, BOOL *pfExitProgram)
+static BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, BOOL *pfExitProgram)
 {
 	BOOL first;
 	int playerId;

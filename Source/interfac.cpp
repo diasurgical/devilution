@@ -298,7 +298,7 @@ void interface_msg_pump()
 BOOL IncProgress()
 {
 	interface_msg_pump();
-	sgdwProgress += 15;
+	sgdwProgress = sgdwProgress + 15;
 	if ((DWORD)sgdwProgress > 534)
 		sgdwProgress = 534;
 	if (sgpBackCel)

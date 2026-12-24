@@ -174,8 +174,8 @@ ifeq ($(VC42_BUILD),1)
 	CFLAGS := $(filter-out /FD,$(CFLAGS))
 endif
 ifeq ($(VERSION),105)
-# Diablo 1.05 was optimised for speed, inlining any suitable function
-	CFLAGS := $(subst /O1,/O2 /Ob2,$(CFLAGS))
+# Diablo 1.05 was optimised for speed, inlining any suitable function, and built without a precompiled header
+	CFLAGS := $(filter-out /YX,$(subst /O1,/O2 /Ob2,$(CFLAGS)))
 endif
 
 ifeq ($(VERSION)$(HELLFIRE),107)
@@ -587,11 +587,28 @@ PAD107_player = /D "PAD_MONSTER_LAST" /D "PAD_HDR=480"
 PAD107_sha = /D "PAD_HDR=20"
 PAD107_spells = /D "PAD_HDR=160"
 PAD107_town = /D "PAD_HDR=11"
+# Diablo 1.05: the same, without a common part.
+PAD105_automap = /D "PAD_HDR=5"
+PAD105_drlg_l1 = /D "PAD_HDR=240"
+PAD105_drlg_l4 = /D "PAD_HDR=235"
+PAD105_gendung = /D "PAD_HDR=190"
+PAD105_inv = /D "PAD_HDR=225"
+PAD105_items = /D "PAD_HDR=240"
+PAD105_missiles = /D "PAD_HDR=1987"
+PAD105_monster = /D "PAD_HDR=436"
+PAD105_msg = /D "PAD_HDR=582"
+PAD105_objects = /D "PAD_HDR=471"
+PAD105_pack = /D "PAD_HDR=582"
+PAD105_player = /D "PAD_HDR=40"
+PAD105_spells = /D "PAD_HDR=215"
+PAD105_stores = /D "PAD_HDR=1996"
 main_files:
 ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
 	$(foreach f,$(CC_SRC),$(CL) $(if $(filter Source/spells.cpp,$(f)),$(filter-out /YX,$(CFLAGS)),$(CFLAGS)) $(PADPRE_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
 else ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),107)
 	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PAD107_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
+else ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),105)
+	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PAD105_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
 else
 	$(CL) $(CFLAGS) /FoSource/ $(CC_SRC)
 endif
@@ -602,8 +619,9 @@ ifneq ($(HELLFIRE),1)
 	$(CL) $(subst /O1,/Og /Os /Oy /Ob1 /Gs /Gf,$(CFLAGS)) $(LOADSAVE_FLAGS) /FoSource/ Source/loadsave.cpp
 endif
 ifeq ($(VERSION),105)
-# 1.05: engine.obj was compiled without auto-inlining (random_ calls GetRndSeed, the Cel functions their blitters)
-	$(CL) $(subst /Ob2,/Ob1,$(CFLAGS)) /FoSource/ Source/engine.cpp
+# 1.05: engine.obj and fault.obj were compiled without auto-inlining (random_ calls GetRndSeed, the Cel functions
+# their blitters, TopLevelExceptionFilter its helpers)
+	$(CL) $(subst /Ob2,/Ob1,$(CFLAGS)) /FoSource/ Source/engine.cpp Source/fault.cpp
 endif
 
 Source/render.obj: Source/render.cpp tools/render_asm.py

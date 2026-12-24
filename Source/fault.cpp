@@ -30,7 +30,11 @@ static char sgszExceptionName[512];
 struct FaultFilter {
 	FaultFilter();
 };
+#if !defined(HELLFIRE) && VERSION == 105
+static __inline LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused);
+#else
 static LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused);
+#endif
 
 static LPTOP_LEVEL_EXCEPTION_FILTER __cdecl fault_cleanup_filter()
 {
@@ -280,7 +284,6 @@ static void fault_hex_format(BYTE *ptr, DWORD numBytes)
 {
 	DWORD i, bytesRead;
 	const char *fmt;
-	BYTE c;
 
 	while (numBytes > 0) {
 		if (numBytes < 16)
@@ -303,11 +306,7 @@ static void fault_hex_format(BYTE *ptr, DWORD numBytes)
 		}
 
 		for (i = 0; i < bytesRead; i++) {
-			if (isprint(ptr[i]))
-				c = ptr[i];
-			else
-				c = '.';
-			log_printf("%c", c);
+			log_printf("%c", isprint(ptr[i]) ? ptr[i] : '.');
 		}
 
 		log_printf("\r\n");
@@ -548,4 +547,34 @@ LPTOP_LEVEL_EXCEPTION_FILTER fault_get_filter()
 {
 	return lpTopLevelExceptionFilter;
 }
+
+#if !defined(HELLFIRE) && VERSION == 105
+/**
+ * @brief Logs the call stack and the stack bytes of the caller
+ * @param pszMsg Message to log first, or NULL
+ */
+void fault_log_stack(const char *pszMsg)
+{
+	DWORD dwEip, dwEbp, dwEsp;
+
+	if (pszMsg)
+		log_printf("%s", pszMsg);
+
+	__asm {
+		call next
+	next:
+		pop dwEip
+		push ebp
+		pop dwEbp
+		push esp
+		pop dwEsp
+	}
+
+	fault_call_stack((void *)dwEip, (STACK_FRAME *)dwEbp);
+	log_printf("Stack bytes:\r\n");
+	fault_hex_format((BYTE *)dwEsp, 768);
+	log_printf("\r\n");
+	log_flush(TRUE);
+}
+#endif
 #endif

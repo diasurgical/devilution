@@ -413,12 +413,10 @@ void town_draw_clipped_e_flag(BYTE *pBuff, int x, int y, int sx, int sy)
 	pMap = &dPiece_iso[IsometricCoord(x, y)];
 
 	for (i = 0; i < 12; i += 2) {
-		gdwPNum = pMap->mt[i];
-		if (gdwPNum != 0) {
+		if ((gdwPNum = pMap->mt[i]) != 0) {
 			drawLowerScreen(dst);
 		}
-		gdwPNum = pMap->mt[i + 1];
-		if (gdwPNum != 0) {
+		if ((gdwPNum = pMap->mt[i + 1]) != 0) {
 			drawLowerScreen(dst + TILE_WIDTH / 2);
 		}
 		dst -= BUFFER_WIDTH * TILE_HEIGHT;
@@ -529,8 +527,7 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 				dst = &gpBuffer[sx + TILE_WIDTH / 2 + nBuffWTbl[sy]];
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 1; i < 17; i += 2) {
-					gdwPNum = pMap->mt[i];
-					if (gdwPNum != 0) {
+					if ((gdwPNum = pMap->mt[i]) != 0) {
 						drawLowerScreen(dst);
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
@@ -555,12 +552,10 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 16; i += 2) {
-					gdwPNum = pMap->mt[i];
-					if (gdwPNum != 0) {
+					if ((gdwPNum = pMap->mt[i]) != 0) {
 						drawLowerScreen(dst);
 					}
-					gdwPNum = pMap->mt[i + 1];
-					if (gdwPNum != 0) {
+					if ((gdwPNum = pMap->mt[i + 1]) != 0) {
 						drawLowerScreen(dst + TILE_WIDTH / 2);
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
@@ -585,8 +580,7 @@ void town_draw_lower(int x, int y, int sx, int sy, int chunks, int eflag)
 				dst = &gpBuffer[sx + nBuffWTbl[sy]];
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 16; i += 2) {
-					gdwPNum = pMap->mt[i];
-					if (gdwPNum != 0) {
+					if ((gdwPNum = pMap->mt[i]) != 0) {
 						drawLowerScreen(dst);
 					}
 					dst -= BUFFER_WIDTH * TILE_HEIGHT;
@@ -630,12 +624,10 @@ void town_draw_clipped_e_flag_2(BYTE *pBuff, int x, int y, int row, int CelSkip,
 
 	for (i = 0; i < 6; i++) {
 		if (row <= i) {
-			gdwPNum = pMap->mt[2 * i + 2];
-			if (gdwPNum != 0) {
+			if ((gdwPNum = pMap->mt[2 * i + 2]) != 0) {
 				drawLowerScreen(dst);
 			}
-			gdwPNum = pMap->mt[2 * i + 3];
-			if (gdwPNum != 0) {
+			if ((gdwPNum = pMap->mt[2 * i + 3]) != 0) {
 				drawLowerScreen(dst + TILE_WIDTH / 2);
 			}
 		}
@@ -750,8 +742,7 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row <= i) {
-						gdwPNum = pMap->mt[2 * i + 3];
-						if (gdwPNum != 0) {
+						if ((gdwPNum = pMap->mt[2 * i + 3]) != 0) {
 							drawLowerScreen(dst);
 						}
 					}
@@ -780,12 +771,10 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row <= i) {
-						gdwPNum = pMap->mt[2 * i + 2];
-						if (gdwPNum != 0) {
+						if ((gdwPNum = pMap->mt[2 * i + 2]) != 0) {
 							drawLowerScreen(dst);
 						}
-						gdwPNum = pMap->mt[2 * i + 3];
-						if (gdwPNum != 0) {
+						if ((gdwPNum = pMap->mt[2 * i + 3]) != 0) {
 							drawLowerScreen(dst + TILE_WIDTH / 2);
 						}
 					}
@@ -814,8 +803,7 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row <= i) {
-						gdwPNum = pMap->mt[2 * i + 2];
-						if (gdwPNum != 0) {
+						if ((gdwPNum = pMap->mt[2 * i + 2]) != 0) {
 							drawLowerScreen(dst);
 						}
 					}
@@ -857,12 +845,10 @@ void town_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, in
 
 	for (i = 0; i < 7; i++) {
 		if (row >= i) {
-			gdwPNum = pMap->mt[2 * i];
-			if (gdwPNum != 0) {
+			if ((gdwPNum = pMap->mt[2 * i]) != 0) {
 				drawUpperScreen(dst);
 			}
-			gdwPNum = pMap->mt[2 * i + 1];
-			if (gdwPNum != 0) {
+			if ((gdwPNum = pMap->mt[2 * i + 1]) != 0) {
 				drawUpperScreen(dst + TILE_WIDTH / 2);
 			}
 		}
@@ -986,8 +972,7 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row >= i) {
-						gdwPNum = pMap->mt[2 * i + 1];
-						if (gdwPNum != 0) {
+						if ((gdwPNum = pMap->mt[2 * i + 1]) != 0) {
 							drawUpperScreen(dst);
 						}
 					}
@@ -1014,12 +999,10 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row >= i) {
-						gdwPNum = pMap->mt[2 * i];
-						if (gdwPNum != 0) {
+						if ((gdwPNum = pMap->mt[2 * i]) != 0) {
 							drawUpperScreen(dst);
 						}
-						gdwPNum = pMap->mt[2 * i + 1];
-						if (gdwPNum != 0) {
+						if ((gdwPNum = pMap->mt[2 * i + 1]) != 0) {
 							drawUpperScreen(dst + TILE_WIDTH / 2);
 						}
 					}
@@ -1046,8 +1029,7 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 				pMap = &dPiece_iso[IsometricCoord(x, y)];
 				for (i = 0; i < 7; i++) {
 					if (row >= i) {
-						gdwPNum = pMap->mt[2 * i];
-						if (gdwPNum != 0) {
+						if ((gdwPNum = pMap->mt[2 * i]) != 0) {
 							drawUpperScreen(dst);
 						}
 					}
@@ -1750,16 +1732,16 @@ void T_Pass3()
 	P3Tiles = LoadFileInMem("Levels\\TownData\\Town.TIL", NULL);
 	pSector = LoadFileInMem("Levels\\TownData\\Sector1s.DUN", NULL);
 	T_FillSector(P3Tiles, pSector, 46, 46, 25, 25);
-	mem_free_dbg(pSector);
+	MemFreeDbg(pSector);
 	pSector = LoadFileInMem("Levels\\TownData\\Sector2s.DUN", NULL);
 	T_FillSector(P3Tiles, pSector, 46, 0, 25, 23);
-	mem_free_dbg(pSector);
+	MemFreeDbg(pSector);
 	pSector = LoadFileInMem("Levels\\TownData\\Sector3s.DUN", NULL);
 	T_FillSector(P3Tiles, pSector, 0, 46, 23, 25);
-	mem_free_dbg(pSector);
+	MemFreeDbg(pSector);
 	pSector = LoadFileInMem("Levels\\TownData\\Sector4s.DUN", NULL);
 	T_FillSector(P3Tiles, pSector, 0, 0, 23, 23);
-	mem_free_dbg(pSector);
+	MemFreeDbg(pSector);
 
 #ifndef SPAWN
 	if (gbMaxPlayers == 1) {
@@ -1826,13 +1808,13 @@ void T_Pass3()
 #endif
 #endif
 
-	if (quests[Q_PWATER]._qactive != QUEST_DONE && quests[Q_PWATER]._qactive) {
-		T_FillTile(P3Tiles, 60, 70, 342);
-	} else {
+	if (quests[Q_PWATER]._qactive == QUEST_DONE || !quests[Q_PWATER]._qactive) {
 		T_FillTile(P3Tiles, 60, 70, 71);
+	} else {
+		T_FillTile(P3Tiles, 60, 70, 342);
 	}
 
-	mem_free_dbg(P3Tiles);
+	MemFreeDbg(P3Tiles);
 }
 
 /**

@@ -599,7 +599,7 @@ static
 #endif
 void MoveMissilePos(int i)
 {
-	int dx, dy, x, y;
+	int dx, x, y, dy;
 
 	assert((DWORD)i < MAXMISSILES);
 	switch (missile[i]._mimfnum) {
@@ -5121,7 +5121,7 @@ void MI_Manashield(int i)
 			missile[i]._mirange = 0;
 		if (plr[id]._pHitPoints < missile[i]._miVar1) {
 			diff = missile[i]._miVar1 - plr[id]._pHitPoints;
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 			int div = 0;
 			for (int m = 0; m < missile[i]._mispllvl && m < 7; m++) {
 				div += 3;
@@ -5145,7 +5145,7 @@ void MI_Manashield(int i)
 				plr[id]._pMana -= diff;
 				plr[id]._pManaBase -= diff;
 			} else {
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 				plr[id]._pHitPoints += plr[id]._pMana - diff;
 				plr[id]._pHPBase += plr[id]._pMana - diff;
 #else
@@ -5164,7 +5164,7 @@ void MI_Manashield(int i)
 			}
 		}
 
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 		if (id == myplr && plr[id]._pHitPoints == 0 && missile[i]._miVar1 == 0 && plr[id]._pmode != PM_DEATH) {
 			missile[i]._mirange = 0;
 			missile[i]._miDelFlag = TRUE;

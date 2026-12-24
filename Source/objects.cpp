@@ -1617,7 +1617,7 @@ void AddChest(int i, int t)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(objects_AddL2Door, 0, 0, 4, b)
+PAD_NAMES(objects_AddL2Door, 0, 0, 4, 9)
 #endif
 #ifdef HELLFIRE
 static
@@ -1652,8 +1652,12 @@ static
 #endif
 void AddSarc(int i)
 {
+	int ox, oy;
+
 	assert((DWORD)i < MAXOBJECTS);
-	dObject[object[i]._ox][object[i]._oy - 1] = -(i + 1);
+	ox = object[i]._ox;
+	oy = object[i]._oy;
+	dObject[ox][oy - 1] = -(i + 1);
 	object[i]._oVar1 = random_(153, 10);
 	object[i]._oRndSeed = GetRndSeed();
 	if (object[i]._oVar1 >= 8)
@@ -4194,7 +4198,7 @@ void OperateShrine(int pnum, int i, int sType)
 				cnt = 0;
 				for (j = 0; j < NUM_INVLOC; j++) {
 					if (plr[pnum].InvBody[j]._itype != ITYPE_NONE)
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 						if (plr[pnum].InvBody[j]._iMaxDur != DUR_INDESTRUCTIBLE
 						    && plr[pnum].InvBody[j]._iMaxDur != 0)
 #endif
@@ -5850,7 +5854,10 @@ void SyncQSTLever(int i)
 {
 	int tren;
 
+	// the asserts keep it over VC5's inline limit
+	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oAnimFrame == object[i]._oVar6) {
+		assert(object[i]._oVar6 != 0);
 		ObjChangeMapResync(object[i]._oVar1, object[i]._oVar2, object[i]._oVar3, object[i]._oVar4);
 		if (object[i]._otype == OBJ_BLINDBOOK) {
 			tren = TransVal;

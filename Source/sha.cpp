@@ -155,8 +155,8 @@ void SHA1Result(int n, char Message_Digest[SHA1HashSize])
 	DWORD *Message_Digest_Block;
 	int i;
 
-	Message_Digest_Block = (DWORD *)Message_Digest;
 	if (Message_Digest) {
+		Message_Digest_Block = (DWORD *)Message_Digest;
 		for (i = 0; i < 5; i++) {
 			*Message_Digest_Block = sgSHA1[n].state[i];
 			Message_Digest_Block++;

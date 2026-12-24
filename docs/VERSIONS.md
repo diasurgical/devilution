@@ -89,7 +89,7 @@ From the PE and Rich headers, and confirmed by rebuilding.
 
 ### Hellfire relationships
 
-- **Hellfire** forked from a 1.04 beta: its code is 1.04's, but it was compiled with VC5, so part of every
+- **Hellfire** forked from 1.04's code, but it was compiled with VC5, so part of every
   difference between 1.04 and Hellfire is the compiler.
 
 ## How the compilers lay things out

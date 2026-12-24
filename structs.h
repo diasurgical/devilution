@@ -349,7 +349,13 @@ typedef struct PlayerStruct {
 	BOOLEAN pManaShield;
 	char bReserved[3];
 	WORD wReflections;
-	short wReserved[7];
+	short wReserved2;
+	short wReserved3;
+	short wReserved4;
+	short wReserved5;
+	short wReserved6;
+	short wReserved7;
+	short wReserved8;
 	DWORD pDiabloKillLevel;
 	int pDifficulty;
 	int pDamAcFlags;

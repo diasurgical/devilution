@@ -66,11 +66,13 @@ extern int myplr;
 
 #include "defs.h"
 #if !defined(HELLFIRE) && VERSION == 107
-// The names of the headers 1.07 had before ours, MakefileVC adds each file's own (PAD_HDR)
+// The names of the headers 1.05 and 1.07 had before ours, MakefileVC adds each file's own (PAD_HDR)
 PAD_NAMES(types, 0, 5, 8, 0)
 #ifndef PAD_LOW
 PAD_NAMES(types_main, 0, 6, 0, 0)
 #endif
+#endif
+#if !defined(HELLFIRE) && (VERSION == 105 || VERSION == 107)
 #if PAD_HDR & 1
 PAD_NAMES(types_1, 0, 0, 0, 1)
 #endif
@@ -97,6 +99,12 @@ PAD_NAMES(types_128, 0, 0, 8, 0)
 #endif
 #if PAD_HDR & 256
 PAD_NAMES(types_256, 0, 1, 0, 0)
+#endif
+#if PAD_HDR & 512
+PAD_NAMES(types_512, 0, 2, 0, 0)
+#endif
+#if PAD_HDR & 1024
+PAD_NAMES(types_1024, 0, 4, 0, 0)
 #endif
 #endif
 #include "enums.h"

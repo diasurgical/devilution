@@ -173,9 +173,7 @@ void DrawSTextBack()
 
 void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int val)
 {
-	int k, xx, s, len, width;
-	BYTE c;
-	int yy;
+	int k, xx, s, len, width, yy;
 	char valstr[32];
 	int off, i;
 
@@ -203,6 +201,7 @@ void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int v
 		CelDraw(cjustflag ? xx + x + k - 20 : xx + x - 20, s + 45 + SCREEN_Y, pSTextSpinCels, InStoreFlag, 12);
 	}
 	for (i = 0; i < len; i++) {
+		BYTE c;
 		c = fontframe[gbFontTransTbl[(BYTE)str[i]]];
 		k += fontkern[c] + 1;
 		if (c != 0 && k <= yy) {
@@ -211,6 +210,7 @@ void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int v
 		off += fontkern[c] + 1;
 	}
 	if (!cjustflag && val >= 0) {
+		BYTE c;
 		sprintf(valstr, "%i", val);
 		off = nBuffWTbl[s + 44 + SCREEN_Y] + PANEL_X + 592 - x;
 		len = strlen(valstr);
@@ -305,7 +305,7 @@ void DrawSSlider(int y1, int y2)
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(stores_DrawSTextHelp, 0, 0, 0, e)
+PAD_NAMES(stores_DrawSTextHelp, 0, 0, 0, d)
 #endif
 void DrawSTextHelp()
 {
@@ -402,9 +402,15 @@ static void PrintStoreItem(ItemStruct *x, int l, char iclr)
 	}
 	if (x->_itype == ITYPE_MISC)
 		sstr[0] = '\0';
+#if !defined(HELLFIRE) && VERSION < 107
+	mag = x->_iMinMag;
+	str = x->_iMinStr;
+	dex = x->_iMinDex;
+#else
 	str = x->_iMinStr;
 	dex = x->_iMinDex;
 	mag = x->_iMinMag;
+#endif
 	if ((str + mag + dex) == 0) {
 		strcat(sstr, "No required attributes");
 	} else {
@@ -570,8 +576,7 @@ void S_StartSBuy()
 		storenumh++;
 	}
 
-	stextsmax = storenumh - 4;
-	if (stextsmax < 0)
+	if ((stextsmax = storenumh - 4) < 0)
 		stextsmax = 0;
 }
 
@@ -1432,8 +1437,7 @@ void AddStoreHoldId(ItemStruct itm, int i)
 	storehold[storenumh] = itm;
 	storehold[storenumh]._ivalue = 100;
 	storehold[storenumh]._iIvalue = 100;
-	storehidx[storenumh] = i;
-	storenumh++;
+	storehidx[storenumh++] = i;
 }
 
 void S_StartSIdentify()
@@ -1441,8 +1445,8 @@ void S_StartSIdentify()
 	BOOL idok;
 	int i;
 
-	idok = FALSE;
 	stextsize = TRUE;
+	idok = FALSE;
 	storenumh = 0;
 
 	for (i = 0; i < 48; i++)
@@ -1843,14 +1847,14 @@ void STextUp()
 
 	if (stextscrl) {
 		if (stextsel == stextup) {
-			if (stextsval)
+			if (stextsval != 0)
 				stextsval--;
 			return;
 		}
 
 		stextsel--;
-		while (!stext[stextsel]._ssel) {
-			if (!stextsel)
+		while (stext[stextsel]._ssel == FALSE) {
+			if (stextsel == 0)
 				stextsel = STORE_LINES - 1;
 			else
 				stextsel--;
@@ -1858,13 +1862,13 @@ void STextUp()
 		return;
 	}
 
-	if (!stextsel)
+	if (stextsel == 0)
 		stextsel = STORE_LINES - 1;
 	else
 		stextsel--;
 
-	while (!stext[stextsel]._ssel) {
-		if (!stextsel)
+	while (stext[stextsel]._ssel == FALSE) {
+		if (stextsel == 0)
 			stextsel = STORE_LINES - 1;
 		else
 			stextsel--;

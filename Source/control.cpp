@@ -1768,7 +1768,7 @@ void CheckBtnUp()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_FreeControlPan, 0, 0, 3, 5)
+PAD_NAMES(control_FreeControlPan, 0, 0, 3, 4)
 #endif
 void FreeControlPan()
 {
@@ -1809,13 +1809,13 @@ BOOL control_WriteStringToBuffer(BYTE *str)
 
 static void CPrintString(int y, const char *str, BOOL center, int lines)
 {
-	BYTE c;
 	const char *tmp;
 	int strWidth, lineStart, lineOffset;
 
 	lineOffset = 0;
 	lineStart = lineOffsets[lines][y] + PANEL_LEFT;
 	if (center == TRUE) {
+		BYTE c;
 		strWidth = 0;
 		tmp = str;
 		while (*tmp) {
@@ -1827,6 +1827,7 @@ static void CPrintString(int y, const char *str, BOOL center, int lines)
 		lineStart += lineOffset;
 	}
 	while (*str) {
+		BYTE c;
 		c = gbFontTransTbl[(BYTE)*str++];
 		c = fontframe[c];
 		lineOffset += fontkern[c] + 2;
@@ -1934,7 +1935,6 @@ void DrawInfoBox()
  */
 static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char col)
 {
-	BYTE c;
 	int nOffset, widthOffset, screen_x;
 	const char *tmp;
 	int line;
@@ -1945,6 +1945,7 @@ static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char co
 	screen_x = 0;
 	tmp = pszStr;
 	while (*tmp) {
+		BYTE c;
 		c = gbFontTransTbl[(BYTE)*tmp++];
 		screen_x += fontkern[fontframe[c]] + 1;
 	}
@@ -1952,6 +1953,7 @@ static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char co
 		line = (widthOffset - screen_x) >> 1;
 	nOffset += line;
 	while (*pszStr) {
+		BYTE c;
 		c = gbFontTransTbl[(BYTE)*pszStr++];
 		c = fontframe[c];
 		line += fontkern[c] + 1;
@@ -1988,7 +1990,6 @@ void PrintGameStr(int x, int y, const char *str, int color)
  */
 static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col, int base)
 {
-	BYTE c;
 	int nOffset, screen_x;
 	const char *tmp;
 	int line, widthOffset;
@@ -1999,6 +2000,7 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 	screen_x = 0;
 	tmp = pszStr;
 	while (*tmp) {
+		BYTE c;
 		c = gbFontTransTbl[(BYTE)*tmp++];
 		screen_x += fontkern[fontframe[c]] + base;
 	}
@@ -2006,6 +2008,7 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 		line = (widthOffset - screen_x) >> 1;
 	nOffset += line;
 	while (*pszStr) {
+		BYTE c;
 		c = gbFontTransTbl[(BYTE)*pszStr++];
 		c = fontframe[c];
 		line += fontkern[c] + base;
@@ -2018,7 +2021,7 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_DrawChr, 0, 0, 0, 1)
+PAD_NAMES(control_DrawChr, 0, 0, 1, 1)
 #endif
 void DrawChr()
 {
@@ -2253,7 +2256,7 @@ void DrawChr()
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_CheckLvlBtn, 0, 0, 2, a)
+PAD_NAMES(control_CheckLvlBtn, 0, 0, 1, 8)
 #endif
 void CheckLvlBtn()
 {
@@ -2489,13 +2492,13 @@ void RedBack()
 
 static void PrintSBookStr(int x, int y, BOOL cjustflag, const char *pszStr, char col)
 {
-	BYTE c;
 	const char *tmp;
 	int screen_x, line, width;
 
 	width = nBuffWTbl[y] + x + RIGHT_PANEL_X + SPLICONLENGTH;
 	line = 0;
 	if (cjustflag) {
+		BYTE c;
 		screen_x = 0;
 		tmp = pszStr;
 		while (*tmp) {
@@ -2507,6 +2510,7 @@ static void PrintSBookStr(int x, int y, BOOL cjustflag, const char *pszStr, char
 		width += line;
 	}
 	while (*pszStr) {
+		BYTE c;
 		c = gbFontTransTbl[(BYTE)*pszStr++];
 		c = fontframe[c];
 		line += fontkern[c] + 1;
@@ -2666,10 +2670,9 @@ const char *get_pieces_str(int nGold)
 {
 	const char *result;
 
-	result = "piece";
-	if (nGold != 1)
-		result = "pieces";
-	return result;
+	if (nGold == 1)
+		return "piece";
+	return "pieces";
 }
 
 void DrawGoldSplit(int amount)
@@ -2690,8 +2693,8 @@ void DrawGoldSplit(int amount)
 	if (amount > 0) {
 		// BUGFIX: loop condition should be `tempstr[i] != 0`, not `i < tempstr[i]`.
 		for (i = 0; i < tempstr[i]; i++) {
-			BYTE c = fontframe[gbFontTransTbl[(BYTE)tempstr[i]]];
-			screen_x += fontkern[c] + 1;
+			BYTE c = gbFontTransTbl[(BYTE)tempstr[i]];
+			screen_x += fontkern[fontframe[c]] + 1;
 		}
 		screen_x += 452;
 	} else {
@@ -2803,7 +2806,7 @@ static char *control_print_talk_msg(char *msg, int x, int y, int *nOffset, int c
 }
 
 #if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(control_DrawTalkPan, 0, 0, 7, 9)
+PAD_NAMES(control_DrawTalkPan, 0, 0, 7, 8)
 #endif
 void DrawTalkPan()
 {
@@ -2986,8 +2989,8 @@ static void control_press_enter()
 				strcpy(sgszTalkSaveMsg[talk_save], sgszTalkMsg);
 			}
 		}
-		sgszTalkMsg[0] = '\0';
 		sgbTalkSavePos = sgbNextTalkSave;
+		sgszTalkMsg[0] = '\0';
 	}
 	control_reset_talk();
 }

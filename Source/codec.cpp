@@ -154,9 +154,9 @@ void codec_encode(BYTE *pbSrcDst, DWORD size, int size_64, const char *pszPasswo
 		}
 		ZeroMemory(dst, sizeof(dst));
 		memcpy(pbSrcDst, buf, BLOCKSIZE);
-		last_chunk = chunk;
 		pbSrcDst += BLOCKSIZE;
 		size -= chunk;
+		last_chunk = chunk;
 	}
 	ZeroMemory(buf, sizeof(buf));
 	SHA1Result(0, tmp);

@@ -527,9 +527,21 @@ const char *TraceLastError()
  */
 static void MsgBox(const char *pszFmt, va_list va)
 {
+#if !defined(HELLFIRE) && VERSION == 105
+	static char Text[256];
+
+	_vsnprintf(Text, sizeof(Text), pszFmt, va);
+	Text[sizeof(Text) - 1] = '\0';
+	log_dump_computer_info();
+	log_printf("%s", Text);
+	log_printf("\r\n");
+	fault_log_stack(NULL);
+	log_flush(TRUE);
+#else
 	char Text[256];
 
 	wvsprintf(Text, pszFmt, va);
+#endif
 	if (ghMainWnd)
 		SetWindowPos(ghMainWnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE);
 	MessageBox(ghMainWnd, Text, "ERROR", MB_TASKMODAL | MB_ICONHAND);

@@ -116,13 +116,13 @@ int PkwareCompress(BYTE *srcData, int size)
 
 	ptr = (char *)DiabloAllocPtr(CMP_BUFFER_SIZE);
 
-	destSize = 2 * size;
 #if !defined(HELLFIRE) && VERSION < 105
+	destSize = 2 * size;
 	if (destSize <= 2 * 4096)
-#else
-	if (destSize < 2 * 4096)
-#endif
 		destSize = 2 * 4096;
+#else
+	destSize = (unsigned int)(2 * size) < 2 * 4096 ? 2 * 4096 : 2 * size;
+#endif
 
 	destData = (BYTE *)DiabloAllocPtr(destSize);
 

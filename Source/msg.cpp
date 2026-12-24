@@ -147,13 +147,8 @@ static int msg_wait_for_turns()
 	if (gbGameDestroyed)
 		return 100;
 	if (gbDeltaSender >= MAX_PLRS) {
-#if VERSION < 105
 		sgbRecvCmd = CMD_DLEVEL_END;
 		sgbDeltaChunks = 0;
-#else
-		sgbDeltaChunks = 0;
-		sgbRecvCmd = CMD_DLEVEL_END;
-#endif
 		gbDeltaSender = myplr;
 		nthread_set_turn_upper_bit();
 	}

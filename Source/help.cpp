@@ -529,7 +529,12 @@ void DrawHelp()
 				s++;
 			}
 			tempstr[c] = *s;
+#if !defined(HELLFIRE) && VERSION < 105
 			w += fontkern[fontframe[gbFontTransTbl[(BYTE)tempstr[c]]]] + 1;
+#else
+			BYTE tc = gbFontTransTbl[(BYTE)tempstr[c]];
+			w += fontkern[fontframe[tc]] + 1;
+#endif
 			c++;
 			s++;
 		}

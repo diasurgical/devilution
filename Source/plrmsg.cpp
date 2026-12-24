@@ -46,7 +46,11 @@ char *ErrorPlrMsg(const char *pszMsg)
 	return result;
 }
 
+#if !defined(HELLFIRE) && VERSION == 105
+void __cdecl EventPlrMsg(const char *pszFmt, ...)
+#else
 size_t __cdecl EventPlrMsg(const char *pszFmt, ...)
+#endif
 {
 	_plrmsg *pMsg;
 	va_list va;
@@ -59,7 +63,9 @@ size_t __cdecl EventPlrMsg(const char *pszFmt, ...)
 	pMsg->time = GetTickCount();
 	vsprintf(pMsg->str, pszFmt, va);
 	va_end(va);
+#if defined(HELLFIRE) || VERSION != 105
 	return strlen(pMsg->str);
+#endif
 }
 
 void SendPlrMsg(int pnum, const char *pszStr)

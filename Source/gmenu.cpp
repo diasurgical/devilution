@@ -150,8 +150,8 @@ static void gmenu_up_down(BOOL isDown)
 void gmenu_set_items(TMenuItem *pItem, void (*gmFunc)(TMenuItem *))
 {
 	PauseMode = 0;
-	sgbTracking = FALSE;
 	sgpMenu = pItem;
+	sgbTracking = FALSE;
 	sgfnMenuUpdateFcn = gmFunc;
 	if (gmFunc) {
 		sgfnMenuUpdateFcn(sgpMenu);

@@ -165,7 +165,7 @@ static void init_await_mom_parent_exit()
 	DWORD tick;
 
 	tick = GetTickCount();
-#if VERSION < 105
+#if VERSION < 107
 	while (init_find_mom_parent() != NULL) {
 		Sleep(250);
 		if (GetTickCount() - tick > 4000)
@@ -335,7 +335,7 @@ static BOOL init_read_test_file(char *pszPath, const char *pszArchive, int dwPri
 	}
 
 	pszDrive = szDrive;
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 	while (*pszDrive != '\0') {
 		pszRoot = pszDrive;
 		while (*pszDrive++ != '\0')

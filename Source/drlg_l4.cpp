@@ -1324,7 +1324,7 @@ void DRLG_L4SetRoom(BYTE *pSetPiece, int rx1, int ry1)
 			} else {
 				dungeon[i + rx1][j + ry1] = 6;
 			}
-			sp += 2;
+			sp = sp + 2;
 		}
 	}
 }
@@ -1645,12 +1645,13 @@ PAD_NAMES(drlg_l4_DRLG_L4, 0, 0, 0, 8)
 #endif
 static void DRLG_L4(int entry)
 {
-	int i, unused1, unused2; // VC4.2 needs the extra locals for register allocation
+	int i, cnt, unused2; // VC4.2 needs the extra locals for register allocation
 	BOOL doneflag;
 	int j, unused3, ar;
 
 	do {
 		DRLG_InitTrans();
+		cnt = 0;
 		do {
 			InitL4Dungeon();
 			L4firstRoom();
@@ -1659,6 +1660,7 @@ static void DRLG_L4(int entry)
 			if (ar >= 173) {
 				uShape();
 			}
+			cnt++;
 		} while (ar < 173);
 		L4makeDungeon();
 		L4makeDmt();

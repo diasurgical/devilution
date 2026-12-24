@@ -17,9 +17,10 @@ static _HASHENTRY *sgpHashTbl ZERO;
 static BOOL save_archive_modified ZERO;
 static _BLOCKENTRY *sgpBlockTbl ZERO;
 #if !defined(HELLFIRE) && VERSION >= 105 && VERSION < 108
-// 1.05 and 1.07 have eight bytes here, only the first four are used
-static HANDLE sghArchives[2] = { INVALID_HANDLE_VALUE, NULL };
-#define sghArchive sghArchives[0]
+// 1.05 and 1.07 have eight bytes here, only the first four are used.
+// Not an array: indexing one makes the functions too big for VC5 to inline
+static __int64 sghArchives = 0xFFFFFFFF; // INVALID_HANDLE_VALUE
+#define sghArchive (*(HANDLE *)&sghArchives)
 #else
 static HANDLE sghArchive = INVALID_HANDLE_VALUE;
 #endif
@@ -260,24 +261,12 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 	i = INDEX_ENTRIES;
 	while (i-- != 0) {
 		if (block->offset && !block->flags && !block->sizefile) {
-#if VERSION < 105
 			if (block->offset + block->sizealloc == block_offset) {
 				block_offset = block->offset;
 				goto merge;
 			}
-#else
-			if (block->offset + block->sizealloc == block_offset) {
-				block_offset = block->offset;
-				block_size += block->sizealloc;
-				ZeroMemory(block, sizeof(_BLOCKENTRY));
-				mpqapi_alloc_block(block_offset, block_size);
-				return;
-			}
-#endif
 			if (block_offset + block_size == block->offset) {
-#if VERSION < 105
 			merge:
-#endif
 				block_size += block->sizealloc;
 				ZeroMemory(block, sizeof(_BLOCKENTRY));
 				mpqapi_alloc_block(block_offset, block_size);
@@ -417,11 +406,12 @@ static BOOL mpqapi_write_hash_table()
 
 static BOOL mpqapi_can_seek()
 {
-	if (SetFilePointer(sghArchive, sgdwMpqoffset, NULL, FILE_BEGIN) == -1)
-		return FALSE;
-	return SetEndOfFile(sghArchive);
+	return SetFilePointer(sghArchive, sgdwMpqoffset, NULL, FILE_BEGIN) == -1 ? FALSE : SetEndOfFile(sghArchive);
 }
 
+#if !defined(SPAWN) && VERSION == 100
+PAD_NAMES(mpqapi_ParseMPQHeader, 0, 0, 0, 1)
+#endif
 static BOOL ParseMPQHeader(_FILEHEADER *pHdr, DWORD *pdwNextFileStart)
 {
 	DWORD size;
@@ -774,7 +764,6 @@ on_error:
 
 BOOL mpqapi_flush_and_close(const char *pszArchive, BOOL bFree, DWORD dwChar)
 {
-#if !defined(HELLFIRE) && VERSION < 105
 	BOOL ret;
 
 	if (sghArchive == INVALID_HANDLE_VALUE)
@@ -787,26 +776,10 @@ BOOL mpqapi_flush_and_close(const char *pszArchive, BOOL bFree, DWORD dwChar)
 		ret = FALSE;
 	else if (!mpqapi_write_block_table())
 		ret = FALSE;
-	else if (mpqapi_write_hash_table())
-		ret = TRUE;
+	else if (!mpqapi_write_hash_table())
+		ret = FALSE;
 	else
-		ret = FALSE;
-#else
-	BOOL ret = FALSE;
-	if (sghArchive == INVALID_HANDLE_VALUE)
 		ret = TRUE;
-	else {
-		ret = FALSE;
-		if (!save_archive_modified)
-			ret = TRUE;
-		else if (mpqapi_can_seek() && WriteMPQHeader() && mpqapi_write_block_table()) {
-			if (mpqapi_write_hash_table())
-				ret = TRUE;
-			else
-				ret = FALSE;
-		}
-	}
-#endif
 	CloseMPQ(pszArchive, bFree, dwChar);
 	return ret;
 }

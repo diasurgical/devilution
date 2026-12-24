@@ -955,7 +955,7 @@ void Theme_GoatShrine(int t)
 	AddObject(OBJ_GOATSHRINE, themex, themey);
 	for (yy = themey - 1; yy <= themey + 1; yy++) {
 		for (xx = themex - 1; xx <= themex + 1; xx++) {
-			if (dTransVal[xx][yy] == theme[t].ttval && !nSolidTable[dPiece[xx][yy]] && (xx != themex || yy != themey)) {
+			if (dTransVal[xx][yy] == theme[t].ttval && nSolidTable[dPiece[xx][yy]] == FALSE && (xx != themex || yy != themey)) {
 				AddMonster(xx, yy, DIR_SW, themeVar1, TRUE);
 			}
 		}

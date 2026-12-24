@@ -1415,7 +1415,7 @@ void CalcPlrBookVals(int p)
 	if (currlevel == 0) {
 		for (i = 1; witchitem[i]._itype != ITYPE_NONE; i++) {
 			WitchBookLevel(i);
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 			witchitem[i]._iStatFlag = StoreStatOk(&witchitem[i]);
 #endif
 		}
@@ -1493,8 +1493,8 @@ void SetPlrHandItem(ItemStruct *h, int idata)
 	h->_iIvalue = pAllItem->iValue;
 	h->_iPrePower = -1;
 	h->_iSufPower = -1;
-	h->_iMagical = ITEM_QUALITY_NORMAL;
 	h->IDidx = idata;
+	h->_iMagical = ITEM_QUALITY_NORMAL;
 }
 
 void GetPlrHandSeed(ItemStruct *h)
@@ -4765,7 +4765,7 @@ void PrintItemDur(ItemStruct *x)
 	if (x->_itype == ITYPE_RING || x->_itype == ITYPE_AMULET)
 		AddPanelString("Not Identified", TRUE);
 	PrintItemMisc(x);
-#ifdef HELLFIRE
+#if defined(HELLFIRE) || VERSION < 107
 	str = x->_iMinStr;
 	mag = x->_iMinMag;
 	dex = x->_iMinDex;

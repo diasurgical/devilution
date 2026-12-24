@@ -9,7 +9,7 @@ static TMsg *sgpTimedMsgHead ZERO;
 
 int tmsg_get(BYTE *pbMsg, DWORD dwMaxLen)
 {
-	int len;
+	BYTE len;
 	TMsg *head;
 
 	assert(pbMsg);

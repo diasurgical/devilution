@@ -2403,9 +2403,7 @@ static void DRLG_L3(int entry)
 				if (QuestStatus(Q_ANVIL)) {
 					x1 = random_(0, 10) + 10;
 					y1 = random_(0, 10) + 10;
-					x2 = x1 + 12;
-					y2 = y1 + 12;
-					DRLG_L3FloorArea(x1, y1, x2, y2);
+					DRLG_L3FloorArea(x1, y1, x1 + 12, y1 + 12);
 				}
 				DRLG_L3FillDiags();
 				DRLG_L3FillSingles();
@@ -2417,7 +2415,7 @@ static void DRLG_L3(int entry)
 				} else {
 					found = FALSE;
 				}
-			} while (!found);
+			} while (found == FALSE);
 			DRLG_L3MakeMegas();
 			if (entry == ENTRY_MAIN) {
 #ifdef HELLFIRE
@@ -2432,7 +2430,7 @@ static void DRLG_L3(int entry)
 						genok = DRLG_L3PlaceMiniSet(L6HOLDWARP, 1, 1, -1, -1, TRUE, 6);
 				}
 #endif
-				if (!genok) {
+				if (genok == FALSE) {
 #ifdef HELLFIRE
 					if (currlevel < 17) {
 #endif
@@ -2444,8 +2442,10 @@ static void DRLG_L3(int entry)
 					}
 #endif
 				}
-				if (!genok && currlevel == 9) {
-					genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, FALSE, 6);
+				if (genok == FALSE) {
+					if (currlevel == 9) {
+						genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, FALSE, 6);
+					}
 				}
 			} else if (entry == ENTRY_PREV) {
 #ifdef HELLFIRE
@@ -2460,25 +2460,27 @@ static void DRLG_L3(int entry)
 						genok = DRLG_L3PlaceMiniSet(L6HOLDWARP, 1, 1, -1, -1, FALSE, 6);
 				}
 #endif
-				if (!genok) {
+				if (genok == FALSE) {
 #ifdef HELLFIRE
 					if (currlevel < 17) {
 #endif
 						genok = DRLG_L3PlaceMiniSet(L3DOWN, 1, 1, -1, -1, TRUE, 1);
-						ViewX += 2;
-						ViewY -= 2;
+						ViewX = ViewX + 2;
+						ViewY = ViewY - 2;
 #ifdef HELLFIRE
 					} else {
 						if (currlevel != 20) {
 							genok = DRLG_L3PlaceMiniSet(L6DOWN, 1, 1, -1, -1, TRUE, 1);
-							ViewX += 2;
-							ViewY -= 2;
+							ViewX = ViewX + 2;
+							ViewY = ViewY - 2;
 						}
 					}
 #endif
 				}
-				if (!genok && currlevel == 9) {
-					genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, FALSE, 6);
+				if (genok == FALSE) {
+					if (currlevel == 9) {
+						genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, FALSE, 6);
+					}
 				}
 			} else {
 #ifdef HELLFIRE
@@ -2493,7 +2495,7 @@ static void DRLG_L3(int entry)
 						genok = DRLG_L3PlaceMiniSet(L6HOLDWARP, 1, 1, -1, -1, TRUE, 6);
 				}
 #endif
-				if (!genok) {
+				if (genok == FALSE) {
 #ifdef HELLFIRE
 					if (currlevel < 17) {
 #endif
@@ -2505,11 +2507,13 @@ static void DRLG_L3(int entry)
 					}
 #endif
 				}
-				if (!genok && currlevel == 9) {
-					genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, TRUE, 6);
+				if (genok == FALSE) {
+					if (currlevel == 9) {
+						genok = DRLG_L3PlaceMiniSet(L3HOLDWARP, 1, 1, -1, -1, TRUE, 6);
+					}
 				}
 			}
-			if (!genok && QuestStatus(Q_ANVIL)) {
+			if (genok == FALSE && QuestStatus(Q_ANVIL)) {
 				genok = DRLG_L3Anvil();
 			}
 		} while (genok == TRUE);
@@ -2527,7 +2531,7 @@ static void DRLG_L3(int entry)
 				lavapool = FALSE;
 		}
 #endif
-	} while (!lavapool);
+	} while (lavapool == FALSE);
 
 #ifdef HELLFIRE
 	if (currlevel < 17)
@@ -2676,9 +2680,6 @@ static void DRLG_L3(int entry)
 	DRLG_Init_Globals();
 }
 
-#if !defined(SPAWN) && VERSION == 100
-PAD_NAMES(drlg_l3_DRLG_L3Pass3, 0, 0, 0, 3)
-#endif
 static void DRLG_L3Pass3()
 {
 	int i, j, xx, yy;

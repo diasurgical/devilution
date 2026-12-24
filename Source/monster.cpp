@@ -292,7 +292,7 @@ PAD_NAMES(monster_GetLevelMTypes, 0, 0, 4, c)
 #endif
 void GetLevelMTypes()
 {
-	int unused; // the original has one more local here
+	int rv;
 	int j;
 	int nt; // number of types
 
@@ -367,7 +367,8 @@ void GetLevelMTypes()
 					}
 				}
 			}
-			AddMonsterType(skeltypes[random_(88, nt)], PLACE_SCATTER);
+			rv = random_(88, nt);
+			AddMonsterType(skeltypes[rv], PLACE_SCATTER);
 		}
 
 		nt = 0;
@@ -2141,7 +2142,7 @@ void M_DiabloDeath(int i, BOOL sendmsg)
 		NetSendCmdQuest(TRUE, Q_DIABLO);
 	assert((DWORD)nummonsters <= MAXMONSTERS);
 	sgbSaveSoundOn = gbSoundOn;
-#if defined(HELLFIRE) || VERSION < 105
+#if defined(HELLFIRE) || VERSION < 107
 	gbSoundOn = FALSE;
 #endif
 	gbProcessPlayers = FALSE;
@@ -3376,7 +3377,7 @@ BOOL M_DoHeal(int i)
 #endif
 	Monst = &monster[i];
 	if (monster[i]._mFlags & MFLAG_NOHEAL) {
-#if !defined(HELLFIRE) && VERSION >= 105
+#if !defined(HELLFIRE) && VERSION >= 107
 		Monst->_mFlags &= ~MFLAG_ALLOW_SPECIAL;
 		Monst->_mmode = MM_SATTACK;
 #endif
@@ -3557,7 +3558,7 @@ void M_UpdateLeader(int i)
 		app_fatal("M_UpdateLeader: Invalid monster %d", i);
 #endif
 
-#if !defined(HELLFIRE) && VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 107
 	if (monster[i]._uniqtype != 0 && UniqMonst[monster[i]._uniqtype - 1].mUnqAttr & 2) {
 		assert((DWORD)nummonsters <= MAXMONSTERS);
 	}
@@ -3978,9 +3979,9 @@ BOOL M_CallWalk2(int i, int md)
 		M_WalkDir(i, md);
 #else
 	if (random_(101, 2) != 0) { // Randomly go left or right
-		ok = ok || (mdtemp = left[md], DirOK(i, left[md])) || (mdtemp = right[md], DirOK(i, right[md]));
+		ok = ok || (mdtemp = left[md], DirOK(i, mdtemp)) || (mdtemp = right[md], DirOK(i, mdtemp));
 	} else {
-		ok = ok || (mdtemp = right[md], DirOK(i, right[md])) || (mdtemp = left[md], DirOK(i, left[md]));
+		ok = ok || (mdtemp = right[md], DirOK(i, mdtemp)) || (mdtemp = left[md], DirOK(i, mdtemp));
 	}
 
 	if (ok)
@@ -4114,8 +4115,8 @@ void MAI_SkelSd(int i)
 	}
 
 	mx = Monst->_mx;
-	my = Monst->_my;
 	x = mx - Monst->_menemyx;
+	my = Monst->_my;
 	y = my - Monst->_menemyy;
 	md = GetDirection(mx, my, Monst->_lastx, Monst->_lasty);
 	Monst->_mdir = md;
@@ -4259,11 +4260,10 @@ void MAI_Snake(int i)
 #else
 			if (md + pattern[Monst->_mgoalvar1] < 0) {
 				tmp = md + pattern[Monst->_mgoalvar1] + 8;
-			} else {
+			} else if (md + pattern[Monst->_mgoalvar1] >= 8) {
 				tmp = md + pattern[Monst->_mgoalvar1] - 8;
-				if (md + pattern[Monst->_mgoalvar1] < 8)
-					tmp = md + pattern[Monst->_mgoalvar1];
-			}
+			} else 
+				tmp = md + pattern[Monst->_mgoalvar1];
 			Monst->_mgoalvar1++;
 			if (Monst->_mgoalvar1 > 5)
 				Monst->_mgoalvar1 = 0;
@@ -4721,8 +4721,8 @@ void MAI_Cleaver(int i)
 	}
 
 	mx = Monst->_mx;
-	my = Monst->_my;
 	x = mx - Monst->_menemyx;
+	my = Monst->_my;
 	y = my - Monst->_menemyy;
 
 	md = GetDirection(mx, my, Monst->_lastx, Monst->_lasty);
@@ -4740,7 +4740,7 @@ void MAI_Cleaver(int i)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_MAI_Round, 0, 0, 2, c)
 #elif !defined(HELLFIRE) && VERSION == 107
-PAD_NAMES(monster_MAI_Round, 0, 0, 8, 6)
+PAD_NAMES(monster_MAI_Round, 0, 0, 8, 5)
 #endif
 void MAI_Round(int i, BOOL special)
 {
@@ -5092,7 +5092,7 @@ void MAI_Garg(int i)
 }
 
 #if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
-PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, 4)
+PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, 3)
 #endif
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 2, 1)
@@ -6299,10 +6299,12 @@ void ProcessMonsters()
 				AiProc[Monst->_mAi](mi);
 			}
 #else
-			if (!(Monst->_mFlags & MFLAG_SEARCH)) {
-				ai = Monst->_mAi;
-				AiProc[ai](mi);
-			} else if (!MAI_Path(mi)) {
+			if (Monst->_mFlags & MFLAG_SEARCH) {
+				if (!MAI_Path(mi)) {
+					ai = Monst->_mAi;
+					AiProc[ai](mi);
+				}
+			} else {
 				AiProc[Monst->_mAi](mi);
 			}
 #endif
@@ -7290,7 +7292,8 @@ int M_SpawnSkel(int x, int y, int dir)
 			if (IsSkel(Monsters[i].mtype))
 				j++;
 		}
-		skel = AddMonster(x, y, dir, i - 1, TRUE);
+		i--;
+		skel = AddMonster(x, y, dir, i, TRUE);
 		if (skel != -1)
 			M_StartSpStand(skel, dir);
 
@@ -7390,7 +7393,8 @@ int PreSpawnSkeleton()
 			if (IsSkel(Monsters[i].mtype))
 				j++;
 		}
-		skel = AddMonster(0, 0, 0, i - 1, FALSE);
+		i--;
+		skel = AddMonster(0, 0, 0, i, FALSE);
 		if (skel != -1)
 			M_StartStand(skel, 0);
 
