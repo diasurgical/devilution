@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(effects, 0, 0, 0, 3)
 #endif
 
@@ -275,7 +275,7 @@ TSFX sgSFX[] = {
 #endif
 	{ 0,                         "Sfx\\Towners\\Cow1.wav",      NULL },
 	{ 0,                         "Sfx\\Towners\\Cow2.wav",      NULL },
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	{ sfx_STREAM,                "Sfx\\Towners\\Cow7.wav",      NULL },
 	{ sfx_STREAM,                "Sfx\\Towners\\Cow8.wav",      NULL },
 #endif
@@ -994,7 +994,7 @@ TSFX sgSFX[] = {
 	{ sfx_STREAM | sfx_MONK,     "Sfx\\Misc\\blank.wav",        NULL },
 	{ sfx_STREAM | sfx_MONK,     "Sfx\\Misc\\blank.wav",        NULL },
 #endif
-#if defined(HELLFIRE) && HELLFIRE_VERSION < 101
+#if HELLFIRE == 100
 	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue01.wav",     NULL },
 	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue02.wav",     NULL },
 	{ sfx_STREAM | sfx_ROGUE,    "Sfx\\Rogue\\Rogue03.wav",     NULL },
@@ -1280,7 +1280,7 @@ static void sfx_stop()
 	TSFX *snd;
 	int i;
 
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION < 105
 	snd = &sgSFX[0];
 	i = sizeof(sgSFX) / sizeof(TSFX);
 	while (i--) {
@@ -1458,7 +1458,7 @@ static int RndSFX(int psfx)
 #ifdef HELLFIRE
 	else if (psfx == PS_MONK69)
 		nRand = 2;
-#if HELLFIRE_VERSION < 101
+#if HELLFIRE == 100
 	else if (psfx == PS_BARD69)
 		nRand = 2;
 #endif
@@ -1595,7 +1595,7 @@ void sound_init()
 		mask = sfx_MONK;
 	} else if (plr[myplr]._pClass == PC_BARD) {
 		mask = sfx_ROGUE;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 		mask = sfx_WARRIOR;
 #endif

@@ -4,13 +4,13 @@
  * Implementation of object functionality, interaction, spawning, loading, etc.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(objects, 0, 0, e, 7)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(objects, 0, 0, 0, c)
 #endif
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 static int numobjfiles = 0;
 #endif
 /** Specifies the X-coordinate delta between barrels. */
@@ -257,7 +257,7 @@ int StoryText[3][3] = {
 	{ TEXT_BOOK21, TEXT_BOOK22, TEXT_BOOK23 },
 	{ TEXT_BOOK31, TEXT_BOOK32, TEXT_BOOK33 }
 };
-#if VERSION >= 105
+#if defined(HELLFIRE) || VERSION >= 105
 static int numobjfiles = 0;
 #endif
 
@@ -351,7 +351,7 @@ DIABOOL RndLocOk(int xp, int yp)
 	return FALSE;
 }
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** @brief Checks if a trap can be placed on a tile (unused) */
 DIABOOL TrapLocOk(int xp, int yp)
 {
@@ -550,7 +550,7 @@ void AddCandles()
 	AddObject(OBJ_STORYCANDLE, tx + 2, ty + 2);
 }
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** @brief Places rows of traps across corridors, with a lever on both sides of each (unused) */
 void AddTrapLine(int min, int max, int tobjtype, int lobjtype)
 {
@@ -1026,7 +1026,7 @@ void AddDiabObjs()
 	BYTE *lpSetPiece;
 	int sx, sy;
 
-#if !defined(HELLFIRE) && VERSION == 105
+#if VERSION == 105
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
 	sx = 2 * diabquad1x;
 	sy = 2 * diabquad1y;
@@ -1062,9 +1062,7 @@ void AddDiabObjs()
 }
 
 #ifdef HELLFIRE
-#ifdef HELLFIRE
 static
-#endif
 void AddCryptStoryBook(int s)
 {
 	BOOLEAN exit;
@@ -1320,7 +1318,7 @@ void InitObjects()
 					sp_id = TEXT_HBLINDING;
 				} else if (plr[myplr]._pClass == PC_BARD) {
 					sp_id = TEXT_BBLINDING;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 					sp_id = TEXT_BLINDING;
 #endif
@@ -1345,7 +1343,7 @@ void InitObjects()
 					sp_id = TEXT_HBLOODY;
 				} else if (plr[myplr]._pClass == PC_BARD) {
 					sp_id = TEXT_BBLOODY;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 					sp_id = TEXT_BLOODY;
 #endif
@@ -1374,7 +1372,7 @@ void InitObjects()
 					sp_id = TEXT_HBLOODWAR;
 				} else if (plr[myplr]._pClass == PC_BARD) {
 					sp_id = TEXT_BBLOODWAR;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 					sp_id = TEXT_BLOODWAR;
 #endif
@@ -2053,9 +2051,7 @@ void AddCryptBook(int ot, int v2, int ox, int oy)
 	numobjects++;
 }
 
-#ifdef HELLFIRE
 static
-#endif
 void AddCryptObject(int i, int a2)
 {
 	int v8, v9;
@@ -2073,7 +2069,7 @@ void AddCryptObject(int i, int a2)
 				object[i]._oVar2 = 326;
 			} else if (plr[myplr]._pClass == PC_BARD) {
 				object[i]._oVar2 = 335;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				object[i]._oVar2 = 323;
 #endif
@@ -2090,7 +2086,7 @@ void AddCryptObject(int i, int a2)
 				object[i]._oVar2 = 327;
 			} else if (plr[myplr]._pClass == PC_BARD) {
 				object[i]._oVar2 = 336;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				object[i]._oVar2 = 324;
 #endif
@@ -2107,7 +2103,7 @@ void AddCryptObject(int i, int a2)
 				object[i]._oVar2 = 328;
 			} else if (plr[myplr]._pClass == PC_BARD) {
 				object[i]._oVar2 = 337;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				object[i]._oVar2 = 325;
 #endif
@@ -2557,12 +2553,12 @@ void Obj_BCrossDamage(int i)
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySfxLoc(PS_MONK68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			PlaySfxLoc(PS_ROGUE68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
 #else
 			PlaySfxLoc(PS_BARD68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySfxLoc(PS_WARR68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
 #endif
@@ -3551,12 +3547,8 @@ void OperateBook(int pnum, int i)
 	object[i]._oSelFlag = 0;
 	object[i]._oAnimFrame++;
 	if (setlevel && setlvlnum == SL_BONECHAMB) {
-#if !defined(HELLFIRE) && VERSION < 105
 		__int64 bit = 1; // 1.00 shifts at run time
 		plr[myplr]._pMemSpells |= bit << (SPL_GUARDIAN - 1);
-#else
-		plr[myplr]._pMemSpells |= SPELLBIT(SPL_GUARDIAN);
-#endif
 		if (plr[pnum]._pSplLvl[SPL_GUARDIAN] < MAX_SPELL_LEVEL) // BUGFIX: should use plr[myplr] or plr[pnum] consistently, not mix and match. If another connected peer interacts with the Ancient Tome (then pnum!=myplr), and they have Guardian spell level < 15, while the local player has Guardian spell level = 15; then the sanity check is skipped, and the local player gets Guardian spell level 16.
 			plr[myplr]._pSplLvl[SPL_GUARDIAN]++;
 		quests[Q_SCHAMB]._qactive = QUEST_DONE;
@@ -3665,7 +3657,7 @@ void OperateSChambBk(int pnum, int i)
 			textdef = TEXT_HBONER;
 		} else if (plr[myplr]._pClass == PC_BARD) {
 			textdef = TEXT_BBONER;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			textdef = TEXT_BONER;
 #endif
@@ -3763,12 +3755,12 @@ void OperateMushPatch(int pnum, int i)
 			} else if (plr[myplr]._pClass == PC_MONK) {
 				PlaySFX(PS_MONK13);
 			} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				PlaySFX(PS_ROGUE13);
 #else
 				PlaySFX(PS_BARD13);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				PlaySFX(PS_WARR13);
 #endif
@@ -3811,12 +3803,12 @@ void OperateInnSignChest(int pnum, int i)
 			} else if (plr[myplr]._pClass == PC_MONK) {
 				PlaySFX(PS_MONK24);
 			} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				PlaySFX(PS_ROGUE24);
 #else
 				PlaySFX(PS_BARD24);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				PlaySFX(PS_WARR24);
 #endif
@@ -3870,21 +3862,17 @@ void OperateSlainHero(int pnum, int i, DIABOOL sendmsg)
 			} else if (plr[pnum]._pClass == PC_MONK) {
 				CreateMagicWeapon(object[i]._ox, object[i]._oy, ITYPE_STAFF, ICURS_WAR_STAFF, FALSE, TRUE);
 				PlaySfxLoc(PS_MONK9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
-#ifndef SPAWN
 			} else if (plr[pnum]._pClass == PC_BARD) {
 				CreateMagicWeapon(object[i]._ox, object[i]._oy, ITYPE_SWORD, ICURS_BASTARD_SWORD, FALSE, TRUE);
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				PlaySfxLoc(PS_ROGUE9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
 #else
 				PlaySfxLoc(PS_BARD9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
 #endif
-#endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 				CreateMagicWeapon(object[i]._ox, object[i]._oy, ITYPE_AXE, ICURS_BATTLE_AXE, FALSE, TRUE);
-#ifndef SPAWN
 				PlaySfxLoc(PS_WARR9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
-#endif
 #endif
 #endif
 			}
@@ -4056,7 +4044,7 @@ void TryDisarm(int pnum, int i)
 					object[i]._oTrapFlag = FALSE;
 				}
 			}
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 			oti = object[i]._otype;
 			if (oti >= OBJ_TCHEST1 && oti <= OBJ_TCHEST3)
 				object[i]._oTrapFlag = FALSE;
@@ -4184,7 +4172,7 @@ void OperateShrine(int pnum, int i, int sType)
 						plr[pnum].InvBody[j]._iDurability = plr[pnum].InvBody[j]._iMaxDur;
 				}
 			}
-#if !defined(HELLFIRE) && VERSION < 104
+#if VERSION < 104
 			// VC4.2 deletes these loops, but they still count as temporaries, which decides the registers further down.
 			for (j = 0; j < NUM_INVLOC; j++) {
 			}
@@ -4194,11 +4182,11 @@ void OperateShrine(int pnum, int i, int sType)
 			}
 #endif
 			while (TRUE) {
-#if defined(HELLFIRE) || VERSION >= 104
+#if VERSION >= 104
 				cnt = 0;
 				for (j = 0; j < NUM_INVLOC; j++) {
 					if (plr[pnum].InvBody[j]._itype != ITYPE_NONE)
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 						if (plr[pnum].InvBody[j]._iMaxDur != DUR_INDESTRUCTIBLE
 						    && plr[pnum].InvBody[j]._iMaxDur != 0)
 #endif
@@ -4357,7 +4345,7 @@ void OperateShrine(int pnum, int i, int sType)
 		spell = 1;
 		spells = plr[pnum]._pMemSpells;
 		for (j = 0; j < MAX_SPELLS; j++) {
-#if defined(HELLFIRE) || VERSION < 109
+#if VERSION < 109
 			if (spell & plr[pnum]._pMemSpells)
 #else
 			if (spell & spells)
@@ -4545,12 +4533,8 @@ void OperateShrine(int pnum, int i, int sType)
 	case SHRINE_SACRED:
 		if (deltaload || pnum != myplr)
 			return;
-#if !defined(HELLFIRE) && VERSION < 105
 		r = SPL_CBOLT; // spell number in a local, 1.00 shifts at run time
 		plr[pnum]._pMemSpells |= SPELLBIT(r);
-#else
-		plr[pnum]._pMemSpells |= SPELLBIT(SPL_CBOLT);
-#endif
 		if (plr[pnum]._pSplLvl[SPL_CBOLT] < MAX_SPELL_LEVEL)
 			plr[pnum]._pSplLvl[SPL_CBOLT]++;
 		if (plr[pnum]._pSplLvl[SPL_CBOLT] < MAX_SPELL_LEVEL)
@@ -4653,12 +4637,8 @@ void OperateShrine(int pnum, int i, int sType)
 			return;
 		if (pnum != myplr)
 			return;
-#if !defined(HELLFIRE) && VERSION < 105
 		r = SPL_HBOLT; // spell number in a local, 1.00 shifts at run time
 		plr[pnum]._pMemSpells |= SPELLBIT(r);
-#else
-		plr[pnum]._pMemSpells |= SPELLBIT(SPL_HBOLT);
-#endif
 		if (plr[pnum]._pSplLvl[SPL_HBOLT] < MAX_SPELL_LEVEL)
 			plr[pnum]._pSplLvl[SPL_HBOLT]++;
 		if (plr[pnum]._pSplLvl[SPL_HBOLT] < MAX_SPELL_LEVEL)
@@ -4751,7 +4731,7 @@ void OperateShrine(int pnum, int i, int sType)
 		case PC_SORCERER:
 			ModifyPlrMag(myplr, 2);
 			break;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		case PC_BARBARIAN:
 			ModifyPlrVit(myplr, 2);
 			break;

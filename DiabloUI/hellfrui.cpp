@@ -6,7 +6,9 @@
 #include <dsound.h>
 #include <time.h>
 
-#define HELLFIRE
+#ifndef HELLFIRE
+#define HELLFIRE 101
+#endif
 #include "..\defs.h"
 #include "..\enums.h"
 #include "..\structs.h"
@@ -25,7 +27,7 @@ void __stdcall UiAppActivate(BOOL bActive) rVoid;
 BOOL __stdcall UiSupportDialog(int a1) rBool;
 BOOL __stdcall UiCreditsDialog(int a1) rBool;
 BOOL __stdcall UiMainMenuDialog(const char *name, int *pdwResult, BOOLEAN multi, void(__stdcall *fnSound)(const char *file), int attractTimeOut) rBool;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 BOOL __stdcall UiSelHeroSingDialog(BOOL(__stdcall *fninfo)(BOOL(__stdcall *fninfofunc)(_uiheroinfo *)), BOOL(__stdcall *fncreate)(_uiheroinfo *), BOOL(__stdcall *fnremove)(_uiheroinfo *), BOOL(__stdcall *fnstats)(unsigned int, _uidefaultstats *), int *dlgresult, char *name, int *difficulty, BOOLEAN bard, BOOLEAN barbarian) rBool;
 BOOL __stdcall UiSelHeroMultDialog(BOOL(__stdcall *fninfo)(BOOL(__stdcall *fninfofunc)(_uiheroinfo *)), BOOL(__stdcall *fncreate)(_uiheroinfo *), BOOL(__stdcall *fnremove)(_uiheroinfo *), BOOL(__stdcall *fnstats)(unsigned int, _uidefaultstats *), int *dlgresult, char *name, BOOLEAN bard, BOOLEAN barbarian) rBool;
 #else

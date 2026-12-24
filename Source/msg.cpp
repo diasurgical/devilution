@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(msg, 0, f, 3, 6)
 #endif
 
@@ -153,11 +153,7 @@ static int msg_wait_for_turns()
 		nthread_set_turn_upper_bit();
 	}
 	if (sgbDeltaChunks == MAX_CHUNKS - 1) {
-#if VERSION < 105
 		sgbDeltaChunks++;
-#else
-		sgbDeltaChunks = MAX_CHUNKS;
-#endif
 		return 99;
 	}
 	return 100 * sgbDeltaChunks / MAX_CHUNKS;
@@ -217,7 +213,7 @@ static BYTE *DeltaExportItem(BYTE *dst, TCmdPItem *src)
 		if (src->bCmd == 0xFF)
 			*dst++ = 0xFF;
 		else {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			*reinterpret_cast<TCmdPItem *>(dst) = *src;
 #else
 			memcpy(dst, src, sizeof(TCmdPItem));
@@ -239,7 +235,7 @@ static BYTE *DeltaImportItem(BYTE *src, TCmdPItem *dst)
 			FillMemory(dst, sizeof(TCmdPItem), 0xFF);
 			src++;
 		} else {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			*dst = *reinterpret_cast<TCmdPItem *>(src);
 #else
 			memcpy(dst, src, sizeof(TCmdPItem));
@@ -269,7 +265,7 @@ static BYTE *DeltaExportMonster(BYTE *dst, DMonsterStr *src)
 		if (src->_mx == 0xFF)
 			*dst++ = 0xFF;
 		else {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			*reinterpret_cast<DMonsterStr *>(dst) = *src;
 #else
 			memcpy(dst, src, sizeof(DMonsterStr));
@@ -288,7 +284,7 @@ static BYTE *DeltaImportMonster(BYTE *src, DMonsterStr *dst)
 			FillMemory(dst, sizeof(DMonsterStr), 0xFF);
 			src++;
 		} else {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			*dst = *reinterpret_cast<DMonsterStr *>(src);
 #else
 			memcpy(dst, src, sizeof(DMonsterStr));
@@ -308,7 +304,7 @@ static BYTE *DeltaExportJunk(BYTE *dst)
 		if (sgJunk.portal[i].x == 0xFF) {
 			*dst++ = 0xFF;
 		} else {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			*reinterpret_cast<DPortal *>(dst) = sgJunk.portal[i];
 #else
 			memcpy(dst, &sgJunk.portal[i], sizeof(DPortal));
@@ -322,7 +318,7 @@ static BYTE *DeltaExportJunk(BYTE *dst)
 			sgJunk.quests[q].qlog = quests[i]._qlog;
 			sgJunk.quests[q].qstate = quests[i]._qactive;
 			sgJunk.quests[q].qvar1 = quests[i]._qvar1;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			*reinterpret_cast<MultiQuests *>(dst) = sgJunk.quests[q];
 #else
 			memcpy(dst, &sgJunk.quests[q], sizeof(MultiQuests));
@@ -345,7 +341,7 @@ static void DeltaImportJunk(BYTE *src)
 			src++;
 			SetPortalStats(i, FALSE, 0, 0, 0, DTYPE_TOWN);
 		} else {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sgJunk.portal[i] = *reinterpret_cast<DPortal *>(src);
 #else
 			memcpy(&sgJunk.portal[i], src, sizeof(DPortal));
@@ -363,7 +359,7 @@ static void DeltaImportJunk(BYTE *src)
 
 	for (i = 0, q = 0; i < MAXQUESTS; i++) {
 		if (questlist[i]._qflags & QUEST_ANY) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sgJunk.quests[q] = *reinterpret_cast<MultiQuests *>(src);
 #else
 			memcpy(&sgJunk.quests[q], src, sizeof(MultiQuests));
@@ -421,7 +417,7 @@ static void DeltaImportData(BYTE cmd, DWORD recv_offset)
 	BYTE *src = &sgRcvBuf[1];
 	if (cmd == CMD_DLEVEL_JUNK) {
 		DeltaImportJunk(src);
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (cmd >= CMD_DLEVEL_0 && cmd <= CMD_DLEVEL_24) {
 #else
 	} else if (cmd >= CMD_DLEVEL_0 && cmd <= CMD_DLEVEL_16) {
@@ -443,7 +439,7 @@ static DWORD On_DLEVEL(int pnum, TCmd *pCmd)
 	TCmdPlrInfoHdr *p = (TCmdPlrInfoHdr *)pCmd;
 
 	if (gbDeltaSender != pnum) {
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 		if (p->bCmd == CMD_DLEVEL_0 && p->wOffset == 0) {
 #elif !defined(HELLFIRE) && VERSION < 108
 		if (p->bCmd == CMD_DLEVEL_END || p->bCmd == CMD_DLEVEL_0 && p->wOffset == 0) {
@@ -650,7 +646,7 @@ static BOOL delta_get_item(TCmdGItem *pI, BYTE bLevel)
 			pD->bMCh = pI->bMCh;
 			pD->wValue = pI->wValue;
 			pD->dwBuff = pI->dwBuff;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			pD->wToHit = pI->wToHit;
 			pD->wMaxDam = pI->wMaxDam;
 			pD->bMinStr = pI->bMinStr;
@@ -658,11 +654,7 @@ static BOOL delta_get_item(TCmdGItem *pI, BYTE bLevel)
 			pD->bMinDex = pI->bMinDex;
 			pD->bAC = pI->bAC;
 #endif
-#if !defined(HELLFIRE) && VERSION < 105
 			return TRUE;
-#else
-			break;
-#endif
 		}
 	}
 	return TRUE;
@@ -696,7 +688,7 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 	for (i = 0; i < MAXITEMS; i++, pD++) {
 		if (pD->bCmd == 0xFF) {
 			sgbDeltaChanged = TRUE;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			*pD = *pI;
 #else
 			memcpy(pD, pI, sizeof(TCmdPItem));
@@ -759,7 +751,7 @@ void DeltaAddItem(int ii)
 			pD->bCh = item[ii]._iCharges;
 			pD->bMCh = item[ii]._iMaxCharges;
 			pD->wValue = item[ii]._ivalue;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			pD->wToHit = item[ii]._iPLToHit;
 			pD->wMaxDam = item[ii]._iMaxDam;
 			pD->bMinStr = item[ii]._iMinStr;
@@ -837,12 +829,8 @@ void DeltaLoadLevel()
 						dMonster[monster[i]._mx][monster[i]._my] = i + 1;
 					if (i < MAX_PLRS) {
 						MAI_Golum(i);
-#if VERSION < 105
 						monster[i]._mFlags |= MFLAG_TARGETS_MONSTER;
 						monster[i]._mFlags |= MFLAG_GOLEM;
-#else
-						monster[i]._mFlags |= (MFLAG_TARGETS_MONSTER | MFLAG_GOLEM);
-#endif
 					} else {
 						M_StartStand(i, monster[i]._mdir);
 					}
@@ -895,7 +883,7 @@ void DeltaLoadLevel()
 					item[ii]._iMaxDur = sgLevels[currlevel].item[i].bMDur;
 					item[ii]._iCharges = sgLevels[currlevel].item[i].bCh;
 					item[ii]._iMaxCharges = sgLevels[currlevel].item[i].bMCh;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 					item[ii]._iPLToHit = sgLevels[currlevel].item[i].wToHit;
 					item[ii]._iMaxDam = sgLevels[currlevel].item[i].wMaxDam;
 					item[ii]._iMinStr = sgLevels[currlevel].item[i].bMinStr;
@@ -1114,7 +1102,7 @@ void NetSendCmdGItem(BOOL bHiPri, BYTE bCmd, BYTE mast, BYTE pnum, BYTE ii)
 	cmd.bCmd = bCmd;
 	cmd.bPnum = pnum;
 	cmd.bMaster = mast;
-#if defined(HELLFIRE) || VERSION >= 102
+#if VERSION >= 102
 	cmd.dwTime = 0;
 	cmd.bLevel = currlevel;
 	cmd.bCursitem = ii;
@@ -1145,7 +1133,7 @@ void NetSendCmdGItem(BOOL bHiPri, BYTE bCmd, BYTE mast, BYTE pnum, BYTE ii)
 		cmd.bCh = item[ii]._iCharges;
 		cmd.bMCh = item[ii]._iMaxCharges;
 		cmd.wValue = item[ii]._ivalue;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		cmd.wToHit = item[ii]._iPLToHit;
 		cmd.wMaxDam = item[ii]._iMaxDam;
 		cmd.bMinStr = item[ii]._iMinStr;
@@ -1168,7 +1156,7 @@ void NetSendCmdGItem2(BOOL usonly, BYTE bCmd, BYTE mast, BYTE pnum, TCmdGItem *p
 {
 	TCmdGItem cmd;
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	cmd = *p;
 #else
 	memcpy(&cmd, p, sizeof(cmd));
@@ -1197,7 +1185,7 @@ BOOL NetSendCmdReq2(BYTE bCmd, BYTE mast, BYTE pnum, TCmdGItem *p)
 {
 	TCmdGItem cmd;
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	cmd = *p;
 #else
 	memcpy(&cmd, p, sizeof(cmd));
@@ -1221,7 +1209,7 @@ void NetSendCmdExtra(TCmdGItem *p)
 {
 	TCmdGItem cmd;
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	cmd = *p;
 #else
 	memcpy(&cmd, p, sizeof(cmd));
@@ -1261,7 +1249,7 @@ void NetSendCmdPItem(BOOL bHiPri, BYTE bCmd, BYTE x, BYTE y)
 		cmd.bCh = plr[myplr].HoldItem._iCharges;
 		cmd.bMCh = plr[myplr].HoldItem._iMaxCharges;
 		cmd.wValue = plr[myplr].HoldItem._ivalue;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		cmd.wToHit = plr[myplr].HoldItem._iPLToHit;
 		cmd.wMaxDam = plr[myplr].HoldItem._iMaxDam;
 		cmd.bMinStr = plr[myplr].HoldItem._iMinStr;
@@ -1286,7 +1274,7 @@ void NetSendCmdChItem(BOOL bHiPri, BYTE bLoc)
 	cmd.wIndx = plr[myplr].HoldItem.IDidx;
 	cmd.wCI = plr[myplr].HoldItem._iCreateInfo;
 	cmd.dwSeed = plr[myplr].HoldItem._iSeed;
-#if defined(HELLFIRE) || VERSION >= 102
+#if VERSION >= 102
 	cmd.bId = plr[myplr].HoldItem._iIdentified;
 #endif
 
@@ -1337,7 +1325,7 @@ void NetSendCmdDItem(BOOL bHiPri, int ii)
 		cmd.bCh = item[ii]._iCharges;
 		cmd.bMCh = item[ii]._iMaxCharges;
 		cmd.wValue = item[ii]._ivalue;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		cmd.wToHit = item[ii]._iPLToHit;
 		cmd.wMaxDam = item[ii]._iMaxDam;
 		cmd.bMinStr = item[ii]._iMinStr;
@@ -1385,7 +1373,7 @@ void NetSendCmdDamage(BOOL bHiPri, BYTE bPlr, DWORD dwDam)
 		NetSendLoPri((BYTE *)&cmd, sizeof(cmd));
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 void NetSendCmdMonDmg(BOOL bHiPri, WORD wMon, DWORD dwDam)
 {
 	TCmdMonDamage cmd;
@@ -1447,7 +1435,7 @@ static void check_update_plr(int pnum)
 		pfile_update(TRUE);
 }
 
-#if defined(HELLFIRE) || VERSION >= 103
+#if VERSION >= 103
 static void __cdecl msg_errorf(const char *pszFmt, ...)
 {
 	static DWORD msg_err_timer ZERO;
@@ -1469,7 +1457,7 @@ static void __cdecl msg_errorf(const char *pszFmt, ...)
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(msg_ParseCmd, 0, 0, a, 6)
 #endif
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
 	int i, unused1, unused2; // VC4.2 needs the extra locals for register allocation
@@ -2777,7 +2765,7 @@ static DWORD On_GETITEM(TCmd *pCmd, int pnum)
 				if (p->bPnum == myplr) {
 					if (currlevel != p->bLevel) {
 						ii = SyncPutItem(myplr, plr[myplr]._px, plr[myplr]._py, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 						    ,
 						    p->wToHit, p->wMaxDam, p->bMinStr, p->bMinMag, p->bMinDex, p->bAC
 #endif
@@ -2844,7 +2832,7 @@ static DWORD On_AGETITEM(TCmd *pCmd, int pnum)
 				if (p->bPnum == myplr) {
 					if (currlevel != p->bLevel) {
 						int ii = SyncPutItem(myplr, plr[myplr]._px, plr[myplr]._py, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 						    ,
 						    p->wToHit, p->wMaxDam, p->bMinStr, p->bMinMag, p->bMinDex, p->bAC
 #endif
@@ -2890,7 +2878,7 @@ static DWORD On_PUTITEM(TCmd *pCmd, int pnum)
 			ii = InvPutItem(pnum, p->x, p->y);
 		else
 			ii = SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			    ,
 			    p->wToHit, p->wMaxDam, p->bMinStr, p->bMinMag, p->bMinDex, p->bAC
 #endif
@@ -2918,7 +2906,7 @@ static DWORD On_SYNCPUTITEM(TCmd *pCmd, int pnum)
 		msg_send_packet(pnum, p, sizeof(*p));
 	else if (currlevel == plr[pnum].plrlevel) {
 		int ii = SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		    ,
 		    p->wToHit, p->wMaxDam, p->bMinStr, p->bMinMag, p->bMinDex, p->bAC
 #endif
@@ -2947,7 +2935,7 @@ static DWORD On_RESPAWNITEM(TCmd *pCmd, int pnum)
 	else {
 		if (currlevel == plr[pnum].plrlevel && pnum != myplr) {
 			SyncPutItem(pnum, p->x, p->y, p->wIndx, p->wCI, p->dwSeed, p->bId, p->bDur, p->bMDur, p->bCh, p->bMCh, p->wValue, p->dwBuff
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			    ,
 			    p->wToHit, p->wMaxDam, p->bMinStr, p->bMinMag, p->bMinDex, p->bAC
 #endif
@@ -3392,7 +3380,7 @@ static DWORD On_AWAKEGOLEM(TCmd *pCmd, int pnum)
 
 static DWORD On_MONSTDAMAGE(TCmd *pCmd, int pnum)
 {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	TCmdMonDamage *p = (TCmdMonDamage *)pCmd;
 #else
 	TCmdParam2 *p = (TCmdParam2 *)pCmd;
@@ -3402,7 +3390,7 @@ static DWORD On_MONSTDAMAGE(TCmd *pCmd, int pnum)
 		msg_send_packet(pnum, p, sizeof(TCmdParam2)); // BUGFIX: change to sizeof(*p) or it still uses TCmdParam2 size for hellfire
 	else if (pnum != myplr) {
 		if (currlevel == plr[pnum].plrlevel) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			monster[p->wMon].mWhoHit |= 1 << pnum;
 			if (monster[p->wMon]._mhitpoints >= 0) {
 				monster[p->wMon]._mhitpoints -= p->dwDam;
@@ -3828,7 +3816,7 @@ static DWORD On_CHEAT_SPELL_LEVEL(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 static DWORD On_NOVA(TCmd *pCmd, int pnum)
 {
 	TCmdLoc *p = (TCmdLoc *)pCmd;
@@ -3873,7 +3861,7 @@ static DWORD On_NAKRUL(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 static DWORD On_OPENHIVE(TCmd *pCmd, int pnum)
 {
 	TCmdLocParam2 *p = (TCmdLocParam2 *)pCmd;
@@ -3907,7 +3895,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	assert((DWORD)pnum < MAX_PLRS);
 	assert(pCmd != NULL);
 	sbLastCmd = pCmd->bCmd;
-#if defined(HELLFIRE) || VERSION >= 104
+#if VERSION >= 104
 	if (sgwPackPlrOffsetTbl[pnum] != 0 && sbLastCmd != CMD_ACK_PLRINFO && sbLastCmd != CMD_SEND_PLRINFO)
 		return 0;
 #endif
@@ -4055,7 +4043,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 		return On_CHEAT_EXPERIENCE(pCmd, pnum);
 	case CMD_CHEAT_SPELL_LEVEL:
 		return On_CHEAT_SPELL_LEVEL(pCmd, pnum);
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 	case CMD_NOVA:
 		return On_NOVA(pCmd, pnum);
 	case CMD_SETSHIELD:
@@ -4067,7 +4055,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 		return On_REFLECT(pCmd, pnum);
 	case CMD_NAKRUL:
 		return On_NAKRUL(pCmd, pnum);
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	case CMD_OPENHIVE:
 		return On_OPENHIVE(pCmd, pnum);
 	case CMD_OPENCRYPT:
@@ -4077,7 +4065,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 	}
 
 	if (pCmd->bCmd < CMD_DLEVEL_0 || pCmd->bCmd > CMD_DLEVEL_END) {
-#if !defined(HELLFIRE) && VERSION < 104
+#if VERSION < 104
 		app_fatal("Unknown PCMD %d (last cmd %d)\n", pCmd->bCmd, sbLastCmd);
 		return sizeof(*pCmd);
 #else

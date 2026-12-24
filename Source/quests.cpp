@@ -327,12 +327,12 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK82;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE82;
 #else
 			sfxdnum = PS_BARD82;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR82;
 #endif
@@ -355,12 +355,12 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK80;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE80;
 #else
 			sfxdnum = PS_BARD80;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR80;
 #endif
@@ -382,12 +382,12 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK61;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE61;
 #else
 			sfxdnum = PS_BARD61;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR61;
 #endif
@@ -407,12 +407,12 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK62;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE62;
 #else
 			sfxdnum = PS_BARD62;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR62;
 #endif
@@ -445,12 +445,12 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK83;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE83;
 #else
 			sfxdnum = PS_BARD83;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR83;
 #endif
@@ -479,12 +479,12 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK83;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE83;
 #else
 			sfxdnum = PS_BARD83;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR83;
 #endif
@@ -505,12 +505,12 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK94;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE94;
 #else
 			sfxdnum = PS_BARD94;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR94;
 #endif
@@ -520,7 +520,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 #endif
 }
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** @brief Copies the dungeon to the predungeon (unused) */
 void SavePDungeon()
 {
@@ -823,7 +823,7 @@ void ResyncMPQuests()
 		quests[Q_GRAVE]._qactive = QUEST_ACTIVE;
 		NetSendCmdQuest(TRUE, Q_GRAVE);
 	}
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if (quests[Q_DEFILER]._qactive == QUEST_INIT && currlevel == quests[Q_DEFILER]._qlevel - 1) {
 		quests[Q_DEFILER]._qactive = QUEST_ACTIVE;
 		NetSendCmdQuest(TRUE, Q_DEFILER);
@@ -879,7 +879,7 @@ void ResyncQuests()
 			TransVal = tren;
 		}
 		if (quests[Q_LTBANNER]._qvar1 == 3) {
-#if defined(HELLFIRE) || VERSION < 108
+#if VERSION < 108
 			ObjChangeMapResync(setpc_x, setpc_y, setpc_x + setpc_w + 1, setpc_y + setpc_h + 1);
 #else
 			x = setpc_x;

@@ -6,7 +6,7 @@
 #ifndef __CURSOR_H__
 #define __CURSOR_H__
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define pcursmonst gpcursmonst
 #define pcursinvitem gPcursinvitem

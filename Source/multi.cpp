@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(multi, 0, 0, 0, 8)
 #endif
 
@@ -42,11 +42,11 @@ static int sglTimeoutStart;
 TBuffer sgLoPriBuf;
 TBuffer sgHiPriBuf;
 static BOOL sgbNetInited = 0;
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 /** unused */
 int multi_unused ZERO;
 #endif
-#if VERSION >= 105
+#if defined(HELLFIRE) || VERSION >= 105
 int player_state[MAX_PLRS] ZERO;
 #endif
 /**
@@ -252,13 +252,8 @@ void multi_send_msg_packet(int pmask, BYTE *src, BYTE len)
 
 static void multi_mon_seeds()
 {
-#if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 108)
 	DWORD l;
-#endif
 	int i;
-#if !defined(HELLFIRE) && (VERSION < 105 || VERSION >= 108)
-	DWORD l;
-#endif
 
 	sgdwGameLoops++;
 	l = _rotr(sgdwGameLoops, 8);
@@ -272,7 +267,7 @@ static void multi_handle_turn_upper_bit(int pnum)
 	int i;
 
 	for (i = 0; i < MAX_PLRS; i++) {
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 		if (player_state[i] == 1 && i != pnum)
 #else
 		if (player_state[i] & PS_CONNECTED && i != pnum)
@@ -306,7 +301,7 @@ void multi_msg_countdown()
 	int i;
 
 	for (i = 0; i < MAX_PLRS; i++) {
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 		switch (player_state[i]) {
 		case 0:
 			break;
@@ -399,7 +394,7 @@ void multi_net_ping()
 	sglTimeoutStart = GetTickCount();
 }
 
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 static void multi_check_drop_player(BOOL bTimeout)
 {
 	int i, nState;
@@ -429,7 +424,7 @@ static void multi_begin_timeout()
 	int nState, nLowestActive, nLowestPlayer, i;
 	BYTE bGroupPlayers, bGroupCount;
 	int nTicks;
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 	BOOL bTimeout;
 #endif
 
@@ -451,7 +446,7 @@ static void multi_begin_timeout()
 		return;
 	}
 
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 	bTimeout = nTicks >= 15000;
 	nLowestActive = -1;
 	nLowestPlayer = -1;
@@ -518,14 +513,14 @@ static void multi_begin_timeout()
 		if (nLowestPlayer != nLowestActive) {
 			gbGameDestroyed = TRUE;
 		} else if (nLowestActive == myplr) {
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 			multi_check_drop_player(bTimeout);
 #else
 			multi_check_drop_player();
 #endif
 		}
 	} else if (nLowestActive == myplr) {
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 		multi_check_drop_player(bTimeout);
 #else
 		multi_check_drop_player();
@@ -582,7 +577,7 @@ static void multi_handle_all_packets(DWORD pnum, BYTE *pData, int nSize)
 
 	while (nSize != 0) {
 		nLen = ParseCmd(pnum, (TCmd *)pData);
-#if defined(HELLFIRE) || VERSION >= 104
+#if VERSION >= 104
 		if (nLen == 0) {
 			break;
 		}
@@ -614,7 +609,7 @@ void multi_process_network_packets()
 	multi_clear_left_tbl();
 	multi_process_tmsgs();
 	while (SNetReceiveMessage((int *)&dwID, &data, (int *)&dwMsgSize)) {
-#if defined(HELLFIRE) || VERSION > 100
+#if VERSION > 100
 		dwRecCount++;
 #endif
 		multi_clear_left_tbl();
@@ -633,7 +628,7 @@ void multi_process_network_packets()
 			// ASSERT: gbBufferMsgs != BUFFER_PROCESS (2)
 			plr[dwID]._pHitPoints = pkt->php;
 			plr[dwID]._pMaxHP = pkt->pmhp;
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 			plr[dwID]._pBaseStr = pkt->bstr;
 			plr[dwID]._pBaseMag = pkt->bmag;
 			plr[dwID]._pBaseDex = pkt->bdex;
@@ -754,7 +749,7 @@ void multi_send_zero_packet(int pnum, BYTE bCmd, BYTE *pbSrc, DWORD dwLen)
 	}
 }
 
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 void multi_send_pinfo(int pnum, char cmd)
 #else
 static void multi_send_pinfo(int pnum, char cmd)
@@ -762,7 +757,7 @@ static void multi_send_pinfo(int pnum, char cmd)
 {
 	PkPlayerStruct pkplr;
 
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	PackPlayer(&pkplr, myplr);
 #else
 	PackPlayer(&pkplr, myplr, TRUE);
@@ -940,14 +935,14 @@ void NetClose()
 	tmsg_cleanup();
 	multi_event_handler(FALSE);
 	SNetLeaveGame(3);
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 	msgcmd_cmd_cleanup();
 #endif
 	if (gbMaxPlayers > 1)
 		Sleep(2000);
 }
 
-#if !defined(HELLFIRE) && VERSION >= 103
+#if VERSION >= 103
 static BOOL multi_init_single(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info)
 {
 	int unused;
@@ -976,9 +971,9 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	_SNETUIDATA UiData;
 	_SNETPLAYERDATA plrdata;
 	unsigned int len;
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 	char desc[128];
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 	char criteria[128];
 #endif
 	BOOL first;
@@ -991,9 +986,9 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	assert(pfExitProgram);
 	while (1) {
 		*pfExitProgram = FALSE;
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 		ZeroMemory(desc, sizeof(desc));
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 		ZeroMemory(criteria, sizeof(criteria));
 #endif
 		if (!bSinglePlayer) {
@@ -1004,7 +999,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 			game_2_ui_player(plr, &uihero, gbValidSaveFile);
 			if (!UiCreatePlayerDescription(&uihero, GAME_ID, desc))
 				return FALSE;
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 			UiCreateGameCriteria(&uihero, criteria);
 #endif
 		}
@@ -1021,17 +1016,17 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		ProgramData.maxplayers = MAX_PLRS;
 		ProgramData.initdata = &sgGameInitInfo;
 		ProgramData.initdatabytes = sizeof(sgGameInitInfo);
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 		ProgramData.reserved2 = criteria;
 #else
 		ProgramData.optcategorybits = 15;
 #endif
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 		ProgramData.lcid = 1033; /* LANG_ENGLISH */
 #endif
 		ZeroMemory(&plrdata, sizeof(plrdata));
 		plrdata.size = sizeof(plrdata);
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 		plrdata.playername = gszHero;
 		plrdata.playerdescription = desc;
 #endif
@@ -1045,10 +1040,10 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		UiData.soundcallback = (void (*)())UiSoundCallback;
 		UiData.authcallback = (void (*)())UiAuthCallback;
 		UiData.getdatacallback = (void (*)())UiGetDataCallback;
-#if defined(HELLFIRE) || VERSION >= 103
+#if VERSION >= 103
 		UiData.categorycallback = (void (*)())UiCategoryCallback;
 #endif
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 		UiData.selectnamecallback = mainmenu_select_hero_dialog;
 		UiData.changenamecallback = (void (*)())mainmenu_change_name;
 		UiData.profilebitmapcallback = (void (*)())UiProfileDraw;
@@ -1067,7 +1062,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		ZeroMemory(plr, sizeof(*plr) * MAX_PLRS);
 		ZeroMemory(sgwPackPlrOffsetTbl, sizeof(sgwPackPlrOffsetTbl));
 		SNetSetBasePlayer(0);
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 		if (bSinglePlayer) {
 			if (!SNetInitializeProvider(0, &ProgramData, &plrdata, &UiData, &gVersion)) {
 				app_fatal("SNetInitializeProvider:\n%s", TraceLastError());
@@ -1150,7 +1145,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 		sgnTurnCnt = 0;
 		gbDeltaSender = myplr;
 		gbSomebodyWonGameKludge = FALSE;
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 		pfile_read_player_from_save();
 #endif
 #if VERSION >= 103
@@ -1167,7 +1162,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 #endif
 			break;
 		NetClose();
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 		return FALSE;
 #else
 		gbSelectProvider = FALSE;
@@ -1188,7 +1183,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 	return TRUE;
 }
 
-#if !defined(HELLFIRE) && VERSION >= 103
+#if VERSION >= 103
 static BOOL multi_init_multi(_SNETPROGRAMDATA *client_info, _SNETPLAYERDATA *user_info, _SNETUIDATA *ui_info, BOOL *pfExitProgram)
 {
 	BOOL first;

@@ -137,7 +137,7 @@ static DWORD CowPlaying = -1;
  * ref: enum plr_class
  */
 const int snSFX[3][NUM_CLASSES] = {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	{ PS_WARR52, PS_ROGUE52, PS_MAGE52, PS_MONK52, PS_ROGUE52, 0 }, // BUGFIX: add warrior sounds for barbarian instead of 0 - walk sound
 	{ PS_WARR49, PS_ROGUE49, PS_MAGE49, PS_MONK49, PS_ROGUE49, 0 },
 	{ PS_WARR50, PS_ROGUE50, PS_MAGE50, PS_MONK50, PS_ROGUE50, 0 },
@@ -963,14 +963,14 @@ else if (t == GetActiveTowner(TOWN_DEADGUY))
 #ifdef HELLFIRE
 		} else if (plr[p]._pClass == PC_MONK && !effect_is_playing(PS_MONK8)) {
 			PlaySFX(PS_MONK8);
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[p]._pClass == PC_BARD && !effect_is_playing(PS_ROGUE8)) {
 			PlaySFX(PS_ROGUE8);
 #else
 		} else if (plr[p]._pClass == PC_BARD && !effect_is_playing(PS_BARD8)) {
 			PlaySFX(PS_BARD8);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[p]._pClass == PC_BARBARIAN && !effect_is_playing(PS_WARR8)) {
 			PlaySFX(PS_WARR8);
 #endif
@@ -1353,7 +1353,7 @@ else if (towner[t]._ttype == TOWN_FARMER)
 			else
 				PlaySFX(alltext[qt].sfxnr);
 		}
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (gbMaxPlayers != 1) {
 			NetSendCmdQuest(TRUE, Q_FARMER);
 		}
@@ -1441,7 +1441,7 @@ else if (towner[t]._ttype == TOWN_COWFARM)
 			else
 				PlaySFX(alltext[qt].sfxnr);
 		}
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (gbMaxPlayers != 1) {
 			NetSendCmdQuest(TRUE, Q_JERSEY);
 		}
@@ -1498,7 +1498,7 @@ else if (towner[t]._ttype == TOWN_GIRL)
 				PlaySFX(alltext[qt].sfxnr);
 			}
 		}
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (gbMaxPlayers != 1) {
 			NetSendCmdQuest(TRUE, Q_GIRL);
 		}

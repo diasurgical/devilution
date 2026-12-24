@@ -1218,7 +1218,7 @@ void DrawLifeFlask()
 #endif
 	filled = plr[myplr]._pHPPer;
 
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	if (filled > 80)
 		filled = 80;
 #endif
@@ -1257,7 +1257,7 @@ void UpdateLifeFlask()
 
 	if (filled > 69)
 		filled = 69;
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	else if (filled < 0)
 		filled = 0;
 #endif
@@ -1270,7 +1270,7 @@ void UpdateLifeFlask()
 void DrawManaFlask()
 {
 	int filled = plr[myplr]._pManaPer;
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	if (filled > 80)
 		filled = 80;
 #endif
@@ -1419,7 +1419,7 @@ void InitControlPan()
 		SpellPages[0][0] = SPL_SEARCH;
 	} else if (plr[myplr]._pClass == PC_BARD) {
 		SpellPages[0][0] = SPL_IDENTIFY;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 		SpellPages[0][0] = SPL_BLODBOIL;
 #endif
@@ -1916,7 +1916,7 @@ void DrawInfoBox()
 			infoclr = COL_GOLD;
 			strcpy(infostr, plr[pcursplr]._pName);
 			ClearPanel();
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sprintf(tempstr, "%s, Level : %i", ClassStrTbl[plr[pcursplr]._pClass], plr[pcursplr]._pLevel);
 #else
 			sprintf(tempstr, "Level : %i", plr[pcursplr]._pLevel);
@@ -2031,7 +2031,7 @@ void DrawChr()
 	CelDraw(SCREEN_X, 351 + SCREEN_Y, pChrPanel, 1, 320);
 	ADD_PlrStringXY(20, 32, 151, plr[myplr]._pName, COL_WHITE);
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	ADD_PlrStringXY(168, 32, 299, ClassStrTbl[plr[myplr]._pClass], COL_WHITE);
 #else
 	if (plr[myplr]._pClass == PC_WARRIOR) {
@@ -2913,7 +2913,7 @@ void control_release_talk_btn()
 	}
 }
 
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 void control_reset_talk_msg(char *msg)
 {
 	int i, pmask;
@@ -2961,7 +2961,7 @@ static void control_press_enter()
 	BYTE talk_save;
 
 	if (sgszTalkMsg[0] != 0) {
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 		int pmask;
 		pmask = 0;
 

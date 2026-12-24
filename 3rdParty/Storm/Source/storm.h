@@ -57,7 +57,7 @@ typedef struct _WSIZE
 } WSIZE, *PWSIZE;
 
 #ifdef __cplusplus
-#if !defined(HELLFIRE) && (!defined(VERSION) || VERSION >= 109)
+#if !defined(VERSION) || VERSION >= 109
 static const unsigned long infinity_bits = 0x7F800000;
 static float sginfinity = *(const float *)&infinity_bits;
 #endif

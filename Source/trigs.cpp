@@ -92,7 +92,7 @@ void InitTownTriggers()
 		trigs[3]._ty = 80;
 		trigs[3]._tmsg = WM_DIABTOWNWARP;
 		trigs[3]._tlvl = 13;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		trigs[4]._tx = 36;
 		trigs[4]._ty = 24;
 		trigs[4]._tmsg = WM_DIABTOWNWARP;
@@ -980,15 +980,13 @@ void CheckTriggers()
 #ifdef HELLFIRE
 					else if (plr[myplr]._pClass == PC_MONK) {
 						PlaySFX(PS_MONK43);
-#ifndef SPAWN
 					} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 						PlaySFX(PS_ROGUE43);
 #else
 						PlaySFX(PS_BARD43);
 #endif
-#endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 					} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 						PlaySFX(PS_WARR43);
 #endif

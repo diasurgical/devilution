@@ -17,11 +17,7 @@ static void WGetFileArchive(HANDLE hsFile, DWORD *retries, const char *FileName)
 	if (*retries >= 5)
 		FileErrDlg(FileName);
 
-#if VERSION == 100
-	if (hsFile && SFileGetFileArchive(hsFile, &archive) && ghsMainArchive != archive) {
-#else
 	if (hsFile && SFileGetFileArchive(hsFile, &archive) && archive != ghsMainArchive) {
-#endif
 		Sleep(20);
 		(*retries)++;
 #if VERSION == 100

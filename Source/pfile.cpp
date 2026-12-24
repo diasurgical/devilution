@@ -228,7 +228,7 @@ static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 		nSize = 16;
 
 		if (gbMaxPlayers > 1)
-#if defined(HELLFIRE) || VERSION < 108
+#if VERSION < 108
 			GetComputerName(password, &nSize);
 #else
 			strcpy(password, PASSWORD_MULTI);
@@ -242,7 +242,7 @@ static BOOL pfile_read_hero(HANDLE archive, PkPlayerStruct *pPack)
 				assert(read == dwlen);
 				decoded = TRUE;
 				read = codec_decode(buf, dwlen, password);
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 				if (!read && gbMaxPlayers > 1) {
 					GetComputerName(password, &nSize);
 					if (SFileSetFilePointer(file, 0, NULL, FILE_BEGIN) || !SFileReadFile(file, buf, dwlen, &read, NULL))
@@ -270,7 +270,7 @@ static void pfile_encode_hero(const PkPlayerStruct *pPack)
 	BYTE *packed;
 	char password[16] = PASSWORD_SINGLE;
 
-#if defined(HELLFIRE) || VERSION < 108
+#if VERSION < 108
 	DWORD size = 16;
 	if (gbMaxPlayers > 1)
 		GetComputerName(password, &size);
@@ -480,7 +480,7 @@ void pfile_write_hero()
 	assert(myplr >= 0 && myplr < MAX_PLRS);
 	save_num = pfile_get_save_num_from_name(plr[myplr]._pName);
 	if (pfile_open_archive(TRUE, save_num)) {
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 		PackPlayer(&pkplr, myplr);
 #else
 		PackPlayer(&pkplr, myplr, gbMaxPlayers == 1);
@@ -490,7 +490,7 @@ void pfile_write_hero()
 	}
 }
 
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 BOOL pfile_create_player_description(char *dst, DWORD len)
 {
 	char desc[128];
@@ -573,7 +573,7 @@ static char pfile_get_player_class(unsigned int player_class_nr)
 		pc_class = PC_MONK;
 	else if (player_class_nr == 4)
 		pc_class = PC_BARD;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	else if (player_class_nr == 5)
 		pc_class = PC_BARBARIAN;
 #endif
@@ -595,7 +595,7 @@ static BYTE game_2_ui_class(const PlayerStruct *p)
 		uiclass = UI_MONK;
 	else if (p->_pClass == PC_BARD)
 		uiclass = UI_BARD;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	else if (p->_pClass == PC_BARBARIAN)
 		uiclass = UI_BARBARIAN;
 #endif
@@ -635,7 +635,7 @@ BOOL __stdcall pfile_ui_set_hero_infos(BOOL(__stdcall *ui_add_hero_info)(_uihero
 	BOOL showFixedMsg;
 
 	ZeroMemory(hero_names, sizeof(hero_names));
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	if (gbMaxPlayers > 1) {
 		for (i = 0, save_num = 0; i < MAX_CHARACTERS && save_num < MAX_CHARACTERS; i++) {
 			struct _OFSTRUCT ReOpenBuff;
@@ -732,7 +732,7 @@ BOOL __stdcall pfile_ui_save_create(_uiheroinfo *heroinfo)
 	CreatePlayer(0, pfile_get_player_class(heroinfo->heroclass));
 	strncpy(plr[0]._pName, heroinfo->name, PLR_NAME_LEN);
 	plr[0]._pName[PLR_NAME_LEN - 1] = '\0';
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	PackPlayer(&pkplr, 0);
 #else
 	PackPlayer(&pkplr, 0, TRUE);
@@ -900,7 +900,7 @@ void pfile_rename_temp_to_perm()
 void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD qwLen)
 {
 	DWORD save_num;
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	char FileName[MAX_PATH];
 
 	pfile_strcpy(FileName, pszName);
@@ -913,7 +913,7 @@ void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD
 	assert(save_num < MAX_CHARACTERS);
 	{
 		char password[16] = PASSWORD_SINGLE;
-#if defined(HELLFIRE) || VERSION < 108
+#if VERSION < 108
 		DWORD size = 16;
 		if (gbMaxPlayers > 1)
 			GetComputerName(password, &size);
@@ -925,7 +925,7 @@ void pfile_write_save_file(const char *pszName, BYTE *pbData, DWORD dwLen, DWORD
 		codec_encode(pbData, dwLen, qwLen, password);
 	}
 	if (!pfile_open_archive(FALSE, save_num))
-#if defined(HELLFIRE) || VERSION < 108
+#if VERSION < 108
 		app_fatal("Unable to write to save file archive");
 	mpqapi_write_file(pszName, pbData, qwLen);
 #else
@@ -947,7 +947,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	HANDLE archive, save;
 	BYTE *buf;
 
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	pfile_strcpy(FileName, pszName);
 #endif
 	assert(pszName);
@@ -959,7 +959,7 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	if (archive == NULL)
 		app_fatal("Unable to open save file archive");
 
-#if defined(HELLFIRE) || VERSION < 108
+#if VERSION < 108
 	if (!SFileOpenFileEx(archive, pszName, 0, &save))
 #else
 	if (!SFileOpenFileEx(archive, FileName, 0, &save))
@@ -981,14 +981,14 @@ BYTE *pfile_read(const char *pszName, DWORD *pdwLen)
 	DWORD nSize = 16;
 
 	if (gbMaxPlayers > 1)
-#if defined(HELLFIRE) || VERSION < 108
+#if VERSION < 108
 		GetComputerName(password, &nSize);
 #else
 		strcpy(password, PASSWORD_MULTI);
 #endif
 
 	*pdwLen = codec_decode(buf, *pdwLen, password);
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	if (*pdwLen == 0 && gbMaxPlayers > 1) {
 		// BUGFIX: *pdwLen has already been overwritten with zero and the savefile has been closed
 		// there is no way this can work correctly

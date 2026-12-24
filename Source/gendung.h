@@ -120,7 +120,7 @@ PAD_NAMES(gendung_dTransVal, 0, 0, 0, 2)
 #endif
 extern LEVEL_ARRAY(char, dTransVal);
 extern LEVEL_ARRAY(char, dLight);
-#if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
+#if HELLFIRE != 101
 extern LEVEL_ARRAY(char, dSaveLight);
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung_dFlags, 0, 0, 0, d)
@@ -156,7 +156,7 @@ extern LEVEL_ARRAY(char, dSpecial);
 PAD_NAMES(gendung_themeCount, 0, 0, 0, 9)
 #endif
 extern int themeCount;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 extern LEVEL_ARRAY(char, dSaveLight);
 extern LEVEL_ARRAY(char, dFlags);
 #endif
@@ -167,7 +167,7 @@ PAD_NAMES(gendung_themeLoc, 0, 0, 1, 2)
 PAD_NAMES(gendung_themeLoc, 0, 0, 1, b)
 #endif
 #endif
-#if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
+#if HELLFIRE != 101
 extern THEME_LOC themeLoc[MAXTHEMES];
 #endif
 

@@ -83,7 +83,7 @@ jobs:
             artifact: Spawn-1.09.exe
           # Visual C++ 5.0 RTM (CL, C1XX and C2 11.00.7022, LINK 5.00)
           - name: Hellfire 1.00
-            make_env: "-e HELLFIRE=1 -e HELLFIRE_VERSION=100 -e VC50_DIR=/opt/toolchain/DevStudio_5.00/VC"
+            make_env: "-e HELLFIRE=100 -e VC50_DIR=/opt/toolchain/DevStudio_5.00/VC"
             artifact: Hellfire-1.00.exe
     steps:
       - uses: actions/checkout@v7
@@ -191,13 +191,13 @@ jobs:
           - name: Hellfire 1.00
             id: hellfire-1.00
             config: hellfire-1.00
-            make_env: "-e HELLFIRE=1 -e HELLFIRE_VERSION=100 -e VC50_DIR=/opt/toolchain/DevStudio_5.00/VC"
+            make_env: "-e HELLFIRE=100 -e VC50_DIR=/opt/toolchain/DevStudio_5.00/VC"
             exe: hellfire.exe
             orig: hellfire-1.00.exe
           - name: Hellfire 1.01
             id: hellfire
             config: hellfire
-            make_env: "-e HELLFIRE=1"
+            make_env: "-e HELLFIRE=101"
             exe: hellfire.exe
             orig: hellfire-1.01.exe
     steps:

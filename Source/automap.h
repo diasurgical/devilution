@@ -6,7 +6,7 @@
 #ifndef __AUTOMAP_H__
 #define __AUTOMAP_H__
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define AutoMapX automapX
 #define AutoMapY automapY

@@ -52,7 +52,7 @@ int talker ZERO;
 STextStruct stext[STORE_LINES] ZERO;
 char stextsize ZERO;
 int stextsmax ZERO;
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's name (its place in the .bss order)
 #define InStoreFlag inStore_Flag
 #endif
@@ -120,7 +120,7 @@ void SetupTownStores()
 {
 	int i, l;
 
-#if defined(HELLFIRE) || VERSION >= 103
+#if VERSION >= 103
 	SetRndSeed(glSeedTbl[currlevel] * GetTickCount());
 #endif
 	if (gbMaxPlayers == 1) {
@@ -752,7 +752,7 @@ void S_StartSSell()
 		storehold[i]._itype = ITYPE_NONE;
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (storenumh >= 48)
 			break;
 #endif
@@ -773,18 +773,13 @@ void S_StartSSell()
 #ifdef HELLFIRE
 
 	for (i = 0; i < MAXBELTITEMS; i++) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (storenumh >= 48)
 			break;
 #endif
 		if (SmithSellOk(-(i + 1))) {
-#if HELLFIRE_VERSION >= 101
-			storehold[storenumh] = plr[myplr].SpdList[i];
-			sellok = TRUE;
-#else
 			sellok = TRUE;
 			storehold[storenumh] = plr[myplr].SpdList[i];
-#endif
 
 			if (storehold[storenumh]._iMagical != ITEM_QUALITY_NORMAL && storehold[storenumh]._iIdentified)
 				storehold[storenumh]._ivalue = storehold[storenumh]._iIvalue;
@@ -896,7 +891,7 @@ void S_StartSRepair()
 		AddStoreHoldRepair(&plr[myplr].InvBody[INVLOC_HAND_RIGHT], -4);
 	}
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (storenumh >= 48)
 			break;
 #endif
@@ -1049,7 +1044,7 @@ void S_StartWSell()
 		storehold[i]._itype = ITYPE_NONE;
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (storenumh >= 48)
 			break;
 #endif
@@ -1069,7 +1064,7 @@ void S_StartWSell()
 	}
 
 	for (i = 0; i < MAXBELTITEMS; i++) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (storenumh >= 48)
 			break;
 #endif
@@ -1162,7 +1157,7 @@ void S_StartWRecharge()
 	}
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (storenumh >= 48)
 			break;
 #endif
@@ -1482,7 +1477,7 @@ void S_StartSIdentify()
 	}
 
 	for (i = 0; i < plr[myplr]._pNumInv; i++) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (storenumh >= 48)
 			break;
 #endif
@@ -2269,7 +2264,7 @@ void PlaceStoreGold(int v)
 		xx = i % 10;
 		if (plr[myplr].InvGrid[xx + yy] == 0) {
 			ii = plr[myplr]._pNumInv;
-#if defined(HELLFIRE) || VERSION >= 102
+#if VERSION >= 102
 			GetGoldSeed(myplr, &golditem);
 #endif
 			plr[myplr].InvList[ii] = golditem;

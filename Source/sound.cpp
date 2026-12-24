@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(sound, 0, 0, 4, 7)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(sound, 0, 0, 0, 1)
@@ -15,7 +15,7 @@ PAD_NAMES(sound, 0, 0, 0, 1)
 // 1.02-1.07 and Hellfire both lack 4 lines above sound_file_load; 1.00's was shorter still
 #if VERSION == 100
 #define SND_LINE(l) ((l) - ((l) < 300 ? 19 : (l) < 400 ? 23 : 25))
-#elif VERSION >= 102 && VERSION <= 107
+#elif !defined(HELLFIRE) && VERSION >= 102 && VERSION <= 107
 #define SND_LINE(l) ((l) - ((l) < 300 ? 4 : 8))
 #elif defined(HELLFIRE)
 #define SND_LINE(l) ((l) - ((l) < 300 ? 0 : 4))
@@ -36,7 +36,7 @@ static const char szMusicVolume[] = "Music Volume";
 #else
 static const char sgszAppName[] = APP_NAME;
 #endif
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 BOOLEAN gbSndInited = 0;
 #endif
 BOOLEAN gbMusicOn = TRUE;
@@ -47,7 +47,7 @@ BOOLEAN gbDupSounds = TRUE;
 /** Contains the audio channels used for playback of sounds. */
 LPDIRECTSOUNDBUFFER DSBs[8] ZERO;
 LPDIRECTSOUND sglpDS ZERO;
-#if VERSION >= 105
+#if defined(HELLFIRE) || VERSION >= 105
 BOOLEAN gbSndInited = 0;
 #endif
 int sglMusicVolume = 0;
@@ -66,10 +66,6 @@ const char *sgszMusicTracks[NUM_MUSIC] = {
 	"Music\\sLvla.wav",
 	"Music\\sLvla.wav",
 	"Music\\sLvla.wav",
-#ifdef HELLFIRE
-	"Music\\sLvla.wav",
-	"Music\\sLvla.wav",
-#endif
 	"Music\\sintro.wav",
 #else
 	"Music\\DTowne.wav",

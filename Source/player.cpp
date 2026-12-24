@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(player, 0, 0, 0, b)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player, 0, 0, 1, 4)
@@ -27,7 +27,7 @@ char PlrGFXAnimLens[NUM_CLASSES][11] = {
 #ifdef HELLFIRE
 	{ 8, 16, 8, 3, 20, 18, 6, 20, 8, 12, 13 },
 	{ 8, 18, 8, 4, 20, 16, 7, 20, 8, 10, 12 },
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	{ 10, 16, 8, 2, 20, 20, 6, 20, 8, 9, 14 },
 #endif
 #endif
@@ -40,7 +40,7 @@ int PWVel[NUM_CLASSES][3] = {
 #ifdef HELLFIRE
 	{ 2048, 1024, 512 },
 	{ 2048, 1024, 512 },
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	{ 2048, 1024, 512 },
 #endif
 #endif
@@ -53,7 +53,7 @@ int AnimLenFromClass[NUM_CLASSES] = {
 #ifdef HELLFIRE
 	8,
 	8,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	8,
 #endif
 #endif
@@ -66,7 +66,7 @@ int StrengthTbl[NUM_CLASSES] = {
 #ifdef HELLFIRE
 	25,
 	20,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	40,
 #endif
 #endif
@@ -80,7 +80,7 @@ int MagicTbl[NUM_CLASSES] = {
 #ifdef HELLFIRE
 	15,
 	20,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	 0,
 #endif
 #endif
@@ -94,7 +94,7 @@ int DexterityTbl[NUM_CLASSES] = {
 #ifdef HELLFIRE
 	25,
 	25,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	20,
 #endif
 #endif
@@ -107,7 +107,7 @@ int VitalityTbl[NUM_CLASSES] = {
 #ifdef HELLFIRE
 	20,
 	20,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	25,
 #endif
 #endif
@@ -120,12 +120,12 @@ int ToBlkTbl[NUM_CLASSES] = {
 #ifdef HELLFIRE
 	25,
 	25,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	30,
 #endif
 #endif
 };
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 const char *ClassStrTbl[NUM_CLASSES] = {
 #else
 const char *ClassStrTblOld[] = {
@@ -136,7 +136,7 @@ const char *ClassStrTblOld[] = {
 #ifdef HELLFIRE
 	"Monk",
 	"Bard",
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	"Barbarian",
 #endif
 #endif
@@ -150,7 +150,7 @@ int MaxStats[NUM_CLASSES][4] = {
 #ifdef HELLFIRE
 	{ 150,  80, 150,  80 },
 	{ 120, 120, 120, 100 },
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	{ 255,   0,  55, 150 },
 #endif
 #endif
@@ -214,7 +214,7 @@ int ExpLvlsTbl[MAXCHARLEVEL] = {
 static const char ArmourChar[4] = { 'L', 'M', 'H', 0 };
 /** Maps from weapon animation to letter used in graphic files. */
 const char WepChar[10] = { 'N', 'U', 'S', 'D', 'B', 'A', 'M', 'H', 'T', 0 };
-#if !defined(HELLFIRE) || HELLFIRE_VERSION < 101
+#if HELLFIRE != 101
 const char *ClassStrTbl[NUM_CLASSES] = {
 	"Warrior",
 	"Rogue",
@@ -225,7 +225,7 @@ const char *ClassStrTbl[NUM_CLASSES] = {
 #endif
 };
 #endif
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define sgnLFrame sgnLframe
 #define sgnWFrame sgWFrame
@@ -244,12 +244,12 @@ int myplr;
 #else
 int myplr ZERO;
 #endif
-#if VERSION > 100 && VERSION < 105
+#if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 PlayerStruct *plr;
 #elif !defined(HELLFIRE)
 PlayerStruct plr[MAX_PLRS] ZERO;
 #endif
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** unused */
 int player_unused;
 /** unused */
@@ -281,7 +281,7 @@ PlayerStruct *plr = NULL;
 /** Unused local of PM_ChangeLightOff, originally for computing light radius. */
 BYTE fix[9] = { 0, 0, 3, 3, 3, 6, 6, 6, 8 };
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 /** Maps from player class to letter used in graphic files (hfbard.mpq and hfbarb.mpq). */
 const char CharCharHF[] = {
 	'W',
@@ -301,13 +301,13 @@ const char CharChar[] = {
 #ifdef HELLFIRE
 	'M',
 	'R',
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	'W',
 #endif
 #endif
 	0
 };
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 /** Maps from player class to the directory of its graphic files (hfbard.mpq and hfbarb.mpq). */
 const char *const ClassStrTblOld[NUM_CLASSES] = {
 	"Warrior",
@@ -357,19 +357,19 @@ void LoadPlrGFX(int pnum, player_graphic gfxflag)
 	}
 
 	p = &plr[pnum];
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if ((p->_pClass == PC_BARD && hf_bard_ArchiveHandle == NULL) || (p->_pClass == PC_BARBARIAN && hf_Barb_mpqArchive == NULL)) {
 #endif
 #ifndef HELLFIRE
 		assert((DWORD)p->_pClass <= NUM_CLASSES);
 #endif
 		sprintf(prefix, "%c%c%c", CharChar[p->_pClass], ArmourChar[p->_pgfxnum >> 4], WepChar[p->_pgfxnum & 0xF]);
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		cs = ClassDirTbl[p->_pClass];
 #else
 		cs = ClassStrTbl[p->_pClass];
 #endif
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else {
 		sprintf(prefix, "%c%c%c", CharCharHF[p->_pClass], ArmourChar[p->_pgfxnum >> 4], WepChar[p->_pgfxnum & 0xF]);
 		cs = ClassStrTbl[p->_pClass];
@@ -506,16 +506,16 @@ static DWORD GetPlrGFXSize(const char *szCel)
 				break;
 #endif
 			for (w = &WepChar[0]; *w; w++) { // BUGFIX loads non-existing animagions; DT is only for N, BT is only for U, D & H
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				if ((c == PC_BARD && hf_bard_ArchiveHandle == NULL) || (c == PC_BARBARIAN && hf_Barb_mpqArchive == NULL)) {
 #endif
 					sprintf(Type, "%c%c%c", CharChar[c], *a, *w);
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 					sprintf(pszName, "PlrGFX\\%s\\%s\\%s%s.CL2", ClassDirTbl[c], Type, Type, szCel);
 #else
 					sprintf(pszName, "PlrGFX\\%s\\%s\\%s%s.CL2", ClassStrTbl[c], Type, Type, szCel);
 #endif
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				} else {
 					sprintf(Type, "%c%c%c", CharCharHF[c], *a, *w);
 					sprintf(pszName, "PlrGFX\\%s\\%s\\%s%s.CL2", ClassStrTblOld[c], Type, Type, szCel);
@@ -543,7 +543,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x1)) { //STAND
 		sgnGfxFlag |= 0x1;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_sframe_sizes = 0x35E28;
 		} else
@@ -558,7 +558,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x2)) { //WALK
 		sgnGfxFlag |= 0x2;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			sgnWFrame = 0x16EB9;
 		} else
@@ -573,7 +573,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x4)) { //ATTACK
 		sgnGfxFlag |= 0x4;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			sgnAFrame = 0x40047;
 		} else
@@ -584,7 +584,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x8)) { //HIT
 		sgnGfxFlag |= 0x8;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_hframes_size = 0x16484;
 		} else
@@ -595,7 +595,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x10)) { //LIGHTNING
 		sgnGfxFlag |= 0x10;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			sgnLFrame = 0x4AD88;
 		} else
@@ -606,7 +606,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x20)) { //FIRE
 		sgnGfxFlag |= 0x20;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_fframeSize = 0x67AED;
 		} else
@@ -617,7 +617,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x40)) { //MAGIC
 		sgnGfxFlag |= 0x40;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_qframesizes = 0x92F55;
 		} else
@@ -628,7 +628,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(sgnGfxFlag & 0x80)) { //DEATH
 		sgnGfxFlag |= 0x80;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_dframeSizes = 0x3A8A6;
 		} else
@@ -639,7 +639,7 @@ void InitPlrGFXMem(int pnum)
 
 	if (!(plr_gfx_bflag & 0x1)) { //BLOCK
 		plr_gfx_bflag |= 0x1;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (hf_bard_ArchiveHandle == NULL && hf_Barb_mpqArchive == NULL) {
 			plr_bframesize = 0x10FE3;
 		} else
@@ -791,7 +791,7 @@ void SetPlrAnims(int pnum)
 		case ANIM_ID_UNARMED:
 		case ANIM_ID_UNARMED_SHIELD:
 			plr[pnum]._pAFrames = 12;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			plr[pnum]._pAFNum = 7;
 #else
 			plr[pnum]._pAFNum = 9;
@@ -816,7 +816,7 @@ void SetPlrAnims(int pnum)
 			plr[pnum]._pAFNum = 13;
 		} else if (gn == ANIM_ID_BOW) {
 			plr[pnum]._pAFrames = 12;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			plr[pnum]._pAFNum = 11;
 #else
 			plr[pnum]._pAFNum = 7;
@@ -824,12 +824,12 @@ void SetPlrAnims(int pnum)
 		} else if (gn == ANIM_ID_STAFF) {
 			plr[pnum]._pAFrames = 16;
 			plr[pnum]._pAFNum = 11;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (gn == ANIM_ID_SWORD_SHIELD || gn == ANIM_ID_SWORD) {
 			plr[pnum]._pAFNum = 10;
 #endif
 		}
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (pc == PC_BARBARIAN) {
 		if (gn == ANIM_ID_AXE) {
 			plr[pnum]._pAFrames = 20;
@@ -858,7 +858,7 @@ void ClearPlrRVars(PlayerStruct *p)
 #if !defined(HELLFIRE) && VERSION < 105
 	p->pBattleNet = 0;
 #endif
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	p->pManaShield = 0;
 #endif
 	p->bReserved[0] = 0;
@@ -967,10 +967,8 @@ void CreatePlayer(int pnum, char c)
 
 	plr[pnum]._pHitPoints = (plr[pnum]._pVitality + 10) << 6;
 	if (plr[pnum]._pClass == PC_WARRIOR
-#ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	    || plr[pnum]._pClass == PC_BARBARIAN
-#endif
 #endif
 	) {
 		plr[pnum]._pHitPoints <<= 1;
@@ -1012,7 +1010,7 @@ void CreatePlayer(int pnum, char c)
 	plr[pnum]._pMaxExp = plr[pnum]._pExperience;
 	plr[pnum]._pNextExper = ExpLvlsTbl[1];
 	plr[pnum]._pArmorClass = 0;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if (plr[pnum]._pClass == PC_BARBARIAN) {
 		plr[pnum]._pMagResist = 1;
 		plr[pnum]._pFireResist = 1;
@@ -1022,7 +1020,7 @@ void CreatePlayer(int pnum, char c)
 		plr[pnum]._pMagResist = 0;
 		plr[pnum]._pFireResist = 0;
 		plr[pnum]._pLghtResist = 0;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	}
 #endif
 	plr[pnum]._pLightRad = 10;
@@ -1041,7 +1039,7 @@ void CreatePlayer(int pnum, char c)
 		plr[pnum]._pAblSpells = SPELLBIT(SPL_SEARCH);
 	} else if (c == PC_BARD) {
 		plr[pnum]._pAblSpells = SPELLBIT(SPL_IDENTIFY);
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (c == PC_BARBARIAN) {
 		plr[pnum]._pAblSpells = SPELLBIT(SPL_BLODBOIL);
 #endif
@@ -1054,11 +1052,7 @@ void CreatePlayer(int pnum, char c)
 		plr[pnum]._pMemSpells = 0;
 	}
 
-#if VERSION >= 102 && VERSION < 105
 	for (i = 0; i < 64; i++) {
-#else
-	for (i = 0; i < sizeof(plr[pnum]._pSplLvl) / sizeof(plr[pnum]._pSplLvl[0]); i++) {
-#endif
 		plr[pnum]._pSplLvl[i] = 0;
 	}
 
@@ -1087,7 +1081,7 @@ void CreatePlayer(int pnum, char c)
 		plr[pnum]._pgfxnum = ANIM_ID_STAFF;
 	} else if (c == PC_BARD) {
 		plr[pnum]._pgfxnum = ANIM_ID_SWORD_SHIELD;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (c == PC_BARBARIAN) {
 		plr[pnum]._pgfxnum = ANIM_ID_SWORD_SHIELD;
 #endif
@@ -1178,11 +1172,9 @@ void NextPlrLevel(int pnum)
 
 	if (plr[pnum]._pClass == PC_WARRIOR)
 		hp = 64;
-#ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	else if (plr[pnum]._pClass == PC_BARBARIAN)
 		hp = 0;
-#endif
 #endif
 	else
 		hp = 128;
@@ -1199,7 +1191,7 @@ void NextPlrLevel(int pnum)
 	}
 
 	if (pnum == myplr) {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[pnum]._pMana > 0)
 #endif
 			drawmanaflag = TRUE;
@@ -1328,7 +1320,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 		} else {
 			plr[pnum]._pwtype = WT_MELEE;
 		}
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 		plr[pnum].pManaShield = FALSE;
 #endif
 	}
@@ -1400,7 +1392,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 		plr[pnum]._pAblSpells = SPELLBIT(SPL_SEARCH);
 	} else if (plr[pnum]._pClass == PC_BARD) {
 		plr[pnum]._pAblSpells = SPELLBIT(SPL_IDENTIFY);
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 		plr[pnum]._pAblSpells = SPELLBIT(SPL_BLODBOIL);
 #endif
@@ -1507,7 +1499,7 @@ void CheckEFlag(int pnum, BOOL flag)
 
 BOOL SolidLoc(int x, int y)
 {
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 	if (x < 0 || y < 0 || x >= MAXDUNX || y >= MAXDUNY) {
 		return FALSE;
 	}
@@ -2167,12 +2159,12 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit)
 	} else if (plr[pnum]._pClass == PC_MONK) {
 		PlaySfxLoc(PS_MONK69, plr[pnum]._px, plr[pnum]._py);
 	} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		PlaySfxLoc(PS_ROGUE69, plr[pnum]._px, plr[pnum]._py);
 #else
 		PlaySfxLoc(PS_BARD69, plr[pnum]._px, plr[pnum]._py);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 		PlaySfxLoc(PS_WARR69, plr[pnum]._px, plr[pnum]._py);
 #endif
@@ -2180,7 +2172,7 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit)
 	}
 
 	drawhpflag = TRUE;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if (plr[pnum]._pClass == PC_BARBARIAN) {
 		if (dam >> 6 < plr[pnum]._pLevel + plr[pnum]._pLevel / 4 && !forcehit) {
 			return;
@@ -2274,7 +2266,7 @@ static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(player_StartPlayerKill, 0, 0, 0, d)
-#elif !defined(HELLFIRE) && VERSION == 107
+#elif VERSION == 107
 PAD_NAMES(player_StartPlayerKill, 0, 0, c, 5)
 #endif
 void StartPlayerKill(int pnum, int earflag)
@@ -2315,12 +2307,12 @@ void StartPlayerKill(int pnum, int earflag)
 	} else if (plr[pnum]._pClass == PC_MONK) {
 		PlaySfxLoc(PS_MONK71, p->_px, p->_py);
 	} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		PlaySfxLoc(PS_ROGUE71, p->_px, p->_py);
 #else
 		PlaySfxLoc(PS_BARD71, p->_px, p->_py);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 		PlaySfxLoc(PS_WARR71, p->_px, p->_py);
 #endif
@@ -2328,7 +2320,7 @@ void StartPlayerKill(int pnum, int earflag)
 #endif
 	}
 
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	if (p->_pgfxnum) {
 		p->_pgfxnum = 0;
 		p->_pGFXLoad = 0;
@@ -2353,7 +2345,7 @@ void StartPlayerKill(int pnum, int earflag)
 	p->_pVar8 = 1;
 
 	if (pnum != myplr && !earflag && !diablolevel) {
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION < 105
 		pi = p->InvBody;
 		i = NUM_INVLOC;
 		while (i--) {
@@ -2395,7 +2387,7 @@ void StartPlayerKill(int pnum, int earflag)
 							ear._iCurs = ICURS_EAR_WARRIOR;
 						} else if (plr[pnum]._pClass == PC_ROGUE) {
 							ear._iCurs = ICURS_EAR_ROGUE;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 						} else if (plr[pnum]._pClass == PC_MONK || plr[pnum]._pClass == PC_BARD || plr[pnum]._pClass == PC_BARBARIAN) {
 							ear._iCurs = ICURS_EAR_ROGUE;
 #elif defined(HELLFIRE)
@@ -2426,7 +2418,7 @@ void StartPlayerKill(int pnum, int earflag)
 			}
 		}
 	}
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	SetPlayerHitPoints(pnum, 0);
 #endif
 }
@@ -2587,7 +2579,7 @@ void SyncPlrKill(int pnum, int earflag)
 {
 	int i, ma;
 
-#if defined(HELLFIRE) || VERSION > 100
+#if VERSION > 100
 #ifdef HELLFIRE
 	if (plr[pnum]._pHitPoints <= 0 && currlevel == 0) {
 #else
@@ -3152,7 +3144,7 @@ BOOL PlrHitMonst(int pnum, int m)
 		else
 			tmac -= tmac >> 2;
 
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[pnum]._pClass == PC_BARBARIAN) {
 			tmac -= monster[m].mArmorClass / 8;
 		}
@@ -3203,10 +3195,8 @@ BOOL PlrHitMonst(int pnum, int m)
 		dam += plr[pnum]._pIBonusDamMod + plr[pnum]._pDamageMod;
 #endif
 		if (plr[pnum]._pClass == PC_WARRIOR
-#ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		    || plr[pnum]._pClass == PC_BARBARIAN
-#endif
 #endif
 		) {
 			ddp = plr[pnum]._pLevel;
@@ -3257,7 +3247,7 @@ BOOL PlrHitMonst(int pnum, int m)
 			dam *= 3;
 		}
 
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[pnum].pDamAcFlags & ISPLHF_DOPPELGANGER && monster[m].MType->mtype != MT_DIABLO && monster[m]._uniqtype == 0 && random_(6, 100) < 10) {
 #else
 		if (plr[pnum].pDamAcFlags & ISPLHF_DOPPELGANGER && monster[m]._uniqtype == 0 && random_(6, 100) < 10) {
@@ -3441,10 +3431,8 @@ BOOL PlrHitPlr(int pnum, char p)
 			dam += plr[pnum]._pIBonusDamMod + plr[pnum]._pDamageMod;
 
 			if (plr[pnum]._pClass == PC_WARRIOR
-#ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			    || plr[pnum]._pClass == PC_BARBARIAN
-#endif
 #endif
 			) {
 				lvl = plr[pnum]._pLevel;
@@ -3575,7 +3563,7 @@ BOOL PM_DoAttack(int pnum)
 		        && (plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_STAFF || plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_STAFF))
 		    || (plr[pnum]._pClass == PC_BARD
 		        && plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_SWORD && plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_SWORD)
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		    || (plr[pnum]._pClass == PC_BARBARIAN
 		        && (plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_AXE || plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_AXE
 		            || (((plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype == ITYPE_MACE && plr[pnum].InvBody[INVLOC_HAND_LEFT]._iLoc == ILOC_TWOHAND)
@@ -3869,7 +3857,7 @@ BOOL PM_DoSpell(int pnum)
 			StartWalkStand(pnum);
 			ClearPlrPVars(pnum);
 			return TRUE;
-#if VERSION < 107
+#if !defined(HELLFIRE) && VERSION < 107
 		} else {
 			return FALSE;
 #endif
@@ -3941,7 +3929,7 @@ BOOL PM_DoGotHit(int pnum)
 		app_fatal("PM_DoGotHit: illegal player %d", pnum);
 	}
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if (plr[pnum]._pIFlags & (ISPL_FASTRECOVER | ISPL_FASTERRECOVER | ISPL_FASTESTRECOVER)) {
 		frame = 3;
 		if (plr[pnum]._pIFlags & ISPL_FASTERRECOVER)
@@ -3956,7 +3944,7 @@ BOOL PM_DoGotHit(int pnum)
 	}
 #endif
 
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	if (plr[pnum]._pVar8 == plr[pnum]._pHFrames) {
 #else
 	frame = plr[pnum]._pAnimFrame;
@@ -3981,7 +3969,7 @@ BOOL PM_DoGotHit(int pnum)
 		return TRUE;
 	}
 
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	plr[pnum]._pVar8++;
 #endif
 	return FALSE;
@@ -4511,7 +4499,7 @@ void ProcessPlayers()
 
 	for (pnum = 0; pnum < MAX_PLRS; pnum++) {
 		if (plr[pnum].plractive && currlevel == plr[pnum].plrlevel && (pnum == myplr || !plr[pnum]._pLvlChanging)) {
-#if defined(HELLFIRE) || VERSION >= 103
+#if VERSION >= 103
 			CheckCheatStats(pnum);
 #endif
 
@@ -4569,7 +4557,7 @@ void ProcessPlayers()
 					tplayer = PM_DoDeath(pnum);
 					break;
 				case PM_NEWLVL:
-#if !defined(HELLFIRE) && VERSION == 105
+#if VERSION == 105
 					tplayer = FALSE;
 #else
 					tplayer = PM_DoNewLvl(pnum);
@@ -4606,7 +4594,7 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 	DWORD p;
 	char bv;
 
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 	if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY && !SolidLoc(x, y) && dPiece[x][y] != 0)
 		PosOK = TRUE;
 	else
@@ -4627,7 +4615,7 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 			p = -(dPlayer[x][y] + 1);
 		}
 		if (p != pnum
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 		    && p < MAX_PLRS
 #endif
 		    && plr[p]._pHitPoints != 0) {
@@ -4745,12 +4733,12 @@ void CheckPlrSpell()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySFX(PS_MONK34);
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			PlaySFX(PS_ROGUE34);
 #else
 			PlaySFX(PS_BARD34);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySFX(PS_WARR34);
 #endif
@@ -4772,12 +4760,12 @@ void CheckPlrSpell()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySFX(PS_MONK27);
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			PlaySFX(PS_ROGUE27);
 #else
 			PlaySFX(PS_BARD27);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySFX(PS_WARR27);
 #endif
@@ -4856,12 +4844,12 @@ void CheckPlrSpell()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySFX(PS_MONK35);
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			PlaySFX(PS_ROGUE35);
 #else
 			PlaySFX(PS_BARD35);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySFX(PS_WARR35);
 #endif
@@ -4963,7 +4951,7 @@ void SyncInitPlrPos(int pnum)
 	}
 
 	for (i = 0; i < 8; i++) {
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION < 105
 		y = plr[pnum]._py + plryoff2[i];
 		x = plr[pnum]._px + plrxoff2[i];
 #else
@@ -4975,7 +4963,7 @@ void SyncInitPlrPos(int pnum)
 		}
 	}
 
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	plr[pnum]._px += plrxoff2[i];
 	plr[pnum]._py += plryoff2[i];
 	dPlayer[plr[pnum]._px][plr[pnum]._py] = pnum + 1;
@@ -5040,7 +5028,7 @@ void CheckStats(int p)
 		c = PC_MONK;
 	} else if (plr[p]._pClass == PC_BARD) {
 		c = PC_BARD;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (plr[p]._pClass == PC_BARBARIAN) {
 		c = PC_BARBARIAN;
 #endif
@@ -5203,11 +5191,9 @@ void ModifyPlrVit(int p, int l)
 	max = l << 6;
 	if (plr[p]._pClass == PC_WARRIOR) {
 		max <<= 1;
-#ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	} else if (plr[p]._pClass == PC_BARBARIAN) {
 		max <<= 1;
-#endif
 #endif
 	}
 
@@ -5319,7 +5305,7 @@ void SetPlrVit(int p, int v)
 	if (plr[p]._pClass == PC_WARRIOR) {
 		hp <<= 1;
 	}
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	else if (plr[p]._pClass == PC_BARBARIAN) {
 		hp <<= 1;
 	}
@@ -5361,12 +5347,12 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK97;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE97;
 #else
 			sfxdnum = PS_BARD97;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR97;
 #endif
@@ -5387,12 +5373,12 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK96;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE96;
 #else
 			sfxdnum = PS_BARD96;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR96B;
 #endif
@@ -5413,12 +5399,12 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK98;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE98;
 #else
 			sfxdnum = PS_BARD98;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR98;
 #endif
@@ -5439,12 +5425,12 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK99;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE99;
 #else
 			sfxdnum = PS_BARD99;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR99;
 #endif
@@ -5455,7 +5441,7 @@ void PlayDungMsgs()
 	} else if (currlevel == 16 && !plr[myplr]._pLvlVisited[15] && gbMaxPlayers == 1 && !(plr[myplr].pDungMsgs & DMSG_DIABLO)) { // BUGFIX: _pLvlVisited should check 16 or this message will never play
 		sfxdelay = 40;
 #ifndef SPAWN
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_ROGUE || plr[myplr]._pClass == PC_SORCERER || plr[myplr]._pClass == PC_MONK || plr[myplr]._pClass == PC_BARD || plr[myplr]._pClass == PC_BARBARIAN) {
 #elif defined(HELLFIRE)
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_ROGUE || plr[myplr]._pClass == PC_SORCERER || plr[myplr]._pClass == PC_MONK || plr[myplr]._pClass == PC_BARD) {
@@ -5480,7 +5466,6 @@ void PlayDungMsgs()
 		plr[myplr].pDungMsgs2 |= 4;
 	} else if (currlevel == 21 && !plr[myplr]._pLvlVisited[21] && gbMaxPlayers == 1 && !(plr[myplr].pDungMsgs & 32)) {
 		sfxdelay = 30;
-#ifndef SPAWN
 		if (plr[myplr]._pClass == PC_WARRIOR) {
 			sfxdnum = PS_WARR92;
 		} else if (plr[myplr]._pClass == PC_ROGUE) {
@@ -5488,23 +5473,20 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_SORCERER) {
 			sfxdnum = PS_MAGE92;
 		} else
-#endif
 		    if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK92;
 		}
-#ifndef SPAWN
 		else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			sfxdnum = PS_ROGUE92;
 #else
 			sfxdnum = PS_BARD92;
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR92;
 #endif
 		}
-#endif
 		plr[myplr].pDungMsgs |= 32;
 #endif
 	} else {

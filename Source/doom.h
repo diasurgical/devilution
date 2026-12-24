@@ -6,7 +6,7 @@
 #ifndef __DOOM_H__
 #define __DOOM_H__
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's name for doomflag (its place in the .bss order)
 #define doomflag gbDoomflag
 #endif

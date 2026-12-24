@@ -57,7 +57,7 @@ static LONG __stdcall BreakFilter(PEXCEPTION_POINTERS pExc)
 }
 #endif
 
-#if defined(_DEBUG) || defined(HELLFIRE) || VERSION < 109
+#if defined(_DEBUG) || VERSION < 109
 void TriggerBreak()
 {
 #ifdef _DEBUG
@@ -527,7 +527,7 @@ const char *TraceLastError()
  */
 static void MsgBox(const char *pszFmt, va_list va)
 {
-#if !defined(HELLFIRE) && VERSION == 105
+#if VERSION == 105
 	static char Text[256];
 
 	_vsnprintf(Text, sizeof(Text), pszFmt, va);
@@ -580,7 +580,7 @@ void __cdecl app_fatal(const char *pszFmt, ...)
 
 	va_start(va, pszFmt);
 	FreeDlg();
-#if defined(_DEBUG) || defined(HELLFIRE) || VERSION < 109
+#if defined(_DEBUG) || VERSION < 109
 	TriggerBreak();
 #endif
 
@@ -817,7 +817,7 @@ void DirErrorDlg(const char *error)
 }
 #endif
 
-#if !defined(HELLFIRE) || HELLFIRE_VERSION == 101
+#if !defined(HELLFIRE) || HELLFIRE == 101
 /*
  * unused: stand-ins for code of the original build. LINK sorts the COMDATs for
  * /OPT:ICF by size with an unstable qsort, so the count and sizes of these

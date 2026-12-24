@@ -76,7 +76,7 @@ char *jogging_toggle_names[] = {
 };
 char *jogging_title = "Fast Walk";
 #endif
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 /** Specifies the menu names for colour cycling disabled and enabled. */
 const char *color_cycling_toggle_names[] = { "Color Cycling Off", "Color Cycling On" };
 #endif
@@ -263,7 +263,7 @@ static void gamemenu_jogging()
 }
 #endif
 
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 static void gamemenu_get_color_cycling()
 {
 	sgOptionsMenu[3].pszStr = color_cycling_toggle_names[palette_get_color_cycling() & 1];
@@ -290,7 +290,7 @@ void gamemenu_options(BOOL bActivate)
 	gamemenu_jogging();
 #endif
 	gamemenu_get_gamma();
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	gamemenu_get_color_cycling();
 #endif
 	gmenu_set_items(sgOptionsMenu, NULL);
@@ -407,7 +407,7 @@ void gamemenu_gamma(BOOL bActivate)
 	gamemenu_get_gamma();
 }
 
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 void gamemenu_color_cycling(BOOL bActivate)
 {
 	BOOL color_cycling;

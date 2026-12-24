@@ -25,7 +25,7 @@ int level_seeds[NUMLEVELS] ZERO;
 #endif
 int seed_table[DEBUGSEEDS] ZERO;
 BYTE *pSquareCel ZERO;
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** unused */
 int unused_debug_1;
 #endif

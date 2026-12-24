@@ -12,7 +12,7 @@ PAD_NAMES(lighting, 0, 0, 1, 4)
 /** unused */
 int lighting_unused = 0;
 #endif
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 BOOL lightflag = 0;
 #endif
 
@@ -485,11 +485,11 @@ int visionid;
 BYTE LightLvls[16][128];
 BYTE Dist[64][16][16];
 BYTE *pLightTbl;
-#if VERSION >= 105
+#if defined(HELLFIRE) || VERSION >= 105
 /** unused */
 int lighting_unused ZERO;
 #endif
-#if VERSION >= 105
+#if defined(HELLFIRE) || VERSION >= 105
 BOOL lightflag = 0;
 #endif
 
@@ -593,7 +593,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos + x;
 				temp_y = nYPos + y;
 				v = LightLvls[nRadius][radius_block];
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])
@@ -610,7 +610,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos + y;
 				temp_y = nYPos - x;
 				v = LightLvls[nRadius][radius_block];
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])
@@ -627,7 +627,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos - x;
 				temp_y = nYPos - y;
 				v = LightLvls[nRadius][radius_block];
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])
@@ -644,7 +644,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 				temp_x = nXPos - y;
 				temp_y = nYPos + x;
 				v = LightLvls[nRadius][radius_block];
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 				if (temp_x >= 0 && temp_x < MAXDUNX && temp_y >= 0 && temp_y < MAXDUNY)
 #endif
 					if (v < dLight[temp_x][temp_y])
@@ -681,12 +681,12 @@ void DoUnLight(int nXPos, int nYPos, int nRadius)
 	}
 
 	for (y = min_y; y < max_y; y++) {
-#if !defined(HELLFIRE) && VERSION == 105
+#if VERSION == 105
 		// BUGFIX: x is used before it is set
 		if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY)
 #endif
 		for (x = min_x; x < max_x; x++) {
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 			if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY)
 #endif
 				dLight[x][y] = dSaveLight[x][y];
@@ -1284,7 +1284,7 @@ int AddVision(int x, int y, int r, BOOL mine)
 	return vid;
 }
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** @brief Marks a vision entry for removal (unused) */
 void AddUnVision(int id)
 {
@@ -1332,7 +1332,7 @@ void ChangeVisionXY(int id, int x, int y)
 	}
 }
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** @brief Moves and resizes a vision entry (unused) */
 void ChangeVision(int id, int x, int y, int r)
 {

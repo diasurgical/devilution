@@ -16,7 +16,7 @@ static _HASHENTRY *sgpHashTbl ZERO;
 /** Has the savegame-file been modified in memory. */
 static BOOL save_archive_modified ZERO;
 static _BLOCKENTRY *sgpBlockTbl ZERO;
-#if !defined(HELLFIRE) && VERSION >= 105 && VERSION < 108
+#if VERSION >= 105 && VERSION < 108
 // 1.05 and 1.07 have eight bytes here, only the first four are used.
 // Not an array: indexing one makes the functions too big for VC5 to inline
 static __int64 sghArchives = 0xFFFFFFFF; // INVALID_HANDLE_VALUE
@@ -47,7 +47,7 @@ static void mpqapi_xor_buf(char *pbData)
 	mask = 0xF0761AB;
 	pbCurrentData = pbData;
 
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION < 105
 	i = 8;
 	while (i--) {
 		*pbCurrentData ^= mask;
@@ -275,18 +275,10 @@ static void mpqapi_alloc_block(int block_offset, int block_size)
 		}
 		block++;
 	}
-#if VERSION < 105
-	if (sgdwMpqoffset < block_offset + block_size) {
-#else
 	if (block_offset + block_size > sgdwMpqoffset) {
-#endif
 		app_fatal("MPQ free list error");
 	}
-#if VERSION < 105
-	if (sgdwMpqoffset == block_offset + block_size) {
-#else
 	if (block_offset + block_size == sgdwMpqoffset) {
-#endif
 		sgdwMpqoffset = block_offset;
 	} else {
 		block = mpqapi_new_block(NULL);

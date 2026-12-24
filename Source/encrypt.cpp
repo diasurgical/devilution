@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/PKWare/pkware.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(encrypt, 7, 0, 0, 0)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(encrypt, 0, 0, 1, 9)

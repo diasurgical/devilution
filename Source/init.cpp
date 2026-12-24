@@ -4,9 +4,7 @@
  * Implementation of routines for initializing the environment, disable screen saver, load MPQ.
  */
 #include "all.h"
-#if !defined(HELLFIRE) && VERSION >= 105 && VERSION < 108
 #include <shlobj.h>
-#endif
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
 
@@ -17,7 +15,7 @@ static const char gszClassName[] = "DIABLO";
 static const char szScreenSaveActive[] = "ScreenSaveActive";
 char gszVersionNumber[MAX_PATH] = "internal version unknown";
 #ifdef HELLFIRE
-#if HELLFIRE_VERSION == 100
+#if HELLFIRE == 100
 char gszProductName[MAX_PATH] = "Hellfire v1.00";
 #else
 char gszProductName[MAX_PATH] = "Hellfire v1.01";
@@ -53,7 +51,7 @@ static HANDLE hfArchive;
 #endif
 /** Specifies the path to patch_rt.mpq. */
 char sgszPatchArchiveName[MAX_PATH];
-#if !defined(HELLFIRE) && VERSION == 108
+#if VERSION == 108
 /** Specifies the path to the unused MPQ archive. */
 char hfArchiveName[MAX_PATH];
 #endif
@@ -66,7 +64,7 @@ static HANDLE sghsPatchArchive;
 #ifdef HELLFIRE
 char hellfire_mpq_name[MAX_PATH];
 char hf_monk_mpq_path[MAX_PATH];
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 char hfbard_path[MAX_PATH];
 char hfbarb_mpq_name[MAX_PATH];
 #endif
@@ -75,7 +73,7 @@ char hfvoice_name[MAX_PATH];
 char hfopt1_mpq_path[MAX_PATH];
 char hfopt2_mpqpath[MAX_PATH];
 HANDLE hfmonk_mpqhandle;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 HANDLE hf_bard_ArchiveHandle;
 HANDLE hf_Barb_mpqArchive;
 #endif
@@ -261,7 +259,7 @@ void init_cleanup(BOOL show_cursor)
 		SFileCloseArchive(hfmonk_mpqhandle);
 		hfmonk_mpqhandle = NULL;
 	}
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if (hf_bard_ArchiveHandle) {
 		SFileCloseArchive(hf_bard_ArchiveHandle);
 		hf_bard_ArchiveHandle = NULL;
@@ -497,7 +495,7 @@ static void init_archives()
 #ifdef HELLFIRE
 	sghellfireArchive = init_test_access(hellfire_mpq_name, "\\hellfire.mpq", "DiabloInstall", 8000, FS_PC);
 	hfmonk_mpqhandle = init_test_access(hf_monk_mpq_path, "\\hfmonk.mpq", "DiabloInstall", 8100, FS_PC);
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	hf_bard_ArchiveHandle = init_test_access(hfbard_path, "\\hfbard.mpq", "DiabloInstall", 8110, FS_PC);
 	hf_Barb_mpqArchive = init_test_access(hfbarb_mpq_name, "\\hfbarb.mpq", "DiabloInstall", 8120, FS_PC);
 #endif

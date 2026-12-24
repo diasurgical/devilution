@@ -4,7 +4,7 @@
  * Implementation of the in-game map overlay.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(automap, 0, 0, 7, 4)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(automap, 0, 0, 0, 1)
@@ -19,7 +19,7 @@ static int AutoMapX ZERO;
 static int AutoMapY ZERO;
 /** Specifies whether the automap is enabled. */
 BOOL automapflag ZERO;
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** unused */
 int mapUnused1;
 #endif
@@ -45,10 +45,8 @@ int AmLine4 ZERO;
 #define COLOR_BRIGHT PAL8_YELLOW
 /** color for dim map lines/dots */
 #define COLOR_DIM (PAL16_YELLOW + 8)
-#ifdef HELLFIRE
 // color for items on automap
 #define COLOR_ITEM (PAL8_BLUE + 1)
-#endif
 
 #define MAPFLAG_TYPE 0x000F
 /** these are in the second byte */
@@ -71,19 +69,11 @@ void InitAutomapOnce()
 {
 	automapflag = FALSE;
 	AutoMapScale = 50;
-#if defined(HELLFIRE) || VERSION < 109
-	AmLine64 = (AutoMapScale << 6) / 100;
-	AmLine32 = AmLine64 >> 1;
-	AmLine16 = AmLine32 >> 1;
-	AmLine8 = AmLine16 >> 1;
-	AmLine4 = AmLine8 >> 1;
-#else
 	AmLine64 = 32;
 	AmLine32 = 16;
 	AmLine16 = 8;
 	AmLine8 = 4;
 	AmLine4 = 2;
-#endif
 }
 
 /**
@@ -746,7 +736,7 @@ void DrawAutomap()
 		sy += AmLine32;
 	}
 	DrawAutomapPlr();
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if (AutoMapShowItems)
 		SearchAutomapItem();
 #endif

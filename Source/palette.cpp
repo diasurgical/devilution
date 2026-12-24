@@ -28,7 +28,7 @@ extern int gdwPalEntries;
 
 /** Specifies the gamma correction level. */
 static int gamma_correction = 100;
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 /** Specifies whether colour cycling is enabled. */
 static BOOL color_cycling_enabled = TRUE;
 #endif
@@ -42,7 +42,7 @@ PALETTEENTRY sgCurr[256];
 /** The original palette as loaded from file. */
 PALETTEENTRY sgLoad[256];
 static const char gszGammaCorrection[] = "Gamma Correction";
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 static const char gszColorCycling[] = "Color Cycling";
 #endif
 
@@ -78,14 +78,14 @@ static void ApplyGamma(PALETTEENTRY *dst, PALETTEENTRY *src, int n)
 {
 	int i;
 	double g;
-#if !defined(HELLFIRE) && VERSION >= 105 && VERSION < 108
+#if VERSION >= 105 && VERSION < 108
 	double p;
 #endif
 
 	g = gamma_correction / 100.0;
 
 	for (i = 0; i < n; i++) {
-#if !defined(HELLFIRE) && VERSION >= 105 && VERSION < 108
+#if VERSION >= 105 && VERSION < 108
 		p = src->peRed / 256.0;
 		dst->peRed = pow(p, g) * 256.0;
 		p = src->peGreen / 256.0;
@@ -105,7 +105,7 @@ static void ApplyGamma(PALETTEENTRY *dst, PALETTEENTRY *src, int n)
 void SaveGamma()
 {
 	SRegSaveValue(gszProgKey, gszGammaCorrection, 0, gamma_correction);
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	SRegSaveValue(gszProgKey, gszColorCycling, FALSE, color_cycling_enabled);
 #endif
 }
@@ -124,7 +124,7 @@ static void LoadGamma()
 		gamma_correction = 100;
 	}
 	gamma_correction -= gamma_correction % 5;
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	if (!SRegLoadValue(gszProgKey, gszColorCycling, 0, &value))
 		value = 1;
 	color_cycling_enabled = value;
@@ -168,7 +168,7 @@ void palette_init()
 	LoadGamma();
 	memcpy(sgCurr, sgLoad, sizeof(sgLoad));
 	LoadSysPal();
-#if defined(HELLFIRE) || VERSION < 109
+#if VERSION < 109
 	error_code = lpDD->CreatePalette(DDPCAPS_ALLOW256 | DDPCAPS_INITIALIZE | DDPCAPS_8BIT, sgCurr, &lpDDPal, NULL);
 #else
 	error_code = lpDD->CreatePalette(DDPCAPS_ALLOW256 | DDPCAPS_8BIT, sgCurr, &lpDDPal, NULL);
@@ -423,7 +423,7 @@ void palette_update_quest_palette(int n)
 	palette_update();
 }
 
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 BOOL palette_get_color_cycling()
 {
 	return color_cycling_enabled;

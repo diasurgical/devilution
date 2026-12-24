@@ -66,7 +66,7 @@ extern "C" {
 #include "nthread.h"
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(all_objdat, 0, 0, 0, 3)
-#elif !defined(HELLFIRE) && VERSION == 107 && !defined(PAD_NOGAP)
+#elif VERSION == 107 && !defined(PAD_NOGAP)
 PAD_NAMES(all_objdat, 0, 0, d, 0)
 #endif
 #include "objdat.h"
@@ -110,7 +110,7 @@ PAD_NAMES(all_objdat, 0, 0, d, 0)
 }
 #endif
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(all, 0, 0, 6, 8)
 #endif
 

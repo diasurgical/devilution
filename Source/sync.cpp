@@ -14,7 +14,7 @@ PAD_NAMES(sync, 0, 0, 0, 2)
 WORD sgwDelta[MAXMONSTERS];
 WORD sgwLRU[MAXMONSTERS];
 static int sgnLRUScan;
-#if !defined(HELLFIRE) && VERSION == 108
+#if VERSION == 108
 /** unused */
 int sync_unused;
 #endif
@@ -159,7 +159,7 @@ static void SyncPlrInv(TSyncHeader *pHdr)
 		pHdr->wPInvIndx = pItem->IDidx;
 		pHdr->wPInvCI = pItem->_iCreateInfo;
 		pHdr->dwPInvSeed = pItem->_iSeed;
-#if defined(HELLFIRE) || VERSION >= 102
+#if VERSION >= 102
 		pHdr->bPInvId = pItem->_iIdentified;
 #endif
 	} else {

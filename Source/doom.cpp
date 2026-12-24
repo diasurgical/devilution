@@ -55,7 +55,7 @@ void doom_alloc_cel()
 #endif
 {
 #ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	doom_cleanup();
 #endif
 	pDoomCel = DiabloAllocPtr(0x39000);
@@ -67,7 +67,7 @@ void doom_alloc_cel()
 
 void doom_cleanup()
 {
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if (pDoomCel != NULL) {
 		MemFreeDbg(pDoomCel);
 		pDoomCel = NULL;
@@ -86,7 +86,7 @@ void doom_load_graphics()
 #ifdef HELLFIRE
 	BOOLEAN ret;
 
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	ret = FALSE;
 #endif
 	strcpy(tempstr, "Items\\Map\\MapZtown.CEL");

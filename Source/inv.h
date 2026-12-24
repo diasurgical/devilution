@@ -17,7 +17,7 @@ BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag);
 BOOL SpecialAutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag);
 BOOL GoldAutoPlace(int pnum);
 int SwapItem(ItemStruct *a, ItemStruct *b);
-#if defined(HELLFIRE) || VERSION >= 102
+#if VERSION >= 102
 void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed, BOOL bId);
 #else
 void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed);
@@ -40,7 +40,7 @@ BOOL TryInvPut();
 void DrawInvMsg(const char *msg);
 int InvPutItem(int pnum, int x, int y);
 int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, int Id, int dur, int mdur, int ch, int mch, int ivalue, DWORD ibuff
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
     ,
     int to_hit, int max_dam, int min_str, int min_mag, int min_dex, int ac
 #endif
@@ -59,7 +59,7 @@ BOOL DropItemBeforeTrig();
 
 extern int AP2x2Tbl[10];
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 extern THEME_LOC themeLoc[MAXTHEMES];
 #endif
 

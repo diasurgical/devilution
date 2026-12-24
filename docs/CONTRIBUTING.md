@@ -155,7 +155,7 @@ Build with a PDB, then compare with
 [devilution-comparer](https://github.com/diasurgical/devilution-comparer):
 
 ```
-make -f MakefileVC MAKE_BUILD=pdb            # plus VERSION=..., SPAWN=1, HELLFIRE=1 for other versions
+make -f MakefileVC MAKE_BUILD=pdb            # plus VERSION=..., SPAWN=1, HELLFIRE=101 for other versions
 cp comparer-config/diablo.toml /path/to/devilution-comparer/comparer-config.toml
 devilution-comparer diablo-1.09b.exe Diablo.exe InitMonsterTRN
 diff -u orig.asm compare.asm

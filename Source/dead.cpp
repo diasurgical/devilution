@@ -4,7 +4,7 @@
  * Implementation of functions for placing dead monsters.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(dead, 0, 0, 1, 9)
 #endif
 

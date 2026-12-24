@@ -4,7 +4,7 @@
  * Implementation of missile functionality.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(missiles, 0, 1, f, 8)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(missiles, 0, 0, 0, 8)
@@ -22,7 +22,7 @@ BOOL ManashieldFlag ZERO;
 ChainStruct missilechain[MAXMISSILES] ZERO;
 BOOL MissilePreFlag ZERO;
 int num_chains ZERO;
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** unused */
 int misunused;
 #endif
@@ -48,7 +48,7 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		break;
 	case SPL_HEAL: /// BUGFIX: healing calculation is unused
 		*mind = plr[myplr]._pLevel + sl + 1;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_MONK || plr[myplr]._pClass == PC_BARBARIAN) {
 #elif defined(HELLFIRE)
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_MONK) {
@@ -71,7 +71,7 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		for (k = sl; k > 0; k--) {
 			*maxd += 6;
 		}
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_MONK || plr[myplr]._pClass == PC_BARBARIAN) {
 #elif defined(HELLFIRE)
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_MONK) {
@@ -230,7 +230,7 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		break;
 	case SPL_HEALOTHER: /// BUGFIX: healing calculation is unused
 		*mind = plr[myplr]._pLevel + sl + 1;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_MONK || plr[myplr]._pClass == PC_BARBARIAN) {
 #elif defined(HELLFIRE)
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_MONK) {
@@ -253,7 +253,7 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		for (k = sl; k > 0; k--) {
 			*maxd += 6;
 		}
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_MONK || plr[myplr]._pClass == PC_BARBARIAN) {
 #elif defined(HELLFIRE)
 		if (plr[myplr]._pClass == PC_WARRIOR || plr[myplr]._pClass == PC_MONK) {
@@ -273,7 +273,7 @@ void GetDamageAmt(int i, int *mind, int *maxd)
 		*maxd = -1;
 		break;
 	case SPL_FLARE:
-#if VERSION < 108
+#if !defined(HELLFIRE) && VERSION < 108
 		k = plr[myplr]._pMagic;
 		*mind = (k >> 1) + 3 * sl - (k >> 3);
 #else
@@ -471,7 +471,7 @@ int GetDirection16(int x1, int y1, int x2, int y2)
 
 void DeleteMissile(int mi, int i)
 {
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 	int src;
 
 	if (missile[mi]._mitype == MIS_MANASHIELD) {
@@ -494,7 +494,7 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 {
 	double dxp, dyp, dr;
 
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 	if (dx != sx || dy != sy) {
 #endif
 		dxp = (dx + sy - sx - dy) << 21;
@@ -503,7 +503,7 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 		assert((DWORD)i < MAXMISSILES);
 		missile[i]._mixvel = (dxp * (v << 16)) / dr;
 		missile[i]._miyvel = (dyp * (v << 15)) / dr;
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 	} else {
 		dxp = 0;
 		dyp = 0;
@@ -540,7 +540,7 @@ void PutMissile(int i)
 	}
 }
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 /** @brief Returns the direction a missile's animation faces (unused) */
 #if !defined(SPAWN) && VERSION == 100
 // Emitting this unused function changes VC4.2's register allocation in AddFirewallC.
@@ -555,7 +555,7 @@ BYTE GetMissDir(int mi)
 }
 #endif
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(missiles_GetMissilePos, 0, 0, 2, 2)
 #endif
 #ifdef HELLFIRE
@@ -591,7 +591,7 @@ void GetMissilePos(int i)
 	ChangeLightOff(missile[i]._mlid, lx - (dx << 3), ly - (dy << 3));
 }
 
-#if !defined(HELLFIRE) && VERSION == 107
+#if VERSION == 107
 PAD_NAMES(missiles_MoveMissilePos, 0, 0, 2, 7)
 #endif
 #ifdef HELLFIRE
@@ -680,7 +680,7 @@ BOOL MonsterTrapHit(int m, int mindam, int maxdam, int dist, int t, BOOLEAN shif
 	}
 
 	hit = random_(68, 100);
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	hper = 90 - (char)monster[m].mArmorClass - dist;
 #else
 	hper = 90 - (BYTE)monster[m].mArmorClass - dist;
@@ -780,7 +780,7 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 	if (pnum != -1) {
 #endif
 		if (missiledata[t].mType == 0) {
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 			hper = plr[pnum]._pDexterity;
 			hper += plr[pnum]._pIBonusToHit;
 			hper += plr[pnum]._pLevel;
@@ -847,7 +847,7 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 			dam = mindam + random_(70, maxdam - mindam + 1);
 		}
 		if (missiledata[t].mType == 0) {
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION < 105
 			dam += dam * plr[pnum]._pIBonusDam / 100;
 			dam += plr[pnum]._pIBonusDamMod;
 #else
@@ -1007,7 +1007,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 			if (shift == FALSE) {
 
 				dam = (mind << 6) + random_(75, (maxd - mind + 1) << 6);
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 				if (m == -1)
 #endif
 					if (plr[pnum]._pIFlags & ISPL_ABSHALFTRAP)
@@ -1015,7 +1015,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 				dam += (plr[pnum]._pIGetHit << 6);
 			} else {
 				dam = mind + random_(75, maxd - mind + 1);
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 				if (m == -1)
 #endif
 					if (plr[pnum]._pIFlags & ISPL_ABSHALFTRAP)
@@ -1065,12 +1065,12 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 				} else if (plr[pnum]._pClass == PC_MONK) {
 					PlaySfxLoc(PS_MONK69, plr[pnum]._px, plr[pnum]._py);
 				} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 					PlaySfxLoc(PS_ROGUE69, plr[pnum]._px, plr[pnum]._py);
 #else
 					PlaySfxLoc(PS_BARD69, plr[pnum]._px, plr[pnum]._py);
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 					PlaySfxLoc(PS_WARR69, plr[pnum]._px, plr[pnum]._py);
 #endif
@@ -1242,12 +1242,12 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 			} else if (plr[pnum]._pClass == PC_MONK) {// BUGFIX: should use p instead of pnum
 				PlaySfxLoc(PS_MONK69, plr[pnum]._px, plr[pnum]._py);// BUGFIX: should use p instead of pnum
 			} else if (plr[pnum]._pClass == PC_BARD) {// BUGFIX: should use p instead of pnum
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				PlaySfxLoc(PS_ROGUE69, plr[pnum]._px, plr[pnum]._py);// BUGFIX: should use p instead of pnum
 #else
 				PlaySfxLoc(PS_BARD69, plr[pnum]._px, plr[pnum]._py);// BUGFIX: should use p instead of pnum
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			} else if (plr[pnum]._pClass == PC_BARBARIAN) {// BUGFIX: should use p instead of pnum
 				PlaySfxLoc(PS_WARR69, plr[pnum]._px, plr[pnum]._py);// BUGFIX: should use p instead of pnum
 #endif
@@ -1612,7 +1612,7 @@ void InitMissiles()
 		}
 	}
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	if ((plr[myplr]._pSpellFlags & 2) == 2 || (plr[myplr]._pSpellFlags & 4) == 4) {
 		plr[myplr]._pSpellFlags &= ~0x2;
 		plr[myplr]._pSpellFlags &= ~0x4;
@@ -1649,7 +1649,7 @@ void InitMissiles()
 		}
 	}
 #ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	plr[myplr].wReflections = 0;
 #else
 	for (i = 0; i < gbMaxPlayers; i++)
@@ -1901,7 +1901,7 @@ void missiles_jester(int mi, int sx, int sy, int dx, int dy, int midir, char mie
 void missiles_steal_pots(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i, l, k, j, tx, ty, si, ii, pnum;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	BOOL hasPlayedSFX;
 #endif
 
@@ -1917,7 +1917,7 @@ void missiles_steal_pots(int mi, int sx, int sy, int dx, int dy, int midir, char
 				if (pnum) {
 					pnum = pnum > 0 ? pnum - 1 : -(pnum + 1);
 
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 					hasPlayedSFX = FALSE;
 #endif
 					for (si = 0; si < MAXBELTITEMS; si++) {
@@ -1967,7 +1967,7 @@ void missiles_steal_pots(int mi, int sx, int sy, int dx, int dy, int midir, char
 							plr[pnum].HoldItem._iStatFlag = TRUE;
 							plr[pnum].SpdList[si] = plr[pnum].HoldItem;
 						}
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 						if (!hasPlayedSFX) {
 							PlaySfxLoc(IS_POPPOP2, tx, ty);
 							hasPlayedSFX = TRUE;
@@ -2005,7 +2005,7 @@ void missiles_mana_trap(int mi, int sx, int sy, int dx, int dy, int midir, char 
 					plr[pid]._pManaBase = plr[pid]._pMana + plr[pid]._pMaxManaBase - plr[pid]._pMaxMana;
 					CalcPlrInv(pid, FALSE);
 					drawmanaflag = TRUE;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 					PlaySfxLoc(TSFX_COW7, tx, ty);
 #endif
 				}
@@ -2813,7 +2813,7 @@ void missiles_433040(int mi, int sx, int sy, int dx, int dy, int midir, char mie
 	if (mienemy == TARGET_MONSTERS && id != -1) {
 		missile[mi]._midam = 0;
 		if (2 * (id > 0)) // BUGFIX, wrong order of operation, this should be `2 * lvl` after the else.
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			lvl = plr[id]._pLevel;
 #else
 			lvl = plr[id].plrlevel;
@@ -2857,7 +2857,7 @@ void AddManashield(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 	missile[mi]._miVar8 = -1;
 	if (mienemy == TARGET_MONSTERS)
 		UseMana(id, SPL_MANASHIELD);
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 	if (id == myplr)
 		NetSendCmd(TRUE, CMD_SETSHIELD);
 	plr[id].pManaShield = TRUE;
@@ -2877,9 +2877,9 @@ void AddFiremove(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	missile[mi]._miyoff -= 32;
 }
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(missiles_AddGuardian, 0, 0, 0, 3)
-#elif !defined(HELLFIRE) && VERSION == 107
+#elif VERSION == 107
 PAD_NAMES(missiles_AddGuardian, 0, 0, 0, 2)
 #endif
 void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
@@ -3290,7 +3290,7 @@ void AddHeal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 
 	if (plr[id]._pClass == PC_WARRIOR)
 		HealAmount <<= 1;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	else if (plr[id]._pClass == PC_BARBARIAN || plr[id]._pClass == PC_MONK)
 		HealAmount <<= 1;
 #elif defined(HELLFIRE)
@@ -3494,7 +3494,7 @@ void missiles_search(int mi, int sx, int sy, int dx, int dy, int midir, char mie
 	missile[mi]._miVar8 = 0;
 	AutoMapShowItems = TRUE;
 	if (2 * (id > 0)) // BUGFIX, wrong order of operation, this should be `2 * lvl` after the else.
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		lvl = plr[id]._pLevel;
 #else
 		lvl = plr[id].plrlevel;
@@ -3588,18 +3588,11 @@ void AddBlodboil(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	} else {
 		int blodboilSFX[NUM_CLASSES] = {
 			PS_WARR70,
-#ifndef SPAWN
 			PS_ROGUE70,
 			PS_MAGE70,
 			PS_MAGE70, // BUGFIX: PS_MONK70?
 			PS_ROGUE70,
-#else
-			0,
-			0,
-			0,
-			0,
-#endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 			PS_WARR70
 #endif
 		};
@@ -3743,7 +3736,7 @@ void AddCbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, 
 	assert((DWORD)mi < MAXMISSILES);
 
 	if (micaster == 0) {
-#if !defined(HELLFIRE) && VERSION < 107
+#if VERSION < 107
 		if (id == myplr) {
 			missile[mi]._mirnd = random_(63, 15) + 1;
 		} else {
@@ -3966,7 +3959,7 @@ int AddMissile(int sx, int sy, int dx, int dy, int midir, int mitype, char micas
 #endif
 		return -1;
 
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 	if (mitype == MIS_MANASHIELD && plr[id].pManaShield == TRUE) {
 		if (currlevel != plr[id].plrlevel)
 			return -1;
@@ -4116,7 +4109,7 @@ void MI_Rune(int i)
 }
 #endif
 
-#if !defined(_DEBUG) && !defined(HELLFIRE) && VERSION >= 109
+#if !defined(_DEBUG) && VERSION >= 109
 void TriggerBreak()
 {
 }
@@ -4140,7 +4133,7 @@ void MI_Golem(int i)
 	if (monster[src]._mx == 1 && monster[src]._my == 0) {
 		for (l = 0; l < 6; l++) {
 			k = CrawlNum[l];
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 			tid = k + 1;
 #else
 			tid = k + 2;
@@ -4150,7 +4143,7 @@ void MI_Golem(int i)
 #else
 			for (m = (BYTE)CrawlTable[k]; m > 0; m--) {
 #endif
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 				tx = missile[i]._miVar4 + CrawlTable[tid];
 				ty = missile[i]._miVar5 + CrawlTable[tid + 1];
 #else
@@ -5121,7 +5114,7 @@ void MI_Manashield(int i)
 			missile[i]._mirange = 0;
 		if (plr[id]._pHitPoints < missile[i]._miVar1) {
 			diff = missile[i]._miVar1 - plr[id]._pHitPoints;
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 			int div = 0;
 			for (int m = 0; m < missile[i]._mispllvl && m < 7; m++) {
 				div += 3;
@@ -5145,7 +5138,7 @@ void MI_Manashield(int i)
 				plr[id]._pMana -= diff;
 				plr[id]._pManaBase -= diff;
 			} else {
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 				plr[id]._pHitPoints += plr[id]._pMana - diff;
 				plr[id]._pHPBase += plr[id]._pMana - diff;
 #else
@@ -5164,7 +5157,7 @@ void MI_Manashield(int i)
 			}
 		}
 
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 		if (id == myplr && plr[id]._pHitPoints == 0 && missile[i]._miVar1 == 0 && plr[id]._pmode != PM_DEATH) {
 			missile[i]._mirange = 0;
 			missile[i]._miDelFlag = TRUE;
@@ -5265,7 +5258,7 @@ void MI_Guardian(int i)
 
 	assert((DWORD)i < MAXMISSILES);
 
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	sx1 = 0;
 	sy1 = 0;
 #endif
@@ -5508,7 +5501,7 @@ void MI_Stone(int i)
 	missile[i]._mirange--;
 	m = missile[i]._miVar2;
 	if (monster[m]._mhitpoints == 0 && missile[i]._miAnimType != MFILE_SHATTER1) {
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 		missile[i]._mimfnum = 0;
 		missile[i]._miDrawFlag = TRUE;
 #endif
@@ -5713,14 +5706,14 @@ void mi_fire_ring(int i)
 		if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
 			dp = dPiece[tx][ty];
 			if (!nSolidTable[dp] && dObject[tx][ty] == 0) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				if (LineClear(missile[i]._mix, missile[i]._miy, tx, ty)) {
 #endif
 					if (nMissileTable[dp] || missile[i]._miVar8)
 						missile[i]._miVar8 = 1;
 					else
 						AddMissile(tx, ty, tx, ty, 0, MIS_FIREWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				}
 #endif
 			}
@@ -5748,14 +5741,14 @@ void mi_light_ring(int i)
 		if (tx > 0 && tx < MAXDUNX && ty > 0 && ty < MAXDUNY) {
 			dp = dPiece[tx][ty];
 			if (!nSolidTable[dp] && dObject[tx][ty] == 0) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				if (LineClear(missile[i]._mix, missile[i]._miy, tx, ty)) {
 #endif
 					if (nMissileTable[dp] || missile[i]._miVar8)
 						missile[i]._miVar8 = 1;
 					else
 						AddMissile(tx, ty, tx, ty, 0, MIS_LIGHTWALL, TARGET_BOTH, src, dmg, missile[i]._mispllvl);
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 				}
 #endif
 			}
@@ -6044,7 +6037,7 @@ void mi_spec_arrow(int i)
 }
 #endif
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 void MI_Blodboil(int i)
 {
 	int lvl, id, hpdif;
@@ -6055,20 +6048,11 @@ void MI_Blodboil(int i)
 		if ((plr[id]._pSpellFlags & 2) == 2) {
 			int blodboilSFX[NUM_CLASSES] = {
 				PS_WARR72,
-#ifndef SPAWN
 				PS_ROGUE72,
 				PS_MAGE72,
 				PS_MAGE72,
 				PS_ROGUE72,
-#else
-				0,
-				0,
-				0,
-				0,
-#endif
-#if HELLFIRE_VERSION >= 101
 				PS_WARR72
-#endif
 			};
 			plr[id]._pSpellFlags &= ~0x2;
 			plr[id]._pSpellFlags |= 4;
@@ -6087,20 +6071,11 @@ void MI_Blodboil(int i)
 		} else {
 			int blodboilSFX[NUM_CLASSES] = {
 				PS_WARR72,
-#ifndef SPAWN
 				PS_ROGUE72,
 				PS_MAGE72,
 				PS_MAGE72,
 				PS_ROGUE72,
-#else
-				0,
-				0,
-				0,
-				0,
-#endif
-#if HELLFIRE_VERSION >= 101
 				PS_WARR72
-#endif
 			};
 			missile[i]._miDelFlag = TRUE;
 			plr[id]._pSpellFlags &= ~0x4;

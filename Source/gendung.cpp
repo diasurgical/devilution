@@ -4,7 +4,7 @@
  * Implementation of general dungeon generation code.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(gendung, 0, 0, 0, 6)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(gendung, 0, 0, 0, 1)
@@ -321,7 +321,7 @@ void MakeSpeedCels()
 		}
 	}
 
-#if defined(USE_ASM) && (defined(HELLFIRE) || VERSION < 105)
+#if defined(USE_ASM) && VERSION < 105
 	__asm {
 		mov		ebx, pDungeonCels
 		mov		eax, [ebx]
@@ -333,7 +333,7 @@ void MakeSpeedCels()
 #endif
 	lvlframecnt = nDataSize & 0xFFFF;
 
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 	for (i = 0; i < lvlframecnt; i++) {
 #else
 	for (i = 1; i < lvlframecnt; i++) {
@@ -359,7 +359,7 @@ void MakeSpeedCels()
 
 	if (leveltype == DTYPE_HELL) {
 		for (i = 0; i < lvlframecnt; i++) {
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 			if (i == 0)
 				lvlframeRefs[0] = 0;
 #endif
@@ -811,7 +811,7 @@ void Make_SetPC(int x, int y, int w, int h)
 	}
 }
 
-#if defined(USE_ASM) && VERSION < 105
+#if !defined(HELLFIRE) && defined(USE_ASM) && VERSION < 105
 /** @brief Draws the dungeon and the players as a small map of 2x2 pixel tiles (unused) */
 void DrawDungMap(BYTE bFloor)
 {

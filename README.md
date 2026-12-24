@@ -95,7 +95,7 @@ Devilution aims to keep the original code unaltered, for documentation purposes.
 Yes! This has been done as a side project, please see [DevilutionX](https://github.com/diasurgical/devilutionX).
 > What about Hellfire?
 
-Hellfire 1.00 and 1.01 build from this source with `HELLFIRE` defined (`HELLFIRE=1` with `MakefileVC`).
+Hellfire 1.00 and 1.01 build from this source with `HELLFIRE` defined to 100 or 101 (`HELLFIRE=101` with `MakefileVC`).
 > I think that's about all, but is Devilution even legal?
 
 That's a tricky question. Under the DMCA, reverse-engineering has exceptions for the purpose of documentation and interoperability. Devilution provides the necessary documentation needed to achieve the latter. However, it falls into an entirely gray area. The real question is whether or not Blizzard deems it necessary to take action.

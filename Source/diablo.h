@@ -6,7 +6,7 @@
 #ifndef __DIABLO_H__
 #define __DIABLO_H__
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define gbLoadGame gbLoad
 #define cineflag cinemode
@@ -49,7 +49,7 @@ extern BOOLEAN UseTheoQuest;
 extern BOOLEAN UseCowFarmer;
 extern BOOLEAN UseNestArt;
 extern BOOLEAN UseBardTest;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 extern BOOLEAN UseBarbarianTest;
 #endif
 extern BOOLEAN UseMultiTest;
@@ -65,7 +65,7 @@ LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 void LoadGameLevel(BOOL firstflag, int lvldir);
 void game_loop(BOOL bStartup);
 void diablo_color_cyc_logic();
-#if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
+#if VERSION > 100 && VERSION < 105
 void alloc_plr();
 #endif
 

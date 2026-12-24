@@ -46,7 +46,7 @@ char *ErrorPlrMsg(const char *pszMsg)
 	return result;
 }
 
-#if !defined(HELLFIRE) && VERSION == 105
+#if VERSION == 105
 void __cdecl EventPlrMsg(const char *pszFmt, ...)
 #else
 size_t __cdecl EventPlrMsg(const char *pszFmt, ...)
@@ -63,7 +63,7 @@ size_t __cdecl EventPlrMsg(const char *pszFmt, ...)
 	pMsg->time = GetTickCount();
 	vsprintf(pMsg->str, pszFmt, va);
 	va_end(va);
-#if defined(HELLFIRE) || VERSION != 105
+#if VERSION != 105
 	return strlen(pMsg->str);
 #endif
 }
@@ -155,12 +155,8 @@ void DrawPlrMsg()
 		width -= SPANEL_WIDTH;
 
 	pMsg = plr_msglist;
-#if !defined(HELLFIRE) && VERSION < 105
 	i = PMSG_COUNT;
 	while (i--) {
-#else
-	for (i = 0; i < PMSG_COUNT; i++) {
-#endif
 		if (pMsg->str[0])
 			PrintPlrMsg(x, y, width, pMsg->str, text_color_from_player_num[pMsg->player]);
 		pMsg++;

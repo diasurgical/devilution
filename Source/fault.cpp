@@ -5,7 +5,7 @@
  */
 #include "all.h"
 
-#if defined(HELLFIRE) || VERSION >= 103
+#if VERSION >= 103
 static const char szUnknown[] = "*unknown*";
 
 typedef struct STACK_FRAME {
@@ -30,7 +30,7 @@ static char sgszExceptionName[512];
 struct FaultFilter {
 	FaultFilter();
 };
-#if !defined(HELLFIRE) && VERSION == 105
+#if VERSION == 105
 static __inline LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused);
 #else
 static LPTOP_LEVEL_EXCEPTION_FILTER fault_reset_filter(void *unused);
@@ -68,7 +68,7 @@ fault_c_init(void)
 SEG_ALLOCATE(SEGMENT_C_INIT)
 _PVFV exception_c_init_funcs[] = { &fault_c_init };
 
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 static void __cdecl fault_printf(HANDLE hFile, const char *pszFmt, ...)
 {
 	char Buffer[1024];
@@ -548,7 +548,7 @@ LPTOP_LEVEL_EXCEPTION_FILTER fault_get_filter()
 	return lpTopLevelExceptionFilter;
 }
 
-#if !defined(HELLFIRE) && VERSION == 105
+#if VERSION == 105
 /**
  * @brief Logs the call stack and the stack bytes of the caller
  * @param pszMsg Message to log first, or NULL

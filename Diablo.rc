@@ -50,10 +50,10 @@ VS_VERSION_INFO VERSIONINFO
 #elif VERSION == 103
  FILEVERSION 1,0,0,0
  PRODUCTVERSION 97,4,1,1
-#elif VERSION == 104
+#elif !defined(HELLFIRE) && VERSION == 104
  FILEVERSION 1,0,0,0
  PRODUCTVERSION 97,5,23,1
-#elif VERSION < 108
+#elif !defined(HELLFIRE) && VERSION < 108
  FILEVERSION 1,0,0,0
  PRODUCTVERSION 98,5,6,1
 #elif VERSION == 108
@@ -82,7 +82,7 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Blizzard Entertainment\0"
             VALUE "FileDescription", "Diablo\0"
-#if VERSION < 108
+#if !defined(HELLFIRE) && VERSION < 108
             VALUE "FileVersion", "1, 0, 0, 0\0"
 #elif VERSION == 108
             VALUE "FileVersion", "2000, 2, 2, 1\0"
@@ -92,7 +92,7 @@ BEGIN
             VALUE "FileVersion", "2001, 5, 18, 1\0"
 #endif
             VALUE "InternalName", "Diablo\0"
-#if VERSION < 108
+#if !defined(HELLFIRE) && VERSION < 108
             VALUE "LegalCopyright", "Copyright © 1996\0"
 #elif VERSION == 108
             VALUE "LegalCopyright", "Copyright © 1996-2000\0"
@@ -107,9 +107,9 @@ BEGIN
             VALUE "ProductVersion", "97, 2, 7, 1\0"
 #elif VERSION == 103
             VALUE "ProductVersion", "97, 4, 1, 1\0"
-#elif VERSION == 104
+#elif !defined(HELLFIRE) && VERSION == 104
             VALUE "ProductVersion", "97, 5, 23, 1\0"
-#elif VERSION < 108
+#elif !defined(HELLFIRE) && VERSION < 108
             VALUE "ProductVersion", "98, 5, 6, 1\0"
 #elif VERSION == 108
             VALUE "ProductVersion", "1, 0, 8, 1\0"
@@ -308,7 +308,7 @@ BEGIN
 #endif
 END
 
-#if VERSION >= 108
+#if defined(HELLFIRE) || VERSION >= 108
 IDD_DIALOG10 DIALOG DISCARDABLE  0, 0, 223, 116
 STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Windows 2000 Restricted User Advisory"

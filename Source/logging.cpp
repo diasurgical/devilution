@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 static CCritSect sgMemCrit;
 /** Has the log file not yet been created. */
 BOOL log_not_created = TRUE;

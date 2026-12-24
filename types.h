@@ -7,7 +7,7 @@
 #define _TYPES_H
 
 #define WIN32_LEAN_AND_MEAN
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 #define NOCLIPBOARD
 #define NODEFERWINDOWPOS
 #define NOMCX
@@ -34,7 +34,7 @@ extern int myplr;
 #include <math.h>
 #include <time.h>
 #include <process.h>
-#if defined(HELLFIRE) || VERSION < 105 || VERSION >= 108
+#if VERSION < 105 || VERSION >= 108
 #include <shlobj.h>
 #endif
 #include <shellapi.h>
@@ -65,14 +65,14 @@ extern int myplr;
 #endif
 
 #include "defs.h"
-#if !defined(HELLFIRE) && VERSION == 107
+#if VERSION == 107
 // The names of the headers 1.05 and 1.07 had before ours, MakefileVC adds each file's own (PAD_HDR)
 PAD_NAMES(types, 0, 5, 8, 0)
 #ifndef PAD_LOW
 PAD_NAMES(types_main, 0, 6, 0, 0)
 #endif
 #endif
-#if !defined(HELLFIRE) && (VERSION == 105 || VERSION == 107)
+#if VERSION == 105 || VERSION == 107
 #if PAD_HDR & 1
 PAD_NAMES(types_1, 0, 0, 0, 1)
 #endif

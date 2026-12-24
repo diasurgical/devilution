@@ -29,7 +29,7 @@ int GetManaAmount(int id, int sn)
 		adj >>= 1;
 	}
 	if (sn == SPL_RESURRECT && sl > 0) {
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION < 105
 		adj = 0;
 		if (sl > 0)
 			adj = sl * (spelldata[sn].sManaCost / 8);
@@ -55,7 +55,7 @@ int GetManaAmount(int id, int sn)
 
 #ifdef HELLFIRE
 	if (plr[id]._pClass == PC_SORCERER) {
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		ma >>= 1;
 #endif
 	} else if (plr[id]._pClass == PC_ROGUE || plr[id]._pClass == PC_MONK || plr[id]._pClass == PC_BARD) {
@@ -250,12 +250,12 @@ void DoResurrect(int pnum, int rid)
 		ClrPlrPath(rid);
 		plr[rid].destAction = ACTION_NONE;
 		plr[rid]._pInvincible = FALSE;
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 		PlacePlayer(rid);
 #endif
 
 		hp = 10 << 6;
-#if !defined(HELLFIRE) && VERSION >= 107
+#if VERSION >= 107
 		if (plr[rid]._pMaxHPBase < (10 << 6)) {
 			hp = plr[rid]._pMaxHPBase;
 		}
@@ -296,7 +296,7 @@ void DoHealOther(int pnum, int rid)
 		}
 
 #ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		if (plr[pnum]._pClass == PC_WARRIOR || plr[pnum]._pClass == PC_BARBARIAN) {
 #else
 		if (plr[pnum]._pClass == PC_WARRIOR) {

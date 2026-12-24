@@ -557,7 +557,7 @@ typedef struct CMonster {
 	TSnd *Snds[4][2];
 	int width;
 	int width2;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	int mMinHP;
 	int mMaxHP;
 #else
@@ -640,7 +640,7 @@ typedef struct MonsterStruct { // note: missing field _mAFNum
 	unsigned char mHit2;
 	unsigned char mMinDamage2;
 	unsigned char mMaxDamage2;
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 	char mArmorClass;
 #else
 	unsigned char mArmorClass;
@@ -828,7 +828,7 @@ typedef struct TCmdGItem {
 	BYTE bMaster;
 	BYTE bPnum;
 	BYTE bCursitem;
-#if defined(HELLFIRE) || VERSION >= 102
+#if VERSION >= 102
 	BYTE bLevel;
 #endif
 	BYTE x;
@@ -844,7 +844,7 @@ typedef struct TCmdGItem {
 	WORD wValue;
 	DWORD dwBuff;
 	int dwTime;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	WORD wToHit;
 	WORD wMaxDam;
 	BYTE bMinStr;
@@ -868,7 +868,7 @@ typedef struct TCmdPItem {
 	BYTE bMCh;
 	WORD wValue;
 	DWORD dwBuff;
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	WORD wToHit;
 	WORD wMaxDam;
 	BYTE bMinStr;
@@ -884,7 +884,7 @@ typedef struct TCmdChItem {
 	WORD wIndx;
 	WORD wCI;
 	DWORD dwSeed;
-#if defined(HELLFIRE) || VERSION >= 102
+#if VERSION >= 102
 	BOOLEAN bId;
 #endif
 } TCmdChItem;
@@ -900,7 +900,7 @@ typedef struct TCmdDamage {
 	DWORD dwDam;
 } TCmdDamage;
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 typedef struct TCmdMonDamage {
 	BYTE bCmd;
 	WORD wMon;
@@ -953,10 +953,10 @@ typedef struct TSyncHeader {
 	WORD wPInvIndx;
 	WORD wPInvCI;
 	DWORD dwPInvSeed;
-#if defined(HELLFIRE) || VERSION >= 102
+#if VERSION >= 102
 	BYTE bPInvId;
 #endif
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	WORD wToHit;
 	WORD wMaxDam;
 	BYTE bMinStr;
@@ -1164,7 +1164,7 @@ typedef struct TownerStruct {
 	int _tbtcnt;
 	int _tSelFlag;
 	BOOL _tMsgSaid;
-#if defined(HELLFIRE) && HELLFIRE_VERSION < 101
+#if HELLFIRE == 100
 	TNQ qsts[16];
 #else
 	TNQ qsts[MAXQUESTS];
@@ -1404,7 +1404,7 @@ typedef struct _SNETPLAYERDATA {
 	int size;
 	char *playername;
 	char *playerdescription;
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 	int reserved;
 #endif
 } _SNETPLAYERDATA;
@@ -1420,10 +1420,10 @@ typedef struct _SNETPROGRAMDATA {
 	_gamedata *initdata;
 	int initdatabytes;
 	void *reserved2;
-#if defined(HELLFIRE) || VERSION >= 103
+#if VERSION >= 103
 	int optcategorybits;
 #endif
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 	char *cdkey;
 	char *registereduser;
 	int spawned;
@@ -1433,7 +1433,7 @@ typedef struct _SNETPROGRAMDATA {
 
 typedef struct _SNETUIDATA {
 	int size;
-#if defined(HELLFIRE) || VERSION >= 103
+#if VERSION >= 103
 	int uiflags;
 #endif
 	HWND parentwindow;
@@ -1446,10 +1446,10 @@ typedef struct _SNETUIDATA {
 	void (*soundcallback)();
 	void (*statuscallback)();
 	void (*getdatacallback)();
-#if defined(HELLFIRE) || VERSION >= 103
+#if VERSION >= 103
 	void (*categorycallback)();
 #endif
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 	void (*categorylistcallback)();
 	void (*newaccountcallback)();
 	void (*profilecallback)();

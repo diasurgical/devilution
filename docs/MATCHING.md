@@ -32,16 +32,19 @@ What gets accepted is in [CONTRIBUTING.md](CONTRIBUTING.md#what-gets-accepted). 
 | `VERSION=105` | Diablo 1.05 | VC5 SP3, `/O2 /Ob2` |
 | `VERSION=100`, `102`, `103`, `104` | Diablo 1.00-1.04 | VC4.2 (`VC42_DIR`) |
 | `SPAWN=1` plus `VERSION=100`, `108`, `109` or none | Spawn | as retail |
-| `HELLFIRE=1` | Hellfire 1.01 | VC5 SP3 |
-| `HELLFIRE=1 HELLFIRE_VERSION=100 VC50_DIR=...` | Hellfire 1.00 | VC5 RTM, LINK 5.00 |
+| `HELLFIRE=101` (or `HELLFIRE=1`) | Hellfire 1.01 | VC5 SP3 |
+| `HELLFIRE=100 VC50_DIR=...` | Hellfire 1.00 | VC5 RTM, LINK 5.00 |
 | `MAKE_BUILD=pdb` | any of the above with a PDB, for the comparers | |
 
 Toolchain locations: `VS6_DIR`, `VC5_DIR` (VC5 SP3's `VC`), `VC50_DIR` (VC5 RTM), `VC42_DIR`. The notes at
 the top of `MakefileVC` list the DLLs a copied ("portable") installation needs. `MAP=1` also writes a link map.
 
-In the source, `VERSION` is 100..109 (defs.h defaults to 109; 1.09 and 1.09b are the same code),
-`HELLFIRE_VERSION` 100 or 101, and `GAME_VERSION` follows from them. The MinGW, `.dsp` and `.vcxproj`
-builds never set `VERSION`, so they build 1.09b.
+In the source, `VERSION` is 100..109 (defs.h defaults to 109; 1.09 and 1.09b are the same code) and
+`HELLFIRE` is undefined or the Hellfire release, 100 or 101; `GAME_VERSION` follows from them. Hellfire
+forked from 1.04, so a Hellfire build has `VERSION` 104: it takes 1.04's side of every `VERSION` condition,
+and `HELLFIRE` appears only where Hellfire differs from 1.04 (`#if !defined(HELLFIRE) && VERSION < 105`,
+`#if HELLFIRE >= 101`; an undefined `HELLFIRE` is 0 there). The MinGW, `.dsp` and `.vcxproj` builds never set
+`VERSION`, so they build 1.09b (`Hellfire.dsp` Hellfire 1.01).
 
 Things the old compilers need, invisible to the others: storm.h includes `<limits>` only from VC5 on,
 appfat.cpp maps `_FACDD` to VC4.2's `_FAC`, list.h has `typedef int bool` for VC4.2. LINK 4.20 and LINK 5.00

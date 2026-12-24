@@ -463,7 +463,7 @@ void InitThemes()
 		for (i = 0; i < 256 && numthemes < MAXTHEMES; i++) {
 			if (CheckThemeRoom(i)) {
 				theme[numthemes].ttval = i;
-#if VERSION < 107
+#if !defined(HELLFIRE) && VERSION < 107
 				j = ThemeGood[random_(0, 4)];
 				while (!SpecialThemeFit(numthemes, j))
 					j = random_(0, 17);
@@ -496,7 +496,7 @@ void InitThemes()
 		for (i = 0; i < themeCount; i++) {
 			if (theme[i].ttype == THEME_NONE) {
 				theme[i].ttval = themeLoc[i].ttval;
-#if VERSION < 107
+#if !defined(HELLFIRE) && VERSION < 107
 				j = ThemeGood[random_(0, 4)];
 				while (!SpecialThemeFit(i, j))
 					j = random_(0, 17);

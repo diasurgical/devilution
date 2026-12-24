@@ -67,7 +67,7 @@ hellfrui100.lib: hellfrui100.obj
 	$(VC5_LINK) $^ /nologo /dll /subsystem:windows /machine:I386 /LIBPATH:$(VC5_LIB_DIR) /def:"hellfrui.def" /out:hellfrui100.dll
 
 hellfrui100.obj: hellfrui.cpp diabloui.h
-	$(CL) $(filter-out /YX /Gm,$(CFLAGS)) /D HELLFIRE_VERSION=100 /Fo$@ $<
+	$(CL) $(filter-out /YX /Gm,$(CFLAGS)) /D HELLFIRE=100 /Fo$@ $<
 
 ../3rdParty/Storm/storm.lib:
 	make -C ../3rdParty/Storm

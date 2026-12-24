@@ -55,7 +55,7 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Synergistic Software\0"
             VALUE "FileDescription", "Hellfire\0"
-#if HELLFIRE_VERSION == 100
+#if HELLFIRE == 100
             VALUE "FileVersion", "1, 0, 0, 0\0"
 #else
             VALUE "FileVersion", "1, 0, 1, 0\0"
@@ -64,7 +64,7 @@ BEGIN
             VALUE "LegalCopyright", "Copyright © 1997\0"
             VALUE "OriginalFilename", "hellfire.exe\0"
             VALUE "ProductName", "Synergistic Software Hellfire\0"
-#if HELLFIRE_VERSION == 100
+#if HELLFIRE == 100
             VALUE "ProductVersion", "97, 10, 15, 1\0"
 #else
             VALUE "ProductVersion", "98, 1, 13, 1\0"

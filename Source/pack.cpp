@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(pack, 0, 3, 4, e)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(pack, 0, 0, 0, 1)
@@ -48,7 +48,7 @@ static
 #if !defined(SPAWN) && VERSION == 100
 PAD_NAMES(pack_PackPlayer, 0, 0, 0, 5)
 #endif
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 void PackPlayer(PkPlayerStruct *pPack, int pnum)
 #else
 void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
@@ -89,7 +89,7 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	for (i = 0; i <= 36; i++) // Should be MAX_SPELLS-1 but set to 36 to make save games compatible
 		pPack->pSplLvl[i] = pPlayer->_pSplLvl[i];
 	char *p = pPack->pSplLvl2;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	for (i = 37; i < 47; i++)
 #else
 	for (i = 37; i < MAX_SPELLS; i++)
@@ -103,7 +103,7 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	pki = &pPack->InvBody[0];
 	pi = &pPlayer->InvBody[0];
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 	i = NUM_INVLOC;
 	while (i--) {
 #else
@@ -117,12 +117,8 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	pki = &pPack->InvList[0];
 	pi = &pPlayer->InvList[0];
 
-#if VERSION < 105
 	i = NUM_INV_GRID_ELEM;
 	while (i--) {
-#else
-	for (i = 0; i < NUM_INV_GRID_ELEM; i++) {
-#endif
 		PackItem(pki, pi);
 		pki++;
 		pi++;
@@ -135,19 +131,15 @@ void PackPlayer(PkPlayerStruct *pPack, int pnum, BOOL manashield)
 	pki = &pPack->SpdList[0];
 	pi = &pPlayer->SpdList[0];
 
-#if VERSION < 105
 	i = MAXBELTITEMS;
 	while (i--) {
-#else
-	for (i = 0; i < MAXBELTITEMS; i++) {
-#endif
 		PackItem(pki, pi);
 		pki++;
 		pi++;
 	}
 
 #ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	pPack->wReflections = pPlayer->wReflections;
 #endif
 	pPack->pDiabloKillLevel = pPlayer->pDiabloKillLevel;
@@ -275,7 +267,7 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	for (i = 0; i <= 36; i++) // Should be MAX_SPELLS-1 but set to 36 to make save games compatible
 		pPlayer->_pSplLvl[i] = pPack->pSplLvl[i];
 	char *p = pPack->pSplLvl2;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	for (i = 37; i < 47; i++)
 #else
 	for (i = 37; i < MAX_SPELLS; i++)
@@ -289,7 +281,7 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pki = &pPack->InvBody[0];
 	pi = &pPlayer->InvBody[0];
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 	i = NUM_INVLOC;
 	while (i--) {
 #else
@@ -303,12 +295,8 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pki = &pPack->InvList[0];
 	pi = &pPlayer->InvList[0];
 
-#if VERSION < 105
 	i = NUM_INV_GRID_ELEM;
 	while (i--) {
-#else
-	for (i = 0; i < NUM_INV_GRID_ELEM; i++) {
-#endif
 		UnPackItem(pki, pi);
 		pki++;
 		pi++;
@@ -325,12 +313,8 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	pki = &pPack->SpdList[0];
 	pi = &pPlayer->SpdList[0];
 
-#if VERSION < 105
 	i = MAXBELTITEMS;
 	while (i--) {
-#else
-	for (i = 0; i < MAXBELTITEMS; i++) {
-#endif
 		UnPackItem(pki, pi);
 		pki++;
 		pi++;
@@ -342,7 +326,7 @@ void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 	}
 
 	CalcPlrInv(pnum, FALSE);
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	pPlayer->wReflections = pPack->wReflections;
 #endif
 	pPlayer->pTownWarps = 0;

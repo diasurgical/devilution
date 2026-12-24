@@ -579,7 +579,7 @@ typedef enum _sfx_id {
 #endif
 	TSFX_COW1,
 	TSFX_COW2,
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	TSFX_COW7,
 	TSFX_COW8,
 #endif
@@ -1298,7 +1298,7 @@ typedef enum _sfx_id {
 	PS_MONK101,
 	PS_MONK102,
 #endif
-#if defined(HELLFIRE) && HELLFIRE_VERSION < 101
+#if HELLFIRE == 100
 	PS_BARD1,
 	PS_BARD2,
 	PS_BARD3,
@@ -2866,7 +2866,7 @@ typedef enum _cmd_id {
 	CMD_DLEVEL_14,
 	CMD_DLEVEL_15,
 	CMD_DLEVEL_16,
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	CMD_DLEVEL_17,
 	CMD_DLEVEL_18,
 	CMD_DLEVEL_19,
@@ -2895,7 +2895,7 @@ typedef enum _cmd_id {
 #ifdef HELLFIRE
 	CMD_REFLECT,
 	CMD_NAKRUL,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	CMD_OPENHIVE,
 	CMD_OPENCRYPT,
 #endif
@@ -3416,7 +3416,7 @@ typedef enum plr_class {
 #ifdef HELLFIRE
 	PC_MONK      = 0x3,
 	PC_BARD      = 0x4,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 	PC_BARBARIAN = 0x5,
 #endif
 #endif

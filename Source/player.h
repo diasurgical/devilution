@@ -36,7 +36,7 @@ PAD_NAMES(player_plr, 0, 0, 0, 9)
 PAD_NAMES(player_plr, 0, 0, 0, b)
 #endif
 #endif
-#if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
+#if VERSION > 100 && VERSION < 105
 extern PlayerStruct *plr;
 #else
 extern PlayerStruct plr[MAX_PLRS];

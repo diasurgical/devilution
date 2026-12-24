@@ -52,7 +52,7 @@ public:
 	{
 		T *node;
 		while ((node = m_link.Next()) != NULL) {
-#if VERSION < 108
+#if !defined(HELLFIRE) && VERSION < 108
 			delete node;
 #else
 			node->Delete(0x0);
@@ -75,7 +75,7 @@ public:
 	void Insert(T *node, InsertPos pos, T *ref)
 	{
 		TLink<T> *reflink;
-#if VERSION < 108
+#if !defined(HELLFIRE) && VERSION < 108
 		TLink<T> *i = GetLinkFromNode(node);
 #else
 		TLink<T> *i = node ? GetLinkFromNode(node) : &m_link;
@@ -108,7 +108,7 @@ public:
 	}
 	T *Remove(T *node)
 	{
-#if VERSION < 108
+#if !defined(HELLFIRE) && VERSION < 108
 		T *next = node->m_Link.Next();
 		delete node;
 #else
@@ -177,7 +177,7 @@ public:
 		Unlink();
 	}
 
-#if VERSION < 108
+#if !defined(HELLFIRE) && VERSION < 108
 	BOOL IsLinked() const
 #else
 	bool IsLinked() const
@@ -189,7 +189,7 @@ public:
 
 	T *Next()
 	{
-#if VERSION < 109
+#if !defined(HELLFIRE) && VERSION < 109
 		if ((ptrdiff_t)m_nextNode > 0)
 			return m_nextNode;
 		return NULL;
@@ -202,7 +202,7 @@ public:
 
 	TLink<T> *NextLink(size_t offset = -1)
 	{
-#if VERSION < 109
+#if !defined(HELLFIRE) && VERSION < 109
 		if ((ptrdiff_t)m_nextNode < 0)
 #else
 		if ((ptrdiff_t)m_nextNode <= 0)

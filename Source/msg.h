@@ -6,7 +6,7 @@
 #ifndef __MSG_H__
 #define __MSG_H__
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define dwRecCount gnRecCount
 #define sbLastCmd SBLastCmd
@@ -47,7 +47,7 @@ void NetSendCmdChItem(BOOL bHiPri, BYTE bLoc);
 void NetSendCmdDelItem(BOOL bHiPri, BYTE bLoc);
 void NetSendCmdDItem(BOOL bHiPri, int ii);
 void NetSendCmdDamage(BOOL bHiPri, BYTE bPlr, DWORD dwDam);
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 void NetSendCmdMonDmg(BOOL bHiPri, WORD bMon, DWORD dwDam);
 #endif
 void NetSendCmdString(int pmask, const char *pszStr);

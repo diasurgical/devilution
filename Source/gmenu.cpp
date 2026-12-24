@@ -203,7 +203,7 @@ static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 
 	w = gmenu_get_lfont(pItem);
 	if (pItem->dwFlags & GMENU_SLIDER) {
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 		int yy = y - 2;
 #endif
 		x = 16 + w / 2 + SCREEN_X;
@@ -213,7 +213,7 @@ static void gmenu_draw_menu_item(TMenuItem *pItem, int y)
 		if (nSteps < 2)
 			nSteps = 2;
 		pos = step * 256 / nSteps;
-#if defined(HELLFIRE) || VERSION < 108
+#if VERSION < 108
 		gmenu_clear_buffer(x + 2 + PANEL_LEFT, y - 12, pos + 13, 28);
 #else
 		gmenu_clear_buffer(x + 2 + PANEL_LEFT, yy - 10, pos + 13, 28); // y - 12
@@ -300,19 +300,6 @@ BOOL gmenu_presskeys(int vkey)
 		return FALSE;
 	assert(sgpCurrItem);
 	switch (vkey) {
-#if defined(HELLFIRE) || VERSION != 105
-	case VK_RETURN:
-		assert(sgpCurrItem);
-		if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
-			PlaySFX(IS_TITLEMOV);
-			sgpCurrItem->fnMenu(TRUE);
-		}
-		break;
-	case VK_ESCAPE:
-		PlaySFX(IS_TITLEMOV);
-		gmenu_set_items(NULL, NULL);
-		break;
-#endif
 	case VK_SPACE:
 		return FALSE;
 	case VK_LEFT:
@@ -327,7 +314,6 @@ BOOL gmenu_presskeys(int vkey)
 	case VK_DOWN:
 		gmenu_up_down(TRUE);
 		break;
-#if !defined(HELLFIRE) && VERSION == 105
 	case VK_RETURN:
 		assert(sgpCurrItem);
 		if ((sgpCurrItem->dwFlags & GMENU_ENABLED) != 0) {
@@ -339,7 +325,6 @@ BOOL gmenu_presskeys(int vkey)
 		PlaySFX(IS_TITLEMOV);
 		gmenu_set_items(NULL, NULL);
 		break;
-#endif
 	}
 	return TRUE;
 }

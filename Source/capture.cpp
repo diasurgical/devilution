@@ -4,7 +4,7 @@
  * Implementation of the screenshot function.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(capture, 0, 0, 3, f)
 #endif
 

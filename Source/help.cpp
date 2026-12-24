@@ -8,7 +8,7 @@
 PAD_NAMES(help, 0, 0, 0, 5)
 #endif
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's names (their place in the .bss order)
 #define help_select_line help_selectLine
 #define unused_help Unused_help
@@ -529,7 +529,7 @@ void DrawHelp()
 				s++;
 			}
 			tempstr[c] = *s;
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION < 105
 			w += fontkern[fontframe[gbFontTransTbl[(BYTE)tempstr[c]]]] + 1;
 #else
 			BYTE tc = gbFontTransTbl[(BYTE)tempstr[c]];

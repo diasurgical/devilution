@@ -12,7 +12,7 @@ extern int bActive;
 extern WNDPROC CurrentProc;
 extern HANDLE ghsMainArchive;
 #ifdef HELLFIRE
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 extern HANDLE hf_bard_ArchiveHandle;
 extern HANDLE hf_Barb_mpqArchive;
 #endif

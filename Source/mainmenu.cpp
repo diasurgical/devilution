@@ -41,7 +41,7 @@ static BOOL mainmenu_init_menu(int type)
 	return success;
 }
 
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 void __stdcall mainmenu_change_name(int arg1, int arg2, int arg3, int arg4, char *name_1, char *name_2)
 {
 	if (UiValidPlayerName(name_2))
@@ -93,12 +93,10 @@ BOOL __stdcall mainmenu_select_hero_dialog(
 
 	pfile_create_player_description(cdesc, cdlen);
 	if (multi) {
-#ifndef HELLFIRE
 		if (mode == 'BNET')
 			*multi = hero_is_created || !plr[myplr].pBattleNet;
 		else
 			*multi = hero_is_created;
-#endif
 	}
 	if (cname && clen)
 		SStrCopy(cname, gszHero, clen);
@@ -109,7 +107,7 @@ BOOL __stdcall mainmenu_select_hero_dialog(
 
 static BOOL mainmenu_single_player()
 {
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 	int dlgresult;
 
 	while (TRUE) {
@@ -131,7 +129,7 @@ static BOOL mainmenu_single_player()
 		        gszHero,
 #ifdef HELLFIRE
 		        &gnDifficulty,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		        UseBardTest,
 		        UseBarbarianTest)) {
 #else
@@ -156,7 +154,7 @@ static BOOL mainmenu_single_player()
 
 static BOOL mainmenu_multi_player()
 {
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 	int dlgresult;
 
 	while (TRUE) {
@@ -173,7 +171,7 @@ static BOOL mainmenu_multi_player()
 		        &dlgresult,
 #ifdef HELLFIRE
 		        gszHero,
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		        UseBardTest,
 		        UseBarbarianTest)) {
 #else
@@ -239,9 +237,7 @@ void mainmenu_loop()
 #endif
 		case MAINMENU_REPLAY_INTRO:
 #ifdef SPAWN
-#ifndef HELLFIRE
 			done = FALSE;
-#endif
 #else
 			if (bActive)
 				mainmenu_play_intro();

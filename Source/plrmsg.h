@@ -8,7 +8,7 @@
 
 void plrmsg_delay(BOOL delay);
 char *ErrorPlrMsg(const char *pszMsg);
-#if !defined(HELLFIRE) && VERSION == 105
+#if VERSION == 105
 void __cdecl EventPlrMsg(const char *pszFmt, ...);
 #else
 size_t __cdecl EventPlrMsg(const char *pszFmt, ...);

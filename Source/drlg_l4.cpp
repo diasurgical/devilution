@@ -4,7 +4,7 @@
  * Implementation of the hell level generation algorithms.
  */
 #include "all.h"
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 PAD_NAMES(drlg_l4, 0, 0, 0, 7)
 #elif !defined(SPAWN) && VERSION == 100
 PAD_NAMES(drlg_l4, 0, 0, 0, b)

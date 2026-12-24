@@ -66,7 +66,7 @@ BOOLEAN UseTheoQuest = 0;
 BOOLEAN UseCowFarmer = 0;
 BOOLEAN UseNestArt = 0;
 BOOLEAN UseBardTest = 0;
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 BOOLEAN UseBarbarianTest = 0;
 #endif
 BOOLEAN UseMultiTest = 0;
@@ -210,7 +210,7 @@ static void diablo_parse_flags(char *args)
 			args += strlen(mt);
 			continue;
 		}
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 		char bb[] = "Barbariantest";
 		if (_strnicmp(bb, args, strlen(bb)) == 0) {
 			UseBarbarianTest = TRUE;
@@ -553,7 +553,7 @@ static void run_game_loop(unsigned int uMsg)
 #endif
 		multi_process_network_packets();
 		game_loop(gbGameLoopStartup);
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 		msgcmd_send_chat();
 #endif
 		gbGameLoopStartup = FALSE;
@@ -597,7 +597,7 @@ BOOL StartGame(BOOL bNewGame, BOOL bSinglePlayer)
 
 	while (1) {
 		fExitProgram = FALSE;
-#if !defined(HELLFIRE) && VERSION >= 105
+#if VERSION >= 105
 		gbLoadGame = FALSE;
 #endif
 
@@ -626,7 +626,7 @@ BOOL StartGame(BOOL bNewGame, BOOL bSinglePlayer)
 		}
 		run_game_loop(uMsg);
 		NetClose();
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 		if (gbMaxPlayers == 1)
 			break;
 #else
@@ -658,7 +658,7 @@ static void diablo_init_screen()
 	ClrDiabloMsg();
 }
 
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 static const char szCrashLog[] = "c:\\diablo__.err";
 
 static void diablo_write_crash_log(PEXCEPTION_POINTERS pExc)
@@ -690,7 +690,7 @@ static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 	diablo_write_crash_log(pExc);
 	return EXCEPTION_CONTINUE_SEARCH;
 }
-#elif defined(HELLFIRE) || VERSION < 105
+#elif VERSION < 105
 static LPTOP_LEVEL_EXCEPTION_FILTER sgpPrevExceptionFilter;
 
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
@@ -736,10 +736,8 @@ static BOOL diablo_find_window(LPCSTR lpClassName)
 	return TRUE;
 }
 
-#if defined(HELLFIRE) || VERSION > 102
-#if !defined(HELLFIRE) && VERSION < 105
+#if VERSION > 102
 __inline
-#endif
 static void diablo_reload_process(HINSTANCE hInstance)
 {
 	DWORD dwSize;
@@ -854,7 +852,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 {
 	HINSTANCE hInst;
 	DWORD nData;
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	char szFileName[MAX_PATH];
 #endif
 	BOOL bNoEvent;
@@ -865,13 +863,13 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 
 	hInst = hInstance;
 #ifndef DEBUGGER
-#if defined(HELLFIRE) || VERSION > 102
+#if VERSION > 102
 	diablo_reload_process(hInstance);
 #endif
 #endif
 	ghInst = hInst;
 
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 	if (RestrictedTest())
 		ErrOkDlg(IDD_DIALOG10, 0, SRC_DIR "DIABLO.CPP", 877);
 	if (ReadOnlyTest()) {
@@ -882,15 +880,15 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 #endif
 
 	ShowCursor(FALSE);
-#if defined(HELLFIRE) || VERSION > 100
+#if VERSION > 100
 	srand(GetTickCount());
 	InitHash();
 #endif
-#if defined(HELLFIRE) || VERSION < 105
-#if defined(HELLFIRE) || VERSION > 100
+#if VERSION < 105
+#if VERSION > 100
 	alloc_plr();
 #endif
-#if !defined(HELLFIRE) && VERSION < 103
+#if VERSION < 103
 	DeleteFile(szCrashLog);
 	SetUnhandledExceptionFilter(diablo_TopLevelExceptionFilter);
 #else
@@ -1189,7 +1187,7 @@ static void RightMouseDown()
 		} else if (stextflag == STORE_NONE) {
 			if (spselflag) {
 				SetSpell();
-#if defined(HELLFIRE) || VERSION < 107
+#if VERSION < 107
 			} else if ((!sbookflag || MouseX <= RIGHT_PANEL) && (MouseY >= SPANEL_HEIGHT || (!TryIconCurs() && (pcursinvitem == -1 || !UseInvItem(myplr, pcursinvitem))))) {
 #else
 			} else if (MouseY >= SPANEL_HEIGHT
@@ -1563,7 +1561,7 @@ static void PressChar(WPARAM vkey)
 		if (stextflag == STORE_NONE) {
 			sbookflag = FALSE;
 			invflag = !invflag;
-#if !defined(HELLFIRE) && VERSION < 107
+#if VERSION < 107
 			if (dropGoldFlag) {
 				dropGoldFlag = FALSE;
 				dropGoldValue = 0;
@@ -1627,7 +1625,7 @@ static void PressChar(WPARAM vkey)
 	case 'b':
 		if (stextflag == STORE_NONE) {
 			invflag = FALSE;
-#if !defined(HELLFIRE) && VERSION < 107
+#if VERSION < 107
 			if (dropGoldFlag) {
 				dropGoldFlag = FALSE;
 				dropGoldValue = 0;
@@ -2497,7 +2495,7 @@ void diablo_color_cyc_logic()
 	tc = GetTickCount();
 	if (tc - color_cycle_timer >= 50) {
 		color_cycle_timer = tc;
-#if !defined(HELLFIRE) && VERSION >= 108
+#if VERSION >= 108
 		if (!palette_get_color_cycling())
 			return;
 #endif
@@ -2516,7 +2514,7 @@ void diablo_color_cyc_logic()
 	}
 }
 
-#if defined(HELLFIRE) || (VERSION > 100 && VERSION < 105)
+#if VERSION > 100 && VERSION < 105
 static PlayerStruct *get_plr_mem(PlayerStruct *p)
 {
 	void *r;

@@ -24,10 +24,16 @@ VC5_DIR ?= $(HOME)/DevStudio_5.10/VC
 # SHAREDIDE/BIN in bin), for Hellfire 1.00
 VC50_DIR ?= $(HOME)/DevStudio_5.00/VC
 
-# Hellfire version (with HELLFIRE=1): 100 or 101 (the default)
-HELLFIRE_VERSION ?= 101
+# Hellfire: HELLFIRE=100 or 101 (HELLFIRE=1 is 101). Hellfire forked from 1.04: the source sees VERSION=104
+# and HELLFIRE, and VERSION below is ignored.
+ifeq ($(HELLFIRE),1)
+	override HELLFIRE := 101
+endif
+ifneq ($(filter-out 100 101,$(HELLFIRE)),)
+$(error HELLFIRE is the Hellfire release: 100 or 101)
+endif
 
-ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
+ifeq ($(HELLFIRE),100)
 	VC5_BIN_DIR = $(VC50_DIR)/bin
 	VC5_INC_DIR = $(VC50_DIR)/include
 	VC5_LIB_DIR = $(VC50_DIR)/lib
@@ -72,11 +78,11 @@ endif
 # (VERSION=109 to the compiler for both); they differ in build inputs: dsound.h, the version
 # resource and the link time.
 VERSION ?= 109b
-C_VERSION = $(patsubst 109b,109,$(VERSION))
+C_VERSION = $(if $(HELLFIRE),104,$(patsubst 109b,109,$(VERSION)))
 
 # Hellfire 1.01, Diablo 1.05 and 1.07 were built with VC5 SP3 alone (CL, C1XX and C2 11.00.7303, LINK 5.10),
 # Hellfire 1.00 with VC5 RTM (11.00.7022, LINK 5.00; VC5_BIN_DIR above)
-ifeq ($(HELLFIRE),1)
+ifneq ($(HELLFIRE),)
 	VC5_BUILD = 1
 endif
 ifeq ($(VERSION),105)
@@ -90,9 +96,9 @@ ifneq ($(filter 100 102 103 104,$(VERSION)),)
 	VC42_BUILD = 1
 endif
 
-ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
+ifeq ($(HELLFIRE),100)
 	UI_LIB = DiabloUI/hellfrui100.lib
-else ifeq ($(HELLFIRE),1)
+else ifeq ($(HELLFIRE),101)
 	UI_LIB = vc42lib/hellfire/hellfrui.lib
 else ifeq ($(VC42_BUILD),1)
 	UI_LIB = vc42lib/$(C_VERSION)/diabloui.lib
@@ -158,7 +164,7 @@ LINKFLAGS=/nologo /subsystem:windows /machine:I386 /incremental:no
 # (the import hints differ), 1.07's and 1.08's too, and 1.00-1.04's are VC4.2's (its LINK can't read the newer format), so
 # they ignore SDK_LIB_DIR.
 ifneq ($(SDK_LIB_DIR),)
-ifeq ($(filter 1 107 108,$(HELLFIRE) $(VC42_BUILD) $(VERSION)),)
+ifeq ($(HELLFIRE)$(filter 1 107 108,$(VC42_BUILD) $(VERSION)),)
 	LINKFLAGS += /LIBPATH:$(SDK_LIB_DIR)
 endif
 endif
@@ -184,7 +190,7 @@ ifeq ($(VERSION)$(HELLFIRE),107)
 endif
 
 ifeq ($(VERSION),108)
-ifneq ($(HELLFIRE),1)
+ifeq ($(HELLFIRE),)
 # Diablo 1.08: the same VC5 SP3 front end, but VC6 SP3's back end (c2.dll 12.00.8447, Rich header:
 # Utc12_C b8447 x72). The SP3 disc has it as os/system/msvcep.dll; kept next to the Processor Pack's
 # c2.dll as C2_8447.DLL.
@@ -193,8 +199,8 @@ ifneq ($(HELLFIRE),1)
 endif
 endif
 
-ifeq ($(HELLFIRE),1)
-	CFLAGS += /D "HELLFIRE" /D "HELLFIRE_VERSION=$(HELLFIRE_VERSION)"
+ifneq ($(HELLFIRE),)
+	CFLAGS += /D "HELLFIRE=$(HELLFIRE)"
 endif
 
 ifeq ($(SPAWN),1)
@@ -214,7 +220,7 @@ endif
 endif
 
 ifeq ($(MAKE_BUILD),pdb)
-ifeq ($(HELLFIRE),1)
+ifneq ($(HELLFIRE),)
 	VC_LINK = $(VC5_LINK)
 	LINKFLAGS += /pdb:"hellfire.pdb" /LIBPATH:$(VC5_LIB_DIR) /debug
 else ifeq ($(VC42_BUILD),1)
@@ -286,11 +292,11 @@ endif
 # 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
 # directory, one second earlier in 1.00, the same time in 1.04 (tools/rsrc_stamp.py).
 ifneq ($(PE_TIMESTAMP),)
-ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1101)
+ifeq ($(HELLFIRE),101)
 STAMP = \213\301\303\064
-else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
+else ifeq ($(HELLFIRE),100)
 STAMP = \113\240\153\064
-else ifeq ($(HELLFIRE),1)
+else ifneq ($(HELLFIRE),)
 else ifeq ($(VERSION)$(SPAWN),109b)
 STAMP = \000\254\005\073
 else ifeq ($(VERSION)$(SPAWN),109b1)
@@ -327,7 +333,7 @@ debug: Diablo.exe
 
 # Hellfire's project had no logging.cpp, msgcmd.cpp or restrict.cpp: linking their (empty) objects puts three
 # objects more in the Rich header than retail Hellfire 1.01 has
-ifeq ($(HELLFIRE),1)
+ifneq ($(HELLFIRE),)
 NO_SRC = Source/logging.cpp Source/msgcmd.cpp Source/restrict.cpp
 else ifeq ($(VERSION),107)
 # 1.07 has no restrict.obj either
@@ -364,10 +370,10 @@ else ifneq ($(filter $(VERSION)$(SPAWN),103 104),)
 STORM_LIB = vc42lib/$(C_VERSION)/storml.lib
 else ifeq ($(VC42_BUILD),1)
 STORM_LIB = vc42lib/$(C_VERSION)/storm.lib
-else ifeq ($(HELLFIRE)$(HELLFIRE_VERSION),1100)
+else ifeq ($(HELLFIRE),100)
 # LINK 5.00 can't either (nor VC6's objects): Hellfire 1.00 gets one built with VC5 RTM
 STORM_LIB = vc50lib/storm.lib
-else ifeq ($(HELLFIRE),1)
+else ifneq ($(HELLFIRE),)
 # Hellfire imports storm.dll in lower case
 STORM_LIB = vc42lib/hellfire/storm.lib
 else ifeq ($(VERSION),107)
@@ -380,7 +386,7 @@ STORM_LIB = 3rdParty/Storm/storm.lib
 endif
 
 SYS_LIBS = libcmt.lib kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib version.lib
-ifeq ($(HELLFIRE),1)
+ifneq ($(HELLFIRE),)
 # Hellfire links the objects in name order (render.obj among them) and its own libraries after the system
 # ones: that order gives retail's import directory and puts Storm's thunks last. The resources come first
 # (the Rich header lists Cvtres before Cvtomf).
@@ -612,7 +618,7 @@ else ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),105)
 else
 	$(CL) $(CFLAGS) /FoSource/ $(CC_SRC)
 endif
-ifneq ($(HELLFIRE),1)
+ifeq ($(HELLFIRE),)
 # 1.09b: appfat.obj was compiled with Diablo.pch already present (its static initialiser comes first)
 	$(CL) $(CFLAGS) $(LOADSAVE_FLAGS) /FoSource/ Source/appfat.cpp
 # 1.09b: loadsave.obj has no function-level linking: /O1 without /Gy (its identical WLoad/ILoad were not folded)
@@ -627,15 +633,15 @@ endif
 Source/render.obj: Source/render.cpp tools/render_asm.py
 	$(CL) $(CFLAGS) /FA /FaSource/render_cl.asm /FoSource/render_cl.obj Source/render.cpp
 	$(CL) $(CFLAGS) /FAc /FaSource/render_cl.cod /FoSource/render_cl.obj Source/render.cpp
-	$(PYTHON) tools/render_asm.py Source/render_cl.asm Source/render_cl.cod Source/render_ml.asm$(if $(filter 1,$(HELLFIRE)), --hellfire)
+	$(PYTHON) tools/render_asm.py Source/render_cl.asm Source/render_cl.cod Source/render_ml.asm$(if $(HELLFIRE), --hellfire)
 	$(ML) /nologo /c /FoSource/render.obj Source/render_ml.asm
 
 %.obj: %.cpp
 	$(CL) $(CFLAGS) /Fo$@ $<
 
-ifeq ($(HELLFIRE),1)
+ifneq ($(HELLFIRE),)
 diablo.res: Hellfire.rc
-	$(RC) /i $(RC_INC_DIR) /d "HELLFIRE_VERSION=$(HELLFIRE_VERSION)" /l 0x409 /fo $@ $<
+	$(RC) /i $(RC_INC_DIR) /d "HELLFIRE=$(HELLFIRE)" /l 0x409 /fo $@ $<
 else
 diablo.res: Diablo.rc
 	$(RC) /i $(RC_INC_DIR) /d "VERSION_$(VERSION)" /d "VERSION=$(C_VERSION)" /l 0x409 /fo $@ $<

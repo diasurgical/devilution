@@ -6,7 +6,7 @@
 #ifndef __NTHREAD_H__
 #define __NTHREAD_H__
 
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 // 1.00's name (its place in the .bss order)
 #define player_state gnPlayer_state
 extern int player_state[MAX_PLRS];

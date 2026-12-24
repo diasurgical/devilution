@@ -4,11 +4,17 @@
  * Global definitions and Macros.
  */
 
+// VERSION: the Diablo release, 100-109. HELLFIRE: the Hellfire release, 100 or 101; Hellfire forked from 1.04,
+// so it builds with VERSION 104 and only HELLFIRE marks where it differs.
+#if defined(HELLFIRE) && HELLFIRE < 100
+#error HELLFIRE is the Hellfire release: 100 or 101
+#endif
 #ifndef VERSION
+#ifdef HELLFIRE
+#define VERSION 104
+#else
 #define VERSION 109
 #endif
-#if defined(HELLFIRE) && !defined(HELLFIRE_VERSION)
-#define HELLFIRE_VERSION		101
 #endif
 
 #ifdef HELLFIRE
@@ -22,13 +28,13 @@
 #endif
 
 // 1.00-1.04 left most globals uninitialized, later versions zero them explicitly
-#if VERSION < 105
+#if !defined(HELLFIRE) && VERSION < 105
 #define ZERO
 #else
 #define ZERO = { 0 }
 #endif
 
-#if defined(HELLFIRE) && HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 #define HFAND &&
 #else
 #define HFAND &
@@ -48,7 +54,7 @@
 #define LEVEL_INT				int
 #endif
 
-#if defined(HELLFIRE) || VERSION < 105
+#if VERSION < 105
 #define DERROR					GetLastError
 #else
 #define DERROR					SErrGetLastError
@@ -101,7 +107,7 @@
 #define MAXPORTAL				4
 #ifdef HELLFIRE
 #define MAXQUESTS				24
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 #define MAXMULTIQUESTS			10
 #else
 #define MAXMULTIQUESTS			9
@@ -142,25 +148,25 @@
 // todo: enums
 #ifdef HELLFIRE
 #define NUMLEVELS				25
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 #define BOY_MAX_VALUE			200000
 #else
 #define BOY_MAX_VALUE			90000
 #endif
 #define WITCH_ITEMS				25
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 #define WITCH_MAX_VALUE			200000
 #else
 #define WITCH_MAX_VALUE			140000
 #endif
 #define SMITH_ITEMS				25
 #define SMITH_PREMIUM_ITEMS		15
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 #define SMITH_MAX_VALUE			200000
 #else
 #define SMITH_MAX_VALUE			140000
 #endif
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 #define SMITH_MAX_PREMIUM_VALUE 200000
 #else
 #define SMITH_MAX_PREMIUM_VALUE 140000
@@ -207,7 +213,7 @@
 #define SRC_DIR					"C:\\DIABLO\\retail\\"
 #elif VERSION == 103
 #define SRC_DIR					"C:\\diablo\\retail\\"
-#elif VERSION < 105
+#elif !defined(HELLFIRE) && VERSION < 105
 #define SRC_DIR					"C:\\DIABLO\\"
 #elif VERSION == 105
 #define SRC_DIR					"D:\\Diablo\\Source\\"
@@ -365,7 +371,7 @@ typedef void (*_PVFV)(void);
 
 #if (_MSC_VER == 1200)
 #define __FINLINE __forceinline
-#elif !defined(HELLFIRE) && VERSION == 105
+#elif VERSION == 105
 #define __FINLINE __inline
 #else
 #define __FINLINE

@@ -276,7 +276,7 @@ SPEECH_TEXT(TEXT_JERSEY5, "What are you wasting time for?  Go get my suit!  And 
 SPEECH_TEXT(TEXT_JERSEY6, "Hey, have you got my suit there?  Quick, pass it over!  These ears itch like you wouldn't believe!|")
 SPEECH_TEXT(TEXT_JERSEY7, "No no no no!  This is my GRAY suit!  It's for evening wear!  Formal occasions!  I can't wear THIS.  What are you, some kind of weirdo?  I need the BROWN suit.|")
 SPEECH_TEXT(TEXT_JERSEY8, "Ahh, that's MUCH better.  Whew!  At last, some dignity!  Are my antlers on straight?  Good.  Look, thanks a lot for helping me out.  Here, take this as a gift; and, you know... a little fashion tip... you could use a little... you could use a new... yknowwhatImean?  The whole adventurer motif is just so... retro.  Just a word of advice, eh?  Ciao.|")
-#if HELLFIRE_VERSION >= 101
+#if HELLFIRE >= 101
 SPEECH_TEXT(TEXT_JERSEY9, "Look.  I'm a cow.  And you, you're monster bait. Get some experience under your belt!  We'll talk...|")
 SPEECH_TEXT(TEXT_JERSEY10, "Me, I'm a self-made cow.  Make something of yourself, and... then we'll talk.|")
 SPEECH_TEXT(TEXT_JERSEY11, "I don't have to explain myself to every tourist that walks by!  Don't you have some monsters to kill?  Maybe we'll talk later.  If you live...|")
