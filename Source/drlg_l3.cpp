@@ -1061,11 +1061,7 @@ PAD_NAMES(drlg_l3_DRLG_L3FillStraights, 0, 0, 5, 1)
 #endif
 static void DRLG_L3FillStraights()
 {
-#if VERSION == 100
 	int xc, yc, ys, rv, xs, j, unused1, unused2, k, i;
-#else
-	int xc, yc, ys, rv, xs, j, k, i;
-#endif
 
 	for (j = 0; j < DMAXY - 1; j++) {
 		xs = 0;

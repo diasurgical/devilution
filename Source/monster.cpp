@@ -2998,7 +2998,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 #endif
 		return;
 	}
-#if VERSION != 100
+#if VERSION >= 104
 	if (monster[i].MType->mtype == MT_YZOMBIE && pnum == myplr) {
 		ms_num = -1;
 		cur_ms_num = -1;
@@ -3054,7 +3054,7 @@ void M_TryH2HHit(int i, int pnum, int Hit, int MinDam, int MaxDam)
 		plr[pnum]._pHitPoints -= dam;
 		plr[pnum]._pHPBase -= dam;
 	}
-#if VERSION == 100
+#if VERSION < 104
 	if (monster[i].MType->mtype == MT_YZOMBIE && pnum == myplr) {
 		if (plr[pnum]._pMaxHP > 64) {
 			plr[pnum]._pMaxHP -= 64;
