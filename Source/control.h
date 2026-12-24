@@ -21,7 +21,7 @@ extern char tempstr[256];
 extern BOOLEAN sgbPlrTalkTbl[MAX_PLRS];
 extern int pSplType;
 extern int tspin;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_initialDropGoldIndex, 0, 0, 0, 2)
 #endif
 extern int initialDropGoldIndex;
@@ -87,7 +87,7 @@ BOOL control_presskeys(int vkey);
 
 /* rdata */
 extern const BYTE fontframe[128];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_fontkern, 0, 0, 1, e)
 #endif
 extern const BYTE fontkern[68];

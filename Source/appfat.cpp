@@ -707,7 +707,7 @@ static BOOL CALLBACK FuncDlg(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(appfat_ErrDlg, 0, 0, 0, 1)
 #endif
 /**

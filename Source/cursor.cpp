@@ -220,7 +220,7 @@ void CheckRportal()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(cursor_CheckCursMove, 0, 0, 4, 4)
 #endif
 void CheckCursMove()

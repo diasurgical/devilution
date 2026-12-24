@@ -10,7 +10,7 @@ extern int nLVal;
 extern int nBuffWTbl[1024];
 extern BYTE *glClipY;
 extern DWORD gdwPNum;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(scrollrt_gbPartialTrans, 0, 0, 0, 5)
 #endif
 extern char gbPartialTrans;

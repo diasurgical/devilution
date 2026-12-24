@@ -4,7 +4,7 @@
  * Implementation of the in-game help text.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(help, 0, 0, 0, 5)
 #endif
 
@@ -462,7 +462,7 @@ const char gszHelpText[] = {
 #endif
 };
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(help_InitHelp, 0, 0, 1, 0)
 #endif
 void InitHelp()
@@ -492,7 +492,7 @@ static void DrawHelpLine(int x, int y, char *text, char color)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(help_DrawHelp, 0, 0, 1, 4)
 #endif
 void DrawHelp()

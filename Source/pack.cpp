@@ -7,7 +7,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if HELLFIRE >= 101
 PAD_NAMES(pack, 0, 3, 4, e)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(pack, 0, 0, 0, 1)
 #endif
 
@@ -45,7 +45,7 @@ static
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(pack_PackPlayer, 0, 0, 0, 5)
 #endif
 #if VERSION < 107
@@ -217,7 +217,7 @@ void VerifyGoldSeeds(PlayerStruct *pPlayer)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(pack_UnPackPlayer, 0, 0, 0, 8)
 #endif
 void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)

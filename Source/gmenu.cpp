@@ -15,7 +15,7 @@ int sgdwlogoanimtick;
 BYTE logoanim_frame;
 #endif
 static BYTE *sgpBarCels;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 // Declaration order controls which pointer VC4.2 loads first in gmenu_up_down.
 static TMenuItem *sgpCurrItem;
 static TMenuItem *sgpMenu;
@@ -53,7 +53,7 @@ const BYTE lfontkern[] = {
 };
 void (*sgfnMenuUpdateFcn)(TMenuItem *);
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gmenu_gmenu_print_text, 0, 0, 1, 5)
 #endif
 static void gmenu_print_text(int x, int y, const char *pszStr)
@@ -70,7 +70,7 @@ static void gmenu_print_text(int x, int y, const char *pszStr)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 1, b)
 #endif
 void gmenu_draw_pause()

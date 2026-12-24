@@ -10,7 +10,7 @@ PAD_NAMES(items, 0, 0, 1, 4)
 PAD_NAMES(items, 0, 0, 1, 5)
 #elif VERSION == 107
 PAD_NAMES(items, 0, 2, 3, 8)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(items, 0, 0, 0, 2)
 #endif
 #ifdef __cplusplus

@@ -7,7 +7,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(wave_WGetFileArchive, 0, 0, 0, 3)
 #endif
 static void WGetFileArchive(HANDLE hsFile, DWORD *retries, const char *FileName)

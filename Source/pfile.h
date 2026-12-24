@@ -6,7 +6,7 @@
 #ifndef __PFILE_H__
 #define __PFILE_H__
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(pfile_gbValidSaveFile, 0, 0, 1, 0)
 #endif
 extern BOOL gbValidSaveFile;

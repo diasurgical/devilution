@@ -4,7 +4,7 @@
  * Implementation of functionality for calculating X-SHA-1 (a flawed implementation of SHA-1).
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(sha, 0, 0, 0, 1)
 #endif
 
@@ -16,7 +16,7 @@ PAD_NAMES(sha, 0, 0, 0, 1)
 
 SHA1Context sgSHA1[3] ZERO;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(sha_SHA1Init, 0, 1, b, 5)
 #endif
 static void SHA1Init(SHA1Context *context)

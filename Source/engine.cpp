@@ -81,7 +81,7 @@ __FINLINE int CelGetFrameSize(BYTE *pCelBuff, int nCel)
 	return SwapLE32(pFrameTable[nCel + 1]) - SwapLE32(pFrameTable[nCel]);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_CelBlit, 0, 0, 1, a)
 #endif
 /**
@@ -324,7 +324,7 @@ void CelClippedDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int Ce
 	    nWidth);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_CelClippedBlit, 0, 0, 9, 7)
 #endif
 /**
@@ -832,7 +832,7 @@ void CelClippedDrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 		CelBlit(pDecodeTo, pRLEBytes, nDataSize, nWidth);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_CelClippedBlitLightTrans, 0, 0, 0, c)
 #endif
 /**
@@ -1194,7 +1194,7 @@ void CelClippedDrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, in
 	    nWidth);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_CelClippedBlitSafe, 0, 0, 0, 9)
 #endif
 /**
@@ -2434,7 +2434,7 @@ void engine_draw_pixel(int sx, int sy)
 /** Macro used in DrawLine() */
 #define GG_ABSOLUTE(I, J, K) (((I) - (J)) * ((K) = (((I) - (J)) < 0 ? -1 : 1)))
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_DrawLine, 0, 1, 2, 1)
 #endif
 /**
@@ -3988,7 +3988,7 @@ void Cl2Draw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSkip, 
 	    nWidth);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_Cl2DrawOutline, 0, 0, 0, d)
 #endif
 /**
@@ -4060,7 +4060,7 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 	    col);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_Cl2DrawLightTbl, 0, 0, 9, a)
 #endif
 /**
@@ -4128,7 +4128,7 @@ void Cl2DrawLightTbl(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int C
 	    &pLightTbl[idx]);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_Cl2DrawLight, 0, 1, 3, 1)
 #endif
 /**
@@ -4246,7 +4246,7 @@ void Cl2DrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSk
 	    nWidth);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(engine_Cl2DrawOutlineSafe, 0, 0, 0, 9)
 #endif
 /**

@@ -107,7 +107,7 @@ static void LoadPortal(int i)
 	tbuff += sizeof(*portal);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(loadsave_LoadGame, 0, 0, 5, d)
 #endif
 /**
@@ -560,7 +560,7 @@ void SaveGame()
 	pfile_write_hero();
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(loadsave_SaveLevel, 0, 0, 4, 8)
 #endif
 void SaveLevel()
@@ -661,7 +661,7 @@ void SaveLevel()
 		plr[myplr]._pSLvlVisited[setlvlnum] = TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(loadsave_LoadLevel, 0, 0, 0, 1)
 #endif
 void LoadLevel()

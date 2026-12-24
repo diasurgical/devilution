@@ -4,7 +4,7 @@
  * Implementation of the caves level generation algorithms.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3, 0, 0, 0, 2)
 #endif
 
@@ -844,7 +844,7 @@ const BYTE HivePattern42[] = {
 };
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_InitL3Dungeon, 0, 0, 1, 9)
 #endif
 static void InitL3Dungeon()
@@ -905,7 +905,7 @@ static BOOL DRLG_L3FillRoom(int x1, int y1, int x2, int y2)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3CreateBlock, 0, 0, 4, 9)
 #endif
 static void DRLG_L3CreateBlock(int x, int y, int obs, int dir)
@@ -1056,12 +1056,12 @@ static void DRLG_L3FillSingles()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3FillStraights, 0, 0, 5, 1)
 #endif
 static void DRLG_L3FillStraights()
 {
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 	int xc, yc, ys, rv, xs, j, unused1, unused2, k, i;
 #else
 	int xc, yc, ys, rv, xs, j, k, i;
@@ -1145,7 +1145,7 @@ static void DRLG_L3FillStraights()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3Edges, 0, 0, 2, 8)
 #endif
 static void DRLG_L3Edges()
@@ -1207,7 +1207,7 @@ static void DRLG_L3MakeMegas()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3River, 0, 0, 0, b)
 #endif
 static void DRLG_L3River()
@@ -1460,7 +1460,7 @@ static void DRLG_L3River()
 
 static BOOL DRLG_L3Spawn(int x, int y, int *totarea);
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3SpawnEdge, 0, 0, 5, 0)
 #endif
 static BOOL DRLG_L3SpawnEdge(int x, int y, int *totarea)
@@ -1736,7 +1736,7 @@ static BOOL DRLG_L3PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx,
 	return FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3PlaceRndSet, 0, 0, 0, 1)
 #endif
 static void DRLG_L3PlaceRndSet(const BYTE *miniset, int rndper)
@@ -1856,7 +1856,7 @@ static BOOLEAN drlg_l3_hive_rnd_piece(const BYTE *miniset, int rndper)
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_WoodVertU, 0, 3, a, 2)
 #endif
 static BOOL WoodVertU(int i, int y)
@@ -2331,7 +2331,7 @@ void FixL3HallofHeroes()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3LockRec, 0, 0, 0, 3)
 #endif
 void DRLG_L3LockRec(int x, int y)
@@ -2348,7 +2348,7 @@ void DRLG_L3LockRec(int x, int y)
 	DRLG_L3LockRec(x + 1, y);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3Lockout, 0, 0, 0, e)
 #endif
 BOOL DRLG_L3Lockout()
@@ -2375,7 +2375,7 @@ BOOL DRLG_L3Lockout()
 	return t == lockoutcnt;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_DRLG_L3, 0, 0, 0, f)
 #endif
 static void DRLG_L3(int entry)
@@ -2779,7 +2779,7 @@ static void DRLG_L3Pass3()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_CreateL3Dungeon, 0, 0, 0, b)
 #endif
 void CreateL3Dungeon(DWORD rseed, int entry)
@@ -2890,7 +2890,7 @@ void LoadL3Dungeon(const char *sFileName, int vx, int vy)
 	mem_free_dbg(pLevelMap);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l3_LoadPreL3Dungeon, 0, 0, 0, 3)
 #endif
 void LoadPreL3Dungeon(const char *sFileName, int vx, int vy)

@@ -17,7 +17,7 @@ char sgszTblSig[128] = "REGISTRATION_TABLE";
  * screen, as needed for efficient rendering in fullscreen mode.
  */
 BOOL fullscreen = TRUE;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(diablo_ghMainWnd, 0, 0, 1, a)
 #endif
 HWND ghMainWnd;
@@ -135,7 +135,7 @@ int MouseY;
 
 /* rdata */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(diablo_diablo_parse_flags, 0, 0, 0, 2)
 #endif
 static void diablo_parse_flags(char *args)
@@ -681,7 +681,7 @@ static void diablo_write_crash_log(PEXCEPTION_POINTERS pExc)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(diablo_diablo_TopLevelExceptionFilter, 0, 0, 0, 7)
 #endif
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
@@ -1814,7 +1814,7 @@ static void PressChar(WPARAM vkey)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(diablo_DisableInputWndProc, 0, 0, 1, 9)
 #endif
 LRESULT CALLBACK DisableInputWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)

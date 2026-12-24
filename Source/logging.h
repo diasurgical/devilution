@@ -6,7 +6,7 @@
 #ifndef __LOGGING_H__
 #define __LOGGING_H__
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_MISSILES
 PAD_NAMES(logging_FileName, 0, 0, 0, d)
 #else

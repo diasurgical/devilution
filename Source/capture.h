@@ -7,7 +7,7 @@
 #define __CAPTURE_H__
 
 void CaptureScreen();
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 // For DoPanBtn
 extern int MouseX;
 #endif

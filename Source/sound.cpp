@@ -7,7 +7,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if HELLFIRE >= 101
 PAD_NAMES(sound, 0, 0, 4, 7)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(sound, 0, 0, 0, 1)
 #endif
 
@@ -92,7 +92,7 @@ char unk_volume[4][2] = {
 
 /* data */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(sound_snd_update, 0, 0, 1, 0)
 #endif
 void snd_update(BOOL bStopAll)
@@ -295,7 +295,7 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 	pSnd->start_tc = tc;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(sound_sound_CreateSoundBuffer, 0, 0, 0, 4)
 #endif
 static void sound_CreateSoundBuffer(TSnd *sound_file)

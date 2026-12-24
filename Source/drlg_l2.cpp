@@ -7,7 +7,7 @@
 int zzdrlg_l2_pre_0(int);
 #endif
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l2, 0, 0, 1, c)
 #endif
 
@@ -1863,7 +1863,7 @@ void InitDungeon()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l2_DRLG_LoadL2SP, 0, 0, 0, 2)
 #endif
 static void DRLG_LoadL2SP()
@@ -2478,7 +2478,7 @@ static void DL2_DrawRoom(int x1, int y1, int x2, int y2)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l2_DL2_KnockWalls, 0, 0, d, 9)
 #endif
 static void DL2_KnockWalls(int x1, int y1, int x2, int y2)
@@ -2976,7 +2976,7 @@ static void DRLG_L2Pass3()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l2_DRLG_L2FTVR, 0, 0, 0, 9)
 #endif
 static void DRLG_L2FTVR(int i, int j, int x, int y, int d)
@@ -3174,7 +3174,7 @@ void L2LockoutFix()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l2_L2DoorFix, 0, 0, 1, 8)
 #endif
 void L2DoorFix()
@@ -3408,7 +3408,7 @@ static void DRLG_InitL2Vals()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l2_LoadL2Dungeon, 0, 0, 4, 4)
 #endif
 void LoadL2Dungeon(const char *sFileName, int vx, int vy)

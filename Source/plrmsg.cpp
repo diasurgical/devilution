@@ -4,7 +4,7 @@
  * Implementation of functionality for printing the ingame chat messages.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(plrmsg, 0, 0, 0, 2)
 #endif
 

@@ -4,7 +4,7 @@
  * Implementation of functionality for rendering the town, towners and calling other render routines.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(town, 0, 0, 0, 1)
 #endif
 

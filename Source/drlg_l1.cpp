@@ -4,7 +4,7 @@
  * Implementation of the cathedral level generation algorithms.
  */
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l1, 0, 0, 0, 2)
 #endif
 
@@ -521,7 +521,7 @@ BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13
 /** Contains the contents of the single player quest DUN file. */
 BYTE *L5pDunBuf ZERO;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l1_DRLG_PlaceDoor, 0, 0, 0, 8)
 #endif
 static void DRLG_PlaceDoor(int x, int y)
@@ -2112,7 +2112,7 @@ static void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l1_DRLG_L5Subs, 0, 0, 1, 5)
 #endif
 static void DRLG_L5Subs()
@@ -2185,7 +2185,7 @@ static void DRLG_L5SetRoom(int rx1, int ry1)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l1_L5FillChambers, 0, 0, 0, 8)
 #endif
 static void L5FillChambers()
@@ -2656,7 +2656,7 @@ static void DRLG_L5CornerFix()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l1_DRLG_L5, 0, 0, 0, 8)
 #endif
 static void DRLG_L5(int entry)

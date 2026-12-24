@@ -654,7 +654,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(lighting_DoUnLight, 0, 0, 6, 9)
 #endif
 void DoUnLight(int nXPos, int nYPos, int nRadius)
@@ -694,7 +694,7 @@ void DoUnLight(int nXPos, int nYPos, int nRadius)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(lighting_DoUnVision, 0, 0, 2, 4)
 #endif
 void DoUnVision(int nXPos, int nYPos, int nRadius)

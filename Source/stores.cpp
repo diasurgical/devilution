@@ -7,7 +7,7 @@
 
 extern int stextsel;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_SStringY, 0, 0, 1, 9)
 #endif
 int SStringY[24] = {
@@ -38,7 +38,7 @@ int SStringY[24] = {
 };
 int stextup ZERO;
 int storenumh ZERO;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_stextlhold, 0, 0, 0, c)
 extern int stextsval;
 #endif
@@ -304,7 +304,7 @@ void DrawSSlider(int y1, int y2)
 	CelDraw(PANEL_X + 601, yd3, pSTextSlidCels, 13, 12);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_DrawSTextHelp, 0, 0, 0, d)
 #endif
 void DrawSTextHelp()
@@ -614,7 +614,7 @@ void S_ScrollSPBuy(int idx)
 		stextsel = stextdown;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_S_StartSPBuy, 0, 0, 0, c)
 #endif
 BOOL S_StartSPBuy()
@@ -1757,7 +1757,7 @@ void DrawSText()
 	InStoreFlag = (InStoreFlag & 7) + 1;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_STextESC, 0, 0, 0, a)
 #endif
 void STextESC()
@@ -2064,7 +2064,7 @@ void TakePlrsMoney(int cost)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_SmithBuyItem, 0, 0, 1, 5)
 #endif
 void SmithBuyItem()
@@ -2249,7 +2249,7 @@ BOOL StoreGoldFit(int idx)
 	return numsqrs >= sz;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_PlaceStoreGold, 0, 0, 0, 9)
 #endif
 void PlaceStoreGold(int v)
@@ -2379,7 +2379,7 @@ void SmithRepairItem()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_S_SRepairEnter, 0, 0, 1, c)
 #endif
 void S_SRepairEnter()

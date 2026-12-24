@@ -7,7 +7,7 @@
 #include "../3rdParty/Storm/Source/storm.h"
 #if HELLFIRE >= 101
 PAD_NAMES(player, 0, 0, 0, b)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(player, 0, 0, 1, 4)
 #endif
 
@@ -270,7 +270,7 @@ static BYTE plr_gfx_bflag ZERO;
 #if !defined(HELLFIRE) && (VERSION < 105 || VERSION >= 109)
 static int plr_sframe_sizes ZERO;
 #endif
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_deathdelay, 0, 0, 0, 8)
 #endif
 int deathdelay ZERO;
@@ -330,7 +330,7 @@ const char *const ClassDirTbl[NUM_CLASSES] = {
 
 /* data */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_SetPlayerGPtrs, 0, 1, 2, a)
 #endif
 void SetPlayerGPtrs(BYTE *pData, BYTE **pAnim)
@@ -1198,7 +1198,7 @@ void NextPlrLevel(int pnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_AddPlrExperience, 0, 0, 0, b)
 #endif
 void AddPlrExperience(int pnum, int lvl, int exp)
@@ -1274,7 +1274,7 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 	NetSendCmdParam1(FALSE, CMD_PLRLEVEL, plr[myplr]._pLevel);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_AddPlrMonstExper, 0, 0, 1, 8)
 #endif
 void AddPlrMonstExper(int lvl, int exp, char pmask)
@@ -1424,7 +1424,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_InitMultiView, 0, 0, 6, 7)
 #endif
 void InitMultiView()
@@ -1802,7 +1802,7 @@ void StartWalk(int pnum, int xvel, int yvel, int xadd, int yadd, int EndDir, int
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_StartWalk2, 0, 0, b, 0)
 #endif
 /**
@@ -2111,7 +2111,7 @@ void FixPlrWalkTags(int pnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_RemovePlrFromMap, 0, 0, c, d)
 #endif
 void RemovePlrFromMap(int pnum)
@@ -2225,7 +2225,7 @@ void RespawnDeadItem(ItemStruct *itm, int x, int y)
 	itm->_itype = ITYPE_NONE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_PlrDeadItem, 0, 0, 0, c)
 #endif
 static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
@@ -2264,7 +2264,7 @@ static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_StartPlayerKill, 0, 0, 0, d)
 #elif VERSION == 107
 PAD_NAMES(player_StartPlayerKill, 0, 0, c, 5)
@@ -2639,7 +2639,7 @@ void RemovePlrMissiles(int pnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_InitLevelChange, 0, 0, 0, a)
 #endif
 void InitLevelChange(int pnum)
@@ -2835,7 +2835,7 @@ BOOL PM_DoWalk(int pnum)
 	return rv;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_PM_DoWalk2, 0, 0, 7, c)
 #endif
 /**
@@ -4004,7 +4004,7 @@ BOOL PM_DoDeath(int pnum)
 	return FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_PM_DoNewLvl, 0, 0, a, b)
 #endif
 BOOL PM_DoNewLvl(int pnum)
@@ -4338,7 +4338,7 @@ void CheckNewPath(int pnum)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(player_PlrDeathModeOK, 0, 0, 9, 4)
 #endif
 BOOL PlrDeathModeOK(int p)

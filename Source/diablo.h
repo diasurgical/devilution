@@ -14,12 +14,12 @@
 
 extern HWND ghMainWnd;
 extern DWORD glSeedTbl[NUMLEVELS];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(diablo_gnLevelTypeTbl, 0, 0, 0, 1)
 #endif
 extern int gnLevelTypeTbl[NUMLEVELS];
 extern int MouseX;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(diablo_MouseY, 0, 0, 0, c)
 #endif
 extern int MouseY;
@@ -39,7 +39,7 @@ extern BOOL leveldebug;
 extern BOOL monstdebug;
 /** unused */
 extern int debugmonsttypes;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 // for CheckQuests
 extern QuestStruct quests[MAXQUESTS];
 #endif

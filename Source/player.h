@@ -6,7 +6,7 @@
 #ifndef __PLAYER_H__
 #define __PLAYER_H__
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_MISSILES
 PAD_NAMES(player_myplr, 0, 0, 0, 6)
 #elif defined(PAD_CURSOR)
@@ -21,7 +21,7 @@ PAD_NAMES(player_myplr, 0, 0, 0, 8)
 #endif
 #endif
 extern int myplr;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_MONSTER
 PAD_NAMES(player_plr, 0, 0, 0, 7)
 #elif defined(PAD_MISSILES)
@@ -41,7 +41,7 @@ extern PlayerStruct *plr;
 #else
 extern PlayerStruct plr[MAX_PLRS];
 #endif
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_MONSTER
 PAD_NAMES(player_deathflag, 0, 0, 1, 4)
 #elif defined(PAD_MISSILES)
@@ -81,7 +81,7 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit);
 void StartPlayerKill(int pnum, int earflag);
 void j_StartPlayerKill(int pnum, int earflag);
 void DropHalfPlayersGold(int pnum);
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 // 1.00: witchitem declared here (its key: S_WBuyEnter)
 extern ItemStruct witchitem[WITCH_ITEMS];
 #endif

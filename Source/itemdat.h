@@ -8,7 +8,7 @@
 
 extern ItemDataStruct AllItemsList[];
 extern const PLStruct PL_Prefix[];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(itemdat_PL_Suffix, 0, 0, 0, 7)
 #endif
 extern const PLStruct PL_Suffix[];

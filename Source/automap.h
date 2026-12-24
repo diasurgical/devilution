@@ -34,7 +34,7 @@ void AutomapLeft();
 void AutomapRight();
 void AutomapZoomIn();
 void AutomapZoomOut();
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_MONSTER
 // MAI_SnotSpil needs setpc_x declared before setpc_w.
 extern int setpc_x;

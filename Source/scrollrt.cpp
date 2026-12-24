@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(scrollrt, 0, 0, 0, 9)
 #endif
 
@@ -251,7 +251,7 @@ static void scrollrt_draw_cursor_item()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(scrollrt_DrawMissile, 0, 0, 0, d)
 #endif
 /**
@@ -450,7 +450,7 @@ void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, B
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(scrollrt_DrawMonster, 0, 0, 0, e)
 #endif
 /**
@@ -912,7 +912,7 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(scrollrt_DrawObject, 0, 0, 9, d)
 #endif
 /**
@@ -2011,7 +2011,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(scrollrt_scrollrt_draw_lower_2, 0, 0, 1, 2)
 #endif
 /**
@@ -2503,7 +2503,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(scrollrt_scrollrt_draw_upper, 0, 0, 3, 5)
 #endif
 /**

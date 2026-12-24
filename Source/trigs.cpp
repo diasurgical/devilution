@@ -38,7 +38,7 @@ int L4UpList[] = { 82, 83, 90, -1 };
 int L4DownList[] = { 120, 130, 131, 132, 133, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading up to town from hell. */
 int L4TWarpUpList[] = { 421, 422, 429, -1 };
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(trigs_L4PentaList, 0, 0, 1, a)
 #endif
 /** Specifies the dungeon piece IDs which constitute stairways leading down to Diablo from hell. */
@@ -221,7 +221,7 @@ void InitL1Triggers()
 	trigflag = FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(trigs_InitL2Triggers, 0, 0, 1, 7)
 #endif
 void InitL2Triggers()
@@ -365,7 +365,7 @@ void InitL4Triggers()
 	trigflag = FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(trigs_InitSKingTriggers, 0, 0, 1, 8)
 #endif
 void InitSKingTriggers()

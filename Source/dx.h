@@ -8,7 +8,7 @@
 
 extern IDirectDraw *lpDD;
 extern IDirectDrawPalette *lpDDPal;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(dx_gpBuffer, 0, 0, 0, 3)
 #endif
 extern BYTE *gpBuffer;

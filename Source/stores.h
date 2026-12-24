@@ -9,13 +9,13 @@
 extern ItemStruct boyitem;
 extern ItemStruct premiumitem[SMITH_PREMIUM_ITEMS];
 extern BYTE *pSTextBoxCels;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_premiumlevel, 0, 0, 0, 8)
 #endif
 extern int premiumlevel;
 extern int talker;
 extern ItemStruct witchitem[WITCH_ITEMS];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_LOADSAVE
 PAD_NAMES(stores_numpremium, 0, 0, 2, 6)
 #else
@@ -26,7 +26,7 @@ extern int numpremium;
 extern ItemStruct healitem[20];
 extern ItemStruct golditem;
 extern BYTE *pSTextSlidCels;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_LOADSAVE
 PAD_NAMES(stores_pSTextSpinCels, 0, 0, 0, 5)
 #else
@@ -35,7 +35,7 @@ PAD_NAMES(stores_pSTextSpinCels, 0, 0, 0, 7)
 #endif
 extern BYTE *pSTextSpinCels;
 extern int boylevel;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(stores_smithitem, 0, 0, 0, 6)
 #endif
 extern ItemStruct smithitem[SMITH_ITEMS];

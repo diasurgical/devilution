@@ -7,12 +7,12 @@
 #define __GENDUNG_H__
 
 extern BYTE dungeon[DMAXX][DMAXY];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_pdungeon, 0, 0, 0, 1)
 #endif
 extern BYTE pdungeon[DMAXX][DMAXY];
 extern BYTE dflags[DMAXX][DMAXY];
-#if !defined(SPAWN) && VERSION == 100 && defined(PAD_OBJECTS)
+#if VERSION == 100 && defined(PAD_OBJECTS)
 PAD_NAMES(gendung_setpc_x, 0, 0, 1, 4)
 #endif
 #ifdef PAD_MONSTER
@@ -20,7 +20,7 @@ extern int setpc_w;
 #else
 extern int setpc_x;
 #endif
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_OBJECTS
 PAD_NAMES(gendung_setpc_y, 0, 0, 0, 9)
 #else
@@ -33,11 +33,11 @@ extern int setpc_x;
 #else
 extern int setpc_w;
 #endif
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_setpc_h, 0, 0, 0, 1)
 #endif
 extern int setpc_h;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_pSetPiece, 0, 0, 0, 2)
 #endif
 extern BYTE *pSetPiece;
@@ -50,7 +50,7 @@ extern BYTE *pSpeedCels;
 extern int SpeedLightTbl[128][16];
 extern char tile_lvid_tbl[MAXTILES + 1];
 extern BOOLEAN nBlockTable[MAXTILES + 1];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_nSolidTable, 0, 0, 1, d)
 #endif
 // Match the order of the collision checks in AddTown and AddGuardian.
@@ -60,7 +60,7 @@ extern BOOLEAN nMissileTable[MAXTILES + 1];
 extern BOOLEAN nSolidTable[MAXTILES + 1];
 #endif
 extern BOOLEAN nTransTable[MAXTILES + 1];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_nMissileTable, 0, 0, 0, 4)
 #endif
 #ifdef PAD_MISSILES
@@ -68,7 +68,7 @@ extern BOOLEAN nSolidTable[MAXTILES + 1];
 #else
 extern BOOLEAN nMissileTable[MAXTILES + 1];
 #endif
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_nTrapTable, 0, 0, 0, 3)
 #endif
 extern BOOLEAN nTrapTable[MAXTILES + 1];
@@ -78,24 +78,24 @@ extern int dmaxx;
 extern int dmaxy;
 extern int gnDifficulty;
 extern BYTE leveltype;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_SPELLS
 extern BYTE currlevel;
 #endif
 PAD_NAMES(gendung_currlevel, 0, 0, 0, 4)
 #endif
 extern BYTE currlevel;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_setlevel, 0, 0, 0, 1)
 #endif
 extern BOOLEAN setlevel;
 extern BYTE setlvlnum;
 extern BYTE setlvltype;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_ViewX, 0, 0, 3, 7)
 #endif
 extern int ViewX;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_ViewY, 0, 0, 0, 5)
 #endif
 extern int ViewY;
@@ -109,20 +109,20 @@ extern int LvlViewY;
 extern int MicroTileLen;
 extern char TransVal;
 extern BOOLEAN TransList[256];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_dPiece, 0, 0, 0, 2)
 #endif
 extern LEVEL_ARRAY(LEVEL_INT, dPiece);
 extern MICROS dPiece_xy[MAXDUNX][MAXDUNY];
 extern MICROS dPiece_iso[MAXDUNX * MAXDUNY];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_dTransVal, 0, 0, 0, 2)
 #endif
 extern LEVEL_ARRAY(char, dTransVal);
 extern LEVEL_ARRAY(char, dLight);
 #if HELLFIRE != 101
 extern LEVEL_ARRAY(char, dSaveLight);
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_dFlags, 0, 0, 0, d)
 #endif
 extern LEVEL_ARRAY(char, dFlags);
@@ -136,7 +136,7 @@ extern LEVEL_ARRAY(char, dDead);
 extern LEVEL_ARRAY(char, dPlayer);
 #endif
 extern LEVEL_ARRAY(LEVEL_INT, dMonster);
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_dDead, 0, 0, 1, f)
 #endif
 #ifdef PAD_OBJECTS
@@ -152,7 +152,7 @@ extern LEVEL_ARRAY(char, dPlayer);
 extern LEVEL_ARRAY(char, dMissile);
 #endif
 extern LEVEL_ARRAY(char, dSpecial);
-#if !defined(SPAWN) && VERSION == 100 && defined(PAD_GENDUNG)
+#if VERSION == 100 && defined(PAD_GENDUNG)
 PAD_NAMES(gendung_themeCount, 0, 0, 0, 9)
 #endif
 extern int themeCount;
@@ -160,7 +160,7 @@ extern int themeCount;
 extern LEVEL_ARRAY(char, dSaveLight);
 extern LEVEL_ARRAY(char, dFlags);
 #endif
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_GENDUNG
 PAD_NAMES(gendung_themeLoc, 0, 0, 1, 2)
 #else

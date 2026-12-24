@@ -6,7 +6,7 @@
 #include "all.h"
 #if HELLFIRE >= 101
 PAD_NAMES(gendung, 0, 0, 0, 6)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(gendung, 0, 0, 0, 1)
 #endif
 
@@ -164,7 +164,7 @@ int dminy ZERO;
 /** Specifies the dungeon piece information for a given coordinate and block number. */
 MICROS dPiece_xy[MAXDUNX][MAXDUNY] ZERO;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_FillSolidBlockTbls, 0, 0, 0, 5)
 #endif
 void FillSolidBlockTbls()
@@ -256,7 +256,7 @@ static void SwapTile(int f1, int f2)
 	lvlframeSize[f2] = swap;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_SortTiles, 0, 0, 0, 9)
 #endif
 static void SortTiles(int frames)
@@ -623,7 +623,7 @@ void MakeSpeedCels()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_IsometricCoord, 0, 1, d, 4)
 #endif
 int IsometricCoord(int x, int y)
@@ -792,7 +792,7 @@ void DRLG_SetPC()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_Make_SetPC, 0, 0, 1, b)
 #endif
 void Make_SetPC(int x, int y, int w, int h)
@@ -928,7 +928,7 @@ void DrawDungMap(BYTE bFloor)
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_DRLG_WillThemeRoomFit, 0, 0, 0, 1)
 #endif
 BOOL DRLG_WillThemeRoomFit(int floor, int x, int y, int minSize, int maxSize, int *width, int *height)
@@ -1202,7 +1202,7 @@ void DRLG_HoldThemeRooms()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(gendung_SkipThemeRoom, 0, 0, 1, 4)
 #endif
 BOOL SkipThemeRoom(int x, int y)

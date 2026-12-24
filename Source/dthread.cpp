@@ -15,7 +15,7 @@ static HANDLE sghWorkToDoEvent = 0;
 
 /* rdata */
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(dthread_dthread_handler, 0, 0, 1, 4)
 #endif
 static unsigned int __stdcall dthread_handler(void *data)

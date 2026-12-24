@@ -115,7 +115,7 @@ void msg_send_drop_pkt(int pnum, int reason)
 	msg_send_packet(pnum, &cmd, sizeof(cmd));
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(msg_msg_wait_for_turns, 0, 0, 0, a)
 #endif
 static int msg_wait_for_turns()

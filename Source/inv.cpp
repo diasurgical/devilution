@@ -2954,7 +2954,7 @@ BOOL UseScroll()
 	return FALSE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(inv_UseStaffCharge, 0, 0, 0, 6)
 #endif
 void UseStaffCharge(int pnum)

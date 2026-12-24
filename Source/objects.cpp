@@ -777,7 +777,7 @@ void AddL2Objs(int x1, int y1, int x2, int y2)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(objects_AddL3Objs, 0, 0, 0, 6)
 #endif
 #ifdef HELLFIRE
@@ -3962,7 +3962,7 @@ void OperateL2Door(int pnum, int i, DIABOOL sendflag)
 		OperateL2RDoor(pnum, i, sendflag);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(objects_OperateL3Door, 0, 0, 3, 2)
 #endif
 #ifdef HELLFIRE
@@ -4065,7 +4065,7 @@ int ItemMiscIdIdx(int imiscid)
 	return i;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(objects_OperateShrine, 0, 0, 9, 3)
 #endif
 #ifdef HELLFIRE
@@ -5428,7 +5428,7 @@ void SyncOpL1Door(int pnum, int cmd, int i)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(objects_SyncOpL2Door, 0, 0, 0, 4)
 #endif
 #ifdef HELLFIRE
@@ -5481,7 +5481,7 @@ void SyncOpL3Door(int pnum, int cmd, int i)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(objects_SyncOpObject, 0, 0, b, a)
 #endif
 void SyncOpObject(int pnum, int cmd, int i)
@@ -5696,7 +5696,7 @@ void BreakBarrel(int pnum, int i, int dam, BOOL forcebreak, BOOL sendmsg)
 		NetSendCmdParam2(FALSE, CMD_BREAKOBJ, pnum, i);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(objects_BreakObject, 0, 0, 0, 9)
 #endif
 void BreakObject(int pnum, int oi)

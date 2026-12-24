@@ -73,7 +73,7 @@ const char *MsgStrings[] = {
 };
 char msgcnt = 0;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(error_InitDiabloMsg, 0, 0, 1, d)
 #endif
 void InitDiabloMsg(char e)

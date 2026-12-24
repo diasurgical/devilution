@@ -15,7 +15,7 @@ extern BOOLEAN gbSelectProvider;
 extern BYTE gbMaxPlayers;
 extern char gszGameName[128];
 extern BYTE gbDeltaSender;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(multi_player_state, 0, 0, 0, 2)
 #endif
 extern int player_state[MAX_PLRS];

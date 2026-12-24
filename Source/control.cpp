@@ -6,7 +6,7 @@
 #include "all.h"
 #if VERSION == 108
 PAD_NAMES(control, 0, 0, 0, 6)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(control, 0, 0, 0, b)
 #endif
 
@@ -244,7 +244,7 @@ BOOL panbtn[8];
 BOOL drawbtnflag;
 BOOL panbtndown;
 BOOL panelflag;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_numpanbtns, 0, 0, 0, 1)
 #endif
 int numpanbtns;
@@ -284,7 +284,7 @@ BOOL talkbtndown[3];
 #define SPLICONLAST 43
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_DrawSpellCel, 0, 0, 1, 0)
 #endif
 /**
@@ -1685,7 +1685,7 @@ void CheckPanelInfo()
 		pcursinvitem = CheckInvHLight();
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_CheckBtnUp, 0, 0, 0, 5)
 #endif
 /**
@@ -1767,7 +1767,7 @@ void CheckBtnUp()
 		gamemenu_off();
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_FreeControlPan, 0, 0, 3, 4)
 #endif
 void FreeControlPan()
@@ -2020,7 +2020,7 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_DrawChr, 0, 0, 1, 1)
 #endif
 void DrawChr()
@@ -2255,7 +2255,7 @@ void DrawChr()
 	ADD_PlrStringXY(143, 332, 174, chrstr, col);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_CheckLvlBtn, 0, 0, 1, 8)
 #endif
 void CheckLvlBtn()
@@ -2805,7 +2805,7 @@ static char *control_print_talk_msg(char *msg, int x, int y, int *nOffset, int c
 	return NULL;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(control_DrawTalkPan, 0, 0, 7, 8)
 #endif
 void DrawTalkPan()

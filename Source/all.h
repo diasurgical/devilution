@@ -64,7 +64,7 @@ extern "C" {
 #include "msgcmd.h"
 #include "multi.h"
 #include "nthread.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(all_objdat, 0, 0, 0, 3)
 #elif VERSION == 107 && !defined(PAD_NOGAP)
 PAD_NAMES(all_objdat, 0, 0, d, 0)

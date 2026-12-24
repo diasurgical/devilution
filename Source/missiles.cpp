@@ -3271,7 +3271,7 @@ void AddBoom(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	missile[mi]._miVar1 = 0;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(missiles_AddHeal, 0, 0, 0, 1)
 #endif
 void AddHeal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
@@ -3396,7 +3396,7 @@ void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy,
 	UseMana(id, SPL_ELEMENT);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(missiles_AddIdentify, 0, 0, 0, 1)
 #endif
 void AddIdentify(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
@@ -4929,7 +4929,7 @@ void MI_Lightning(int i)
 	PutMissile(i);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(missiles_MI_Town, 0, 0, 1, c)
 #endif
 void MI_Town(int i)
@@ -6466,7 +6466,7 @@ void ProcessMissiles()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(missiles_missiles_process_charge, 0, 0, 0, f)
 #endif
 void missiles_process_charge()

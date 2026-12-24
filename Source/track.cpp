@@ -10,7 +10,7 @@ static BYTE sgbTrackMode;
 static DWORD sgdwLastWalk ZERO;
 static BOOL sgbIsWalking ZERO;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(track_track_process, 0, 0, 0, 4)
 #endif
 void track_process()

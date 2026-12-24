@@ -54,7 +54,7 @@ int offset_x[8] = { 1, 0, -1, -1, -1, 0, 1, 1 };
 int offset_y[8] = { 1, 1, 1, 0, -1, -1, -1, 0 };
 MonsterStruct monster[MAXMONSTERS];
 int nummonsters;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(monster_totalmonsters, 0, 0, 0, a)
 #endif
 int totalmonsters;
@@ -173,7 +173,7 @@ void (*AiProc[])(int i) = {
 #endif
 };
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(monster_InitMonsterTRN, 0, 0, 1, e)
 #endif
 #ifdef HELLFIRE
@@ -287,7 +287,7 @@ int AddMonsterType(int type, int placeflag)
 	return i;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(monster_GetLevelMTypes, 0, 0, 4, c)
 #endif
 void GetLevelMTypes()
@@ -1658,7 +1658,7 @@ void M_Enemy(int i)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(monster_M_GetDir, 0, 0, 1, a)
 #endif
 #ifdef HELLFIRE
@@ -3963,7 +3963,7 @@ BOOL M_CallWalk2(int i, int md)
 
 	mdtemp = md;
 	ok = DirOK(i, md);          // Can we continue in the same direction
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 	if (random_(101, 2) != 0)
 		ok = ok || (md = left[mdtemp], DirOK(i, md)) || (md = right[mdtemp], DirOK(i, md));
 	else
@@ -4846,7 +4846,7 @@ void MAI_Ranged(int i, int missile_type, BOOL special)
 				Monst->_mAnimData = Monst->MType->Anims[MA_STAND].Data[md];
 			}
 		}
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 	} else if (Monst->_msquelch != 0 && !(monster[i]._mFlags & MFLAG_TARGETS_MONSTER)) {
 #else
 	} else if (Monst->_msquelch != 0) {
@@ -5066,7 +5066,7 @@ void MAI_Garg(int i)
 #if HELLFIRE >= 101
 PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 0, 3)
 #endif
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(monster_MAI_RoundRanged, 0, 0, 2, 1)
 #endif
 void MAI_RoundRanged(int i, int missile_type, BOOL checkdoors, int dam, int lessmissiles)
@@ -6123,7 +6123,7 @@ void DeleteMonsterList()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(monster_ProcessMonsters, 0, 0, 5, f)
 #endif
 void ProcessMonsters()
@@ -6880,7 +6880,7 @@ void PrintUniqueHistory()
 	pinfoflag = TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(monster_MissToMonst, 0, 0, 4, 4)
 #endif
 void MissToMonst(int i, int x, int y)

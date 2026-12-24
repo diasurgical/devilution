@@ -52,7 +52,7 @@ BOOL pFountainFlag ZERO;
 BOOL bFountainFlag ZERO;
 BOOL bCrossFlag ZERO;
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(themes_TFit_Shrine, 0, 0, 1, 3)
 #endif
 BOOL TFit_Shrine(int i)
@@ -217,7 +217,7 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(themes_TFit_Obj3, 0, 0, 1, c)
 #endif
 BOOL TFit_Obj3(int t)
@@ -434,7 +434,7 @@ BOOL CheckThemeRoom(int tv)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(themes_InitThemes, 0, 0, 1, c)
 #endif
 void InitThemes()

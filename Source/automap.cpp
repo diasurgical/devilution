@@ -6,7 +6,7 @@
 #include "all.h"
 #if HELLFIRE >= 101
 PAD_NAMES(automap, 0, 0, 7, 4)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(automap, 0, 0, 0, 1)
 #endif
 
@@ -32,7 +32,7 @@ int AutoMapXOfs ZERO;
 int AutoMapYOfs ZERO;
 int AmLine64 ZERO;
 int AmLine32 ZERO;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(automap_AmLine16, 0, 0, 0, 9)
 #endif
 int AmLine16 ZERO;
@@ -59,7 +59,7 @@ int AmLine4 ZERO;
 #define MAPFLAG_DIRT 0x40
 #define MAPFLAG_STAIRS 0x80
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(automap_InitAutomapOnce, 0, 0, 2, 1)
 #endif
 /**

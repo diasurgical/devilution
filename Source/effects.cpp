@@ -1211,7 +1211,7 @@ TSFX *sgpStreamSFX = NULL;
 #define PLRSFXS (sfx_WARRIOR | sfx_ROGUE | sfx_SORCEROR)
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(effects_effect_is_playing, 0, 0, 0, c)
 #endif
 BOOL effect_is_playing(int nSFX)
@@ -1350,7 +1350,7 @@ void FreeMonsterSnd()
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(effects_calc_snd_position, 0, 0, 0, 9)
 #endif
 static BOOL calc_snd_position(int x, int y, int *plVolume, int *plPan)

@@ -3,7 +3,7 @@
  *
  * Implementation of functionality for handling quests.
  */
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 extern "C" int numobjects;
 extern "C" int setpc_h;
 int zzquests_pre_0(int); int zzquests_pre_1(int); int zzquests_pre_2(int); int zzquests_pre_3(int); int zzquests_pre_4(int); int zzquests_pre_5(int); int zzquests_pre_6(int); int zzquests_pre_7(int); int zzquests_pre_8(int); int zzquests_pre_9(int); int zzquests_pre_a(int); int zzquests_pre_b(int); int zzquests_pre_c(int); int zzquests_pre_d(int); int zzquests_pre_e(int); int zzquests_pre_f(int); int zzquests_pre_10(int); int zzquests_pre_11(int); int zzquests_pre_12(int); int zzquests_pre_13(int); int zzquests_pre_14(int); int zzquests_pre_15(int); int zzquests_pre_16(int); int zzquests_pre_17(int); int zzquests_pre_18(int); int zzquests_pre_19(int); int zzquests_pre_1a(int); int zzquests_pre_1b(int); int zzquests_pre_1c(int); int zzquests_pre_1d(int); int zzquests_pre_1e(int); int zzquests_pre_1f(int); int zzquests_pre_20(int);
@@ -721,7 +721,7 @@ void DrawBlood(int x, int y)
 	MemFreeDbg(setp);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(quests_DRLG_CheckQuests, 0, 0, 0, 2)
 #endif
 void DRLG_CheckQuests(int x, int y)

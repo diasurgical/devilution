@@ -18,11 +18,11 @@
 extern int cursW;
 extern int cursH;
 extern int pcursmonst;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(cursor_icursW28, 0, 0, 1, d)
 #endif
 extern int icursW28;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(cursor_icursH28, 0, 0, 0, 3)
 #endif
 extern int icursH28;
@@ -36,7 +36,7 @@ extern int icursW;
 extern char pcursitem;
 extern char pcursobj;
 extern char pcursplr;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(cursor_cursmx, 0, 0, 1, b)
 #endif
 extern int cursmx;
@@ -52,11 +52,11 @@ void InitLevelCursor();
 void CheckCursMove();
 
 /* rdata */
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(cursor_InvItemWidth, 0, 0, 1, 9)
 #endif
 extern const int InvItemWidth[];
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #ifdef PAD_MISSILES
 PAD_NAMES(cursor_InvItemHeight, 0, 0, 0, f)
 #else

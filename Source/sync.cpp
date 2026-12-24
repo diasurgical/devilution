@@ -7,7 +7,7 @@
 extern int sgnSyncPInv;
 #endif
 #include "all.h"
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(sync, 0, 0, 0, 2)
 #endif
 
@@ -81,7 +81,7 @@ static BOOL sync_monster_active(TSyncMonster *p)
 	return TRUE;
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(sync_sync_monster_active2, 0, 0, 3, f)
 #endif
 static BOOL sync_monster_active2(TSyncMonster *p)
@@ -277,7 +277,7 @@ static void sync_monster(int pnum, const TSyncMonster *p)
 	decode_enemy(ndx, p->_menemy);
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(sync_sync_update, 0, 0, 0, 5)
 #endif
 DWORD sync_update(int pnum, const BYTE *pbBuf)

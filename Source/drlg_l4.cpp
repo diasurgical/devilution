@@ -6,7 +6,7 @@
 #include "all.h"
 #if HELLFIRE >= 101
 PAD_NAMES(drlg_l4, 0, 0, 0, 7)
-#elif !defined(SPAWN) && VERSION == 100
+#elif VERSION == 100
 PAD_NAMES(drlg_l4, 0, 0, 0, b)
 #endif
 
@@ -24,7 +24,7 @@ PAD_NAMES(drlg_l4_l4holdx, 0, 0, 3, 8)
 #endif
 int l4holdx;
 int l4holdy;
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_SP4x1, 0, 0, 1, d)
 #endif
 int SP4x1;
@@ -320,7 +320,7 @@ static int L4HWallOk(int i, int j)
 	}
 }
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 0, 1)
 #endif
 static int L4VWallOk(int i, int j)

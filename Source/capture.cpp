@@ -11,7 +11,7 @@ PAD_NAMES(capture, 0, 0, 3, f)
 static const char szScreenFind[] = "screen??.PCX";
 static const char szScreenName[] = "screen%02d.PCX";
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(capture_CaptureHdr, 0, 0, 0, 9)
 #endif
 /**

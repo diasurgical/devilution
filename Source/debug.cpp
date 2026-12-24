@@ -37,7 +37,7 @@ char dmonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 char dflagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 PAD_NAMES(debug_LoadDebugGFX, 0, 0, 0, c)
 #endif
 void LoadDebugGFX()
@@ -314,7 +314,7 @@ void NextDebugMonster()
 }
 #endif
 
-#if !defined(SPAWN) && VERSION == 100
+#if VERSION == 100
 #define REFS4(x) x x x x
 #define REFS5(x) x x x x x
 #define REFS11(x) x x x x x x x x x x x
