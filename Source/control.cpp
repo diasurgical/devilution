@@ -1877,7 +1877,9 @@ void DrawInfoBox()
 	} else if (pcurs >= CURSOR_FIRSTITEM) {
 		if (plr[myplr].HoldItem._itype == ITYPE_GOLD) {
 			nGold = plr[myplr].HoldItem._ivalue;
+#pragma inline_depth(0) // 1.05 (/Ob2) has a call here, reason unknown; no effect on /O1 builds
 			sprintf(infostr, "%i gold %s", nGold, get_pieces_str(nGold));
+#pragma inline_depth()
 		} else if (!plr[myplr].HoldItem._iStatFlag) {
 			ClearPanel();
 			AddPanelString("Requirements not met", TRUE);

@@ -511,7 +511,13 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 #endif
 		dxp = ((dx - sx) * 32 - (dy - sy) * 32) << 16;
 		dyp = ((dx - sx) * 32 + (dy - sy) * 32) << 16;
+#if VERSION == 105
+		double yy = dyp * dyp;
+		double xx = dxp * dxp;
+		dr = sqrt(xx + yy);
+#else
 		dr = sqrt(dxp * dxp + dyp * dyp);
+#endif
 		assert((DWORD)i < MAXMISSILES);
 		missile[i]._mixvel = ((v << 16) * dxp) / dr;
 		missile[i]._miyvel = ((v << 15) * dyp) / dr;

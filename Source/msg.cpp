@@ -2886,7 +2886,13 @@ static DWORD On_PUTITEM(TCmd *pCmd, int pnum)
 		if (ii != -1) {
 			PutItemRecord(p->dwSeed, p->wCI, p->wIndx);
 			delta_put_item(p, item[ii]._ix, item[ii]._iy, plr[pnum].plrlevel);
+#if VERSION == 105
+			// Same as check_update_plr; the cast keeps VC5 from merging this call with the one below
+			if (gbMaxPlayers != 1 && pnum == myplr)
+				((BYTE(*)(BOOL))pfile_update)(TRUE);
+#else
 			check_update_plr(pnum);
+#endif
 		}
 		return sizeof(*p);
 	} else {
@@ -2914,7 +2920,13 @@ static DWORD On_SYNCPUTITEM(TCmd *pCmd, int pnum)
 		if (ii != -1) {
 			PutItemRecord(p->dwSeed, p->wCI, p->wIndx);
 			delta_put_item(p, item[ii]._ix, item[ii]._iy, plr[pnum].plrlevel);
+#if VERSION == 105
+			// Same as check_update_plr; the cast keeps VC5 from merging this call with the one below
+			if (gbMaxPlayers != 1 && pnum == myplr)
+				((BYTE(*)(BOOL))pfile_update)(TRUE);
+#else
 			check_update_plr(pnum);
+#endif
 		}
 		return sizeof(*p);
 	} else {

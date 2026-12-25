@@ -60,7 +60,7 @@ ifeq ($(OS),Windows_NT)
 	RC = $(IDE_BIN_DIR)/RC.EXE
 	VC42_LINK = $(VC42_BIN_DIR)/LINK.EXE
 	VC42_LIB = $(VC42_BIN_DIR)/LIB.EXE
-	VC5_LIB = $(VC5_BIN_DIR)/LIB.EXE
+	VC5_LIB = $(VC5_LINK) -lib
 	VC5_LINK = $(VC5_BIN_DIR)/link.exe
 	VC6_LINK = $(VC6_BIN_DIR)/link.exe
 else
@@ -71,7 +71,7 @@ else
 	RC = wine $(IDE_BIN_DIR)/RC.EXE
 	VC42_LINK = wine $(VC42_BIN_DIR)/LINK.EXE
 	VC42_LIB = wine $(VC42_BIN_DIR)/LIB.EXE
-	VC5_LIB = wine $(VC5_BIN_DIR)/LIB.EXE
+	VC5_LIB = $(VC5_LINK) -lib
 	VC5_LINK = wine $(VC5_BIN_DIR)/link.exe
 	VC6_LINK = wine $(VC6_BIN_DIR)/link.exe
 endif
@@ -483,6 +483,7 @@ vc42lib/107/diabloui.lib: DiabloUI/diabloui108.lib
 	$(VC42_LIB) /nologo /machine:IX86 /nodefaultlib /def:DiabloUI/diabloui108.def /out:$@ DiabloUI/diabloui.obj
 
 # 1.05's diabloui.lib is from VC5's LIB: its 28 objects have the Rich ID of build 7303
+# (LIB.EXE is a stub that runs link.exe -lib; the CI toolchain doesn't have it)
 vc5lib/105/diabloui.lib: DiabloUI/diabloui108.lib
 	mkdir -p $(@D)
 	$(VC5_LIB) /nologo /machine:IX86 /nodefaultlib /def:DiabloUI/diabloui108.def /out:$@ DiabloUI/diabloui.obj

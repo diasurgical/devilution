@@ -1,5 +1,5 @@
 name: Riivaaja
-description: Log in to ghcr.io for the riivaaja image (private; this repository has read access), and download and decrypt the riivaaja bundle (toolchains and golden set) into $RUNNER_TEMP/bundle, outside the checkout, setting BUNDLE to that path.
+description: Pull the riivaaja image ($RIIVAAJA) from ghcr.io (private; this repository has read access), and download and decrypt the riivaaja bundle (toolchains and golden set) into $RUNNER_TEMP/bundle, outside the checkout, setting BUNDLE to that path.
 inputs:
   key:
     description: The bundle's passphrase
@@ -10,7 +10,14 @@ runs:
     - shell: bash
       env:
         TOKEN: ${{ github.token }}
-      run: printf '%s' "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      # ghcr.io drops connections now and then
+      run: |
+        for delay in 5 15 30 60 0; do
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin &&
+            docker pull --quiet "$RIIVAAJA" && exit 0
+          sleep "$delay"
+        done
+        exit 1
 
     - shell: bash
       env:

@@ -1410,7 +1410,9 @@ void CalcPlrBookVals(int p)
 
 	if (currlevel == 0) {
 		for (i = 1; witchitem[i]._itype != ITYPE_NONE; i++) {
+#pragma inline_depth(0) // 1.05 (/Ob2) has a call here, reason unknown; no effect on /O1 builds
 			WitchBookLevel(i);
+#pragma inline_depth()
 #if VERSION >= 107
 			witchitem[i]._iStatFlag = StoreStatOk(&witchitem[i]);
 #endif
