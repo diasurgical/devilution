@@ -977,7 +977,8 @@ static int DRLG_PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, in
 	sw = miniset[0];
 	sh = miniset[1];
 
-	// BUGFIX: should be `numt = tmin`, was `numt = 1`.
+	// BUGFIX: places one miniset instead of tmin when tmin == tmax; should be `numt = tmin`. No caller
+	// passes equal counts above 1, so this has no effect in the game.
 	if (tmax - tmin == 0)
 		numt = 1;
 	else
