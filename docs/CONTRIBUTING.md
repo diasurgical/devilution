@@ -13,6 +13,7 @@ Devilution.
 * [diasurgical/devilution-comparer](https://github.com/diasurgical/devilution-comparer) - small helper tool to aid comparing functions between devilution and the original binary
 * [diasurgical/riivaaja](https://github.com/diasurgical/riivaaja) - the build environment with the original toolchains
 * [isledecomp/reccmp](https://github.com/isledecomp/reccmp) - a stricter comparer (call targets, jump tables, data)
+* [original-client-decomp](https://gitlab.com/fhx-public/original-client-decomp/-/tree/main/docs/vc6) - how Visual C++ 6 generates code, from another matching decompilation
 * [sanctuary/notes](https://github.com/sanctuary/notes) - documented Windows-specific Diablo code
 * [sanctuary/psx](https://github.com/sanctuary/psx) - .SYM files converted to C headers
 

@@ -4,9 +4,7 @@
  * Implementation of functionality for triggering events when the player enters an area.
  */
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(trigs, 0, 0, 1, b)
-#endif
+PAD_100(trigs, 0, 0, 1, b)
 
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the cathedral from town. */
 int TownDownList[] = { 716, 715, 719, 720, 721, 723, 724, 725, 726, 727, -1 };
@@ -38,9 +36,7 @@ int L4UpList[] = { 82, 83, 90, -1 };
 int L4DownList[] = { 120, 130, 131, 132, 133, -1 };
 /** Specifies the dungeon piece IDs which constitute stairways leading up to town from hell. */
 int L4TWarpUpList[] = { 421, 422, 429, -1 };
-#if VERSION == 100
-PAD_NAMES(trigs_L4PentaList, 0, 0, 1, a)
-#endif
+PAD_100(trigs_L4PentaList, 0, 0, 1, a)
 /** Specifies the dungeon piece IDs which constitute stairways leading down to Diablo from hell. */
 int L4PentaList[] = { 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, -1 };
 BOOL townwarps[3] ZERO;
@@ -57,11 +53,7 @@ int L6UpList[] = { 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, -1 };
 int L6DownList[] = { 57, 58, 59, 60, 61, 62, 63, 64, -1 };
 #endif
 
-#if VERSION == 100
-PAD_NAMES(trigs_InitNoTriggers, 0, 0, 1, 0)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(trigs_InitNoTriggers, 0, 0, 8, 9)
-#endif
+PAD_100(trigs_InitNoTriggers, 0, 0, 1, 0) PAD_S100_104(trigs_InitNoTriggers, 0, 0, 8, 9)
 void InitNoTriggers()
 {
 	numtrigs = 0;
@@ -169,9 +161,7 @@ void InitTownTriggers()
 	trigflag = FALSE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(trigs_InitL1Triggers, 0, 0, 1, 4)
-#endif
+PAD_S100_104(trigs_InitL1Triggers, 0, 0, 1, 4)
 void InitL1Triggers()
 {
 	int i, j;
@@ -226,9 +216,7 @@ void InitL1Triggers()
 	trigflag = FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(trigs_InitL2Triggers, 0, 0, 1, 7)
-#endif
+PAD_100(trigs_InitL2Triggers, 0, 0, 1, 7)
 void InitL2Triggers()
 {
 	int i, j;
@@ -370,9 +358,7 @@ void InitL4Triggers()
 	trigflag = FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(trigs_InitSKingTriggers, 0, 0, 1, 8)
-#endif
+PAD_100(trigs_InitSKingTriggers, 0, 0, 1, 8)
 void InitSKingTriggers()
 {
 	numtrigs = 1;
@@ -624,11 +610,7 @@ BOOL ForceL2Trig()
 	return FALSE;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(trigs_ForceL3Trig, 0, 0, 0, 7)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(trigs_ForceL3Trig, 0, 0, 0, 6)
-#endif
+PAD_S100_104(trigs_ForceL3Trig, 0, 0, 0, 7)
 BOOL ForceL3Trig()
 {
 	int i, j, dx, dy;
@@ -991,11 +973,7 @@ void CheckTriggers()
 					else if (plr[myplr]._pClass == PC_MONK) {
 						PlaySFX(PS_MONK43);
 					} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-						PlaySFX(PS_ROGUE43);
-#else
 						PlaySFX(PS_BARD43);
-#endif
 #if HELLFIRE >= 101
 					} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 						PlaySFX(PS_WARR43);

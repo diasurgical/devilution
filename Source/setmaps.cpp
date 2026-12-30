@@ -62,9 +62,7 @@ const char *quest_level_names[] = {
 	"Archbishop Lazarus' Lair",
 };
 
-#if VERSION == 100
-PAD_NAMES(setmaps_ObjIndex, 0, 0, 1, c)
-#endif
+PAD_100(setmaps_ObjIndex, 0, 0, 1, c)
 int ObjIndex(int x, int y)
 {
 	int i;

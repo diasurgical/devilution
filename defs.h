@@ -387,9 +387,15 @@ typedef void (*_PVFV)(void);
 // function depending on its symbol keys, which are numbered in declaration order, so a .cpp that needs it puts
 // one right after its includes to stand in for declarations the original build had and ours lacks.
 #define PAD_1(p) void p();
-#define PAD_16(p) PAD_1(p##0) PAD_1(p##1) PAD_1(p##2) PAD_1(p##3) PAD_1(p##4) PAD_1(p##5) PAD_1(p##6) PAD_1(p##7) PAD_1(p##8) PAD_1(p##9) PAD_1(p##a) PAD_1(p##b) PAD_1(p##c) PAD_1(p##d) PAD_1(p##e) PAD_1(p##f)
-#define PAD_256(p) PAD_16(p##0) PAD_16(p##1) PAD_16(p##2) PAD_16(p##3) PAD_16(p##4) PAD_16(p##5) PAD_16(p##6) PAD_16(p##7) PAD_16(p##8) PAD_16(p##9) PAD_16(p##a) PAD_16(p##b) PAD_16(p##c) PAD_16(p##d) PAD_16(p##e) PAD_16(p##f)
-#define PAD_4096(p) PAD_256(p##0) PAD_256(p##1) PAD_256(p##2) PAD_256(p##3) PAD_256(p##4) PAD_256(p##5) PAD_256(p##6) PAD_256(p##7) PAD_256(p##8) PAD_256(p##9) PAD_256(p##a) PAD_256(p##b) PAD_256(p##c) PAD_256(p##d) PAD_256(p##e) PAD_256(p##f)
+#define PAD_16(p) \
+	PAD_1(p##0) PAD_1(p##1) PAD_1(p##2) PAD_1(p##3) PAD_1(p##4) PAD_1(p##5) PAD_1(p##6) PAD_1(p##7) PAD_1(p##8) \
+	PAD_1(p##9) PAD_1(p##a) PAD_1(p##b) PAD_1(p##c) PAD_1(p##d) PAD_1(p##e) PAD_1(p##f)
+#define PAD_256(p) \
+	PAD_16(p##0) PAD_16(p##1) PAD_16(p##2) PAD_16(p##3) PAD_16(p##4) PAD_16(p##5) PAD_16(p##6) PAD_16(p##7) \
+	PAD_16(p##8) PAD_16(p##9) PAD_16(p##a) PAD_16(p##b) PAD_16(p##c) PAD_16(p##d) PAD_16(p##e) PAD_16(p##f)
+#define PAD_4096(p) \
+	PAD_256(p##0) PAD_256(p##1) PAD_256(p##2) PAD_256(p##3) PAD_256(p##4) PAD_256(p##5) PAD_256(p##6) PAD_256(p##7) \
+	PAD_256(p##8) PAD_256(p##9) PAD_256(p##a) PAD_256(p##b) PAD_256(p##c) PAD_256(p##d) PAD_256(p##e) PAD_256(p##f)
 #define PAD_D0(p, f)
 #define PAD_D1(p, f) f(p##0)
 #define PAD_D2(p, f) PAD_D1(p, f) f(p##1)
@@ -406,4 +412,64 @@ typedef void (*_PVFV)(void);
 #define PAD_Dd(p, f) PAD_Dc(p, f) f(p##c)
 #define PAD_De(p, f) PAD_Dd(p, f) f(p##d)
 #define PAD_Df(p, f) PAD_De(p, f) f(p##e)
-#define PAD_NAMES(id, a, b, c, d) PAD_D##a(zz##id##_w, PAD_4096) PAD_D##b(zz##id##_x, PAD_256) PAD_D##c(zz##id##_y, PAD_16) PAD_D##d(zz##id##_z, PAD_1)
+#define PAD_NAMES(id, a, b, c, d) \
+	PAD_D##a(zz##id##_w, PAD_4096) PAD_D##b(zz##id##_x, PAD_256) PAD_D##c(zz##id##_y, PAD_16) \
+	PAD_D##d(zz##id##_z, PAD_1)
+// The same for some versions only: PAD_100 is also Spawn 1.00, PAD_102 is 1.02 to 1.04 (PAD_104 adds to it),
+// PAD_100_102, PAD_100_103 and PAD_103 (to 1.04) are ranges, PAD_S100_104 is PAD_102 and Spawn 1.00, PAD_HF is
+// Hellfire 1.01. Two on one line with the same id declare the same names, a build that sees both gets each once.
+#if VERSION == 100
+#define PAD_100(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_100(id, a, b, c, d)
+#endif
+#if VERSION <= 102
+#define PAD_100_102(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_100_102(id, a, b, c, d)
+#endif
+#if VERSION <= 103
+#define PAD_100_103(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_100_103(id, a, b, c, d)
+#endif
+#if (defined(SPAWN) && VERSION == 100) || (VERSION > 100 && VERSION < 105 && !defined(HELLFIRE))
+#define PAD_S100_104(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_S100_104(id, a, b, c, d)
+#endif
+#if (VERSION == 103 || VERSION == 104) && !defined(HELLFIRE)
+#define PAD_103(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_103(id, a, b, c, d)
+#endif
+#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
+#define PAD_102(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_102(id, a, b, c, d)
+#endif
+#if VERSION == 104 && !defined(HELLFIRE)
+#define PAD_104(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_104(id, a, b, c, d)
+#endif
+#if VERSION == 105
+#define PAD_105(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_105(id, a, b, c, d)
+#endif
+#if VERSION == 107
+#define PAD_107(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_107(id, a, b, c, d)
+#endif
+#if VERSION == 108
+#define PAD_108(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_108(id, a, b, c, d)
+#endif
+#if HELLFIRE >= 101
+#define PAD_HF(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_HF(id, a, b, c, d)
+#endif

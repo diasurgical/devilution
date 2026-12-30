@@ -14,11 +14,7 @@ PortalStruct portal[MAXPORTAL] ZERO;
 /** Current portal number (a portal array index). */
 int portalindex ZERO;
 
-#if VERSION == 100
-PAD_NAMES(portal_InitPortals, 0, 0, 0, e)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(portal_InitPortals, 0, 0, 1, 8)
-#endif
+PAD_100(portal_InitPortals, 0, 0, 0, e) PAD_102(portal_InitPortals, 0, 0, 1, 8)
 void InitPortals()
 {
 	int i;

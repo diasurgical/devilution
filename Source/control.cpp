@@ -4,11 +4,7 @@
  * Implementation of the character and main control panels
  */
 #include "all.h"
-#if VERSION == 108
-PAD_NAMES(control, 0, 0, 0, 6)
-#elif VERSION == 100
-PAD_NAMES(control, 0, 0, 0, b)
-#endif
+PAD_100(control, 0, 0, 0, b) PAD_108(control, 0, 0, 0, 6)
 
 /** unused */
 char sgszRegSig5[128] = "REGISTRATION_BLOCK";
@@ -244,9 +240,7 @@ BOOL panbtn[8];
 BOOL drawbtnflag;
 BOOL panbtndown;
 BOOL panelflag;
-#if VERSION == 100
-PAD_NAMES(control_numpanbtns, 0, 0, 0, 1)
-#endif
+PAD_100(control_numpanbtns, 0, 0, 0, 1)
 int numpanbtns;
 static BYTE *pDurIcons;
 /** unused */
@@ -284,11 +278,7 @@ BOOL talkbtndown[3];
 #define SPLICONLAST 43
 #endif
 
-#if VERSION == 100
-PAD_NAMES(control_DrawSpellCel, 0, 0, 1, 0)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(control_DrawSpellCel, 0, 0, 7, 8)
-#endif
+PAD_100(control_DrawSpellCel, 0, 0, 1, 0) PAD_S100_104(control_DrawSpellCel, 0, 0, 7, 8)
 /**
  * Draw spell cell onto the back buffer.
  * @param xp Back buffer coordinate
@@ -649,9 +639,7 @@ void DrawSpellList()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(control_SetSpell, 0, 0, 7, 8)
-#endif
+PAD_100(control_SetSpell, 0, 0, 7, 8)
 void SetSpell()
 {
 	spselflag = FALSE;
@@ -1587,11 +1575,7 @@ void DoAutoMap()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(control_CheckPanelInfo, 0, 0, 7, a)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(control_CheckPanelInfo, 0, 0, 5, c)
-#endif
+PAD_100(control_CheckPanelInfo, 0, 0, 7, a) PAD_102(control_CheckPanelInfo, 0, 0, 5, c)
 /**
  * Checks the mouse cursor position within the control panel and sets information
  * strings if needed.
@@ -1689,11 +1673,7 @@ void CheckPanelInfo()
 		pcursinvitem = CheckInvHLight();
 }
 
-#if VERSION == 100
-PAD_NAMES(control_CheckBtnUp, 0, 0, 0, 6)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(control_CheckBtnUp, 0, 0, 0, 1)
-#endif
+PAD_100(control_CheckBtnUp, 0, 0, 0, 6) PAD_S100_104(control_CheckBtnUp, 0, 0, 0, 1)
 /**
  * Check if the mouse is within a control panel button that's flagged.
  * Takes apropiate action if so.
@@ -1773,11 +1753,7 @@ void CheckBtnUp()
 		gamemenu_off();
 }
 
-#if VERSION == 100
-PAD_NAMES(control_FreeControlPan, 0, 0, 3, 4)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(control_FreeControlPan, 0, 0, 1, 5)
-#endif
+PAD_100(control_FreeControlPan, 0, 0, 3, 4) PAD_S100_104(control_FreeControlPan, 0, 0, 1, 5)
 void FreeControlPan()
 {
 	MemFreeDbg(pBtmBuff);
@@ -1994,9 +1970,7 @@ void PrintGameStr(int x, int y, const char *str, int color)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(control_MY_PlrStringXY, 0, 0, 0, a)
-#endif
+PAD_100(control_MY_PlrStringXY, 0, 0, 0, 3) PAD_S100_104(control_MY_PlrStringXY, 0, 0, 0, d)
 /**
  * @brief Render text string to back buffer
  * @param x Screen coordinate
@@ -2008,9 +1982,9 @@ PAD_NAMES(control_MY_PlrStringXY, 0, 0, 0, a)
  */
 static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col, int base)
 {
-	int nOffset, screen_x;
+	int nOffset, widthOffset, screen_x;
 	const char *tmp;
-	int line, widthOffset;
+	int line;
 
 	nOffset = x + nBuffWTbl[y + SCREEN_Y] + SCREEN_X;
 	widthOffset = endX - x + 1;
@@ -2038,11 +2012,7 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(control_DrawChr, 0, 0, 1, 1)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(control_DrawChr, 0, 0, 1, f)
-#endif
+PAD_100(control_DrawChr, 0, 0, 0, e) PAD_S100_104(control_DrawChr, 0, 0, 1, c)
 void DrawChr()
 {
 	char col, chrstr[64];
@@ -2275,9 +2245,7 @@ void DrawChr()
 	ADD_PlrStringXY(143, 332, 174, chrstr, col);
 }
 
-#if VERSION == 100
-PAD_NAMES(control_CheckLvlBtn, 0, 0, 1, 8)
-#endif
+PAD_100(control_CheckLvlBtn, 0, 0, 1, 8)
 void CheckLvlBtn()
 {
 	if (!lvlbtndown && MouseX >= 40 + PANEL_LEFT && MouseX <= 81 + PANEL_LEFT && MouseY >= -39 + PANEL_TOP && MouseY <= -17 + PANEL_TOP)
@@ -2825,11 +2793,7 @@ static char *control_print_talk_msg(char *msg, int x, int y, int *nOffset, int c
 	return NULL;
 }
 
-#if VERSION == 100
-PAD_NAMES(control_DrawTalkPan, 0, 0, 7, 8)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(control_DrawTalkPan, 0, 0, 1, 9)
-#endif
+PAD_100(control_DrawTalkPan, 0, 0, 7, 8) PAD_S100_104(control_DrawTalkPan, 0, 0, 1, 9)
 void DrawTalkPan()
 {
 	int off, talk_btn, i, nCel, x, color;

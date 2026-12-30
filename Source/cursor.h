@@ -16,13 +16,9 @@
 extern int cursW;
 extern int cursH;
 extern int pcursmonst;
-#if VERSION == 100
-PAD_NAMES(cursor_icursW28, 0, 0, 1, d)
-#endif
+PAD_100(cursor_icursW28, 0, 0, 1, d)
 extern int icursW28;
-#if VERSION == 100
-PAD_NAMES(cursor_icursH28, 0, 0, 0, 3)
-#endif
+PAD_100(cursor_icursH28, 0, 0, 0, 3)
 extern int icursH28;
 extern BYTE *pCursCels;
 #ifdef HELLFIRE
@@ -34,9 +30,7 @@ extern int icursW;
 extern char pcursitem;
 extern char pcursobj;
 extern char pcursplr;
-#if VERSION == 100
-PAD_NAMES(cursor_cursmx, 0, 0, 1, b)
-#endif
+PAD_100(cursor_cursmx, 0, 0, 1, b)
 extern int cursmx;
 extern int cursmy;
 extern int pcurs;
@@ -50,9 +44,7 @@ void InitLevelCursor();
 void CheckCursMove();
 
 /* rdata */
-#if VERSION == 100
-PAD_NAMES(cursor_InvItemWidth, 0, 0, 1, 9)
-#endif
+PAD_100(cursor_InvItemWidth, 0, 0, 1, 9)
 extern const int InvItemWidth[];
 #if VERSION == 100
 #ifdef PAD_MISSILES

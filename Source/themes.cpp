@@ -52,11 +52,7 @@ BOOL pFountainFlag ZERO;
 BOOL bFountainFlag ZERO;
 BOOL bCrossFlag ZERO;
 
-#if VERSION == 100
-PAD_NAMES(themes_TFit_Shrine, 0, 0, 1, 3)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(themes_TFit_Shrine, 0, 0, 0, a)
-#endif
+PAD_100(themes_TFit_Shrine, 0, 0, 1, 3) PAD_102(themes_TFit_Shrine, 0, 0, 0, a)
 BOOL TFit_Shrine(int i)
 {
 	int xp, yp, found;
@@ -155,9 +151,7 @@ BOOL TFit_Obj5(int t)
 	return TRUE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(themes_TFit_SkelRoom, 0, 0, a, 6)
-#endif
+PAD_102(themes_TFit_SkelRoom, 0, 0, a, 6)
 BOOL TFit_SkelRoom(int t)
 {
 	int i;
@@ -222,9 +216,7 @@ BOOL CheckThemeObj3(int xp, int yp, int t, int f)
 	return TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(themes_TFit_Obj3, 0, 0, 1, c)
-#endif
+PAD_100(themes_TFit_Obj3, 0, 0, 1, c)
 BOOL TFit_Obj3(int t)
 {
 	int xp, yp;
@@ -420,9 +412,7 @@ BOOL CheckThemeRoom(int tv)
 	return TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(themes_InitThemes, 0, 0, 1, c)
-#endif
+PAD_100(themes_InitThemes, 0, 0, 1, c)
 void InitThemes()
 {
 	int i, j;
@@ -511,9 +501,7 @@ void HoldThemeRooms()
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(themes_PlaceThemeMonsts, 0, 0, 0, f)
-#endif
+PAD_S100_104(themes_PlaceThemeMonsts, 0, 0, 0, f)
 /**
  * PlaceThemeMonsts places theme monsters with the specified frequency.
  *
@@ -550,9 +538,7 @@ void PlaceThemeMonsts(int t, int f)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(themes_Theme_Barrel, 0, 0, 0, 2)
-#endif
+PAD_S100_104(themes_Theme_Barrel, 0, 0, 0, 2)
 /**
  * Theme_Barrel initializes the barrel theme.
  *
@@ -582,9 +568,7 @@ void Theme_Barrel(int t)
 	PlaceThemeMonsts(t, monstrnd[leveltype - 1]);
 }
 
-#if VERSION == 100
-PAD_NAMES(themes_Theme_Shrine, 0, 0, 0, a)
-#endif
+PAD_100(themes_Theme_Shrine, 0, 0, 0, a)
 /**
  * Theme_Shrine initializes the shrine theme.
  *
@@ -804,9 +788,7 @@ void Theme_Library(int t)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(themes_Theme_Torture, 0, 0, 0, 6)
-#endif
+PAD_100(themes_Theme_Torture, 0, 0, 0, 6)
 /**
  * Theme_Torture initializes the torture theme.
  *
@@ -833,9 +815,7 @@ void Theme_Torture(int t)
 	PlaceThemeMonsts(t, monstrnd[leveltype - 1]);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(themes_Theme_BloodFountain, 0, 0, 1, c)
-#endif
+PAD_102(themes_Theme_BloodFountain, 0, 0, 1, c)
 /**
  * Theme_BloodFountain initializes the blood fountain theme.
  * @param t Theme number (index into theme array).

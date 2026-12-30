@@ -7,16 +7,12 @@
 int zzinv_pre_0(int); int zzinv_pre_1(int); int zzinv_pre_2(int); int zzinv_pre_3(int); int zzinv_pre_4(int); int zzinv_pre_5(int); int zzinv_pre_6(int); int zzinv_pre_7(int); int zzinv_pre_8(int); int zzinv_pre_9(int); int zzinv_pre_a(int); int zzinv_pre_b(int); int zzinv_pre_c(int); int zzinv_pre_d(int); int zzinv_pre_e(int); int zzinv_pre_f(int); int zzinv_pre_10(int); int zzinv_pre_11(int); int zzinv_pre_12(int); int zzinv_pre_13(int); int zzinv_pre_14(int); int zzinv_pre_15(int); int zzinv_pre_16(int); int zzinv_pre_17(int); int zzinv_pre_18(int); int zzinv_pre_19(int); int zzinv_pre_1a(int); int zzinv_pre_1b(int); int zzinv_pre_1c(int); int zzinv_pre_1d(int); int zzinv_pre_1e(int); int zzinv_pre_1f(int); int zzinv_pre_20(int); int zzinv_pre_21(int); int zzinv_pre_22(int); int zzinv_pre_23(int); int zzinv_pre_24(int); int zzinv_pre_25(int); int zzinv_pre_26(int); int zzinv_pre_27(int); int zzinv_pre_28(int); int zzinv_pre_29(int); int zzinv_pre_2a(int); int zzinv_pre_2b(int); int zzinv_pre_2c(int); int zzinv_pre_2d(int); int zzinv_pre_2e(int); int zzinv_pre_2f(int); int zzinv_pre_30(int); int zzinv_pre_31(int); int zzinv_pre_32(int); int zzinv_pre_33(int); int zzinv_pre_34(int); int zzinv_pre_35(int);
 #endif
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(inv, 0, 0, 0, b)
-#endif
+PAD_100(inv, 0, 0, 0, b)
 
 /** Specifies the starting inventory slots for placement of 2x2 items. */
 int AP2x2Tbl[10] = { 8, 28, 6, 26, 4, 24, 2, 22, 0, 20 };
 BOOL invflag ZERO;
-#if VERSION == 100
-PAD_NAMES(inv_pInvCels, 0, 0, 1, 9)
-#endif
+PAD_100(inv_pInvCels, 0, 0, 1, 9)
 static BYTE *pInvCels ZERO;
 BOOL drawsbarflag ZERO;
 /**
@@ -122,11 +118,7 @@ static DWORD sgdwLastTime = 0; // check name
 
 /* data */
 
-#if VERSION == 100
-PAD_NAMES(inv_FreeInvGFX, 0, 0, 0, c)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_FreeInvGFX, 0, 0, 0, 7)
-#endif
+PAD_100(inv_FreeInvGFX, 0, 0, 0, c) PAD_102(inv_FreeInvGFX, 0, 0, 0, 7)
 void FreeInvGFX()
 {
 	MemFreeDbg(pInvCels);
@@ -217,9 +209,7 @@ void InvDrawSlotBack(int X, int Y, int W, int H)
 #endif
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_DrawInv, 0, 0, 0, 8)
-#endif
+PAD_102(inv_DrawInv, 0, 0, 0, 8)
 /**
  * @brief Render the inventory panel to the back buffer
  */
@@ -774,11 +764,7 @@ void DrawInvBelt()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(inv_AutoPlace, 0, 0, 1, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_AutoPlace, 0, 0, 0, b)
-#endif
+PAD_100(inv_AutoPlace, 0, 0, 1, 5) PAD_102(inv_AutoPlace, 0, 0, 0, b)
 BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 {
 	int j, i, xx, yy;
@@ -834,9 +820,7 @@ BOOL AutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 	return done;
 }
 
-#if VERSION == 100
-PAD_NAMES(inv_SpecialAutoPlace, 0, 0, 4, 3)
-#endif
+PAD_100(inv_SpecialAutoPlace, 0, 0, 4, 3)
 BOOL SpecialAutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 {
 	int i, j, xx, yy;
@@ -904,9 +888,7 @@ BOOL SpecialAutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 	return done;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_GoldAutoPlace, 0, 0, 0, 6)
-#endif
+PAD_102(inv_GoldAutoPlace, 0, 0, 0, 6)
 BOOL GoldAutoPlace(int pnum)
 {
 	int unused, ii, unused2; // the original has three more locals
@@ -1021,11 +1003,7 @@ BOOL GoldAutoPlace(int pnum)
 	return done;
 }
 
-#if VERSION == 100
-PAD_NAMES(inv_WeaponAutoPlace, 0, 0, 0, d)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_WeaponAutoPlace, 0, 0, f, a)
-#endif
+PAD_100(inv_WeaponAutoPlace, 0, 0, 0, d) PAD_102(inv_WeaponAutoPlace, 0, 0, f, a)
 BOOL WeaponAutoPlace(int pnum)
 {
 #ifdef HELLFIRE
@@ -1077,11 +1055,7 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 	return h._iCurs + CURSOR_FIRSTITEM;
 }
 
-#if HELLFIRE >= 101
-PAD_NAMES(inv_CheckInvPaste, 0, 0, 8, 0)
-#elif VERSION == 100
-PAD_NAMES(inv_CheckInvPaste, 0, 0, 9, 7)
-#endif
+PAD_100(inv_CheckInvPaste, 0, 0, 9, 7) PAD_HF(inv_CheckInvPaste, 0, 0, 8, 0)
 void CheckInvPaste(int pnum, int mx, int my)
 {
 #if VERSION == 100
@@ -1221,11 +1195,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 		else if (plr[pnum]._pClass == PC_MONK)
 			PlaySFX(PS_MONK13);
 		else if (plr[pnum]._pClass == PC_BARD)
-#if HELLFIRE >= 101
-			PlaySFX(PS_ROGUE13);
-#else
 			PlaySFX(PS_BARD13);
-#endif
 #if HELLFIRE >= 101
 		else if (plr[pnum]._pClass == PC_BARBARIAN)
 			PlaySFX(PS_WARR13);
@@ -1566,9 +1536,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_CheckInvSwap, 0, 0, 1, d)
-#endif
+PAD_102(inv_CheckInvSwap, 0, 0, 1, d)
 #if VERSION >= 102
 void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed, BOOL bId)
 #else
@@ -1603,9 +1571,7 @@ void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed)
 	CalcPlrInv(pnum, TRUE);
 }
 
-#if VERSION == 100
-PAD_NAMES(inv_CheckInvCut, 0, 0, 0, e)
-#endif
+PAD_100(inv_CheckInvCut, 0, 0, 0, e)
 void CheckInvCut(int pnum, int mx, int my)
 {
 #if VERSION == 100
@@ -1774,9 +1740,7 @@ void CheckInvCut(int pnum, int mx, int my)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_inv_update_rem_item, 0, 0, 6, 4)
-#endif
+PAD_102(inv_inv_update_rem_item, 0, 0, 6, 4)
 void inv_update_rem_item(int pnum, BYTE iv)
 {
 	if (iv < NUM_INVLOC) {
@@ -1970,11 +1934,7 @@ void CheckQuestItem(int pnum)
 		else if (plr[pnum]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK95;
 		} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE95;
-#else
 			sfxdnum = PS_BARD95;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR95;
@@ -2003,11 +1963,7 @@ void CheckQuestItem(int pnum)
 			else if (plr[myplr]._pClass == PC_MONK) {
 				sfxdnum = PS_MONK89;
 			} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-				sfxdnum = PS_ROGUE89;
-#else
 				sfxdnum = PS_BARD89;
-#endif
 #if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				sfxdnum = PS_WARR89;
@@ -2031,11 +1987,7 @@ void CheckQuestItem(int pnum)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK88;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE88;
-#else
 			sfxdnum = PS_BARD88;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR88;
@@ -2063,11 +2015,7 @@ void CheckQuestItem(int pnum)
 			else if (plr[myplr]._pClass == PC_MONK) {
 				sfxdnum = PS_MONK87;
 			} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-				sfxdnum = PS_ROGUE87;
-#else
 				sfxdnum = PS_BARD87;
-#endif
 #if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				sfxdnum = PS_WARR87;
@@ -2091,11 +2039,7 @@ void CheckQuestItem(int pnum)
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK91;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE91;
-#else
 			sfxdnum = PS_BARD91;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR91;
@@ -2119,11 +2063,7 @@ void CheckQuestItem(int pnum)
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK79;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE79;
-#else
 			sfxdnum = PS_BARD79;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR79;
@@ -2153,11 +2093,7 @@ void CheckQuestItem(int pnum)
 			} else if (plr[myplr]._pClass == PC_MONK) {
 				sfxdnum = PS_MONK46;
 			} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-				sfxdnum = PS_ROGUE46;
-#else
 				sfxdnum = PS_BARD46;
-#endif
 #if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				sfxdnum = PS_WARR46;
@@ -2257,11 +2193,7 @@ void InvGetItem(int pnum, int ii)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(inv_AutoGetItem, 0, 0, 4, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_AutoGetItem, 0, 1, a, 0)
-#endif
+PAD_100(inv_AutoGetItem, 0, 0, 4, 9) PAD_102(inv_AutoGetItem, 0, 1, a, 0)
 void AutoGetItem(int pnum, int ii)
 {
 	int idx, w, i, h;
@@ -2425,11 +2357,7 @@ void AutoGetItem(int pnum, int ii)
 			} else if (plr[pnum]._pClass == PC_MONK) {
 				PlaySFX(random_(0, 3) + PS_MONK14);
 			} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-				PlaySFX(random_(0, 3) + PS_ROGUE14);
-#else
 				PlaySFX(random_(0, 3) + PS_BARD14);
-#endif
 #if HELLFIRE >= 101
 			} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 				PlaySFX(random_(0, 3) + PS_WARR14);
@@ -2447,9 +2375,7 @@ void AutoGetItem(int pnum, int ii)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_FindGetItem, 0, 0, 1, 7)
-#endif
+PAD_102(inv_FindGetItem, 0, 0, 1, 7)
 int FindGetItem(int idx, WORD ci, int iseed)
 {
 	int i, ii;
@@ -2536,9 +2462,7 @@ void SyncGetItem(int x, int y, int idx, WORD ci, int iseed)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(inv_CanPut, 0, 0, 1, 6)
-#endif
+PAD_102(inv_CanPut, 0, 0, 1, 6)
 BOOL CanPut(int x, int y)
 {
 	char oi, oi2;
@@ -2730,9 +2654,7 @@ int InvPutItem(int pnum, int x, int y)
 	return ii;
 }
 
-#if VERSION == 100
-PAD_NAMES(inv_SyncPutItem, 0, 0, a, 5)
-#endif
+PAD_100(inv_SyncPutItem, 0, 0, a, 5)
 int SyncPutItem(int pnum, int x, int y, int idx, WORD icreateinfo, int iseed, int Id, int dur, int mdur, int ch, int mch, int ivalue, DWORD ibuff
 #if HELLFIRE >= 101
     ,
@@ -2985,9 +2907,7 @@ BOOL UseScroll()
 	return FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(inv_UseStaffCharge, 0, 0, 0, 6)
-#endif
+PAD_100(inv_UseStaffCharge, 0, 0, 0, 6)
 void UseStaffCharge(int pnum)
 {
 	if (plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype != ITYPE_NONE
@@ -3097,11 +3017,7 @@ BOOL UseInvItem(int pnum, int cii)
 		else if (plr[pnum]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK95;
 		} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE95;
-#else
 			sfxdnum = PS_BARD95;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR95;
@@ -3125,11 +3041,7 @@ BOOL UseInvItem(int pnum, int cii)
 		} else if (plr[pnum]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK29;
 		} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE29;
-#else
 			sfxdnum = PS_BARD29;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR29;
@@ -3155,11 +3067,7 @@ BOOL UseInvItem(int pnum, int cii)
 		} else if (plr[pnum]._pClass == PC_MONK) {
 			PlaySFX(PS_MONK13);
 		} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			PlaySFX(PS_ROGUE13);
-#else
 			PlaySFX(PS_BARD13);
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 			PlaySFX(PS_WARR13);

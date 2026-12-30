@@ -26,9 +26,7 @@ int sound_get_or_set_sound_volume(int volume);
 
 extern BOOLEAN gbMusicOn;
 extern BOOLEAN gbSoundOn;
-#if VERSION == 100
-PAD_NAMES(sound_gbDupSounds, 0, 0, 1, 2)
-#endif
+PAD_100(sound_gbDupSounds, 0, 0, 1, 2)
 extern BOOLEAN gbDupSounds;
 
 #endif /* __SOUND_H__ */

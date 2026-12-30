@@ -5,11 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if HELLFIRE >= 101
-PAD_NAMES(player, 0, 0, 0, b)
-#elif VERSION == 100
-PAD_NAMES(player, 0, 0, 1, 4)
-#endif
+PAD_100(player, 0, 0, 1, 4) PAD_HF(player, 0, 0, 0, b)
 
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 PlayerStruct *plr = NULL;
@@ -271,9 +267,7 @@ static BYTE plr_gfx_bflag ZERO;
 #if !defined(HELLFIRE) && (VERSION < 105 || VERSION >= 109)
 static int plr_sframe_sizes ZERO;
 #endif
-#if VERSION == 100
-PAD_NAMES(player_deathdelay, 0, 0, 0, 8)
-#endif
+PAD_100(player_deathdelay, 0, 0, 0, 8)
 int deathdelay ZERO;
 static int plr_dframeSizes ZERO;
 #ifdef HELLFIRE
@@ -331,11 +325,7 @@ const char *const ClassDirTbl[NUM_CLASSES] = {
 
 /* data */
 
-#if VERSION == 100
-PAD_NAMES(player_SetPlayerGPtrs, 0, 1, 2, a)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(player_SetPlayerGPtrs, 0, 0, 0, 2)
-#endif
+PAD_100(player_SetPlayerGPtrs, 0, 1, 2, a) PAD_102(player_SetPlayerGPtrs, 0, 0, 0, 2)
 void SetPlayerGPtrs(BYTE *pData, BYTE **pAnim)
 {
 	int i;
@@ -1133,9 +1123,7 @@ int CalcStatDiff(int pnum)
 }
 #endif
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(player_NextPlrLevel, 0, 0, 0, 1)
-#endif
+PAD_102(player_NextPlrLevel, 0, 0, 0, 1)
 void NextPlrLevel(int pnum)
 {
 	int hp;
@@ -1204,9 +1192,7 @@ void NextPlrLevel(int pnum)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_AddPlrExperience, 0, 0, 0, b)
-#endif
+PAD_100(player_AddPlrExperience, 0, 0, 0, b)
 void AddPlrExperience(int pnum, int lvl, int exp)
 {
 	int powerLvlCap, expCap, newLvl, i;
@@ -1264,9 +1250,7 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 	NetSendCmdParam1(FALSE, CMD_PLRLEVEL, plr[myplr]._pLevel);
 }
 
-#if VERSION == 100
-PAD_NAMES(player_AddPlrMonstExper, 0, 0, 1, 8)
-#endif
+PAD_100(player_AddPlrMonstExper, 0, 0, 1, 8)
 void AddPlrMonstExper(int lvl, int exp, char pmask)
 {
 	int totplrs, i, e;
@@ -1410,9 +1394,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_InitMultiView, 0, 0, 6, 7)
-#endif
+PAD_100(player_InitMultiView, 0, 0, 6, 7)
 void InitMultiView()
 {
 	if ((DWORD)myplr >= MAX_PLRS) {
@@ -1529,9 +1511,7 @@ BOOL PlrDirOK(int pnum, int dir)
 	return isOk;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_PlrClrTrans, 0, 1, c, 0)
-#endif
+PAD_104(player_PlrClrTrans, 0, 1, c, 0)
 void PlrClrTrans(int x, int y)
 {
 	int j, i;
@@ -1640,9 +1620,7 @@ void StartWalkStand(int pnum)
 	}
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_PM_ChangeLightOff, 0, 0, 1, 5)
-#endif
+PAD_104(player_PM_ChangeLightOff, 0, 0, 1, 5)
 void PM_ChangeLightOff(int pnum)
 {
 	int x, y;
@@ -1722,11 +1700,7 @@ void PM_ChangeOffset(int pnum)
 	PM_ChangeLightOff(pnum);
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_StartWalk, 0, 0, 1, f)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(player_StartWalk, 0, 0, 0, 3)
-#endif
+PAD_102(player_StartWalk, 0, 0, 0, 3) PAD_104(player_StartWalk_104, 0, 0, 1, c)
 /**
  * @brief Starting a move action towards NW, N, or NE
  */
@@ -1800,9 +1774,7 @@ void StartWalk(int pnum, int xvel, int yvel, int xadd, int yadd, int EndDir, int
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_StartWalk2, 0, 0, b, 0)
-#endif
+PAD_100(player_StartWalk2, 0, 0, b, 0)
 /**
  * @brief Starting a move action towards SW, S, or SE
  */
@@ -1886,9 +1858,7 @@ void StartWalk2(int pnum, int xvel, int yvel, int xoff, int yoff, int xadd, int 
 	}
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_StartWalk3, 0, 2, c, 1)
-#endif
+PAD_104(player_StartWalk3, 0, 2, c, 1)
 /**
  * @brief Starting a move action towards W or E
  */
@@ -2085,9 +2055,7 @@ void StartSpell(int pnum, int d, int cx, int cy)
 	plr[pnum]._pVar8 = 1;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_FixPlrWalkTags, 0, 0, 2, 8)
-#endif
+PAD_104(player_FixPlrWalkTags, 0, 0, 2, 8)
 void FixPlrWalkTags(int pnum)
 {
 	int pp, pn;
@@ -2115,9 +2083,7 @@ void FixPlrWalkTags(int pnum)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_RemovePlrFromMap, 0, 0, c, d)
-#endif
+PAD_100(player_RemovePlrFromMap, 0, 0, c, d)
 void RemovePlrFromMap(int pnum)
 {
 	int x, y;
@@ -2138,9 +2104,7 @@ void RemovePlrFromMap(int pnum)
 				dPlayer[x][y] = 0;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_StartPlrHit, 0, 0, 2, 0)
-#endif
+PAD_104(player_StartPlrHit, 0, 0, 2, 0)
 void StartPlrHit(int pnum, int dam, BOOL forcehit)
 {
 	int pd;
@@ -2166,11 +2130,7 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit)
 	} else if (plr[pnum]._pClass == PC_MONK) {
 		PlaySfxLoc(PS_MONK69, plr[pnum]._px, plr[pnum]._py);
 	} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-		PlaySfxLoc(PS_ROGUE69, plr[pnum]._px, plr[pnum]._py);
-#else
 		PlaySfxLoc(PS_BARD69, plr[pnum]._px, plr[pnum]._py);
-#endif
 #if HELLFIRE >= 101
 	} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 		PlaySfxLoc(PS_WARR69, plr[pnum]._px, plr[pnum]._py);
@@ -2232,11 +2192,7 @@ void RespawnDeadItem(ItemStruct *itm, int x, int y)
 	itm->_itype = ITYPE_NONE;
 }
 
-#if VERSION == 100
-PAD_NAMES(player_PlrDeadItem, 0, 0, 0, c)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_PlrDeadItem, 0, 0, 0, 5)
-#endif
+PAD_100(player_PlrDeadItem, 0, 0, 0, c) PAD_104(player_PlrDeadItem, 0, 0, 0, 5)
 static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 {
 	int x, y, i, k, j;
@@ -2273,11 +2229,7 @@ static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_StartPlayerKill, 0, 0, 0, d)
-#elif VERSION == 107
-PAD_NAMES(player_StartPlayerKill, 0, 0, c, 5)
-#endif
+PAD_100(player_StartPlayerKill, 0, 0, 0, d) PAD_107(player_StartPlayerKill, 0, 0, c, 5)
 void StartPlayerKill(int pnum, int earflag)
 {
 	ItemStruct ear;
@@ -2316,11 +2268,7 @@ void StartPlayerKill(int pnum, int earflag)
 	} else if (plr[pnum]._pClass == PC_MONK) {
 		PlaySfxLoc(PS_MONK71, p->_px, p->_py);
 	} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-		PlaySfxLoc(PS_ROGUE71, p->_px, p->_py);
-#else
 		PlaySfxLoc(PS_BARD71, p->_px, p->_py);
-#endif
 #if HELLFIRE >= 101
 	} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 		PlaySfxLoc(PS_WARR71, p->_px, p->_py);
@@ -2432,9 +2380,7 @@ void StartPlayerKill(int pnum, int earflag)
 #endif
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_DropHalfPlayersGold, 0, 0, 0, 6)
-#endif
+PAD_104(player_DropHalfPlayersGold, 0, 0, 0, 6)
 void DropHalfPlayersGold(int pnum)
 {
 	int i, hGold;
@@ -2651,11 +2597,7 @@ void RemovePlrMissiles(int pnum)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_InitLevelChange, 0, 0, 0, a)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(player_InitLevelChange, 0, 0, 0, 6)
-#endif
+PAD_100(player_InitLevelChange, 0, 0, 0, a) PAD_102(player_InitLevelChange, 0, 0, 0, 6)
 void InitLevelChange(int pnum)
 {
 	RemovePlrMissiles(pnum);
@@ -2849,13 +2791,7 @@ BOOL PM_DoWalk(int pnum)
 	return rv;
 }
 
-#if VERSION == 100
-PAD_NAMES(player_PM_DoWalk2, 0, 0, 9, e)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_PM_DoWalk2, 0, 0, c, 0)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(player_PM_DoWalk2, 0, 0, 0, 8)
-#endif
+PAD_100(player_PM_DoWalk2, 0, 0, 9, e) PAD_102(player_PM_DoWalk2, 0, 0, 0, 8) PAD_104(player_PM_DoWalk2_104, 0, 0, b, 8)
 /**
  * @brief Movement towards SW, S, and SE
  */
@@ -3386,9 +3322,7 @@ BOOL PlrHitMonst(int pnum, int m)
 	return rv;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_PlrHitPlr, 0, 0, e, 4)
-#endif
+PAD_104(player_PlrHitPlr, 0, 0, e, 4)
 BOOL PlrHitPlr(int pnum, char p)
 {
 	BOOL rv;
@@ -3834,9 +3768,7 @@ BOOL PM_DoBlock(int pnum)
 	return FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(player_PM_DoSpell, 0, 0, 0, 1)
-#endif
+PAD_100_102(player_PM_DoSpell, 0, 0, 0, 1)
 BOOL PM_DoSpell(int pnum)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -4029,17 +3961,13 @@ BOOL PM_DoDeath(int pnum)
 	return FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(player_PM_DoNewLvl, 0, 0, 8, 8)
-#endif
+PAD_100(player_PM_DoNewLvl, 0, 0, 8, 8)
 BOOL PM_DoNewLvl(int pnum)
 {
 	return FALSE;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_CheckNewPath, 0, 0, 0, 2)
-#endif
+PAD_104(player_CheckNewPath, 0, 0, 0, 2)
 void CheckNewPath(int pnum)
 {
 	int oi;
@@ -4366,9 +4294,7 @@ void CheckNewPath(int pnum)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_PlrDeathModeOK, 0, 0, 9, 4)
-#endif
+PAD_100(player_PlrDeathModeOK, 0, 0, 9, 4)
 BOOL PlrDeathModeOK(int p)
 {
 	if (p != myplr) {
@@ -4390,9 +4316,7 @@ BOOL PlrDeathModeOK(int p)
 	return FALSE;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_ValidatePlayer, 0, 0, 1, d)
-#endif
+PAD_104(player_ValidatePlayer, 0, 0, 1, d)
 void ValidatePlayer()
 {
 	int unused; // the original has one more local here
@@ -4619,9 +4543,7 @@ void ClrPlrPath(int pnum)
 	FillMemory(plr[pnum].walkpath, sizeof(plr[pnum].walkpath), WALK_NONE);
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_PosOkPlayer, 0, 0, 3, b)
-#endif
+PAD_104(player_PosOkPlayer, 0, 0, 3, b)
 BOOL PosOkPlayer(int pnum, int x, int y)
 {
 	BOOL PosOK;
@@ -4771,11 +4693,7 @@ void CheckPlrSpell()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySFX(PS_MONK34);
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			PlaySFX(PS_ROGUE34);
-#else
 			PlaySFX(PS_BARD34);
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySFX(PS_WARR34);
@@ -4798,11 +4716,7 @@ void CheckPlrSpell()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySFX(PS_MONK27);
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			PlaySFX(PS_ROGUE27);
-#else
 			PlaySFX(PS_BARD27);
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySFX(PS_WARR27);
@@ -4865,11 +4779,7 @@ void CheckPlrSpell()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySFX(PS_MONK35);
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			PlaySFX(PS_ROGUE35);
-#else
 			PlaySFX(PS_BARD35);
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySFX(PS_WARR35);
@@ -4879,9 +4789,7 @@ void CheckPlrSpell()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_SyncPlrAnim, 0, 0, 0, 1)
-#endif
+PAD_100(player_SyncPlrAnim, 0, 0, 0, 1)
 void SyncPlrAnim(int pnum)
 {
 	int dir, sType;
@@ -4946,11 +4854,7 @@ void SyncPlrAnim(int pnum)
 	assert(plr[pnum]._pAnimData);
 }
 
-#if VERSION == 100
-PAD_NAMES(player_SyncInitPlrPos, 0, 0, 4, 3)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_SyncInitPlrPos, 0, 0, 0, a)
-#endif
+PAD_100(player_SyncInitPlrPos, 0, 0, 4, 3) PAD_104(player_SyncInitPlrPos, 0, 0, 0, a)
 void SyncInitPlrPos(int pnum)
 {
 	int x, y, xx, yy, range;
@@ -5181,11 +5085,7 @@ void ModifyPlrDex(int p, int l)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(player_ModifyPlrVit, 0, 0, 1, e)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(player_ModifyPlrVit, 0, 0, 5, 7)
-#endif
+PAD_100(player_ModifyPlrVit, 0, 0, 1, e) PAD_104(player_ModifyPlrVit, 0, 0, 5, 7)
 void ModifyPlrVit(int p, int l)
 {
 	int max;
@@ -5362,11 +5262,7 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK97;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE97;
-#else
 			sfxdnum = PS_BARD97;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR97;
@@ -5388,11 +5284,7 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK96;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE96;
-#else
 			sfxdnum = PS_BARD96;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR96B;
@@ -5414,11 +5306,7 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK98;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE98;
-#else
 			sfxdnum = PS_BARD98;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR98;
@@ -5440,11 +5328,7 @@ void PlayDungMsgs()
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK99;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE99;
-#else
 			sfxdnum = PS_BARD99;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR99;
@@ -5492,11 +5376,7 @@ void PlayDungMsgs()
 			sfxdnum = PS_MONK92;
 		}
 		else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE92;
-#else
 			sfxdnum = PS_BARD92;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR92;

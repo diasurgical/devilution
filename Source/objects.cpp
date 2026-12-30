@@ -4,11 +4,7 @@
  * Implementation of object functionality, interaction, spawning, loading, etc.
  */
 #include "all.h"
-#if HELLFIRE >= 101
-PAD_NAMES(objects, 0, 0, e, 7)
-#elif VERSION == 100
-PAD_NAMES(objects, 0, 0, 0, c)
-#endif
+PAD_100(objects, 0, 0, 0, c) PAD_HF(objects, 0, 0, e, 7)
 
 #if !defined(HELLFIRE) && VERSION < 105
 static int numobjfiles = 0;
@@ -261,11 +257,7 @@ int StoryText[3][3] = {
 static int numobjfiles = 0;
 #endif
 
-#if VERSION == 100
-PAD_NAMES(objects_InitObjectGFX, 0, 0, 0, d)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_InitObjectGFX, 0, 0, 4, 1)
-#endif
+PAD_100(objects_InitObjectGFX, 0, 0, 0, d) PAD_102(objects_InitObjectGFX, 0, 0, 4, 1)
 void InitObjectGFX()
 {
 	BOOLEAN fileload[56];
@@ -401,9 +393,7 @@ void InitRndLocObj(int min, int max, int objtype)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_InitRndLocBigObj, 0, 0, 0, e)
-#endif
+PAD_100(objects_InitRndLocBigObj, 0, 0, 0, e)
 #ifdef HELLFIRE
 static
 #endif
@@ -438,9 +428,7 @@ void InitRndLocBigObj(int min, int max, int objtype)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_InitRndLocObj5x5, 0, 0, 3, 5)
-#endif
+PAD_102(objects_InitRndLocObj5x5, 0, 0, 3, 5)
 void InitRndLocObj5x5(int min, int max, int objtype)
 {
 	int yp, xp;
@@ -511,9 +499,7 @@ void ClrAllObjects()
 	leverid = 1;
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_AddTortures, 0, 0, 0, b)
-#endif
+PAD_100(objects_AddTortures, 0, 0, 0, b)
 #ifdef HELLFIRE
 static
 #endif
@@ -782,9 +768,7 @@ void AddL2Objs(int x1, int y1, int x2, int y2)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_AddL3Objs, 0, 0, 0, 6)
-#endif
+PAD_100(objects_AddL3Objs, 0, 0, 0, 6)
 #ifdef HELLFIRE
 static
 #endif
@@ -803,15 +787,11 @@ void AddL3Objs(int x1, int y1, int x2, int y2)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_TorchLocOK, 0, 0, 0, f)
-#endif
+PAD_100(objects_TorchLocOK, 0, 0, 0, f)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_TorchLocOK, 0, 0, 5, 0)
-#endif
+PAD_102(objects_TorchLocOK, 0, 0, 5, 0)
 DIABOOL TorchLocOK(int xp, int yp)
 {
 	if (dFlags[xp][yp] & BFLAG_POPULATED)
@@ -986,9 +966,7 @@ void LoadMapObjects(BYTE *pMap, int startx, int starty, int x1, int y1, int w, i
 	InitObjFlag = FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_LoadMapObjs, 0, 0, 0, d)
-#endif
+PAD_100(objects_LoadMapObjs, 0, 0, 0, d)
 #ifdef HELLFIRE
 static
 #endif
@@ -1023,9 +1001,7 @@ void LoadMapObjs(BYTE *pMap, int startx, int starty)
 	InitObjFlag = FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_AddDiabObjs, 0, 0, 1, 6)
-#endif
+PAD_100(objects_AddDiabObjs, 0, 0, 1, 6)
 #ifdef HELLFIRE
 static
 #endif
@@ -1034,23 +1010,6 @@ void AddDiabObjs()
 	BYTE *lpSetPiece;
 	int sx, sy;
 
-#if VERSION == 105
-	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
-	sx = 2 * diabquad1x;
-	sy = 2 * diabquad1y;
-	LoadMapObjects(lpSetPiece, sx, sy, diabquad2x, diabquad2y, 11, 12, 1);
-	MemFreeDbg(lpSetPiece);
-	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab2a.DUN", NULL);
-	sx = 2 * diabquad2x;
-	sy = 2 * diabquad2y;
-	LoadMapObjects(lpSetPiece, sx, sy, diabquad3x, diabquad3y, 11, 11, 2);
-	MemFreeDbg(lpSetPiece);
-	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab3a.DUN", NULL);
-	sx = 2 * diabquad3x;
-	sy = 2 * diabquad3y;
-	LoadMapObjects(lpSetPiece, sx, sy, diabquad4x, diabquad4y, 9, 9, 3);
-	MemFreeDbg(lpSetPiece);
-#else
 	lpSetPiece = LoadFileInMem("Levels\\L4Data\\diab1.DUN", NULL);
 	sx = 2 * diabquad1x;
 	sy = 2 * diabquad1y;
@@ -1066,7 +1025,6 @@ void AddDiabObjs()
 	sy = 2 * diabquad3y;
 	LoadMapObjects(lpSetPiece, sx, sy, diabquad4x, diabquad4y, 9, 9, 3);
 	mem_free_dbg(lpSetPiece);
-#endif
 }
 
 #ifdef HELLFIRE
@@ -1187,9 +1145,7 @@ void AddHookedBodies(int freq)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_AddL4Goodies, 0, 0, 0, 3)
-#endif
+PAD_100(objects_AddL4Goodies, 0, 0, 0, 3)
 #ifdef HELLFIRE
 static
 #endif
@@ -1212,7 +1168,7 @@ static
 #endif
 void AddLazStand()
 {
-#if VERSION == 100
+#if VERSION == 100 && !defined(SPAWN)
 	int xp, yp, yy, xx, cnt;
 #else
 	int xp, yp, xx, yy, cnt;
@@ -1251,9 +1207,7 @@ void AddLazStand()
 	AddObject(OBJ_STORYCANDLE, xp - 1, yp + 1);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_InitObjects, 0, 0, 4, f)
-#endif
+PAD_102(objects_InitObjects, 0, 0, 4, f)
 void InitObjects()
 {
 	int sp_id;
@@ -1629,9 +1583,7 @@ void AddChest(int i, int t)
 	object[i]._oVar2 = random_(147, 8);
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_AddL2Door, 0, 0, 4, 9)
-#endif
+PAD_100(objects_AddL2Door, 0, 0, 4, 9)
 #ifdef HELLFIRE
 static
 #endif
@@ -1802,9 +1754,7 @@ void AddShrine(int i)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_AddBookcase, 0, 0, 0, 6)
-#endif
+PAD_102(objects_AddBookcase, 0, 0, 0, 6)
 void AddBookcase(int i)
 {
 	assert((DWORD)i < MAXOBJECTS);
@@ -2028,9 +1978,7 @@ void GetRndObjLoc(int randarea, int &xx, int &yy)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_AddMushPatch, 0, 0, 4, 1)
-#endif
+PAD_102(objects_AddMushPatch, 0, 0, 4, 1)
 void AddMushPatch()
 {
 	int i;
@@ -2330,9 +2278,7 @@ void Obj_Light(int i, int lr)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_Obj_Circle, 0, 0, 1, 7)
-#endif
+PAD_100(objects_Obj_Circle, 0, 0, 1, 7)
 void Obj_Circle(int i)
 {
 	int ox, wx, wy, oy;
@@ -2388,9 +2334,7 @@ void Obj_StopAnim(int i)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_Obj_Door, 0, 0, 2, 9)
-#endif
+PAD_102(objects_Obj_Door, 0, 0, 2, 9)
 void Obj_Door(int i)
 {
 	int dx, dy;
@@ -2438,9 +2382,7 @@ void ActivateTrapLine(int ttype, int tid)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_Obj_FlameTrap, 0, 0, 1, 4)
-#endif
+PAD_100(objects_Obj_FlameTrap, 0, 0, 1, 4)
 void Obj_FlameTrap(int i)
 {
 	int x, y;
@@ -2485,13 +2427,11 @@ void Obj_FlameTrap(int i)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_Obj_Trap, 0, 0, 0, 3)
-#endif
+PAD_102(objects_Obj_Trap, 0, 0, 0, 3)
 void Obj_Trap(int i)
 {
 	int oti, dir, x, y, ox, oy, sx, sy, dx, dy;
-#if !defined(HELLFIRE) && VERSION < 108
+#ifndef HELLFIRE
 	BOOL otrig;
 #else
 	BOOLEAN otrig;
@@ -2548,9 +2488,7 @@ void Obj_Trap(int i)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_Obj_BCrossDamage, 0, 0, 1, a)
-#endif
+PAD_102(objects_Obj_BCrossDamage, 0, 0, 1, a)
 void Obj_BCrossDamage(int i)
 {
 	int fire_resist;
@@ -2583,11 +2521,7 @@ void Obj_BCrossDamage(int i)
 		} else if (plr[myplr]._pClass == PC_MONK) {
 			PlaySfxLoc(PS_MONK68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			PlaySfxLoc(PS_ROGUE68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
-#else
 			PlaySfxLoc(PS_BARD68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			PlaySfxLoc(PS_WARR68, plr[myplr]._px, plr[myplr]._py); // CODEFIX: isn't using PlaySfxLoc on myplr equal to just using PlaySFX?
@@ -3069,9 +3003,7 @@ void OperateL1RDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateL1LDoor, 0, 0, 0, 5)
-#endif
+PAD_102(objects_OperateL1LDoor, 0, 0, 0, 5)
 void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 {
 	int xp, yp;
@@ -3181,9 +3113,7 @@ void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateL2RDoor, 0, 0, 0, 9)
-#endif
+PAD_100(objects_OperateL2RDoor, 0, 0, 0, 9)
 #ifdef HELLFIRE
 static
 #endif
@@ -3282,9 +3212,7 @@ void OperateL2LDoor(int pnum, int oi, BOOL sendflag)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateL3RDoor, 0, 0, 0, 6)
-#endif
+PAD_S100_104(objects_OperateL3RDoor, 0, 0, 0, 6)
 void OperateL3RDoor(int pnum, int oi, DIABOOL sendflag)
 {
 	int xp, yp;
@@ -3495,9 +3423,7 @@ void OperateL1Door(int pnum, int i, DIABOOL sendflag)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateLever, 0, 0, 0, 5)
-#endif
+PAD_102(objects_OperateLever, 0, 0, 0, 5)
 void OperateLever(int pnum, int i)
 {
 	int j, oi;
@@ -3535,15 +3461,11 @@ void OperateLever(int pnum, int i)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateBook, 0, 0, 2, 8)
-#endif
+PAD_100(objects_OperateBook, 0, 0, 2, 8)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateBook, 0, 0, 1, 6)
-#endif
+PAD_102(objects_OperateBook, 0, 0, 1, 6)
 void OperateBook(int pnum, int i)
 {
 	int oi, j, dx, dy;
@@ -3713,9 +3635,7 @@ void OperateSChambBk(int pnum, int i)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateChest, 0, 0, 4, f)
-#endif
+PAD_102(objects_OperateChest, 0, 0, 4, f)
 void OperateChest(int pnum, int i, DIABOOL sendmsg)
 {
 	int j, mdir, mtype;
@@ -3776,9 +3696,7 @@ void OperateChest(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateMushPatch, 0, 0, 0, 5)
-#endif
+PAD_100(objects_OperateMushPatch, 0, 0, 0, 5)
 #ifdef HELLFIRE
 static
 #endif
@@ -3800,11 +3718,7 @@ void OperateMushPatch(int pnum, int i)
 			} else if (plr[myplr]._pClass == PC_MONK) {
 				PlaySFX(PS_MONK13);
 			} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-				PlaySFX(PS_ROGUE13);
-#else
 				PlaySFX(PS_BARD13);
-#endif
 #if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				PlaySFX(PS_WARR13);
@@ -3848,11 +3762,7 @@ void OperateInnSignChest(int pnum, int i)
 			} else if (plr[myplr]._pClass == PC_MONK) {
 				PlaySFX(PS_MONK24);
 			} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-				PlaySFX(PS_ROGUE24);
-#else
 				PlaySFX(PS_BARD24);
-#endif
 #if HELLFIRE >= 101
 			} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 				PlaySFX(PS_WARR24);
@@ -3909,11 +3819,7 @@ void OperateSlainHero(int pnum, int i, DIABOOL sendmsg)
 				PlaySfxLoc(PS_MONK9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
 			} else if (plr[pnum]._pClass == PC_BARD) {
 				CreateMagicWeapon(object[i]._ox, object[i]._oy, ITYPE_SWORD, ICURS_BASTARD_SWORD, FALSE, TRUE);
-#if HELLFIRE >= 101
-				PlaySfxLoc(PS_ROGUE9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
-#else
 				PlaySfxLoc(PS_BARD9, plr[myplr]._px, plr[myplr]._py); // CODEFIX: use pnum instead of myplr or use PlaySFX
-#endif
 #if HELLFIRE >= 101
 			} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 				CreateMagicWeapon(object[i]._ox, object[i]._oy, ITYPE_AXE, ICURS_BATTLE_AXE, FALSE, TRUE);
@@ -3994,9 +3900,7 @@ void OperateSarc(int pnum, int i, DIABOOL sendmsg)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateL2Door, 0, 0, b, f)
-#endif
+PAD_102(objects_OperateL2Door, 0, 0, b, f)
 void OperateL2Door(int pnum, int i, DIABOOL sendflag)
 {
 	int dpx, dpy;
@@ -4010,9 +3914,7 @@ void OperateL2Door(int pnum, int i, DIABOOL sendflag)
 		OperateL2RDoor(pnum, i, sendflag);
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateL3Door, 0, 0, 3, 2)
-#endif
+PAD_100(objects_OperateL3Door, 0, 0, 3, 2)
 #ifdef HELLFIRE
 static
 #endif
@@ -4113,11 +4015,7 @@ int ItemMiscIdIdx(int imiscid)
 	return i;
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateShrine, 0, 1, a, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateShrine, 0, 0, 0, 2)
-#endif
+PAD_100(objects_OperateShrine, 0, 1, a, 5) PAD_102(objects_OperateShrine, 0, 0, 0, 2)
 #ifdef HELLFIRE
 static
 #endif
@@ -4934,11 +4832,7 @@ void OperateShrine(int pnum, int i, int sType)
 		NetSendCmdParam2(FALSE, CMD_PLROPOBJ, pnum, i);
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateSkelBook, 0, 0, 0, b)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateSkelBook, 0, 0, 0, 2)
-#endif
+PAD_100(objects_OperateSkelBook, 0, 0, 0, b) PAD_102(objects_OperateSkelBook, 0, 0, 0, 2)
 #ifdef HELLFIRE
 static
 #endif
@@ -4965,9 +4859,7 @@ void OperateSkelBook(int pnum, int i, DIABOOL sendmsg)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_OperateBookCase, 0, 0, e, 5)
-#endif
+PAD_102(objects_OperateBookCase, 0, 0, e, 5)
 void OperateBookCase(int pnum, int i, DIABOOL sendmsg)
 {
 	assert((DWORD)i < MAXOBJECTS);
@@ -4994,9 +4886,7 @@ void OperateBookCase(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateDecap, 0, 1, 5, 1)
-#endif
+PAD_100(objects_OperateDecap, 0, 1, 5, 1)
 #ifdef HELLFIRE
 static
 #endif
@@ -5014,9 +4904,7 @@ void OperateDecap(int pnum, int i, DIABOOL sendmsg)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateArmorStand, 0, 0, 0, b)
-#endif
+PAD_100(objects_OperateArmorStand, 0, 0, 0, b)
 #ifdef HELLFIRE
 static
 #endif
@@ -5302,9 +5190,7 @@ void OperateStoryBook(int pnum, int i)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_OperateLazStand, 0, 0, 0, 6)
-#endif
+PAD_100(objects_OperateLazStand, 0, 0, 0, 6)
 #ifdef HELLFIRE
 static
 #endif
@@ -5476,9 +5362,7 @@ void SyncOpL1Door(int pnum, int cmd, int i)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_SyncOpL2Door, 0, 0, 0, 4)
-#endif
+PAD_100_103(objects_SyncOpL2Door, 0, 0, 0, 4)
 #ifdef HELLFIRE
 static
 #endif
@@ -5529,11 +5413,7 @@ void SyncOpL3Door(int pnum, int cmd, int i)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_SyncOpObject, 0, 0, b, a)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_SyncOpObject, 0, 0, 0, a)
-#endif
+PAD_100(objects_SyncOpObject, 0, 0, b, a) PAD_102(objects_SyncOpObject, 0, 0, 0, a)
 void SyncOpObject(int pnum, int cmd, int i)
 {
 	assert((DWORD)i < MAXOBJECTS);
@@ -5746,11 +5626,7 @@ void BreakBarrel(int pnum, int i, int dam, BOOL forcebreak, BOOL sendmsg)
 		NetSendCmdParam2(FALSE, CMD_BREAKOBJ, pnum, i);
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_BreakObject, 0, 0, 0, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(objects_BreakObject, 0, 0, 0, 7)
-#endif
+PAD_100(objects_BreakObject, 0, 0, 0, 9) PAD_102(objects_BreakObject, 0, 0, 0, 7)
 void BreakObject(int pnum, int oi)
 {
 	int objdam, mind, maxd;
@@ -5778,9 +5654,7 @@ void BreakObject(int pnum, int oi)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(objects_SyncBreakObj, 0, 0, 1, a)
-#endif
+PAD_100(objects_SyncBreakObj, 0, 0, 1, a)
 void SyncBreakObj(int pnum, int oi)
 {
 	assert((DWORD)oi < MAXOBJECTS);

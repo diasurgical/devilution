@@ -177,7 +177,8 @@ layout in functions you didn't touch:
   function's leading declarations does. It also depends on running numbers the compiler does not reset: what the same process
   compiled before, and source position (pasting a header in instead of including it changes code). So a function that
   differs only in registers may be right already: try it with different numbers of unused names before it, in the
-  headers and between the file's globals, before changing it. `PAD_NAMES` (defs.h) declares such names. They
+  headers and between the file's globals, before changing it. `PAD_NAMES` (defs.h) declares such names, and
+  `PAD_100`, `PAD_102` (1.02 to 1.04), `PAD_104` (on top of it) ... `PAD_HF` do so for some builds only (the list is in defs.h). They
   stand in for declarations that can't be recovered and add no code or data; they are filler, not evidence of what
   the headers held, and any change to the declarations before them can make them stale.
 - Files affect each other through the PCH and the PDB (`vc40.pdb`, `vc50.pdb`), so a partial rebuild can differ from a
@@ -192,9 +193,12 @@ For the register-only leftovers in VC4.2 builds, brute force works: try every or
 leading locals with single-file compiles, then check the winners with a full build.
 
 To tell entropy from a wrong spelling in VC4.2, compile the function in many states (different numbers of unused
-names before it) and look at the whole range, not at one result:
+names before it; [`tools/match/padscan.py`](#tools) does this) and look at the whole range, not at one result:
 - Exact in some state: the source is most likely right, and only the state is left.
 - The same number of bytes off in every state: the spelling is wrong.
+- Some functions match in only one or two of 256 states, so a short scan without a hit is not proof.
+- A function that is exact in a build may still be wrong: with its locals in the wrong order `MY_PlrStringXY` matched 1.04 in 1 of
+  32 states, in the right order in 14. Functions that look alike, like `ADD_PlrStringXY`, probably declare their locals alike.
 - Exact in 1.00 proves little for a function that uses `plr`: it is an array there, but a pointer in 1.02-1.04.
 
 What a wrong VC4.2 spelling usually turns out to be:

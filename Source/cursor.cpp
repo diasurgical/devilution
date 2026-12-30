@@ -109,9 +109,7 @@ int pcurs ZERO;
 
 /* rdata */
 
-#if VERSION == 100
-PAD_NAMES(cursor_InitCursor, 0, 0, 1, 5)
-#endif
+PAD_100(cursor_InitCursor, 0, 0, 1, 5)
 void InitCursor()
 {
 	assert(!pCursCels);
@@ -165,11 +163,7 @@ void InitLevelCursor()
 	ClearCursor();
 }
 
-#if VERSION == 100
-PAD_NAMES(cursor_CheckTown, 0, 0, b, d)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(cursor_CheckTown, 0, 0, 6, a)
-#endif
+PAD_100(cursor_CheckTown, 0, 0, b, d) PAD_102(cursor_CheckTown, 0, 0, 6, a)
 void CheckTown()
 {
 	int i, mx;

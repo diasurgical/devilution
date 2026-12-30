@@ -92,9 +92,7 @@ WNDPROC CurrentProc;
 
 /* data */
 
-#if VERSION == 100
-PAD_NAMES(init_init_run_office, 0, 0, 0, 1)
-#endif
+PAD_100(init_init_run_office, 0, 0, 0, 1)
 static void init_run_office(char *dir)
 {
 	HANDLE hSearch;

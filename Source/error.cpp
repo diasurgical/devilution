@@ -4,9 +4,7 @@
  * Implementation of in-game message functions.
  */
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(error, 0, 0, 0, a)
-#endif
+PAD_100(error, 0, 0, 0, a)
 
 char msgtable[MAX_SEND_STR_LEN] ZERO;
 char msgdelay ZERO;
@@ -73,9 +71,7 @@ const char *MsgStrings[] = {
 };
 char msgcnt = 0;
 
-#if VERSION == 100
-PAD_NAMES(error_InitDiabloMsg, 0, 0, 1, d)
-#endif
+PAD_100(error_InitDiabloMsg, 0, 0, 1, d)
 void InitDiabloMsg(char e)
 {
 	int i;

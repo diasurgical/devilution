@@ -5,11 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if HELLFIRE >= 101
-PAD_NAMES(sound, 0, 0, 4, 7)
-#elif VERSION == 100
-PAD_NAMES(sound, 0, 0, 0, 1)
-#endif
+PAD_100_103(sound, 0, 0, 0, 1) PAD_HF(sound, 0, 0, 4, 7)
 
 // Line numbers of the error reports: 1.02-1.07's SOUND.CPP was 4 lines shorter above snd_play_snd, and
 // 1.02-1.07 and Hellfire both lack 4 lines above sound_file_load; 1.00's was shorter still
@@ -92,9 +88,7 @@ LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
 
 /* data */
 
-#if VERSION == 100
-PAD_NAMES(sound_snd_update, 0, 0, 1, 0)
-#endif
+PAD_100(sound_snd_update, 0, 0, 1, 0)
 void snd_update(BOOL bStopAll)
 {
 	DWORD dwStatus, i;
@@ -295,9 +289,7 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 	pSnd->start_tc = tc;
 }
 
-#if VERSION == 100
-PAD_NAMES(sound_sound_CreateSoundBuffer, 0, 0, 0, 4)
-#endif
+PAD_100(sound_sound_CreateSoundBuffer, 0, 0, 0, 4)
 static void sound_CreateSoundBuffer(TSnd *sound_file)
 {
 	DSBUFFERDESC DSB;

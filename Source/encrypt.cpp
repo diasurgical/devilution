@@ -5,17 +5,11 @@
  */
 #include "all.h"
 #include "../3rdParty/PKWare/pkware.h"
-#if HELLFIRE >= 101
-PAD_NAMES(encrypt, 7, 0, 0, 0)
-#elif VERSION == 100
-PAD_NAMES(encrypt, 0, 0, 1, 9)
-#endif
+PAD_100(encrypt, 0, 0, 1, 9) PAD_HF(encrypt, 7, 0, 0, 0)
 
 DWORD hashtable[5][256] ZERO;
 
-#if VERSION == 100
-PAD_NAMES(encrypt_Decrypt, 0, 0, 0, 2)
-#endif
+PAD_100(encrypt_Decrypt, 0, 0, 0, 2)
 void Decrypt(DWORD *castBlock, DWORD size, DWORD key)
 {
 	DWORD i, seed;
@@ -47,11 +41,7 @@ void Encrypt(DWORD *castBlock, DWORD size, DWORD key)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(encrypt_Hash, 0, 0, 1, b)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(encrypt_Hash, 0, 0, 0, 5)
-#endif
+PAD_100(encrypt_Hash, 0, 0, 1, b) PAD_102(encrypt_Hash, 0, 0, 0, 5)
 DWORD Hash(const char *s, int type)
 {
 	char ch;

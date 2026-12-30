@@ -6,9 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if HELLFIRE >= 101
-PAD_NAMES(multi, 0, 0, 0, 8)
-#endif
+PAD_HF(multi, 0, 0, 0, 8)
 
 /**
  * Specifies the maximum number of players in a game, where 1
@@ -95,9 +93,7 @@ void __cdecl dumphist(const char *pszFmt, ...)
 }
 #endif
 
-#if VERSION == 100
-PAD_NAMES(multi_buffer_init, 0, 0, 1, 1)
-#endif
+PAD_100(multi_buffer_init, 0, 0, 1, 1)
 static void buffer_init(TBuffer *pBuf)
 {
 	pBuf->dwNextWriteOffset = 0;
@@ -151,9 +147,7 @@ static BYTE *multi_recv_packet(TBuffer *pBuf, BYTE *body, DWORD *size)
 	return body;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(multi_NetRecvPlrData, 0, 0, 1, a)
-#endif
+PAD_104(multi_NetRecvPlrData, 0, 0, 1, a)
 static void NetRecvPlrData(TPkt *pkt)
 {
 	assert(pkt);
@@ -364,9 +358,7 @@ static void multi_player_left_msg(int pnum, int left)
 	}
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(multi_multi_clear_left_tbl, 0, 0, 0, b)
-#endif
+PAD_104(multi_multi_clear_left_tbl, 0, 0, 0, b)
 static void multi_clear_left_tbl()
 {
 	int i;
@@ -384,9 +376,7 @@ static void multi_clear_left_tbl()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(multi_multi_player_left, 0, 0, 1, 1)
-#endif
+PAD_100(multi_multi_player_left, 0, 0, 1, 1)
 void multi_player_left(int pnum, int reason)
 {
 	sgbPlayerLeftGameTbl[pnum] = TRUE;
@@ -593,9 +583,7 @@ static void multi_handle_all_packets(DWORD pnum, BYTE *pData, int nSize)
 	}
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(multi_multi_process_tmsgs, 0, 0, 1, 3)
-#endif
+PAD_104(multi_multi_process_tmsgs, 0, 0, 1, 3)
 static void multi_process_tmsgs()
 {
 	int cnt;
@@ -612,7 +600,7 @@ void multi_process_network_packets()
 	TPktHdr *pkt;
 	DWORD dwMsgSize;
 	DWORD dwID;
-	BOOL cond;
+	BOOL unused; // 1.04 only matches with it
 	char *data;
 
 	multi_clear_left_tbl();
@@ -637,18 +625,10 @@ void multi_process_network_packets()
 			// ASSERT: gbBufferMsgs != BUFFER_PROCESS (2)
 			plr[dwID]._pHitPoints = pkt->php;
 			plr[dwID]._pMaxHP = pkt->pmhp;
-#if VERSION < 105
 			plr[dwID]._pBaseStr = pkt->bstr;
 			plr[dwID]._pBaseMag = pkt->bmag;
 			plr[dwID]._pBaseDex = pkt->bdex;
 			if (gbBufferMsgs != 1 && plr[dwID].plractive && plr[dwID]._pHitPoints != 0) {
-#else
-			cond = gbBufferMsgs == 1;
-			plr[dwID]._pBaseStr = pkt->bstr;
-			plr[dwID]._pBaseMag = pkt->bmag;
-			plr[dwID]._pBaseDex = pkt->bdex;
-			if (!cond && plr[dwID].plractive && plr[dwID]._pHitPoints != 0) {
-#endif
 				if (currlevel == plr[dwID].plrlevel && !plr[dwID]._pLvlChanging) {
 					dx = abs(plr[dwID]._px - pkt->px);
 					dy = abs(plr[dwID]._py - pkt->py);
@@ -686,9 +666,7 @@ void multi_process_network_packets()
 		nthread_terminate_game("SNetReceiveMsg");
 }
 
-#if VERSION == 100
-PAD_NAMES(multi_multi_send_zero_packet, 0, 0, 0, 9)
-#endif
+PAD_100(multi_multi_send_zero_packet, 0, 0, 0, 9)
 void multi_send_zero_packet(int pnum, BYTE bCmd, BYTE *pbSrc, DWORD dwLen)
 {
 	DWORD dwOffset, dwBody, dwMsg;
@@ -964,9 +942,7 @@ BOOL NetInit(BOOL bSinglePlayer, BOOL *pfExitProgram)
 #endif
 	BOOL first;
 	int type;
-#if VERSION >= 103
 	int unused;
-#endif
 #endif
 
 	assert(pfExitProgram);

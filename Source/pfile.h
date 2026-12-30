@@ -6,9 +6,7 @@
 #ifndef __PFILE_H__
 #define __PFILE_H__
 
-#if VERSION == 100
-PAD_NAMES(pfile_gbValidSaveFile, 0, 0, 1, 0)
-#endif
+PAD_100(pfile_gbValidSaveFile, 0, 0, 1, 0)
 extern BOOL gbValidSaveFile;
 
 void pfile_init_save_directory();

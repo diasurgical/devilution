@@ -8,9 +8,7 @@
 
 extern ItemDataStruct AllItemsList[];
 extern const PLStruct PL_Prefix[];
-#if VERSION == 100
-PAD_NAMES(itemdat_PL_Suffix, 0, 0, 0, 7)
-#endif
+PAD_100(itemdat_PL_Suffix, 0, 0, 0, 7)
 extern const PLStruct PL_Suffix[];
 extern const UItemStruct UniqueItemList[];
 

@@ -128,8 +128,6 @@ PAD_NAMES(all_quests, 0, e, 1, 9)
 }
 #endif
 
-#if HELLFIRE >= 101
-PAD_NAMES(all, 0, 0, 6, 8)
-#endif
+PAD_HF(all, 0, 0, 6, 8)
 
 #endif /* __ALL_H__ */

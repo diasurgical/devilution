@@ -5,9 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 100
-PAD_NAMES(palette, 0, 0, 0, e)
-#endif
+PAD_100(palette, 0, 0, 0, e)
 
 // Line numbers of the error reports: PALETTE.CPP was 14 lines shorter above palette_init before 1.08,
 // 10 in Hellfire
@@ -158,9 +156,7 @@ static void LoadSysPal()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(palette_palette_init, 0, 0, 1, 5)
-#endif
+PAD_100(palette_palette_init, 0, 0, 1, 5)
 void palette_init()
 {
 	DWORD error_code;

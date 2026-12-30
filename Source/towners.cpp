@@ -164,11 +164,7 @@ TownerStruct towner[NUM_TOWNERS] ZERO;
 
 /* data */
 
-#if VERSION == 100
-PAD_NAMES(towners_GetActiveTowner, 0, 0, 9, 7)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(towners_GetActiveTowner, 0, 1, d, 7)
-#endif
+PAD_100(towners_GetActiveTowner, 0, 0, 9, 7) PAD_102(towners_GetActiveTowner, 0, 1, d, 7)
 int GetActiveTowner(int t)
 {
 	int i;
@@ -413,11 +409,7 @@ void InitDrunk()
 	numtowners++;
 }
 
-#if VERSION == 100
-PAD_NAMES(towners_InitCows, 0, 0, 2, 4)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(towners_InitCows, 0, 0, 0, 4)
-#endif
+PAD_100(towners_InitCows, 0, 0, 2, 4) PAD_102(towners_InitCows, 0, 0, 0, 4)
 void InitCows()
 {
 	int i, x, y, dir, xo, yo;
@@ -452,9 +444,7 @@ void InitCows()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(towners_InitFarmer, 0, 0, 1, c)
-#endif
+PAD_100(towners_InitFarmer, 0, 0, 1, c)
 #ifdef HELLFIRE
 void InitFarmer()
 {
@@ -513,9 +503,7 @@ void InitGirl()
 }
 #endif
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(towners_InitTowners, 0, 1, 0, 9)
-#endif
+PAD_102(towners_InitTowners, 0, 1, 0, 9)
 void InitTowners()
 {
 	numtowners = 0;
@@ -966,13 +954,8 @@ else if (t == GetActiveTowner(TOWN_DEADGUY))
 #ifdef HELLFIRE
 		} else if (plr[p]._pClass == PC_MONK && !effect_is_playing(PS_MONK8)) {
 			PlaySFX(PS_MONK8);
-#if HELLFIRE >= 101
-		} else if (plr[p]._pClass == PC_BARD && !effect_is_playing(PS_ROGUE8)) {
-			PlaySFX(PS_ROGUE8);
-#else
 		} else if (plr[p]._pClass == PC_BARD && !effect_is_playing(PS_BARD8)) {
 			PlaySFX(PS_BARD8);
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[p]._pClass == PC_BARBARIAN && !effect_is_playing(PS_WARR8)) {
 			PlaySFX(PS_WARR8);

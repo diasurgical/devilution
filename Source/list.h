@@ -177,11 +177,7 @@ public:
 		Unlink();
 	}
 
-#if !defined(HELLFIRE) && VERSION < 108
 	BOOL IsLinked() const
-#else
-	bool IsLinked() const
-#endif
 	{
 		return m_prevLink != NULL;
 	}

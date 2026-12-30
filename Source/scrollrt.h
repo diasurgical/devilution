@@ -14,9 +14,7 @@ extern int nBuffWTbl[1024];
 #endif
 extern BYTE *glClipY;
 extern DWORD gdwPNum;
-#if VERSION == 100
-PAD_NAMES(scrollrt_gbPartialTrans, 0, 0, 0, 5)
-#endif
+PAD_100(scrollrt_gbPartialTrans, 0, 0, 0, 5)
 extern char gbPartialTrans;
 extern int nTrans;
 extern int gnPieceNum;

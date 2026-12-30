@@ -9,9 +9,7 @@
 extern ItemStruct boyitem;
 extern ItemStruct premiumitem[SMITH_PREMIUM_ITEMS];
 extern BYTE *pSTextBoxCels;
-#if VERSION == 100
-PAD_NAMES(stores_premiumlevel, 0, 0, 0, 8)
-#endif
+PAD_100(stores_premiumlevel, 0, 0, 0, 8)
 extern int premiumlevel;
 extern int talker;
 extern ItemStruct witchitem[WITCH_ITEMS];
@@ -35,9 +33,7 @@ PAD_NAMES(stores_pSTextSpinCels, 0, 0, 0, 7)
 #endif
 extern BYTE *pSTextSpinCels;
 extern int boylevel;
-#if VERSION == 100
-PAD_NAMES(stores_smithitem, 0, 0, 0, 6)
-#endif
+PAD_100(stores_smithitem, 0, 0, 0, 6)
 extern ItemStruct smithitem[SMITH_ITEMS];
 extern int stextdown;
 extern char stextflag;

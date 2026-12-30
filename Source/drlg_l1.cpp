@@ -4,9 +4,7 @@
  * Implementation of the cathedral level generation algorithms.
  */
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(drlg_l1, 0, 0, 0, 2)
-#endif
+PAD_100(drlg_l1, 0, 0, 0, 2)
 
 extern const BYTE BSTYPES[206];
 
@@ -521,11 +519,7 @@ BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13
 /** Contains the contents of the single player quest DUN file. */
 BYTE *L5pDunBuf ZERO;
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_PlaceDoor, 0, 0, 0, 8)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_DRLG_PlaceDoor, 0, 0, 6, 0)
-#endif
+PAD_100(drlg_l1_DRLG_PlaceDoor, 0, 0, 0, 8) PAD_S100_104(drlg_l1_DRLG_PlaceDoor, 0, 0, 6, 0)
 static void DRLG_PlaceDoor(int x, int y)
 {
 	if ((L5dflags[x][y] & DLRG_PROTECTED) == 0) {
@@ -968,9 +962,7 @@ static void DRLG_L1Shadows()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_PlaceMiniSet, 0, 0, 2, 1)
-#endif
+PAD_100(drlg_l1_DRLG_PlaceMiniSet, 0, 0, 2, 1)
 static int DRLG_PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int noquad, int ldir)
 {
 	int sx, sy, sw, sh, xx, yy, i, ii, numt, found, t;
@@ -1192,11 +1184,7 @@ static void DRLG_L1Pass3()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_LoadL1SP, 0, 0, 0, 8)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_DRLG_LoadL1SP, 0, 0, 0, a)
-#endif
+PAD_100(drlg_l1_DRLG_LoadL1SP, 0, 0, 0, 8) PAD_102(drlg_l1_DRLG_LoadL1SP, 0, 0, 0, a)
 static void DRLG_LoadL1SP()
 {
 	L5loadflag = FALSE;
@@ -1355,11 +1343,7 @@ void LoadL1Dungeon(const char *sFileName, int vx, int vy)
 	mem_free_dbg(pLevelMap);
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_LoadPreL1Dungeon, 0, 0, 0, 2)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_LoadPreL1Dungeon, 0, 0, a, 1)
-#endif
+PAD_100(drlg_l1_LoadPreL1Dungeon, 0, 0, 0, 2) PAD_102(drlg_l1_LoadPreL1Dungeon, 0, 0, a, 1)
 void LoadPreL1Dungeon(const char *sFileName, int vx, int vy)
 {
 	int j, i, rw, rh;
@@ -1409,9 +1393,7 @@ void LoadPreL1Dungeon(const char *sFileName, int vx, int vy)
 	mem_free_dbg(pLevelMap);
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_InitL5Dungeon, 0, 0, 0, 7)
-#endif
+PAD_100(drlg_l1_InitL5Dungeon, 0, 0, 0, 7)
 static void InitL5Dungeon()
 {
 	int i, j;
@@ -1424,9 +1406,7 @@ static void InitL5Dungeon()
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_L5ClearFlags, 0, 0, 0, 2)
-#endif
+PAD_102(drlg_l1_L5ClearFlags, 0, 0, 0, 2)
 static void L5ClearFlags()
 {
 	int i, j;
@@ -1465,9 +1445,7 @@ static BOOL L5checkRoom(int x, int y, int width, int height)
 	return TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_L5roomGen, 0, 0, 0, 4)
-#endif
+PAD_100(drlg_l1_L5roomGen, 0, 0, 0, 4)
 static void L5roomGen(int x, int y, int w, int h, int dir)
 {
 	int xx, yy, ww, hh;
@@ -1629,9 +1607,7 @@ static void L5firstRoom()
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_L5GetArea, 0, 0, 0, a)
-#endif
+PAD_102(drlg_l1_L5GetArea, 0, 0, 0, a)
 static int L5GetArea()
 {
 	int i, j;
@@ -1687,11 +1663,7 @@ static void L5makeDmt()
 	}
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_L5HWallOk, 0, 0, 2, c)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_L5HWallOk, 0, 0, 0, 9)
-#endif
+PAD_102(drlg_l1_L5HWallOk, 0, 0, 2, c)
 static int L5HWallOk(int i, int j)
 {
 	int x;
@@ -1744,9 +1716,7 @@ static int L5VWallOk(int i, int j)
 		return -1;
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_L5HorizWall, 0, 0, 1, e)
-#endif
+PAD_100(drlg_l1_L5HorizWall, 0, 0, 1, e)
 static void L5HorizWall(int i, int j, char p, int dx)
 {
 	int xx;
@@ -1796,9 +1766,7 @@ static void L5HorizWall(int i, int j, char p, int dx)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_L5VertWall, 0, 0, 0, e)
-#endif
+PAD_S100_104(drlg_l1_L5VertWall, 0, 0, 0, e)
 static void L5VertWall(int i, int j, char p, int dy)
 {
 	int yy;
@@ -2133,9 +2101,7 @@ static void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
 }
 #endif
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_L5Subs, 0, 0, 1, 5)
-#endif
+PAD_100(drlg_l1_DRLG_L5Subs, 0, 0, 1, 5)
 static void DRLG_L5Subs()
 {
 	int x, y, rv, i;
@@ -2177,9 +2143,7 @@ static void DRLG_L5Subs()
 	}
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_DRLG_L5SetRoom, 0, 0, 5, c)
-#endif
+PAD_102(drlg_l1_DRLG_L5SetRoom, 0, 0, 5, c)
 static void DRLG_L5SetRoom(int rx1, int ry1)
 {
 	int rw, rh;
@@ -2209,9 +2173,7 @@ static void DRLG_L5SetRoom(int rx1, int ry1)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_L5FillChambers, 0, 0, 0, 8)
-#endif
+PAD_100(drlg_l1_L5FillChambers, 0, 0, 0, 8)
 static void L5FillChambers()
 {
 	int c;
@@ -2503,9 +2465,7 @@ static void drlg_l1_set_corner_room(int rx1, int ry1)
 }
 #endif
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_DRLG_L5FTVR, 0, 0, 0, 4)
-#endif
+PAD_102(drlg_l1_DRLG_L5FTVR, 0, 0, 0, 4)
 static void DRLG_L5FTVR(int i, int j, int x, int y, int d)
 {
 	if (dTransVal[x][y] || dungeon[i][j] != 13) {
@@ -2683,11 +2643,7 @@ static void DRLG_L5CornerFix()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l1_DRLG_L5, 0, 0, 0, 8)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l1_DRLG_L5, 0, 0, 0, 6)
-#endif
+PAD_100(drlg_l1_DRLG_L5, 0, 0, 0, 8) PAD_102(drlg_l1_DRLG_L5, 0, 0, 0, 6)
 static void DRLG_L5(int entry)
 {
 	int i, j, xx, yy;

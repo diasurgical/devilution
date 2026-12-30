@@ -4,17 +4,11 @@
  * Implementation of functionality for stores and towner dialogs.
  */
 #include "all.h"
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(stores, 0, 0, 1, b)
-#endif
+PAD_S100_104(stores, 0, 0, 1, b)
 
 extern int stextsel;
 
-#if VERSION == 100
-PAD_NAMES(stores_SStringY, 0, 0, 1, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(stores_SStringY, 0, 0, 1, 2)
-#endif
+PAD_100(stores_SStringY, 0, 0, 1, 9) PAD_102(stores_SStringY, 0, 0, 1, 2)
 int SStringY[24] = {
 	0,
 	12,
@@ -74,9 +68,7 @@ int stextsel ZERO;
 char stextscrldbtn ZERO;
 int gossipend ZERO;
 BYTE *pSTextSpinCels ZERO;
-#if VERSION == 100
-PAD_NAMES(stores_stextsval, 0, 0, 0, 1)
-#endif
+PAD_100(stores_stextsval, 0, 0, 0, 1)
 int stextsval ZERO;
 int boylevel ZERO;
 ItemStruct smithitem[SMITH_ITEMS] ZERO;
@@ -152,11 +144,7 @@ void SetupTownStores()
 #endif
 }
 
-#if VERSION == 100
-PAD_NAMES(stores_FreeStoreMem, 0, 0, 1, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(stores_FreeStoreMem, 0, 0, b, 4)
-#endif
+PAD_100(stores_FreeStoreMem, 0, 0, 1, 5) PAD_102(stores_FreeStoreMem, 0, 0, b, 4)
 void FreeStoreMem()
 {
 	MemFreeDbg(pSTextBoxCels);
@@ -232,9 +220,7 @@ void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int v
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(stores_DrawSLine, 0, 0, 1, 2)
-#endif
+PAD_102(stores_DrawSLine, 0, 0, 1, 2)
 void DrawSLine(int y)
 {
 	int xy, yy, width, line, sy;
@@ -312,9 +298,7 @@ void DrawSSlider(int y1, int y2)
 	CelDraw(PANEL_X + 601, yd3, pSTextSlidCels, 13, 12);
 }
 
-#if VERSION == 100
-PAD_NAMES(stores_DrawSTextHelp, 0, 0, 0, d)
-#endif
+PAD_100(stores_DrawSTextHelp, 0, 0, 0, d)
 void DrawSTextHelp()
 {
 	stextsize = TRUE;
@@ -622,11 +606,7 @@ void S_ScrollSPBuy(int idx)
 		stextsel = stextdown;
 }
 
-#if VERSION == 100
-PAD_NAMES(stores_S_StartSPBuy, 0, 0, 0, b)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(stores_S_StartSPBuy, 0, 0, 0, b)
-#endif
+PAD_100(stores_S_StartSPBuy, 0, 0, 0, b) PAD_102(stores_S_StartSPBuy, 0, 0, 0, b)
 BOOL S_StartSPBuy()
 {
 	int i;
@@ -842,11 +822,7 @@ BOOL SmithRepairOk(int i)
 	return TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, 5, e)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(stores_AddStoreHoldRepair, 0, 0, 1, 3)
-#endif
+PAD_100(stores_AddStoreHoldRepair, 0, 0, 5, e) PAD_102(stores_AddStoreHoldRepair, 0, 0, 1, 3)
 static void AddStoreHoldRepair(ItemStruct *itm, int i)
 {
 	ItemStruct *item;
@@ -1775,9 +1751,7 @@ void DrawSText()
 	InStoreFlag = (InStoreFlag & 7) + 1;
 }
 
-#if VERSION == 100
-PAD_NAMES(stores_STextESC, 0, 0, 0, a)
-#endif
+PAD_100(stores_STextESC, 0, 0, 0, a)
 void STextESC()
 {
 	if (qtextflag) {
@@ -2086,11 +2060,7 @@ void TakePlrsMoney(int cost)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(stores_SmithBuyItem, 0, 0, 1, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(stores_SmithBuyItem, 0, 0, 0, a)
-#endif
+PAD_100(stores_SmithBuyItem, 0, 0, 1, 5) PAD_102(stores_SmithBuyItem, 0, 0, 0, a)
 void SmithBuyItem()
 {
 	int idx;
@@ -2170,9 +2140,7 @@ void SmithBuyPItem()
 #endif
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(stores_S_SPBuyEnter, 0, 0, 0, 3)
-#endif
+PAD_102(stores_S_SPBuyEnter, 0, 0, 0, 3)
 void S_SPBuyEnter()
 {
 	int i, idx, xx;
@@ -2267,9 +2235,7 @@ BOOL StoreGoldFit(int idx)
 	return numsqrs >= sz;
 }
 
-#if VERSION == 100
-PAD_NAMES(stores_PlaceStoreGold, 0, 0, 0, 9)
-#endif
+PAD_100(stores_PlaceStoreGold, 0, 0, 0, 9)
 void PlaceStoreGold(int v)
 {
 	BOOL done;
@@ -2397,9 +2363,7 @@ void SmithRepairItem()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(stores_S_SRepairEnter, 0, 0, 1, a)
-#endif
+PAD_100(stores_S_SRepairEnter, 0, 0, 1, a)
 void S_SRepairEnter()
 {
 	int idx;

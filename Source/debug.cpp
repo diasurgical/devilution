@@ -45,9 +45,7 @@ char dmonsDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 char dflagDbg[NUMLEVELS][MAXDUNX][MAXDUNY] ZERO;
 #endif
 
-#if VERSION == 100
-PAD_NAMES(debug_LoadDebugGFX, 0, 0, 0, 8)
-#endif
+PAD_100(debug_LoadDebugGFX, 0, 0, 0, 8)
 void LoadDebugGFX()
 {
 	assert(!pSquareCel);

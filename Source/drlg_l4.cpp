@@ -4,13 +4,7 @@
  * Implementation of the hell level generation algorithms.
  */
 #include "all.h"
-#if HELLFIRE >= 101
-PAD_NAMES(drlg_l4, 0, 0, 0, b)
-#elif VERSION == 100
-PAD_NAMES(drlg_l4, 0, 0, 0, b)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4, 0, 0, 0, c)
-#endif
+PAD_100(drlg_l4, 0, 0, 0, b) PAD_102(drlg_l4, 0, 0, 0, c) PAD_HF(drlg_l4, 0, 0, 0, 9)
 
 int diabquad1x;
 int diabquad2x;
@@ -21,29 +15,17 @@ int diabquad2y;
 int diabquad3y;
 int diabquad4y;
 BOOL hallok[20];
-#if VERSION == 100
-PAD_NAMES(drlg_l4_l4holdx, 0, 0, 3, 8)
-#endif
+PAD_100(drlg_l4_l4holdx, 0, 0, 3, 8)
 int l4holdx;
 int l4holdy;
-#if VERSION == 100
-PAD_NAMES(drlg_l4_SP4x1, 0, 0, 0, d)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_SP4x1, 0, 0, 0, c)
-#endif
+PAD_100(drlg_l4_SP4x1, 0, 0, 0, d) PAD_102(drlg_l4_SP4x1, 0, 0, 0, c)
 int SP4x1;
-#if VERSION == 100
-PAD_NAMES(drlg_l4_SP4y1, 0, 0, 0, 2)
-#endif
+PAD_100(drlg_l4_SP4y1, 0, 0, 0, 2)
 int SP4y1;
 int SP4x2;
-#if VERSION == 100
-PAD_NAMES(drlg_l4_SP4y2, 0, 0, 1, 4)
-#endif
+PAD_100(drlg_l4_SP4y2, 0, 0, 1, 4)
 int SP4y2;
-#if VERSION == 100
-PAD_NAMES(drlg_l4_L4dungeon, 0, 0, 1, c)
-#endif
+PAD_100(drlg_l4_L4dungeon, 0, 0, 1, c)
 BYTE L4dungeon[80][80];
 BYTE dung[20][20];
 
@@ -162,9 +144,7 @@ const BYTE L4BTYPES[140] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_DRLG_L4Shadows, 0, 0, 0, f)
-#endif
+PAD_102(drlg_l4_DRLG_L4Shadows, 0, 0, 0, f)
 static void DRLG_L4Shadows()
 {
 	int x, y;
@@ -327,9 +307,7 @@ static int L4HWallOk(int i, int j)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_L4VWallOk, 0, 0, 0, 1)
-#endif
+PAD_100(drlg_l4_L4VWallOk, 0, 0, 0, 1)
 static int L4VWallOk(int i, int j)
 {
 	int y;
@@ -475,11 +453,7 @@ static void L4VertWall(int i, int j, int dy)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_L4AddWall, 0, 0, 1, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_L4AddWall, 0, 0, 1, a)
-#endif
+PAD_100(drlg_l4_L4AddWall, 0, 0, 1, 9) PAD_102(drlg_l4_L4AddWall, 0, 0, 1, a)
 static void L4AddWall()
 {
 	int i, j, x, y;
@@ -583,9 +557,7 @@ static void L4AddWall()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_L4tileFix, 0, 0, 1, d)
-#endif
+PAD_100(drlg_l4_L4tileFix, 0, 0, 1, d)
 static void L4tileFix()
 {
 	int i, j;
@@ -1022,11 +994,7 @@ static void L4makeDungeon()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_uShape, 0, 0, 1, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_uShape, 0, 0, 1, 1)
-#endif
+PAD_100(drlg_l4_uShape, 0, 0, 1, 5) PAD_102(drlg_l4_uShape, 0, 0, 1, 1)
 static void uShape()
 {
 	int j, i, rv;
@@ -1157,11 +1125,7 @@ static BOOL L4checkRoom(int x, int y, int width, int height)
 	return TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_L4roomGen, 0, 0, 0, a)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_L4roomGen, 0, 0, 4, e)
-#endif
+PAD_100(drlg_l4_L4roomGen, 0, 0, 0, a) PAD_102(drlg_l4_L4roomGen, 0, 0, 4, e)
 static void L4roomGen(int x, int y, int w, int h, int dir)
 {
 	int xx, yy, ww, hh;
@@ -1234,11 +1198,7 @@ static void L4roomGen(int x, int y, int w, int h, int dir)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_L4firstRoom, 0, 0, 1, 0)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_L4firstRoom, 0, 0, 0, e)
-#endif
+PAD_100(drlg_l4_L4firstRoom, 0, 0, 1, 0) PAD_102(drlg_l4_L4firstRoom, 0, 0, 0, e)
 static void L4firstRoom()
 {
 	int w, h, rndx, rndy, xmin, xmax, ymin, ymax, x, y, tx, ty;
@@ -1299,11 +1259,7 @@ static void L4firstRoom()
 	L4roomGen(x, y, w, h, random_(0, 2));
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_L4SaveQuads, 0, 0, 2, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_L4SaveQuads, 0, 0, f, 7)
-#endif
+PAD_100(drlg_l4_L4SaveQuads, 0, 0, 2, 9) PAD_102(drlg_l4_L4SaveQuads, 0, 0, f, 7)
 void L4SaveQuads()
 {
 	int i, j, x, y;
@@ -1321,9 +1277,7 @@ void L4SaveQuads()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_DRLG_L4SetRoom, 0, 0, 7, 8)
-#endif
+PAD_100(drlg_l4_DRLG_L4SetRoom, 0, 0, 7, 8)
 void DRLG_L4SetRoom(BYTE *pSetPiece, int rx1, int ry1)
 {
 	int rw, rh, i, j;
@@ -1474,9 +1428,7 @@ static BOOL DRLG_L4PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx,
 	return TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_DRLG_L4FTVR, 0, 0, 5, 6)
-#endif
+PAD_100(drlg_l4_DRLG_L4FTVR, 0, 0, 5, 6)
 static void DRLG_L4FTVR(int i, int j, int x, int y, int d)
 {
 	if (dTransVal[x][y] != 0 || dungeon[i][j] != 6) {
@@ -1657,11 +1609,7 @@ void DRLG_L4GeneralFix()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_DRLG_L4, 0, 0, 0, 4)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_DRLG_L4, 0, 0, 0, 6)
-#endif
+PAD_100(drlg_l4_DRLG_L4, 0, 0, 0, 4) PAD_102(drlg_l4_DRLG_L4, 0, 0, 0, 6)
 static void DRLG_L4(int entry)
 {
 	BOOL doneflag;
@@ -1820,11 +1768,7 @@ static void DRLG_L4(int entry)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(drlg_l4_DRLG_L4Pass3, 0, 0, 1, c)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(drlg_l4_DRLG_L4Pass3, 0, 0, 1, a)
-#endif
+PAD_100(drlg_l4_DRLG_L4Pass3, 0, 0, 1, c) PAD_102(drlg_l4_DRLG_L4Pass3, 0, 0, 1, a)
 static void DRLG_L4Pass3()
 {
 	long v2, v3, v4, v1;

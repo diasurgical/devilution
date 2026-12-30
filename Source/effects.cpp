@@ -5,9 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if HELLFIRE >= 101
-PAD_NAMES(effects, 0, 0, 0, 3)
-#endif
+PAD_HF(effects, 0, 0, 0, 3)
 
 extern TSFX *sgpStreamSFX;
 
@@ -1211,9 +1209,7 @@ TSFX *sgpStreamSFX = NULL;
 #define PLRSFXS (sfx_WARRIOR | sfx_ROGUE | sfx_SORCEROR)
 #endif
 
-#if VERSION == 100
-PAD_NAMES(effects_effect_is_playing, 0, 0, 0, c)
-#endif
+PAD_100(effects_effect_is_playing, 0, 0, 0, c)
 BOOL effect_is_playing(int nSFX)
 {
 	TSFX *sfx;
@@ -1352,9 +1348,7 @@ void FreeMonsterSnd()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(effects_calc_snd_position, 0, 0, 0, 9)
-#endif
+PAD_100_103(effects_calc_snd_position, 0, 0, 0, 9)
 static BOOL calc_snd_position(int x, int y, int *plVolume, int *plPan)
 {
 	int pan, volume;
@@ -1380,9 +1374,7 @@ static BOOL calc_snd_position(int x, int y, int *plVolume, int *plPan)
 	return TRUE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(effects_PlaySFX_priv, 0, 0, 0, 7)
-#endif
+PAD_102(effects_PlaySFX_priv, 0, 0, 0, 7)
 static void PlaySFX_priv(TSFX *pSFX, BOOL loc, int x, int y)
 {
 	int lPan, lVolume;

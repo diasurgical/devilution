@@ -4,9 +4,7 @@
  * Implementation of the in-game help text.
  */
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(help, 0, 0, 0, 5)
-#endif
+PAD_100(help, 0, 0, 0, 5)
 
 // Named for their place in the .bss order
 #define help_select_line help_selectLine
@@ -460,9 +458,7 @@ const char gszHelpText[] = {
 #endif
 };
 
-#if VERSION == 100
-PAD_NAMES(help_InitHelp, 0, 0, 1, 0)
-#endif
+PAD_100(help_InitHelp, 0, 0, 1, 0)
 void InitHelp()
 {
 	helpflag = FALSE;
@@ -490,9 +486,7 @@ static void DrawHelpLine(int x, int y, char *text, char color)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(help_DrawHelp, 0, 0, 1, 4)
-#endif
+PAD_100(help_DrawHelp, 0, 0, 1, 4)
 void DrawHelp()
 {
 	char col;

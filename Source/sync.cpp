@@ -7,11 +7,7 @@
 extern int sgnSyncPInv;
 #endif
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(sync, 0, 0, 0, 2)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(sync, 0, 0, 1, b)
-#endif
+PAD_100(sync, 0, 0, 0, 2) PAD_102(sync, 0, 0, 1, b)
 
 WORD sgwDelta[MAXMONSTERS];
 WORD sgwLRU[MAXMONSTERS];
@@ -29,9 +25,7 @@ static int sgnSyncPInv = 0;
 int sgnSyncPInv = 0;
 #endif
 
-#if VERSION == 100
-PAD_NAMES(sync_sync_one_monster, 0, 0, 1, 2)
-#endif
+PAD_100(sync_sync_one_monster, 0, 0, 1, 2)
 static void sync_one_monster()
 {
 	int m, i;
@@ -83,11 +77,7 @@ static BOOL sync_monster_active(TSyncMonster *p)
 	return TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(sync_sync_monster_active2, 0, 0, 3, f)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(sync_sync_monster_active2, 0, 0, 1, 2)
-#endif
+PAD_100(sync_sync_monster_active2, 0, 0, 3, f) PAD_102(sync_sync_monster_active2, 0, 0, 1, 2)
 static BOOL sync_monster_active2(TSyncMonster *p)
 {
 	int i, m, ndx;
@@ -116,9 +106,7 @@ static BOOL sync_monster_active2(TSyncMonster *p)
 	return TRUE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(sync_SyncPlrInv, 0, 0, 2, f)
-#endif
+PAD_102(sync_SyncPlrInv, 0, 0, 2, f)
 static void SyncPlrInv(TSyncHeader *pHdr)
 {
 	int ii;
@@ -282,9 +270,7 @@ static void sync_monster(int pnum, const TSyncMonster *p)
 	decode_enemy(ndx, p->_menemy);
 }
 
-#if VERSION == 100
-PAD_NAMES(sync_sync_update, 0, 0, 0, 5)
-#endif
+PAD_100(sync_sync_update, 0, 0, 0, 5)
 DWORD sync_update(int pnum, const BYTE *pbBuf)
 {
 	TSyncHeader *pHdr;

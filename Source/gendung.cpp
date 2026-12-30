@@ -4,11 +4,7 @@
  * Implementation of general dungeon generation code.
  */
 #include "all.h"
-#if HELLFIRE >= 101
-PAD_NAMES(gendung, 0, 0, 0, 6)
-#elif VERSION == 100
-PAD_NAMES(gendung, 0, 0, 0, 1)
-#endif
+PAD_100(gendung, 0, 0, 0, 1) PAD_HF(gendung, 0, 0, 0, 6)
 
 /**
  * Secifies the CEL frame decoder type for each frame of the
@@ -164,11 +160,7 @@ int dminy ZERO;
 /** Specifies the dungeon piece information for a given coordinate and block number. */
 MICROS dPiece_xy[MAXDUNX][MAXDUNY] ZERO;
 
-#if VERSION == 100
-PAD_NAMES(gendung_FillSolidBlockTbls, 0, 0, 0, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(gendung_FillSolidBlockTbls, 0, 0, 1, 3)
-#endif
+PAD_100(gendung_FillSolidBlockTbls, 0, 0, 0, 5) PAD_102(gendung_FillSolidBlockTbls, 0, 0, 1, 3)
 void FillSolidBlockTbls()
 {
 	BYTE bv;
@@ -258,11 +250,7 @@ static void SwapTile(int f1, int f2)
 	lvlframeSize[f2] = swap;
 }
 
-#if VERSION == 100
-PAD_NAMES(gendung_SortTiles, 0, 0, 0, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(gendung_SortTiles, 0, 0, 9, 8)
-#endif
+PAD_100(gendung_SortTiles, 0, 0, 0, 9) PAD_S100_104(gendung_SortTiles, 0, 0, 9, 8)
 static void SortTiles(int frames)
 {
 	int i, n;
@@ -282,9 +270,7 @@ static void SortTiles(int frames)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(gendung_MakeSpeedCels, 0, 0, 1, 5)
-#endif
+PAD_100(gendung_MakeSpeedCels, 0, 0, 1, 5)
 void MakeSpeedCels()
 {
 	int t, j;
@@ -629,9 +615,7 @@ void MakeSpeedCels()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(gendung_IsometricCoord, 0, 1, d, 4)
-#endif
+PAD_100(gendung_IsometricCoord, 0, 1, d, 4)
 int IsometricCoord(int x, int y)
 {
 	if (x < MAXDUNY - y)
@@ -702,9 +686,7 @@ void SetDungeonMicros()
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(gendung_DRLG_InitTrans, 0, 0, 3, 9)
-#endif
+PAD_102(gendung_DRLG_InitTrans, 0, 0, 3, 9)
 void DRLG_InitTrans()
 {
 	ZeroMemory(dTransVal, sizeof(dTransVal));
@@ -801,9 +783,7 @@ void DRLG_SetPC()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(gendung_Make_SetPC, 0, 0, 1, b)
-#endif
+PAD_100(gendung_Make_SetPC, 0, 0, 1, b)
 void Make_SetPC(int x, int y, int w, int h)
 {
 	int i, j, dx, dy, dh, dw;
@@ -937,11 +917,7 @@ void DrawDungMap(BYTE bFloor)
 }
 #endif
 
-#if VERSION == 100
-PAD_NAMES(gendung_DRLG_WillThemeRoomFit, 0, 0, 0, 1)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(gendung_DRLG_WillThemeRoomFit, 0, 0, b, 8)
-#endif
+PAD_100(gendung_DRLG_WillThemeRoomFit, 0, 0, 0, 1) PAD_102(gendung_DRLG_WillThemeRoomFit, 0, 0, b, 8)
 BOOL DRLG_WillThemeRoomFit(int floor, int x, int y, int minSize, int maxSize, int *width, int *height)
 {
 	int xArray[20];
@@ -1152,9 +1128,7 @@ void DRLG_CreateThemeRoom(int themeIndex)
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(gendung_DRLG_PlaceThemeRooms, 0, 0, 0, 5)
-#endif
+PAD_102(gendung_DRLG_PlaceThemeRooms, 0, 0, 0, 5)
 void DRLG_PlaceThemeRooms(int minSize, int maxSize, int floor, int freq, int rndSize)
 {
 #if VERSION < 102
@@ -1218,9 +1192,7 @@ void DRLG_HoldThemeRooms()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(gendung_SkipThemeRoom, 0, 0, 1, 4)
-#endif
+PAD_100(gendung_SkipThemeRoom, 0, 0, 1, 4)
 BOOL SkipThemeRoom(int x, int y)
 {
 	int i;

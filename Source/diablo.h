@@ -17,14 +17,10 @@ extern HWND ghMainWnd;
 PAD_NAMES(diablo_glSeedTbl, 0, 0, 0, 1)
 #endif
 extern DWORD glSeedTbl[NUMLEVELS];
-#if VERSION == 100
-PAD_NAMES(diablo_gnLevelTypeTbl, 0, 0, 0, 1)
-#endif
+PAD_100(diablo_gnLevelTypeTbl, 0, 0, 0, 1)
 extern int gnLevelTypeTbl[NUMLEVELS];
 extern int MouseX;
-#if VERSION == 100
-PAD_NAMES(diablo_MouseY, 0, 0, 0, c)
-#endif
+PAD_100(diablo_MouseY, 0, 0, 0, c)
 extern int MouseY;
 extern BOOL gbRunGame;
 extern BOOL gbRunGameResult;

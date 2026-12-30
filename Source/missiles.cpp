@@ -4,13 +4,7 @@
  * Implementation of missile functionality.
  */
 #include "all.h"
-#if HELLFIRE >= 101
-PAD_NAMES(missiles, 0, 1, f, 7)
-#elif VERSION == 100
-PAD_NAMES(missiles, 0, 0, 0, 8)
-#elif VERSION == 105
-PAD_NAMES(missiles, 0, 0, 3, b)
-#endif
+PAD_100(missiles, 0, 0, 0, 8) PAD_105(missiles, 0, 0, 3, b) PAD_HF(missiles, 0, 1, f, 7)
 
 /** Maps from direction to X-offset. */
 int XDirAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 };
@@ -32,11 +26,7 @@ int misunused;
 const int CrawlNum[19] = { 0, 3, 12, 45, 94, 159, 240, 337, 450, 579, 724, 885, 1062, 1255, 1464, 1689, 1930, 2187, 2460 };
 #endif
 
-#if VERSION == 100
-PAD_NAMES(missiles_GetDamageAmt, 0, 0, 1, 2)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_GetDamageAmt, 0, 0, 1, b)
-#endif
+PAD_100(missiles_GetDamageAmt, 0, 0, 1, 2) PAD_102(missiles_GetDamageAmt, 0, 0, 1, b)
 void GetDamageAmt(int i, int *mind, int *maxd)
 {
 	int k, sl;
@@ -500,15 +490,11 @@ void DeleteMissile(int mi, int i)
 		missileactive[i] = missileactive[nummissiles];
 }
 
-#if VERSION == 105
-PAD_NAMES(missiles_GetMissileVel, 0, 0, 0, 2)
-#endif
+PAD_105(missiles_GetMissileVel, 0, 0, 0, 2)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_GetMissileVel, 0, 0, 2, a)
-#endif
+PAD_102(missiles_GetMissileVel, 0, 0, 2, a)
 void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 {
 	double dxp, dyp, dr;
@@ -541,11 +527,7 @@ void GetMissileVel(int i, int sx, int sy, int dx, int dy, int v)
 #endif
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_PutMissile, 0, 0, 7, 8)
-#elif VERSION == 105
-PAD_NAMES(missiles_PutMissile, 0, 0, 3, b)
-#endif
+PAD_100(missiles_PutMissile, 0, 0, 7, 8) PAD_105(missiles_PutMissile, 0, 0, 3, b)
 #ifdef HELLFIRE
 static
 #endif
@@ -585,11 +567,7 @@ BYTE GetMissDir(int mi)
 }
 #endif
 
-#if HELLFIRE >= 101
-PAD_NAMES(missiles_GetMissilePos, 0, 0, 2, 0)
-#elif VERSION == 107
-PAD_NAMES(missiles_GetMissilePos, 0, 0, 3, d)
-#endif
+PAD_107(missiles_GetMissilePos, 0, 0, 3, d) PAD_HF(missiles_GetMissilePos, 0, 0, 2, 0)
 #ifdef HELLFIRE
 static
 #endif
@@ -623,9 +601,7 @@ void GetMissilePos(int i)
 	ChangeLightOff(missile[i]._mlid, lx - (dx << 3), ly - (dy << 3));
 }
 
-#if VERSION == 107
-PAD_NAMES(missiles_MoveMissilePos, 0, 0, 2, 7)
-#endif
+PAD_107(missiles_MoveMissilePos, 0, 0, 2, 7)
 #ifdef HELLFIRE
 static
 #endif
@@ -765,9 +741,7 @@ BOOL MonsterTrapHit(int m, int mindam, int maxdam, int dist, int t, BOOLEAN shif
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_MonsterMHit, 0, 0, 0, e)
-#endif
+PAD_100(missiles_MonsterMHit, 0, 0, 0, e)
 BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLEAN shift)
 {
 	int hit, hper, dam, mor, mir;
@@ -883,12 +857,8 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 			dam = mindam + random_(70, maxdam - mindam + 1);
 		}
 		if (missiledata[t].mType == 0) {
-#if VERSION < 105
 			dam += dam * plr[pnum]._pIBonusDam / 100;
 			dam += plr[pnum]._pIBonusDamMod;
-#else
-			dam = plr[pnum]._pIBonusDamMod + dam * plr[pnum]._pIBonusDam / 100 + dam;
-#endif
 			if (plr[pnum]._pClass == PC_ROGUE)
 				dam += plr[pnum]._pDamageMod;
 			else
@@ -941,9 +911,7 @@ BOOL MonsterMHit(int pnum, int m, int mindam, int maxdam, int dist, int t, BOOLE
 	return FALSE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_PlayerMHit, 0, 0, 1, b)
-#endif
+PAD_S100_104(missiles_PlayerMHit, 0, 0, 1, b)
 BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEAN shift, int earflag
 #ifdef HELLFIRE
     ,
@@ -1114,11 +1082,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 				} else if (plr[pnum]._pClass == PC_MONK) {
 					PlaySfxLoc(PS_MONK69, plr[pnum]._px, plr[pnum]._py);
 				} else if (plr[pnum]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-					PlaySfxLoc(PS_ROGUE69, plr[pnum]._px, plr[pnum]._py);
-#else
 					PlaySfxLoc(PS_BARD69, plr[pnum]._px, plr[pnum]._py);
-#endif
 #if HELLFIRE >= 101
 				} else if (plr[pnum]._pClass == PC_BARBARIAN) {
 					PlaySfxLoc(PS_WARR69, plr[pnum]._px, plr[pnum]._py);
@@ -1161,11 +1125,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 	return FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 0, 1)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_Plr2PlrMHit, 0, 0, 1, 4)
-#endif
+PAD_100(missiles_Plr2PlrMHit, 0, 0, 0, 1) PAD_102(missiles_Plr2PlrMHit, 0, 0, 1, 4)
 #ifdef HELLFIRE
 static
 #endif
@@ -1293,11 +1253,7 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 			} else if (plr[pnum]._pClass == PC_MONK) {// BUGFIX: should use p instead of pnum
 				PlaySfxLoc(PS_MONK69, plr[pnum]._px, plr[pnum]._py);// BUGFIX: should use p instead of pnum
 			} else if (plr[pnum]._pClass == PC_BARD) {// BUGFIX: should use p instead of pnum
-#if HELLFIRE >= 101
-				PlaySfxLoc(PS_ROGUE69, plr[pnum]._px, plr[pnum]._py);// BUGFIX: should use p instead of pnum
-#else
 				PlaySfxLoc(PS_BARD69, plr[pnum]._px, plr[pnum]._py);// BUGFIX: should use p instead of pnum
-#endif
 #if HELLFIRE >= 101
 			} else if (plr[pnum]._pClass == PC_BARBARIAN) {// BUGFIX: should use p instead of pnum
 				PlaySfxLoc(PS_WARR69, plr[pnum]._px, plr[pnum]._py);// BUGFIX: should use p instead of pnum
@@ -1323,17 +1279,12 @@ BOOL Plr2PlrMHit(int pnum, int p, int mindam, int maxdam, int dist, int mtype, B
 	return FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_CheckMissileCol, 0, 0, 0, 7)
-#elif HELLFIRE >= 101 || VERSION == 107
-PAD_NAMES(missiles_CheckMissileCol, 0, 0, 0, 5)
-#endif
+PAD_100(missiles_CheckMissileCol, 0, 0, 0, 7) PAD_107(missiles_CheckMissileCol, 0, 0, 0, 5)
+PAD_HF(missiles_CheckMissileCol, 0, 0, 0, 5)
 #ifdef HELLFIRE
 static
 #endif
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_CheckMissileCol, 0, 0, 2, c)
-#endif
+PAD_102(missiles_CheckMissileCol, 0, 0, 2, c)
 void CheckMissileCol(int i, int mindam, int maxdam, BOOLEAN shift, int mx, int my, BOOLEAN nodel)
 {
 	int oi, pn;
@@ -1576,9 +1527,7 @@ void SetMissAnim(int mi, int animtype)
 	missile[mi]._miAnimFrame = 1;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_SetMissDir, 0, 0, 0, 8)
-#endif
+PAD_102(missiles_SetMissDir, 0, 0, 0, 8)
 void SetMissDir(int mi, int dir)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -1647,9 +1596,7 @@ void FreeMissileGFX(int mi)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_FreeMissiles, 0, 0, 0, 6)
-#endif
+PAD_100(missiles_FreeMissiles, 0, 0, 0, 6)
 void FreeMissiles()
 {
 	int mi;
@@ -1670,9 +1617,7 @@ void FreeMissiles2()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_InitMissiles, 0, 0, 3, f)
-#endif
+PAD_100(missiles_InitMissiles, 0, 0, 3, f)
 void InitMissiles()
 {
 	int src, i, mi;
@@ -2101,11 +2046,7 @@ void missiles_mana_trap(int mi, int sx, int sy, int dx, int dy, int midir, char 
 
 #endif
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddLArrow, 0, 0, 0, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_AddLArrow, 0, 0, 8, 8)
-#endif
+PAD_100(missiles_AddLArrow, 0, 0, 0, 5) PAD_102(missiles_AddLArrow, 0, 0, 8, 8)
 void AddLArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	if (sx == dx && sy == dy) {
@@ -2149,9 +2090,7 @@ void AddLArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	missile[mi]._mlid = AddLight(sx, sy, 5);
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddArrow, 0, 0, 1, 8)
-#endif
+PAD_100(missiles_AddArrow, 0, 0, 1, 8)
 void AddArrow(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int av;
@@ -2244,9 +2183,7 @@ void GetVileMissPos(int mi, int dx, int dy)
 	missile[mi]._miy = dy;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddRndTeleport, 0, 0, 0, 4)
-#endif
+PAD_100(missiles_AddRndTeleport, 0, 0, 0, 4)
 void AddRndTeleport(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int pn, r1, r2, nTries;
@@ -2681,11 +2618,7 @@ void missiles_larrow(int mi, int sx, int sy, int dx, int dy, int midir, char mie
 }
 #endif
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddLightning, 0, 0, 2, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_AddLightning, 0, 0, 0, 8)
-#endif
+PAD_100(missiles_AddLightning, 0, 0, 2, 9) PAD_102(missiles_AddLightning, 0, 0, 0, 8)
 void AddLightning(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -2793,9 +2726,7 @@ BOOL CheckIfTrig(int x, int y)
 	return FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddTown, 0, 0, 6, 0)
-#endif
+PAD_100(missiles_AddTown, 0, 0, 6, 0)
 void AddTown(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int pn, i, k, l, j, tx, ty, mx;
@@ -2860,11 +2791,7 @@ void AddTown(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddFlash2, 0, 0, a, 4)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_AddFlash2, 0, 0, 3, 1)
-#endif
+PAD_100(missiles_AddFlash2, 0, 0, a, 4) PAD_102(missiles_AddFlash2, 0, 0, 3, 1)
 void AddFlash(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
@@ -2966,14 +2893,10 @@ void AddFiremove(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	missile[mi]._miyoff -= 32;
 }
 
-#if HELLFIRE >= 101
-PAD_NAMES(missiles_AddGuardian, 0, 0, 0, 3)
-#elif VERSION == 107
-PAD_NAMES(missiles_AddGuardian, 0, 0, 0, 2)
-#endif
+PAD_107(missiles_AddGuardian, 0, 0, 0, 2) PAD_HF(missiles_AddGuardian, 0, 0, 0, 3)
 void AddGuardian(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
-#if VERSION == 100
+#if VERSION == 100 && !defined(SPAWN)
 	int i, j, k, tx, ty, pn;
 #else
 	int i, j, tx, ty, pn, k;
@@ -3285,9 +3208,7 @@ void AddStone(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddGolem, 0, 0, 0, d)
-#endif
+PAD_100(missiles_AddGolem, 0, 0, 0, d)
 void AddGolem(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int mx, i, j, k, l, tx, ty;
@@ -3364,9 +3285,7 @@ void AddBoom(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	missile[mi]._miVar1 = 0;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddHeal, 0, 0, 0, e)
-#endif
+PAD_100(missiles_AddHeal, 0, 0, 0, e)
 void AddHeal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
@@ -3448,9 +3367,7 @@ void missiles_magi(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 }
 #endif
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddHealOther, 0, 0, 1, 2)
-#endif
+PAD_100(missiles_AddHealOther, 0, 0, 1, 2)
 void AddHealOther(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -3460,9 +3377,7 @@ void AddHealOther(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 		NewCursor(CURSOR_HEALOTHER);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_AddElement, 0, 0, 0, d)
-#endif
+PAD_102(missiles_AddElement, 0, 0, 0, d)
 void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int i;
@@ -3492,9 +3407,7 @@ void AddElement(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy,
 	UseMana(id, SPL_ELEMENT);
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddIdentify, 0, 0, 0, 1)
-#endif
+PAD_100(missiles_AddIdentify, 0, 0, 0, 1)
 void AddIdentify(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -3643,9 +3556,7 @@ void AddWave(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, in
 	UseMana(id, SPL_WAVE);
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddNova, 0, 0, 0, 6)
-#endif
+PAD_100(missiles_AddNova, 0, 0, 0, 6)
 void AddNova(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	int k;
@@ -3724,11 +3635,7 @@ void AddRepair(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddRecharge, 0, 0, 0, b)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_AddRecharge, 0, 0, 2, 7)
-#endif
+PAD_100(missiles_AddRecharge, 0, 0, 0, b) PAD_102(missiles_AddRecharge, 0, 0, 2, 7)
 void AddRecharge(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -3743,9 +3650,7 @@ void AddRecharge(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddDisarm, 0, 0, 1, 5)
-#endif
+PAD_100(missiles_AddDisarm, 0, 0, 1, 5)
 void AddDisarm(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -3807,9 +3712,7 @@ void AddFlame(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, i
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddFlamec, 0, 0, 0, 9)
-#endif
+PAD_100(missiles_AddFlamec, 0, 0, 0, 9)
 void AddFlamec(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	if (sx == dx && sy == dy) {
@@ -3826,9 +3729,7 @@ void AddFlamec(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, 
 	missile[mi]._mirange = 256;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddCbolt, 0, 0, 0, 1)
-#endif
+PAD_100(missiles_AddCbolt, 0, 0, 0, 1)
 void AddCbolt(int mi, int sx, int sy, int dx, int dy, int midir, char micaster, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -3952,9 +3853,7 @@ void missiles_hbolt_arrow(int mi, int sx, int sy, int dx, int dy, int midir, cha
 }
 #endif
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddResurrect, 0, 0, 0, 5)
-#endif
+PAD_100(missiles_AddResurrect, 0, 0, 0, 5)
 void AddResurrect(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	UseMana(id, SPL_RESURRECT);
@@ -3964,9 +3863,7 @@ void AddResurrect(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	missile[mi]._miDelFlag = TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddResurrectBeam, 0, 0, 0, 1)
-#endif
+PAD_100(missiles_AddResurrectBeam, 0, 0, 0, 1)
 void AddResurrectBeam(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -4015,9 +3912,7 @@ void AddBoneSpirit(int mi, int sx, int sy, int dx, int dy, int midir, char miene
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_AddRportal, 0, 0, 0, a)
-#endif
+PAD_102(missiles_AddRportal, 0, 0, 0, a)
 void AddRportal(int mi, int sx, int sy, int dx, int dy, int midir, char mienemy, int id, int dam)
 {
 	assert((DWORD)mi < MAXMISSILES);
@@ -4046,9 +3941,7 @@ void AddDiabApoca(int mi, int sx, int sy, int dx, int dy, int midir, char mienem
 	missile[mi]._miDelFlag = TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_AddMissile, 0, 0, 0, d)
-#endif
+PAD_100(missiles_AddMissile, 0, 0, 0, d)
 int AddMissile(int sx, int sy, int dx, int dy, int midir, int mitype, char micaster, int id, int midam, int spllvl)
 {
 #if VERSION >= 107
@@ -4127,9 +4020,7 @@ int AddMissile(int sx, int sy, int dx, int dy, int midir, int mitype, char micas
 	return mi;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_Sentfire, 0, 0, 9, 1)
-#endif
+PAD_102(missiles_Sentfire, 0, 0, 9, 1)
 int Sentfire(int i, int sx, int sy)
 {
 	int ex, dir;
@@ -4265,11 +4156,7 @@ void MI_Golem(int i)
 	missile[i]._miDelFlag = TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_MI_SetManashield, 0, 0, 1, d)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_MI_SetManashield, 0, 0, 0, f)
-#endif
+PAD_100(missiles_MI_SetManashield, 0, 0, 1, d) PAD_102(missiles_MI_SetManashield, 0, 0, 0, f)
 void MI_SetManashield(int i)
 {
 	ManashieldFlag = TRUE;
@@ -4414,9 +4301,7 @@ void MI_Arrow(int i)
 	PutMissile(i);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_MI_Firebolt, 0, 0, 1, 3)
-#endif
+PAD_102(missiles_MI_Firebolt, 0, 0, 1, 3)
 void MI_Firebolt(int i)
 {
 	int omx, omy;
@@ -4518,9 +4403,7 @@ void MI_Firebolt(int i)
 		PutMissile(i);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_MI_Lightball, 0, 0, 6, f)
-#endif
+PAD_102(missiles_MI_Lightball, 0, 0, 6, f)
 void MI_Lightball(int i)
 {
 	int tx, ty, j, oi;
@@ -5034,9 +4917,7 @@ void MI_Lightning(int i)
 	PutMissile(i);
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_MI_Town, 0, 0, 1, e)
-#endif
+PAD_100(missiles_MI_Town, 0, 0, 1, e)
 void MI_Town(int i)
 {
 	int ExpLight[17] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 15 };
@@ -5071,9 +4952,7 @@ void MI_Town(int i)
 	PutMissile(i);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_MI_Flash, 0, 0, 2, 3)
-#endif
+PAD_102(missiles_MI_Flash, 0, 0, 2, 3)
 void MI_Flash(int i)
 {
 	assert((DWORD)i < MAXMISSILES);
@@ -5441,11 +5320,7 @@ void MI_Guardian(int i)
 	PutMissile(i);
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_MI_Chain, 0, 0, 7, 4)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_MI_Chain, 0, 0, 0, d)
-#endif
+PAD_100(missiles_MI_Chain, 0, 0, 7, 4) PAD_102(missiles_MI_Chain, 0, 0, 0, d)
 void MI_Chain(int i)
 {
 	int sx, sy, id, l, n, m, k, rad, tx, ty, dir;
@@ -5976,11 +5851,7 @@ void MI_Apoca(int i)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_MI_Wave, 0, 0, 2, 0)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_MI_Wave, 0, 0, 0, a)
-#endif
+PAD_100(missiles_MI_Wave, 0, 0, 2, 0) PAD_102(missiles_MI_Wave, 0, 0, 0, a)
 void MI_Wave(int i)
 {
 	int dira, v2, j;
@@ -6037,11 +5908,7 @@ void MI_Wave(int i)
 		missile[i]._miDelFlag = TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_MI_Nova, 0, 0, 4, 8)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_MI_Nova, 0, 0, 1, f)
-#endif
+PAD_100(missiles_MI_Nova, 0, 0, 4, 8) PAD_102(missiles_MI_Nova, 0, 0, 1, f)
 void MI_Nova(int i)
 {
 	int sx1, en, dx, dy, sx, dir, sy1, k, dam, id, sy;
@@ -6286,9 +6153,7 @@ void MI_Flamec(int i)
 		missile[i]._miDelFlag = TRUE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_MI_Cbolt, 0, 0, 6, 8)
-#endif
+PAD_102(missiles_MI_Cbolt, 0, 0, 6, 8)
 void MI_Cbolt(int i)
 {
 	int md, sx, sy, dx, dy;
@@ -6593,11 +6458,7 @@ void ProcessMissiles()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(missiles_missiles_process_charge, 0, 0, 0, f)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(missiles_missiles_process_charge, 0, 0, 1, 9)
-#endif
+PAD_100(missiles_missiles_process_charge, 0, 0, 0, f) PAD_102(missiles_missiles_process_charge, 0, 0, 1, 9)
 void missiles_process_charge()
 {
 	CMonster *mon;

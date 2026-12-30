@@ -5,9 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 100
-PAD_NAMES(mpqapi, 0, 0, 0, 6)
-#endif
+PAD_100(mpqapi, 0, 0, 0, 6)
 
 #ifdef HELLFIRE
 char gszProgKey[] = APP_NAME;
@@ -39,9 +37,7 @@ static BOOLEAN save_archive_open = 0;
 
 /* data */
 
-#if VERSION == 100
-PAD_NAMES(mpqapi_mpqapi_xor_buf, 0, 0, 2, 9)
-#endif
+PAD_100(mpqapi_mpqapi_xor_buf, 0, 0, 2, 9)
 static void mpqapi_xor_buf(char *pbData)
 {
 	DWORD mask;
@@ -124,9 +120,7 @@ static BOOLEAN mpqapi_reg_store_modification_time(char *pbData, DWORD dwLen)
 #endif
 }
 
-#if VERSION == 100
-PAD_NAMES(mpqapi_mpqapi_set_hidden, 0, 0, 0, 5)
-#endif
+PAD_100(mpqapi_mpqapi_set_hidden, 0, 0, 0, 5)
 BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
 {
 	DWORD dwFileAttributes;
@@ -143,9 +137,7 @@ BOOL mpqapi_set_hidden(const char *pszArchive, BOOL hidden)
 		return SetFileAttributes(pszArchive, dwFileAttributesToSet);
 }
 
-#if VERSION == 100
-PAD_NAMES(mpqapi_mpqapi_time_equal, 0, 0, 0, 1)
-#endif
+PAD_100(mpqapi_mpqapi_time_equal, 0, 0, 0, 1)
 #if VERSION == 100
 static BOOL mpqapi_time_equal(const FILETIME *pTime, const char *pbData)
 {
@@ -348,9 +340,7 @@ static int mpqapi_get_hash_index(int index, int hash_a, int hash_b, int locale)
 	return -1;
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(mpqapi_WriteMPQHeader, 0, 0, 1, a)
-#endif
+PAD_103(mpqapi_WriteMPQHeader, 0, 0, 1, a)
 static BOOL WriteMPQHeader()
 {
 	_FILEHEADER fhdr;
@@ -408,9 +398,7 @@ static BOOL mpqapi_can_seek()
 	return SetFilePointer(sghArchive, sgdwMpqoffset, NULL, FILE_BEGIN) == -1 ? FALSE : SetEndOfFile(sghArchive);
 }
 
-#if VERSION == 100
-PAD_NAMES(mpqapi_ParseMPQHeader, 0, 0, 0, 1)
-#endif
+PAD_100(mpqapi_ParseMPQHeader, 0, 0, 0, 1)
 static BOOL ParseMPQHeader(_FILEHEADER *pHdr, DWORD *pdwNextFileStart)
 {
 	DWORD size;
@@ -694,9 +682,7 @@ static void CloseMPQ(const char *pszArchive, BOOL bFree, DWORD dwChar)
 	}
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(mpqapi_OpenMPQ, 0, 0, 1, 6)
-#endif
+PAD_103(mpqapi_OpenMPQ, 0, 0, 1, 6)
 BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 {
 	DWORD key, dwTemp;

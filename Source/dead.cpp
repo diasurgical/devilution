@@ -4,18 +4,14 @@
  * Implementation of functions for placing dead monsters.
  */
 #include "all.h"
-#if HELLFIRE >= 101
-PAD_NAMES(dead, 0, 0, 1, 9)
-#endif
+PAD_HF(dead, 0, 0, 1, 9)
 
 /** unused, this was probably for blood boil/burn */
 int spurtndx ZERO;
 DeadStruct dead[MAXDEAD] ZERO;
 int stonendx ZERO;
 
-#if VERSION == 100
-PAD_NAMES(dead_InitDead, 0, 0, 0, 7)
-#endif
+PAD_100(dead_InitDead, 0, 0, 0, 7)
 void InitDead()
 {
 	int i, d, nd, mi;

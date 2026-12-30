@@ -1500,6 +1500,41 @@ typedef enum _sfx_id {
 #endif
 } _sfx_id;
 
+#if HELLFIRE >= 101
+// The Bard has the voice of the Rogue
+#define PS_BARD8 PS_ROGUE8
+#define PS_BARD9 PS_ROGUE9
+#define PS_BARD13 PS_ROGUE13
+#define PS_BARD14 PS_ROGUE14
+#define PS_BARD24 PS_ROGUE24
+#define PS_BARD27 PS_ROGUE27
+#define PS_BARD29 PS_ROGUE29
+#define PS_BARD34 PS_ROGUE34
+#define PS_BARD35 PS_ROGUE35
+#define PS_BARD43 PS_ROGUE43
+#define PS_BARD46 PS_ROGUE46
+#define PS_BARD61 PS_ROGUE61
+#define PS_BARD62 PS_ROGUE62
+#define PS_BARD68 PS_ROGUE68
+#define PS_BARD69 PS_ROGUE69
+#define PS_BARD71 PS_ROGUE71
+#define PS_BARD79 PS_ROGUE79
+#define PS_BARD80 PS_ROGUE80
+#define PS_BARD82 PS_ROGUE82
+#define PS_BARD83 PS_ROGUE83
+#define PS_BARD87 PS_ROGUE87
+#define PS_BARD88 PS_ROGUE88
+#define PS_BARD89 PS_ROGUE89
+#define PS_BARD91 PS_ROGUE91
+#define PS_BARD92 PS_ROGUE92
+#define PS_BARD94 PS_ROGUE94
+#define PS_BARD95 PS_ROGUE95
+#define PS_BARD96 PS_ROGUE96
+#define PS_BARD97 PS_ROGUE97
+#define PS_BARD98 PS_ROGUE98
+#define PS_BARD99 PS_ROGUE99
+#endif
+
 typedef enum sfx_flag {
 	sfx_STREAM   = 0x01,
 	sfx_MISC     = 0x02,

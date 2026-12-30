@@ -9,9 +9,7 @@
 extern BOOL questlog;
 extern BYTE *pQLogCel;
 extern QuestStruct quests[MAXQUESTS];
-#if VERSION == 100
-PAD_NAMES(quests_ReturnLvlX, 0, 0, 1, 7)
-#endif
+PAD_100(quests_ReturnLvlX, 0, 0, 1, 7)
 extern int ReturnLvlX;
 extern int ReturnLvlY;
 extern int ReturnLvlT;

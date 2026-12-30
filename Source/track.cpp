@@ -10,9 +10,7 @@ static BYTE sgbTrackMode;
 static DWORD sgdwLastWalk ZERO;
 static BOOL sgbIsWalking ZERO;
 
-#if VERSION == 100
-PAD_NAMES(track_track_process, 0, 0, 0, 4)
-#endif
+PAD_100(track_track_process, 0, 0, 0, 4)
 void track_process()
 {
 	int unused; // the original has one more local here

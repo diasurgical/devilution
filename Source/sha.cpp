@@ -4,9 +4,7 @@
  * Implementation of functionality for calculating X-SHA-1 (a flawed implementation of SHA-1).
  */
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(sha, 0, 0, 0, 1)
-#endif
+PAD_100(sha, 0, 0, 0, 1)
 
 /**
  *  Define the SHA1 circular left shift macro
@@ -16,9 +14,7 @@ PAD_NAMES(sha, 0, 0, 0, 1)
 
 SHA1Context sgSHA1[3] ZERO;
 
-#if VERSION == 100
-PAD_NAMES(sha_SHA1Init, 0, 1, b, 5)
-#endif
+PAD_100(sha_SHA1Init, 0, 1, b, 5)
 static void SHA1Init(SHA1Context *context)
 {
 	context->state[0] = 0x67452301;
@@ -37,9 +33,7 @@ static void SHA1Init(SHA1Context *context)
 #pragma optimize("g", off)
 #endif
 
-#if HELLFIRE >= 101
-PAD_NAMES(sha_SHA1ProcessMessageBlock, 0, 0, 7, 8)
-#endif
+PAD_HF(sha_SHA1ProcessMessageBlock, 0, 0, 7, 8)
 static void SHA1ProcessMessageBlock(SHA1Context *context)
 {
 #ifdef HELLFIRE
@@ -137,9 +131,7 @@ static void SHA1ProcessMessageBlock(SHA1Context *context)
 #pragma optimize("g", on)
 #endif
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(sha_SHA1Input, 0, 0, 0, 3)
-#endif
+PAD_102(sha_SHA1Input, 0, 0, 0, 3)
 static void SHA1Input(SHA1Context *context, const char *message_array, int len)
 {
 	if (context->count[0] + 8 * len < context->count[0])

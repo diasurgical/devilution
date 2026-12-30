@@ -27,13 +27,9 @@ PAD_NAMES(monster_nummonsters, 0, 0, 0, 9)
 #endif
 #endif
 extern int nummonsters;
-#if VERSION == 100
-PAD_NAMES(monster_monster, 0, 0, 0, c)
-#endif
+PAD_100(monster_monster, 0, 0, 0, c)
 extern MonsterStruct monster[MAXMONSTERS];
-#if VERSION == 100
-PAD_NAMES(monster_Monsters, 0, 0, 0, a)
-#endif
+PAD_100(monster_Monsters, 0, 0, 0, a)
 extern CMonster Monsters[MAX_LVLMTYPES];
 #if VERSION == 100
 #ifdef PAD_PLAYER

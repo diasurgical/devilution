@@ -107,11 +107,7 @@ static void LoadPortal(int i)
 	tbuff += sizeof(*portal);
 }
 
-#if VERSION == 100
-PAD_NAMES(loadsave_LoadGame, 0, 0, 9, d)
-#elif VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(loadsave_LoadGame, 0, 0, b, 4)
-#endif
+PAD_100(loadsave_LoadGame, 0, 0, 9, d) PAD_102(loadsave_LoadGame, 0, 0, b, 4)
 /**
  * @brief Load game state
  * @param firstflag Can be set to false if we are simply reloading the current game
@@ -395,11 +391,7 @@ static void SavePortal(int i)
 	tbuff += sizeof(*portal);
 }
 
-#if VERSION == 100
-PAD_NAMES(loadsave_SaveGame, 0, 0, b, 8)
-#elif VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(loadsave_SaveGame, 0, 0, 7, 8)
-#endif
+PAD_100(loadsave_SaveGame, 0, 0, b, 8) PAD_102(loadsave_SaveGame, 0, 0, 7, 8)
 void SaveGame()
 {
 	int i, j;
@@ -564,11 +556,7 @@ void SaveGame()
 	pfile_write_hero();
 }
 
-#if VERSION == 100
-PAD_NAMES(loadsave_SaveLevel, 0, 0, 6, 7)
-#elif VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(loadsave_SaveLevel, 0, 0, 8, b)
-#endif
+PAD_100(loadsave_SaveLevel, 0, 0, 6, 7) PAD_102(loadsave_SaveLevel, 0, 0, 8, b)
 void SaveLevel()
 {
 	BYTE *SaveBuff;
@@ -673,9 +661,7 @@ void SaveLevel()
 		plr[myplr]._pSLvlVisited[setlvlnum] = TRUE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(loadsave_LoadLevel, 0, 0, 5, a)
-#endif
+PAD_102(loadsave_LoadLevel, 0, 0, 5, a)
 void LoadLevel()
 {
 	BYTE *LoadBuff;

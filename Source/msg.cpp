@@ -6,9 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if HELLFIRE >= 101
-PAD_NAMES(msg, 0, f, 3, 6)
-#endif
+PAD_HF(msg, 0, f, 3, 6)
 
 static DWORD sgdwOwnerWait;
 static DWORD sgdwRecvOffset ZERO;
@@ -31,9 +29,7 @@ int dwRecCount;
 int dwRecCount = 0;
 #endif
 
-#if VERSION == 100
-PAD_NAMES(msg_msg_get_next_packet, 0, 0, 0, 1)
-#endif
+PAD_100(msg_msg_get_next_packet, 0, 0, 0, 1)
 static void msg_get_next_packet()
 {
 	TMegaPkt *result;
@@ -119,11 +115,7 @@ void msg_send_drop_pkt(int pnum, int reason)
 	msg_send_packet(pnum, &cmd, sizeof(cmd));
 }
 
-#if VERSION == 100
-PAD_NAMES(msg_msg_wait_for_turns, 0, 0, 0, a)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_msg_wait_for_turns, 0, 0, 0, d)
-#endif
+PAD_100(msg_msg_wait_for_turns, 0, 0, 0, a) PAD_S100_104(msg_msg_wait_for_turns, 0, 0, 0, d)
 static int msg_wait_for_turns()
 {
 	BOOL received;
@@ -231,11 +223,7 @@ static BYTE *DeltaExportItem(BYTE *dst, TCmdPItem *src)
 	return dst;
 }
 
-#if VERSION == 100
-PAD_NAMES(msg_DeltaImportItem, 0, 0, 1, 8)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_DeltaImportItem, 0, 0, 0, 2)
-#endif
+PAD_100(msg_DeltaImportItem, 0, 0, 1, 8) PAD_S100_104(msg_DeltaImportItem, 0, 0, 0, 2)
 static BYTE *DeltaImportItem(BYTE *src, TCmdPItem *dst)
 {
 	for (int i = 0; i < MAXITEMS; i++, dst++) {
@@ -414,11 +402,7 @@ void DeltaExportData(int pnum)
 	dthread_send_delta(pnum, CMD_DLEVEL_END, &src, 1);
 }
 
-#if VERSION == 100
-PAD_NAMES(msg_DeltaImportData, 0, 0, 0, d)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_DeltaImportData, 0, 0, 6, 9)
-#endif
+PAD_100_103(msg_DeltaImportData, 0, 0, 0, d) PAD_102(msg_DeltaImportData, 0, 0, 6, 9)
 static void DeltaImportData(BYTE cmd, DWORD recv_offset)
 {
 	if (sgRcvBuf[0] != 0)
@@ -592,11 +576,7 @@ void delta_leave_sync(BYTE bLevel)
 	memcpy(&sgLocals[bLevel].automapsv, automapview, sizeof(automapview));
 }
 
-#if VERSION == 100
-PAD_NAMES(msg_delta_sync_object, 0, 0, 1, 1)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_delta_sync_object, 0, 0, 1, 5)
-#endif
+PAD_100(msg_delta_sync_object, 0, 0, 1, 1) PAD_S100_104(msg_delta_sync_object, 0, 0, 1, 5)
 static void delta_sync_object(int oi, BYTE bCmd, BYTE bLevel)
 {
 	assert((DWORD)oi < MAXOBJECTS);
@@ -713,11 +693,7 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(msg_delta_portal_inited, 0, 0, 1, 0)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_delta_portal_inited, 0, 0, 0, a)
-#endif
+PAD_100(msg_delta_portal_inited, 0, 0, 1, 0) PAD_S100_104(msg_delta_portal_inited, 0, 0, 0, a)
 BOOL delta_portal_inited(int i)
 {
 	assert((DWORD)i < MAXPORTAL);
@@ -787,9 +763,7 @@ void DeltaAddItem(int ii)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(msg_DeltaSaveLevel, 0, 0, 6, c)
-#endif
+PAD_100(msg_DeltaSaveLevel, 0, 0, 6, c)
 void DeltaSaveLevel()
 {
 	assert((DWORD)currlevel < NUMLEVELS);
@@ -968,9 +942,7 @@ void DeltaLoadLevel()
 	deltaload = FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(msg_NetSendCmd, 0, 0, 2, 4)
-#endif
+PAD_100(msg_NetSendCmd, 0, 0, 2, 4)
 void NetSendCmd(BOOL bHiPri, BYTE bCmd)
 {
 	TCmd cmd;
@@ -1459,9 +1431,7 @@ static void check_update_plr(int pnum)
 }
 
 #if VERSION >= 103
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_msg_errorf, 0, 0, 0, d)
-#endif
+PAD_102(msg_msg_errorf, 0, 0, 0, d)
 static void __cdecl msg_errorf(const char *pszFmt, ...)
 {
 	static DWORD msg_err_timer = 0;
@@ -1480,9 +1450,7 @@ static void __cdecl msg_errorf(const char *pszFmt, ...)
 }
 #endif
 
-#if VERSION == 100
-PAD_NAMES(msg_ParseCmd, 0, 0, a, 6)
-#endif
+PAD_100(msg_ParseCmd, 0, 0, a, 6)
 #if VERSION < 103
 DWORD ParseCmd(int pnum, TCmd *pCmd)
 {
@@ -2787,9 +2755,7 @@ static DWORD On_REQUESTGITEM(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_On_GETITEM, 0, 0, 1, 5)
-#endif
+PAD_102(msg_On_GETITEM, 0, 0, 1, 5)
 static DWORD On_GETITEM(TCmd *pCmd, int pnum)
 {
 	TCmdGItem *p = (TCmdGItem *)pCmd;
@@ -2823,9 +2789,7 @@ static DWORD On_GETITEM(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_On_GOTOAGETITEM, 0, 0, 0, 9)
-#endif
+PAD_102(msg_On_GOTOAGETITEM, 0, 0, 0, 9)
 static DWORD On_GOTOAGETITEM(TCmd *pCmd, int pnum)
 {
 	TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
@@ -2861,9 +2825,7 @@ static DWORD On_REQUESTAGITEM(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_On_AGETITEM, 0, 0, 1, c)
-#endif
+PAD_102(msg_On_AGETITEM, 0, 0, 1, c)
 static DWORD On_AGETITEM(TCmd *pCmd, int pnum)
 {
 	TCmdGItem *p = (TCmdGItem *)pCmd;
@@ -2949,9 +2911,7 @@ static DWORD On_PUTITEM(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_On_SYNCPUTITEM, 0, 0, 1, c)
-#endif
+PAD_102(msg_On_SYNCPUTITEM, 0, 0, 1, c)
 static DWORD On_SYNCPUTITEM(TCmd *pCmd, int pnum)
 {
 	TCmdPItem *p = (TCmdPItem *)pCmd;
@@ -3608,9 +3568,7 @@ static DWORD On_DELPLRITEMS(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_On_PLRLEVEL, 0, 0, 0, d)
-#endif
+PAD_102(msg_On_PLRLEVEL, 0, 0, 0, d)
 static DWORD On_PLRLEVEL(TCmd *pCmd, int pnum)
 {
 	TCmdParam1 *p = (TCmdParam1 *)pCmd;
@@ -3695,9 +3653,7 @@ static DWORD On_PLAYER_JOINLEVEL(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_On_ACTIVATEPORTAL, 0, 0, 1, 5)
-#endif
+PAD_102(msg_On_ACTIVATEPORTAL, 0, 0, 1, 5)
 static DWORD On_ACTIVATEPORTAL(TCmd *pCmd, int pnum)
 {
 	TCmdLocParam3 *p = (TCmdLocParam3 *)pCmd;
@@ -3730,9 +3686,7 @@ static DWORD On_ACTIVATEPORTAL(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(msg_On_DEACTIVATEPORTAL, 0, 0, 0, e)
-#endif
+PAD_102(msg_On_DEACTIVATEPORTAL, 0, 0, 0, e)
 static DWORD On_DEACTIVATEPORTAL(TCmd *pCmd, int pnum)
 {
 	if (gbBufferMsgs == 1)

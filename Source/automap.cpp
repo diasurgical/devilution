@@ -4,11 +4,7 @@
  * Implementation of the in-game map overlay.
  */
 #include "all.h"
-#if HELLFIRE >= 101
-PAD_NAMES(automap, 0, 0, 7, 4)
-#elif VERSION == 100
-PAD_NAMES(automap, 0, 0, 0, 1)
-#endif
+PAD_100(automap, 0, 0, 0, 1) PAD_HF(automap, 0, 0, 7, 4)
 
 /**
  * Maps from tile_id to automap type.
@@ -32,9 +28,7 @@ int AutoMapXOfs ZERO;
 int AutoMapYOfs ZERO;
 int AmLine64 ZERO;
 int AmLine32 ZERO;
-#if VERSION == 100
-PAD_NAMES(automap_AmLine16, 0, 0, 0, 9)
-#endif
+PAD_100(automap_AmLine16, 0, 0, 0, 9)
 int AmLine16 ZERO;
 int AmLine8 ZERO;
 int AmLine4 ZERO;
@@ -59,11 +53,7 @@ int AmLine4 ZERO;
 #define MAPFLAG_DIRT 0x40
 #define MAPFLAG_STAIRS 0x80
 
-#if VERSION == 100
-PAD_NAMES(automap_InitAutomapOnce, 0, 0, 2, 1)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(automap_InitAutomapOnce, 0, 0, 1, 0)
-#endif
+PAD_100(automap_InitAutomapOnce, 0, 0, 2, 1) PAD_102(automap_InitAutomapOnce, 0, 0, 1, 0)
 /**
  * @brief Initializes the automap.
  */
@@ -505,9 +495,7 @@ static void SearchAutomapItem()
 }
 #endif
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(automap_DrawAutomapPlr, 0, 0, 0, 3)
-#endif
+PAD_S100_104(automap_DrawAutomapPlr, 0, 0, 0, 3)
 /**
  * @brief Renders an arrow on the automap, centered on and facing the direction of the player.
  */
@@ -583,9 +571,7 @@ static void DrawAutomapPlr()
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(automap_GetAutomapType, 0, 0, a, a)
-#endif
+PAD_102(automap_GetAutomapType, 0, 0, a, a)
 /**
  * @brief Returns the automap shape at the given coordinate.
  */

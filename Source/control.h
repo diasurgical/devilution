@@ -21,9 +21,7 @@ extern char tempstr[256];
 extern BOOLEAN sgbPlrTalkTbl[MAX_PLRS];
 extern int pSplType;
 extern int tspin;
-#if VERSION == 100
-PAD_NAMES(control_initialDropGoldIndex, 0, 0, 0, 2)
-#endif
+PAD_100(control_initialDropGoldIndex, 0, 0, 0, 2)
 extern int initialDropGoldIndex;
 extern BOOL talkflag;
 extern BOOL sbookflag;
@@ -90,9 +88,7 @@ BOOL control_presskeys(int vkey);
 
 /* rdata */
 extern const BYTE fontframe[128];
-#if VERSION == 100
-PAD_NAMES(control_fontkern, 0, 0, 1, e)
-#endif
+PAD_100(control_fontkern, 0, 0, 1, e)
 extern const BYTE fontkern[68];
 extern const BYTE gbFontTransTbl[256];
 

@@ -15,9 +15,7 @@ extern BOOLEAN gbSelectProvider;
 extern BYTE gbMaxPlayers;
 extern char gszGameName[128];
 extern BYTE gbDeltaSender;
-#if VERSION == 100
-PAD_NAMES(multi_player_state, 0, 0, 0, 2)
-#endif
+PAD_100(multi_player_state, 0, 0, 0, 2)
 extern int player_state[MAX_PLRS];
 
 void multi_msg_add(BYTE *pbMsg, BYTE bLen);

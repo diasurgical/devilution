@@ -39,9 +39,7 @@ int numstack;
 
 /* data */
 
-#if VERSION == 100
-PAD_NAMES(path_FindPath, 0, 0, 1, 8)
-#endif
+PAD_100(path_FindPath, 0, 0, 1, 8)
 /**
  * find the shortest path from (sx,sy) to (dx,dy), using PosOk(PosOkArg,x,y) to
  * check that each step is a valid position. Store the step directions (see
@@ -197,9 +195,7 @@ BOOL path_get_path(BOOL (*PosOk)(int, int, int), int PosOkArg, PATHNODE *pPath, 
 	return TRUE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(path_path_parent_path, 0, 0, 0, 1)
-#endif
+PAD_102(path_path_parent_path, 0, 0, 0, 1)
 /**
  * @brief add a step from pPath to (dx,dy), return 1 if successful, and update the frontier/visited nodes accordingly
  *

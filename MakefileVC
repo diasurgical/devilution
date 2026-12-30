@@ -624,7 +624,7 @@ PAD105_player = /D "PAD_PLAYER_FIRST" /D "PAD_HDR=504"
 PAD105_spells = /D "PAD_HDR=215"
 PAD105_stores = /D "PAD_HDR=1995"
 PAD105_sync = /D "PAD_HDR=576"
-# Diablo 1.02-1.04: the same table, one for the three builds, with 1.02's own counts last
+# Diablo 1.02-1.04: the same table, one for the three builds, with each version's own counts last
 ifneq ($(filter $(VERSION)$(SPAWN)$(HELLFIRE),102 103 104),)
 PAD104_appfat = /D "PAD_HDR=5"
 PAD104_automap = /D "PAD_HDR=8"
@@ -668,27 +668,34 @@ PAD104_path = /D "PAD_HDR=62"
 PAD104_pfile = /D "PAD_HDR=34"
 PAD104_player = /D "PAD_HDR=19"
 PAD104_plrmsg = /D "PAD_HDR=1"
-PAD104_portal = /D "PAD_HDR=23"
+PAD104_portal = /D "PAD_HDR=31"
 PAD104_quests = /D "PAD_HDR=41"
 PAD104_scrollrt = /D "PAD_HDR=75"
+PAD104_setmaps = /D "PAD_HDR=146"
 PAD104_sha = /D "PAD_HDR=2"
 PAD104_sound = /D "PAD_HDR=22"
-PAD104_spells = /D "PAD_HDR=3"
+PAD104_spells = /D "PAD_HDR=7"
 PAD104_stores = /D "PAD_HDR=190"
 PAD104_sync = /D "PAD_HDR=0"
 PAD104_themes = /D "PAD_HDR=96"
 PAD104_town = /D "PAD_HDR=12"
 PAD104_towners = /D "PAD_HDR=19"
-PAD104_trigs = /D "PAD_HDR=15"
+PAD104_trigs = /D "PAD_HDR=135"
 PAD104_wave = /D "PAD_HDR=54"
 ifeq ($(VERSION),104)
 PAD104_mpqapi = /D "PAD_HDR=34"
 PAD104_pack = /D "PAD_HDR=21"
-PAD104_portal = /D "PAD_HDR=31"
-PAD104_setmaps = /D "PAD_HDR=146"
 PAD104_sound = /D "PAD_HDR=47"
-PAD104_spells = /D "PAD_HDR=7"
-PAD104_trigs = /D "PAD_HDR=135"
+endif
+ifneq ($(filter $(VERSION),102 103),)
+PAD104_engine = /D "PAD_HDR=14"
+PAD104_monster = /D "PAD_MONSTER_LAST" /D "PAD_HDR=114"
+PAD104_msg = /D "PAD_PLAYER_GAP" /D "PAD_HDR=10"
+PAD104_scrollrt = /D "PAD_HDR=20"
+endif
+ifeq ($(VERSION),103)
+PAD104_player = /D "PAD_HDR=51"
+PAD104_wave = /D "PAD_HDR=28"
 endif
 ifeq ($(VERSION),102)
 PAD104_player = /D "PAD_HDR=28"

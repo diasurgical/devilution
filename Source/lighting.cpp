@@ -4,9 +4,7 @@
  * Implementation of light and vision.
  */
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(lighting, 0, 0, 1, 4)
-#endif
+PAD_100(lighting, 0, 0, 1, 4)
 
 /** unused */
 int lighting_unused = 0;
@@ -482,11 +480,7 @@ BYTE LightLvls[16][128];
 BYTE Dist[64][16][16];
 BYTE *pLightTbl;
 
-#if VERSION == 100
-PAD_NAMES(lighting_RotateRadius, 0, 0, 6, 2)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(lighting_RotateRadius, 0, 0, 0, a)
-#endif
+PAD_100(lighting_RotateRadius, 0, 0, 6, 2) PAD_102(lighting_RotateRadius, 0, 0, 0, a)
 void RotateRadius(int &x, int &y, int &dx, int &dy, int &lx, int &ly, int &bx, int &by)
 {
 	int swap;
@@ -514,9 +508,7 @@ void RotateRadius(int &x, int &y, int &dx, int &dy, int &lx, int &ly, int &bx, i
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(lighting_DoLighting, 0, 0, 0, f)
-#endif
+PAD_S100_104(lighting_DoLighting, 0, 0, 0, f)
 void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 {
 #if VERSION >= 102
@@ -651,11 +643,7 @@ void DoLighting(int nXPos, int nYPos, int nRadius, int Lnum)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(lighting_DoUnLight, 0, 0, 6, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(lighting_DoUnLight, 0, 0, 0, e)
-#endif
+PAD_100(lighting_DoUnLight, 0, 0, 6, 9) PAD_102(lighting_DoUnLight, 0, 0, 0, e)
 void DoUnLight(int nXPos, int nYPos, int nRadius)
 {
 	int x, y, min_x, max_x, min_y, max_y;
@@ -693,9 +681,7 @@ void DoUnLight(int nXPos, int nYPos, int nRadius)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(lighting_DoUnVision, 0, 0, 2, 4)
-#endif
+PAD_100(lighting_DoUnVision, 0, 0, 2, 4)
 void DoUnVision(int nXPos, int nYPos, int nRadius)
 {
 	int i, j, x1, y1, x2, y2;
@@ -814,11 +800,7 @@ void DoVision(int nXPos, int nYPos, int nRadius, BOOL doautomap, BOOL visible)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(lighting_FreeLightTable, 0, 0, 9, 6)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(lighting_FreeLightTable, 0, 0, 8, a)
-#endif
+PAD_100(lighting_FreeLightTable, 0, 0, 9, 6) PAD_102(lighting_FreeLightTable, 0, 0, 8, a)
 void FreeLightTable()
 {
 	MemFreeDbg(pLightTbl);
@@ -1098,9 +1080,7 @@ void ToggleLighting()
 }
 #endif
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(lighting_InitLightMax, 0, 0, 0, a)
-#endif
+PAD_102(lighting_InitLightMax, 0, 0, 0, a)
 void InitLightMax()
 {
 	if (light4flag) {

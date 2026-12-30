@@ -10,9 +10,7 @@
 extern int nBuffWTbl[1024];
 #endif
 extern BYTE dungeon[DMAXX][DMAXY];
-#if VERSION == 100
-PAD_NAMES(gendung_pdungeon, 0, 0, 0, 1)
-#endif
+PAD_100(gendung_pdungeon, 0, 0, 0, 1)
 extern BYTE pdungeon[DMAXX][DMAXY];
 extern BYTE dflags[DMAXX][DMAXY];
 #if VERSION == 100 && defined(PAD_OBJECTS)
@@ -36,13 +34,9 @@ extern int setpc_x;
 #else
 extern int setpc_w;
 #endif
-#if VERSION == 100
-PAD_NAMES(gendung_setpc_h, 0, 0, 0, 1)
-#endif
+PAD_100(gendung_setpc_h, 0, 0, 0, 1)
 extern int setpc_h;
-#if VERSION == 100
-PAD_NAMES(gendung_pSetPiece, 0, 0, 0, 2)
-#endif
+PAD_100(gendung_pSetPiece, 0, 0, 0, 2)
 extern BYTE *pSetPiece;
 extern BOOL setloadflag;
 extern BYTE *pSpecialCels;
@@ -53,9 +47,7 @@ extern BYTE *pSpeedCels;
 extern int SpeedLightTbl[128][16];
 extern char tile_lvid_tbl[MAXTILES + 1];
 extern BOOLEAN nBlockTable[MAXTILES + 1];
-#if VERSION == 100
-PAD_NAMES(gendung_nSolidTable, 0, 0, 1, d)
-#endif
+PAD_100(gendung_nSolidTable, 0, 0, 1, d)
 // Match the order of the collision checks in AddTown and AddGuardian.
 #ifdef PAD_MISSILES
 extern BOOLEAN nMissileTable[MAXTILES + 1];
@@ -63,17 +55,13 @@ extern BOOLEAN nMissileTable[MAXTILES + 1];
 extern BOOLEAN nSolidTable[MAXTILES + 1];
 #endif
 extern BOOLEAN nTransTable[MAXTILES + 1];
-#if VERSION == 100
-PAD_NAMES(gendung_nMissileTable, 0, 0, 0, 4)
-#endif
+PAD_100(gendung_nMissileTable, 0, 0, 0, 4)
 #ifdef PAD_MISSILES
 extern BOOLEAN nSolidTable[MAXTILES + 1];
 #else
 extern BOOLEAN nMissileTable[MAXTILES + 1];
 #endif
-#if VERSION == 100
-PAD_NAMES(gendung_nTrapTable, 0, 0, 0, 3)
-#endif
+PAD_100(gendung_nTrapTable, 0, 0, 0, 3)
 extern BOOLEAN nTrapTable[MAXTILES + 1];
 extern int dminx;
 extern int dminy;
@@ -91,19 +79,13 @@ extern BYTE currlevel;
 PAD_NAMES(gendung_currlevel, 0, 0, 0, 4)
 #endif
 extern BYTE currlevel;
-#if VERSION == 100
-PAD_NAMES(gendung_setlevel, 0, 0, 0, 1)
-#endif
+PAD_100(gendung_setlevel, 0, 0, 0, 1)
 extern BOOLEAN setlevel;
 extern BYTE setlvlnum;
 extern BYTE setlvltype;
-#if VERSION == 100
-PAD_NAMES(gendung_ViewX, 0, 0, 3, 7)
-#endif
+PAD_100(gendung_ViewX, 0, 0, 3, 7)
 extern int ViewX;
-#if VERSION == 100
-PAD_NAMES(gendung_ViewY, 0, 0, 0, 5)
-#endif
+PAD_100(gendung_ViewY, 0, 0, 0, 5)
 extern int ViewY;
 extern int ViewBX;
 extern int ViewBY;
@@ -115,15 +97,11 @@ extern int LvlViewY;
 extern int MicroTileLen;
 extern char TransVal;
 extern BOOLEAN TransList[256];
-#if VERSION == 100
-PAD_NAMES(gendung_dPiece, 0, 0, 0, 2)
-#endif
+PAD_100(gendung_dPiece, 0, 0, 0, 2)
 extern LEVEL_ARRAY(LEVEL_INT, dPiece);
 extern MICROS dPiece_xy[MAXDUNX][MAXDUNY];
 extern MICROS dPiece_iso[MAXDUNX * MAXDUNY];
-#if VERSION == 100
-PAD_NAMES(gendung_dTransVal, 0, 0, 0, 2)
-#endif
+PAD_100(gendung_dTransVal, 0, 0, 0, 2)
 extern LEVEL_ARRAY(char, dTransVal);
 extern LEVEL_ARRAY(char, dLight);
 #if HELLFIRE != 101
@@ -142,9 +120,7 @@ extern LEVEL_ARRAY(char, dDead);
 extern LEVEL_ARRAY(char, dPlayer);
 #endif
 extern LEVEL_ARRAY(LEVEL_INT, dMonster);
-#if VERSION == 100
-PAD_NAMES(gendung_dDead, 0, 0, 1, f)
-#endif
+PAD_100(gendung_dDead, 0, 0, 1, f)
 #ifdef PAD_OBJECTS
 extern LEVEL_ARRAY(char, dPlayer);
 #else

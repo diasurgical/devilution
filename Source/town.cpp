@@ -4,13 +4,9 @@
  * Implementation of functionality for rendering the town, towners and calling other render routines.
  */
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(town, 0, 0, 0, 1)
-#endif
+PAD_100(town, 0, 0, 0, 1)
 
-#if VERSION == 100
-PAD_NAMES(town_town_clear_upper_buf, 0, 2, 8, 2)
-#endif
+PAD_100(town_town_clear_upper_buf, 0, 2, 8, 2)
 /**
  * @brief Render a black tile
  * @brief world_draw_black_tile but limited to upper half of screen
@@ -503,9 +499,7 @@ void town_draw_clipped_town(BYTE *pBuff, int sx, int sy, int dx, int dy, int efl
 	}
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(town_town_draw_lower, 0, 0, 0, 1)
-#endif
+PAD_S100_104(town_town_draw_lower, 0, 0, 0, 1)
 /**
  * @brief Render a row of tile
  * @param x dPiece coordinate
@@ -953,9 +947,7 @@ void town_draw_town_all(BYTE *pBuff, int x, int y, int row, int CelCap, int sx, 
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(town_town_draw_upper, 0, 0, 6, 8)
-#endif
+PAD_100(town_town_draw_upper, 0, 0, 6, 8)
 /**
  * @brief Render a row of tile, checking for overdrawing on upper part of screen
  * @param x dPiece coordinate
@@ -1463,9 +1455,7 @@ void SetTownMicros()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(town_T_FillSector, 0, 0, 1, 0)
-#endif
+PAD_100(town_T_FillSector, 0, 0, 1, 0)
 /**
  * @brief Load level data into dPiece
  * @param P3Tiles Tile set
@@ -1838,9 +1828,7 @@ void T_Pass3()
 	MemFreeDbg(P3Tiles);
 }
 
-#if VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(town_CreateTown, 0, 0, 0, f)
-#endif
+PAD_S100_104(town_CreateTown, 0, 0, 0, f)
 /**
  * @brief Initialize town level
  * @param entry Methode of entry

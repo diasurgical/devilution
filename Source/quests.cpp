@@ -101,11 +101,7 @@ int qlist[MAXQUESTS];
 int qfade;
 BYTE *pQLogCel;
 
-#if VERSION == 100
-PAD_NAMES(quests_InitQuests, 0, 0, 0, 8)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(quests_InitQuests, 0, 2, 2, c)
-#endif
+PAD_100(quests_InitQuests, 0, 0, 0, 8) PAD_S100_104(quests_InitQuests, 0, 2, 2, c)
 void InitQuests()
 {
 	int i, initiatedQuests;
@@ -296,9 +292,7 @@ BOOL ForceQuests()
 	return FALSE;
 }
 
-#if VERSION == 100
-PAD_NAMES(quests_QuestStatus, 0, 0, d, d)
-#endif
+PAD_100(quests_QuestStatus, 0, 0, d, d)
 BOOL QuestStatus(int i)
 {
 	assert((DWORD)i < MAXQUESTS);
@@ -333,11 +327,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK82;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE82;
-#else
 			sfxdnum = PS_BARD82;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR82;
@@ -361,11 +351,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK80;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE80;
-#else
 			sfxdnum = PS_BARD80;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR80;
@@ -388,11 +374,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK61;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE61;
-#else
 			sfxdnum = PS_BARD61;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR61;
@@ -413,11 +395,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK62;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE62;
-#else
 			sfxdnum = PS_BARD62;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR62;
@@ -451,11 +429,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK83;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE83;
-#else
 			sfxdnum = PS_BARD83;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR83;
@@ -485,11 +459,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK83;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE83;
-#else
 			sfxdnum = PS_BARD83;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR83;
@@ -511,11 +481,7 @@ void CheckQuestKill(int m, BOOL sendmsg)
 		else if (plr[myplr]._pClass == PC_MONK) {
 			sfxdnum = PS_MONK94;
 		} else if (plr[myplr]._pClass == PC_BARD) {
-#if HELLFIRE >= 101
-			sfxdnum = PS_ROGUE94;
-#else
 			sfxdnum = PS_BARD94;
-#endif
 #if HELLFIRE >= 101
 		} else if (plr[myplr]._pClass == PC_BARBARIAN) {
 			sfxdnum = PS_WARR94;
@@ -583,11 +549,7 @@ void DrawWarLord(int x, int y)
 	mem_free_dbg(setp);
 }
 
-#if VERSION == 100
-PAD_NAMES(quests_DrawSChamber, 0, 0, 3, 3)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(quests_DrawSChamber, 0, 0, 0, 2)
-#endif
+PAD_100(quests_DrawSChamber, 0, 0, 3, 3) PAD_102(quests_DrawSChamber, 0, 0, 0, 2)
 void DrawSChamber(int q, int x, int y)
 {
 	int i, j;
@@ -620,11 +582,7 @@ void DrawSChamber(int q, int x, int y)
 	mem_free_dbg(setp);
 }
 
-#if VERSION == 100
-PAD_NAMES(quests_DrawLTBanner, 0, 0, 5, c)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(quests_DrawLTBanner, 0, 0, 0, 4)
-#endif
+PAD_100(quests_DrawLTBanner, 0, 0, 5, c) PAD_102(quests_DrawLTBanner, 0, 0, 0, 4)
 void DrawLTBanner(int x, int y)
 {
 	int rw, rh;
@@ -680,9 +638,7 @@ void DrawBlind(int x, int y)
 	MemFreeDbg(setp);
 }
 
-#if VERSION == 100
-PAD_NAMES(quests_DrawBlood, 0, 0, 0, e)
-#endif
+PAD_100(quests_DrawBlood, 0, 0, 0, e)
 void DrawBlood(int x, int y)
 {
 	int rw, rh;
@@ -711,9 +667,7 @@ void DrawBlood(int x, int y)
 	MemFreeDbg(setp);
 }
 
-#if VERSION == 100
-PAD_NAMES(quests_DRLG_CheckQuests, 0, 0, 3, 4)
-#endif
+PAD_100(quests_DRLG_CheckQuests, 0, 0, 3, 4)
 void DRLG_CheckQuests(int x, int y)
 {
 	int i;
@@ -928,9 +882,7 @@ void ResyncQuests()
 #endif
 }
 
-#if VERSION == 100
-PAD_NAMES(quests_PrintQLString, 0, 0, 0, 5)
-#endif
+PAD_100(quests_PrintQLString, 0, 0, 0, 5)
 void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 {
 #if VERSION == 100
@@ -971,11 +923,7 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(quests_DrawQuestLog, 0, 0, 0, a)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(quests_DrawQuestLog, 0, 0, 0, 9)
-#endif
+PAD_100(quests_DrawQuestLog, 0, 0, 0, a) PAD_102(quests_DrawQuestLog, 0, 0, 0, 9)
 void DrawQuestLog()
 {
 	int i, y;
@@ -991,9 +939,7 @@ void DrawQuestLog()
 	qspin = (qspin & 7) + 1;
 }
 
-#if VERSION == 100
-PAD_NAMES(quests_StartQuestlog, 0, 0, 7, b)
-#endif
+PAD_100(quests_StartQuestlog, 0, 0, 7, b)
 void StartQuestlog()
 {
 	DWORD i;

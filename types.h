@@ -7,7 +7,7 @@
 #define _TYPES_H
 
 #define WIN32_LEAN_AND_MEAN
-#if HELLFIRE >= 101
+#ifdef HELLFIRE
 #define NOCLIPBOARD
 #define NODEFERWINDOWPOS
 #define NOMCX

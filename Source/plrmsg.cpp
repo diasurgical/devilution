@@ -4,18 +4,14 @@
  * Implementation of functionality for printing the ingame chat messages.
  */
 #include "all.h"
-#if VERSION == 100
-PAD_NAMES(plrmsg, 0, 0, 0, 2)
-#endif
+PAD_100(plrmsg, 0, 0, 0, 2)
 
 static BYTE plr_msg_slot ZERO;
 _plrmsg plr_msglist[PMSG_COUNT] ZERO;
 /** Maps from player_num to text colour, as used in chat messages. */
 const char text_color_from_player_num[MAX_PLRS + 1] = { COL_WHITE, COL_WHITE, COL_WHITE, COL_WHITE, COL_GOLD };
 
-#if VERSION == 100
-PAD_NAMES(plrmsg_plrmsg_delay, 0, 0, 7, d)
-#endif
+PAD_100(plrmsg_plrmsg_delay, 0, 0, 7, d)
 void plrmsg_delay(BOOL delay)
 {
 	_plrmsg *pMsg;

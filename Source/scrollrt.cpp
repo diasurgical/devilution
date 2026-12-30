@@ -5,9 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-#if VERSION == 100
-PAD_NAMES(scrollrt, 0, 0, 0, 9)
-#endif
+PAD_100_102(scrollrt, 0, 0, 0, 9)
 
 // Line numbers of the error reports: SCROLLRT.CPP was 704 lines shorter above DoBlitScreen in 1.00,
 // 68 in 1.02-1.05, 52 in Hellfire
@@ -127,11 +125,8 @@ void ClearCursor() // CODE_FIX: this was supposed to be in cursor.cpp
 	sgdwOldWdt = 0;
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 1, d)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 0, f)
-#endif
+PAD_100(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 1, d)
+PAD_S100_104(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 0, f)
 /**
  * @brief Remove the cursor from the back buffer
  */
@@ -161,9 +156,7 @@ static void scrollrt_draw_cursor_back_buffer()
 	sgdwCursWdt = 0;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(scrollrt_scrollrt_draw_cursor_item, 0, 0, 1, 7)
-#endif
+PAD_S100_104(scrollrt_scrollrt_draw_cursor_item, 0, 0, 1, 7)
 /**
  * @brief Draw the cursor on the back buffer
  */
@@ -256,11 +249,7 @@ static void scrollrt_draw_cursor_item()
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_DrawMissile, 0, 0, 0, 1)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(scrollrt_DrawMissile, 0, 0, 4, 9)
-#endif
+PAD_100(scrollrt_DrawMissile, 0, 0, 0, 1) PAD_S100_104(scrollrt_DrawMissile, 0, 0, 4, 9)
 /**
  * @brief Render a missile sprites for a given tile
  * @param x dPiece coordinate
@@ -427,9 +416,7 @@ void DrawClippedMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, B
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_DrawMonster, 0, 0, 4, 6)
-#endif
+PAD_100(scrollrt_DrawMonster, 0, 0, 4, 6)
 /**
  * @brief Render a monster sprite
  * @param x dPiece coordinate
@@ -649,9 +636,7 @@ static void DrawPlayer(int pnum, int x, int y, int px, int py, BYTE *pCelBuff, i
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_DrawClippedPlayer, 0, 0, 0, 4)
-#endif
+PAD_100(scrollrt_DrawClippedPlayer, 0, 0, 0, 4)
 /**
  * @brief Render a monster sprite, check for overdraw on lower screen
  * @param pnum Player id
@@ -786,11 +771,7 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_DrawObject, 0, 0, 1, 3)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(scrollrt_DrawObject, 0, 0, 4, 3)
-#endif
+PAD_100(scrollrt_DrawObject, 0, 0, 1, 3) PAD_S100_104(scrollrt_DrawObject, 0, 0, 4, 3)
 /**
  * @brief Render an object sprite
  * @param x dPiece coordinate
@@ -1268,11 +1249,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_lower, 0, 0, 5, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(scrollrt_scrollrt_draw_lower, 0, 0, 9, 3)
-#endif
+PAD_100(scrollrt_scrollrt_draw_lower, 0, 0, 5, 5) PAD_102(scrollrt_scrollrt_draw_lower, 0, 0, 9, 3)
 /**
  * @brief Render a row of tiles
  * @param x dPiece coordinate
@@ -1804,9 +1781,7 @@ static void scrollrt_draw_clipped_dungeon_2(BYTE *pBuff, int sx, int sy, int row
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_lower_2, 0, 0, 2, d)
-#endif
+PAD_100(scrollrt_scrollrt_draw_lower_2, 0, 0, 2, d)
 /**
  * @brief Render a row of tile, checking for overdrawing on lower part of screen
  * @param x dPiece coordinate
@@ -1983,11 +1958,7 @@ static void scrollrt_draw_e_flag(BYTE *pBuff, int x, int y, int row, int CelCap,
 	gnPieceNum = lpi_old;
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_dungeon, 0, 0, 0, b)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(scrollrt_scrollrt_draw_dungeon, 0, 0, 0, 3)
-#endif
+PAD_100(scrollrt_scrollrt_draw_dungeon, 0, 0, 0, b) PAD_S100_104(scrollrt_scrollrt_draw_dungeon, 0, 0, 0, 3)
 /**
  * @brief Render object sprites, skip offscreen parts for upper screen
  * @param pBuff where to render to with sx,sx already applied
@@ -2281,11 +2252,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(scrollrt_scrollrt_draw_upper, 0, 0, 2, 9)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(scrollrt_scrollrt_draw_upper, 0, 0, a, a)
-#endif
+PAD_100(scrollrt_scrollrt_draw_upper, 0, 0, 2, 9) PAD_S100_104(scrollrt_scrollrt_draw_upper, 0, 0, a, a)
 /**
  * @brief Render a row of tile, checking for overdrawing on upper part of screen
  * @param x dPiece coordinate

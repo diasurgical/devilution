@@ -6,9 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-#if VERSION == 100
-PAD_NAMES(diablo, 0, 0, 1, 3)
-#endif
+PAD_100(diablo, 0, 0, 1, 3)
 
 /** unused */
 char sgszTblSig[128] = "REGISTRATION_TABLE";
@@ -17,9 +15,7 @@ char sgszTblSig[128] = "REGISTRATION_TABLE";
  * screen, as needed for efficient rendering in fullscreen mode.
  */
 BOOL fullscreen = TRUE;
-#if VERSION == 100
-PAD_NAMES(diablo_ghMainWnd, 0, 0, 1, a)
-#endif
+PAD_100(diablo_ghMainWnd, 0, 0, 1, a)
 HWND ghMainWnd;
 /** unused */
 #if defined(HELLFIRE) || (VERSION >= 105 && VERSION < 108)
@@ -139,11 +135,7 @@ int MouseY;
 
 /* rdata */
 
-#if VERSION == 100
-PAD_NAMES(diablo_diablo_parse_flags, 0, 0, 0, 2)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(diablo_diablo_parse_flags, 0, 0, 0, 8)
-#endif
+PAD_100(diablo_diablo_parse_flags, 0, 0, 0, 2) PAD_102(diablo_diablo_parse_flags, 0, 0, 0, 8)
 static void diablo_parse_flags(char *args)
 {
 	char c;
@@ -687,9 +679,7 @@ static void diablo_write_crash_log(PEXCEPTION_POINTERS pExc)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(diablo_diablo_TopLevelExceptionFilter, 0, 0, 0, 7)
-#endif
+PAD_100_102(diablo_diablo_TopLevelExceptionFilter, 0, 0, 0, 7)
 static LONG __stdcall diablo_TopLevelExceptionFilter(PEXCEPTION_POINTERS pExc)
 {
 	dx_cleanup();
@@ -1813,9 +1803,7 @@ static void PressChar(WPARAM vkey)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(diablo_DisableInputWndProc, 0, 0, 1, 9)
-#endif
+PAD_100(diablo_DisableInputWndProc, 0, 0, 1, 9)
 LRESULT CALLBACK DisableInputWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg) {
@@ -2346,9 +2334,7 @@ void LoadGameLevel(BOOL firstflag, int lvldir)
 #endif
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(diablo_game_logic, 0, 0, 1, 8)
-#endif
+PAD_102(diablo_game_logic, 0, 0, 1, 8)
 static void game_logic()
 {
 	if (PauseMode == 2) {
@@ -2555,9 +2541,7 @@ static void crypt_plr(void (*crypt)(DWORD *, DWORD, DWORD))
 	}
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(diablo_protect_plr, 0, 0, 0, b)
-#endif
+PAD_102(diablo_protect_plr, 0, 0, 0, b)
 /**
  * @brief Encrypts the player data outside of game ticks, and checks that it was not changed in the meantime.
  * @param bProtect TRUE to encrypt, FALSE to decrypt

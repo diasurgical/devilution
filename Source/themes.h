@@ -9,9 +9,7 @@
 extern int numthemes;
 extern BOOL armorFlag;
 extern BOOL weaponFlag;
-#if VERSION == 100
-PAD_NAMES(themes_zharlib, 0, 0, 1, a)
-#endif
+PAD_100(themes_zharlib, 0, 0, 1, a)
 extern int zharlib;
 extern ThemeStruct theme[MAXTHEMES];
 

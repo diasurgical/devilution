@@ -15,9 +15,7 @@ static HANDLE sghWorkToDoEvent = 0;
 
 /* rdata */
 
-#if VERSION == 100
-PAD_NAMES(dthread_dthread_handler, 0, 0, 1, 4)
-#endif
+PAD_100(dthread_dthread_handler, 0, 0, 1, 4)
 static unsigned int __stdcall dthread_handler(void *data)
 {
 	const char *error_buf;

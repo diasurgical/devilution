@@ -6,9 +6,7 @@
 #ifndef __ERROR_H__
 #define __ERROR_H__
 
-#if VERSION == 100
-PAD_NAMES(error_msgdelay, 0, 0, 1, 0)
-#endif
+PAD_100(error_msgdelay, 0, 0, 1, 0)
 extern char msgdelay;
 extern char msgflag;
 

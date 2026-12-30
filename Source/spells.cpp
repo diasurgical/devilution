@@ -5,11 +5,7 @@
  */
 #include "all.h"
 
-#if VERSION == 100
-PAD_NAMES(spells_GetManaAmount, 0, 0, 0, e)
-#elif VERSION == 104 && !defined(HELLFIRE)
-PAD_NAMES(spells_GetManaAmount, 0, 0, d, a)
-#endif
+PAD_100(spells_GetManaAmount, 0, 0, 0, e) PAD_102(spells_GetManaAmount, 0, 0, d, a)
 int GetManaAmount(int id, int sn)
 {
 	int ma; // mana amount
@@ -222,9 +218,7 @@ static void PlacePlayer(int pnum)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(spells_DoResurrect, 0, 0, 0, 7)
-#endif
+PAD_100(spells_DoResurrect, 0, 0, 0, 7)
 /**
  * @param pnum player index
  * @param rid target player index

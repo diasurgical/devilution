@@ -53,11 +53,7 @@ const BYTE lfontkern[] = {
 };
 void (*sgfnMenuUpdateFcn)(TMenuItem *);
 
-#if VERSION == 100
-PAD_NAMES(gmenu_gmenu_print_text, 0, 0, 1, 5)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(gmenu_gmenu_print_text, 0, 0, 9, f)
-#endif
+PAD_100(gmenu_gmenu_print_text, 0, 0, 1, 5) PAD_S100_104(gmenu_gmenu_print_text, 0, 0, 9, f)
 static void gmenu_print_text(int x, int y, const char *pszStr)
 {
 	BYTE c;
@@ -72,9 +68,7 @@ static void gmenu_print_text(int x, int y, const char *pszStr)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(gmenu_gmenu_draw_pause, 0, 0, 1, b)
-#endif
+PAD_100(gmenu_gmenu_draw_pause, 0, 0, 1, b)
 void gmenu_draw_pause()
 {
 	if (currlevel != 0)

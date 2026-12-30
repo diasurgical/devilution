@@ -14,9 +14,7 @@ typedef struct CodecSignature {
 
 #define BLOCKSIZE 64
 
-#if VERSION == 100
-PAD_NAMES(codec_j_SHA1Clear, 0, 0, 0, 2)
-#endif
+PAD_100(codec_j_SHA1Clear, 0, 0, 0, 4)
 static void j_SHA1Clear()
 {
 	SHA1Clear();

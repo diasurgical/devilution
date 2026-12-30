@@ -4,15 +4,7 @@
  * Implementation of item functionality.
  */
 #include "../types.h"
-#if HELLFIRE >= 101
-PAD_NAMES(items, 0, 0, 1, 4)
-#elif VERSION == 108
-PAD_NAMES(items, 0, 0, 1, 5)
-#elif VERSION == 107
-PAD_NAMES(items, 0, 2, 3, 8)
-#elif VERSION == 100
-PAD_NAMES(items, 0, 0, 0, 2)
-#endif
+PAD_100(items, 0, 0, 0, 2) PAD_107(items, 0, 2, 3, 8) PAD_108(items, 0, 0, 1, 5) PAD_HF(items, 0, 0, 1, 4)
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -49,9 +41,7 @@ extern "C" {
 #include "sound.h"
 #include "spelldat.h"
 #include "spells.h"
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_stores, 0, 0, 0, f)
-#endif
+PAD_102(items_stores, 0, 0, 0, f)
 #include "stores.h"
 #ifdef __cplusplus
 }
@@ -574,9 +564,7 @@ int items_get_currlevel()
 }
 #endif
 
-#if VERSION == 100
-PAD_NAMES(items_InitItemGFX, 0, 0, 1, 7)
-#endif
+PAD_100(items_InitItemGFX, 0, 0, 1, 7)
 void InitItemGFX()
 {
 #ifdef HELLFIRE
@@ -736,9 +724,7 @@ void InitItems()
 	// BUGFIX: item get records not reset when resetting items.
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_CalcPlrItemVals, 0, 0, 3, 5)
-#endif
+PAD_102(items_CalcPlrItemVals, 0, 0, 3, 5)
 void CalcPlrItemVals(int p, BOOL Loadgfx)
 {
 	int pvid, d;
@@ -1280,9 +1266,7 @@ void CalcPlrScrolls(int p)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(items_CalcPlrStaff, 0, 0, 0, 5)
-#endif
+PAD_100(items_CalcPlrStaff, 0, 0, 0, 5)
 void CalcPlrStaff(int p)
 {
 	plr[p]._pISpells = 0;
@@ -1367,9 +1351,7 @@ static BOOL ItemMinStats(PlayerStruct *p, ItemStruct *x)
 	return TRUE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_CalcPlrItemMin, 0, 0, 7, 0)
-#endif
+PAD_102(items_CalcPlrItemMin, 0, 0, 7, 0)
 void CalcPlrItemMin(int pnum)
 {
 	PlayerStruct *p;
@@ -1386,7 +1368,6 @@ void CalcPlrItemMin(int pnum)
 	}
 
 	pi = p->SpdList;
-#if VERSION < 105
 	i = MAXBELTITEMS;
 	while (i--) {
 		if (pi->_itype != ITYPE_NONE) {
@@ -1394,14 +1375,6 @@ void CalcPlrItemMin(int pnum)
 		}
 		pi++;
 	}
-#else
-	for (i = MAXBELTITEMS; i != 0; i--) {
-		if (pi->_itype != ITYPE_NONE) {
-			pi->_iStatFlag = ItemMinStats(p, pi);
-		}
-		pi++;
-	}
-#endif
 }
 
 void CalcPlrBookVals(int p)
@@ -1452,9 +1425,7 @@ void CalcPlrInv(int p, BOOL Loadgfx)
 		RecalcStoreStats();
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_SetPlrHandItem, 0, 0, 0, 3)
-#endif
+PAD_102(items_SetPlrHandItem, 0, 0, 0, 3)
 void SetPlrHandItem(ItemStruct *h, int idata)
 {
 	ItemDataStruct *pAllItem;
@@ -1547,12 +1518,8 @@ void CreatePlrItems(int p)
 	int i;
 	ItemStruct *pi = plr[p].InvBody;
 
-#if VERSION < 105
 	i = NUM_INVLOC;
 	while (i--) {
-#else
-	for (i = NUM_INVLOC; i != 0; i--) {
-#endif
 		pi->_itype = ITYPE_NONE;
 		pi++;
 	}
@@ -1562,12 +1529,8 @@ void CreatePlrItems(int p)
 	ZeroMemory(&plr[p].InvGrid, sizeof(plr[p].InvGrid));
 
 	pi = plr[p].InvList;
-#if VERSION < 105
 	i = NUM_INV_GRID_ELEM;
 	while (i--) {
-#else
-	for (i = NUM_INV_GRID_ELEM; i != 0; i--) {
-#endif
 		pi->_itype = ITYPE_NONE;
 		pi++;
 	}
@@ -1575,12 +1538,8 @@ void CreatePlrItems(int p)
 	plr[p]._pNumInv = 0;
 
 	pi = &plr[p].SpdList[0];
-#if VERSION < 105
 	i = MAXBELTITEMS;
 	while (i--) {
-#else
-	for (i = MAXBELTITEMS; i != 0; i--) {
-#endif
 		pi->_itype = ITYPE_NONE;
 		pi++;
 	}
@@ -1706,11 +1665,7 @@ void CreatePlrItems(int p)
 	CalcPlrItemVals(p, FALSE);
 }
 
-#if VERSION == 100
-PAD_NAMES(items_ItemSpaceOk, 0, 0, 0, 8)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_ItemSpaceOk, 0, 0, c, 8)
-#endif
+PAD_100(items_ItemSpaceOk, 0, 0, 0, 8) PAD_102(items_ItemSpaceOk, 0, 0, c, 8)
 BOOL ItemSpaceOk(int i, int j)
 {
 	int oi;
@@ -1912,9 +1867,7 @@ void GetBookSpell(int i, int lvl)
 		item[i]._iCurs = ICURS_BOOK_GREY;
 }
 
-#if VERSION == 100
-PAD_NAMES(items_GetStaffPower, 0, 0, 0, a)
-#endif
+PAD_100(items_GetStaffPower, 0, 0, 0, a)
 void GetStaffPower(int i, int lvl, int bs, BOOL onlygood)
 {
 	char istr[128];
@@ -2191,9 +2144,7 @@ int PLVal(int pv, int p1, int p2, int minv, int maxv)
 	return minv + (maxv - minv) * (100 * (pv - p1) / (p2 - p1)) / 100;
 }
 
-#if VERSION == 100
-PAD_NAMES(items_SaveItemPower, 0, 0, 0, a)
-#endif
+PAD_100(items_SaveItemPower, 0, 0, 0, a)
 void SaveItemPower(int i, int power, int param1, int param2, int minval, int maxval, int multval)
 {
 	int r, r2;
@@ -2628,11 +2579,7 @@ void SaveItemPower(int i, int power, int param1, int param2, int minval, int max
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(items_GetItemPower, 0, 0, a, e)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_GetItemPower, 0, 0, 2, 4)
-#endif
+PAD_100(items_GetItemPower, 0, 0, a, e) PAD_102(items_GetItemPower, 0, 0, 2, 4)
 void GetItemPower(int i, int minlvl, int maxlvl, int flgs, BOOL onlygood)
 {
 	int pre, post, nt, nl, j, preidx, sufidx;
@@ -3713,11 +3660,7 @@ void ProcessItems()
 	ItemDoppel();
 }
 
-#if VERSION == 100
-PAD_NAMES(items_FreeItemGFX, 0, 0, 0, b)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_FreeItemGFX, 0, 0, 0, d)
-#endif
+PAD_100(items_FreeItemGFX, 0, 0, 0, b) PAD_102(items_FreeItemGFX, 0, 0, 0, d)
 void FreeItemGFX()
 {
 #if VERSION < 105
@@ -3772,9 +3715,7 @@ void CheckIdentify(int pnum, int cii)
 		NewCursor(CURSOR_HAND);
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_RepairItem, 0, 0, 4, 3)
-#endif
+PAD_S100_104(items_RepairItem, 0, 0, 4, 3)
 static void RepairItem(ItemStruct *i, int lvl)
 {
 	int rep, d;
@@ -4797,11 +4738,7 @@ void PrintItemDur(ItemStruct *x)
 	pinfoflag = TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(items_UseItem, 0, 0, 1, 0)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_UseItem, 0, 0, d, 0)
-#endif
+PAD_100(items_UseItem, 0, 0, 1, 0) PAD_102(items_UseItem, 0, 0, d, 0)
 void UseItem(int p, int Mid, int spl)
 {
 	int l, j;
@@ -5053,11 +4990,7 @@ void UseItem(int p, int Mid, int spl)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(items_StoreStatOk, 0, 0, 1, 0)
-#elif VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_StoreStatOk, 0, 0, 0, d)
-#endif
+PAD_100(items_StoreStatOk, 0, 0, 1, 0) PAD_102(items_StoreStatOk, 0, 0, 0, d)
 BOOL StoreStatOk(ItemStruct *h)
 {
 	BOOL sf;
@@ -5358,9 +5291,7 @@ void SpawnOnePremium(int i, int plvl)
 	item[0] = holditem;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_SpawnPremium, 0, 0, 1, 4)
-#endif
+PAD_102(items_SpawnPremium, 0, 0, 1, 4)
 #ifdef HELLFIRE
 void SpawnPremium(int pnum)
 #else
@@ -5616,9 +5547,7 @@ void SpawnWitch(int lvl)
 	SortWitch();
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_RndBoyItem, 0, 0, 0, b)
-#endif
+PAD_102(items_RndBoyItem, 0, 0, 0, b)
 int RndBoyItem(int lvl)
 {
 	int ril[512], ri, i;
@@ -5638,9 +5567,7 @@ int RndBoyItem(int lvl)
 	return ril[random_(49, ri)] + 1;
 }
 
-#if VERSION == 100
-PAD_NAMES(items_SpawnBoy, 0, 0, 0, b)
-#endif
+PAD_100(items_SpawnBoy, 0, 0, 0, b)
 void SpawnBoy(int lvl)
 {
 	int itype;
@@ -5773,9 +5700,7 @@ void SpawnBoy(int lvl)
 	}
 }
 
-#if VERSION == 100
-PAD_NAMES(items_HealerItemOk, 0, 0, 1, 5)
-#endif
+PAD_100(items_HealerItemOk, 0, 0, 1, 5)
 BOOL HealerItemOk(int i)
 {
 	BOOL result;
@@ -5936,9 +5861,7 @@ void SpawnHealer(int lvl)
 	SortHealer();
 }
 
-#if VERSION == 100
-PAD_NAMES(items_SpawnStoreGold, 0, 0, 1, e)
-#endif
+PAD_100(items_SpawnStoreGold, 0, 0, 1, e)
 void SpawnStoreGold()
 {
 	GetItemAttrs(0, IDI_GOLD, 1);
@@ -5977,9 +5900,7 @@ void RecreatePremiumItem(int ii, int idx, int plvl, int iseed)
 	item[ii]._iIdentified = TRUE;
 }
 
-#if VERSION == 100
-PAD_NAMES(items_RecreateBoyItem, 0, 0, 0, 2)
-#endif
+PAD_100(items_RecreateBoyItem, 0, 0, 0, 2)
 void RecreateBoyItem(int ii, int idx, int lvl, int iseed)
 {
 	int itype;
@@ -5997,9 +5918,7 @@ void RecreateBoyItem(int ii, int idx, int lvl, int iseed)
 	item[ii]._iIdentified = TRUE;
 }
 
-#if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
-PAD_NAMES(items_RecreateWitchItem, 0, 0, 0, 8)
-#endif
+PAD_102(items_RecreateWitchItem, 0, 0, 0, 8)
 void RecreateWitchItem(int ii, int idx, int lvl, int iseed)
 {
 	int itype, iblvl;
