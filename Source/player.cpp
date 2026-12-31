@@ -326,6 +326,7 @@ const char *const ClassDirTbl[NUM_CLASSES] = {
 /* data */
 
 PAD_100(player_SetPlayerGPtrs, 0, 1, 2, a) PAD_102(player_SetPlayerGPtrs, 0, 0, 0, 2)
+PAD_103(player_SetPlayerGPtrs_103, 0, 0, a, a)
 void SetPlayerGPtrs(BYTE *pData, BYTE **pAnim)
 {
 	int i;
@@ -477,6 +478,7 @@ void InitPlayerGFX(int pnum)
 	}
 }
 
+PAD_103(player_GetPlrGFXSize, 0, 0, 5, 8)
 static DWORD GetPlrGFXSize(const char *szCel)
 {
 	DWORD c;
@@ -693,6 +695,7 @@ void ClearPlrPVars(int pnum)
 	plr[pnum]._pVar8 = 0;
 }
 
+PAD_103(player_SetPlrAnims, 0, 0, 0, e)
 void SetPlrAnims(int pnum)
 {
 	int pc, gn;
@@ -1110,6 +1113,7 @@ void CreatePlayer(int pnum, char c)
 }
 
 #if VERSION >= 102
+PAD_103(player_CalcStatDiff, 0, 0, 2, 1)
 int CalcStatDiff(int pnum)
 {
 	int c, diff;
@@ -1192,7 +1196,7 @@ void NextPlrLevel(int pnum)
 	}
 }
 
-PAD_100(player_AddPlrExperience, 0, 0, 0, b)
+PAD_100(player_AddPlrExperience, 0, 0, 0, b) PAD_103(player_AddPlrExperience, 0, 0, 0, 1)
 void AddPlrExperience(int pnum, int lvl, int exp)
 {
 	int powerLvlCap, expCap, newLvl, i;
@@ -1250,7 +1254,7 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 	NetSendCmdParam1(FALSE, CMD_PLRLEVEL, plr[myplr]._pLevel);
 }
 
-PAD_100(player_AddPlrMonstExper, 0, 0, 1, 8)
+PAD_100(player_AddPlrMonstExper, 0, 0, 1, 8) PAD_103(player_AddPlrMonstExper, 0, 0, 0, d)
 void AddPlrMonstExper(int lvl, int exp, char pmask)
 {
 	int totplrs, i, e;
@@ -1405,6 +1409,7 @@ void InitMultiView()
 	ViewY = plr[myplr]._py;
 }
 
+PAD_103(player_CheckEFlag, 0, 0, 1, 1)
 void CheckEFlag(int pnum, BOOL flag)
 {
 	int x, y, i;
@@ -1511,7 +1516,7 @@ BOOL PlrDirOK(int pnum, int dir)
 	return isOk;
 }
 
-PAD_104(player_PlrClrTrans, 0, 1, c, 0)
+PAD_103(player_PlrClrTrans, 0, 0, 0, 7) PAD_104(player_PlrClrTrans, 0, 1, c, 0)
 void PlrClrTrans(int x, int y)
 {
 	int j, i;
@@ -1620,7 +1625,7 @@ void StartWalkStand(int pnum)
 	}
 }
 
-PAD_104(player_PM_ChangeLightOff, 0, 0, 1, 5)
+PAD_103(player_PM_ChangeLightOff, 0, 0, 5, 7) PAD_104(player_PM_ChangeLightOff, 0, 0, 1, 5)
 void PM_ChangeLightOff(int pnum)
 {
 	int x, y;
@@ -2055,7 +2060,7 @@ void StartSpell(int pnum, int d, int cx, int cy)
 	plr[pnum]._pVar8 = 1;
 }
 
-PAD_104(player_FixPlrWalkTags, 0, 0, 2, 8)
+PAD_103(player_FixPlrWalkTags, 0, 0, 2, 6) PAD_104(player_FixPlrWalkTags, 0, 0, 2, 8)
 void FixPlrWalkTags(int pnum)
 {
 	int pp, pn;
@@ -2192,7 +2197,7 @@ void RespawnDeadItem(ItemStruct *itm, int x, int y)
 	itm->_itype = ITYPE_NONE;
 }
 
-PAD_100(player_PlrDeadItem, 0, 0, 0, c) PAD_104(player_PlrDeadItem, 0, 0, 0, 5)
+PAD_100(player_PlrDeadItem, 0, 0, 0, c) PAD_103(player_PlrDeadItem, 0, 0, e, 8) PAD_104(player_PlrDeadItem, 0, 0, 0, 5)
 static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 {
 	int x, y, i, k, j;
@@ -2598,6 +2603,7 @@ void RemovePlrMissiles(int pnum)
 }
 
 PAD_100(player_InitLevelChange, 0, 0, 0, a) PAD_102(player_InitLevelChange, 0, 0, 0, 6)
+PAD_103(player_InitLevelChange_103, 0, 0, 0, 1)
 void InitLevelChange(int pnum)
 {
 	RemovePlrMissiles(pnum);
@@ -2863,6 +2869,7 @@ BOOL PM_DoWalk2(int pnum)
 	return rv;
 }
 
+PAD_103(player_PM_DoWalk3, 0, 0, 7, d)
 /**
  * @brief Movement towards W and E
  */
@@ -3710,6 +3717,7 @@ BOOL PM_DoRangeAttack(int pnum)
 	}
 }
 
+PAD_103(player_ShieldDur, 0, 0, 3, a)
 void ShieldDur(int pnum)
 {
 	if (pnum != myplr) {
@@ -4379,6 +4387,7 @@ void ValidatePlayer()
 	plr[myplr]._pMemSpells &= msk;
 }
 
+PAD_103(player_CheckCheatStats, 0, 0, 0, 5)
 static void CheckCheatStats(int pnum)
 {
 	if (plr[pnum]._pStrength > 750) {
@@ -4854,7 +4863,8 @@ void SyncPlrAnim(int pnum)
 	assert(plr[pnum]._pAnimData);
 }
 
-PAD_100(player_SyncInitPlrPos, 0, 0, 4, 3) PAD_104(player_SyncInitPlrPos, 0, 0, 0, a)
+PAD_100(player_SyncInitPlrPos, 0, 0, 4, 3) PAD_103(player_SyncInitPlrPos, 0, 0, 0, 1)
+PAD_104(player_SyncInitPlrPos, 0, 0, 0, a)
 void SyncInitPlrPos(int pnum)
 {
 	int x, y, xx, yy, range;
@@ -5057,6 +5067,7 @@ void ModifyPlrMag(int p, int l)
 	}
 }
 
+PAD_103(player_ModifyPlrDex, 0, 0, 1, e)
 void ModifyPlrDex(int p, int l)
 {
 	int max;

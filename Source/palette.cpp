@@ -108,6 +108,7 @@ void SaveGamma()
 #endif
 }
 
+PAD_103(palette_LoadGamma, 0, 0, 1, 7)
 static void LoadGamma()
 {
 	DWORD value;

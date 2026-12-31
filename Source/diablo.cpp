@@ -1947,6 +1947,7 @@ LRESULT CALLBACK GM_Game(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 	return MainWndProc(hWnd, uMsg, wParam, lParam);
 }
 
+PAD_103(diablo_LoadLvlGFX, 0, 0, 6, f)
 void LoadLvlGFX()
 {
 	assert(!pDungeonCels);
@@ -2334,7 +2335,7 @@ void LoadGameLevel(BOOL firstflag, int lvldir)
 #endif
 }
 
-PAD_102(diablo_game_logic, 0, 0, 1, 8)
+PAD_102(diablo_game_logic, 0, 0, 1, 8) PAD_103(diablo_game_logic_103, 0, 0, 0, b)
 static void game_logic()
 {
 	if (PauseMode == 2) {
@@ -2486,6 +2487,7 @@ static PlayerStruct *get_plr_mem(PlayerStruct *p)
 	return pPlayer;
 }
 
+PAD_103(diablo_alloc_plr, 0, 0, 0, 4)
 void alloc_plr()
 {
 	plr = get_plr_mem(NULL);

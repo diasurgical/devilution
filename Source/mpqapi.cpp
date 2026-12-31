@@ -63,6 +63,7 @@ static void mpqapi_xor_buf(char *pbData)
 #endif
 }
 
+PAD_103(mpqapi_mpqapi_reg_load_modification_time, 0, 1, d, c)
 static BOOL mpqapi_reg_load_modification_time(char *dst, int size)
 {
 	char *pszDst;
@@ -340,7 +341,7 @@ static int mpqapi_get_hash_index(int index, int hash_a, int hash_b, int locale)
 	return -1;
 }
 
-PAD_103(mpqapi_WriteMPQHeader, 0, 0, 1, a)
+PAD_103_104(mpqapi_WriteMPQHeader, 0, 0, 1, a)
 static BOOL WriteMPQHeader()
 {
 	_FILEHEADER fhdr;
@@ -682,7 +683,7 @@ static void CloseMPQ(const char *pszArchive, BOOL bFree, DWORD dwChar)
 	}
 }
 
-PAD_103(mpqapi_OpenMPQ, 0, 0, 1, 6)
+PAD_103_104(mpqapi_OpenMPQ, 0, 0, 1, 6)
 BOOL OpenMPQ(const char *pszArchive, BOOL hidden, DWORD dwChar)
 {
 	DWORD key, dwTemp;

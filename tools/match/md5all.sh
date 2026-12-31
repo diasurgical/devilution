@@ -33,6 +33,7 @@ while read -r id md5 vars; do
 	pids+=($!)
 done < <(cat <<'EOF'
 1.00 6f0c02aaf2b29b1c17947ae15f4b82ee VERSION=100
+1.03 378ff4fe861032702520bce313c1650c VERSION=103 crt lib
 1.04 907201801202d7a21d47e8bdab31ac26 VERSION=104 crt lib
 1.05 a353e8ebced6054b4d25d6dd821bd00f VERSION=105 crt lib
 1.07 6d86757a5ef2ab91d32c7e01478d4c8f VERSION=107 crt lib

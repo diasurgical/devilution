@@ -205,6 +205,7 @@ void run_delta_info()
 	msg_free_packets();
 }
 
+PAD_103(msg_DeltaExportItem, 0, 0, 0, e)
 static BYTE *DeltaExportItem(BYTE *dst, TCmdPItem *src)
 {
 	for (int i = 0; i < MAXITEMS; i++, src++) {
@@ -652,6 +653,7 @@ static BOOL delta_get_item(TCmdGItem *pI, BYTE bLevel)
 	return TRUE;
 }
 
+PAD_103(msg_delta_put_item, 0, 0, d, 9)
 static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 {
 	int i;
@@ -694,6 +696,7 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 }
 
 PAD_100(msg_delta_portal_inited, 0, 0, 1, 0) PAD_S100_104(msg_delta_portal_inited, 0, 0, 0, a)
+PAD_103(msg_delta_portal_inited_103, 0, 0, 0, 5)
 BOOL delta_portal_inited(int i)
 {
 	assert((DWORD)i < MAXPORTAL);
@@ -1034,6 +1037,7 @@ void NetSendCmdLocParam3(BOOL bHiPri, BYTE bCmd, BYTE x, BYTE y, WORD wParam1, W
 		NetSendLoPri((BYTE *)&cmd, sizeof(cmd));
 }
 
+PAD_103(msg_NetSendCmdParam1, 0, 0, 4, 9)
 void NetSendCmdParam1(BOOL bHiPri, BYTE bCmd, WORD wParam1)
 {
 	TCmdParam1 cmd;
@@ -2678,6 +2682,7 @@ static DWORD On_ADDMAG(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
+PAD_103(msg_On_ADDDEX, 0, 0, 1, 5)
 static DWORD On_ADDDEX(TCmd *pCmd, int pnum)
 {
 	TCmdParam1 *p = (TCmdParam1 *)pCmd;
@@ -2789,7 +2794,7 @@ static DWORD On_GETITEM(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-PAD_102(msg_On_GOTOAGETITEM, 0, 0, 0, 9)
+PAD_102(msg_On_GOTOAGETITEM, 0, 0, 0, 9) PAD_103(msg_On_GOTOAGETITEM_103, 0, 0, 1, 0)
 static DWORD On_GOTOAGETITEM(TCmd *pCmd, int pnum)
 {
 	TCmdLocParam1 *p = (TCmdLocParam1 *)pCmd;
@@ -2825,7 +2830,7 @@ static DWORD On_REQUESTAGITEM(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
-PAD_102(msg_On_AGETITEM, 0, 0, 1, c)
+PAD_102(msg_On_AGETITEM, 0, 0, 1, c) PAD_103(msg_On_AGETITEM_103, 0, 0, 0, b)
 static DWORD On_AGETITEM(TCmd *pCmd, int pnum)
 {
 	TCmdGItem *p = (TCmdGItem *)pCmd;
@@ -2968,6 +2973,7 @@ static DWORD On_RESPAWNITEM(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
+PAD_103(msg_On_ATTACKXY, 0, 0, 0, 3)
 static DWORD On_ATTACKXY(TCmd *pCmd, int pnum)
 {
 	TCmdLoc *p = (TCmdLoc *)pCmd;
@@ -3529,6 +3535,7 @@ static DWORD On_PLROPOBJ(TCmd *pCmd, int pnum)
 	return sizeof(*p);
 }
 
+PAD_103(msg_On_BREAKOBJ, 0, 0, 0, 7)
 static DWORD On_BREAKOBJ(TCmd *pCmd, int pnum)
 {
 	TCmdParam2 *p = (TCmdParam2 *)pCmd;
@@ -3605,6 +3612,7 @@ static DWORD On_SEND_PLRINFO(TCmd *pCmd, int pnum)
 	return p->wBytes + sizeof(*p);
 }
 
+PAD_103(msg_On_ACK_PLRINFO, 0, 0, 0, 5)
 static DWORD On_ACK_PLRINFO(TCmd *pCmd, int pnum)
 {
 	return On_SEND_PLRINFO(pCmd, pnum);
@@ -3701,6 +3709,7 @@ static DWORD On_DEACTIVATEPORTAL(TCmd *pCmd, int pnum)
 	return sizeof(*pCmd);
 }
 
+PAD_103(msg_On_RETOWN, 0, 0, 1, c)
 static DWORD On_RETOWN(TCmd *pCmd, int pnum)
 {
 	if (gbBufferMsgs == 1)
@@ -3769,6 +3778,7 @@ static DWORD On_STRING(TCmd *pCmd, int pnum)
 	return On_STRING2(pnum, pCmd);
 }
 
+PAD_103(msg_On_SYNCQUEST, 0, 0, 0, c)
 static DWORD On_SYNCQUEST(TCmd *pCmd, int pnum)
 {
 	TCmdQuest *p = (TCmdQuest *)pCmd;

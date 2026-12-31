@@ -127,6 +127,7 @@ void ClearCursor() // CODE_FIX: this was supposed to be in cursor.cpp
 
 PAD_100(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 1, d)
 PAD_S100_104(scrollrt_scrollrt_draw_cursor_back_buffer, 0, 0, 0, f)
+PAD_103(scrollrt_scrollrt_draw_cursor_back_buffer_103, 0, 0, e, a)
 /**
  * @brief Remove the cursor from the back buffer
  */
@@ -250,6 +251,7 @@ static void scrollrt_draw_cursor_item()
 }
 
 PAD_100(scrollrt_DrawMissile, 0, 0, 0, 1) PAD_S100_104(scrollrt_DrawMissile, 0, 0, 4, 9)
+PAD_103(scrollrt_DrawMissile_103, 0, 0, 0, a)
 /**
  * @brief Render a missile sprites for a given tile
  * @param x dPiece coordinate
@@ -333,6 +335,7 @@ void DrawMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre
 	}
 }
 
+PAD_103(scrollrt_DrawClippedMissile, 0, 0, 1, e)
 /**
  * @brief Render a missile sprite, check for overdraw on lower screen
  * @param x dPiece coordinate
@@ -772,6 +775,7 @@ void DrawDeadPlayer(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL 
 }
 
 PAD_100(scrollrt_DrawObject, 0, 0, 1, 3) PAD_S100_104(scrollrt_DrawObject, 0, 0, 4, 3)
+PAD_103(scrollrt_DrawObject_103, 0, 0, 2, 8)
 /**
  * @brief Render an object sprite
  * @param x dPiece coordinate
@@ -1250,6 +1254,7 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 }
 
 PAD_100(scrollrt_scrollrt_draw_lower, 0, 0, 5, 5) PAD_102(scrollrt_scrollrt_draw_lower, 0, 0, 9, 3)
+PAD_103(scrollrt_scrollrt_draw_lower_103, 0, 0, 0, 6)
 /**
  * @brief Render a row of tiles
  * @param x dPiece coordinate
@@ -1492,6 +1497,7 @@ static void scrollrt_draw_clipped_e_flag_2(BYTE *pBuff, int x, int y, int row, i
 	gnPieceNum = lpi_old;
 }
 
+PAD_103(scrollrt_scrollrt_draw_clipped_dungeon_2, 0, 0, 7, 0)
 /**
  * This variant checks for of screen element on the lower screen
  * @brief Render object sprites, skip offscreen parts for lower screen
@@ -1897,6 +1903,7 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 
 static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelCap, int dx, int dy, BOOL eflag);
 
+PAD_103(scrollrt_scrollrt_draw_e_flag, 0, 0, 1, 0)
 /**
  * This variant checks for of screen element on the upper screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls

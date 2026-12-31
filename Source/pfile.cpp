@@ -33,7 +33,7 @@ BOOL gbValidSaveFile ZERO;
 BOOL gbLoadGame = 0;
 #endif
 
-PAD_100(pfile_pfile_check_available_space, 0, 0, 0, 3)
+PAD_100(pfile_pfile_check_available_space, 0, 0, 0, 3) PAD_103(pfile_pfile_check_available_space, 0, 0, 9, 6)
 static void pfile_check_available_space(char *pszDir)
 {
 	DWORD SectorsPerCluster;
@@ -836,6 +836,7 @@ void GetPermLevelNames(char *szPerm)
 	}
 }
 
+PAD_103(pfile_pfile_get_game_name, 0, 0, 0, b)
 void pfile_get_game_name(char *dst)
 {
 	DWORD save_num = pfile_get_save_num_from_name(plr[myplr]._pName);

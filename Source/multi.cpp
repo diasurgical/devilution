@@ -259,6 +259,7 @@ static void multi_mon_seeds()
 		monster[i]._mAISeed = l + i;
 }
 
+PAD_103(multi_multi_handle_turn_upper_bit, 0, 1, 1, a)
 static void multi_handle_turn_upper_bit(int pnum)
 {
 	int i;
@@ -594,6 +595,7 @@ static void multi_process_tmsgs()
 	}
 }
 
+PAD_103(multi_multi_process_network_packets, 0, 0, 4, e)
 void multi_process_network_packets()
 {
 	int dx, dy;

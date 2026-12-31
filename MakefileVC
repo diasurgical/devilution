@@ -291,10 +291,10 @@ PKWARE_DEP = 3rdParty/PKWare/pkware.lib
 endif
 
 # The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
-# into the header (e_lfanew + 8; 1.05-1.09b, 1.00, 1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
+# into the header (e_lfanew + 8; 1.05-1.09b, 1.00, 1.03, 1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
 # 1.09b 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, 1.07 1998-09-17 17:59:12, 1.05 1998-06-06 02:32:38, 1.08 2000-05-24 01:16:00, Spawn 1.08 01:17:28, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
-# 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
-# directory, one second earlier in 1.00, the same time in 1.04 (tools/rsrc_stamp.py).
+# 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.03 1997-04-02 00:12:37, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
+# directory, one second earlier in 1.00, the same time in 1.03 and 1.04 (tools/rsrc_stamp.py).
 ifneq ($(PE_TIMESTAMP),)
 ifeq ($(HELLFIRE),101)
 STAMP = \213\301\303\064
@@ -320,6 +320,9 @@ STAMP = \106\252\170\065
 else ifeq ($(VERSION)$(SPAWN),100)
 STAMP = \253\222\303\062
 RSRC_STAMP = 0x32c392aa
+else ifeq ($(VERSION)$(SPAWN),103)
+STAMP = \165\244\101\063
+RSRC_STAMP = 0x3341a475
 else ifeq ($(VERSION)$(SPAWN),104)
 STAMP = \112\023\223\063
 RSRC_STAMP = 0x3393134a
@@ -397,15 +400,16 @@ ifneq ($(HELLFIRE),)
 # ones: that order gives retail's import directory and puts Storm's thunks last. The resources come first
 # (the Rich header lists Cvtres before Cvtomf).
 LINK_INPUTS = diablo.res $(sort $(OBJS)) $(SYS_LIBS) $(UI_LIB) $(PKWARE) $(STORM_LIB)
-else ifeq ($(VERSION)$(SPAWN),100)
+else ifneq ($(filter $(VERSION)$(SPAWN),100 103),)
 # 1.00 links the objects in the order of retail's code (each object's functions together) and data (the
 # objects without code where their tables are; fault, logging and msgcmd add nothing), render.obj
-# last, and the system libraries before Storm and DiabloUI (retail's import directory)
+# last, and the system libraries before Storm and DiabloUI (retail's import directory). 1.03 has fault after monstdat
+FAULT_103 = $(if $(filter 103,$(VERSION)),fault)
 OBJS_100 = engine pfile diablo portal drlg_l4 minitext appfat setmaps spells debug sync monster error player \
 	quests inv drlg_l3 sound track themes interfac gmenu codec trigs towners movie automap objects path effects \
-	cursor encrypt drlg_l2 stores sha lighting mainmenu tmsg loadsave capture missiles monstdat msg init palette \
+	cursor encrypt drlg_l2 stores sha lighting mainmenu tmsg loadsave capture missiles monstdat $(FAULT_103) msg init palette \
 	plrmsg dx gamemenu drlg_l1 spelldat multi mpqapi gendung objdat wave town control pack nthread items help \
-	misdat dthread scrollrt itemdat textdat dead doom fault logging msgcmd
+	misdat dthread scrollrt itemdat textdat dead doom $(if $(FAULT_103),,fault) logging msgcmd
 OBJS_100 := $(OBJS_100:%=Source/%.obj)
 # Even though LINK discards the restriction checks, their GetVersionExA import changes the thunk sort.
 LINK_INPUTS = $(OBJS_100) diablo.res $(filter-out Source/restrict.obj $(OBJS_100),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
@@ -694,7 +698,20 @@ PAD104_msg = /D "PAD_PLAYER_GAP" /D "PAD_HDR=10"
 PAD104_scrollrt = /D "PAD_HDR=20"
 endif
 ifeq ($(VERSION),103)
-PAD104_player = /D "PAD_HDR=51"
+PAD104_appfat = /D "PAD_HDR=10"
+PAD104_control = /D "PAD_MISSILES_LATE" /D "PAD_PLAYER_GAP" /D "PAD_HDR=188"
+PAD104_diablo = /D "PAD_HDR=36"
+PAD104_engine = /D "PAD_HDR=222"
+PAD104_monster = /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_HDR=60"
+PAD104_mpqapi = /D "PAD_HDR=7"
+PAD104_msg = /D "PAD_PLAYER_GAP" /D "PAD_HDR=131"
+PAD104_multi = /D "PAD_HDR=112"
+PAD104_objects = /D "PAD_CURSOR_LATE" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_HDR=51"
+PAD104_pack = /D "PAD_HDR=4"
+PAD104_palette = /D "PAD_HDR=17"
+PAD104_pfile = /D "PAD_HDR=34"
+PAD104_player = /D "PAD_HDR=156"
+PAD104_scrollrt = /D "PAD_HDR=192"
 PAD104_wave = /D "PAD_HDR=28"
 endif
 ifeq ($(VERSION),102)

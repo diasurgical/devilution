@@ -190,6 +190,7 @@ void CelBlit(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 #endif
 }
 
+PAD_103(engine_CelDraw, 0, 0, 6, 4)
 /**
  * @brief Blit CEL sprite to the back buffer at the given coordinates
  * @param sx Back buffer coordinate
@@ -228,7 +229,7 @@ void CelDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth)
 	CelBlit(pDest, pRLEBytes, nDataSize, nWidth);
 }
 
-PAD_S100_104(engine_CelBlitFrame, 0, 0, 3, 0)
+PAD_S100_104(engine_CelBlitFrame, 0, 0, 3, 0) PAD_103(engine_CelBlitFrame_103, 0, 0, 0, d)
 /**
  * @brief Blit a given CEL frame to the given buffer
  * @param pBuff Target buffer
@@ -730,6 +731,7 @@ void CelBlitLightTrans(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWid
 #endif
 }
 
+PAD_103(engine_CelDrawLight, 0, 0, 0, 5)
 /**
  * @brief Blit CEL sprite, and apply lighting, to the back buffer at the given coordinates
  * @param sx Back buffer coordinate
@@ -1133,6 +1135,7 @@ void CelBlitSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 #endif
 }
 
+PAD_103(engine_CelClippedDrawSafe, 0, 0, 2, f)
 /**
  * @brief Same as CelClippedDraw but checks for drawing outside the buffer
  * @param sx Back buffer coordinate
@@ -1416,6 +1419,7 @@ void CelBlitLightSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidt
 #endif
 }
 
+PAD_103(engine_CelBlitLightTransSafe, 0, 0, 0, 6)
 /**
  * @brief Same as CelBlitLightTrans but checks for drawing outside the buffer
  * @param pDecodeTo The output buffer
@@ -1868,6 +1872,7 @@ void CelDrawLightRedSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 }
 
 PAD_100(engine_CelBlitWidth, 0, 0, 0, d) PAD_102(engine_CelBlitWidth, 0, 0, 3, 5)
+PAD_103(engine_CelBlitWidth_103, 0, 0, 2, c)
 /**
  * @brief Blit to a buffer at given coordinates
  * @param pBuff Target buffer
@@ -2421,7 +2426,7 @@ void engine_draw_pixel(int sx, int sy)
 /** Macro used in DrawLine() */
 #define GG_ABSOLUTE(I, J, K) (((I) - (J)) * ((K) = (((I) - (J)) < 0 ? -1 : 1)))
 
-PAD_100(engine_DrawLine, 0, 1, 1, 9) PAD_102(engine_DrawLine, 0, 0, 7, 2)
+PAD_100(engine_DrawLine, 0, 1, 1, 9) PAD_102(engine_DrawLine, 0, 0, 7, 2) PAD_103(engine_DrawLine_103, 0, 0, 0, 6)
 /**
  * Symmetric Double Step Line Algorithm
  * by Brian Wyvill
@@ -3075,6 +3080,7 @@ static void Cl2Blit(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int nWidth)
 #endif
 }
 
+PAD_103(engine_Cl2BlitOutline, 0, 0, 8, e)
 /**
  * @brief Blit a solid colder shape one pixel larger then the given sprite shape, to the given buffer
  * @param pDecodeTo The output buffer
@@ -4045,6 +4051,7 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 }
 
 PAD_100(engine_Cl2DrawLightTbl, 0, 0, 9, a) PAD_102(engine_Cl2DrawLightTbl, 0, 0, 8, 3)
+PAD_103(engine_Cl2DrawLightTbl_103, 0, 0, 0, c)
 /**
  * @brief Blit CL2 sprite, and apply a given lighting, to the back buffer at the given coordianates
  * @param sx Back buffer coordinate
@@ -4169,6 +4176,7 @@ void Cl2DrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelS
 		Cl2Blit(pDecodeTo, pRLEBytes, nSize, nWidth);
 }
 
+PAD_103(engine_Cl2DrawSafe, 0, 0, 7, 9)
 /**
  * @brief Same as Cl2Draw but checks for drawing outside the buffer
  * @param sx Back buffer coordinate
@@ -4289,6 +4297,7 @@ void Cl2DrawOutlineSafe(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
 	glClipY += BUFFER_WIDTH;
 }
 
+PAD_103(engine_Cl2DrawLightTblSafe, 0, 0, 0, f)
 /**
  * @brief Same as Cl2DrawLightTbl but checks for drawing outside the buffer
  * @param sx Back buffer coordinate

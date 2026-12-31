@@ -1,6 +1,6 @@
 # Matching the original builds
 
-The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo 1.00 and 1.04 to 1.09b,
+The source reproduces every PC version of Diablo, Spawn and Hellfire from one tree. Diablo 1.00 and 1.03 to 1.09b,
 Spawn 1.08 to 1.09b and Hellfire 1.01 [build byte-identical](#byte-identical-builds). The other versions
 build with their own compilers and are measured function by function against the retail executables. This document is what you need to carry on that work. Facts about the
 versions themselves (hashes, toolchains, what changed) are in [VERSIONS.md](VERSIONS.md).
@@ -54,7 +54,7 @@ library for VC4.2) in `vc42lib/` and `vc50lib/`. Hellfire links a `hellfrui.dll`
 
 ## Byte-identical builds
 
-A release build (no `MAKE_BUILD`) of 1.09b, 1.09, 1.08, 1.07, 1.05, 1.04, 1.00, Spawn 1.09b/1.09/1.08 or Hellfire 1.01 has retail's md5
+A release build (no `MAKE_BUILD`) of 1.09b, 1.09, 1.08, 1.07, 1.05, 1.04, 1.03, 1.00, Spawn 1.09b/1.09/1.08 or Hellfire 1.01 has retail's md5
 ([VERSIONS.md](VERSIONS.md#executables)) when it gets the original inputs:
 
 ```
@@ -178,7 +178,7 @@ layout in functions you didn't touch:
   compiled before, and source position (pasting a header in instead of including it changes code). So a function that
   differs only in registers may be right already: try it with different numbers of unused names before it, in the
   headers and between the file's globals, before changing it. `PAD_NAMES` (defs.h) declares such names, and
-  `PAD_100`, `PAD_102` (1.02 to 1.04), `PAD_104` (on top of it) ... `PAD_HF` do so for some builds only (the list is in defs.h). They
+  `PAD_100`, `PAD_102` (1.02 to 1.04), `PAD_103` and `PAD_104` (on top of it) ... `PAD_HF` do so for some builds only (the list is in defs.h). They
   stand in for declarations that can't be recovered and add no code or data; they are filler, not evidence of what
   the headers held, and any change to the declarations before them can make them stale.
 - Files affect each other through the PCH and the PDB (`vc40.pdb`, `vc50.pdb`), so a partial rebuild can differ from a
@@ -210,9 +210,28 @@ What a wrong VC4.2 spelling usually turns out to be:
 - Code that was optimised away. A deleted loop or a dead `if` still leaves temporaries behind that change the
   registers after it. A release `assert` in these versions is a bare `(exp)`; `((void)0)` gives other code.
 
-Other things that are not source differences:
-- Frame slot order: VC5 orders the frame by something usage-based, not declaration order, name or scope
-  (Hellfire's `NetInit`, `diablo_reload_process`).
+## Stack slots
+
+Which local gets which stack slot is not random, and a wrong slot says something about the source. Order the locals like this;
+the first is the one nearest `ebp`, or the one at the lowest address in a frame addressed through `esp`:
+
+- **VC5 and VC6**: the smallest declared size first (`char[10]` before `char[11]`), then the most references, then the one that
+  reached its number of references first. Every load, store and address counts once, in a loop too;
+  `add [x], reg` counts twice. In a frame of more than 128 bytes the most references per byte come first instead.
+  Declaration order does not matter.
+- **VC4.2**: the most references per byte first at any frame size, a tie going to the one that reached its number last.
+  For spilled variables this is right 95 to 97% of the time, and there declaration order can move a slot as well.
+
+So with a frame of the right size but swapped slots, count the references: one of the two variables is read or written
+once more or less than in the original, or in another order. Reordering declarations only helps in VC4.2. A
+frame of another size is about which variables share a slot, or about a missing or extra local.
+
+## Tools
+
+`tools/match/` has what the later matching work used most. They need Python 3 only; each file's header has the details.
+
+## Other things that are not source differences
+
 - The scores mask addresses, so a function can count as a match and still use the wrong global or string (1.00's
   `S_StartConfirm` had its cases in another order), the wrong struct field or other stack slots. Compare the
   release build too.
