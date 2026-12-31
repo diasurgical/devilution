@@ -821,7 +821,7 @@ static BOOL multi_upgrade(BOOL *pfExitProgram)
 	case 2:
 		*pfExitProgram = TRUE;
 		break;
-	case -1:
+	case (DWORD)-1:
 		DrawDlg("Network upgrade failed");
 		break;
 	}
