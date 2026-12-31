@@ -12,7 +12,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_100(engine, 0, 0, 0, 5)
+PAD_100(engine, 0, 0, 0, 5) PAD_102_ONLY(engine_102, 0, 0, 0, f)
 
 /** unused */
 char sgszRegSig1[128] = "REGISTRATION_BLOCK";
@@ -46,6 +46,7 @@ extern const int RndInc = 1;
  */
 extern const int RndMult = 0x015A4E35;
 
+PAD_102_ONLY(engine_CelGetFrame, 0, 0, 3, 4)
 /**
  * @brief Find the start of a CEL frame
  * @param pCelBuff Cel data
@@ -320,7 +321,7 @@ void CelClippedDraw(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int Ce
 	    nWidth);
 }
 
-PAD_100(engine_CelClippedBlit, 0, 0, 9, 7)
+PAD_100(engine_CelClippedBlit, 0, 0, 9, 7) PAD_102_ONLY(engine_CelClippedBlit_102, 0, 0, 0, 1)
 /**
  * @brief Same as CelBlit but with the option to skip parts of the top and bottom of the sprite
  * @param pBuff Target buffer
@@ -1008,7 +1009,7 @@ void CelDrawLightRed(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int C
 #endif
 }
 
-PAD_102(engine_CelBlitSafe, 0, 0, 3, 9)
+PAD_102_ONLY(engine_CelBlitSafe_102, 0, 0, 5, c) PAD_102(engine_CelBlitSafe, 0, 0, 3, 9)
 /**
  * @brief Same as CelBlit but checks for drawing outside the buffer
  * @param pDecodeTo The output buffer
@@ -1189,7 +1190,7 @@ void CelClippedDrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, in
 	    nWidth);
 }
 
-PAD_100(engine_CelClippedBlitSafe, 0, 0, 0, 9)
+PAD_100(engine_CelClippedBlitSafe, 0, 0, 0, 9) PAD_102_ONLY(engine_CelClippedBlitSafe_102, 0, 0, 0, e)
 /**
  * @brief Same as CelClippedBlit but checks for drawing outside the buffer
  * @param pBuff Target buffer
@@ -1634,6 +1635,7 @@ void CelBlitLightTransSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, int 
 #endif
 }
 
+PAD_102_ONLY(engine_CelDrawLightSafe, 0, 0, 0, c)
 /**
  * @brief Same as CelDrawLight but checks for drawing outside the buffer
  * @param sx Back buffer coordinate
@@ -1736,6 +1738,7 @@ void CelClippedBlitLightTransSafe(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWi
 		CelBlitSafe(pBuff, pRLEBytes, nDataSize, nWidth);
 }
 
+PAD_102_ONLY(engine_CelDrawLightRedSafe, 0, 0, 1, d)
 /**
  * @brief Same as CelDrawLightRed but checks for drawing outside the buffer
  * @param sx Back buffer coordinate
@@ -2348,6 +2351,7 @@ void CelBlitOutlineSafe(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
 #endif
 }
 
+PAD_102_ONLY(engine_ENG_set_pixel, 0, 0, 3, e)
 /**
  * @brief Set the value of a single pixel in the back buffer, checks bounds
  * @param sx Back buffer coordinate
@@ -2380,6 +2384,7 @@ void ENG_set_pixel(int sx, int sy, BYTE col)
 #endif
 }
 
+PAD_102_ONLY(engine_engine_draw_pixel, 0, 0, 0, 1)
 /**
  * @brief Set the value of a single pixel in the back buffer to that of dlcolor, checks bounds
  * @param sx Back buffer coordinate
@@ -2426,7 +2431,8 @@ void engine_draw_pixel(int sx, int sy)
 /** Macro used in DrawLine() */
 #define GG_ABSOLUTE(I, J, K) (((I) - (J)) * ((K) = (((I) - (J)) < 0 ? -1 : 1)))
 
-PAD_100(engine_DrawLine, 0, 1, 1, 9) PAD_102(engine_DrawLine, 0, 0, 7, 2) PAD_103(engine_DrawLine_103, 0, 0, 0, 6)
+PAD_100(engine_DrawLine, 0, 1, 1, 9) PAD_102_ONLY(engine_DrawLine_102, 0, 0, 0, e) PAD_102(engine_DrawLine, 0, 0, 7, 2)
+PAD_103(engine_DrawLine_103, 0, 0, 0, 6)
 /**
  * Symmetric Double Step Line Algorithm
  * by Brian Wyvill
@@ -2757,6 +2763,7 @@ int random_(BYTE idx, int v)
 
 static CCritSect sgMemCrit;
 
+PAD_102_ONLY(engine_engine_debug_trap, 0, 0, 1, 1)
 /**
  * @brief Unallocate all remaining pointers
  * @param show_cursor unused
@@ -3752,6 +3759,7 @@ static void Cl2BlitOutlineSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, 
 #endif
 }
 
+PAD_102_ONLY(engine_Cl2BlitLightSafe, 0, 0, 1, 1)
 /**
  * @brief Same as Cl2BlitLight but checks for drawing outside the buffer
  * @param pDecodeTo The output buffer
@@ -4050,8 +4058,8 @@ void Cl2DrawOutline(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int nWid
 	    col);
 }
 
-PAD_100(engine_Cl2DrawLightTbl, 0, 0, 9, a) PAD_102(engine_Cl2DrawLightTbl, 0, 0, 8, 3)
-PAD_103(engine_Cl2DrawLightTbl_103, 0, 0, 0, c)
+PAD_100(engine_Cl2DrawLightTbl, 0, 0, 9, a) PAD_102_ONLY(engine_Cl2DrawLightTbl_102, 0, 0, 4, 5)
+PAD_102(engine_Cl2DrawLightTbl, 0, 0, 8, 3) PAD_103(engine_Cl2DrawLightTbl_103, 0, 0, 0, c)
 /**
  * @brief Blit CL2 sprite, and apply a given lighting, to the back buffer at the given coordianates
  * @param sx Back buffer coordinate
@@ -4176,7 +4184,7 @@ void Cl2DrawLight(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelS
 		Cl2Blit(pDecodeTo, pRLEBytes, nSize, nWidth);
 }
 
-PAD_103(engine_Cl2DrawSafe, 0, 0, 7, 9)
+PAD_102_ONLY(engine_Cl2DrawSafe_102, 0, 0, 0, d) PAD_103(engine_Cl2DrawSafe, 0, 0, 7, 9)
 /**
  * @brief Same as Cl2Draw but checks for drawing outside the buffer
  * @param sx Back buffer coordinate
@@ -4234,7 +4242,8 @@ void Cl2DrawSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, int CelSk
 	    nWidth);
 }
 
-PAD_100(engine_Cl2DrawOutlineSafe, 0, 0, 0, 9) PAD_102(engine_Cl2DrawOutlineSafe, 0, 0, 0, b)
+PAD_100(engine_Cl2DrawOutlineSafe, 0, 0, 0, 9) PAD_102_ONLY(engine_Cl2DrawOutlineSafe_102, 0, 0, 0, 9)
+PAD_102(engine_Cl2DrawOutlineSafe, 0, 0, 0, b)
 /**
  * @brief Same as Cl2DrawOutline but checks for drawing outside the buffer
  * @param col Color index from current palette
@@ -4297,7 +4306,7 @@ void Cl2DrawOutlineSafe(BYTE col, int sx, int sy, BYTE *pCelBuff, int nCel, int 
 	glClipY += BUFFER_WIDTH;
 }
 
-PAD_103(engine_Cl2DrawLightTblSafe, 0, 0, 0, f)
+PAD_102_ONLY(engine_Cl2DrawLightTblSafe_102, 0, 0, 0, 5) PAD_103(engine_Cl2DrawLightTblSafe, 0, 0, 0, f)
 /**
  * @brief Same as Cl2DrawLightTbl but checks for drawing outside the buffer
  * @param sx Back buffer coordinate
@@ -4364,7 +4373,7 @@ void Cl2DrawLightTblSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 	    &pLightTbl[idx]);
 }
 
-PAD_102(engine_Cl2DrawLightSafe, 0, 0, c, 9)
+PAD_102_ONLY(engine_Cl2DrawLightSafe_102, 0, 0, 0, 3) PAD_102(engine_Cl2DrawLightSafe, 0, 0, c, 9)
 /**
  * @brief Same as Cl2DrawLight but checks for drawing outside the buffer
  * @param sx Back buffer coordinate

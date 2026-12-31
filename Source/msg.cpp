@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-PAD_HF(msg, 0, f, 3, 6)
+PAD_102_ONLY(msg_102, 0, 0, 2, 2) PAD_HF(msg, 0, f, 3, 6)
 
 static DWORD sgdwOwnerWait;
 static DWORD sgdwRecvOffset ZERO;
@@ -105,6 +105,7 @@ static void msg_send_packet(int pnum, const void *packet, DWORD dwSize)
 	sgpCurrPkt->dwSpaceLeft -= dwSize;
 }
 
+PAD_102_ONLY(msg_msg_send_drop_pkt, 0, 0, 3, 7)
 void msg_send_drop_pkt(int pnum, int reason)
 {
 	TFakeDropPlr cmd;
@@ -380,6 +381,7 @@ static int msg_comp_level(BYTE *buffer, BYTE *end)
 }
 
 // DeltaSendAllLevels
+PAD_102_ONLY(msg_DeltaExportData, 0, 0, 4, 3)
 void DeltaExportData(int pnum)
 {
 	if (sgbDeltaChanged) {
@@ -696,7 +698,7 @@ static void delta_put_item(TCmdPItem *pI, int x, int y, BYTE bLevel)
 }
 
 PAD_100(msg_delta_portal_inited, 0, 0, 1, 0) PAD_S100_104(msg_delta_portal_inited, 0, 0, 0, a)
-PAD_103(msg_delta_portal_inited_103, 0, 0, 0, 5)
+PAD_102_ONLY(msg_delta_portal_inited_102, 0, 0, 7, 8) PAD_103(msg_delta_portal_inited_103, 0, 0, 0, 5)
 BOOL delta_portal_inited(int i)
 {
 	assert((DWORD)i < MAXPORTAL);
@@ -945,7 +947,7 @@ void DeltaLoadLevel()
 	deltaload = FALSE;
 }
 
-PAD_100(msg_NetSendCmd, 0, 0, 2, 4)
+PAD_100(msg_NetSendCmd, 0, 0, 2, 4) PAD_102_ONLY(msg_NetSendCmd_102, 0, 0, 3, 1)
 void NetSendCmd(BOOL bHiPri, BYTE bCmd)
 {
 	TCmd cmd;

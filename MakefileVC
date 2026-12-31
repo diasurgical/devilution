@@ -291,10 +291,10 @@ PKWARE_DEP = 3rdParty/PKWare/pkware.lib
 endif
 
 # The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
-# into the header (e_lfanew + 8; 1.05-1.09b, 1.00, 1.03, 1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
+# into the header (e_lfanew + 8; 1.05-1.09b, 1.00, 1.02-1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
 # 1.09b 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, 1.07 1998-09-17 17:59:12, 1.05 1998-06-06 02:32:38, 1.08 2000-05-24 01:16:00, Spawn 1.08 01:17:28, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
-# 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.03 1997-04-02 00:12:37, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
-# directory, one second earlier in 1.00, the same time in 1.03 and 1.04; LINK 5.00 does too, eight seconds earlier in Hellfire 1.00 (tools/rsrc_stamp.py).
+# 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.03 1997-04-02 00:12:37, 1.02 1997-02-25 22:27:40, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
+# directory, one second earlier in 1.00, the same time in 1.02-1.04; LINK 5.00 does too, eight seconds earlier in Hellfire 1.00 (tools/rsrc_stamp.py).
 ifneq ($(PE_TIMESTAMP),)
 ifeq ($(HELLFIRE),101)
 STAMP = \213\301\303\064
@@ -321,6 +321,9 @@ STAMP = \106\252\170\065
 else ifeq ($(VERSION)$(SPAWN),100)
 STAMP = \253\222\303\062
 RSRC_STAMP = 0x32c392aa
+else ifeq ($(VERSION)$(SPAWN),102)
+STAMP = \134\147\023\063
+RSRC_STAMP = 0x3313675c
 else ifeq ($(VERSION)$(SPAWN),103)
 STAMP = \165\244\101\063
 RSRC_STAMP = 0x3341a475
@@ -414,8 +417,8 @@ OBJS_100 = engine pfile diablo portal drlg_l4 minitext appfat setmaps spells deb
 OBJS_100 := $(OBJS_100:%=Source/%.obj)
 # Even though LINK discards the restriction checks, their GetVersionExA import changes the thunk sort.
 LINK_INPUTS = $(OBJS_100) diablo.res $(filter-out Source/restrict.obj $(OBJS_100),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
-else ifeq ($(VERSION),104)
-# 1.04: the same, in an order of its own, with the PKWARE library before DiabloUI
+else ifneq ($(filter $(VERSION),102 104),)
+# 1.02 and 1.04: the same, in an order of its own, with the PKWARE library before DiabloUI
 OBJS_104 = plrmsg spelldat sync setmaps monster msg mpqapi gendung objdat drlg_l3 inv control nthread towners path \
 	misdat automap sound stores dthread help textdat multi mainmenu tmsg encrypt drlg_l2 minitext items sha appfat init \
 	spells capture palette pfile player quests interfac drlg_l1 themes wave town objects debug effects cursor \
@@ -693,21 +696,17 @@ PAD104_pack = /D "PAD_HDR=21"
 PAD104_sound = /D "PAD_HDR=47"
 endif
 ifneq ($(filter $(VERSION),102 103),)
-PAD104_engine = /D "PAD_HDR=14"
-PAD104_monster = /D "PAD_MONSTER_LAST" /D "PAD_HDR=114"
-PAD104_msg = /D "PAD_PLAYER_GAP" /D "PAD_HDR=10"
-PAD104_scrollrt = /D "PAD_HDR=20"
+PAD104_control = /D "PAD_MISSILES_LATE" /D "PAD_PLAYER_GAP" /D "PAD_HDR=188"
+PAD104_objects = /D "PAD_CURSOR_LATE" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_HDR=51"
 endif
 ifeq ($(VERSION),103)
 PAD104_appfat = /D "PAD_HDR=10"
-PAD104_control = /D "PAD_MISSILES_LATE" /D "PAD_PLAYER_GAP" /D "PAD_HDR=188"
 PAD104_diablo = /D "PAD_HDR=36"
 PAD104_engine = /D "PAD_HDR=222"
 PAD104_monster = /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_HDR=60"
 PAD104_mpqapi = /D "PAD_HDR=7"
 PAD104_msg = /D "PAD_PLAYER_GAP" /D "PAD_HDR=131"
 PAD104_multi = /D "PAD_HDR=112"
-PAD104_objects = /D "PAD_CURSOR_LATE" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_HDR=51"
 PAD104_pack = /D "PAD_HDR=4"
 PAD104_palette = /D "PAD_HDR=17"
 PAD104_pfile = /D "PAD_HDR=34"
@@ -716,7 +715,22 @@ PAD104_scrollrt = /D "PAD_HDR=192"
 PAD104_wave = /D "PAD_HDR=28"
 endif
 ifeq ($(VERSION),102)
-PAD104_player = /D "PAD_HDR=28"
+PAD104_diablo = /D "PAD_HDR=3"
+PAD104_effects = /D "PAD_HDR=14"
+PAD104_engine = /D "PAD_HDR=51"
+PAD104_interfac = /D "PAD_HDR=27"
+PAD104_monster = /D "PAD_CURSOR_LATE" /D "PAD_MONSTER" /D "PAD_MONSTER_LAST" /D "PAD_MON_GAP" /D "PAD_HDR=204"
+PAD104_mpqapi = /D "PAD_HDR=34"
+PAD104_msg = /D "PAD_PLAYER_GAP" /D "PAD_HDR=45"
+PAD104_multi = /D "PAD_HDR=64"
+PAD104_nthread = /D "PAD_NTHREAD" /D "PAD_HDR=31"
+PAD104_pack = /D "PAD_HDR=164"
+PAD104_palette = /D "PAD_HDR=60"
+PAD104_pfile = /D "PAD_HDR=69"
+PAD104_player = /D "PAD_CURSOR_LATE" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_PLR_GAP" /D "PAD_HDR=61"
+PAD104_scrollrt = /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_HDR=119"
+PAD104_sound = /D "PAD_HDR=37"
+PAD104_wave = /D "PAD_HDR=237"
 endif
 endif
 main_files:

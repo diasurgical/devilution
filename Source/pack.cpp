@@ -207,7 +207,8 @@ void VerifyGoldSeeds(PlayerStruct *pPlayer)
 	}
 }
 
-PAD_100(pack_UnPackPlayer, 0, 0, 0, 8) PAD_103(pack_UnPackPlayer, 0, 0, 0, f)
+PAD_100(pack_UnPackPlayer, 0, 0, 0, 8) PAD_102_ONLY(pack_UnPackPlayer_102, 0, 0, 1, 4)
+PAD_103(pack_UnPackPlayer, 0, 0, 0, f)
 void UnPackPlayer(PkPlayerStruct *pPack, int pnum, BOOL killok)
 {
 	PlayerStruct *pPlayer;

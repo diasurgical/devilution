@@ -88,7 +88,7 @@ LPDIRECTSOUNDBUFFER sglpDSB = { 0 };
 
 /* data */
 
-PAD_100(sound_snd_update, 0, 0, 1, 0)
+PAD_100(sound_snd_update, 0, 0, 1, 0) PAD_102_ONLY(sound_snd_update_102, 0, 0, 1, 9)
 void snd_update(BOOL bStopAll)
 {
 	DWORD dwStatus, i;
@@ -149,6 +149,7 @@ static void snd_set_volume(const char *key, int value)
 	SRegSaveValue(sgszAppName, key, 0, value);
 }
 
+PAD_102_ONLY(sound_sound_file_reload, 0, 0, 0, 6)
 static BOOL sound_file_reload(TSnd *sound_file, LPDIRECTSOUNDBUFFER DSB)
 {
 	DWORD size1;

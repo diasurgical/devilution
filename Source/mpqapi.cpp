@@ -37,7 +37,7 @@ static BOOLEAN save_archive_open = 0;
 
 /* data */
 
-PAD_100(mpqapi_mpqapi_xor_buf, 0, 0, 2, 9)
+PAD_100(mpqapi_mpqapi_xor_buf, 0, 0, 2, 9) PAD_102_ONLY(mpqapi_mpqapi_xor_buf_102, 0, 0, 1, c)
 static void mpqapi_xor_buf(char *pbData)
 {
 	DWORD mask;
@@ -459,6 +459,7 @@ static BOOL ParseMPQHeader(_FILEHEADER *pHdr, DWORD *pdwNextFileStart)
 	return TRUE;
 }
 
+PAD_102_ONLY(mpqapi_FetchHandle, 0, 0, 4, 5)
 static int FetchHandle(const char *pszName)
 {
 	return mpqapi_get_hash_index(Hash(pszName, 0), Hash(pszName, 1), Hash(pszName, 2), 0);

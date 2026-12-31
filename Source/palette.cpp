@@ -244,6 +244,7 @@ void IncreaseGamma()
 	}
 }
 
+PAD_102_ONLY(palette_DecreaseGamma, 0, 0, 1, 5)
 void DecreaseGamma()
 {
 	if (gamma_correction > 30) {

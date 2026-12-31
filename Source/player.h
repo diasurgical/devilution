@@ -32,6 +32,9 @@ PAD_NAMES(player_plr, 0, 0, 0, 9)
 PAD_NAMES(player_plr, 0, 0, 0, b)
 #endif
 #endif
+#ifdef PAD_PLR_GAP
+PAD_NAMES(player_plr, 0, 0, 0, 8)
+#endif
 #if VERSION > 100 && VERSION < 105
 extern PlayerStruct *plr;
 #else

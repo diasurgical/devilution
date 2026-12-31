@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_100_102(scrollrt, 0, 0, 0, 9)
+PAD_100_102(scrollrt, 0, 0, 0, 9) PAD_102_ONLY(scrollrt_102, 0, 0, 1, 9)
 
 // Line numbers of the error reports: SCROLLRT.CPP was 704 lines shorter above DoBlitScreen in 1.00,
 // 68 in 1.02-1.05, 52 in Hellfire
@@ -158,6 +158,7 @@ static void scrollrt_draw_cursor_back_buffer()
 }
 
 PAD_S100_104(scrollrt_scrollrt_draw_cursor_item, 0, 0, 1, 7)
+PAD_102_ONLY(scrollrt_scrollrt_draw_cursor_item_102, 0, 0, c, 4)
 /**
  * @brief Draw the cursor on the back buffer
  */
@@ -251,7 +252,7 @@ static void scrollrt_draw_cursor_item()
 }
 
 PAD_100(scrollrt_DrawMissile, 0, 0, 0, 1) PAD_S100_104(scrollrt_DrawMissile, 0, 0, 4, 9)
-PAD_103(scrollrt_DrawMissile_103, 0, 0, 0, a)
+PAD_102_ONLY(scrollrt_DrawMissile_102, 0, 0, 0, d) PAD_103(scrollrt_DrawMissile_103, 0, 0, 0, a)
 /**
  * @brief Render a missile sprites for a given tile
  * @param x dPiece coordinate
@@ -546,6 +547,7 @@ static void DrawClippedMonster(int x, int y, int mx, int my, int m, int CelSkip,
 	}
 }
 
+PAD_102_ONLY(scrollrt_DrawPlayer, 0, 0, 0, 2)
 /**
  * @brief Render a player sprite
  * @param pnum Player id
@@ -850,6 +852,7 @@ static void DrawObject(int x, int y, int ox, int oy, BOOL pre, int CelSkip, int 
 	}
 }
 
+PAD_102_ONLY(scrollrt_DrawClippedObject, 0, 0, 1, d)
 /**
  * @brief Render an object sprite, check for overdraw on lower screen
  * @param x dPiece coordinate
@@ -1253,8 +1256,8 @@ static void scrollrt_draw_clipped_dungeon(BYTE *pBuff, int sx, int sy, int dx, i
 	}
 }
 
-PAD_100(scrollrt_scrollrt_draw_lower, 0, 0, 5, 5) PAD_102(scrollrt_scrollrt_draw_lower, 0, 0, 9, 3)
-PAD_103(scrollrt_scrollrt_draw_lower_103, 0, 0, 0, 6)
+PAD_100(scrollrt_scrollrt_draw_lower, 0, 0, 5, 5) PAD_102_ONLY(scrollrt_scrollrt_draw_lower_102, 0, 0, 1, 9)
+PAD_102(scrollrt_scrollrt_draw_lower, 0, 0, 9, 3) PAD_103(scrollrt_scrollrt_draw_lower_103, 0, 0, 0, 6)
 /**
  * @brief Render a row of tiles
  * @param x dPiece coordinate
@@ -1903,7 +1906,7 @@ static void scrollrt_draw_lower_2(int x, int y, int sx, int sy, int chunks, int 
 
 static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelCap, int dx, int dy, BOOL eflag);
 
-PAD_103(scrollrt_scrollrt_draw_e_flag, 0, 0, 1, 0)
+PAD_102_ONLY(scrollrt_scrollrt_draw_e_flag_102, 0, 0, 1, 5) PAD_103(scrollrt_scrollrt_draw_e_flag, 0, 0, 1, 0)
 /**
  * This variant checks for of screen element on the upper screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -2260,6 +2263,7 @@ static void scrollrt_draw_dungeon(BYTE *pBuff, int sx, int sy, int row, int CelC
 }
 
 PAD_100(scrollrt_scrollrt_draw_upper, 0, 0, 2, 9) PAD_S100_104(scrollrt_scrollrt_draw_upper, 0, 0, a, a)
+PAD_102_ONLY(scrollrt_scrollrt_draw_upper_102, 0, 0, 2, 0)
 /**
  * @brief Render a row of tile, checking for overdrawing on upper part of screen
  * @param x dPiece coordinate
@@ -2753,6 +2757,7 @@ void DrawView(int StartX, int StartY)
 	DrawManaFlask();
 }
 
+PAD_102_ONLY(scrollrt_ClearScreenBuffer, 0, 0, 0, 2)
 /**
  * @brief Render the whole screen black
  */

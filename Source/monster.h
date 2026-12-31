@@ -28,6 +28,9 @@ PAD_NAMES(monster_nummonsters, 0, 0, 0, 9)
 #endif
 extern int nummonsters;
 PAD_100(monster_monster, 0, 0, 0, c)
+#ifdef PAD_MON_GAP
+PAD_NAMES(monster_monster, 0, 0, 0, 2)
+#endif
 extern MonsterStruct monster[MAXMONSTERS];
 PAD_100(monster_Monsters, 0, 0, 0, a)
 extern CMonster Monsters[MAX_LVLMTYPES];

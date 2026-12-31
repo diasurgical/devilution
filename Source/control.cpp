@@ -4,7 +4,8 @@
  * Implementation of the character and main control panels
  */
 #include "all.h"
-PAD_100(control, 0, 0, 0, b) PAD_103(control, 0, 0, 1, 1) PAD_108(control, 0, 0, 0, 6) PAD_HF100(control, 0, 0, 2, 1)
+PAD_100(control, 0, 0, 0, b) PAD_102_103(control, 0, 0, 1, 1) PAD_108(control, 0, 0, 0, 6)
+PAD_HF100(control, 0, 0, 2, 1)
 
 /** unused */
 char sgszRegSig5[128] = "REGISTRATION_BLOCK";
@@ -279,7 +280,7 @@ BOOL talkbtndown[3];
 #endif
 
 PAD_100(control_DrawSpellCel, 0, 0, 1, 0) PAD_S100_104(control_DrawSpellCel, 0, 0, 7, 8)
-PAD_103(control_DrawSpellCel_103, 0, 0, 5, b)
+PAD_102_103(control_DrawSpellCel_103, 0, 0, 5, b)
 /**
  * Draw spell cell onto the back buffer.
  * @param xp Back buffer coordinate
@@ -1542,7 +1543,7 @@ void control_set_button_down(int btn_id)
 	panbtndown = TRUE;
 }
 
-PAD_103(control_control_check_btn_press, 0, 0, 8, 1)
+PAD_102_103(control_control_check_btn_press, 0, 0, 8, 1)
 void control_check_btn_press()
 {
 	int x, y;
@@ -1831,7 +1832,7 @@ static void CPrintString(int y, const char *str, BOOL center, int lines)
 	}
 }
 
-PAD_103(control_PrintInfo, 0, 0, 5, f)
+PAD_102_103(control_PrintInfo, 0, 0, 5, f)
 static void PrintInfo()
 {
 	int yo, lo, i;
@@ -1959,7 +1960,7 @@ static void ADD_PlrStringXY(int x, int y, int width, const char *pszStr, char co
 	}
 }
 
-PAD_103(control_PrintGameStr, 0, 0, 1, 6)
+PAD_102_103(control_PrintGameStr, 0, 0, 1, 6)
 void PrintGameStr(int x, int y, const char *str, int color)
 {
 	BYTE c;
@@ -2016,7 +2017,8 @@ static void MY_PlrStringXY(int x, int y, int endX, const char *pszStr, char col,
 	}
 }
 
-PAD_100(control_DrawChr, 0, 0, 0, e) PAD_S100_104(control_DrawChr, 0, 0, 1, c) PAD_103(control_DrawChr_103, 0, 0, 0, e)
+PAD_100(control_DrawChr, 0, 0, 0, e) PAD_S100_104(control_DrawChr, 0, 0, 1, c)
+PAD_102_103(control_DrawChr_103, 0, 0, 0, e)
 void DrawChr()
 {
 	char col, chrstr[64];
@@ -2658,7 +2660,7 @@ void CheckSBook()
 #endif
 }
 
-PAD_103(control_get_pieces_str, 0, 0, 7, 4)
+PAD_102_103(control_get_pieces_str, 0, 0, 7, 4)
 const char *get_pieces_str(int nGold)
 {
 	const char *result;

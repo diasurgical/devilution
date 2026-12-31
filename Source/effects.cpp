@@ -1273,6 +1273,7 @@ static void stream_update()
 	}
 }
 
+PAD_102_ONLY(effects_sfx_stop, 0, 0, 0, f)
 static void sfx_stop()
 {
 	TSFX *snd;
@@ -1374,7 +1375,7 @@ static BOOL calc_snd_position(int x, int y, int *plVolume, int *plPan)
 	return TRUE;
 }
 
-PAD_102(effects_PlaySFX_priv, 0, 0, 0, 7)
+PAD_102_ONLY(effects_PlaySFX_priv_102, 0, 0, 0, 3) PAD_102(effects_PlaySFX_priv, 0, 0, 0, 7)
 static void PlaySFX_priv(TSFX *pSFX, BOOL loc, int x, int y)
 {
 	int lPan, lVolume;

@@ -19,6 +19,9 @@ extern int glpMsgTbl[MAX_PLRS];
 extern int sgdwRequestDeltaFlag;
 extern DWORD gdwLargestMsgSize;
 PAD_100(nthread_gdwNormalMsgSize, 0, 0, 1, f)
+#ifdef PAD_NTHREAD
+PAD_NAMES(nthread_gdwNormalMsgSize, 0, 0, 1, f)
+#endif
 extern DWORD gdwNormalMsgSize;
 
 void nthread_terminate_game(const char *pszFcn);

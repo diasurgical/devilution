@@ -9,6 +9,5 @@ Code issues (incorrect code that still works)
 - Some functions/structures have incorrect signing (signed/unsigned BYTE)
 
 Matching leftovers (see [MATCHING.md](MATCHING.md))
-- [What to know first](MATCHING.md#the-versions-that-are-not-identical-yet). These differ in more than registers, the largest differences first
-- 1.02: `scrollrt_draw_dungeon`, `M_TryH2HHit`, `StartWalk2`, `LoadPlrGFX`, `ProcessMonsters`, `DrawLine`, `StartWalk`, `MissToMonst`, `ADD_PlrStringXY`, `MAI_Snake`
+- [What to know first](MATCHING.md#the-versions-that-are-not-identical-yet). These functions differ in more than registers, the largest differences first
 - Spawn 1.00: `CheckInvPaste`, `DrawAutomap`, `T_DrawGame`, `scrollrt_draw_upper`, `town_draw_upper`, `town_draw_lower`, `L5roomGen`, `SHA1ProcessMessageBlock`

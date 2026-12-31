@@ -2022,6 +2022,7 @@ void LoadLvlGFX()
 	}
 }
 
+PAD_102_ONLY(diablo_LoadAllGFX, 0, 0, 0, 3)
 void LoadAllGFX()
 {
 	assert(!pSpeedCels);
@@ -2442,6 +2443,7 @@ void game_loop(BOOL bStartup)
 	}
 }
 
+PAD_102_ONLY(diablo_diablo_color_cyc_logic, 0, 0, 0, d)
 void diablo_color_cyc_logic()
 {
 	DWORD tc;

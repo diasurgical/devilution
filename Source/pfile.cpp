@@ -184,6 +184,7 @@ static void pfile_get_save_path(char *pszBuf, DWORD dwBufSize, DWORD save_num)
 	_strlwr(pszBuf);
 }
 
+PAD_102_ONLY(pfile_pfile_get_save_num_from_name, 0, 0, 1, d)
 static DWORD pfile_get_save_num_from_name(const char *name)
 {
 	DWORD i;
@@ -582,6 +583,7 @@ void pfile_flush_W()
 	pfile_flush(TRUE, pfile_get_save_num_from_name(plr[myplr]._pName));
 }
 
+PAD_102_ONLY(pfile_pfile_get_player_class, 0, 0, 1, 9)
 static char pfile_get_player_class(unsigned int player_class_nr)
 {
 	char pc_class;

@@ -4873,7 +4873,7 @@ void OperateSkelBook(int pnum, int i, DIABOOL sendmsg)
 #ifdef HELLFIRE
 static
 #endif
-PAD_102(objects_OperateBookCase, 0, 0, e, 5) PAD_103(objects_OperateBookCase_103, 0, 1, 6, 0)
+PAD_102_103(objects_OperateBookCase_103, 0, 1, 6, 0) PAD_102(objects_OperateBookCase, 0, 0, e, 5)
 void OperateBookCase(int pnum, int i, DIABOOL sendmsg)
 {
 	assert((DWORD)i < MAXOBJECTS);
@@ -4956,7 +4956,7 @@ void OperateArmorStand(int pnum, int i, DIABOOL sendmsg)
 #ifdef HELLFIRE
 static
 #endif
-PAD_103(objects_FindValidShrine, 0, 0, 7, a)
+PAD_102_103(objects_FindValidShrine, 0, 0, 7, a)
 int FindValidShrine(int i)
 {
 	int rv;
@@ -5356,7 +5356,7 @@ void OperateObject(int pnum, int i, BOOL TeleFlag)
 #ifdef HELLFIRE
 static
 #endif
-PAD_103(objects_SyncOpL1Door, 0, 1, 2, 9)
+PAD_102_103(objects_SyncOpL1Door, 0, 1, 2, 9)
 void SyncOpL1Door(int pnum, int cmd, int i)
 {
 	DIABOOL do_sync;
@@ -5736,7 +5736,7 @@ void SyncL1Doors(int i)
 #ifdef HELLFIRE
 static
 #endif
-PAD_103(objects_SyncCrux, 0, 0, 0, c)
+PAD_102_103(objects_SyncCrux, 0, 0, 0, c)
 void SyncCrux(int i)
 {
 	DIABOOL found;

@@ -122,6 +122,7 @@ static void multi_copy_packet(TBuffer *buf, void *packet, BYTE size)
 	p[size] = 0;
 }
 
+PAD_102_ONLY(multi_multi_recv_packet, 0, 0, 3, a)
 static BYTE *multi_recv_packet(TBuffer *pBuf, BYTE *body, DWORD *size)
 {
 	BYTE *src_ptr;
@@ -259,7 +260,7 @@ static void multi_mon_seeds()
 		monster[i]._mAISeed = l + i;
 }
 
-PAD_103(multi_multi_handle_turn_upper_bit, 0, 1, 1, a)
+PAD_102_ONLY(multi_multi_handle_turn_upper_bit_102, 0, 0, 1, 2) PAD_103(multi_multi_handle_turn_upper_bit, 0, 1, 1, a)
 static void multi_handle_turn_upper_bit(int pnum)
 {
 	int i;
@@ -889,6 +890,7 @@ static void multi_event_handler(BOOL add)
 	}
 }
 
+PAD_102_ONLY(multi_NetClose, 0, 0, 0, 7)
 void NetClose()
 {
 	if (!sgbNetInited) {

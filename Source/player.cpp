@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_100(player, 0, 0, 1, 4) PAD_HF(player, 0, 0, 0, b) PAD_HF100(player, 0, 0, f, 4)
+PAD_100(player, 0, 0, 1, 4) PAD_102_ONLY(player, 0, 0, 1, 9) PAD_HF(player, 0, 0, 0, b) PAD_HF100(player, 0, 0, f, 4)
 
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 PlayerStruct *plr = NULL;
@@ -325,8 +325,8 @@ const char *const ClassDirTbl[NUM_CLASSES] = {
 
 /* data */
 
-PAD_100(player_SetPlayerGPtrs, 0, 1, 2, a) PAD_102(player_SetPlayerGPtrs, 0, 0, 0, 2)
-PAD_103(player_SetPlayerGPtrs_103, 0, 0, a, a)
+PAD_100(player_SetPlayerGPtrs, 0, 1, 2, a) PAD_102_ONLY(player_SetPlayerGPtrs_102, 0, 0, 7, 9)
+PAD_102(player_SetPlayerGPtrs, 0, 0, 0, 2) PAD_103(player_SetPlayerGPtrs_103, 0, 0, a, a)
 void SetPlayerGPtrs(BYTE *pData, BYTE **pAnim)
 {
 	int i;
@@ -695,7 +695,7 @@ void ClearPlrPVars(int pnum)
 	plr[pnum]._pVar8 = 0;
 }
 
-PAD_103(player_SetPlrAnims, 0, 0, 0, e)
+PAD_102_ONLY(player_SetPlrAnims_102, 0, 0, 5, d) PAD_103(player_SetPlrAnims, 0, 0, 0, e)
 void SetPlrAnims(int pnum)
 {
 	int pc, gn;
@@ -1113,7 +1113,7 @@ void CreatePlayer(int pnum, char c)
 }
 
 #if VERSION >= 102
-PAD_103(player_CalcStatDiff, 0, 0, 2, 1)
+PAD_102_ONLY(player_CalcStatDiff_102, 0, 0, 0, 6) PAD_103(player_CalcStatDiff, 0, 0, 2, 1)
 int CalcStatDiff(int pnum)
 {
 	int c, diff;
@@ -1409,7 +1409,7 @@ void InitMultiView()
 	ViewY = plr[myplr]._py;
 }
 
-PAD_103(player_CheckEFlag, 0, 0, 1, 1)
+PAD_102_ONLY(player_CheckEFlag_102, 0, 0, a, 7) PAD_103(player_CheckEFlag, 0, 0, 1, 1)
 void CheckEFlag(int pnum, BOOL flag)
 {
 	int x, y, i;
@@ -1516,7 +1516,7 @@ BOOL PlrDirOK(int pnum, int dir)
 	return isOk;
 }
 
-PAD_103(player_PlrClrTrans, 0, 0, 0, 7) PAD_104(player_PlrClrTrans, 0, 1, c, 0)
+PAD_103(player_PlrClrTrans, 0, 0, 0, 8) PAD_104(player_PlrClrTrans, 0, 1, d, 1)
 void PlrClrTrans(int x, int y)
 {
 	int j, i;
@@ -1528,9 +1528,14 @@ void PlrClrTrans(int x, int y)
 	}
 }
 
+PAD_102_ONLY(player_PlrDoTrans, 0, 0, 1, 5)
 void PlrDoTrans(int x, int y)
 {
+#if VERSION == 100
 	int i, j;
+#else
+	int j, i;
+#endif
 
 	if (leveltype != DTYPE_CATHEDRAL && leveltype != DTYPE_CATACOMBS) {
 		TransList[1] = TRUE;
@@ -1547,6 +1552,7 @@ void PlrDoTrans(int x, int y)
 	}
 }
 
+PAD_102_ONLY(player_SetPlayerOld, 0, 0, 0, 1)
 void SetPlayerOld(int pnum)
 {
 	if ((DWORD)pnum >= MAX_PLRS) {
@@ -1625,7 +1631,7 @@ void StartWalkStand(int pnum)
 	}
 }
 
-PAD_103(player_PM_ChangeLightOff, 0, 0, 5, 7) PAD_104(player_PM_ChangeLightOff, 0, 0, 1, 5)
+PAD_103(player_PM_ChangeLightOff, 0, 0, 5, 6) PAD_104(player_PM_ChangeLightOff, 0, 0, 0, 4)
 void PM_ChangeLightOff(int pnum)
 {
 	int x, y;
@@ -1656,19 +1662,20 @@ void PM_ChangeLightOff(int pnum)
 
 	x >>= 3;
 	y >>= 3;
-	xmul *= x;
-	ymul *= y;
-	lx = xmul + (l->_lx << 3);
-	ly = ymul + (l->_ly << 3);
+	x *= xmul;
+	y *= ymul;
+	lx = x + (l->_lx << 3);
+	ly = y + (l->_ly << 3);
 	offx = l->_xoff + (l->_lx << 3);
 	offy = l->_yoff + (l->_ly << 3);
 
 	if (abs(lx - offx) < 3 && abs(ly - offy) < 3)
 		return;
 
-	ChangeLightOff(plr[pnum]._plid, xmul, ymul);
+	ChangeLightOff(plr[pnum]._plid, x, y);
 }
 
+PAD_102_ONLY(player_PM_ChangeOffset, 0, 0, 0, d)
 void PM_ChangeOffset(int pnum)
 {
 	int px, py;
@@ -1779,7 +1786,7 @@ void StartWalk(int pnum, int xvel, int yvel, int xadd, int yadd, int EndDir, int
 	}
 }
 
-PAD_100(player_StartWalk2, 0, 0, b, 0)
+PAD_100(player_StartWalk2, 0, 0, b, 0) PAD_102_ONLY(player_StartWalk2_102, 0, 0, 0, 3)
 /**
  * @brief Starting a move action towards SW, S, or SE
  */
@@ -2060,7 +2067,8 @@ void StartSpell(int pnum, int d, int cx, int cy)
 	plr[pnum]._pVar8 = 1;
 }
 
-PAD_103(player_FixPlrWalkTags, 0, 0, 2, 6) PAD_104(player_FixPlrWalkTags, 0, 0, 2, 8)
+PAD_102_ONLY(player_FixPlrWalkTags_102, 0, 0, 5, 8) PAD_103(player_FixPlrWalkTags, 0, 0, 2, 6)
+PAD_104(player_FixPlrWalkTags, 0, 0, 2, 8)
 void FixPlrWalkTags(int pnum)
 {
 	int pp, pn;
@@ -2088,7 +2096,7 @@ void FixPlrWalkTags(int pnum)
 	}
 }
 
-PAD_100(player_RemovePlrFromMap, 0, 0, c, d)
+PAD_100(player_RemovePlrFromMap, 0, 0, c, d) PAD_102_ONLY(player_RemovePlrFromMap_102, 0, 0, 0, d)
 void RemovePlrFromMap(int pnum)
 {
 	int x, y;
@@ -2234,7 +2242,8 @@ static void PlrDeadItem(int pnum, ItemStruct *itm, int xx, int yy)
 	}
 }
 
-PAD_100(player_StartPlayerKill, 0, 0, 0, d) PAD_107(player_StartPlayerKill, 0, 0, c, 5)
+PAD_100(player_StartPlayerKill, 0, 0, 0, d) PAD_102_ONLY(player_StartPlayerKill_102, 0, 0, 4, 2)
+PAD_107(player_StartPlayerKill, 0, 0, c, 5)
 void StartPlayerKill(int pnum, int earflag)
 {
 	ItemStruct ear;
@@ -2602,8 +2611,8 @@ void RemovePlrMissiles(int pnum)
 	}
 }
 
-PAD_100(player_InitLevelChange, 0, 0, 0, a) PAD_102(player_InitLevelChange, 0, 0, 0, 6)
-PAD_103(player_InitLevelChange_103, 0, 0, 0, 1)
+PAD_100(player_InitLevelChange, 0, 0, 0, a) PAD_102_ONLY(player_InitLevelChange_102, 0, 0, 0, 2)
+PAD_102(player_InitLevelChange, 0, 0, 0, 6) PAD_103(player_InitLevelChange_103, 0, 0, 0, 1)
 void InitLevelChange(int pnum)
 {
 	RemovePlrMissiles(pnum);
@@ -3047,6 +3056,7 @@ BOOL WeaponDur(int pnum, int durrnd)
 	return FALSE;
 }
 
+PAD_102_ONLY(player_PlrHitMonst, 0, 0, 3, f)
 BOOL PlrHitMonst(int pnum, int m)
 {
 	int hit, roll;
@@ -3429,6 +3439,7 @@ BOOL PlrHitPlr(int pnum, char p)
 	return rv;
 }
 
+PAD_102_ONLY(player_PlrHitObj, 0, 0, 8, 2)
 BOOL PlrHitObj(int pnum, int mx, int my)
 {
 	int oi;
@@ -3969,7 +3980,7 @@ BOOL PM_DoDeath(int pnum)
 	return FALSE;
 }
 
-PAD_100(player_PM_DoNewLvl, 0, 0, 8, 8)
+PAD_100(player_PM_DoNewLvl, 0, 0, 8, 8) PAD_102_ONLY(player_PM_DoNewLvl_102, 0, 0, 1, 6)
 BOOL PM_DoNewLvl(int pnum)
 {
 	return FALSE;
@@ -4302,7 +4313,7 @@ void CheckNewPath(int pnum)
 	}
 }
 
-PAD_100(player_PlrDeathModeOK, 0, 0, 9, 4)
+PAD_100(player_PlrDeathModeOK, 0, 0, 9, 4) PAD_102_ONLY(player_PlrDeathModeOK_102, 0, 0, 0, d)
 BOOL PlrDeathModeOK(int p)
 {
 	if (p != myplr) {
@@ -4324,7 +4335,7 @@ BOOL PlrDeathModeOK(int p)
 	return FALSE;
 }
 
-PAD_104(player_ValidatePlayer, 0, 0, 1, d)
+PAD_102_ONLY(player_ValidatePlayer_102, 0, 0, 0, 4) PAD_104(player_ValidatePlayer, 0, 0, 1, d)
 void ValidatePlayer()
 {
 	int unused; // the original has one more local here
@@ -4415,6 +4426,7 @@ static void CheckCheatStats(int pnum)
 	}
 }
 
+PAD_102_ONLY(player_ProcessPlayers, 0, 0, 0, d)
 void ProcessPlayers()
 {
 	int pnum;
@@ -4996,6 +5008,7 @@ void CheckStats(int p)
 	}
 }
 
+PAD_102_ONLY(player_ModifyPlrStr, 0, 0, 2, 1)
 void ModifyPlrStr(int p, int l)
 {
 	int max;
@@ -5096,7 +5109,8 @@ void ModifyPlrDex(int p, int l)
 	}
 }
 
-PAD_100(player_ModifyPlrVit, 0, 0, 1, e) PAD_104(player_ModifyPlrVit, 0, 0, 5, 7)
+PAD_100(player_ModifyPlrVit, 0, 0, 1, e) PAD_102_ONLY(player_ModifyPlrVit_102, 0, 0, 1, 3)
+PAD_104(player_ModifyPlrVit, 0, 0, 5, 7)
 void ModifyPlrVit(int p, int l)
 {
 	int max;
