@@ -6,6 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 PAD_100(monster, 0, 0, 0, 3) PAD_102(monster, 0, 0, 1, 7) PAD_103(monster_103, 0, 0, 0, 9) PAD_HF(monster, 0, 2, 2, b)
+PAD_HF100(monster, 0, 0, 0, 9)
 
 int nummtypes = 0;
 static char sgszInvalidMonstName[] = "Invalid Monster";
@@ -2678,7 +2679,7 @@ BOOL M_DoStand(int i)
 	return FALSE;
 }
 
-PAD_100(monster_M_DoWalk, 0, 0, 0, a)
+PAD_100(monster_M_DoWalk, 0, 0, 0, a) PAD_HF100(monster_M_DoWalk, 0, 0, a, e)
 BOOL M_DoWalk(int i)
 {
 	BOOL rv;
@@ -5427,7 +5428,7 @@ void MAI_SkelKing(int i)
 }
 
 PAD_100(monster_MAI_Rhino, 0, 0, 0, 1) PAD_103(monster_MAI_Rhino, 0, 0, 8, 2) PAD_105(monster_MAI_Rhino, 0, 1, 6, 8)
-PAD_107(monster_MAI_Rhino, 0, 0, 0, d) PAD_HF(monster_MAI_Rhino, 0, 0, 0, a)
+PAD_107(monster_MAI_Rhino, 0, 0, 0, d) PAD_HF(monster_MAI_Rhino, 0, 0, 0, a) PAD_HF100(monster_MAI_Rhino, 0, 0, 0, d)
 void MAI_Rhino(int i)
 {
 	int fx, mx, my, md, fy, v, dist;
@@ -6325,7 +6326,7 @@ BOOL CheckNoSolid(int x, int y)
 	return !nSolidTable[dPiece[x][y]];
 }
 
-PAD_HF(monster_LineClearF, 0, 0, 0, 4)
+PAD_HF(monster_LineClearF, 0, 0, 0, 4) PAD_HF100(monster_LineClearF, 0, 0, 0, b)
 BOOL LineClearF(BOOL (*Clear)(int, int), int x1, int y1, int x2, int y2)
 {
 	int xorg, yorg;
@@ -6511,11 +6512,14 @@ void SyncMonsterAnim(int i)
 {
 	int _mdir;
 
-#if HELLFIRE >= 101
+#ifdef HELLFIRE
 	if ((DWORD)i >= MAXMONSTERS || i < 0)
-		return;
 #else
 	if ((DWORD)i >= MAXMONSTERS)
+#endif
+#if HELLFIRE >= 101
+		return;
+#else
 		app_fatal("SyncMonsterAnim: Invalid monster %d", i);
 #endif
 	assert((DWORD)monster[i]._mMTidx < MAX_LVLMTYPES);

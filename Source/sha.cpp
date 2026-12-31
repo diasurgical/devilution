@@ -33,10 +33,10 @@ static void SHA1Init(SHA1Context *context)
 #pragma optimize("g", off)
 #endif
 
-PAD_HF(sha_SHA1ProcessMessageBlock, 0, 0, 7, 8)
+PAD_HF(sha_SHA1ProcessMessageBlock, 0, 0, 7, 8) PAD_HF100(sha_SHA1ProcessMessageBlock, 0, 0, 1, e)
 static void SHA1ProcessMessageBlock(SHA1Context *context)
 {
-#ifdef HELLFIRE
+#if HELLFIRE >= 101
 	int A, B, C, D, E;
 	int *buf;
 	int i;
@@ -45,7 +45,7 @@ static void SHA1ProcessMessageBlock(SHA1Context *context)
 	int W[80];
 
 	buf = (int *)context->buffer;
-#elif VERSION >= 107
+#elif defined(HELLFIRE) || VERSION >= 107
 	int W[80];
 	int A, B, C, D, E;
 	int temp;

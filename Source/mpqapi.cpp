@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_100(mpqapi, 0, 0, 0, 6)
+PAD_100(mpqapi, 0, 0, 0, 6) PAD_HF100(mpqapi, 0, 0, 8, 3)
 
 #ifdef HELLFIRE
 char gszProgKey[] = APP_NAME;

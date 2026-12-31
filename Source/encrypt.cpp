@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/PKWare/pkware.h"
-PAD_100(encrypt, 0, 0, 1, 9) PAD_HF(encrypt, 7, 0, 0, 0)
+PAD_100(encrypt, 0, 0, 1, 9) PAD_HF(encrypt, 7, 0, 0, 0) PAD_HF100(encrypt, 7, 0, 0, 0)
 
 DWORD hashtable[5][256] ZERO;
 

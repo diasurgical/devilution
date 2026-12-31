@@ -2145,7 +2145,12 @@ size = 0x29
 [[func]]
 name = "gamemenu_update_single"
 addr = 0x41B034
-size = 0x4E
+size = 0x3E
+
+[[func]]
+name = "gamemenu_update_multi"
+addr = 0x41B072
+size = 0x10
 
 [[func]]
 name = "gamemenu_off"
@@ -5038,6 +5043,11 @@ addr = 0x43F0B8
 size = 0x111
 
 [[func]]
+name = "M_PathWalk"
+addr = 0x43F1C9
+size = 0x80
+
+[[func]]
 name = "M_CallWalk2"
 addr = 0x43F249
 size = 0x89
@@ -5153,6 +5163,11 @@ addr = 0x440C5E
 size = 0x8
 
 [[func]]
+name = "MAI_Ranged"
+addr = 0x440C66
+size = 0x18A
+
+[[func]]
 name = "M_StartRSpAttack"
 addr = 0x440DF0
 size = 0xA1
@@ -5223,6 +5238,11 @@ addr = 0x44137F
 size = 0x98
 
 [[func]]
+name = "MAI_RoundRanged"
+addr = 0x441417
+size = 0x309
+
+[[func]]
 name = "MAI_Magma"
 addr = 0x441720
 size = 0xF
@@ -5246,6 +5266,11 @@ size = 0xF
 name = "MAI_Diablo"
 addr = 0x44175C
 size = 0xF
+
+[[func]]
+name = "MAI_RR2"
+addr = 0x44176B
+size = 0x317
 
 [[func]]
 name = "MAI_Mega"
@@ -5436,6 +5461,11 @@ size = 0x9A
 name = "TalktoMonster"
 addr = 0x44480D
 size = 0xCE
+
+[[func]]
+name = "SpawnGolum"
+addr = 0x4448DB
+size = 0x13B
 
 [[func]]
 name = "CanTalkToMonst"
@@ -5683,6 +5713,11 @@ addr = 0x445EC1
 size = 0x34
 
 [[func]]
+name = "delta_sync_monster"
+addr = 0x445EF5
+size = 0x46
+
+[[func]]
 name = "delta_sync_golem"
 addr = 0x445F3B
 size = 0x49
@@ -5721,6 +5756,11 @@ size = 0x4D5
 name = "NetSendCmd"
 addr = 0x4466B8
 size = 0x1E
+
+[[func]]
+name = "NetSendCmdGolem"
+addr = 0x4466D6
+size = 0x36
 
 [[func]]
 name = "NetSendCmdLoc"
@@ -8210,7 +8250,7 @@ size = 0x55
 [[func]]
 name = "SetMultiQuest"
 addr = 0x45FE3C
-size = 0x44
+size = 0x41
 
 [[func]]
 name = "drawTopArchesUpperScreen"
@@ -9096,6 +9136,11 @@ size = 0x1EE
 name = "sync_update"
 addr = 0x470A84
 size = 0x73
+
+[[func]]
+name = "sync_monster"
+addr = 0x470AF7
+size = 0x21B
 
 [[func]]
 name = "sync_init"

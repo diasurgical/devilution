@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_100(player, 0, 0, 1, 4) PAD_HF(player, 0, 0, 0, b)
+PAD_100(player, 0, 0, 1, 4) PAD_HF(player, 0, 0, 0, b) PAD_HF100(player, 0, 0, f, 4)
 
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 PlayerStruct *plr = NULL;
@@ -5114,19 +5114,19 @@ void ModifyPlrVit(int p, int l)
 	plr[p]._pVitality += l;
 	plr[p]._pBaseVit += l;
 
-	max = l << 6;
+	l <<= 6;
 	if (plr[p]._pClass == PC_WARRIOR) {
-		max <<= 1;
+		l <<= 1;
 #if HELLFIRE >= 101
 	} else if (plr[p]._pClass == PC_BARBARIAN) {
-		max <<= 1;
+		l <<= 1;
 #endif
 	}
 
-	plr[p]._pHPBase += max;
-	plr[p]._pMaxHPBase += max;
-	plr[p]._pHitPoints += max;
-	plr[p]._pMaxHP += max;
+	plr[p]._pHPBase += l;
+	plr[p]._pMaxHPBase += l;
+	plr[p]._pHitPoints += l;
+	plr[p]._pMaxHP += l;
 
 	CalcPlrInv(p, TRUE);
 

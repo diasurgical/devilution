@@ -7,7 +7,7 @@
 extern int sgnSyncPInv;
 #endif
 #include "all.h"
-PAD_100(sync, 0, 0, 0, 2) PAD_102(sync, 0, 0, 1, b)
+PAD_100(sync, 0, 0, 0, 2) PAD_102(sync, 0, 0, 1, b) PAD_HF100(sync, 0, 0, 0, 4)
 
 WORD sgwDelta[MAXMONSTERS];
 WORD sgwLRU[MAXMONSTERS];
@@ -216,7 +216,7 @@ static void sync_monster(int pnum, const TSyncMonster *p)
 
 	ndx = p->_mndx;
 
-#ifdef HELLFIRE
+#if HELLFIRE >= 101
 	if (monster[ndx]._mhitpoints <= 0) {
 #else
 	if (monster[ndx]._mhitpoints == 0) {

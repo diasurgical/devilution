@@ -4,6 +4,7 @@
  * Implementation of functionality for casting player spells.
  */
 #include "all.h"
+PAD_HF100(spells, 0, 0, 6, 0)
 
 PAD_100(spells_GetManaAmount, 0, 0, 0, e) PAD_102(spells_GetManaAmount, 0, 0, d, a)
 int GetManaAmount(int id, int sn)

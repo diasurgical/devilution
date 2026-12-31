@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-PAD_HF(multi, 0, 0, 0, 8)
+PAD_HF(multi, 0, 0, 0, 8) PAD_HF100(multi, 0, 0, e, 1)
 
 /**
  * Specifies the maximum number of players in a game, where 1

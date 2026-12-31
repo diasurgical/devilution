@@ -1022,14 +1022,24 @@ static void DRLG_L3FillDiags()
 
 static void DRLG_L3FillSingles()
 {
-#ifdef HELLFIRE
+#if HELLFIRE >= 101
 	int i, j, above, beside, below;
+#elif defined(HELLFIRE)
+	int i, j;
 #else
 	int i, j, above, beside;
 #endif
 
 	for (j = 1; j < DMAXY - 1; j++) {
 		for (i = 1; i < DMAXX - 1; i++) {
+#if defined(HELLFIRE) && HELLFIRE < 101
+			if (dungeon[i][j] == 0
+			    && dungeon[i][j - 1] + dungeon[i - 1][j - 1] + dungeon[i + 1][j - 1] == 3
+			    && dungeon[i + 1][j] + dungeon[i - 1][j] == 2
+			    && dungeon[i][j + 1] + dungeon[i - 1][j + 1] + dungeon[i + 1][j + 1] == 3) {
+				dungeon[i][j] = 1;
+			}
+#else
 			if (dungeon[i][j] == 0) {
 				above = dungeon[i][j - 1] + dungeon[i - 1][j - 1] + dungeon[i + 1][j - 1];
 				if (above == 3) {
@@ -1046,6 +1056,7 @@ static void DRLG_L3FillSingles()
 					}
 				}
 			}
+#endif
 		}
 	}
 }

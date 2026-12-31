@@ -5,7 +5,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_100(pack, 0, 0, 0, 1) PAD_HF(pack, 0, 3, 4, e)
+PAD_100(pack, 0, 0, 0, 1) PAD_HF(pack, 0, 3, 4, e) PAD_HF100(pack, 0, 0, 8, 0)
 
 #ifndef HELLFIRE
 static

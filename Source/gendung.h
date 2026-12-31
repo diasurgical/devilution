@@ -63,6 +63,7 @@ extern BOOLEAN nMissileTable[MAXTILES + 1];
 #endif
 PAD_100(gendung_nTrapTable, 0, 0, 0, 3)
 extern BOOLEAN nTrapTable[MAXTILES + 1];
+PAD_HF100(gendung_dminx, 0, 0, f, 1)
 extern int dminx;
 extern int dminy;
 extern int dmaxx;
@@ -103,8 +104,9 @@ extern MICROS dPiece_xy[MAXDUNX][MAXDUNY];
 extern MICROS dPiece_iso[MAXDUNX * MAXDUNY];
 PAD_100(gendung_dTransVal, 0, 0, 0, 2)
 extern LEVEL_ARRAY(char, dTransVal);
+PAD_HF100(gendung_dLight, 0, 0, 0, f)
 extern LEVEL_ARRAY(char, dLight);
-#if HELLFIRE != 101
+#ifndef HELLFIRE
 extern LEVEL_ARRAY(char, dSaveLight);
 #if VERSION == 100
 PAD_NAMES(gendung_dFlags, 0, 0, 0, d)
@@ -138,7 +140,7 @@ extern LEVEL_ARRAY(char, dSpecial);
 PAD_NAMES(gendung_themeCount, 0, 0, 0, 9)
 #endif
 extern int themeCount;
-#if HELLFIRE >= 101
+#ifdef HELLFIRE
 extern LEVEL_ARRAY(char, dSaveLight);
 extern LEVEL_ARRAY(char, dFlags);
 #endif
@@ -149,7 +151,7 @@ PAD_NAMES(gendung_themeLoc, 0, 0, 1, 2)
 PAD_NAMES(gendung_themeLoc, 0, 0, 1, b)
 #endif
 #endif
-#if HELLFIRE != 101
+#ifndef HELLFIRE
 extern THEME_LOC themeLoc[MAXTHEMES];
 #endif
 

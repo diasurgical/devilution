@@ -54,7 +54,7 @@ library for VC4.2) in `vc42lib/` and `vc50lib/`. Hellfire links a `hellfrui.dll`
 
 ## Byte-identical builds
 
-A release build (no `MAKE_BUILD`) of 1.09b, 1.09, 1.08, 1.07, 1.05, 1.04, 1.03, 1.00, Spawn 1.09b/1.09/1.08 or Hellfire 1.01 has retail's md5
+A release build (no `MAKE_BUILD`) of 1.09b, 1.09, 1.08, 1.07, 1.05, 1.04, 1.03, 1.00, Spawn 1.09b/1.09/1.08 or Hellfire 1.01/1.00 has retail's md5
 ([VERSIONS.md](VERSIONS.md#executables)) when it gets the original inputs:
 
 ```
@@ -78,7 +78,7 @@ What breaks it: the linker folds identical functions into one copy, and which co
 it sees, including unused ones it then drops. It sorts all candidates by size with the C runtime's `qsort`, which is
 not stable (hence `MSVCRT_DIR`), and keeps the first of each identical set. The unused functions at the end of
 `appfat.cpp` stand in for unknown unused code of the original; their count and sizes, different for Diablo, Spawn,
-1.05, 1.07, both 1.08 builds and Hellfire, pick the copies retail kept. Adding or removing any function, or changing one's size, can change the
+1.05, 1.07, both 1.08 builds and each Hellfire, pick the copies retail kept. Adding or removing any function, or changing one's size, can change the
 result: if the md5 stops matching after a change that shouldn't affect the code, suspect the folding first.
 
 ## Toolchains: riivaaja
@@ -178,7 +178,7 @@ layout in functions you didn't touch:
   compiled before, and source position (pasting a header in instead of including it changes code). So a function that
   differs only in registers may be right already: try it with different numbers of unused names before it, in the
   headers and between the file's globals, before changing it. `PAD_NAMES` (defs.h) declares such names, and
-  `PAD_100`, `PAD_102` (1.02 to 1.04), `PAD_103` and `PAD_104` (on top of it) ... `PAD_HF` do so for some builds only (the list is in defs.h). They
+  `PAD_100`, `PAD_102` (1.02 to 1.04), `PAD_103` and `PAD_104` (on top of it) ... `PAD_HF100` do so for some builds only (the list is in defs.h). They
   stand in for declarations that can't be recovered and add no code or data; they are filler, not evidence of what
   the headers held, and any change to the declarations before them can make them stale.
 - Files affect each other through the PCH and the PDB (`vc40.pdb`, `vc50.pdb`), so a partial rebuild can differ from a

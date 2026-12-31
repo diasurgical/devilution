@@ -4,7 +4,7 @@
  * Implementation of the character and main control panels
  */
 #include "all.h"
-PAD_100(control, 0, 0, 0, b) PAD_103(control, 0, 0, 1, 1) PAD_108(control, 0, 0, 0, 6)
+PAD_100(control, 0, 0, 0, b) PAD_103(control, 0, 0, 1, 1) PAD_108(control, 0, 0, 0, 6) PAD_HF100(control, 0, 0, 2, 1)
 
 /** unused */
 char sgszRegSig5[128] = "REGISTRATION_BLOCK";

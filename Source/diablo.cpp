@@ -203,7 +203,11 @@ static void diablo_parse_flags(char *args)
 			continue;
 		}
 		char mt[] = "Multitest";
+#if HELLFIRE >= 101
 		if (_strnicmp(mt, bt, strlen(mt)) == 0) { // BUGFIX: secound arg should be args
+#else
+		if (_strnicmp(mt, args, strlen(mt)) == 0) {
+#endif
 			UseMultiTest = TRUE;
 			args += strlen(mt);
 			continue;

@@ -4,7 +4,7 @@
  * Implementation of missile functionality.
  */
 #include "all.h"
-PAD_100(missiles, 0, 0, 0, 8) PAD_105(missiles, 0, 0, 3, b) PAD_HF(missiles, 0, 1, f, 7)
+PAD_100(missiles, 0, 0, 0, 8) PAD_105(missiles, 0, 0, 3, b) PAD_HF(missiles, 0, 1, f, 7) PAD_HF100(missiles, 0, 0, 9, 1)
 
 /** Maps from direction to X-offset. */
 int XDirAdd[8] = { 1, 0, -1, -1, -1, 0, 1, 1 };
@@ -601,7 +601,7 @@ void GetMissilePos(int i)
 	ChangeLightOff(missile[i]._mlid, lx - (dx << 3), ly - (dy << 3));
 }
 
-PAD_107(missiles_MoveMissilePos, 0, 0, 2, 7)
+PAD_107(missiles_MoveMissilePos, 0, 0, 2, 7) PAD_HF100(missiles_MoveMissilePos, 0, 0, 7, 0)
 #ifdef HELLFIRE
 static
 #endif
@@ -1020,7 +1020,7 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 					if (plr[pnum]._pIFlags & ISPL_ABSHALFTRAP)
 						dam >>= 1;
 				dam += (plr[pnum]._pIGetHit << 6);
-#if VERSION >= 105
+#if (defined(HELLFIRE) && HELLFIRE < 101) || VERSION >= 105
 				if (dam < 64)
 					dam = 64;
 #endif
@@ -1032,13 +1032,13 @@ BOOL PlayerMHit(int pnum, int m, int dist, int mind, int maxd, int mtype, BOOLEA
 					if (plr[pnum]._pIFlags & ISPL_ABSHALFTRAP)
 						dam >>= 1;
 				dam += plr[pnum]._pIGetHit;
-#if VERSION >= 105
+#if (defined(HELLFIRE) && HELLFIRE < 101) || VERSION >= 105
 				if (dam < 64)
 					dam = 64;
 #endif
 			}
 
-#if VERSION < 105
+#if (!defined(HELLFIRE) || HELLFIRE >= 101) && VERSION < 105
 			if (dam < 64)
 				dam = 64;
 #endif
@@ -1953,9 +1953,6 @@ void missiles_steal_pots(int mi, int sx, int sy, int dx, int dy, int midir, char
 							if (random_(205, 2) == 0)
 								continue;
 							switch (plr[pnum].SpdList[si]._iMiscId) {
-							case IMISC_FULLHEAL:
-								ii = ItemMiscIdIdx(IMISC_HEAL);
-								break;
 							case IMISC_HEAL:
 							case IMISC_MANA:
 								RemoveSpdBarItem(pnum, si);
@@ -1969,6 +1966,8 @@ void missiles_steal_pots(int mi, int sx, int sy, int dx, int dy, int midir, char
 								} else {
 									ii = ItemMiscIdIdx(IMISC_HEAL);
 								}
+								// BUGFIX: missing break, always gives IMISC_HEAL
+							case IMISC_FULLHEAL:
 								ii = ItemMiscIdIdx(IMISC_HEAL);
 								break;
 							case IMISC_FULLREJUV:
@@ -4043,6 +4042,17 @@ int Sentfire(int i, int sx, int sy)
 	return ex;
 }
 
+#if !defined(_DEBUG) && VERSION >= 109
+void TriggerBreak()
+{
+}
+#endif
+
+void MI_Dummy(int i)
+{
+	return;
+}
+
 #ifdef HELLFIRE
 void mi_hork_spawn(int i)
 {
@@ -4106,17 +4116,6 @@ void MI_Rune(int i)
 	PutMissile(i);
 }
 #endif
-
-#if !defined(_DEBUG) && VERSION >= 109
-void TriggerBreak()
-{
-}
-#endif
-
-void MI_Dummy(int i)
-{
-	return;
-}
 
 void MI_Golem(int i)
 {
@@ -5526,6 +5525,7 @@ void MI_Boom(int i)
 	PutMissile(i);
 }
 
+PAD_HF100(missiles_MI_Rhino, 0, 0, a, 3)
 void MI_Rhino(int i)
 {
 	int mix, miy, mix2, miy2, omx, omy, monst;

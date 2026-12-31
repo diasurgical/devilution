@@ -4,7 +4,7 @@
  * Implementation of functions for placing dead monsters.
  */
 #include "all.h"
-PAD_HF(dead, 0, 0, 1, 9)
+PAD_HF(dead, 0, 0, 1, 9) PAD_HF100(dead, 0, 0, 2, 0)
 
 /** unused, this was probably for blood boil/burn */
 int spurtndx ZERO;

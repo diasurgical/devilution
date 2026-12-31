@@ -47,7 +47,7 @@ SpellData spelldata[] = {
 #else
 	{ SPL_GOLEM,       100, STYPE_FIRE,      "Golem",              NULL,             -1,        -1, FALSE,     FALSE,           81, IS_CAST2, { MIS_GOLEM,         0,          0 },        6,       60,        16,        32,     18000,       1100 },
 #endif
-#ifndef HELLFIRE
+#if HELLFIRE < 101
 	{ SPL_BLODBOIL,      0, STYPE_LIGHTNING, "Blood Boil",         NULL,             -1,        -1, TRUE,      FALSE,            0, IS_CAST8, { 0,                 0,          0 },        0,        0,         0,         0,         0,          0 },
 #else
 	{ SPL_BLODBOIL,     15, STYPE_MAGIC,     "Rage",               "Rage",           -1,        -1, FALSE,     FALSE,            0, IS_CAST8, { MIS_BLODBOIL,      0,          0 },        1,        1,         0,         0,         0,          0 },

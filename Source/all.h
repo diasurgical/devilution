@@ -41,11 +41,13 @@ extern "C" {
 #include "error.h"
 #include "fault.h"
 #include "gamemenu.h"
+PAD_HF100(all_gendung, 0, 2, 4, 1)
 #include "gendung.h"
 #include "gmenu.h"
 #include "help.h"
 #include "init.h"
 #include "interfac.h"
+PAD_HF100(all_inv, 0, 0, 7, f)
 #include "inv.h"
 #include "itemdat.h"
 #include "items.h"
@@ -59,6 +61,7 @@ extern "C" {
 #include "player.h"
 #endif
 #ifndef PAD_MISSILES_LATE
+PAD_HF100(all_missiles, 0, 1, 0, 7)
 #include "missiles.h"
 #else
 PAD_NAMES(all_missiles, 0, 4, 0, 7)
@@ -84,6 +87,7 @@ PAD_NAMES(all_objdat, 0, 3, 2, 1)
 #ifdef PAD_MONSTER_LATE
 #include "monster.h"
 #endif
+PAD_HF100(all_objects, 0, 1, 3, 9)
 #include "objects.h"
 #include "pack.h"
 #include "palette.h"
@@ -93,6 +97,7 @@ PAD_NAMES(all_player, 0, 0, 5, 1)
 #endif
 #include "pfile.h"
 #ifndef PAD_MONSTER_LAST
+PAD_HF100(all_player, 0, 1, 6, 0)
 #include "player.h"
 #endif
 #include "plrmsg.h"

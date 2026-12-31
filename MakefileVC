@@ -294,12 +294,13 @@ endif
 # into the header (e_lfanew + 8; 1.05-1.09b, 1.00, 1.03, 1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
 # 1.09b 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, 1.07 1998-09-17 17:59:12, 1.05 1998-06-06 02:32:38, 1.08 2000-05-24 01:16:00, Spawn 1.08 01:17:28, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
 # 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.03 1997-04-02 00:12:37, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
-# directory, one second earlier in 1.00, the same time in 1.03 and 1.04 (tools/rsrc_stamp.py).
+# directory, one second earlier in 1.00, the same time in 1.03 and 1.04; LINK 5.00 does too, eight seconds earlier in Hellfire 1.00 (tools/rsrc_stamp.py).
 ifneq ($(PE_TIMESTAMP),)
 ifeq ($(HELLFIRE),101)
 STAMP = \213\301\303\064
 else ifeq ($(HELLFIRE),100)
 STAMP = \113\240\153\064
+RSRC_STAMP = 0x346ba043
 else ifneq ($(HELLFIRE),)
 else ifeq ($(VERSION)$(SPAWN),109b)
 STAMP = \000\254\005\073

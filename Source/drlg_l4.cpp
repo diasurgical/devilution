@@ -4,7 +4,7 @@
  * Implementation of the hell level generation algorithms.
  */
 #include "all.h"
-PAD_100(drlg_l4, 0, 0, 0, b) PAD_102(drlg_l4, 0, 0, 0, c) PAD_HF(drlg_l4, 0, 0, 0, 9)
+PAD_100(drlg_l4, 0, 0, 0, b) PAD_102(drlg_l4, 0, 0, 0, c) PAD_HF(drlg_l4, 0, 0, 0, 9) PAD_HF100(drlg_l4, 0, 0, 4, b)
 
 int diabquad1x;
 int diabquad2x;

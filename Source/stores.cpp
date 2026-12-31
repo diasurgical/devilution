@@ -4,7 +4,7 @@
  * Implementation of functionality for stores and towner dialogs.
  */
 #include "all.h"
-PAD_S100_104(stores, 0, 0, 1, b)
+PAD_S100_104(stores, 0, 0, 1, b) PAD_HF100(stores, 0, 0, 4, 0)
 
 extern int stextsel;
 

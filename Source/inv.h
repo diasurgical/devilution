@@ -59,7 +59,7 @@ BOOL DropItemBeforeTrig();
 
 extern int AP2x2Tbl[10];
 
-#if HELLFIRE >= 101
+#ifdef HELLFIRE
 extern THEME_LOC themeLoc[MAXTHEMES];
 #endif
 

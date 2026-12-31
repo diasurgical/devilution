@@ -48,6 +48,7 @@ PAD_102(items_stores, 0, 0, 0, f)
 #endif
 #ifdef HELLFIRE
 #include "../3rdParty/Storm/Source/storm.h"
+PAD_HF100(items, 0, 0, 2, 2)
 #endif
 
 #ifdef HELLFIRE
@@ -914,6 +915,12 @@ void CalcPlrItemVals(int p, BOOL Loadgfx)
 		plr[myplr]._pVitality = 0;
 	}
 
+#if defined(HELLFIRE) && HELLFIRE < 101
+	// Filler: `_pLevel * _pStrength` below is only loaded in this order when the function has used more compiler temps.
+	// What did so in the original is unknown, this leaves no code
+#define CALC_DAMAGE(n) d = plr[p]._pLevel * (plr[p]._pStrength + plr[p]._pDexterity) / 200;
+	PAD_Df(n, CALC_DAMAGE)
+#endif
 	if (plr[p]._pClass == PC_ROGUE) {
 		plr[p]._pDamageMod = plr[p]._pLevel * (plr[p]._pStrength + plr[p]._pDexterity) / 200;
 	}
@@ -1826,10 +1833,10 @@ void GetBookSpell(int i, int lvl)
 	if (lvl > 5)
 		lvl = 5;
 #endif
-	s = SPL_FIREBOLT;
 #ifdef HELLFIRE
 	bs = SPL_FIREBOLT;
 #endif
+	s = SPL_FIREBOLT;
 	while (rv > 0) {
 		if (spelldata[s].sBookLvl != -1 && lvl >= spelldata[s].sBookLvl) {
 			rv--;
@@ -1855,12 +1862,12 @@ void GetBookSpell(int i, int lvl)
 	item[i]._iIvalue += spelldata[bs].sBookCost;
 	if (spelldata[bs].sType == STYPE_FIRE)
 		item[i]._iCurs = ICURS_BOOK_RED;
-#ifdef HELLFIRE
+#if HELLFIRE >= 101
 	else
 #endif
 	    if (spelldata[bs].sType == STYPE_LIGHTNING)
 		item[i]._iCurs = ICURS_BOOK_BLUE;
-#ifdef HELLFIRE
+#if HELLFIRE >= 101
 	else
 #endif
 	    if (spelldata[bs].sType == STYPE_MAGIC)
@@ -4716,7 +4723,11 @@ void PrintItemDur(ItemStruct *x)
 	if (x->_itype == ITYPE_RING || x->_itype == ITYPE_AMULET)
 		AddPanelString("Not Identified", TRUE);
 	PrintItemMisc(x);
-#if VERSION < 107
+#if VERSION < 105 && HELLFIRE < 101
+	mag = x->_iMinMag;
+	str = x->_iMinStr;
+	dex = x->_iMinDex;
+#elif VERSION < 107
 	str = x->_iMinStr;
 	mag = x->_iMinMag;
 	dex = x->_iMinDex;
@@ -5496,7 +5507,7 @@ void SpawnWitch(int lvl)
 		}
 	}
 #elif defined(HELLFIRE)
-	for (i = 0; AllItemsList[i].iLoc != ILOC_INVALID; i++) {
+	for (i = 1; AllItemsList[i].iLoc != ILOC_INVALID; i++) {
 		if (AllItemsList[i].iMiscId == IMISC_BOOK
 		    && AllItemsList[i].iRnd != IDROP_NEVER
 		    && WitchItemOk(i)

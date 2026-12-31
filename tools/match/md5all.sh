@@ -2,12 +2,12 @@
 # md5all.sh OUTDIR [ID...]: build every byte-identical version from this tree and check its md5 against retail's.
 # Each build gets its own copy of the tree (OUTDIR/ID) and Wine prefix (OUTDIR/wine-ID, about 1 GB each), JOBS (4) at once.
 # The toolchains come from the environment, with MakefileVC's names (see "Byte-identical builds" in docs/MATCHING.md):
-#   VS6_DIR VC5_DIR VC42_DIR MSVCRT_DIR SDK_LIB_DIR SDK_INC_DIR PKWARE_LIB, and C2_DLL (VC6 SP3's, for 1.08)
+#   VS6_DIR VC5_DIR VC42_DIR MSVCRT_DIR SDK_LIB_DIR SDK_INC_DIR PKWARE_LIB, C2_DLL (VC6 SP3's, for 1.08) and VC50_DIR (VC5 RTM, for Hellfire 1.00)
 # Two runs' objects can be compared afterwards: tools/match/objcmp.py OUT_A/ID OUT_B/ID
 [ $# -gt 0 ] || { sed -n '2,7s/^# //p' "$0"; exit 2; }
-for v in VS6_DIR VC5_DIR VC42_DIR MSVCRT_DIR SDK_LIB_DIR SDK_INC_DIR PKWARE_LIB C2_DLL; do [ -e "${!v}" ] || { echo "$v is not set to an existing path"; exit 2; }; done
+for v in VS6_DIR VC5_DIR VC42_DIR MSVCRT_DIR SDK_LIB_DIR SDK_INC_DIR PKWARE_LIB C2_DLL VC50_DIR; do [ -e "${!v}" ] || { echo "$v is not set to an existing path"; exit 2; }; done
 repo=$(cd "$(dirname "$0")/../.." && pwd); mkdir -p "$1"; out=$(cd "$1" && pwd); shift
-crt=MSVCRT_DIR=$MSVCRT_DIR lib=SDK_LIB_DIR=$SDK_LIB_DIR inc=SDK_INC_DIR=$SDK_INC_DIR c2=C2_DLL=$C2_DLL
+crt=MSVCRT_DIR=$MSVCRT_DIR lib=SDK_LIB_DIR=$SDK_LIB_DIR inc=SDK_INC_DIR=$SDK_INC_DIR c2=C2_DLL=$C2_DLL rtm=VC50_DIR=$VC50_DIR
 one() {
 	id=$1 want=$2; shift 2
 	mkdir -p "$out/$id"
@@ -28,7 +28,7 @@ fail=0 pids=()
 while read -r id md5 vars; do
 	[ $# = 0 ] || [[ " $* " = *" $id "* ]] || continue
 	while [ "$(jobs -rp | wc -l)" -ge "${JOBS:-4}" ]; do wait -n; done
-	args=(); for v in $vars; do case $v in crt | lib | inc | c2) args+=("${!v}");; *) args+=("$v");; esac; done
+	args=(); for v in $vars; do case $v in crt | lib | inc | c2 | rtm) args+=("${!v}");; *) args+=("$v");; esac; done
 	one "$id" "$md5" "${args[@]}" &
 	pids+=($!)
 done < <(cat <<'EOF'
@@ -43,6 +43,7 @@ done < <(cat <<'EOF'
 spawn-1.08 fb0ed4bf843cc73dcc841d4e8ed3c6aa SPAWN=1 VERSION=108 crt lib c2
 spawn-1.09 922e23864c4659856bb146a8fb6ae50d SPAWN=1 VERSION=109 crt lib inc
 spawn-1.09b 93f09fb1f796d8370fde4d9665e70b74 SPAWN=1 crt lib
+hellfire-1.00 1448558ef7570387a477c7c7c3691c29 HELLFIRE=100 crt inc rtm
 hellfire-1.01 2c013cbaaf6c7f65171aa5124bec4c50 HELLFIRE=1 crt inc
 EOF
 )

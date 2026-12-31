@@ -496,8 +496,10 @@ const UItemStruct UniqueItemList[] = {
 	{  "Veil of Steel",           UITYPE_STEELVEIL,    1,       6,   63800, IPL_ALLRES,         50,       50, IPL_LIGHT_CURSE,      2,        2, IPL_ACP,             60,       60, IPL_MANA_CURSE,      30,       30, IPL_STR,             15,        15, IPL_VIT,              15,        15 },
 	{  "Arkaine's Valor",         UITYPE_ARMOFVAL,     1,       4,   42000, IPL_SETAC,          25,       25, IPL_VIT,             10,       10, IPL_GETHIT,           3,        3, IPL_FASTRECOVER,      3,        3, IPL_TOHIT,            0,         0, IPL_TOHIT,             0,         0 },
 	{  "Griswold's Edge",         UITYPE_GRISWOLD,     1,       6,   42000, IPL_FIREDAM,         1,       10, IPL_TOHIT,           25,       25, IPL_FASTATTACK,       2,        2, IPL_KNOCKBACK,        0,        0, IPL_MANA,            20,        20, IPL_LIFE_CURSE,       20,        20 },
-#ifdef HELLFIRE
+#if HELLFIRE >= 101
 	{  "Bovine Plate",            UITYPE_BOVINE,       1,       6,     400, IPL_SETAC,         150,      150, IPL_INDESTRUCTIBLE,   0,        0, IPL_LIGHT,            5,        5, IPL_ALLRES,          30,       30, IPL_MANA_CURSE,      50,        50, IPL_SPLLVLADD,        -2,        -2 },
+#elif defined(HELLFIRE)
+	{  "Bovine Plate",            UITYPE_BOVINE,       1,       6,     400, IPL_SETAC,         150,      150, IPL_INDESTRUCTIBLE,   0,        0, IPL_LIGHT,            5,        5, IPL_ALLRES,          30,       30, IPL_GETHIT,           5,         5, IPL_SPLLVLADD,        -1,        -1 },
 #else
 	{  "Lightforge",              UITYPE_MACE,         1,       6,   26675, IPL_LIGHT,           4,        4, IPL_DAMP,           150,      150, IPL_TOHIT,           25,       25, IPL_FIREDAM,         10,       20, IPL_INDESTRUCTIBLE,   0,         0, IPL_ATTRIBS,           8,         8 },
 #endif

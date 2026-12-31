@@ -1502,8 +1502,12 @@ typedef enum _sfx_id {
 
 #if HELLFIRE >= 101
 // The Bard has the voice of the Rogue
+#define PS_BARD1 PS_ROGUE1
 #define PS_BARD8 PS_ROGUE8
 #define PS_BARD9 PS_ROGUE9
+#define PS_BARD10 PS_ROGUE10
+#define PS_BARD11 PS_ROGUE11
+#define PS_BARD12 PS_ROGUE12
 #define PS_BARD13 PS_ROGUE13
 #define PS_BARD14 PS_ROGUE14
 #define PS_BARD24 PS_ROGUE24
@@ -1513,6 +1517,9 @@ typedef enum _sfx_id {
 #define PS_BARD35 PS_ROGUE35
 #define PS_BARD43 PS_ROGUE43
 #define PS_BARD46 PS_ROGUE46
+#define PS_BARD54 PS_ROGUE54
+#define PS_BARD55 PS_ROGUE55
+#define PS_BARD56 PS_ROGUE56
 #define PS_BARD61 PS_ROGUE61
 #define PS_BARD62 PS_ROGUE62
 #define PS_BARD68 PS_ROGUE68

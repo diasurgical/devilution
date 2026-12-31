@@ -900,7 +900,7 @@ BOOL GoldAutoPlace(int pnum)
 		if (plr[pnum].InvList[i]._itype == ITYPE_GOLD) {
 			int gold = plr[pnum].InvList[i]._ivalue + plr[pnum].HoldItem._ivalue;
 #ifdef HELLFIRE
-			if (gold <= MaxGold) {
+			if (plr[pnum].HoldItem._ivalue + plr[pnum].InvList[i]._ivalue <= MaxGold) {
 #else
 			if (plr[pnum].HoldItem._ivalue + plr[pnum].InvList[i]._ivalue <= GOLD_MAX_LIMIT) {
 #endif
@@ -1055,7 +1055,7 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 	return h._iCurs + CURSOR_FIRSTITEM;
 }
 
-PAD_100(inv_CheckInvPaste, 0, 0, 9, 7) PAD_HF(inv_CheckInvPaste, 0, 0, 8, 0)
+PAD_100(inv_CheckInvPaste, 0, 0, 9, 7) PAD_HF(inv_CheckInvPaste, 0, 0, 8, 0) PAD_HF100(inv_CheckInvPaste, 0, 1, 0, 0)
 void CheckInvPaste(int pnum, int mx, int my)
 {
 #if VERSION == 100
@@ -1257,7 +1257,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 				}
 			} else {
 				if ((plr[pnum].InvBody[INVLOC_HAND_RIGHT]._itype == ITYPE_NONE || plr[pnum].InvBody[INVLOC_HAND_RIGHT]._iClass != plr[pnum].HoldItem._iClass)
-#ifdef HELLFIRE
+#if HELLFIRE >= 101
 				    || (plr[pnum]._pClass == PC_BARD && plr[pnum].InvBody[INVLOC_HAND_RIGHT]._iClass == ICLASS_WEAPON && plr[pnum].HoldItem._iClass == ICLASS_WEAPON)
 #endif
 				) {
@@ -1298,7 +1298,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 				}
 			} else {
 				if ((plr[pnum].InvBody[INVLOC_HAND_LEFT]._itype != ITYPE_NONE && plr[pnum].InvBody[INVLOC_HAND_LEFT]._iClass == plr[pnum].HoldItem._iClass)
-#ifdef HELLFIRE
+#if HELLFIRE >= 101
 				    && !(plr[pnum]._pClass == PC_BARD && plr[pnum].InvBody[INVLOC_HAND_LEFT]._iClass == ICLASS_WEAPON && plr[pnum].HoldItem._iClass == ICLASS_WEAPON)
 #endif
 				) {

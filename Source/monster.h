@@ -39,6 +39,10 @@ PAD_NAMES(monster_nummtypes, 0, 0, 1, 7)
 #endif
 #endif
 extern int nummtypes;
+#if defined(HELLFIRE) && HELLFIRE < 101
+extern int offset_x[8];
+extern int offset_y[8];
+#endif
 
 void InitLevelMonsters();
 void GetLevelMTypes();

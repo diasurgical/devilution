@@ -4,7 +4,7 @@
  * Implementation of object functionality, interaction, spawning, loading, etc.
  */
 #include "all.h"
-PAD_100(objects, 0, 0, 0, c) PAD_HF(objects, 0, 0, e, 7)
+PAD_100(objects, 0, 0, 0, c) PAD_HF(objects, 0, 0, e, 7) PAD_HF100(objects, 0, 0, 0, 1)
 
 #if !defined(HELLFIRE) && VERSION < 105
 static int numobjfiles = 0;
@@ -188,7 +188,11 @@ BYTE shrineavail[NUM_SHRINETYPE] = {
 	SHRINETYPE_ANY,    // SHRINE_SPARKLING
 	SHRINETYPE_ANY,    // SHRINE_TOWN
 	SHRINETYPE_ANY,    // SHRINE_SHIMMERING
+#if HELLFIRE >= 101
 	SHRINETYPE_SINGLE, // SHRINE_SOLAR
+#else
+	SHRINETYPE_ANY,    // SHRINE_SOLAR
+#endif
 	SHRINETYPE_ANY,    // SHRINE_MURPHYS
 #endif
 };
