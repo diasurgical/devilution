@@ -41,6 +41,7 @@ done < <(cat <<'EOF'
 1.08 8c5859e70e16849512c84af3d76e26ee VERSION=108 crt lib c2
 1.09 0d1a2b10f8b7fc1a388109bd8abf05d1 VERSION=109 crt lib inc
 1.09b da62d5cd8bd71a0b66e6d4ef7a111233 crt lib
+spawn-1.00 decfee78d88ad4b00193a646d15e81db SPAWN=1 VERSION=100 crt
 spawn-1.08 fb0ed4bf843cc73dcc841d4e8ed3c6aa SPAWN=1 VERSION=108 crt lib c2
 spawn-1.09 922e23864c4659856bb146a8fb6ae50d SPAWN=1 VERSION=109 crt lib inc
 spawn-1.09b 93f09fb1f796d8370fde4d9665e70b74 SPAWN=1 crt lib

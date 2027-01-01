@@ -322,9 +322,19 @@ void NextDebugMonster()
 
 #if !defined(HELLFIRE) && VERSION < 105
 #define REFS10(x) x x x x x x x x x x
-/** unused, stands in for the functions the linker dropped: their addresses (1.00: 220, 1.02: 212, 1.03 and 1.04: 211) still count in the size of .reloc */
+/** unused, stands in for the functions the linker dropped: their addresses (1.00: 220, its Spawn: 47, 1.02: 212, 1.03 and 1.04: 211) still count in the size of .reloc */
 void unused_debug_7()
 {
+#ifdef SPAWN
+	REFS10(unused_debug_1 = GetRndSeed(); unused_debug_1 = GetRndSeed(); unused_debug_1 = GetRndSeed(); unused_debug_1 = GetRndSeed();)
+	unused_debug_1 = GetRndSeed();
+	unused_debug_1 = GetRndSeed();
+	unused_debug_1 = GetRndSeed();
+	unused_debug_1 = GetRndSeed();
+	unused_debug_1 = GetRndSeed();
+	unused_debug_1 = GetRndSeed();
+	unused_debug_1 = GetRndSeed();
+#else
 	REFS10(REFS10(unused_debug_1 = GetRndSeed(); unused_debug_1 = GetRndSeed();))
 #if VERSION == 100
 	REFS10(unused_debug_1 = GetRndSeed(); unused_debug_1 = GetRndSeed();)
@@ -333,6 +343,7 @@ void unused_debug_7()
 	unused_debug_1 = GetRndSeed();
 #if VERSION == 102
 	unused_debug_1 = GetRndSeed();
+#endif
 #endif
 #endif
 }

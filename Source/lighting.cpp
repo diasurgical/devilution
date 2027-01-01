@@ -4,7 +4,7 @@
  * Implementation of light and vision.
  */
 #include "all.h"
-PAD_100(lighting, 0, 0, 1, 4)
+PAD_100(lighting, 0, 0, 1, 4) PAD_S100_ONLY(lighting_s100, 0, 0, 3, f)
 
 /** unused */
 int lighting_unused = 0;
@@ -480,7 +480,8 @@ BYTE LightLvls[16][128];
 BYTE Dist[64][16][16];
 BYTE *pLightTbl;
 
-PAD_100(lighting_RotateRadius, 0, 0, 6, 2) PAD_102(lighting_RotateRadius, 0, 0, 0, a)
+PAD_100(lighting_RotateRadius, 0, 0, 6, 2) PAD_S100_ONLY(lighting_RotateRadius_s100, 0, 1, a, 1)
+PAD_102(lighting_RotateRadius, 0, 0, 0, a)
 void RotateRadius(int &x, int &y, int &dx, int &dy, int &lx, int &ly, int &bx, int &by)
 {
 	int swap;

@@ -4,6 +4,7 @@
  * Implementation of the theme room placing algorithms.
  */
 #include "all.h"
+PAD_S100_ONLY(themes, 0, 0, 3, 7)
 
 /** Specifies the set of special theme IDs from which one will be selected at random. */
 int ThemeGood[4] = { THEME_GOATSHRINE, THEME_SHRINE, THEME_SKELROOM, THEME_LIBRARY };
@@ -181,6 +182,7 @@ BOOL TFit_SkelRoom(int t)
 	return FALSE;
 }
 
+PAD_S100_ONLY(themes_TFit_GoatShrine, 0, 0, 3, 6)
 BOOL TFit_GoatShrine(int t)
 {
 	int i;
@@ -501,7 +503,7 @@ void HoldThemeRooms()
 	}
 }
 
-PAD_S100_104(themes_PlaceThemeMonsts, 0, 0, 0, f)
+PAD_S100_ONLY(themes_PlaceThemeMonsts_s100, 0, 0, 1, 1) PAD_S100_104(themes_PlaceThemeMonsts, 0, 0, 0, f)
 /**
  * PlaceThemeMonsts places theme monsters with the specified frequency.
  *
@@ -829,6 +831,7 @@ void Theme_BloodFountain(int t)
 	PlaceThemeMonsts(t, monstrnd[leveltype - 1]);
 }
 
+PAD_S100_ONLY(themes_Theme_Decap, 0, 0, 1, d)
 /**
  * Theme_Decap initializes the decapitated theme.
  *

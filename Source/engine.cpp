@@ -12,7 +12,7 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_100(engine, 0, 0, 0, 5) PAD_102_ONLY(engine_102, 0, 0, 0, f)
+PAD_100(engine, 0, 0, 0, 5) PAD_S100_ONLY(engine_s100, 0, 0, 1, 6) PAD_102_ONLY(engine_102, 0, 0, 0, f)
 
 /** unused */
 char sgszRegSig1[128] = "REGISTRATION_BLOCK";
@@ -80,7 +80,7 @@ __FINLINE int CelGetFrameSize(BYTE *pCelBuff, int nCel)
 	return SwapLE32(pFrameTable[nCel + 1]) - SwapLE32(pFrameTable[nCel]);
 }
 
-PAD_100_102(engine_CelBlit, 0, 0, 1, a)
+PAD_100_102(engine_CelBlit, 0, 0, 1, a) PAD_S100_ONLY(engine_CelBlit_s100, 0, 0, 0, 7)
 /**
  * @brief Blit CEL sprite to the given buffer
  * @param pDecodeTo The output buffer
@@ -267,7 +267,7 @@ void CelBlitFrame(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth)
 	CelBlit(pBuff, pRLEBytes, nDataSize, nWidth);
 }
 
-PAD_100(engine_CelClippedDraw, 0, 0, 0, 3)
+PAD_100(engine_CelClippedDraw, 0, 0, 0, 3) PAD_S100_ONLY(engine_CelClippedDraw_s100, 0, 0, 4, a)
 /**
  * @brief Same as CelDraw but with the option to skip parts of the top and bottom of the sprite
  * @param sx Back buffer coordinate
@@ -882,6 +882,7 @@ void CelClippedBlitLightTrans(BYTE *pBuff, BYTE *pCelBuff, int nCel, int nWidth,
 		CelBlit(pBuff, pRLEBytes, nDataSize, nWidth);
 }
 
+PAD_S100_ONLY(engine_CelDrawLightRed, 0, 0, 6, f)
 /**
  * @brief Blit CEL sprite, and apply lighting, to the back buffer at the given coordinates, translated to a red hue
  * @param sx Back buffer coordinate
@@ -1874,8 +1875,8 @@ void CelDrawLightRedSafe(int sx, int sy, BYTE *pCelBuff, int nCel, int nWidth, i
 #endif
 }
 
-PAD_100(engine_CelBlitWidth, 0, 0, 0, d) PAD_102(engine_CelBlitWidth, 0, 0, 3, 5)
-PAD_103(engine_CelBlitWidth_103, 0, 0, 2, c)
+PAD_100(engine_CelBlitWidth, 0, 0, 0, d) PAD_S100_ONLY(engine_CelBlitWidth_s100, 0, 0, 3, 2)
+PAD_102(engine_CelBlitWidth, 0, 0, 3, 5) PAD_103(engine_CelBlitWidth_103, 0, 0, 2, c)
 /**
  * @brief Blit to a buffer at given coordinates
  * @param pBuff Target buffer
@@ -2431,7 +2432,8 @@ void engine_draw_pixel(int sx, int sy)
 /** Macro used in DrawLine() */
 #define GG_ABSOLUTE(I, J, K) (((I) - (J)) * ((K) = (((I) - (J)) < 0 ? -1 : 1)))
 
-PAD_100(engine_DrawLine, 0, 1, 1, 9) PAD_102_ONLY(engine_DrawLine_102, 0, 0, 0, e) PAD_102(engine_DrawLine, 0, 0, 7, 2)
+PAD_100(engine_DrawLine, 0, 1, 1, 9) PAD_S100_ONLY(engine_DrawLine_s100, 0, 0, 1, 3)
+PAD_102_ONLY(engine_DrawLine_102, 0, 0, 0, e) PAD_102(engine_DrawLine, 0, 0, 7, 2)
 PAD_103(engine_DrawLine_103, 0, 0, 0, 6)
 /**
  * Symmetric Double Step Line Algorithm
@@ -2638,7 +2640,8 @@ void DrawLine(int x0, int y0, int x1, int y1, BYTE col)
 	}
 }
 
-PAD_100(engine_DiabloAllocPtr, 0, 0, 0, 8) PAD_102(engine_DiabloAllocPtr, 0, 0, 2, 8)
+PAD_100(engine_DiabloAllocPtr, 0, 0, 0, 8) PAD_S100_ONLY(engine_GetDirection, 0, 0, b, b)
+PAD_102(engine_DiabloAllocPtr, 0, 0, 2, 8)
 /**
  * @brief Calculate the best fit direction between two points
  * @param x1 Tile coordinate
@@ -3759,7 +3762,7 @@ static void Cl2BlitOutlineSafe(BYTE *pDecodeTo, BYTE *pRLEBytes, int nDataSize, 
 #endif
 }
 
-PAD_102_ONLY(engine_Cl2BlitLightSafe, 0, 0, 1, 1)
+PAD_S100_ONLY(engine_Cl2BlitLightSafe_s100, 0, 0, 0, 1) PAD_102_ONLY(engine_Cl2BlitLightSafe, 0, 0, 1, 1)
 /**
  * @brief Same as Cl2BlitLight but checks for drawing outside the buffer
  * @param pDecodeTo The output buffer

@@ -157,6 +157,7 @@ static void scrollrt_draw_cursor_back_buffer()
 	sgdwCursWdt = 0;
 }
 
+PAD_S100_ONLY(scrollrt_scrollrt_draw_cursor_item_s100, 0, 0, 1, 8)
 PAD_S100_104(scrollrt_scrollrt_draw_cursor_item, 0, 0, 1, 7)
 PAD_102_ONLY(scrollrt_scrollrt_draw_cursor_item_102, 0, 0, c, 4)
 /**
@@ -336,7 +337,7 @@ void DrawMissile(int x, int y, int sx, int sy, int CelSkip, int CelCap, BOOL pre
 	}
 }
 
-PAD_103(scrollrt_DrawClippedMissile, 0, 0, 1, e)
+PAD_S100_ONLY(scrollrt_DrawClippedMissile_s100, 0, 0, 7, 7) PAD_103(scrollrt_DrawClippedMissile, 0, 0, 1, e)
 /**
  * @brief Render a missile sprite, check for overdraw on lower screen
  * @param x dPiece coordinate
@@ -641,7 +642,7 @@ static void DrawPlayer(int pnum, int x, int y, int px, int py, BYTE *pCelBuff, i
 	}
 }
 
-PAD_100(scrollrt_DrawClippedPlayer, 0, 0, 0, 4)
+PAD_100(scrollrt_DrawClippedPlayer, 0, 0, 0, 4) PAD_S100_ONLY(scrollrt_DrawClippedPlayer_s100, 0, 0, 0, 5)
 /**
  * @brief Render a monster sprite, check for overdraw on lower screen
  * @param pnum Player id
@@ -1500,6 +1501,7 @@ static void scrollrt_draw_clipped_e_flag_2(BYTE *pBuff, int x, int y, int row, i
 	gnPieceNum = lpi_old;
 }
 
+PAD_S100_ONLY(scrollrt_scrollrt_draw_clipped_dungeon_2_s100, 0, 0, 8, c)
 PAD_103(scrollrt_scrollrt_draw_clipped_dungeon_2, 0, 0, 7, 0)
 /**
  * This variant checks for of screen element on the lower screen

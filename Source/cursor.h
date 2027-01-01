@@ -13,6 +13,9 @@
 #define pcurstemp g_pcurstemp
 #define pcurs sgPcurs
 
+#ifdef PAD_S100_OBJECTS
+PAD_NAMES(cursor_cursW_s100, 0, 0, 0, 4)
+#endif
 extern int cursW;
 extern int cursH;
 extern int pcursmonst;
@@ -20,13 +23,22 @@ PAD_100(cursor_icursW28, 0, 0, 1, d)
 extern int icursW28;
 PAD_100(cursor_icursH28, 0, 0, 0, 3)
 extern int icursH28;
+#ifdef PAD_S100_INV
+PAD_NAMES(cursor_pCursCels_s100, 0, 0, 0, 4)
+#endif
 extern BYTE *pCursCels;
 #ifdef HELLFIRE
 extern BYTE *pCursCels2;
 #endif
 extern int icursH;
 extern char pcursinvitem;
+#ifdef PAD_S100_INV
+PAD_NAMES(cursor_icursW_s100, 0, 0, 1, c)
+#endif
 extern int icursW;
+#ifdef PAD_S100_INV
+PAD_NAMES(cursor_pcursitem_s100, 0, 0, 0, 7)
+#endif
 extern char pcursitem;
 extern char pcursobj;
 extern char pcursplr;

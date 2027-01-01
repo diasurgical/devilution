@@ -290,7 +290,7 @@ void snd_play_snd(TSnd *pSnd, int lVolume, int lPan)
 	pSnd->start_tc = tc;
 }
 
-PAD_100(sound_sound_CreateSoundBuffer, 0, 0, 0, 4)
+PAD_100(sound_sound_CreateSoundBuffer, 0, 0, 0, 4) PAD_S100_ONLY(sound_sound_CreateSoundBuffer_s100, 0, 0, 1, 3)
 static void sound_CreateSoundBuffer(TSnd *sound_file)
 {
 	DSBUFFERDESC DSB;

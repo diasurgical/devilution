@@ -4,7 +4,7 @@
  * Implementation of the in-game map overlay.
  */
 #include "all.h"
-PAD_100(automap, 0, 0, 0, 1) PAD_HF(automap, 0, 0, 7, 4)
+PAD_100(automap, 0, 0, 0, 1) PAD_S100_ONLY(automap_s100, 0, 0, 2, 6) PAD_HF(automap, 0, 0, 7, 4)
 
 /**
  * Maps from tile_id to automap type.
@@ -213,6 +213,7 @@ void AutomapZoomIn()
 	}
 }
 
+PAD_S100_ONLY(automap_AutomapZoomOut, 0, 0, 4, 3)
 /**
  * @brief Decreases the zoom level of the automap.
  */
@@ -495,7 +496,7 @@ static void SearchAutomapItem()
 }
 #endif
 
-PAD_S100_104(automap_DrawAutomapPlr, 0, 0, 0, 3)
+PAD_S100_ONLY(automap_DrawAutomapPlr_s100, 0, 0, 0, f) PAD_S100_104(automap_DrawAutomapPlr, 0, 0, 0, 3)
 /**
  * @brief Renders an arrow on the automap, centered on and facing the direction of the player.
  */

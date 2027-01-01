@@ -265,16 +265,10 @@ jobs:
           name: compare_full-${{ matrix.id }}
           path: compare_full.asm
 
-      # Once every function matches, the release build is compared with the
-      # retail executable byte for byte, linked with the retail libraries and
-      # timestamp. It builds from a clean export: the PDB build's objects are in
-      # the checkout.
-      - name: Check for a complete match
-        id: complete
-        run: echo "match=$(jq '.functions == .total and .lines == 0' result/${{ matrix.id }}.json)" >> "$GITHUB_OUTPUT"
-
+      # The release build is compared with the retail executable byte for byte,
+      # linked with the retail libraries and timestamp. It builds from a clean
+      # export: the PDB build's objects are in the checkout.
       - name: Build release
-        if: steps.complete.outputs.match == 'true'
         run: |
           mkdir release
           git archive HEAD | tar -x -C release
@@ -286,7 +280,6 @@ jobs:
 
       # The executable stays here: a match is the retail executable.
       - name: Compare with retail
-        if: steps.complete.outputs.match == 'true'
         run: |
           out=result/byte-exact-${{ matrix.id }}.json
           if cmp -s release/Diablo.exe "$BUNDLE/golden/retail/${{ matrix.orig }}"; then
@@ -304,7 +297,6 @@ jobs:
           path: result/
 
       - name: Fail unless byte-exact
-        if: steps.complete.outputs.match == 'true'
         run: |
           grep -q '"byte_exact": true' result/byte-exact-${{ matrix.id }}.json
 

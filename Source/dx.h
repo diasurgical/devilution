@@ -9,6 +9,9 @@
 extern IDirectDraw *lpDD;
 extern IDirectDrawPalette *lpDDPal;
 PAD_100(dx_gpBuffer, 0, 0, 0, 3)
+#ifdef PAD_S100_INV
+PAD_NAMES(dx_gpBuffer_s100, 0, 0, 0, a)
+#endif
 extern BYTE *gpBuffer;
 extern IDirectDrawSurface *lpDDSBackBuf;
 extern IDirectDrawSurface *lpDDSPrimary;

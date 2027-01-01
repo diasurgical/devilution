@@ -7,7 +7,7 @@
 int zzinv_pre_0(int); int zzinv_pre_1(int); int zzinv_pre_2(int); int zzinv_pre_3(int); int zzinv_pre_4(int); int zzinv_pre_5(int); int zzinv_pre_6(int); int zzinv_pre_7(int); int zzinv_pre_8(int); int zzinv_pre_9(int); int zzinv_pre_a(int); int zzinv_pre_b(int); int zzinv_pre_c(int); int zzinv_pre_d(int); int zzinv_pre_e(int); int zzinv_pre_f(int); int zzinv_pre_10(int); int zzinv_pre_11(int); int zzinv_pre_12(int); int zzinv_pre_13(int); int zzinv_pre_14(int); int zzinv_pre_15(int); int zzinv_pre_16(int); int zzinv_pre_17(int); int zzinv_pre_18(int); int zzinv_pre_19(int); int zzinv_pre_1a(int); int zzinv_pre_1b(int); int zzinv_pre_1c(int); int zzinv_pre_1d(int); int zzinv_pre_1e(int); int zzinv_pre_1f(int); int zzinv_pre_20(int); int zzinv_pre_21(int); int zzinv_pre_22(int); int zzinv_pre_23(int); int zzinv_pre_24(int); int zzinv_pre_25(int); int zzinv_pre_26(int); int zzinv_pre_27(int); int zzinv_pre_28(int); int zzinv_pre_29(int); int zzinv_pre_2a(int); int zzinv_pre_2b(int); int zzinv_pre_2c(int); int zzinv_pre_2d(int); int zzinv_pre_2e(int); int zzinv_pre_2f(int); int zzinv_pre_30(int); int zzinv_pre_31(int); int zzinv_pre_32(int); int zzinv_pre_33(int); int zzinv_pre_34(int); int zzinv_pre_35(int);
 #endif
 #include "all.h"
-PAD_100(inv, 0, 0, 0, b)
+PAD_100(inv, 0, 0, 0, b) PAD_S100_ONLY(inv_s100, 0, 0, 2, 6)
 
 /** Specifies the starting inventory slots for placement of 2x2 items. */
 int AP2x2Tbl[10] = { 8, 28, 6, 26, 4, 24, 2, 22, 0, 20 };
@@ -209,7 +209,7 @@ void InvDrawSlotBack(int X, int Y, int W, int H)
 #endif
 }
 
-PAD_102(inv_DrawInv, 0, 0, 0, 8)
+PAD_S100_ONLY(inv_DrawInv_s100, 0, 1, c, 7) PAD_102(inv_DrawInv, 0, 0, 0, 8)
 /**
  * @brief Render the inventory panel to the back buffer
  */
@@ -220,6 +220,9 @@ void DrawInv()
 	int frame, frame_width, color, screen_x, screen_y;
 	BYTE *pBuff;
 	BOOL invtest[NUM_INV_GRID_ELEM];
+#if VERSION == 100 && defined(SPAWN)
+	int unused1, unused2, unused3;
+#endif
 
 	assert(gpBuffer);
 	CelDraw(RIGHT_PANEL_X, 351 + SCREEN_Y, pInvCels, 1, 320);
@@ -888,7 +891,7 @@ BOOL SpecialAutoPlace(int pnum, int ii, int sx, int sy, BOOL saveflag)
 	return done;
 }
 
-PAD_102(inv_GoldAutoPlace, 0, 0, 0, 6)
+PAD_S100_ONLY(inv_GoldAutoPlace_s100, 0, 0, 3, 8) PAD_102(inv_GoldAutoPlace, 0, 0, 0, 6)
 BOOL GoldAutoPlace(int pnum)
 {
 	int unused, ii, unused2; // the original has three more locals
@@ -1058,16 +1061,22 @@ int SwapItem(ItemStruct *a, ItemStruct *b)
 PAD_100(inv_CheckInvPaste, 0, 0, 9, 7) PAD_HF(inv_CheckInvPaste, 0, 0, 8, 0) PAD_HF100(inv_CheckInvPaste, 0, 1, 0, 0)
 void CheckInvPaste(int pnum, int mx, int my)
 {
-#if VERSION == 100
+#if VERSION == 100 && defined(SPAWN)
+	int x, iv, r, unused;
+	BOOL done;
+	int gt, xx, it, yy, sx, sy, cn, y, j, il, ig, i, ii;
+	BOOL done2h;
+#elif VERSION == 100
 	int r, j, ii, y, sx, x, i, sy;
 	BOOL done;
 	int xx, yy;
 	BOOL done2h;
+	int il, cn, it, iv, ig, gt;
 #else
 	int y, j, r, x, sx, sy, i, xx, yy, ii;
 	BOOL done, done2h;
-#endif
 	int il, cn, it, iv, ig, gt;
+#endif
 	ItemStruct tempitem;
 
 	SetICursor(plr[pnum].HoldItem._iCurs + CURSOR_FIRSTITEM);
@@ -1536,7 +1545,7 @@ void CheckInvPaste(int pnum, int mx, int my)
 	}
 }
 
-PAD_102(inv_CheckInvSwap, 0, 0, 1, d)
+PAD_S100_ONLY(inv_CheckInvSwap_s100, 0, 0, 3, 0) PAD_102(inv_CheckInvSwap, 0, 0, 1, d)
 #if VERSION >= 102
 void CheckInvSwap(int pnum, BYTE bLoc, int idx, WORD wCI, int seed, BOOL bId)
 #else
@@ -1754,6 +1763,7 @@ void inv_update_rem_item(int pnum, BYTE iv)
 	}
 }
 
+PAD_S100_ONLY(inv_RemoveInvItem, 0, 0, a, 6)
 void RemoveInvItem(int pnum, int iv)
 {
 	int i, j;
@@ -2375,7 +2385,7 @@ void AutoGetItem(int pnum, int ii)
 	}
 }
 
-PAD_102(inv_FindGetItem, 0, 0, 1, 7)
+PAD_S100_ONLY(inv_FindGetItem_s100, 0, 0, 1, 8) PAD_102(inv_FindGetItem, 0, 0, 1, 7)
 int FindGetItem(int idx, WORD ci, int iseed)
 {
 	int i, ii;
@@ -2856,6 +2866,7 @@ char CheckInvHLight()
 	return rv;
 }
 
+PAD_S100_ONLY(inv_RemoveScroll, 0, 0, 0, 6)
 void RemoveScroll(int pnum)
 {
 	int i;

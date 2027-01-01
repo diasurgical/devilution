@@ -47,20 +47,12 @@ static void mpqapi_xor_buf(char *pbData)
 	mask = 0xF0761AB;
 	pbCurrentData = pbData;
 
-#if VERSION < 105
 	i = 8;
 	while (i--) {
 		*pbCurrentData ^= mask;
 		pbCurrentData++;
 		mask = _rotl(mask, 1);
 	}
-#else
-	for (i = 0; i < 8; i++) {
-		*pbCurrentData ^= mask;
-		pbCurrentData++;
-		mask = _rotl(mask, 1);
-	}
-#endif
 }
 
 PAD_103(mpqapi_mpqapi_reg_load_modification_time, 0, 1, d, c)

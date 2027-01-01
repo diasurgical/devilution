@@ -167,13 +167,13 @@ diff -u orig.asm compare.asm
 directory for changes. Versions before 1.08 need the exe padded first (see [MATCHING.md](MATCHING.md#ci)).
 
 CI builds every version and posts a score per version on every push to this repository.
-[MATCHING.md](MATCHING.md) explains the whole setup, what to watch out for and what is left;
+[MATCHING.md](MATCHING.md) explains the whole setup and how to change the code without breaking a build;
 [VERSIONS.md](VERSIONS.md) has the facts about each version.
 
 ## What gets accepted
 
-- Changes that make the compiled output closer to a retail binary, measured, without making any version
-  worse; or that document the original better.
+- Changes that make the code clearer or document the original better. Every version builds byte-identical to
+  retail and has to stay that way (see [Changing the code](MATCHING.md#changing-the-code)).
 - `// BUGFIX: <what goes wrong>` with the fix ("should be `x`, was `y`", or the corrected line commented out
   underneath) for behaviour bugs of the original, including latent ones no caller triggers (say so).
   `// CODEFIX:` for code that is redundant or clumsy without a behavioural effect. The code lines stay as

@@ -4,7 +4,7 @@
  * Implementation of functionality for triggering events when the player enters an area.
  */
 #include "all.h"
-PAD_100(trigs, 0, 0, 1, b)
+PAD_100(trigs, 0, 0, 1, b) PAD_S100_ONLY(trigs_s100, 0, 0, 2, b)
 
 /** Specifies the dungeon piece IDs which constitute stairways leading down to the cathedral from town. */
 int TownDownList[] = { 716, 715, 719, 720, 721, 723, 724, 725, 726, 727, -1 };
@@ -358,7 +358,7 @@ void InitL4Triggers()
 	trigflag = FALSE;
 }
 
-PAD_100(trigs_InitSKingTriggers, 0, 0, 1, 8)
+PAD_100(trigs_InitSKingTriggers, 0, 0, 1, 8) PAD_S100_ONLY(trigs_InitSKingTriggers_s100, 0, 0, 2, 4)
 void InitSKingTriggers()
 {
 	numtrigs = 1;
@@ -717,6 +717,7 @@ BOOL ForceL3Trig()
 	return FALSE;
 }
 
+PAD_S100_ONLY(trigs_ForceL4Trig, 0, 0, 0, b)
 BOOL ForceL4Trig()
 {
 	int i, j, dx, dy;

@@ -257,14 +257,11 @@ void CheckQuests()
 #endif
 }
 
+PAD_100(quests_ForceQuests, 0, 0, 0, 1)
 BOOL ForceQuests()
 {
 #ifndef SPAWN
-#if VERSION == 100
-	int i, j, qx, qy, ql;
-#else
 	int i, j, qy, qx, ql;
-#endif
 
 	if (gbMaxPlayers != 1) {
 		return FALSE;
@@ -292,7 +289,7 @@ BOOL ForceQuests()
 	return FALSE;
 }
 
-PAD_100(quests_QuestStatus, 0, 0, d, d)
+PAD_100(quests_QuestStatus, 0, 0, d, c)
 BOOL QuestStatus(int i)
 {
 	assert((DWORD)i < MAXQUESTS);
@@ -549,7 +546,8 @@ void DrawWarLord(int x, int y)
 	mem_free_dbg(setp);
 }
 
-PAD_100(quests_DrawSChamber, 0, 0, 3, 3) PAD_102(quests_DrawSChamber, 0, 0, 0, 2)
+PAD_100(quests_DrawSChamber, 0, 0, 3, 3) PAD_S100_ONLY(quests_DrawSChamber_s100, 0, 1, a, d)
+PAD_102(quests_DrawSChamber, 0, 0, 0, 2)
 void DrawSChamber(int q, int x, int y)
 {
 	int i, j;
@@ -582,7 +580,8 @@ void DrawSChamber(int q, int x, int y)
 	mem_free_dbg(setp);
 }
 
-PAD_100(quests_DrawLTBanner, 0, 0, 5, c) PAD_102(quests_DrawLTBanner, 0, 0, 0, 4)
+PAD_100(quests_DrawLTBanner, 0, 0, 5, c) PAD_S100_ONLY(quests_DrawLTBanner_s100, 0, 0, 0, c)
+PAD_102(quests_DrawLTBanner, 0, 0, 0, 4)
 void DrawLTBanner(int x, int y)
 {
 	int rw, rh;
@@ -638,7 +637,7 @@ void DrawBlind(int x, int y)
 	MemFreeDbg(setp);
 }
 
-PAD_100(quests_DrawBlood, 0, 0, 0, e)
+PAD_100(quests_DrawBlood, 0, 0, 0, e) PAD_S100_ONLY(quests_DrawBlood_s100, 0, 0, 0, d)
 void DrawBlood(int x, int y)
 {
 	int rw, rh;
@@ -741,6 +740,7 @@ void GetReturnLvlPos()
 	leveltype = ReturnLvlT;
 }
 
+PAD_S100_ONLY(quests_ResyncMPQuests, 0, 0, 0, 7)
 void ResyncMPQuests()
 {
 #ifndef SPAWN
@@ -823,13 +823,7 @@ void ResyncQuests()
 			TransVal = tren;
 		}
 		if (quests[Q_LTBANNER]._qvar1 == 3) {
-#if VERSION < 108
 			ObjChangeMapResync(setpc_x, setpc_y, setpc_x + setpc_w + 1, setpc_y + setpc_h + 1);
-#else
-			x = setpc_x;
-			y = setpc_y;
-			ObjChangeMapResync(x, y, x + setpc_w + 1, y + setpc_h + 1);
-#endif
 			for (i = 0; i < numobjects; i++)
 				SyncObjectAnim(objectactive[i]);
 			tren = TransVal;
@@ -923,7 +917,8 @@ void PrintQLString(int x, int y, BOOL cjustflag, const char *str, int col)
 	}
 }
 
-PAD_100(quests_DrawQuestLog, 0, 0, 0, a) PAD_102(quests_DrawQuestLog, 0, 0, 0, 9)
+PAD_100(quests_DrawQuestLog, 0, 0, 0, a) PAD_S100_ONLY(quests_DrawQuestLog_s100, 0, 0, 0, 7)
+PAD_102(quests_DrawQuestLog, 0, 0, 0, 9)
 void DrawQuestLog()
 {
 	int i, y;

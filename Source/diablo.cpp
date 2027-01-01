@@ -6,7 +6,7 @@
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
 #include "../DiabloUI/diabloui.h"
-PAD_100(diablo, 0, 0, 1, 3)
+PAD_100(diablo, 0, 0, 1, 3) PAD_S100_ONLY(diablo_s100, 0, 0, 3, b)
 
 /** unused */
 char sgszTblSig[128] = "REGISTRATION_TABLE";
@@ -1218,6 +1218,7 @@ static void diablo_pause_game()
 	}
 }
 
+PAD_S100_ONLY(diablo_diablo_hotkey_msg, 0, 0, 0, 9)
 static void diablo_hotkey_msg(DWORD dwMsg)
 {
 	char *s;
@@ -1554,12 +1555,10 @@ static void PressChar(WPARAM vkey)
 		if (stextflag == STORE_NONE) {
 			sbookflag = FALSE;
 			invflag = !invflag;
-#if VERSION < 107
 			if (dropGoldFlag) {
 				dropGoldFlag = FALSE;
 				dropGoldValue = 0;
 			}
-#endif
 			if (!invflag || chrflag) {
 				if (MouseX < 480 && MouseY < PANEL_TOP) {
 					SetCursorPos(MouseX + 160, MouseY);
@@ -1618,12 +1617,10 @@ static void PressChar(WPARAM vkey)
 	case 'b':
 		if (stextflag == STORE_NONE) {
 			invflag = FALSE;
-#if VERSION < 107
 			if (dropGoldFlag) {
 				dropGoldFlag = FALSE;
 				dropGoldValue = 0;
 			}
-#endif
 			sbookflag = !sbookflag;
 		}
 		return;

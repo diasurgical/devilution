@@ -19,6 +19,9 @@ PAD_NAMES(diablo_glSeedTbl, 0, 0, 0, 1)
 extern DWORD glSeedTbl[NUMLEVELS];
 PAD_100(diablo_gnLevelTypeTbl, 0, 0, 0, 1)
 extern int gnLevelTypeTbl[NUMLEVELS];
+#ifdef PAD_S100_DIABLO
+PAD_NAMES(diablo_MouseX_s100, 0, 0, 1, 0)
+#endif
 extern int MouseX;
 PAD_100(diablo_MouseY, 0, 0, 0, c)
 extern int MouseY;

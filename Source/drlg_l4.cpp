@@ -144,6 +144,27 @@ const BYTE L4BTYPES[140] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
+#if VERSION == 100 && defined(SPAWN)
+/** unused, stands in for the level generator: the tables are still in the exe, but .reloc counts fewer addresses than its functions have */
+const BYTE *drlg_l4_unused(int i)
+{
+	switch (i) {
+	case 0:
+		return L4ConvTbl;
+	case 1:
+		return L4USTAIRS;
+	case 2:
+		return L4TWARP;
+	case 3:
+		return L4DSTAIRS;
+	case 4:
+		return L4PENTA;
+	case 5:
+		return L4PENTA2;
+	}
+	return L4BTYPES;
+}
+#else
 PAD_102(drlg_l4_DRLG_L4Shadows, 0, 0, 0, f)
 static void DRLG_L4Shadows()
 {
@@ -1890,3 +1911,4 @@ void CreateL4Dungeon(DWORD rseed, int entry)
 	DRLG_FreeL4SP();
 	DRLG_SetPC();
 }
+#endif

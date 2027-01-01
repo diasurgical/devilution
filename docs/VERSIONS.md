@@ -73,14 +73,17 @@ From the PE and Rich headers, and confirmed by rebuilding.
   assembled object (TASM) in every version with a Rich header.
 - **1.05** is the first Diablo patch built with VC5, and the only version built with `/O2 /Ob2` (all others
   are `/O1`), hence its 135 KB larger `.text`.
-- **Hellfire 1.01**'s back end appears to be SP3's; Hellfire 1.00 matches RTM.
+- **Hellfire 1.01** is plain VC5 SP3, **Hellfire 1.00** plain VC5 RTM: both rebuilt byte for byte.
 - **1.07** is plain VC5 SP3: rebuilt byte for byte. Each file was compiled on its own, so the number of names declared
   before the game's headers differs per file (`PAD107_*` in `MakefileVC`). Its Storm and DiabloUI import libraries
   have no Rich ID, as Hellfire 1.01's.
 - **The VC6 SP3 back end** (`C2.DLL` 12.00.8447) is on the Visual Studio 6.0 SP3 disc as
   `os/system/msvcep.dll`; the SP3 installer renames it to `VC98\BIN\C2.DLL`.
-- **1.00 and 1.02 to 1.04** are plain VC4.2 with its own LIBCMT and import libraries: rebuilt byte for byte. 1.00 and 1.02 import Storm by name,
+- **1.00 (Diablo and Spawn) and 1.02 to 1.04** are plain VC4.2 with its own LIBCMT and import libraries: rebuilt byte for byte. 1.00 and 1.02 import Storm by name,
   not by ordinal. The 4.2b patch doesn't change the compiler, the linker or LIBCMT.
+- **Spawn 1.00** was linked two and a half minutes after 1.00. Its save files still use the full game's password. 1.08 has one for Spawn
+  and doesn't try the old one, so it can't read 1.00's single-player heroes (multiplayer ones are converted). The Mac
+  version already has the new passwords in 1.04.
 - What the byte-identical builds need beyond the compilers: [MATCHING.md](MATCHING.md#byte-identical-builds).
 - **1.09 vs 1.09b**: same compilers (identical PE and Rich headers up to the link time) and the same code. 1.09
   was compiled against the DirectX 8.0 SDK's `dsound.h` (`DSBUFFERDESC` is 0x24 bytes) and a DirectX 7 `ddraw.h`,

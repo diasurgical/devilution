@@ -238,11 +238,14 @@ void mainmenu_loop()
 			break;
 #endif
 		case MAINMENU_REPLAY_INTRO:
-#ifdef SPAWN
+#if VERSION > 100 && defined(SPAWN)
 			done = FALSE;
 #else
-			if (bActive)
+			if (bActive) {
+#ifndef SPAWN
 				mainmenu_play_intro();
+#endif
+			}
 #endif
 			break;
 		case MAINMENU_SHOW_CREDITS:

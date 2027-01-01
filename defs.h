@@ -416,7 +416,7 @@ typedef void (*_PVFV)(void);
 	PAD_D##a(zz##id##_w, PAD_4096) PAD_D##b(zz##id##_x, PAD_256) PAD_D##c(zz##id##_y, PAD_16) \
 	PAD_D##d(zz##id##_z, PAD_1)
 // The same for some versions only: PAD_100 is also Spawn 1.00, PAD_102 is 1.02 to 1.04 (PAD_103 and PAD_104 add to it),
-// PAD_102_ONLY just 1.02. PAD_100_102, PAD_100_103, PAD_102_103 and PAD_103_104 are ranges, PAD_S100_104 is PAD_102 and Spawn 1.00, PAD_HF is
+// PAD_102_ONLY just 1.02, PAD_S100_ONLY just Spawn 1.00. PAD_100_102, PAD_100_103, PAD_102_103 and PAD_103_104 are ranges, PAD_S100_104 is PAD_102 and Spawn 1.00, PAD_HF is
 // Hellfire 1.01 and PAD_HF100 1.00. Two on one line with the same id declare the same names, a build that sees both gets each once.
 #if VERSION == 100
 #define PAD_100(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
@@ -432,6 +432,11 @@ typedef void (*_PVFV)(void);
 #define PAD_100_103(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
 #else
 #define PAD_100_103(id, a, b, c, d)
+#endif
+#if VERSION == 100 && defined(SPAWN)
+#define PAD_S100_ONLY(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)
+#else
+#define PAD_S100_ONLY(id, a, b, c, d)
 #endif
 #if (defined(SPAWN) && VERSION == 100) || (VERSION > 100 && VERSION < 105 && !defined(HELLFIRE))
 #define PAD_S100_104(id, a, b, c, d) PAD_NAMES(id, a, b, c, d)

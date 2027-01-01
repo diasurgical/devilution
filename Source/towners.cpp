@@ -986,21 +986,18 @@ else if (t == GetActiveTowner(TOWN_SMITH))
 {
 	if (gbMaxPlayers == 1) {
 		if (plr[p]._pLvlVisited[4] && quests[Q_ROCK]._qactive != QUEST_NOTAVAIL) {
-#ifdef HELLFIRE
-			if (quests[Q_ROCK]._qactive != QUEST_NOTAVAIL)
-#endif
-				if (quests[Q_ROCK]._qvar2 == 0) {
-					quests[Q_ROCK]._qvar2 = 1;
-					quests[Q_ROCK]._qlog = TRUE;
-					if (quests[Q_ROCK]._qactive == QUEST_INIT) {
-						quests[Q_ROCK]._qactive = QUEST_ACTIVE;
-						quests[Q_ROCK]._qvar1 = 1;
-					}
-					towner[t]._tbtcnt = 150;
-					towner[t]._tVar1 = p;
-					InitQTextMsg(TEXT_INFRA5);
-					towner[t]._tMsgSaid = TRUE;
+			if (quests[Q_ROCK]._qvar2 == 0) {
+				quests[Q_ROCK]._qvar2 = 1;
+				quests[Q_ROCK]._qlog = TRUE;
+				if (quests[Q_ROCK]._qactive == QUEST_INIT) {
+					quests[Q_ROCK]._qactive = QUEST_ACTIVE;
+					quests[Q_ROCK]._qvar1 = 1;
 				}
+				towner[t]._tbtcnt = 150;
+				towner[t]._tVar1 = p;
+				InitQTextMsg(TEXT_INFRA5);
+				towner[t]._tMsgSaid = TRUE;
+			}
 #ifdef HELLFIRE
 		}
 		if (!towner[t]._tMsgSaid && PlrHasItem(p, IDI_ROCK, i) != NULL) {

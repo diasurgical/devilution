@@ -4,8 +4,8 @@
  * Implementation of the character and main control panels
  */
 #include "all.h"
-PAD_100(control, 0, 0, 0, b) PAD_102_103(control, 0, 0, 1, 1) PAD_108(control, 0, 0, 0, 6)
-PAD_HF100(control, 0, 0, 2, 1)
+PAD_100(control, 0, 0, 0, b) PAD_S100_ONLY(control_s100, 0, 0, 3, e) PAD_102_103(control, 0, 0, 1, 1)
+PAD_108(control, 0, 0, 0, 6) PAD_HF100(control, 0, 0, 2, 1)
 
 /** unused */
 char sgszRegSig5[128] = "REGISTRATION_BLOCK";
@@ -279,8 +279,8 @@ BOOL talkbtndown[3];
 #define SPLICONLAST 43
 #endif
 
-PAD_100(control_DrawSpellCel, 0, 0, 1, 0) PAD_S100_104(control_DrawSpellCel, 0, 0, 7, 8)
-PAD_102_103(control_DrawSpellCel_103, 0, 0, 5, b)
+PAD_100(control_DrawSpellCel, 0, 0, 1, 0) PAD_S100_ONLY(control_DrawSpellCel_s100, 0, 0, 6, f)
+PAD_S100_104(control_DrawSpellCel, 0, 0, 7, 8) PAD_102_103(control_DrawSpellCel_103, 0, 0, 5, b)
 /**
  * Draw spell cell onto the back buffer.
  * @param xp Back buffer coordinate
@@ -1512,6 +1512,7 @@ void DoSpeedBook()
 	SetCursorPos(X, Y);
 }
 
+PAD_S100_ONLY(control_DoPanBtn, 0, 0, 2, 5)
 /**
  * Checks if the mouse cursor is within any of the panel buttons and flag it if so.
  */
@@ -1585,7 +1586,11 @@ PAD_100(control_CheckPanelInfo, 0, 0, 7, a) PAD_102(control_CheckPanelInfo, 0, 0
  */
 void CheckPanelInfo()
 {
+#if VERSION == 100 && defined(SPAWN)
+	int i, c, yend, xend, s, v, unused, unused2;
+#else
 	int i, xend, yend, unused, c, s, v;
+#endif
 
 	panelflag = FALSE;
 	ClearPanel();
@@ -1676,7 +1681,8 @@ void CheckPanelInfo()
 		pcursinvitem = CheckInvHLight();
 }
 
-PAD_100(control_CheckBtnUp, 0, 0, 0, 6) PAD_S100_104(control_CheckBtnUp, 0, 0, 0, 1)
+PAD_100(control_CheckBtnUp, 0, 0, 0, 6) PAD_S100_ONLY(control_CheckBtnUp_s100, 0, 0, 1, 9)
+PAD_S100_104(control_CheckBtnUp, 0, 0, 0, 1)
 /**
  * Check if the mouse is within a control panel button that's flagged.
  * Takes apropiate action if so.
@@ -1799,13 +1805,8 @@ static void CPrintString(int y, const char *str, BOOL center, int lines)
 	const char *tmp;
 	int strWidth, lineStart, lineOffset;
 
-#if VERSION > 100 && VERSION < 104
 	lineStart = lineOffsets[lines][y] + PANEL_LEFT;
 	lineOffset = 0;
-#else
-	lineOffset = 0;
-	lineStart = lineOffsets[lines][y] + PANEL_LEFT;
-#endif
 	if (center == TRUE) {
 		BYTE c;
 		strWidth = 0;
@@ -1852,6 +1853,7 @@ static void PrintInfo()
 	}
 }
 
+PAD_S100_ONLY(control_DrawInfoBox, 0, 0, 1, e)
 /**
  * Sets a string to be drawn in the info box and then draws it.
  */
@@ -2115,6 +2117,10 @@ void DrawChr()
 	else
 		MY_PlrStringXY(258, 239, 301, chrstr, col, 0);
 
+#if VERSION == 100 && defined(SPAWN)
+	if (plr[myplr]._pClass) // dropped by the compiler, but needed to match
+		pc = 0;
+#endif
 	if (plr[myplr]._pMagResist == 0)
 		col = COL_WHITE;
 	else
@@ -2660,7 +2666,7 @@ void CheckSBook()
 #endif
 }
 
-PAD_102_103(control_get_pieces_str, 0, 0, 7, 4)
+PAD_S100_ONLY(control_get_pieces_str_s100, 0, 0, 1, e) PAD_102_103(control_get_pieces_str, 0, 0, 7, 4)
 const char *get_pieces_str(int nGold)
 {
 	const char *result;

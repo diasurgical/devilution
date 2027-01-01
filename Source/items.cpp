@@ -48,7 +48,7 @@ PAD_102(items_stores, 0, 0, 0, f)
 #endif
 #ifdef HELLFIRE
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_HF100(items, 0, 0, 2, 2)
+PAD_S100_ONLY(items_s100, 0, 0, 0, 9) PAD_HF100(items, 0, 0, 2, 2)
 #endif
 
 #ifdef HELLFIRE
@@ -562,6 +562,20 @@ int items_get_currlevel()
 		lvl = currlevel - 7;
 
 	return lvl;
+}
+#endif
+
+#if VERSION == 100 && defined(SPAWN)
+// Filler: SpawnSmith only matches when the code before it uses one less of the numbers VC4.2 counts through the
+// whole file (see monster_unused). They wrap at 256, so this uses 255 (3 * 5 * 17), one for each &&. Nothing calls
+// this, so the linker drops it.
+#define ITEMS_X3(x) (x) + (x) + (x)
+#define ITEMS_X5(x) (x) + (x) + (x) + (x) + (x)
+#define ITEMS_X17(x) ITEMS_X5(x) + ITEMS_X5(x) + ITEMS_X5(x) + (x) + (x)
+PAD_S100_ONLY(items_items_unused, 0, 0, 1, a)
+int items_unused(int a, int b)
+{
+	return ITEMS_X3(ITEMS_X5(ITEMS_X17(a && b)));
 }
 #endif
 
@@ -1273,7 +1287,7 @@ void CalcPlrScrolls(int p)
 	}
 }
 
-PAD_100(items_CalcPlrStaff, 0, 0, 0, 5)
+PAD_100(items_CalcPlrStaff, 0, 0, 0, 5) PAD_S100_ONLY(items_CalcPlrStaff_s100, 0, 0, 1, b)
 void CalcPlrStaff(int p)
 {
 	plr[p]._pISpells = 0;
@@ -1510,6 +1524,7 @@ void SetPlrHandSeed(ItemStruct *h, int iseed)
 	h->_iSeed = iseed;
 }
 
+PAD_S100_ONLY(items_SetPlrHandGoldCurs, 0, 0, 0, 5)
 void SetPlrHandGoldCurs(ItemStruct *h)
 {
 	if (h->_ivalue >= GOLD_MEDIUM_LIMIT)
@@ -1874,7 +1889,7 @@ void GetBookSpell(int i, int lvl)
 		item[i]._iCurs = ICURS_BOOK_GREY;
 }
 
-PAD_100(items_GetStaffPower, 0, 0, 0, a)
+PAD_100(items_GetStaffPower, 0, 0, 0, a) PAD_S100_ONLY(items_GetStaffPower_s100, 0, 0, 9, b)
 void GetStaffPower(int i, int lvl, int bs, BOOL onlygood)
 {
 	char istr[128];
@@ -2151,7 +2166,7 @@ int PLVal(int pv, int p1, int p2, int minv, int maxv)
 	return minv + (maxv - minv) * (100 * (pv - p1) / (p2 - p1)) / 100;
 }
 
-PAD_100(items_SaveItemPower, 0, 0, 0, a)
+PAD_100(items_SaveItemPower, 0, 0, 0, a) PAD_S100_ONLY(items_SaveItemPower_s100, 0, 0, 0, 8)
 void SaveItemPower(int i, int power, int param1, int param2, int minval, int maxval, int multval)
 {
 	int r, r2;
@@ -2586,7 +2601,8 @@ void SaveItemPower(int i, int power, int param1, int param2, int minval, int max
 	}
 }
 
-PAD_100(items_GetItemPower, 0, 0, a, e) PAD_102(items_GetItemPower, 0, 0, 2, 4)
+PAD_100(items_GetItemPower, 0, 0, a, e) PAD_S100_ONLY(items_GetItemPower_s100, 0, 0, 1, 6)
+PAD_102(items_GetItemPower, 0, 0, 2, 4)
 void GetItemPower(int i, int minlvl, int maxlvl, int flgs, BOOL onlygood)
 {
 	int pre, post, nt, nl, j, preidx, sufidx;
@@ -2809,6 +2825,7 @@ int RndItem(int m)
 	return ril[r] + 1;
 }
 
+PAD_S100_ONLY(items_RndUItem, 0, 0, 0, 3)
 int RndUItem(int m)
 {
 	int i, ri;
@@ -3095,6 +3112,7 @@ void SetupAllItems(int ii, int idx, int iseed, int lvl, int uper, BOOL onlygood,
 	SetupItem(ii);
 }
 
+PAD_S100_ONLY(items_SpawnItem, 0, 0, 0, 2)
 void SpawnItem(int m, int x, int y, BOOL sendmsg)
 {
 	int ii, idx;
@@ -3722,7 +3740,7 @@ void CheckIdentify(int pnum, int cii)
 		NewCursor(CURSOR_HAND);
 }
 
-PAD_S100_104(items_RepairItem, 0, 0, 4, 3)
+PAD_S100_ONLY(items_RepairItem_s100, 0, 0, 1, 3) PAD_S100_104(items_RepairItem, 0, 0, 4, 3)
 static void RepairItem(ItemStruct *i, int lvl)
 {
 	int rep, d;
@@ -3953,6 +3971,7 @@ void DoOil(int pnum, int cii)
 }
 #endif
 
+PAD_S100_ONLY(items_PrintItemOil, 0, 0, 0, e)
 void PrintItemOil(char IDidx)
 {
 	switch (IDidx) {
@@ -5026,6 +5045,7 @@ BOOL StoreStatOk(ItemStruct *h)
 	return sf;
 }
 
+PAD_S100_ONLY(items_SmithItemOk, 0, 0, 1, e)
 BOOL SmithItemOk(int i)
 {
 	BOOL rv;
@@ -5578,7 +5598,7 @@ int RndBoyItem(int lvl)
 	return ril[random_(49, ri)] + 1;
 }
 
-PAD_100(items_SpawnBoy, 0, 0, 0, b)
+PAD_100(items_SpawnBoy, 0, 0, 0, b) PAD_S100_ONLY(items_SpawnBoy_s100, 0, 0, 1, 3)
 void SpawnBoy(int lvl)
 {
 	int itype;
@@ -5785,6 +5805,7 @@ BOOL HealerItemOk(int i)
 	return result;
 }
 
+PAD_S100_ONLY(items_RndHealerItem, 0, 0, 0, c)
 int RndHealerItem(int lvl)
 {
 	int ri, i, ril[512];

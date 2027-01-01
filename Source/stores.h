@@ -21,7 +21,13 @@ PAD_NAMES(stores_numpremium, 0, 0, 2, 4)
 #endif
 #endif
 extern int numpremium;
+#ifdef PAD_S100_STORES
+PAD_NAMES(stores_healitem_s100, 0, 0, 2, 4)
+#endif
 extern ItemStruct healitem[20];
+#ifdef PAD_S100_STORES
+PAD_NAMES(stores_golditem_s100, 0, 0, 1, c)
+#endif
 extern ItemStruct golditem;
 extern BYTE *pSTextSlidCels;
 #if VERSION == 100

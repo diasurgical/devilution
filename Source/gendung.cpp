@@ -4,7 +4,7 @@
  * Implementation of general dungeon generation code.
  */
 #include "all.h"
-PAD_100(gendung, 0, 0, 0, 1) PAD_HF(gendung, 0, 0, 0, 6)
+PAD_100(gendung, 0, 0, 0, 1) PAD_S100_ONLY(gendung_s100, 0, 0, 0, a) PAD_HF(gendung, 0, 0, 0, 6)
 
 /**
  * Secifies the CEL frame decoder type for each frame of the
@@ -160,7 +160,8 @@ int dminy ZERO;
 /** Specifies the dungeon piece information for a given coordinate and block number. */
 MICROS dPiece_xy[MAXDUNX][MAXDUNY] ZERO;
 
-PAD_100(gendung_FillSolidBlockTbls, 0, 0, 0, 5) PAD_102(gendung_FillSolidBlockTbls, 0, 0, 1, 3)
+PAD_100(gendung_FillSolidBlockTbls, 0, 0, 0, 5) PAD_S100_ONLY(gendung_FillSolidBlockTbls_s100, 0, 1, 4, a)
+PAD_102(gendung_FillSolidBlockTbls, 0, 0, 1, 3)
 void FillSolidBlockTbls()
 {
 	BYTE bv;
@@ -250,7 +251,8 @@ static void SwapTile(int f1, int f2)
 	lvlframeSize[f2] = swap;
 }
 
-PAD_100(gendung_SortTiles, 0, 0, 0, 9) PAD_S100_104(gendung_SortTiles, 0, 0, 9, 8)
+PAD_100(gendung_SortTiles, 0, 0, 0, 9) PAD_S100_ONLY(gendung_SortTiles_s100, 0, 0, 0, 9)
+PAD_S100_104(gendung_SortTiles, 0, 0, 9, 8)
 static void SortTiles(int frames)
 {
 	int i, n;
@@ -1004,6 +1006,7 @@ BOOL DRLG_WillThemeRoomFit(int floor, int x, int y, int minSize, int maxSize, in
 	return TRUE;
 }
 
+PAD_S100_ONLY(gendung_DRLG_CreateThemeRoom, 0, 0, 1, f)
 void DRLG_CreateThemeRoom(int themeIndex)
 {
 	int xx, yy;

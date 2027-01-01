@@ -18,6 +18,11 @@ PAD_NAMES(player_myplr, 0, 0, 0, a)
 PAD_NAMES(player_myplr, 0, 0, 0, 8)
 #endif
 #endif
+#ifdef PAD_S100_INV
+PAD_NAMES(player_myplr_s100, 0, 0, 1, 2)
+#elif defined(PAD_S100_MISSILES)
+PAD_NAMES(player_myplr_s100, 0, 0, 0, 3)
+#endif
 extern int myplr;
 #if VERSION == 100
 #ifdef PAD_MONSTER
@@ -38,6 +43,9 @@ PAD_NAMES(player_plr, 0, 0, 0, 8)
 #if VERSION > 100 && VERSION < 105
 extern PlayerStruct *plr;
 #else
+#ifdef PAD_S100_MISSILES
+PAD_NAMES(player_plr_s100, 0, 0, 3, 5)
+#endif
 extern PlayerStruct plr[MAX_PLRS];
 #endif
 #if VERSION == 100

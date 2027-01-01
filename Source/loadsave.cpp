@@ -4,6 +4,7 @@
  * Implementation of save game functionality.
  */
 #include "all.h"
+PAD_S100_ONLY(loadsave, 0, 0, 1, 6)
 
 static BYTE *tbuff ZERO;
 
@@ -12,6 +13,7 @@ static char BLoad()
 	return *tbuff++;
 }
 
+PAD_S100_ONLY(loadsave_WLoad, 0, 1, c, a)
 static int WLoad()
 {
 	int rv = *tbuff++ << 24;
@@ -556,9 +558,16 @@ void SaveGame()
 	pfile_write_hero();
 }
 
-PAD_100(loadsave_SaveLevel, 0, 0, 6, 7) PAD_102(loadsave_SaveLevel, 0, 0, 8, b)
+PAD_100(loadsave_SaveLevel, 0, 0, 6, 7) PAD_S100_ONLY(loadsave_SaveLevel_s100, 0, 0, 0, 3)
+PAD_102(loadsave_SaveLevel, 0, 0, 8, b)
 void SaveLevel()
 {
+#if VERSION == 100 && defined(SPAWN)
+	int j, i;
+	char szName[MAX_PATH];
+	BYTE *SaveBuff;
+	DWORD dwLen;
+#else
 	BYTE *SaveBuff;
 	char szName[MAX_PATH];
 #if VERSION > 100 && VERSION < 105 && !defined(HELLFIRE)
@@ -568,6 +577,7 @@ void SaveLevel()
 #else
 	DWORD dwLen;
 	int j, i;
+#endif
 #endif
 
 	assert(gbMaxPlayers == 1);
@@ -661,7 +671,7 @@ void SaveLevel()
 		plr[myplr]._pSLvlVisited[setlvlnum] = TRUE;
 }
 
-PAD_102(loadsave_LoadLevel, 0, 0, 5, a)
+PAD_S100_ONLY(loadsave_LoadLevel_s100, 0, 0, 1, d) PAD_102(loadsave_LoadLevel, 0, 0, 5, a)
 void LoadLevel()
 {
 	BYTE *LoadBuff;

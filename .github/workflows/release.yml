@@ -31,8 +31,8 @@ jobs:
     env:
       # The versions that have to be byte-exact (the accuracy job's ids in vc6.yml)
       EXACT: >-
-        diablo-1.00 diablo-1.04 diablo-1.05 diablo-1.07 diablo-1.08 diablo-1.09 diablo
-        spawn-1.08 spawn-1.09 spawn hellfire
+        diablo-1.00 diablo-1.02 diablo-1.03 diablo-1.04 diablo-1.05 diablo-1.07 diablo-1.08 diablo-1.09 diablo
+        spawn-1.00 spawn-1.08 spawn-1.09 spawn hellfire-1.00 hellfire
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -45,8 +45,8 @@ jobs:
           pattern: '*.exe'
           path: builds
 
-      # The accuracy job only compares with retail once every function matches,
-      # so a build that lost a function passes there without a result.
+      # The accuracy job already fails on a mismatch; this also catches a version
+      # missing from its matrix.
       - name: Check the byte-exact versions
         run: |
           failed=0

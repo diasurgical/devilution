@@ -1279,7 +1279,6 @@ static void sfx_stop()
 	TSFX *snd;
 	int i;
 
-#if VERSION < 105
 	snd = &sgSFX[0];
 	i = sizeof(sgSFX) / sizeof(TSFX);
 	while (i--) {
@@ -1287,14 +1286,6 @@ static void sfx_stop()
 			snd_stop_snd(snd->pSnd);
 		snd++;
 	}
-#else
-	snd = &sgSFX[0];
-	for (i = 0; i < sizeof(sgSFX) / sizeof(TSFX); i++) {
-		if (snd->pSnd)
-			snd_stop_snd(snd->pSnd);
-		snd++;
-	}
-#endif
 }
 
 void InitMonsterSND(int monst)

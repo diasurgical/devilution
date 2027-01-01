@@ -10,7 +10,7 @@ A function whose size differs from retail's is hundreds of bytes off from the fi
 distance with rblind.py. The last lines are the states in which the most functions match.
 
 Works in a copy of the tree in a temporary directory, with the caller's WINEPREFIX. Don't run two at once in one prefix; give each its own.
-The state is the whole build's only where MakefileVC compiles each file by itself (1.00 to 1.07 without SPAWN or
+The state is the whole build's only where MakefileVC compiles each file by itself (1.00 to 1.07 without
 HELLFIRE). For the others it is a guide, and a full build decides.
 """
 import os

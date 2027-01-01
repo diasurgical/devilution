@@ -4,7 +4,8 @@
  * Implementation of object functionality, interaction, spawning, loading, etc.
  */
 #include "all.h"
-PAD_100(objects, 0, 0, 0, c) PAD_HF(objects, 0, 0, e, 7) PAD_HF100(objects, 0, 0, 0, 1)
+PAD_100(objects, 0, 0, 0, c) PAD_S100_ONLY(objects_s100, 0, 0, 1, 6) PAD_HF(objects, 0, 0, e, 7)
+PAD_HF100(objects, 0, 0, 0, 1)
 
 #if !defined(HELLFIRE) && VERSION < 105
 static int numobjfiles = 0;
@@ -261,7 +262,8 @@ int StoryText[3][3] = {
 static int numobjfiles = 0;
 #endif
 
-PAD_100(objects_InitObjectGFX, 0, 0, 0, d) PAD_102(objects_InitObjectGFX, 0, 0, 4, 1)
+PAD_100(objects_InitObjectGFX, 0, 0, 0, d) PAD_S100_ONLY(objects_InitObjectGFX_s100, 0, 0, 4, a)
+PAD_102(objects_InitObjectGFX, 0, 0, 4, 1)
 void InitObjectGFX()
 {
 	BOOLEAN fileload[56];
@@ -432,7 +434,7 @@ void InitRndLocBigObj(int min, int max, int objtype)
 #ifdef HELLFIRE
 static
 #endif
-PAD_102(objects_InitRndLocObj5x5, 0, 0, 3, 5)
+PAD_S100_ONLY(objects_InitRndLocObj5x5_s100, 0, 0, 0, c) PAD_102(objects_InitRndLocObj5x5, 0, 0, 3, 5)
 void InitRndLocObj5x5(int min, int max, int objtype)
 {
 	int yp, xp;
@@ -533,6 +535,7 @@ void AddTortures()
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_AddCandles, 0, 0, 0, 5)
 void AddCandles()
 {
 	int tx, ty;
@@ -678,6 +681,7 @@ void AddBookLever(int lx1, int ly1, int lx2, int ly2, int x1, int y1, int x2, in
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_InitRndBarrels, 0, 0, 0, 4)
 void InitRndBarrels()
 {
 	int numobjs; // number of groups of barrels to generate
@@ -723,6 +727,7 @@ void InitRndBarrels()
 	}
 }
 
+PAD_S100_ONLY(objects_AddL1Objs, 0, 0, 1, c)
 void AddL1Objs(int x1, int y1, int x2, int y2)
 {
 	int pn, i, j;
@@ -757,6 +762,7 @@ void add_crypt_objs(int x1, int y1, int x2, int y2)
 }
 
 #endif
+PAD_S100_ONLY(objects_AddL2Objs, 0, 0, 1, 0)
 void AddL2Objs(int x1, int y1, int x2, int y2)
 {
 	int pn, i, j;
@@ -776,9 +782,14 @@ PAD_100(objects_AddL3Objs, 0, 0, 0, 6)
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_AddL3Objs_s100, 0, 0, 0, b)
 void AddL3Objs(int x1, int y1, int x2, int y2)
 {
+#if VERSION == 100 && defined(SPAWN)
+	int pn, j, i;
+#else
 	int pn, i, j;
+#endif
 
 	for (j = y1; j < y2; j++) {
 		for (i = x1; i < x2; i++) {
@@ -848,6 +859,7 @@ DIABOOL WallTrapLocOk(int xp, int yp)
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_AddObjTraps, 0, 0, 2, e)
 void AddObjTraps()
 {
 	char oi_trap, oi;
@@ -974,6 +986,7 @@ PAD_100(objects_LoadMapObjs, 0, 0, 0, d)
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_LoadMapObjs_s100, 0, 0, b, 5)
 void LoadMapObjs(BYTE *pMap, int startx, int starty)
 {
 	int i, j, rw, rh, type, ox, oy;
@@ -1107,6 +1120,7 @@ void AddStoryBooks()
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_AddHookedBodies, 0, 0, 1, 0)
 void AddHookedBodies(int freq)
 {
 	int i, j, ii, jj;
@@ -1885,6 +1899,7 @@ void AddMagicCircle(int i)
 	object[i]._oVar5 = 1;
 }
 
+PAD_S100_ONLY(objects_AddBrnCross, 0, 0, 3, 7)
 void AddBrnCross(int i)
 {
 	assert((DWORD)i < MAXOBJECTS);
@@ -2371,6 +2386,7 @@ void Obj_Sarc(int i)
 		object[i]._oAnimFlag = 0;
 }
 
+PAD_S100_ONLY(objects_ActivateTrapLine, 0, 0, 1, b)
 void ActivateTrapLine(int ttype, int tid)
 {
 	int i, oi;
@@ -2431,7 +2447,7 @@ void Obj_FlameTrap(int i)
 	}
 }
 
-PAD_102(objects_Obj_Trap, 0, 0, 0, 3)
+PAD_S100_ONLY(objects_Obj_Trap_s100, 0, 0, 1, 6) PAD_102(objects_Obj_Trap, 0, 0, 0, 3)
 void Obj_Trap(int i)
 {
 	int oti, dir, x, y, ox, oy, sx, sy, dx, dy;
@@ -2492,7 +2508,7 @@ void Obj_Trap(int i)
 #ifdef HELLFIRE
 static
 #endif
-PAD_102(objects_Obj_BCrossDamage, 0, 0, 1, a)
+PAD_S100_ONLY(objects_Obj_BCrossDamage_s100, 0, 0, 0, b) PAD_102(objects_Obj_BCrossDamage, 0, 0, 1, a)
 void Obj_BCrossDamage(int i)
 {
 	int fire_resist;
@@ -3007,7 +3023,7 @@ void OperateL1RDoor(int pnum, int oi, DIABOOL sendflag)
 	}
 }
 
-PAD_102(objects_OperateL1LDoor, 0, 0, 0, 5)
+PAD_S100_ONLY(objects_OperateL1LDoor_s100, 0, 0, 0, 2) PAD_102(objects_OperateL1LDoor, 0, 0, 0, 5)
 void OperateL1LDoor(int pnum, int oi, DIABOOL sendflag)
 {
 	int xp, yp;
@@ -3216,7 +3232,7 @@ void OperateL2LDoor(int pnum, int oi, BOOL sendflag)
 #ifdef HELLFIRE
 static
 #endif
-PAD_S100_104(objects_OperateL3RDoor, 0, 0, 0, 6)
+PAD_S100_ONLY(objects_OperateL3RDoor_s100, 0, 0, 0, 5) PAD_S100_104(objects_OperateL3RDoor, 0, 0, 0, 6)
 void OperateL3RDoor(int pnum, int oi, DIABOOL sendflag)
 {
 	int xp, yp;
@@ -3269,7 +3285,7 @@ static
 #endif
 void OperateL3LDoor(int pnum, int oi, DIABOOL sendflag)
 {
-	int yp, xp;
+	int xp, yp;
 	DIABOOL dok;
 
 	assert((DWORD)oi < MAXOBJECTS);
@@ -3360,6 +3376,7 @@ void MonstCheckDoors(int m)
 	}
 }
 
+PAD_S100_ONLY(objects_ObjChangeMap, 0, 0, 0, 4)
 void ObjChangeMap(int x1, int y1, int x2, int y2)
 {
 	int i, j;
@@ -3469,13 +3486,14 @@ PAD_100(objects_OperateBook, 0, 0, 2, 8)
 #ifdef HELLFIRE
 static
 #endif
-PAD_102(objects_OperateBook, 0, 0, 1, 6)
+PAD_S100_ONLY(objects_OperateBook_s100, 0, 0, a, 5) PAD_102(objects_OperateBook, 0, 0, 1, 6)
 void OperateBook(int pnum, int i)
 {
-	int oi, j, dx, dy;
+	int j, dx, dy;
 	DIABOOL missile_added;
 	int otype;
 	DIABOOL do_add_missile;
+	int oi;
 
 	assert((DWORD)i < MAXOBJECTS);
 	if (object[i]._oSelFlag == 0)
@@ -3549,6 +3567,7 @@ void OperateBook(int pnum, int i)
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_OperateBookLever, 0, 0, 1, 4)
 void OperateBookLever(int pnum, int i)
 {
 	int x, y, tren;
@@ -3749,6 +3768,7 @@ void OperateMushPatch(int pnum, int i)
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_OperateInnSignChest, 0, 0, 0, c)
 void OperateInnSignChest(int pnum, int i)
 {
 	int x, y;
@@ -4023,9 +4043,16 @@ PAD_100(objects_OperateShrine, 0, 1, a, 5) PAD_102(objects_OperateShrine, 0, 0, 
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_OperateShrine_s100, 0, 0, 3, c)
 void OperateShrine(int pnum, int i, int sType)
 {
-#if VERSION == 100
+#if VERSION == 100 && defined(SPAWN)
+	int v4, xx;
+	unsigned __int64 lv;
+	int v2, j, yy;
+	unsigned __int64 t;
+	int r, v1, sc, v3;
+#elif VERSION == 100
 	// VC4.2 breaks register ties by the declaration order and position of these.
 	int v4;
 	PAD_NAMES(objects_OperateShrine_1, 0, 0, 0, 7)
@@ -4603,7 +4630,7 @@ void OperateShrine(int pnum, int i, int sType)
 		InitDiabloMsg(EMSG_SHRINE_ORNATE);
 		break;
 	case SHRINE_GLIMMERING: {
-#if VERSION == 100 || VERSION >= 104 || defined(HELLFIRE)
+#if (VERSION == 100 && !defined(SPAWN)) || VERSION >= 104 || defined(HELLFIRE)
 		int r;
 #endif
 
@@ -4627,7 +4654,7 @@ void OperateShrine(int pnum, int i, int sType)
 		break;
 	}
 	case SHRINE_TAINTED: {
-#if VERSION == 100
+#if VERSION == 100 && !defined(SPAWN)
 		int v2;
 #endif
 
@@ -4850,6 +4877,7 @@ PAD_100(objects_OperateSkelBook, 0, 0, 0, b) PAD_102(objects_OperateSkelBook, 0,
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_OperateSkelBook_s100, 0, 0, 7, f)
 void OperateSkelBook(int pnum, int i, DIABOOL sendmsg)
 {
 	assert((DWORD)i < MAXOBJECTS);
@@ -4956,7 +4984,7 @@ void OperateArmorStand(int pnum, int i, DIABOOL sendmsg)
 #ifdef HELLFIRE
 static
 #endif
-PAD_102_103(objects_FindValidShrine, 0, 0, 7, a)
+PAD_S100_ONLY(objects_FindValidShrine_s100, 0, 0, 0, 1) PAD_102_103(objects_FindValidShrine, 0, 0, 7, a)
 int FindValidShrine(int i)
 {
 	int rv;
@@ -5429,7 +5457,8 @@ void SyncOpL3Door(int pnum, int cmd, int i)
 	}
 }
 
-PAD_100(objects_SyncOpObject, 0, 0, b, a) PAD_102(objects_SyncOpObject, 0, 0, 0, a)
+PAD_100(objects_SyncOpObject, 0, 0, b, a) PAD_S100_ONLY(objects_SyncOpObject_s100, 0, 0, 0, a)
+PAD_102(objects_SyncOpObject, 0, 0, 0, a)
 void SyncOpObject(int pnum, int cmd, int i)
 {
 	assert((DWORD)i < MAXOBJECTS);
@@ -5552,6 +5581,7 @@ void BreakCrux(int i)
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_BreakBarrel, 0, 0, 1, c)
 void BreakBarrel(int pnum, int i, int dam, BOOL forcebreak, BOOL sendmsg)
 {
 	int oi;
@@ -5681,6 +5711,7 @@ void SyncBreakObj(int pnum, int oi)
 #ifdef HELLFIRE
 static
 #endif
+PAD_S100_ONLY(objects_SyncL1Doors, 0, 0, 0, 4)
 void SyncL1Doors(int i)
 {
 	int x, y;

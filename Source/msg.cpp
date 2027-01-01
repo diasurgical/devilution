@@ -83,6 +83,7 @@ static void msg_pre_packet()
 	}
 }
 
+PAD_S100_ONLY(msg_msg_send_packet, 0, 1, 0, 4)
 static void msg_send_packet(int pnum, const void *packet, DWORD dwSize)
 {
 	TFakeCmdPlr cmd;
@@ -579,7 +580,8 @@ void delta_leave_sync(BYTE bLevel)
 	memcpy(&sgLocals[bLevel].automapsv, automapview, sizeof(automapview));
 }
 
-PAD_100(msg_delta_sync_object, 0, 0, 1, 1) PAD_S100_104(msg_delta_sync_object, 0, 0, 1, 5)
+PAD_100(msg_delta_sync_object, 0, 0, 1, 1) PAD_S100_ONLY(msg_delta_sync_object_s100, 0, 0, d, c)
+PAD_S100_104(msg_delta_sync_object, 0, 0, 1, 5)
 static void delta_sync_object(int oi, BYTE bCmd, BYTE bLevel)
 {
 	assert((DWORD)oi < MAXOBJECTS);
@@ -705,30 +707,24 @@ BOOL delta_portal_inited(int i)
 	return sgJunk.portal[i].x == 0xFF;
 }
 
+PAD_S100_ONLY(msg_delta_quest_inited, 0, 0, 1, 6)
 BOOL delta_quest_inited(int i)
 {
 	assert((DWORD)i < MAXMULTIQUESTS);
 	return sgJunk.quests[i].qstate != 0xFF;
 }
 
+PAD_100(msg_DeltaAddItem, 0, 0, 0, f)
 void DeltaAddItem(int ii)
 {
-#if VERSION == 100
-	int i;
-#else
 	TCmdPItem *pD;
 	int i;
-#endif
 
 	if (gbMaxPlayers == 1)
 		return;
 	assert((DWORD)ii < MAXITEMS);
 
-#if VERSION == 100
-	TCmdPItem *pD = sgLevels[currlevel].item;
-#else
 	pD = sgLevels[currlevel].item;
-#endif
 	for (i = 0; i < MAXITEMS; i++, pD++) {
 		if (pD->bCmd != 0xFF
 		    && pD->wIndx == item[ii].IDidx
@@ -768,7 +764,7 @@ void DeltaAddItem(int ii)
 	}
 }
 
-PAD_100(msg_DeltaSaveLevel, 0, 0, 6, c)
+PAD_100(msg_DeltaSaveLevel, 0, 0, 5, d)
 void DeltaSaveLevel()
 {
 	assert((DWORD)currlevel < NUMLEVELS);
@@ -2502,12 +2498,7 @@ DWORD ParseCmd(int pnum, TCmd *pCmd)
 #endif
 					BOOL addPortal = TRUE;
 					for (i = 0; i < nummissiles; i++) {
-#if VERSION == 100
 						if (missile[missileactive[i]]._mitype == MIS_TOWN && missile[missileactive[i]]._misource == pnum) {
-#else
-						mi = missileactive[i];
-						if (missile[mi]._mitype == MIS_TOWN && missile[mi]._misource == pnum) {
-#endif
 							addPortal = FALSE;
 							// CODEFIX: break
 						}

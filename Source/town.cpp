@@ -4,9 +4,9 @@
  * Implementation of functionality for rendering the town, towners and calling other render routines.
  */
 #include "all.h"
-PAD_100(town, 0, 0, 0, 1)
+PAD_100(town, 0, 0, 0, 1) PAD_S100_ONLY(town_s100, 0, 0, 0, b)
 
-PAD_100(town_town_clear_upper_buf, 0, 2, 8, 2)
+PAD_100(town_town_clear_upper_buf, 0, 2, 8, 2) PAD_S100_ONLY(town_town_clear_upper_buf_s100, 0, 0, 6, 3)
 /**
  * @brief Render a black tile
  * @brief world_draw_black_tile but limited to upper half of screen
@@ -499,7 +499,7 @@ void town_draw_clipped_town(BYTE *pBuff, int sx, int sy, int dx, int dy, int efl
 	}
 }
 
-PAD_S100_104(town_town_draw_lower, 0, 0, 0, 1)
+PAD_S100_ONLY(town_town_draw_lower_s100, 0, 0, 0, 5) PAD_S100_104(town_town_draw_lower, 0, 0, 0, 1)
 /**
  * @brief Render a row of tile
  * @param x dPiece coordinate
@@ -831,6 +831,7 @@ void town_draw_lower_2(int x, int y, int sx, int sy, int chunks, int row, int ef
 	}
 }
 
+PAD_S100_ONLY(town_town_draw_e_flag, 0, 0, 1, d)
 /**
  * This variant checks for of screen element on the upper screen
  * This function it self causes rendering issues since it will render on top of objects on the other side of walls
@@ -1059,6 +1060,7 @@ void town_draw_upper(int x, int y, int sx, int sy, int chunks, int row, int efla
 	}
 }
 
+PAD_S100_ONLY(town_T_DrawGame, 0, 0, 1, d)
 /**
  * @brief Configure render and process screen rows
  * @param x Center of view in dPiece coordinate
@@ -1177,6 +1179,7 @@ void T_DrawGame(int x, int y)
 	}
 }
 
+PAD_S100_ONLY(town_T_DrawZoom, 0, 0, 0, 9)
 /**
  * @brief Configure render for zoomed view and process screen rows
  * @param x Center of view in dPiece coordinate

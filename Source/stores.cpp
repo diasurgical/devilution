@@ -4,7 +4,7 @@
  * Implementation of functionality for stores and towner dialogs.
  */
 #include "all.h"
-PAD_S100_104(stores, 0, 0, 1, b) PAD_HF100(stores, 0, 0, 4, 0)
+PAD_S100_ONLY(stores_s100, 0, 0, 3, 5) PAD_S100_104(stores, 0, 0, 1, b) PAD_HF100(stores, 0, 0, 4, 0)
 
 extern int stextsel;
 
@@ -36,6 +36,7 @@ int SStringY[24] = {
 	276
 };
 int stextup ZERO;
+PAD_S100_ONLY(stores_storenumh, 0, 0, 1, a)
 int storenumh ZERO;
 #if VERSION == 100
 PAD_NAMES(stores_stextlhold, 0, 0, 0, c)
@@ -48,6 +49,7 @@ ItemStruct premiumitem[SMITH_PREMIUM_ITEMS] ZERO;
 BYTE *pSTextBoxCels ZERO;
 int premiumlevel ZERO;
 int talker ZERO;
+PAD_S100_ONLY(stores_stext, 0, 0, 0, 8)
 STextStruct stext[STORE_LINES] ZERO;
 char stextsize ZERO;
 int stextsmax ZERO;
@@ -111,6 +113,7 @@ void InitStores()
 	boylevel = 0;
 }
 
+PAD_S100_ONLY(stores_SetupTownStores, 0, 0, 1, 3)
 void SetupTownStores()
 {
 	int i, l;
@@ -166,9 +169,9 @@ void DrawSTextBack()
 
 void PrintSString(int x, int y, BOOL cjustflag, const char *str, char col, int val)
 {
-	int off, len, i;
+	int off, len, i, width, k, s, yy;
 	char valstr[32];
-	int width, k, s, yy, xx;
+	int xx;
 
 	s = SStringY[y] + stext[y]._syoff;
 	if (stextsize != 0)
@@ -689,6 +692,7 @@ BOOL SmithSellOk(int i)
 	return TRUE;
 }
 
+PAD_S100_ONLY(stores_S_ScrollSSell, 0, 0, c, e)
 void S_ScrollSSell(int idx)
 {
 	int l, val;
@@ -822,7 +826,8 @@ BOOL SmithRepairOk(int i)
 	return TRUE;
 }
 
-PAD_100(stores_AddStoreHoldRepair, 0, 0, 5, e) PAD_102(stores_AddStoreHoldRepair, 0, 0, 1, 3)
+PAD_100(stores_AddStoreHoldRepair, 0, 0, 5, e) PAD_S100_ONLY(stores_AddStoreHoldRepair_s100, 0, 0, 0, c)
+PAD_102(stores_AddStoreHoldRepair, 0, 0, 1, 3)
 static void AddStoreHoldRepair(ItemStruct *itm, int i)
 {
 	ItemStruct *item;
@@ -1192,6 +1197,7 @@ void S_StartNoMoney()
 	AddSText(0, 14, TRUE, "You do not have enough gold", COL_WHITE, TRUE);
 }
 
+PAD_S100_ONLY(stores_S_StartNoRoom, 0, 0, 1, 6)
 void S_StartNoRoom()
 {
 	StartStore(stextshold);
@@ -1901,19 +1907,11 @@ void STextDown()
 
 void STextPrior()
 {
-#if VERSION == 100
-	DWORD unused;
-
-#endif
 	PlaySFX(IS_TITLEMOV);
 	if (stextsel != -1 && stextscrl) {
 		if (stextsel == stextup) {
 			if (stextsval)
 				stextsval -= 4;
-#if VERSION == 100
-			if (stextsel != -1) // dropped by the compiler, but needed to match
-				unused = stextsel != -1;
-#endif
 			if (stextsval < 0)
 				stextsval = 0;
 		} else {
@@ -1922,6 +1920,7 @@ void STextPrior()
 	}
 }
 
+PAD_100(stores_STextNext, 0, 0, 0, 2)
 void STextNext()
 {
 	PlaySFX(IS_TITLEMOV);
@@ -1986,6 +1985,7 @@ void SetSpdbarGoldCurs(int pnum, int i)
 		plr[pnum].SpdList[i]._iCurs = ICURS_GOLD_MEDIUM;
 }
 
+PAD_S100_ONLY(stores_TakePlrsMoney, 0, 0, 0, 5)
 void TakePlrsMoney(int cost)
 {
 	int i;
@@ -2140,7 +2140,7 @@ void SmithBuyPItem()
 #endif
 }
 
-PAD_102(stores_S_SPBuyEnter, 0, 0, 0, 3)
+PAD_S100_ONLY(stores_S_SPBuyEnter_s100, 0, 0, 0, 6) PAD_102(stores_S_SPBuyEnter, 0, 0, 0, 3)
 void S_SPBuyEnter()
 {
 	int i, idx, xx;
@@ -2339,6 +2339,7 @@ void S_SSellEnter()
 	}
 }
 
+PAD_S100_ONLY(stores_SmithRepairItem, 0, 0, 0, b)
 void SmithRepairItem()
 {
 	int i, idx;

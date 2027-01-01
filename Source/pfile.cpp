@@ -14,7 +14,7 @@ static const char szPermSetLevel[] = "perms%02d";
 static const char szTempLevel[] = "templ%02d";
 static const char szTempSetLevel[] = "temps%02d";
 
-#ifdef SPAWN
+#if defined(SPAWN) && VERSION >= 108
 #define PASSWORD_SINGLE "adslhfb1"
 #define PASSWORD_MULTI "lshbkfg1"
 #else
@@ -526,7 +526,6 @@ BOOL pfile_rename_hero(const char *name_1, const char *name_2)
 	int i;
 	DWORD save_num;
 	_uiheroinfo uihero;
-#if VERSION < 108
 
 #if VERSION >= 107
 	if (pfile_get_save_num_from_name(name_2) != MAX_CHARACTERS)
@@ -544,21 +543,6 @@ BOOL pfile_rename_hero(const char *name_1, const char *name_2)
 			break;
 	}
 	if (i == MAX_PLRS)
-		return FALSE;
-#endif
-#else
-	BOOL found = FALSE;
-
-	if (pfile_get_save_num_from_name(name_2) == MAX_CHARACTERS) {
-		for (i = 0; i != MAX_PLRS; i++) {
-			if (!_strcmpi(name_1, plr[i]._pName)) {
-				found = TRUE;
-				break;
-			}
-		}
-	}
-
-	if (!found)
 		return FALSE;
 #endif
 	save_num = pfile_get_save_num_from_name(name_1);

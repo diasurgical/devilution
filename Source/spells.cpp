@@ -6,7 +6,8 @@
 #include "all.h"
 PAD_HF100(spells, 0, 0, 6, 0)
 
-PAD_100(spells_GetManaAmount, 0, 0, 0, e) PAD_102(spells_GetManaAmount, 0, 0, d, a)
+PAD_100(spells_GetManaAmount, 0, 0, 0, e) PAD_S100_ONLY(spells_GetManaAmount_s100, 0, 0, 1, 8)
+PAD_102(spells_GetManaAmount, 0, 0, d, a)
 int GetManaAmount(int id, int sn)
 {
 	int ma; // mana amount
@@ -28,13 +29,9 @@ int GetManaAmount(int id, int sn)
 		adj >>= 1;
 	}
 	if (sn == SPL_RESURRECT && sl > 0) {
-#if VERSION < 105
 		adj = 0;
 		if (sl > 0)
 			adj = sl * (spelldata[sn].sManaCost / 8);
-#else
-		adj = sl * (spelldata[SPL_RESURRECT].sManaCost / 8);
-#endif
 	}
 
 	if (spelldata[sn].sManaCost == 255) {
@@ -61,10 +58,8 @@ int GetManaAmount(int id, int sn)
 		ma -= ma >> 2;
 	}
 #else
-#if VERSION < 105
 	if (sl > 0)
 		adj = 0; // no longer used
-#endif
 	if (plr[id]._pClass == PC_ROGUE) {
 		ma -= ma >> 2;
 	}

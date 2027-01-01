@@ -293,7 +293,7 @@ endif
 # The linker stamps the exe with the current time; PE_TIMESTAMP=1 writes the time of the retail link instead
 # into the header (e_lfanew + 8; 1.05-1.09b, 1.00, 1.02-1.04 and Hellfire only): 1.09b 2001-05-18 23:10:56 UTC, Spawn
 # 1.09b 23:12:42, 1.09 2001-05-12 00:53:16, Spawn 1.09 00:54:54, 1.07 1998-09-17 17:59:12, 1.05 1998-06-06 02:32:38, 1.08 2000-05-24 01:16:00, Spawn 1.08 01:17:28, Hellfire 1.01 1998-01-19 21:11:39, Hellfire 1.00
-# 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.03 1997-04-02 00:12:37, 1.02 1997-02-25 22:27:40, 1.00 1996-12-27 09:11:07. LINK 4.20 also stamps each resource
+# 1997-11-14 00:50:19, 1.04 1997-06-02 18:39:06, 1.03 1997-04-02 00:12:37, 1.02 1997-02-25 22:27:40, 1.00 1996-12-27 09:11:07, Spawn 1.00 09:13:37. LINK 4.20 also stamps each resource
 # directory, one second earlier in 1.00, the same time in 1.02-1.04; LINK 5.00 does too, eight seconds earlier in Hellfire 1.00 (tools/rsrc_stamp.py).
 ifneq ($(PE_TIMESTAMP),)
 ifeq ($(HELLFIRE),101)
@@ -321,6 +321,9 @@ STAMP = \106\252\170\065
 else ifeq ($(VERSION)$(SPAWN),100)
 STAMP = \253\222\303\062
 RSRC_STAMP = 0x32c392aa
+else ifeq ($(VERSION)$(SPAWN),1001)
+STAMP = \101\223\303\062
+RSRC_STAMP = 0x32c39341
 else ifeq ($(VERSION)$(SPAWN),102)
 STAMP = \134\147\023\063
 RSRC_STAMP = 0x3313675c
@@ -376,8 +379,8 @@ endif
 
 # LINK 4.20 cannot read the import libraries VC6's linker writes (short import format): the VC4.2 build links
 # against a Storm stub of its own
-ifneq ($(filter $(VERSION)$(SPAWN),100 102),)
-# 1.00 and 1.02 import storm.dll in lower case and by name, 1.03 and 1.04 in lower case by ordinal
+ifneq ($(filter $(VERSION)$(SPAWN),100 1001 102),)
+# 1.00 (Spawn too) and 1.02 import storm.dll in lower case and by name, 1.03 and 1.04 in lower case by ordinal
 STORM_LIB = vc42lib/$(C_VERSION)/stormn.lib
 else ifneq ($(filter $(VERSION)$(SPAWN),103 104),)
 STORM_LIB = vc42lib/$(C_VERSION)/storml.lib
@@ -417,6 +420,15 @@ OBJS_100 = engine pfile diablo portal drlg_l4 minitext appfat setmaps spells deb
 OBJS_100 := $(OBJS_100:%=Source/%.obj)
 # Even though LINK discards the restriction checks, their GetVersionExA import changes the thunk sort.
 LINK_INPUTS = $(OBJS_100) diablo.res $(filter-out Source/restrict.obj $(OBJS_100),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
+else ifeq ($(VERSION)$(SPAWN),1001)
+# Spawn 1.00: the same, in an order of its own
+OBJS_S100 = objdat objects wave misdat town effects spelldat pack engine itemdat diablo dead portal doom interfac multi \
+	drlg_l4 appfat spells inv dx setmaps items player quests sync monster lighting mainmenu themes gendung \
+	minitext drlg_l3 pfile loadsave missiles monstdat mpqapi control nthread towners automap dthread cursor \
+	gamemenu sha path textdat stores debug help encrypt drlg_l2 error msg tmsg sound track capture gmenu codec \
+	trigs movie init plrmsg scrollrt palette drlg_l1 fault logging msgcmd
+OBJS_S100 := $(OBJS_S100:%=Source/%.obj)
+LINK_INPUTS = $(OBJS_S100) diablo.res $(filter-out Source/restrict.obj $(OBJS_S100),$(OBJS)) $(SYS_LIBS) $(STORM_LIB) $(UI_LIB) $(PKWARE)
 else ifneq ($(filter $(VERSION),102 104),)
 # 1.02 and 1.04: the same, in an order of its own, with the PKWARE library before DiabloUI
 OBJS_104 = plrmsg spelldat sync setmaps monster msg mpqapi gendung objdat drlg_l3 inv control nthread towners path \
@@ -632,8 +644,8 @@ PAD105_player = /D "PAD_PLAYER_FIRST" /D "PAD_HDR=504"
 PAD105_spells = /D "PAD_HDR=215"
 PAD105_stores = /D "PAD_HDR=1995"
 PAD105_sync = /D "PAD_HDR=576"
-# Diablo 1.02-1.04: the same table, one for the three builds, with each version's own counts last
-ifneq ($(filter $(VERSION)$(SPAWN)$(HELLFIRE),102 103 104),)
+# Diablo 1.02-1.04 and Spawn 1.00: the same table, one for the four builds, with each version's own counts last
+ifneq ($(filter $(VERSION)$(SPAWN)$(HELLFIRE),102 103 104 1001),)
 PAD104_appfat = /D "PAD_HDR=5"
 PAD104_automap = /D "PAD_HDR=8"
 PAD104_capture = /D "PAD_HDR=25"
@@ -732,6 +744,59 @@ PAD104_scrollrt = /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_FI
 PAD104_sound = /D "PAD_HDR=37"
 PAD104_wave = /D "PAD_HDR=237"
 endif
+ifeq ($(VERSION)$(SPAWN),1001)
+PAD104_automap = /D "PAD_MISSILES_LATE" /D "PAD_HDR=103"
+PAD104_capture = /D "PAD_HDR=115"
+PAD104_codec = /D "PAD_HDR=126"
+PAD104_control = /D "PAD_PLAYER_GAP" /D "PAD_HDR=134"
+PAD104_cursor = /D "PAD_HDR=52"
+PAD104_dead = /D "PAD_HDR=30"
+PAD104_debug = /D "PAD_HDR=53"
+PAD104_diablo = /D "PAD_S100_DIABLO" /D "PAD_HDR=149"
+PAD104_drlg_l1 = /D "PAD_HDR=152"
+PAD104_dthread = /D "PAD_HDR=115"
+PAD104_effects = /D "PAD_HDR=100"
+PAD104_encrypt = /D "PAD_HDR=145"
+PAD104_engine = /D "PAD_CURSOR_LATE" /D "PAD_PLAYER_FIRST" /D "PAD_HDR=27"
+PAD104_error = /D "PAD_HDR=145"
+PAD104_gendung = /D "PAD_CURSOR_LATE" /D "PAD_MISSILES_LATE" /D "PAD_PLAYER_GAP" /D "PAD_HDR=244"
+PAD104_gmenu = /D "PAD_CURSOR_LATE" /D "PAD_MONSTER_LAST" /D "PAD_HDR=134"
+PAD104_help = /D "PAD_HDR=114"
+PAD104_init = /D "PAD_HDR=5"
+PAD104_interfac = /D "PAD_HDR=166"
+PAD104_inv = /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_S100_INV" /D "PAD_HDR=20"
+PAD104_items = /D "PAD_HDR=129"
+PAD104_lighting = /D "PAD_CURSOR_LATE" /D "PAD_MONSTER_LAST" /D "PAD_HDR=255"
+PAD104_loadsave = /D "PAD_HDR=177"
+PAD104_minitext = /D "PAD_CURSOR_LATE" /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_HDR=77"
+PAD104_missiles = /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_GAP" /D "PAD_S100_MISSILES" /D "PAD_HDR=183"
+PAD104_monster = /D "PAD_CURSOR_LATE" /D "PAD_PLAYER_GAP" /D "PAD_HDR=59"
+PAD104_mpqapi = /D "PAD_HDR=50"
+PAD104_msg = /D "PAD_PLAYER_GAP" /D "PAD_HDR=26"
+PAD104_multi = /D "PAD_HDR=114"
+PAD104_nthread = /D "PAD_HDR=126"
+PAD104_objects = /D "PAD_MISSILES_LATE" /D "PAD_OBJECTS" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_S100_OBJECTS" /D "PAD_HDR=46"
+PAD104_pack = /D "PAD_HDR=114"
+PAD104_path = /D "PAD_HDR=53"
+PAD104_pfile = /D "PAD_HDR=178"
+PAD104_player = /D "PAD_CURSOR_LATE" /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_GAP" /D "PAD_HDR=175"
+PAD104_plrmsg = /D "PAD_HDR=145"
+PAD104_portal = /D "PAD_HDR=2"
+PAD104_quests = /D "PAD_CURSOR_LATE" /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_HDR=216"
+PAD104_scrollrt = /D "PAD_PLAYER_FIRST" /D "PAD_HDR=128"
+PAD104_setmaps = /D "PAD_MISSILES_LATE" /D "PAD_MONSTER_LAST" /D "PAD_HDR=110"
+PAD104_sha = /D "PAD_HDR=146"
+PAD104_sound = /D "PAD_HDR=78"
+PAD104_spells = /D "PAD_CURSOR_LATE" /D "PAD_MONSTER_LAST" /D "PAD_HDR=122"
+PAD104_stores = /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_FIRST" /D "PAD_S100_STORES" /D "PAD_HDR=6"
+PAD104_sync = /D "PAD_HDR=110"
+PAD104_themes = /D "PAD_MONSTER_LAST" /D "PAD_PLAYER_FIRST" /D "PAD_PLAYER_GAP" /D "PAD_HDR=115"
+PAD104_town = /D "PAD_CURSOR_LATE" /D "PAD_MONSTER_LAST" /D "PAD_HDR=10"
+PAD104_towners = /D "PAD_HDR=183"
+PAD104_track = /D "PAD_HDR=68"
+PAD104_trigs = /D "PAD_MONSTER_LAST" /D "PAD_HDR=10"
+PAD104_wave = /D "PAD_HDR=145"
+endif
 endif
 main_files:
 ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),100)
@@ -740,7 +805,7 @@ else ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),107)
 	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PAD107_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
 else ifeq ($(VERSION)$(SPAWN)$(HELLFIRE),105)
 	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PAD105_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
-else ifneq ($(filter $(VERSION)$(SPAWN)$(HELLFIRE),102 103 104),)
+else ifneq ($(filter $(VERSION)$(SPAWN)$(HELLFIRE),102 103 104 1001),)
 	$(foreach f,$(CC_SRC),$(CL) $(CFLAGS) $(PAD104_$(basename $(notdir $(f)))) /FoSource/ $(f) &&) true
 else
 	$(CL) $(CFLAGS) /FoSource/ $(CC_SRC)

@@ -53,7 +53,8 @@ const BYTE lfontkern[] = {
 };
 void (*sgfnMenuUpdateFcn)(TMenuItem *);
 
-PAD_100(gmenu_gmenu_print_text, 0, 0, 1, 5) PAD_S100_104(gmenu_gmenu_print_text, 0, 0, 9, f)
+PAD_100(gmenu_gmenu_print_text, 0, 0, 1, 5) PAD_S100_ONLY(gmenu_gmenu_print_text_s100, 0, 0, b, a)
+PAD_S100_104(gmenu_gmenu_print_text, 0, 0, 9, f)
 static void gmenu_print_text(int x, int y, const char *pszStr)
 {
 	BYTE c;

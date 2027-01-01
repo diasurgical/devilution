@@ -4,7 +4,7 @@
  * Implementation of the cathedral level generation algorithms.
  */
 #include "all.h"
-PAD_100(drlg_l1, 0, 0, 0, 2)
+PAD_100(drlg_l1, 0, 0, 0, 2) PAD_S100_ONLY(drlg_l1_s100, 0, 0, 2, d)
 
 extern const BYTE BSTYPES[206];
 
@@ -519,7 +519,8 @@ BYTE L5ConvTbl[16] = { 22, 13, 1, 13, 2, 13, 13, 13, 4, 13, 1, 13, 2, 13, 16, 13
 /** Contains the contents of the single player quest DUN file. */
 BYTE *L5pDunBuf ZERO;
 
-PAD_100(drlg_l1_DRLG_PlaceDoor, 0, 0, 0, 8) PAD_S100_104(drlg_l1_DRLG_PlaceDoor, 0, 0, 6, 0)
+PAD_100(drlg_l1_DRLG_PlaceDoor, 0, 0, 0, 8) PAD_S100_ONLY(drlg_l1_DRLG_PlaceDoor_s100, 0, 0, 0, c)
+PAD_S100_104(drlg_l1_DRLG_PlaceDoor, 0, 0, 6, 0)
 static void DRLG_PlaceDoor(int x, int y)
 {
 	if ((L5dflags[x][y] & DLRG_PROTECTED) == 0) {
@@ -962,7 +963,7 @@ static void DRLG_L1Shadows()
 	}
 }
 
-PAD_100(drlg_l1_DRLG_PlaceMiniSet, 0, 0, 2, 1)
+PAD_100(drlg_l1_DRLG_PlaceMiniSet, 0, 0, 2, 1) PAD_S100_ONLY(drlg_l1_DRLG_PlaceMiniSet_s100, 0, 0, 3, f)
 static int DRLG_PlaceMiniSet(const BYTE *miniset, int tmin, int tmax, int cx, int cy, BOOL setview, int noquad, int ldir)
 {
 	int sx, sy, sw, sh, xx, yy, i, ii, numt, found, t;
@@ -1292,6 +1293,7 @@ static void DRLG_InitL1Vals()
 	}
 }
 
+PAD_S100_ONLY(drlg_l1_LoadL1Dungeon, 0, 0, 0, 2)
 void LoadL1Dungeon(const char *sFileName, int vx, int vy)
 {
 	int j, i, rw, unused;
@@ -1663,7 +1665,7 @@ static void L5makeDmt()
 	}
 }
 
-PAD_102(drlg_l1_L5HWallOk, 0, 0, 2, c)
+PAD_S100_ONLY(drlg_l1_L5HWallOk_s100, 0, 0, 0, f) PAD_102(drlg_l1_L5HWallOk, 0, 0, 2, c)
 static int L5HWallOk(int i, int j)
 {
 	int x;
@@ -1766,7 +1768,7 @@ static void L5HorizWall(int i, int j, char p, int dx)
 	}
 }
 
-PAD_S100_104(drlg_l1_L5VertWall, 0, 0, 0, e)
+PAD_S100_ONLY(drlg_l1_L5VertWall_s100, 0, 0, 0, 3) PAD_S100_104(drlg_l1_L5VertWall, 0, 0, 0, e)
 static void L5VertWall(int i, int j, char p, int dy)
 {
 	int yy;
@@ -2101,7 +2103,7 @@ static void drlg_l1_crypt_rndset(const BYTE *miniset, int rndper)
 }
 #endif
 
-PAD_100(drlg_l1_DRLG_L5Subs, 0, 0, 1, 5)
+PAD_100(drlg_l1_DRLG_L5Subs, 0, 0, 1, 5) PAD_S100_ONLY(drlg_l1_DRLG_L5Subs_s100, 0, 0, c, 6)
 static void DRLG_L5Subs()
 {
 	int x, y, rv, i;
@@ -2465,7 +2467,7 @@ static void drlg_l1_set_corner_room(int rx1, int ry1)
 }
 #endif
 
-PAD_102(drlg_l1_DRLG_L5FTVR, 0, 0, 0, 4)
+PAD_S100_ONLY(drlg_l1_DRLG_L5FTVR_s100, 0, 0, 7, 7) PAD_102(drlg_l1_DRLG_L5FTVR, 0, 0, 0, 4)
 static void DRLG_L5FTVR(int i, int j, int x, int y, int d)
 {
 	if (dTransVal[x][y] || dungeon[i][j] != 13) {

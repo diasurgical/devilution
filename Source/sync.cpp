@@ -7,7 +7,7 @@
 extern int sgnSyncPInv;
 #endif
 #include "all.h"
-PAD_100(sync, 0, 0, 0, 2) PAD_102(sync, 0, 0, 1, b) PAD_HF100(sync, 0, 0, 0, 4)
+PAD_100(sync, 0, 0, 0, 2) PAD_S100_ONLY(sync_s100, 0, 0, 0, 2) PAD_102(sync, 0, 0, 1, b) PAD_HF100(sync, 0, 0, 0, 4)
 
 WORD sgwDelta[MAXMONSTERS];
 WORD sgwLRU[MAXMONSTERS];
@@ -41,6 +41,7 @@ static void sync_one_monster()
 	}
 }
 
+PAD_S100_ONLY(sync_sync_monster_pos, 0, 1, 2, 1)
 static void sync_monster_pos(TSyncMonster *p, int ndx)
 {
 	p->_mndx = ndx;

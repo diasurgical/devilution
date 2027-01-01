@@ -13,6 +13,9 @@ extern BYTE dungeon[DMAXX][DMAXY];
 PAD_100(gendung_pdungeon, 0, 0, 0, 1)
 extern BYTE pdungeon[DMAXX][DMAXY];
 extern BYTE dflags[DMAXX][DMAXY];
+#ifdef PAD_S100_OBJECTS
+PAD_NAMES(gendung_setpc_x_s100, 0, 0, 4, 4)
+#endif
 #if VERSION == 100 && defined(PAD_OBJECTS)
 PAD_NAMES(gendung_setpc_x, 0, 0, 1, 4)
 #endif
@@ -47,6 +50,9 @@ extern BYTE *pSpeedCels;
 extern int SpeedLightTbl[128][16];
 extern char tile_lvid_tbl[MAXTILES + 1];
 extern BOOLEAN nBlockTable[MAXTILES + 1];
+#ifdef PAD_S100_OBJECTS
+PAD_NAMES(gendung_nSolidTable_s100, 0, 0, 1, 8)
+#endif
 PAD_100(gendung_nSolidTable, 0, 0, 1, d)
 // Match the order of the collision checks in AddTown and AddGuardian.
 #ifdef PAD_MISSILES

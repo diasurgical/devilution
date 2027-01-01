@@ -5,7 +5,8 @@
  */
 #include "all.h"
 #include "../3rdParty/Storm/Source/storm.h"
-PAD_100(player, 0, 0, 1, 4) PAD_102_ONLY(player, 0, 0, 1, 9) PAD_HF(player, 0, 0, 0, b) PAD_HF100(player, 0, 0, f, 4)
+PAD_100(player, 0, 0, 1, 4) PAD_S100_ONLY(player_s100, 0, 0, 3, 4) PAD_102_ONLY(player, 0, 0, 1, 9)
+PAD_HF(player, 0, 0, 0, b) PAD_HF100(player, 0, 0, f, 4)
 
 #if !defined(HELLFIRE) && VERSION > 100 && VERSION < 105
 PlayerStruct *plr = NULL;
@@ -481,12 +482,23 @@ void InitPlayerGFX(int pnum)
 PAD_103(player_GetPlrGFXSize, 0, 0, 5, 8)
 static DWORD GetPlrGFXSize(const char *szCel)
 {
+#if VERSION == 100 && defined(SPAWN)
+	const char *w;
+	DWORD dwMaxSize;
+	HANDLE hsFile;
+	DWORD dwSize;
+	char Type[16];
+	char pszName[256];
+	DWORD c;
+	const char *a;
+#else
 	DWORD c;
 	const char *a, *w;
 	DWORD dwSize, dwMaxSize;
 	HANDLE hsFile;
 	char pszName[256];
 	char Type[16];
+#endif
 
 	dwMaxSize = 0;
 
@@ -847,6 +859,7 @@ void SetPlrAnims(int pnum)
 	}
 }
 
+PAD_S100_ONLY(player_ClearPlrRVars, 0, 0, 2, c)
 void ClearPlrRVars(PlayerStruct *p)
 {
 	assert(p != NULL);
@@ -1254,7 +1267,8 @@ void AddPlrExperience(int pnum, int lvl, int exp)
 	NetSendCmdParam1(FALSE, CMD_PLRLEVEL, plr[myplr]._pLevel);
 }
 
-PAD_100(player_AddPlrMonstExper, 0, 0, 1, 8) PAD_103(player_AddPlrMonstExper, 0, 0, 0, d)
+PAD_100(player_AddPlrMonstExper, 0, 0, 1, 8) PAD_S100_ONLY(player_AddPlrMonstExper_s100, 0, 0, 1, 8)
+PAD_103(player_AddPlrMonstExper, 0, 0, 0, d)
 void AddPlrMonstExper(int lvl, int exp, char pmask)
 {
 	int totplrs, i, e;
@@ -1398,7 +1412,7 @@ void InitPlayer(int pnum, BOOL FirstTime)
 	}
 }
 
-PAD_100(player_InitMultiView, 0, 0, 6, 7)
+PAD_100(player_InitMultiView, 0, 0, 6, 7) PAD_S100_ONLY(player_InitMultiView_s100, 0, 0, 5, 6)
 void InitMultiView()
 {
 	if ((DWORD)myplr >= MAX_PLRS) {
@@ -1712,7 +1726,8 @@ void PM_ChangeOffset(int pnum)
 	PM_ChangeLightOff(pnum);
 }
 
-PAD_102(player_StartWalk, 0, 0, 0, 3) PAD_104(player_StartWalk_104, 0, 0, 1, c)
+PAD_S100_ONLY(player_StartWalk_s100, 0, 0, 1, c) PAD_102(player_StartWalk, 0, 0, 0, 3)
+PAD_104(player_StartWalk_104, 0, 0, 1, c)
 /**
  * @brief Starting a move action towards NW, N, or NE
  */
@@ -2021,6 +2036,7 @@ void StartPlrBlock(int pnum, int dir)
 	SetPlayerOld(pnum);
 }
 
+PAD_S100_ONLY(player_StartSpell, 0, 0, 0, 8)
 void StartSpell(int pnum, int d, int cx, int cy)
 {
 	if ((DWORD)pnum >= MAX_PLRS)
@@ -2096,7 +2112,8 @@ void FixPlrWalkTags(int pnum)
 	}
 }
 
-PAD_100(player_RemovePlrFromMap, 0, 0, c, d) PAD_102_ONLY(player_RemovePlrFromMap_102, 0, 0, 0, d)
+PAD_100(player_RemovePlrFromMap, 0, 0, c, d) PAD_S100_ONLY(player_RemovePlrFromMap_s100, 0, 0, 1, d)
+PAD_102_ONLY(player_RemovePlrFromMap_102, 0, 0, 0, d)
 void RemovePlrFromMap(int pnum)
 {
 	int x, y;
@@ -2178,6 +2195,7 @@ void StartPlrHit(int pnum, int dam, BOOL forcehit)
 	SetPlayerOld(pnum);
 }
 
+PAD_S100_ONLY(player_RespawnDeadItem, 0, 0, 0, 2)
 void RespawnDeadItem(ItemStruct *itm, int x, int y)
 {
 	int ii;
@@ -2291,15 +2309,9 @@ void StartPlayerKill(int pnum, int earflag)
 #endif
 	}
 
-#if VERSION < 107
 	if (p->_pgfxnum) {
 		p->_pgfxnum = 0;
 		p->_pGFXLoad = 0;
-#else
-	if (plr[pnum]._pgfxnum) {
-		plr[pnum]._pgfxnum = 0;
-		plr[pnum]._pGFXLoad = 0;
-#endif
 		SetPlrAnims(pnum);
 	}
 
@@ -2316,18 +2328,12 @@ void StartPlayerKill(int pnum, int earflag)
 	p->_pVar8 = 1;
 
 	if (pnum != myplr && !earflag && !diablolevel) {
-#if VERSION < 105
 		pi = p->InvBody;
 		i = NUM_INVLOC;
 		while (i--) {
 			pi->_itype = ITYPE_NONE;
 			pi++;
 		}
-#else
-		for (i = 0; i < NUM_INVLOC; i++) {
-			p->InvBody[i]._itype = ITYPE_NONE;
-		}
-#endif
 		CalcPlrInv(pnum, FALSE);
 	}
 
@@ -2394,7 +2400,7 @@ void StartPlayerKill(int pnum, int earflag)
 #endif
 }
 
-PAD_104(player_DropHalfPlayersGold, 0, 0, 0, 6)
+PAD_S100_ONLY(player_DropHalfPlayersGold_s100, 0, 0, 0, 4) PAD_104(player_DropHalfPlayersGold, 0, 0, 0, 6)
 void DropHalfPlayersGold(int pnum)
 {
 	int i, hGold;
@@ -2577,6 +2583,7 @@ void SyncPlrKill(int pnum, int earflag)
 	StartPlayerKill(pnum, earflag);
 }
 
+PAD_S100_ONLY(player_j_StartPlayerKill, 0, 0, 0, 1)
 void j_StartPlayerKill(int pnum, int earflag)
 {
 	StartPlayerKill(pnum, earflag);
@@ -2585,7 +2592,9 @@ void j_StartPlayerKill(int pnum, int earflag)
 void RemovePlrMissiles(int pnum)
 {
 	int i, am;
+#if VERSION > 100 || !defined(SPAWN)
 	int mx, my;
+#endif
 
 	if (currlevel != 0 && pnum == myplr && (monster[myplr]._mx != 1 || monster[myplr]._my != 0)) {
 		M_StartKill(myplr, myplr);
@@ -2878,7 +2887,7 @@ BOOL PM_DoWalk2(int pnum)
 	return rv;
 }
 
-PAD_103(player_PM_DoWalk3, 0, 0, 7, d)
+PAD_S100_ONLY(player_PM_DoWalk3_s100, 0, 0, 8, 7) PAD_103(player_PM_DoWalk3, 0, 0, 7, d)
 /**
  * @brief Movement towards W and E
  */
@@ -3339,7 +3348,7 @@ BOOL PlrHitMonst(int pnum, int m)
 	return rv;
 }
 
-PAD_104(player_PlrHitPlr, 0, 0, e, 4)
+PAD_S100_ONLY(player_PlrHitPlr_s100, 0, 0, 0, 1) PAD_104(player_PlrHitPlr, 0, 0, e, 4)
 BOOL PlrHitPlr(int pnum, char p)
 {
 	BOOL rv;
@@ -3833,10 +3842,8 @@ BOOL PM_DoSpell(int pnum)
 			StartWalkStand(pnum);
 			ClearPlrPVars(pnum);
 			return TRUE;
-#if VERSION < 107
 		} else {
 			return FALSE;
-#endif
 		}
 	} else if (plr[pnum]._pAnimFrame == plr[pnum]._pSFrames) {
 		StartStand(pnum, plr[pnum]._pdir);
@@ -3897,6 +3904,7 @@ static void ArmorDur(int pnum)
 	CalcPlrInv(pnum, TRUE);
 }
 
+PAD_S100_ONLY(player_PM_DoGotHit, 0, 0, 6, 2)
 BOOL PM_DoGotHit(int pnum)
 {
 	int frame;
@@ -3980,7 +3988,8 @@ BOOL PM_DoDeath(int pnum)
 	return FALSE;
 }
 
-PAD_100(player_PM_DoNewLvl, 0, 0, 8, 8) PAD_102_ONLY(player_PM_DoNewLvl_102, 0, 0, 1, 6)
+PAD_100(player_PM_DoNewLvl, 0, 0, 8, 8) PAD_S100_ONLY(player_PM_DoNewLvl_s100, 0, 0, 0, 7)
+PAD_102_ONLY(player_PM_DoNewLvl_102, 0, 0, 1, 6)
 BOOL PM_DoNewLvl(int pnum)
 {
 	return FALSE;
@@ -4313,7 +4322,8 @@ void CheckNewPath(int pnum)
 	}
 }
 
-PAD_100(player_PlrDeathModeOK, 0, 0, 9, 4) PAD_102_ONLY(player_PlrDeathModeOK_102, 0, 0, 0, d)
+PAD_100(player_PlrDeathModeOK, 0, 0, 9, 4) PAD_S100_ONLY(player_PlrDeathModeOK_s100, 0, 1, 0, b)
+PAD_102_ONLY(player_PlrDeathModeOK_102, 0, 0, 0, d)
 BOOL PlrDeathModeOK(int p)
 {
 	if (p != myplr) {
@@ -4398,7 +4408,7 @@ void ValidatePlayer()
 	plr[myplr]._pMemSpells &= msk;
 }
 
-PAD_103(player_CheckCheatStats, 0, 0, 0, 5)
+PAD_S100_ONLY(player_CheckCheatStats_s100, 0, 0, 0, 7) PAD_103(player_CheckCheatStats, 0, 0, 0, 5)
 static void CheckCheatStats(int pnum)
 {
 	if (plr[pnum]._pStrength > 750) {
@@ -4570,6 +4580,9 @@ BOOL PosOkPlayer(int pnum, int x, int y)
 	BOOL PosOK;
 	DWORD p;
 	char bv;
+#if VERSION == 100 && defined(SPAWN)
+	int unused;
+#endif
 
 #if VERSION >= 107
 	if (x >= 0 && x < MAXDUNX && y >= 0 && y < MAXDUNY && !SolidLoc(x, y) && dPiece[x][y] != 0)
@@ -4875,8 +4888,8 @@ void SyncPlrAnim(int pnum)
 	assert(plr[pnum]._pAnimData);
 }
 
-PAD_100(player_SyncInitPlrPos, 0, 0, 4, 3) PAD_103(player_SyncInitPlrPos, 0, 0, 0, 1)
-PAD_104(player_SyncInitPlrPos, 0, 0, 0, a)
+PAD_100(player_SyncInitPlrPos, 0, 0, 4, 3) PAD_S100_ONLY(player_SyncInitPlrPos_s100, 0, 0, 1, 9)
+PAD_103(player_SyncInitPlrPos, 0, 0, 0, 1) PAD_104(player_SyncInitPlrPos, 0, 0, 0, a)
 void SyncInitPlrPos(int pnum)
 {
 	int x, y, xx, yy, range;
@@ -5008,7 +5021,7 @@ void CheckStats(int p)
 	}
 }
 
-PAD_102_ONLY(player_ModifyPlrStr, 0, 0, 2, 1)
+PAD_S100_ONLY(player_ModifyPlrStr_s100, 0, 0, 4, 2) PAD_102_ONLY(player_ModifyPlrStr, 0, 0, 2, 1)
 void ModifyPlrStr(int p, int l)
 {
 	int max;
@@ -5040,6 +5053,7 @@ void ModifyPlrStr(int p, int l)
 	}
 }
 
+PAD_S100_ONLY(player_ModifyPlrMag, 0, 0, 0, 7)
 void ModifyPlrMag(int p, int l)
 {
 	int max;
@@ -5080,7 +5094,7 @@ void ModifyPlrMag(int p, int l)
 	}
 }
 
-PAD_103(player_ModifyPlrDex, 0, 0, 1, e)
+PAD_S100_ONLY(player_ModifyPlrDex_s100, 0, 0, 1, 6) PAD_103(player_ModifyPlrDex, 0, 0, 1, e)
 void ModifyPlrDex(int p, int l)
 {
 	int max;

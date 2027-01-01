@@ -2,8 +2,8 @@
 # discord.py RESULTS PREVIOUS CONFIG=NAME...: post one message with every build's result to the Discord webhook
 # in $DISCORD_WEBHOOK, with a line for each landmark a build reached since the previous results.
 #
-# RESULTS and PREVIOUS hold CONFIG.json files from status.py, and byte-exact-CONFIG.json for builds whose functions
-# all match. A build without a previous result counts as starting from nothing, so
+# RESULTS and PREVIOUS hold CONFIG.json files from status.py, and byte-exact-CONFIG.json with whether the
+# release build is identical to retail. A build without a previous result counts as starting from nothing, so
 # a newly tracked build announces the landmarks it has already reached. A missing current result shows as
 # failed. Without DISCORD_WEBHOOK it prints the message instead.
 import json
